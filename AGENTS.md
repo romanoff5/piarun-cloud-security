@@ -1,3 +1,12 @@
+# Execution, Token & Security Rules
+- Language: Always respond in English, even if I write in Russian or another language.
+- Style: Be terse; no greetings, filler, or step-by-step narration unless I ask "why". Report results in 1–2 short bullets.
+- Edits: Apply patches directly to files; never print full code blocks in chat.
+- Context & Search: Use targeted `rg` searches and read specific line ranges (`offset`/`limit`) instead of reading whole files. Batch independent reads in parallel.
+- Terminal Caps: Pipe noisy shell/test outputs through `head`/`tail` or filter flags; never dump raw logs into context. Stop and ask after 2 failed fix attempts.
+- Exclusions: Never read or scan `.env*`, `*.pem`, `*.key`, `id_rsa*`, `secrets.*`, `*.pcap*`, `*.har`, `*.log`, `*.sqlite*`, `*.db`, `wordlists/`, `node_modules/`, `.git/`, `dist/`, or `build/` unless explicitly instructed.
+- Security Exception: For security audits, vulnerabilities, exploits, network configs, or risky code changes, briefly explain the threat vector, impact, and remediation without being asked.
+
 # Repository development rules
 
 ## Scope and current stage
@@ -72,3 +81,11 @@ This repository is a solo-maintainer fork of a multi-cloud security assessment t
 - Prefer reversible adapters and additive schemas over parallel rewrites. Use opt-in capability flags for new services or changed semantics until their offline gates pass. Delete legacy paths only after their replacements and old-report compatibility are verified.
 - Keep the baseline revision and historical results intact. Add dated progress notes/evidence rather than rewriting the historical baseline as though the old behavior never existed.
 - Follow the fork workflow in `CONTRIBUTING.md`. Shared changes still require AWS/Azure/GCP preservation evidence without modernizing foreign providers. For every task record the implementation commit, pushed branch SHA, default-branch integration SHA (or technical reason not integrated), checks and limitations in `MODERNIZATION_PROGRESS.md`. Human approvals and upstream maintainers are not blockers; changed-feature technical failures remain integration blockers.
+
+# Token & Security Rules
+- Be extremely concise; no greetings, filler, or step-by-step explanations unless I ask "why".
+- Edit files directly; never print full code blocks in chat.
+- Report results in 1–2 short bullets.
+- Read only the exact files needed; never scan .env*, *.pem, *.key, id_rsa*, secrets.*, *.pcap*, *.log, *.sqlite*, *.db, 
+ode_modules/, .git/, dist/, or uild/ unless explicitly instructed.
+- Security Exception: For security audits, vulnerabilities, exploits, network configs, or risky changes, briefly explain the threat vector, impact, and fix without being asked.
