@@ -1,5 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id
 from ScoutSuite.core.rule_evidence import classify_lambda_runtime
 from ScoutSuite.core.run_context import get_current_run_context
@@ -54,7 +55,7 @@ class Functions(AWSResources):
             statements = []
             for policy in function_dict['execution_role'].get('policies'):
                 if 'Document' in policy and 'Statement' in policy['Document']:
-                    statements += policy['Document']['Statement']
+                    statements += normalize_policy_statements(policy['Document'])['Statement']
             function_dict['execution_role']['policy_statements'] = statements
 
     async def _add_access_policy_information(self, function_dict):

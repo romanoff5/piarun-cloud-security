@@ -2,6 +2,7 @@ import json
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id
 
 
@@ -27,7 +28,7 @@ class Queues(AWSResources):
         queue['CreatedTimestamp'] = queue_attributes.get('CreatedTimestamp', None)
 
         if 'Policy' in queue_attributes:
-            queue['Policy'] = json.loads(queue_attributes['Policy'])
+            queue['Policy'] = normalize_policy_statements(json.loads(queue_attributes['Policy']))
         else:
             queue['Policy'] = {'Statement': []}
 

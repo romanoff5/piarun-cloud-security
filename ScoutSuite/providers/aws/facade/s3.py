@@ -7,6 +7,7 @@ from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
 from ScoutSuite.core.run_context import get_current_run_context
+from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
 
@@ -246,7 +247,7 @@ class S3Facade(AWSBaseFacade):
             policy = json.loads(response['Policy'])
             if not isinstance(policy, dict) or 'Statement' not in policy:
                 raise ValueError('MalformedBucketPolicy')
-            bucket['policy'] = policy
+            bucket['policy'] = normalize_policy_statements(policy)
             bucket['policy_collection_status'] = 'success'
         except ClientError as error:
             if error.response.get('Error', {}).get('Code') == 'NoSuchBucketPolicy':

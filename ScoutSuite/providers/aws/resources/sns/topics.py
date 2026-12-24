@@ -2,6 +2,7 @@ import json
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
+from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id
 
 from .subscriptions import Subscriptions
@@ -40,7 +41,7 @@ class Topics(AWSCompositeResources):
         for k in ['Owner', 'DisplayName']:
             raw_topic[k] = attributes[k] if k in attributes else None
         for k in ['Policy', 'DeliveryPolicy', 'EffectiveDeliveryPolicy']:
-            raw_topic[k] = json.loads(attributes[k]) if k in attributes else None
+            raw_topic[k] = normalize_policy_statements(json.loads(attributes[k])) if k in attributes else None
 
         if "KmsMasterKeyId" in attributes:
             raw_topic["KmsMasterKeyId"] = attributes["KmsMasterKeyId"]

@@ -9,7 +9,7 @@
     "conditions": [
         "and",
         [
-            "cloudtrail.IncludeGlobalServiceEvents",
+            "cloudtrail.regions.id.trails.id.IncludeGlobalServiceEvents",
             "false",
             ""
         ],

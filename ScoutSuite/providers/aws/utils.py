@@ -5,6 +5,17 @@ from ScoutSuite.core.console import print_exception
 ec2_classic = "EC2-Classic"
 
 
+def normalize_policy_statements(document):
+    """Make a policy's Statement a list.
+
+    AWS also accepts a single statement object and returns it unchanged. Rules iterate
+    a list, so without this a public single-statement policy would look clean.
+    """
+    if isinstance(document, dict) and isinstance(document.get('Statement'), dict):
+        document['Statement'] = [document['Statement']]
+    return document
+
+
 def get_caller_identity(session):
     sts_client = session.client("sts")
     identity = sts_client.get_caller_identity()

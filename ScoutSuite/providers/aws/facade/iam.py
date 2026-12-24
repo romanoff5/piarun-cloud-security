@@ -6,6 +6,7 @@ from botocore.exceptions import ClientError
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id, run_concurrently, get_and_set_concurrently
 
 
@@ -330,8 +331,8 @@ class IAMFacade(AWSBaseFacade):
             role['instances_count'] = 'N/A'
             # Get trust relationship
             role['assume_role_policy'] = {}
-            role['assume_role_policy']['PolicyDocument'] = role.pop(
-                'AssumeRolePolicyDocument')
+            role['assume_role_policy']['PolicyDocument'] = normalize_policy_statements(
+                role.pop('AssumeRolePolicyDocument'))
         # P4-B needs explicit per-role completeness. ListRoles omits the
         # permissions boundary and policy attachment inventory; denied reads
         # must not silently become "no boundary" or "no managed policies".

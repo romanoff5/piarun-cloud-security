@@ -44,7 +44,8 @@ def recurse(all_info, current_info, target_path, current_path, config, add_suffi
             if add_suffix and hasattr(config, 'class_suffix'):
                 suffix = fix_path_string(all_info, current_path, config.class_suffix)
                 current_path.append(suffix)
-            results.append('.'.join(current_path))
+            # Collectors may key resources by number, e.g. load balancer listeners by port.
+            results.append('.'.join(str(part) for part in current_path))
         # Return the flagged items...
         return results
     target_path = copy.deepcopy(target_path)
