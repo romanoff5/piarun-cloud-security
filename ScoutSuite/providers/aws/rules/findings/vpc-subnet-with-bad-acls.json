@@ -6,6 +6,11 @@
     "conditions": [
         "and",
         [
+            "vpc.regions.id.vpcs.id.subnets.id.network_acl",
+            "notNull",
+            ""
+        ],
+        [
             "vpc.regions.id.vpcs.id.network_acls._GET_VALUE_AT_(vpc.regions.id.vpcs.id.subnets.id.network_acl).allow_all__ARG_0__traffic",
             "notEqual",
             "0"

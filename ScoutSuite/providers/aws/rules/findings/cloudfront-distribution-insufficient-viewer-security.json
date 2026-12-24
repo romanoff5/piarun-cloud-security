@@ -7,11 +7,11 @@
     "dashboard_name": "Distributions",
     "path": "cloudfront.distributions.id",
     "conditions": [
-        "or",
+        "and",
         [
-            "this",
-            "withoutKey",
-            "viewer_certificate"
+            "cloudfront.distributions.id.viewer_certificate.CloudFrontDefaultCertificate",
+            "true",
+            ""
         ]
     ],
     "id_suffix": "viewer_certificate"

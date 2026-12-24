@@ -7,16 +7,14 @@
     "dashboard_name": "Distributions",
     "path": "cloudfront.distributions.id",
     "conditions": [
-        "or",
+        "and",
         [
-            "cloudfront.distributions.id.origins",
-            "containString",
-            "http-only"
-        ],
-        [
-            "cloudfront.distributions.id.origins",
-            "containString",
-            "match-viewer"
+            "cloudfront.distributions.id.origin_protocol_policies",
+            "containAtLeastOneOf",
+            [
+                "http-only",
+                "match-viewer"
+            ]
         ]
     ],
     "class_suffix": "config_policy"

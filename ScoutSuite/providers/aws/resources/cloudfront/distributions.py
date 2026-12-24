@@ -19,6 +19,7 @@ class Distributions(AWSResources):
         distribution_dict['cache_behaviors'] = raw_distribution.get('CacheBehaviors')
         distribution_dict['restrictions'] = raw_distribution.get('Restrictions')
         distribution_dict['origins'] = raw_distribution.get('Origins')
+        distribution_dict['origin_protocol_policies'] = self._origin_protocol_policies(raw_distribution.get('Origins'))
         distribution_dict['domain_name'] = raw_distribution.get('DomainName')
         distribution_dict['web_acl_id'] = raw_distribution.get('WebACLId')
         distribution_dict['price_class'] = raw_distribution.get('PriceClass')
@@ -32,4 +33,13 @@ class Distributions(AWSResources):
         distribution_dict['last_modified_time'] = raw_distribution.get('LastModifiedTime')
         distribution_dict['origin_groups'] = raw_distribution.get('OriginGroups')
         return distribution_dict['id'], distribution_dict
+
+    @staticmethod
+    def _origin_protocol_policies(origins):
+        """Protocol policies of the custom origins; None when the origin list was not returned."""
+        items = origins.get('Items') if isinstance(origins, dict) else None
+        if not isinstance(items, list):
+            return None
+        custom = [item['CustomOriginConfig'] for item in items if item.get('CustomOriginConfig')]
+        return sorted({config.get('OriginProtocolPolicy') or 'unknown' for config in custom})
 

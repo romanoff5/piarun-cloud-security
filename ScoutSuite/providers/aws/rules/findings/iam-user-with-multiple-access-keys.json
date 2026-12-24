@@ -10,6 +10,11 @@
         "and",
         [
             "iam.users.id.AccessKeys",
+            "notNull",
+            ""
+        ],
+        [
+            "iam.users.id.AccessKeys",
             "lengthMoreThan",
             "1"
         ],

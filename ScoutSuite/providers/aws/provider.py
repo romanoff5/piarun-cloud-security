@@ -300,7 +300,8 @@ class AWSProvider(BaseProvider):
     @staticmethod
     def _process_network_acls_check_for_allow_all(network_acl, direction):
         network_acl['allow_all_%s_traffic' % direction] = 0
-        for rule_number in network_acl['rules'][direction]:
+        # Rules apply in numeric order. Numbers are integers when collected and strings in a saved report.
+        for rule_number in sorted(network_acl['rules'][direction], key=int):
             rule = network_acl['rules'][direction][rule_number]
             if rule['RuleAction'] == 'deny':
                 # If a deny rule appears before an allow all, do not raise the flag
@@ -313,8 +314,8 @@ class AWSProvider(BaseProvider):
     @staticmethod
     def _process_network_acls_check_for_aws_default(network_acl, direction):
         if len(network_acl['rules'][direction]) == 2 and int(
-                network_acl['allow_all_%s_traffic' % direction]) > 0 and '100' in network_acl['rules'][direction]:
-            # Assume it is AWS' default rules because there are 2 rules (100 and 65535) and the first rule allows all
+                network_acl['allow_all_%s_traffic' % direction]) == 100:
+            # Assume it is AWS' default rules because there are 2 rules (100 and 32767) and the first rule allows all
             # traffic
             network_acl['use_default_%s_rules' % direction] = True
         else:
