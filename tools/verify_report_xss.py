@@ -7,13 +7,30 @@ entry point is executed by the separate CI gate under OS network isolation
 from pathlib import Path
 import os
 import runpy
+import shutil
+import subprocess
 import tempfile
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_report_templates():
+    """Compile every provider template with the Handlebars build shipped in reports."""
+    node = shutil.which('node')
+    if not node:
+        raise RuntimeError('Node is required to compile the report templates')
+    data = ROOT / 'ScoutSuite' / 'output' / 'data'
+    with tempfile.TemporaryDirectory(prefix='scoutsuite-templates-') as directory:
+        with zipfile.ZipFile(data / 'includes.zip') as archive:
+            library = archive.extract('inc-handlebars/handlebars.min.js', directory)
+        subprocess.run([node, str(ROOT / 'tools' / 'verify_report_templates.js'), library, str(data)],
+                       check=True, timeout=120)
+
+
 def main():
+    check_report_templates()
     tests = runpy.run_path(str(ROOT / 'tests' / 'test_m09b_xss_audit.py'))
     tests['check_legacy_js_action_parser_rejects_code_injection_and_malicious_urls']()
     print('XSS action parser adversarial checks: PASSED', flush=True)

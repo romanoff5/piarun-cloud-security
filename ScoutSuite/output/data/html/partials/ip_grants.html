@@ -5,7 +5,7 @@
         {{#each items}}
             <li class="list-group-item-text">
                 {{#if ../span_id_prefix}}
-                    <span id="{{../../span_id_prefix}}.{{@key}}.CIDR">
+                    <span id="{{../span_id_prefix}}.{{@key}}.CIDR">
                 {{/if}}
                 {{CIDR}} {{#if CIDRName}}({{CIDRName}}){{/if}}
                 {{#if ../span_id_prefix}}

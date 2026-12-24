@@ -14,7 +14,7 @@ COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE requirements*.txt ./
 COPY constraints ./constraints
 COPY ScoutSuite ./ScoutSuite
 RUN python -m venv /opt/scoutsuite \
-    && /opt/scoutsuite/bin/python -m pip install setuptools==80.9.0 wheel==0.45.1 \
+    && /opt/scoutsuite/bin/python -m pip install setuptools==84.2.1 wheel==0.48.0 \
     && /opt/scoutsuite/bin/python -m pip install --no-build-isolation \
        -c constraints/combined-py311.txt . \
     && /opt/scoutsuite/bin/python -m pip check

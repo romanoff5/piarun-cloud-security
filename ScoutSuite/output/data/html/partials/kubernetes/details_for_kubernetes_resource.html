@@ -35,13 +35,13 @@
             {{/if}}
 
             {{#if data.spec.template.spec}}
-                {{> kubernetes_pod_security_context id_prefix=(concat ../../service_name ../../resource_type) sc=data.spec.template.spec.securityContext }}
-                {{> kubernetes_resource_containers id_prefix=(concat ../../service_name ../../resource_type) spec=data.spec.template.spec }}
-                {{> kubernetes_resource_host id_prefix=(concat ../../service_name ../../resource_type) spec=data.spec.template.spec }}
+                {{> kubernetes_pod_security_context id_prefix=(concat ../service_name ../resource_type) sc=data.spec.template.spec.securityContext }}
+                {{> kubernetes_resource_containers id_prefix=(concat ../service_name ../resource_type) spec=data.spec.template.spec }}
+                {{> kubernetes_resource_host id_prefix=(concat ../service_name ../resource_type) spec=data.spec.template.spec }}
             {{else if data.spec}}
-                {{> kubernetes_pod_security_context id_prefix=(concat ../../../service_name ../../../resource_type) sc=data.spec.securityContext }}
-                {{> kubernetes_resource_containers id_prefix=(concat ../../../service_name ../../../resource_type) spec=data.spec }}
-                {{> kubernetes_resource_host id_prefix=(concat ../../../service_name ../../../resource_type) spec=data.spec }}
+                {{> kubernetes_pod_security_context id_prefix=(concat ../service_name ../resource_type) sc=data.spec.securityContext }}
+                {{> kubernetes_resource_containers id_prefix=(concat ../service_name ../resource_type) spec=data.spec }}
+                {{> kubernetes_resource_host id_prefix=(concat ../service_name ../resource_type) spec=data.spec }}
             {{/if}}
 
             {{#each stringified_data}}

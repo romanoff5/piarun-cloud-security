@@ -225,8 +225,8 @@ class Pipeline:
             self.record_wheelhouse()
         def prepare_profile(name):
             self.create(name)
-            self.pip(name, 'install', '--cache-dir', self.root / 'pip-cache', ('pip==26.2.2' if sys.version_info >= (3, 14) else 'pip==24.0'),
-                     'setuptools==80.9.0', 'wheel==0.45.1')
+            self.pip(name, 'install', '--cache-dir', self.root / 'pip-cache', 'pip==26.2.2',
+                     'setuptools==84.2.1', 'wheel==0.48.0')
             if name == 'aws':
                 self.pip(name, 'install', '--cache-dir', self.root / 'pip-cache', '--no-build-isolation',
                          '--require-hashes', '-r', self.constraint('aws-core', 'lock'))

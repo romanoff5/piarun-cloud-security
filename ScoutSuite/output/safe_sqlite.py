@@ -1,10 +1,11 @@
-"""Read legacy SqliteDict report values without allowing pickle to resolve code.
+"""Write SQLite report values as JSON text and read them without resolving code.
 
-Existing report databases contain pickle-encoded JSON-compatible objects. New
-writes remain compatible with the legacy format; reads always use this decoder.
+Report databases written before 2026-12-24 contain pickle-encoded JSON-compatible
+objects (SQLite BLOB). They stay readable through the restricted unpickler below.
 This is not a general-purpose deserializer of arbitrary Python objects.
 """
 import io
+import json
 import pickle
 
 
@@ -21,13 +22,24 @@ class _DataOnlyUnpickler(pickle.Unpickler):
         raise pickle.UnpicklingError('Persistent pickle references are forbidden')
 
 
+def encode_sqlite_value(value):
+    """Store a value as JSON text, which SQLite keeps distinct from a legacy pickle BLOB."""
+    return json.dumps(value, separators=(',', ':'), allow_nan=False)
+
+
 def decode_sqlite_value(blob):
-    """Decode only JSON-compatible, bounded primitive trees from legacy files."""
-    if not isinstance(blob, (bytes, bytearray, memoryview)):
+    """Decode only JSON-compatible, bounded primitive trees, in either storage format."""
+    if not isinstance(blob, (str, bytes, bytearray, memoryview)):
         raise pickle.UnpicklingError('Invalid SQLite report value')
     if len(blob) > MAX_SQLITE_VALUE_BYTES:
         raise pickle.UnpicklingError('SQLite report value exceeds size limit')
-    value = _DataOnlyUnpickler(io.BytesIO(blob)).load()
+    if isinstance(blob, str):
+        try:
+            value = json.loads(blob)
+        except (ValueError, RecursionError) as error:
+            raise pickle.UnpicklingError('Invalid SQLite report value') from error
+    else:
+        value = _DataOnlyUnpickler(io.BytesIO(blob)).load()
     pending = [(value, 0)]
     nodes = 0
     while pending:

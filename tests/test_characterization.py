@@ -22,6 +22,7 @@ from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
+from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.output.utils import get_filename
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -166,9 +167,9 @@ def test_collection_rule_exceptions_and_report(case, tmp_path, record_property):
         saved = report.encoder.load_from_file('RESULTS')
     else:
         database, _ = get_filename('RESULTS', 'offline', str(tmp_path), file_extension='db')
-        with SqliteDict(database) as data:
+        with SqliteDict(database, decode=decode_sqlite_value) as data:
             saved = dict(data)
     assert saved['services'] == services
     assert report.exceptions_encoder.load_from_file('EXCEPTIONS') == exceptions
-    assert (tmp_path / 'inc-jquery/jquery-3.3.1.min.js').is_file()
+    assert (tmp_path / 'inc-jquery/jquery.min.js').is_file()
     assert not ERRORS_LIST, 'Serialization errors must fail the characterization'

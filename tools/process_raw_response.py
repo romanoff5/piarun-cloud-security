@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import datetime
 import re
 from ast import literal_eval
 
@@ -42,6 +41,14 @@ def camel_to_snake(name, upper=False):
         return all_cap_re.sub(r'\1_\2', s1).lower()
 
 
+def parse_literal(value):
+    """Parse a pasted SDK response as data. Never evaluate it: responses are untrusted input.
+
+    Only the field names are used, so timestamps, the one non-literal in these responses, become None.
+    """
+    return literal_eval(re.sub(r'datetime\.datetime\([\d,\s]*\)', 'None', value))
+
+
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description='Tool to help parsing raw responses.')
@@ -60,16 +67,16 @@ if __name__ == "__main__":
     if args.provider == 'aws':
         object_format = 'raw_{}.get(\'{}\')'
         cleaned_value = args.value.replace('<class \'dict\'>: ', '')
-        cleaned_value = args.value.replace('\}', '}')
+        cleaned_value = args.value.replace('\\}', '}')
         cleaned_value = cleaned_value.replace(", tzinfo=tzlocal()", "")
         cleaned_value = cleaned_value.replace(", tzinfo=tzutc()", "")
-        object_value_dict = eval(cleaned_value)
+        object_value_dict = parse_literal(cleaned_value)
     elif args.provider == 'azure':
         object_format = 'raw_{}.{}'
         pattern = re.compile(r'<[\w\'.:_\s]*>')
         cleaned_value = pattern.sub('None', args.value)
         cleaned_value = cleaned_value.replace(' {}', ' \'{}\'')
-        object_value_dict = eval(cleaned_value)
+        object_value_dict = parse_literal(cleaned_value)
     elif args.provider == 'aliyun':
         object_format = 'raw_{}.get(\'{}\')'
         object_value_dict = literal_eval(args.value)

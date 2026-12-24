@@ -313,6 +313,27 @@ def run_browser_checks(report, profile):
               'P5-D2 hostile data injected HTML')
         page.locator('#scout-p5d2-e2e').evaluate('(el) => el.remove()')
 
+        # The EC2 instance page once shipped with an unbalanced block and could not render.
+        rendered = page.evaluate("""(hostile) => {
+            const instance = {
+                name: hostile, id: 'i-0synthetic', arn: 'arn:aws:ec2:eu-central-1:000000000000:instance/i-0synthetic',
+                region: 'eu-central-1', vpc: 'vpc-1', State: {Name: 'running'}, network_interfaces: {},
+                user_data_status: 'present', user_data_secret_status: 'detected',
+                user_data_secrets: [{type: 'password', location: 'line 1', preview: '****'}]
+            };
+            const template = Handlebars.compile('{{> services.ec2.regions.id.vpcs.id.instances}}');
+            const node = document.createElement('div');
+            node.id = 'scout-ec2-e2e';
+            node.innerHTML = template(instance);
+            document.body.appendChild(node);
+            return node.innerText;
+        }""", HOSTILE)
+        check('i-0synthetic' in rendered and 'password at line 1' in rendered, 'EC2 instance page does not render')
+        check(page.locator('#scout-ec2-e2e img[src="x"]').count() == 0, 'hostile EC2 name injected markup')
+        page.locator('#scout-ec2-e2e').evaluate('(el) => el.remove()')
+        check(page.evaluate('Handlebars.VERSION') == '4.7.10', 'unexpected Handlebars version')
+        check(page.evaluate('jQuery.fn.jquery') == '3.8.0', 'unexpected jQuery version')
+
         # RC9 evidence views: masked secrets, Secrets Manager status, ALB WAF and DNS domains.
         page.goto(url + '#services.awslambda.findings.awslambda-function-env-secrets.items')
         page.wait_for_selector('text=Sensitive variable name with literal value', timeout=5000)

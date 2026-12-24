@@ -1,5 +1,5 @@
 # M02-B test/tool closure, preserving M01 test versions. Runtime SDKs stay in combined-py311.txt.
-pip==24.0
+pip==26.2.2
 pytest==9.2.0
 pytest-cov==7.1.0
 flake8==7.5.0

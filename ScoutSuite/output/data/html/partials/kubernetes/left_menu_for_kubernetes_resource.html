@@ -26,8 +26,8 @@
                     </div>
                     {{#each ../items.resources}}
                         {{#if (resource_is_in_namespace @key @../key) }}
-                            <div class="list-group-item" id="services.{{ ../../../service_name }}.{{ ../../../resource_type }}.{{ @key }}.link">
-                                <a href="#services.{{ ../../../service_name }}.{{ ../../../resource_type }}.{{ @key }}.view">{{ metadata.name }}</a>
+                            <div class="list-group-item" id="services.{{ ../../service_name }}.{{ ../../resource_type }}.{{ @key }}.link">
+                                <a href="#services.{{ ../../service_name }}.{{ ../../resource_type }}.{{ @key }}.view">{{ metadata.name }}</a>
                             </div>
                         {{/if}}
                     {{/each}}

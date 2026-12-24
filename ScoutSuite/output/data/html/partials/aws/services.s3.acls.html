@@ -18,30 +18,30 @@
                   <td width="20%" class="text-center bucket-name table-hover" data-scout-toggle-name>{{DisplayName}}</td>
                   <td width="20%" class="text-center">
                     {{#if permissions.read}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.read" class="fa fa-check"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.read" class="fa fa-check"></i>
                     {{else}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.read" class="fa fa-times"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.read" class="fa fa-times"></i>
                     {{/if}}
                   </td>
                   <td width="20%" class="text-center">
                     {{#if permissions.write}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.write" class="fa fa-check"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.write" class="fa fa-check"></i>
                     {{else}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.write" class="fa fa-times"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.write" class="fa fa-times"></i>
                     {{/if}}
                   </td>
                   <td width="20%" class="text-center">
                     {{#if permissions.read_acp}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.read_acp" class="fa fa-check"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.read_acp" class="fa fa-check"></i>
                     {{else}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.read_acp" class="fa fa-times"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.read_acp" class="fa fa-times"></i>
                     {{/if}}
                   </td>
                   <td width="20%" class="text-center">
                     {{#if permissions.write_acp}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.write_acp" class="fa fa-check"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.write_acp" class="fa fa-check"></i>
                     {{else}}
-                    <i id="{{../../resource_path}}.grantees.{{@key}}.write_acp" class="fa fa-times"></i>
+                    <i id="{{../resource_path}}.grantees.{{@key}}.write_acp" class="fa fa-times"></i>
                     {{/if}}
                   </td>
                 </tr>

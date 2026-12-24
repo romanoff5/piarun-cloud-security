@@ -12,6 +12,7 @@ from ScoutSuite.output.result_encoder import (
     JavaScriptEncoder, ScoutResultEncoder, SqlLiteEncoder,
     UnsupportedReportVersion, prepare_results, validate_results,
 )
+from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.output.utils import get_filename
 from tests.fixtures import ROOT
 
@@ -96,7 +97,7 @@ def test_sqlite_results_round_trip_and_correct_db_extension(tmp_path):
     result = encoder.load_from_file('RESULTS')
     assert result['report_schema_version'] == 1
     assert result['collection_status']['status'] == 'partial'
-    with SqliteDict(path) as db:
+    with SqliteDict(path, decode=decode_sqlite_value) as db:
         assert 'credentials' not in db
         assert db['services']['ec2']['findings']['ec2-instance-imdsv1-enabled']['items']
     assert vars(provider)['credentials'] == 'SYNTHETIC_SECRET_NEVER_PUBLISH'

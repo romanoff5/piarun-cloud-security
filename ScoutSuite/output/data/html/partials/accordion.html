@@ -17,7 +17,7 @@
                         {{#each items}}
                             <li>
                                 {{#if ../item_partial}}
-                                    {{> (lookup ../.. 'item_partial') region = ../../region vpc = ../../vpc item = this}}
+                                    {{> (lookup .. 'item_partial') region = ../region vpc = ../vpc item = this}}
                                 {{else}}
                                     {{this}}
                                 {{/if}}

@@ -39,7 +39,38 @@ def test_bundled_third_party_assets_extract_offline(tmp_path):
     with zipfile.ZipFile(archive) as z:
         safe_extract_report_assets(z, tmp_path)
     assert (tmp_path / 'inc-fontawesome/css/all.min.css').is_file()
-    assert (tmp_path / 'inc-jquery/jquery-3.3.1.min.js').is_file()
+    assert (tmp_path / 'inc-jquery/jquery.min.js').is_file()
+
+
+def test_bundled_assets_match_the_pinned_manifest():
+    from tools.build_report_assets import read_manifest, verify
+    manifest = read_manifest()
+    assert verify(manifest) == []
+    report = (Path(__file__).resolve().parents[1] / 'ScoutSuite/output/data/html/report.html').read_text(encoding='utf-8')
+    for name in ('inc-jquery/jquery.min.js', 'inc-handlebars/handlebars.min.js', 'inc-bootstrap/js/bootstrap.min.js'):
+        assert 'src="' + name + '"' in report
+        assert manifest['files'][name]['package'] in manifest['packages']
+
+
+def test_asset_verification_reports_changed_missing_and_extra_files(tmp_path):
+    from tools.build_report_assets import verify
+    archive = tmp_path / 'assets.zip'
+    with zipfile.ZipFile(archive, 'w') as bundle:
+        bundle.writestr('changed.js', 'tampered')
+        bundle.writestr('extra.js', 'x')
+    manifest = {'files': {'changed.js': {'sha256': '0' * 64}, 'absent.js': {'sha256': '0' * 64}}}
+    assert verify(manifest, archive) == ['missing: absent.js', 'not in manifest: extra.js', 'digest mismatch: changed.js']
+
+
+def test_asset_build_rejects_a_tarball_with_the_wrong_integrity(tmp_path):
+    from tools.build_report_assets import ARCHIVE, build, read_manifest
+    manifest = read_manifest()
+    for name, package in manifest['packages'].items():
+        (tmp_path / '{}-{}.tgz'.format(name, package['version'])).write_bytes(b'not the published package')
+    before = ARCHIVE.read_bytes()
+    with pytest.raises(ValueError, match='Integrity mismatch'):
+        build(manifest, tmp_path)
+    assert ARCHIVE.read_bytes() == before
 
 
 def test_approved_local_assets_extract(tmp_path):

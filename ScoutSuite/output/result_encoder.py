@@ -8,7 +8,7 @@ from sqlitedict import SqliteDict
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY
 from ScoutSuite.core.console import print_exception, print_info
 from ScoutSuite.output.utils import get_filename, prompt_for_overwrite
-from ScoutSuite.output.safe_sqlite import decode_sqlite_value
+from ScoutSuite.output.safe_sqlite import decode_sqlite_value, encode_sqlite_value
 
 
 # Only RESULTS payloads carry a schema version. Exceptions and error files retain
@@ -119,7 +119,7 @@ class SqlLiteEncoder(ScoutResultEncoder):
                     os.makedirs(config_dirname)
                 if os.path.exists(config_filename):
                     os.remove(config_filename)
-                return SqliteDict(config_filename)
+                return SqliteDict(config_filename, encode=encode_sqlite_value, decode=decode_sqlite_value)
             except Exception as e:
                 print_exception(e)
         else:

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "about": "Third-party files in ScoutSuite/output/data/includes.zip. See tools/build_report_assets.py.",
+  "packages": {
+    "bootstrap": {
+      "version": "4.6.2",
+      "license": "MIT",
+      "integrity": "sha512-51Bbp/Uxr9aTuy6ca/8FbFloBUJZLHwnhTcnjIeRn2suQWsWzcuJhGjKDB5eppVte/8oCdOL3VuwxvZDUggwGQ=="
+    },
+    "handlebars": {
+      "version": "4.7.10",
+      "license": "MIT",
+      "integrity": "sha512-P5VJMVM7qgBn6vjXMw8WG9uVI+ncf2pi72j4de4yz5ZULLj2RGqLYaKOYGsgyrViQ0tePOVlN1tDCCXXtFqXKg=="
+    },
+    "jquery": {
+      "version": "3.8.0",
+      "license": "MIT",
+      "integrity": "sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g=="
+    }
+  },
+  "files": {
+    "inc-bootstrap/css/bootstrap-dark.min.css": {
+      "source": "Bootswatch 4.2.1",
+      "sha256": "88615f1078c6e90fad2d1249e7cd97a6ad9bfe16a0146fa927e36df4bc4f794d"
+    },
+    "inc-bootstrap/css/bootstrap-light.min.css": {
+      "source": "Bootswatch 4.2.1",
+      "sha256": "2a9c9d145e671e8139109328faf93322943c03f0db1c39052a63680ec0cb0743"
+    },
+    "inc-bootstrap/css/bootstrap.min.css": {
+      "source": "Bootstrap 4.2.1",
+      "sha256": "6b3bef53dc4a96ec07149d02a60b5fd026332bbce0b4ece79f3c55e3ddb85f5c"
+    },
+    "inc-bootstrap/js/bootstrap.min.js": {
+      "package": "bootstrap",
+      "member": "package/dist/js/bootstrap.min.js",
+      "sha256": "423217abf8775cea2dc30fa1fe3e1c5e24dc359a80f1c37ad29a86094bfe81d1"
+    },
+    "inc-fontawesome/css/all.css": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "3fa5d4565d54968ccd78226b2aca37458d3206ef6978d277d5a0472d5760e13f"
+    },
+    "inc-fontawesome/css/all.min.css": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "481a0574246e281316ffa0e15399bf5388bb81ae550ce0401a0353b6bb2d1e5a"
+    },
+    "inc-fontawesome/js/all.js": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "1c109eb869478cbbd7cd00ad0e11be14674ba99f6879043e6af1b47286890c38"
+    },
+    "inc-fontawesome/js/all.min.js": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "80f7935587fcf36206dc79d2b46332eca6ff6cc40a12ce09fe66efd02336d97e"
+    },
+    "inc-fontawesome/webfonts/fa-brands-400.eot": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "fbe588bb10c5efb4f18033085939a8a24804e60f3eabeb0bedc8d773b2111b19"
+    },
+    "inc-fontawesome/webfonts/fa-brands-400.svg": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "e2b365cd3cffb2fc29d3202ebbffd70168e59c0367b5088007673a6230a6fd11"
+    },
+    "inc-fontawesome/webfonts/fa-brands-400.ttf": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "b52e41923dfdc250e4f7914afab339390b49f6834e158e0294cddf71c8f6248b"
+    },
+    "inc-fontawesome/webfonts/fa-brands-400.woff": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "eb098ff1725c8819ea67b54d857b6574d20ccfbb2cc451c1fab85fb4d968a62d"
+    },
+    "inc-fontawesome/webfonts/fa-brands-400.woff2": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "eed474a49bdbf745c19e463f070e67977c1ab27835603eb749d9e5c249cf81f8"
+    },
+    "inc-fontawesome/webfonts/fa-regular-400.eot": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "c6df1ff9cbe02ea678f5313b35bd7e6e5297277609ca2c32454b618418ce7cea"
+    },
+    "inc-fontawesome/webfonts/fa-regular-400.svg": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "7028d257f101edec1472e873fc3cc6335e843a1bac41179c2af5504163b9aad7"
+    },
+    "inc-fontawesome/webfonts/fa-regular-400.ttf": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "8f7bc93b0c9bcfe653e9ca309126481221a74f15ffe19be6f7cff40a011c769d"
+    },
+    "inc-fontawesome/webfonts/fa-regular-400.woff": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "9f982c59382f0b1a0f9f53ce2024a1504b9b51e4c371d2bfcca4b5090eb021fe"
+    },
+    "inc-fontawesome/webfonts/fa-regular-400.woff2": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "0ecdc6188a4b2ec48e2ebf84a2a6584e78473f1216d7119832b5dc109bec7492"
+    },
+    "inc-fontawesome/webfonts/fa-solid-900.eot": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "80b515c5dde09d7b33f75dc382b4c91b9db20fdb1a9978b671e425c98e42b2cd"
+    },
+    "inc-fontawesome/webfonts/fa-solid-900.svg": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "57a8aa7d3d3ac8029144397b726f92729010d83a6ccb031937d911a1a63e5fba"
+    },
+    "inc-fontawesome/webfonts/fa-solid-900.ttf": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "2e9112db77640346bf93bc6031a2e2ede793324533273de02c61345d39b70d26"
+    },
+    "inc-fontawesome/webfonts/fa-solid-900.woff": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "e14bf8513c6848f983ed24852e9700dec95589b748e26bacd6b2ca7dc9bb2aee"
+    },
+    "inc-fontawesome/webfonts/fa-solid-900.woff2": {
+      "source": "Font Awesome Free (retained from upstream Scout Suite)",
+      "sha256": "f419ad7a4477f36ce73c74a23dce784150ca38fa5075a8e06109709cbb716903"
+    },
+    "inc-handlebars/handlebars.min.js": {
+      "package": "handlebars",
+      "member": "package/dist/handlebars.min.js",
+      "sha256": "e3be13921b1a0a6d7d7c72e4f561cc638e608c2476fd9b1919b72707e6933b62"
+    },
+    "inc-jquery/jquery.min.js": {
+      "package": "jquery",
+      "member": "package/dist/jquery.min.js",
+      "sha256": "42c9beb67d11f78edb63796d0d9bfb074d0fc1a20b47ad72fcb7fb0f3dc6a6fe"
+    }
+  }
+}

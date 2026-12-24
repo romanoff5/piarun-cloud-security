@@ -1,0 +1,19 @@
+{
+  "about": "Accepted advisories for tools/check_advisories.py. Every entry needs a reason and an expiry date.",
+  "exceptions": [
+    {
+      "ecosystem": "PyPI",
+      "package": "azure-identity",
+      "id": "CVE-2024-35255",
+      "reason": "The fix needs azure-identity 1.16.1, which conflicts with the Azure SDK pins deferred under M07. Azure scans only; the AWS/core dependency sets do not install it.",
+      "expires": "2027-03-31"
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "sqlitedict",
+      "id": "CVE-2024-35515",
+      "reason": "No fixed release exists. Reports are written as JSON text and read only through ScoutSuite.output.safe_sqlite, which cannot resolve code from a pickle.",
+      "expires": "2027-03-31"
+    }
+  ]
+}

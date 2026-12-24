@@ -23,7 +23,7 @@
         <ul>
             {{#each used_by}}
                 {{#each resource_type}}
-                    {{> services.ec2.regions.vpcs.security_groups.resource_list service=@../key resources=this resource_type=@key status=this region=../../region vpc=../../vpc group=../../../id}}
+                    {{> services.ec2.regions.vpcs.security_groups.resource_list service=@../key resources=this resource_type=@key status=this region=../../region vpc=../../vpc group=../../id}}
                 {{/each}}
             {{/each}}
         </ul>
