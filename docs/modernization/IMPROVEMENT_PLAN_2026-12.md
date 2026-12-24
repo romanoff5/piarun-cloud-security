@@ -1,10 +1,11 @@
 # Improvement plan (proposed 2026-12-24)
 
-Status: **proposal, nothing here is implemented.** Baseline: `master` at `f3d94e7a`, Offline CI green on that commit.
+Status: **first batch implemented locally on 2026-12-25** (P6-A, step 1 of P6-B, steps 1-2 of P6-C); the rest is a proposal.
+Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `f3d94e7a`, Offline CI green on that commit.
 It continues [ROADMAP.md](ROADMAP.md) (M01-M11) and the P0-P5 batches. The rules in [AGENTS.md](../../AGENTS.md) still
 apply: offline validation, read-only collection, UNKNOWN never becomes PASS, no upstream PRs.
 
-## Where the project stands
+## Where the project stood at the baseline
 
 | Area | Measured state |
 | --- | --- |
@@ -32,7 +33,7 @@ they do not prove that a rule is wrong or that it has no indirect coverage.
 | P6-F | P2 / M | Machine-readable export and scan-to-scan comparison | - |
 | P6-G | P2 / S | Repository, CI and documentation upkeep | - |
 
-### P6-A - Dependencies and report viewer
+### P6-A - Dependencies and report viewer (done 2026-12-25)
 
 **Viewer libraries.** `includes.zip` ships jQuery 3.3.1, Handlebars 3.0.0 and Bootstrap 4.2.1.
 
@@ -41,7 +42,7 @@ they do not prove that a rule is wrong or that it has no indirect coverage.
   CVE-2021-23369, Bootstrap CVE-2019-8331).
 - Impact: script running inside a confidential assessment report. The existing sanitizer and XSS gate reduce this risk;
   no working exploit was demonstrated.
-- Fix: jQuery >= 3.5, Handlebars >= 4.7.7, Bootstrap >= 4.3.1, rebuilt from a manifest with hashes and licenses.
+- Fix: jQuery >= 3.5, Handlebars >= 4.7.10, Bootstrap >= 4.3.1, rebuilt from a manifest with hashes and licenses.
   Handlebars 3 to 4 is a major upgrade that restricts prototype access, so every provider template needs a render check.
 
 **Python pins** (`pip-audit` against all four constraint sets, 2026-12-24):
@@ -55,13 +56,22 @@ they do not prove that a rule is wrong or that it has no indirect coverage.
 
 Also replace `eval()` in `tools/process_raw_response.py:66,72` with `ast.literal_eval`. It runs pasted API output as code.
 
-Done when: an advisory check runs in the online setup step of CI and fails on any new advisory without a dated,
-justified exception; XSS, SQLite and browser gates pass for all three provider templates.
+Also moved to patched versions: pip and wheel. The advisory check is its own workflow, `advisories.yml`, because the
+offline CI jobs must not depend on a live service.
+
+Done when: an advisory check runs in CI and fails on any new advisory without a dated, justified exception; XSS, SQLite and browser gates pass for all three provider templates.
 
 ### P6-B - Trustworthy rules
 
 1. Test the 38 danger-level rules first. Largest risks: public S3/SNS/SQS/SES policies, public AMIs and EBS/RDS
-   snapshots, root account usage and keys, IAM full privileges, CloudTrail disabled.
+   snapshots, root account usage and keys, IAM full privileges, CloudTrail disabled. **Done 2026-12-25**; it exposed seven
+   rules that could not report correctly and a policy format that hid public access. All are fixed.
+   Limits confirmed or read in the rules but not changed, because each changes what a rule means:
+   - `redshift-security-group-whitelists-all` checks `0.0.0.0/0` but not `::/0`.
+   - The cross-account check recognises only the `arn:aws:iam` partition, not GovCloud or China.
+   - `s3-bucket-world-policy-arg` skips every statement that has a `Condition`, even a weak one such as TLS-only. The
+     separate S3 exposure check uses the public-policy status that AWS reports.
+   - `route53-domain-transferlock-not-authorized` decides from the domain suffix only.
 2. Test the remaining 40.
 3. Add evidence policies to the 105 rules without one, starting with those that read optional or often-denied fields.
 4. Write the missing remediation text, danger-level rules first.
@@ -72,6 +82,8 @@ has none; the untested list in `tests/data/rule-fixtures.json` also counts tests
 ### P6-C - Permissions and preflight
 
 Most of the last lab report was DENIED, and the repository contains no versioned scanner policy.
+
+**Steps 1 and 2 done 2026-12-25**: see [docs/aws-policy](../aws-policy/README.md). Not yet tried against a live account.
 
 1. Generate the minimal policy from the API operations the collectors really call. Use upstream commit `2313966b2`
    as a reference, not as the source of truth, because this fork calls many more services.
@@ -108,7 +120,7 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
 
 ### P6-G - Upkeep
 
-- CI runs twice for the same commit when a branch has a PR (19 commits within the last 60 runs). Remove the duplicate.
+- CI runs twice for the same commit when a branch has a PR. This is intentional (see [M02_B_CI.md](M02_B_CI.md)); no change.
 - Split `core/rule_evidence.py` (1,725 lines) by service, with no behaviour change.
 - 58 remote branches are not ancestors of `master`. Check each one for unique work, then delete with owner approval.
 - Bug: the three `scripts/*.ps1` default to `Documents\Security Tools\...`, which does not exist here; the folder is `SecurityTools`.
@@ -123,6 +135,6 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
    report link fix to review.
 3. **Export format.** SARIF suits code-scanning tools; OCSF suits SIEM and Security Hub style pipelines.
 
-## Suggested first batch
+## Suggested next batch
 
-P6-A in full, plus step 1 of P6-B and step 1 of P6-C. They are independent and touch mostly different files.
+Step 3 of P6-C (preflight), then steps 2 and 3 of P6-B. The preflight needs only actions that are already in the policy.
