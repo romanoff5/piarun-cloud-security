@@ -126,7 +126,8 @@ async def run_async(provider: str,
                     strict_completeness: bool = False,
                     cdn_ranges_update: bool = True,
                     external_waf_dns: bool = False,
-                    waf_domains: Optional[List[str]] = None) -> int:
+                    waf_domains: Optional[List[str]] = None,
+                    preflight: bool = False) -> int:
     """Run ScoutSuite as an async coroutine.
     
     This is the explicit awaitable programmatic entry point.
@@ -208,7 +209,8 @@ async def run_async(provider: str,
             strict_completeness=strict_completeness,
             cdn_ranges_update=cdn_ranges_update,
             external_waf_dns=external_waf_dns,
-            waf_domains=waf_domains
+            waf_domains=waf_domains,
+            preflight=preflight
         )
     finally:
         await context.aclose()
@@ -276,7 +278,8 @@ async def _run_sync(provider: str,
                     strict_completeness: bool = False,
                     cdn_ranges_update: bool = True,
                     external_waf_dns: bool = False,
-                    waf_domains: Optional[List[str]] = None) -> int:
+                    waf_domains: Optional[List[str]] = None,
+                    preflight: bool = False) -> int:
     """Internal synchronous entry point that creates and manages its own loop.
     
     This is called by run_from_cli() after parsing arguments.
@@ -349,7 +352,8 @@ async def _run_sync(provider: str,
                 strict_completeness=strict_completeness,
             cdn_ranges_update=cdn_ranges_update,
             external_waf_dns=external_waf_dns,
-            waf_domains=waf_domains
+            waf_domains=waf_domains,
+            preflight=preflight
             )
         except (KeyboardInterrupt, SystemExit):
             print_info('Exiting')
@@ -419,7 +423,8 @@ async def _run_impl(context: RunContext,
                     strict_completeness: bool = False,
                     cdn_ranges_update: bool = True,
                     external_waf_dns: bool = False,
-                    waf_domains: Optional[List[str]] = None) -> int:
+                    waf_domains: Optional[List[str]] = None,
+                    preflight: bool = False) -> int:
     """Core implementation of the ScoutSuite run.
     
     M03: --local from synthetic fixtures triggers zero auth or SDK calls.
@@ -532,6 +537,24 @@ async def _run_impl(context: RunContext,
                              if not (x.startswith('_') or x in ['credentials', 'fetch'])]
         print_info('The available services are: "{}"'.format('", "'.join(available_services)))
         return 0
+
+    # Permission check only: no data collection, no rules and no report.
+    if preflight:
+        if provider != 'aws' or fetch_local:
+            print_exception('The permission preflight needs a live AWS session')
+            return 104
+        from ScoutSuite.providers.aws.preflight import exit_code, format_report, run_preflight
+        print_info('Checking AWS permissions')
+        try:
+            outcome = await run_preflight(
+                cloud_provider.credentials.session, cloud_provider.account_id, cloud_provider.partition,
+                cloud_provider.service_list, [region for region in regions or [] if region not in (excluded_regions or [])])
+        except Exception as e:
+            print_exception(f'Permission preflight failure: {e}')
+            return 104
+        for line in format_report(outcome):
+            print_info(line)
+        return exit_code(outcome)
 
     # RC9: best-effort refresh of CDN/WAF origin ranges for the ALB WAF check;
     # failures only warn and fall back to the bundled catalog.
@@ -838,7 +861,8 @@ def run(provider,
         strict_completeness=False,
         cdn_ranges_update=True,
         external_waf_dns=False,
-        waf_domains=None):
+        waf_domains=None,
+        preflight=False):
     """
     Run a scout job - backward compatible wrapper.
     
@@ -899,6 +923,7 @@ def _extract_run_args(args: dict) -> dict:
         'services': args.get('services'),
         'skipped_services': args.get('skipped_services'),
         'list_services': args.get('list_services'),
+        'preflight': args.get('preflight', False),
         'result_format': args.get('result_format'),
         'database_name': args.get('database_name'),
         'host_ip': args.get('host_ip'),

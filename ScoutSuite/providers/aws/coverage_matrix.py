@@ -7,6 +7,8 @@ these issues to all Region rows of their service, rather than inventing scope.
 """
 from collections import defaultdict
 
+from ScoutSuite.providers.aws.policy_actions import actions_for
+
 SCOPE_ALIASES = {
     'lambda': 'awslambda',
     'macie2': 'macie',
@@ -125,6 +127,8 @@ def build_aws_coverage_matrix(service_list, services, context,
         'success': 0, 'absent': 0, 'denied': 0, 'failed': 0,
         'unsupported': 0, 'operations': {}
     })
+    # IAM actions by the SDK's own service name, before aliases merge services.
+    denied_actions = defaultdict(set)
     for (service, region), counts in telemetry['api'].items():
         row = api[(_canonical(service), region)]
         for outcome in ('success', 'absent', 'denied', 'failed', 'unsupported'):
@@ -135,6 +139,9 @@ def build_aws_coverage_matrix(service_list, services, context,
                             'failed': 0, 'unsupported': 0})
             for outcome in entry:
                 entry[outcome] += statuses.get(outcome, 0)
+            if statuses.get('denied'):
+                denied_actions[(_canonical(service), region)].update(
+                    actions_for(service, operation) or [f'{service}:{operation} (unmapped SDK operation)'])
 
     evidence = defaultdict(lambda: {'checked': 0, 'unknown': 0, 'not_applicable': 0})
     for (service, region), counts in telemetry['evidence'].items():
@@ -188,6 +195,10 @@ def build_aws_coverage_matrix(service_list, services, context,
             collector_gaps = [] if skipped else _collector_gaps(region_data)
             observed = outcomes['success'] + outcomes['absent']
             errors = outcomes['denied'] + outcomes['failed'] + outcomes['unsupported']
+            denied = denied_actions.get((service, region), set())
+            if not denied and any(issue.get('status') == 'denied' for issue in matching):
+                # The call was made in another Region (global endpoint or Region discovery).
+                denied = {action for (name, _), actions in denied_actions.items() if name == service for action in actions}
             unscoped = any(issue.get('region') is None for issue in matching)
             if skipped:
                 state = 'SKIPPED'
@@ -221,6 +232,7 @@ def build_aws_coverage_matrix(service_list, services, context,
                     'success', 'absent', 'denied', 'failed', 'unsupported')},
                 'api_operations': {k: outcomes['operations'][k]
                                    for k in sorted(outcomes['operations'])},
+                'denied_actions': [] if skipped else sorted(denied),
                 'collection_issues': matching,
                 'collector_gaps': collector_gaps,
                 'issues_without_region': unscoped,

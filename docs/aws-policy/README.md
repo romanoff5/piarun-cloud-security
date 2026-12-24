@@ -14,9 +14,23 @@ There are two files because one customer managed policy is limited to 6,144 char
 The policy was built from source and AWS's published action reference. It has not been tried against a live account, so
 a service can still require an additional action. Such a denial appears in the report as an incomplete assessment, not as a pass.
 
+## Checking a role before a scan
+
+```
+python scout.py aws --preflight --regions eu-central-1
+```
+
+It sends one small read for each operation in the policy that needs no existing resource, prints the denied IAM actions
+and exits without scanning. Without `--regions` it checks the session's default Region.
+
+- Exit code 0: every check was answered and none was denied. 201: something was denied or got no clear answer.
+- About half of the operations need an existing resource, such as a bucket name. They are counted as not checked, so a
+  clean preflight does not prove that a scan will be complete.
+- After a scan, **Execution Details** lists the denied actions per service and Region.
+
 ## Changing a collector
 
-`tests/test_aws_minimal_policy.py` fails when a collector gains a call that `tools/aws_policy_actions.json` does not list.
+`tests/test_aws_minimal_policy.py` fails when a collector gains a call that `ScoutSuite/providers/aws/policy_actions.json` does not list.
 Add the operation with the IAM action and access level from the
 [Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html),
 then run `python tools/aws_minimal_policy.py --write`.

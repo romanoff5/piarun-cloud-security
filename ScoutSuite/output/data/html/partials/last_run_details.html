@@ -72,6 +72,12 @@
                                         {{/if}}
                                     </td>
                                 </tr>
+                                {{#if denied_actions}}
+                                <tr><td colspan="12">
+                                    Denied IAM actions for {{service}} / {{region}}:
+                                    {{#each denied_actions}}<samp>{{this}}</samp> {{/each}}
+                                </td></tr>
+                                {{/if}}
                                 {{#each collector_gaps}}
                                 <tr><td colspan="12">
                                     Explicit regional collector gap:

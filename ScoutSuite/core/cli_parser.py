@@ -95,6 +95,12 @@ class ScoutSuiteArgumentParser:
                                            default=[],
                                            nargs='+',
                                            help='Config file(s) that contain your known IP ranges')
+        aws_additional_parser.add_argument('--preflight',
+                                           dest='preflight',
+                                           default=False,
+                                           action='store_true',
+                                           help='Check which read permissions the credentials lack, then exit '
+                                                'without scanning. Honors --services, --skip and --regions.')
         aws_additional_parser.add_argument('--no-cdn-range-update',
                                            dest='cdn_ranges_update',
                                            default=True,
@@ -480,6 +486,8 @@ class ScoutSuiteArgumentParser:
             if v.get('aws_access_keys') and not (v.get('aws_access_key_id') or v.get('aws_secret_access_key')):
                 self.parser.error('When running with --access-keys, you must provide an Access Key ID '
                                   'and Secret Access Key.')
+            if v.get('preflight') and v.get('fetch_local'):
+                self.parser.error('--preflight checks live permissions and cannot be used with --local.')
         # Azure
         elif v.get('provider') == 'azure':
             if v.get('tenant_id') and not (v.get('service_principal') or v.get('user_account_browser') or v.get('user_account')):

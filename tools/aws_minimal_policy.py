@@ -2,7 +2,7 @@
 """Keep the least-privilege AWS policy in step with the SDK calls the collectors make.
 
 The AWS provider source is parsed (never imported or run) and every SDK operation it names
-is looked up in ``aws_policy_actions.json``, which records the IAM actions and access level
+is looked up in ``policy_actions.json``, which records the IAM actions and access level
 of each operation. ``--check`` (the default) fails when a call has no entry, an entry has no
 call, or the published policy is stale; ``--write`` regenerates the policy files.
 
@@ -21,7 +21,7 @@ from botocore import xform_name
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVIDER = ROOT / 'ScoutSuite/providers/aws'
-ACTIONS = Path(__file__).with_name('aws_policy_actions.json')
+ACTIONS = PROVIDER / 'policy_actions.json'
 POLICY_DIR = ROOT / 'docs/aws-policy'
 POLICY_NAME = 'scoutsuite-read-only-{}.json'
 # IAM limit for one customer managed policy, counted without whitespace.
@@ -34,8 +34,8 @@ FILE_SERVICES = {
     'facade/secretsmanager.py': ('secretsmanager',),
     'facade/wafv2_associations.py': ('cloudfront', 'wafv2'),
 }
-# Shared plumbing that receives the service and operation from its callers.
-PLUMBING = {'facade/utils.py'}
+# Generic callers: utils.py gets the operation from the collectors, preflight.py from the catalogue itself.
+PLUMBING = {'facade/utils.py', 'preflight.py'}
 # Operations whose method name is assembled at run time.
 DYNAMIC = {
     'facade/iam.py': tuple('iam:' + name for name in (

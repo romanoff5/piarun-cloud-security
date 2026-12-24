@@ -44,6 +44,10 @@ is not `OBSERVED_COMPLETE`. Even on `OBSERVED_COMPLETE`,
 - `api.denied`, `failed`, and `unsupported` retain distinct outcomes.
 - `api_operations` records only SDK operation names and numeric counters:
   no arguments, credentials, resource IDs, or response bodies are serialized.
+- `denied_actions` names the IAM actions behind denied calls, taken from the published
+  [policy catalogue](aws-policy/README.md). When the denied call was made in another
+  Region, the service's denied actions are listed. An organization policy can cause a
+  denial even when the role grants the action.
 - `skipped_checks` counts enabled rules belonging to unselected services.
 - `collector_gaps` represents explicit collection/inventory partial status
   fields from the regional resource tree.
