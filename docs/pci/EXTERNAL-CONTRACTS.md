@@ -29,6 +29,7 @@ types.
 | `service_list`, `services` | Assessed services; for each service its inventory, `findings` and `filters` |
 | `last_run` | `time`, `version`, `ruleset_name`, `ruleset_about`, `run_parameters`, and `summary` for each service |
 | `collection_status` | `status` is `success` or `partial`; `complete`; `issues` lists every gap with `scope`, `status`, `reason_code` and, if known, `region` |
+| `services_from_earlier_run` | Only after `--update`: time of collection of every service that was taken over from the earlier report |
 | `metadata` | Display data for the viewer |
 
 `result_format` is always `json`, also in SQLite files. Do not use it to recognise the format.
@@ -75,6 +76,8 @@ Example: `"s3-bucket-no-versioning": {"level": "warning", "items": ["s3.buckets.
 | 130 | Interrupted |
 | 200 | Finished; errors were logged |
 | 201 | With `--strict-completeness`: finished, but evidence is incomplete |
+
+`--local` works for AWS. For other providers it ends with 102 and changes nothing (observed 2026-12-25).
 
 109 is checked before 200 and 201, because without a report there is no result to describe.
 

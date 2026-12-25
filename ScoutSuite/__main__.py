@@ -18,7 +18,9 @@ from typing import Any, Optional, Dict, List
 from ScoutSuite import ERRORS_LIST
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
+from ScoutSuite.core.earlier_run import restore_coverage, take_over_services
 from ScoutSuite.core.exceptions import RuleExceptions
+from ScoutSuite.core.logged_errors import record_logged_errors
 from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.core.run_context import RunContext
@@ -568,10 +570,12 @@ async def _run_impl(context: RunContext,
             context.cdn_catalog = disabled_catalog()
 
     # Complete run, including pulling data from provider
+    earlier_rows = []  # Coverage of services that --update takes over
     if not fetch_local:
         try:
             print_info('Gathering data from APIs')
             await cloud_provider.fetch(regions=regions, excluded_regions=excluded_regions)
+            record_logged_errors(cloud_provider, context)
         except KeyboardInterrupt:
             print_info('Cancelled by user')
             context.cancel_all_tasks()
@@ -583,12 +587,7 @@ async def _run_impl(context: RunContext,
         if update:
             try:
                 print_info('Updating existing data')
-                last_run_dict = report.encoder.load_from_file('RESULTS')
-                previous_services = [prev_service for prev_service in last_run_dict['service_list'] 
-                                    if prev_service not in cloud_provider.service_list]
-                for service in previous_services:
-                    cloud_provider.service_list.append(service)
-                    cloud_provider.services[service] = last_run_dict['services'][service]
+                earlier_rows = take_over_services(cloud_provider, context, report.encoder.load_from_file('RESULTS'))
             except Exception as e:
                 print_exception('Failure while updating report: {}'.format(e))
     else:
@@ -741,6 +740,7 @@ async def _run_impl(context: RunContext,
             requested_regions=regions, excluded_regions=excluded_regions,
             skipped_services=skipped_services,
             enabled_rule_counts=enabled_rule_counts)
+        restore_coverage(matrix, earlier_rows)
         cloud_provider.collection_status['coverage_matrix'] = matrix
         if not matrix['complete']:
             cloud_provider.collection_status['complete'] = False
