@@ -24,5 +24,8 @@ The files of the first four projects carry their copyright notices. The CSS and 
 Awesome were already without one in Scout Suite, so it is given here: Font Awesome Free 5.6.3 by @fontawesome, https://fontawesome.com, copyright Fonticons, Inc., license:
 https://fontawesome.com/license/free (icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT). The files are used without changes to the icons.
 
+The Piarun mark and favicon belong to the owner of this project. The other line icons of the report were drawn for it
+([details](docs/design/DESIGN_SYSTEM.md)).
+
 Rules that name CIS controls contain only control numbers, not the
 text of the CIS Benchmarks.

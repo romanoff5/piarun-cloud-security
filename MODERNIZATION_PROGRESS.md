@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Design of the HTML report (2026-12-25)
+
+- Before: Scout Suite's layout with a top menu. After: the design language of Piarun Security Report, with a sidebar, dashboard cards, status
+  words and one token file for both themes. Specification, parity matrix and limits: [DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md).
+- Presentation only. No collector, rule, permission, result format, link or export changed. All providers use the shared templates.
+- The same synthetic AWS scan was rendered before and after: 80 views, filters and exports have the same content, and the stored results are equal.
+- Checks on Windows with Python 3.14: the report, sanitizer and provider-preservation tests, the browser, template and SQLite viewer gates. One
+  symlink test and two parameters of a JSON limit test fail on this computer, and fail the same way without this change. The full CI has not run.
+- Rollback: revert the commits of the branch `feat/design-unification`. Old reports keep the files that they were created with.
+
 ## Independent repository (2026-12-25)
 
 - Before: a fork of `nccgroup/ScoutSuite` with the default branch `master`. After: a standalone repository with the default branch `main` and
