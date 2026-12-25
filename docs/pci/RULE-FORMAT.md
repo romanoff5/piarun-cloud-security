@@ -127,7 +127,8 @@ Ranges as in [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632) and [RFC 4291](h
 
 ### Policies and accounts
 
-A value is a statement of an [IAM policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) or its principal.
+A value is a statement of an [IAM policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) or its principal: a text, a list, or an object
+whose `AWS` holds one or several.
 
 | Operator | Met if |
 |---|---|

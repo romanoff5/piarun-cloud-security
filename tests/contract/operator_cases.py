@@ -130,7 +130,9 @@ _POLICIES = {
         (MISSING, UNKNOWN)],
     ('containAtLeastOneAction', ('iam:PassRole', 's3:GetObject')): [
         (_actions(Action='s3:*'), MET), (_actions(Action='ec2:RunInstances'), NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN)],
-    ('isCrossAccount', ACCOUNT): [(OTHER_ROOT, MET), (ELSEWHERE, MET), ([ROOT, OTHER_ROOT], MET), ('*', MET),
+    ('isCrossAccount', ACCOUNT): [({'AWS': OTHER_ROOT}, MET), ({'AWS': ROOT}, NOT_MET), ({'AWS': ACCOUNT}, NOT_MET),
+                                  ({'AWS': [ROOT, OTHER_ROOT]}, Other(MET, UNKNOWN, LOOSE)),
+                                  (OTHER_ROOT, MET), (ELSEWHERE, MET), ([ROOT, OTHER_ROOT], MET), ('*', MET),
                                   (ROOT, NOT_MET),
                                   ([ACCOUNT], NOT_MET), ([], NOT_MET), (7, UNKNOWN), (MISSING, UNKNOWN)],
     ('isSameAccount', ACCOUNT): [(ROOT, MET), ([OTHER_ROOT, ROOT], MET), (OTHER_ROOT, NOT_MET), ([], NOT_MET),

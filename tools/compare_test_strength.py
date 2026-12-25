@@ -145,6 +145,8 @@ def report(rows):
     lost = [row for row in rows if row in old - new]
     for fault, test, _ in lost:
         print(f'LOST {fault}, noticed by {test}')
+    for fault, *_ in (row for row in rows if row not in old | new):
+        print(f'UNNOTICED {fault}')
     return len(lost)
 
 
