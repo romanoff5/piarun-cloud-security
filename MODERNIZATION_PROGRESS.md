@@ -11,8 +11,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - D-19 was larger than recorded: predefined AWS policies, the usual case, were never flagged, and a policy name was read in one Region only.
 - **Visible to users:** more findings of level "danger" in AWS reports, without a change in the account. Rule IDs, permissions and flags are unchanged. Results have the new fields
   `load_balancers` and `reference_policy_name`.
-- Checks: failing on the former code, passing now: 16 of 31 tests and 4 contract cases. All 166 flagged findings of the synthetic accounts were opened in a browser. No size limit is broken or worse. The result of the
-  offline CI is in the Git history of `main`.
+- Checks: failing on the former code, passing now: 16 of 31 tests and 4 contract cases. All 166 flagged findings of the synthetic accounts were opened in a browser. No size limit is broken or worse. The
+  [offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51823825660) passed for `26aaab980`: 3,544 tests in each of four jobs.
 - Rollback: revert the commit. 15 [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) stay open.
 
 ## PCI-02 and PCI-02A: safety net and repaired defects (2026-12-25)
