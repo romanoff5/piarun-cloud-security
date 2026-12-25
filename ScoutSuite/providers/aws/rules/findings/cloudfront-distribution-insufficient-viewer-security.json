@@ -1,6 +1,7 @@
 {
     "description": "Content Distribution with Insufficient Viewer Security Policy",
     "rationale": "Distributing content between AWS CloudFront distributions and their custom origins without the use of a valid certificate, can potentially expose sensitive data.",
+    "remediation": "Add your own domain name as an alternate name, attach an ACM certificate issued in us-east-1, and choose the TLSv1.2_2021 security policy or newer. The default *.cloudfront.net certificate always permits TLS 1.0.",
     "references": [
         "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-viewercertificate.html"
     ],

@@ -1,6 +1,7 @@
 {
     "description": "Global Service Logging Duplicated",
     "rationale": "Global service logging is enabled in multiple Trails. While this does not jeopardize the security of the environment, duplicated entries in logs increase the difficulty to investigate potential incidents.",
+    "remediation": "Keep one multi-Region trail for management events and turn off IncludeGlobalServiceEvents on the other trails. Check first that no team or tool reads the duplicates.",
     "references": [
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events"
     ],

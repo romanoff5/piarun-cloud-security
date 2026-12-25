@@ -1,6 +1,7 @@
 {
     "description": "RDS Instance Publicly Accessible",
     "rationale": "Instances should not be publicly accessible as this risks exposing sensitive data.",
+    "remediation": "Set the instance to not publicly accessible and place it in private subnets. Limit its security group to the application security groups. Give administrators access through Session Manager port forwarding, a VPN or a bastion host.",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html#USER_VPC.Hiding"
     ],

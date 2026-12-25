@@ -1,6 +1,7 @@
 {
     "description": "Content Distribution with Clear-Text Origin TLS Policy",
     "rationale": "Distributing content between AWS CloudFront distributions and their custom origins over clear-text HTTP, without using AWS encryption solutions, can potentially expose sensitive data.",
+    "remediation": "Install a certificate on the origin, then set the origin protocol policy to \"HTTPS only\" and the minimum origin TLS version to TLSv1.2. An S3 website endpoint supports HTTP only: use the bucket REST endpoint with origin access control instead.",
     "references": [
         "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html"
     ],

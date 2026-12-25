@@ -1,6 +1,7 @@
 {
     "description": "Group with No Users",
     "rationale": "Groups with no users should be reviewed and deleted if not necessary.",
+    "remediation": "Detach the policies and delete the group if nobody needs it. Check infrastructure code and onboarding procedures first, because some groups are kept empty on purpose.",
     "references": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-groups-for-permissions"
     ],

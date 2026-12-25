@@ -1,6 +1,7 @@
 {
     "description": "Security Group Allows All IP Addresses",
     "rationale": "The security group allows access to RDS instances from any source address, which creates a wider attack surface for resources assigned to it. Source address restrictions should be implemented",
+    "remediation": "Replace 0.0.0.0/0 with the application addresses. DB security groups belong to the retired EC2-Classic platform: move the instance to a VPC and control access with VPC security groups.",
     "dashboard_name": "Security Groups",
     "display_path": "rds.regions.id.security_groups.id",
     "path": "rds.regions.id.security_groups.id.IPRanges.id.CIDRIP",

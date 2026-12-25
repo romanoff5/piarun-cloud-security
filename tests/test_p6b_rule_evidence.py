@@ -71,6 +71,12 @@ def test_every_enabled_rule_has_an_evidence_policy():
     assert [name for name in ENABLED if not DEFINITIONS[name].get('evidence_policy')] == []
 
 
+def test_every_enabled_rule_explains_itself():
+    """A finding without a rationale or remediation leaves the reader without a next step."""
+    for key in ('description', 'rationale', 'remediation'):
+        assert [name for name in ENABLED if not str(DEFINITIONS[name].get(key) or '').strip()] == [], key
+
+
 def test_every_declaration_is_well_formed_and_has_a_case():
     assert set(DECLARED) - set(CASES) == SEPARATE
     for name in DECLARED:

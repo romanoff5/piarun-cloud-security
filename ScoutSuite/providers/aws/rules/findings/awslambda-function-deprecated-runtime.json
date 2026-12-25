@@ -1,6 +1,7 @@
 {
     "description": "AWS Lambda ZIP Function Uses Deprecated Managed Runtime",
     "rationale": "A managed Lambda runtime on or beyond its AWS deprecation date is deprecated. The dated catalog is evaluated against UTC scan date; unknown runtimes are incomplete, container images are not assessed, and upcoming deprecations are not yet deprecated.",
+    "remediation": "Move the function to a supported runtime: test it on the new version, publish, shift traffic with an alias and keep the old version for rollback. Include layers in the test. Track the AWS runtime deprecation schedule for the remaining functions.",
     "references": [
         "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
     ],

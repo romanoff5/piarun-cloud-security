@@ -1,6 +1,7 @@
 {
     "description": "Instance Storage Not Encrypted",
     "rationale": "Data-at-rest should be encrypted.",
+    "remediation": "An unencrypted instance cannot be encrypted in place. Take a snapshot, copy it with a KMS key, restore a new instance from the encrypted copy, and switch the application over in a maintenance window. Delete the old instance and its unencrypted snapshots after verification.",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
     ],

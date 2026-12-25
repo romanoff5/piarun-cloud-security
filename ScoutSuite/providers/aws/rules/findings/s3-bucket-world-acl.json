@@ -1,6 +1,7 @@
 {
     "description": "_ARG_2_",
     "rationale": "An S3 bucket has been found that was accessible for _ARG_0_. If sensitive information is stored in this bucket, it could be at risk of being accessed by potential attackers.",
+    "remediation": "Turn on S3 Block Public Access for the bucket and, where possible, the account. Set Object Ownership to \"Bucket owner enforced\" to disable ACLs, after moving any ACL that is still needed to the bucket policy. Serve intentionally public content through CloudFront with origin access control.",
     "dashboard_name": "Bucket ACLs",
     "display_path": "s3.buckets.id",
     "path": "s3.buckets.id.grantees.id",

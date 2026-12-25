@@ -1,6 +1,7 @@
 {
     "description": "User Activity Logging Disabled",
     "rationale": "Audit logging is not enabled by default in Amazon Redshift. A lack of user activity logging could impede the ability to investigate issues involving misuse, malicious access or performance.<br><br><b>Note</b> that this rule will only flag non-default parameter groups, as default parameter groups cannot be modified. It is recommended to use custom groups and configure them according to security best practice.",
+    "remediation": "Set enable_user_activity_logging to true in a custom parameter group, associate it with the cluster and reboot the cluster. Also enable audit logging to S3 or CloudWatch Logs: the parameter has no effect without it. User activity logs contain query text, so restrict access to them.",
     "references": [
         "https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html"
     ],

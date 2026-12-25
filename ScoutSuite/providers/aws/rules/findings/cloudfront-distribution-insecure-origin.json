@@ -1,6 +1,7 @@
 {
     "description": "Content Distribution with Insecure Origin TLS Policy",
     "rationale": "Distributing content between AWS CloudFront distributions and their custom origins over HTTPS using older SSL/TLS protocols can potentially expose sensitive data.",
+    "remediation": "Allow only TLS 1.2 or later: choose the TLSv1.2_2021 viewer security policy or newer, and TLSv1.2 as the minimum for custom origins. Check access logs for clients that still use older protocols.",
     "references": [
         "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html"
     ],

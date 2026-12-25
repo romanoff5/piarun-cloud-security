@@ -1,6 +1,7 @@
 {
     "description": "Unused Network ACLs",
     "rationale": "Maintaining unused resources increases risks of misconfigurations and increases the difficulty of audits.",
+    "remediation": "Delete the network ACL if no subnet will use it. Check infrastructure code first, or it will be created again.",
     "dashboard_name": "Network ACLs",
     "path": "vpc.regions.id.vpcs.id.network_acls.id",
     "conditions": [

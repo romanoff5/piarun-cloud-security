@@ -1,6 +1,7 @@
 {
     "description": "Alarm without Action",
     "rationale": "Each alarm should have at least one action",
+    "remediation": "Add an action, such as an SNS topic with a confirmed subscription, to each alarm that someone must react to. Delete alarms that are no longer needed. Alarms used only by a composite alarm or for scaling can be recorded as exceptions.",
     "references": [
         "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
     ],

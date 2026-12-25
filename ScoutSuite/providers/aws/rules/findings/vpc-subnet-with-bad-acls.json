@@ -1,6 +1,7 @@
 {
     "description": "Subnet with \"Allow All\" _ARG_0_ NACLs",
     "rationale": "Network ACLs associated with subnets and VPCs should not allow all _ARG_0_ traffic.",
+    "remediation": "Replace the allow-all entry with entries for the traffic the subnets need, and remember that network ACLs are stateless: return traffic on ephemeral ports needs its own entry. Test before applying to production. If security groups are the intended control, record that decision as an exception.",
     "dashboard_name": "Subnets",
     "path": "vpc.regions.id.vpcs.id.subnets.id",
     "conditions": [

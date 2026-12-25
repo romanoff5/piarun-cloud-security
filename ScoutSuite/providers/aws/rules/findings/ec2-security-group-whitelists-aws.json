@@ -1,6 +1,7 @@
 {
     "description": "Security Group Whitelists AWS CIDRs",
     "rationale": "The AWS IP ranges contain addresses which can be assigned to EC2 instances in any AWS account, as well as services which can be used to interact with any AWS account. Consequently, allowing these ranges potentially exposes your AWS account to external interactions.",
+    "remediation": "Remove the AWS-owned ranges: they include addresses that any AWS customer can use. Allow a security group, a VPC endpoint, an AWS-managed prefix list for the specific service, or your own Elastic IP addresses instead.",
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",

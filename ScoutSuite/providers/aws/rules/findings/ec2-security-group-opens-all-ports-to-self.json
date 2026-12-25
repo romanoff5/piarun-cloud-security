@@ -1,6 +1,7 @@
 {
     "description": "Unrestricted Network Traffic within Security Group",
     "rationale": "This configuration goes against organizational policies.",
+    "remediation": "Allow only the ports that members of the group use to talk to each other. Use VPC flow logs to find them. Give tiers with different roles separate security groups.",
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id",

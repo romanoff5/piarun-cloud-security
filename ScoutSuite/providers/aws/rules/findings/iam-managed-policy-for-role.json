@@ -1,6 +1,7 @@
 {
     "description": "Managed Policy Allows \"_ARG_0_:_ARG_1_\" For All Resources",
     "rationale": "Using \"*\" for the resource field might grant permissions to more resources than necessary, potentially introducing privilege escalation scenarios.",
+    "remediation": "Replace the \"*\" resource with the ARNs the identity needs, starting with sts:AssumeRole and iam:PassRole. For iam:PassRole, also add an iam:PassedToService condition. IAM last-accessed data and Access Analyzer policy generation show what is in use.",
     "references": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
     ],

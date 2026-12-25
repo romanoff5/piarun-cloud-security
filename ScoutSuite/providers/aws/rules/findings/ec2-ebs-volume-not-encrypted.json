@@ -1,6 +1,7 @@
 {
     "description": "EBS Volume Not Encrypted",
     "rationale": "Enabling encryption of EBS volumes ensures that data is encrypted both at-rest and in-transit (between an instance and its attached EBS storage).",
+    "remediation": "Turn on EBS encryption by default in every Region in use, so that new volumes and snapshots are encrypted. An existing one cannot be encrypted in place: create a snapshot, copy it with encryption enabled, create a volume from the copy and swap it with the original while the instance is stopped.",
     "references": [
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html"
     ],

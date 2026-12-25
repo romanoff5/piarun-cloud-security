@@ -1,6 +1,7 @@
 {
     "description": "DKIM Not Verified",
     "rationale": "Amazon SES has not verified the DKIM DNS records (tokens) published in the domain name's DNS.",
+    "remediation": "Compare the three CNAME records shown by SES with the published DNS records and correct missing or altered ones; some DNS providers append the domain name a second time. SES stops looking after 72 hours, so restart verification if needed. Remove identities that are no longer used.",
     "references": [
         "https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-email-authentication-dkim.html"
     ],

@@ -1,6 +1,7 @@
 {
     "description": "Publicly Accessible AMI",
     "rationale": "AMIs should never intentionally be made public. If they need to be shared this can be done with specific AWS accounts.",
+    "remediation": "Make the image private and share it only with named accounts or your organization. Turn on \"Block public access for AMIs\" in every Region. If the image may have contained credentials or data, treat them as exposed: rotate the credentials and review its snapshots.",
     "references": [
         "https://aws.amazon.com/security/security-bulletins/reminder-about-safely-sharing-and-using-public-amis/"
     ],

@@ -1,6 +1,7 @@
 {
     "description": "Single AZ RDS Instance",
     "rationale": "In case of failure, with a single-AZ deployment configuration, should an availability zone specific database failure occur, Amazon RDS can not automatically fail over to the standby availability zone.",
+    "remediation": "Convert production instances to a Multi-AZ deployment. Do it in a quiet period, because the conversion can raise latency. Record an exception for development or other instances whose recovery objectives allow restoring from backup.",
     "references": [
         "https://aws.amazon.com/rds/features/multi-az/"
     ],

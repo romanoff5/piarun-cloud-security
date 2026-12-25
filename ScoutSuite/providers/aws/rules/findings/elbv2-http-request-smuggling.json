@@ -1,6 +1,7 @@
 {
     "description": "Drop Invalid Header Fields Disabled",
     "rationale": "Dropping invalid header fields should be enabled in order to mitigate the risk of request smuggling attacks.",
+    "remediation": "Set the load balancer attribute routing.http.drop_invalid_header_fields.enabled to true. Before that, check whether any client or application relies on header names outside letters, digits and hyphens, because those headers will be dropped.",
     "references": [
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_LoadBalancerAttribute.html",
         "https://medium.com/@emilefugulin/http-desync-attacks-with-python-and-aws-1ba07d2c860f",

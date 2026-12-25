@@ -1,6 +1,7 @@
 {
     "description": "EC2 Instance Allows IMDSv1 (IMDSv2 Not Required)",
     "rationale": "When metadata endpoint is enabled with HttpTokens=optional, IMDSv1 requests remain possible. Disabled metadata endpoints are not applicable. Missing or pending MetadataOptions are unknown, not compliant.",
+    "remediation": "Set HttpTokens to \"required\" on the instance. First check the CloudWatch metric MetadataNoToken for software that still uses IMDSv1 and update it. Set IMDSv2 as the account default in every Region, and in launch templates and AMIs.",
     "references": [
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html"
     ],

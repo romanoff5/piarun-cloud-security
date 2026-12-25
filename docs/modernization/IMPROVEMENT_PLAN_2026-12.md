@@ -82,7 +82,7 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
    - `ec2-unused-security-group` flags every group, and `iam-ec2-role-without-instances` every EC2 role, if the matching
      network interface or instance listing failed.
 3. Add evidence policies to the 105 rules without one. **Done 2026-12-25**; see [RULE_EVIDENCE.md](RULE_EVIDENCE.md).
-4. Write the missing remediation text, danger-level rules first.
+4. Write the missing remediation text. **Done 2026-12-25** for all 82 enabled rules without one; a gate keeps it complete.
 
 Done when: every enabled rule has vulnerable, secure, absent and collection-error cases; a gate fails if a new enabled rule
 has none; the untested list in `tests/data/rule-fixtures.json` also counts tests outside the fixture harness.
@@ -100,7 +100,9 @@ Most of the last lab report was DENIED, and the repository contains no versioned
 
 Done when: the policy contains no write or secret-value actions and the report names the missing action for DENIED rows.
 
-### P6-D - Attack paths to data
+### P6-D - Attack paths to data (done 2026-12-25)
+
+See [P6D_DATA_PATHS.md](P6D_DATA_PATHS.md). `kms:Decrypt` alone is reported as supporting access, not as a target.
 
 P5-D only targets admin-like roles. The documented CloudGoat `AmazonS3FullAccess` case is a known false negative.
 

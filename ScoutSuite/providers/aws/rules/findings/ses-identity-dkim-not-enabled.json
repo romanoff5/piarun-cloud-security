@@ -1,6 +1,7 @@
 {
     "description": "DKIM Not Enabled",
     "rationale": "DKIM signing is not enabled for emails sent from the identity.",
+    "remediation": "Enable Easy DKIM with a 2048-bit key for the domain and publish the three CNAME records in DNS. Add SPF and a DMARC policy so that receivers reject forged mail.",
     "references": [
         "https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-email-authentication-dkim.html"
     ],

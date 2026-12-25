@@ -1,6 +1,7 @@
 {
     "description": "Bucket without MFA Delete",
     "rationale": "Enable MFA delete to help protect objects from accidental or unauthorized deletion. It should be noted that MFA Delete can only be configured on buckets that have versioning enabled.",
+    "remediation": "MFA Delete can be enabled only by the root user through the CLI or API, and lifecycle rules cannot be used on such a bucket. Consider S3 Object Lock or a restrictive bucket policy instead, and record an exception if you choose one of them.",
     "references": [
         "https://docs.aws.amazon.com/AmazonS3/latest/dev/security-best-practices.html"
     ],

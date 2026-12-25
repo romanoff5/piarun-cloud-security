@@ -1,6 +1,7 @@
 {
     "description": "Domain Transfer Not Locked",
     "rationale": "A domain lock prevents someone from transferring your domain to another registrar without your permission.",
+    "remediation": "Enable the transfer lock for the domain in Route 53. Restrict the route53domains:DisableDomainTransferLock and RetrieveDomainAuthCode permissions to the domain administrators.",
     "references": [
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-lock.html"
     ],

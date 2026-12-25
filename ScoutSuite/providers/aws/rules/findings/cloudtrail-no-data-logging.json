@@ -1,6 +1,7 @@
 {
     "description": "Data Events Logging Not Configured",
     "rationale": "CloudTrail Data Logging is not configured, which means that S3 access and Lambda invocations are not logged. <br><br>Note: S3 bucket logging can be used in place of CloudTrail data events for S3. If that is the case, logs for Lambda invocations may still be missing.",
+    "remediation": "Add data event selectors to a trail for the S3 buckets and Lambda functions that hold or process sensitive data. Data events are charged per event, so estimate the volume and use advanced event selectors to narrow them.",
     "references": [
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
     ],

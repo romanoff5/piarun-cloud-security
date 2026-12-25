@@ -1,6 +1,7 @@
 {
     "description": "Short Backup Retention Period",
     "rationale": "The backup retention period is a period of time between 0 and 35 days for which you can perform a point-in-time restore. Setting the backup retention period to 0 disables automated backups.<br><br>It is recommended that the retention period is set to at least 30 days. Having a short retention period will impact how far back in time the database can be restored to, and may affect integrity and availability of data.",
+    "remediation": "Raise the backup retention period to what your recovery and compliance requirements state, up to 35 days. Use AWS Backup for longer retention. Record an exception for instances that need less.",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
         "https://aws.amazon.com/rds/details/backup/",

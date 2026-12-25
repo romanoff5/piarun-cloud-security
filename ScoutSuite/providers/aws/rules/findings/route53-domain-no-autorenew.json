@@ -1,6 +1,7 @@
 {
     "description": "Automatic Renewal Not Set for Domain",
     "rationale": "Enable automatic renewal to remove the risk of losing control over your domain names.",
+    "remediation": "Turn on automatic renewal for the domain and check that the payment method and registrant contact are valid. If the domain is no longer needed, record that decision and remove DNS records that depend on it before it expires.",
     "references": [
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-enable-disable-auto-renewal.html"
     ],

@@ -1,6 +1,7 @@
 {
     "description": "ALB Listener TLS Policy Allows Deprecated Protocols",
     "rationale": "A listener TLS policy permitting TLS 1.0 or TLS 1.1 falls below the TLS 1.2 minimum in this versioned protocol profile. Known TLS 1.2/1.3-only policies do not trigger this control; unknown policies or missing TLS evidence are incomplete rather than presumed secure. Cipher-suite strength, FIPS and PQ suitability are outside this protocol-floor check.",
+    "remediation": "Assign a TLS 1.2 and 1.3 policy such as ELBSecurityPolicy-TLS13-1-2-2021-06 to the listener. Check the ssl_protocol field in the access logs for clients that still use TLS 1.0 or 1.1.",
     "references": [
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
     ],

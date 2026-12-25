@@ -1,6 +1,7 @@
 {
     "description": "ACM Certificate with Transparency Logging Set to Disabled",
     "rationale": "Disabling Transparency Logging may result in browsers not trusting your certificate. As of April 30 2018, Google Chrome no longer trusts public SSL/TLS certificates that are not recorded in a certificate transparency log. Transparency Logging should be enabled as a best practice.",
+    "remediation": "Enable certificate transparency logging with \"aws acm update-certificate-options\". If the host name must stay private, use a certificate from a private CA instead of a public one.",
     "references": [
         "https://aws.amazon.com/blogs/security/how-to-get-ready-for-certificate-transparency/"
     ],

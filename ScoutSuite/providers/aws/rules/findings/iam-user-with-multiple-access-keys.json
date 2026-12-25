@@ -1,6 +1,7 @@
 {
     "description": "User with Multiple API Keys",
     "rationale": "The user was configured to have more than one active API keys associated with the account. Redundant or unused API keys should be removed.",
+    "remediation": "Find the key in use with its last-used date, deactivate the other one, wait to confirm that nothing breaks, then delete it. Two active keys are needed only during a rotation. Prefer IAM roles or IAM Identity Center to long-lived keys.",
     "references": [
         "https://docs.aws.amazon.com/general/latest/gr/aws-access-keys-best-practices.html"
     ],

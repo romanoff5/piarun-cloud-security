@@ -1,6 +1,7 @@
 {
     "description": "Managed Policy Not Attached to Any Entity",
     "rationale": "Customer Managed policies should be reviewed and deleted if not necessary.",
+    "remediation": "Delete the policy if it is not needed. Check first that it is not used as a permissions boundary and that infrastructure code does not attach it on demand.",
     "references": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies"
     ],

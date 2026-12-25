@@ -1,6 +1,7 @@
 {
     "description": "Domain Transfer Lock Not Supported by TLD",
     "rationale": "A domain lock prevents someone from transferring your domain to another registrar without your permission. Your domain's TLD does not support this feature.",
+    "remediation": "This top-level domain has no transfer lock, so protect the domain in other ways: restrict route53domains permissions, require MFA for the administrators, keep the registrant contact current and alert on domain changes in CloudTrail. Ask the registry about its own lock service for critical domains. Record an exception once done.",
     "references": [
         "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html"
     ],

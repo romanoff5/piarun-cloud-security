@@ -1,6 +1,7 @@
 {
     "description": "Version Upgrade Disabled",
     "rationale": "Version upgrade is necessary to ensure major version upgrades will be applied automatically to the cluster within the maintenance window.",
+    "remediation": "Set AllowVersionUpgrade to true and choose a suitable maintenance window. To test releases first, use the trailing maintenance track on production and the current track on a test cluster.",
     "references": [
         "https://docs.aws.amazon.com/redshift/latest/APIReference/API_ModifyCluster.html"
     ],

@@ -1,6 +1,7 @@
 {
     "description": "EBS Snapshot Not Encrypted",
     "rationale": "Data-at-rest should be encrypted.",
+    "remediation": "Turn on EBS encryption by default in every Region in use, so that new volumes and snapshots are encrypted. An existing one cannot be encrypted in place: copy the snapshot with encryption enabled, check that the copy can be restored, then delete the unencrypted snapshot.",
     "references": [
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html"
     ],

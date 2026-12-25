@@ -1,6 +1,7 @@
 {
     "description": "Cluster Database Encryption Disabled",
     "rationale": "Data-at-rest should be encrypted.",
+    "remediation": "Enable encryption on the cluster with a KMS key. Redshift migrates the data in the background, and the cluster can be read-only for part of that time, so plan a window. Existing unencrypted snapshots stay unencrypted: delete them when they are no longer needed.",
     "references": [
         "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html"
     ],

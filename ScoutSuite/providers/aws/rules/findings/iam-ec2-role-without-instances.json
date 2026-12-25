@@ -1,6 +1,7 @@
 {
     "description": "Unused Role for EC2 Service",
     "rationale": "An EC2 role is defined which is unused and may not be required. This being the case, its existence in the configuration increases the risk that it may be inappropriately assigned. The unused role should be reviewed and removed if no longer required.",
+    "remediation": "Check the last-used date of the role and whether an Auto Scaling group, launch template or stopped workload needs it. If not, remove it from its instance profile and delete it. This scan sees only the instances in the Regions it covered.",
     "references": [
         "https://aws.amazon.com/about-aws/whats-new/2019/11/identify-unused-iam-roles-easily-and-remove-them-confidently-by-using-the-last-used-timestamp/"
     ],

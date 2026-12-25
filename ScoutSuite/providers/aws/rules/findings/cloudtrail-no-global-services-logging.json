@@ -1,6 +1,7 @@
 {
     "description": "Global Service Logging Disabled",
     "rationale": "API activity for global services such as IAM and STS is not logged. Investigation of incidents will be incomplete due to the lack of information.",
+    "remediation": "Use a multi-Region trail, which always records global service events, or enable IncludeGlobalServiceEvents on one single-Region trail with \"aws cloudtrail update-trail --name TRAIL --include-global-service-events\". Confirm that IAM and STS events arrive in the log bucket.",
     "references": [
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events"
     ],

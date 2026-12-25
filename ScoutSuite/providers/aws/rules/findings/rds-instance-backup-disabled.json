@@ -1,6 +1,7 @@
 {
     "description": "Instance Backups Disabled",
     "rationale": "The backup retention period is a period of time between 0 and 35 days for which you can perform a point-in-time restore. Setting the backup retention period to 0 disables automated backups. Backups should be enabled to enable disaster recovery.",
+    "remediation": "Set the backup retention period to at least 7 days, or to the period your recovery objectives require. Changing it from 0 can cause a brief outage, so apply it in a maintenance window. Test a point-in-time restore afterwards.",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
         "https://aws.amazon.com/rds/details/backup/",
