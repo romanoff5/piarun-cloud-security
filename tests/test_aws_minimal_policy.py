@@ -27,19 +27,27 @@ def test_policy_files_fit_the_iam_limit_and_grant_only_catalogued_reads():
     for name, text in policy.expected_files(CATALOGUE).items():
         document = json.loads(text)
         assert len(json.dumps(document, separators=(',', ':'))) <= policy.POLICY_LIMIT, name
-        statement, = document['Statement']
-        assert statement['Effect'] == 'Allow'
-        assert not granted & set(statement['Action'])
-        granted |= set(statement['Action'])
+        for statement in document['Statement']:
+            assert statement['Effect'] == 'Allow'
+            assert not granted & set(statement['Action'])
+            granted |= set(statement['Action'])
+            scoped = [action for action in statement['Action'] if action in policy.SCOPED_RESOURCES]
+            assert (statement['Resource'] == '*') is (not scoped)
+            assert not scoped or statement == {**statement, 'Action': scoped, 'Resource': policy.SCOPED_RESOURCES[scoped[0]]}
     levels = {action: level for entry in CATALOGUE['operations'].values() for action, level in entry.items()}
     assert granted == set(levels)
     assert set(levels.values()) <= {'List', 'Read'}
     assert not granted & policy.SECRET_ACTIONS
 
 
+def test_api_gateway_grant_cannot_read_api_keys():
+    paths = [arn.split('::/')[1] for arn in policy.SCOPED_RESOURCES['apigateway:GET']]
+    assert paths and not [path for path in paths if path.endswith('/*') or 'key' in path or 'certificate' in path or path == '*']
+
+
 def test_no_catalogued_action_names_a_change():
     """Independent of the recorded levels: only one reviewed action is not named like a read."""
-    reads = ('Get', 'List', 'Describe', 'BatchGet', 'Lookup', 'Validate')
+    reads = ('GET', 'Get', 'List', 'Describe', 'BatchGet', 'Lookup', 'Validate')
     others = {action for entry in CATALOGUE['operations'].values() for action in entry
               if not action.split(':')[1].startswith(reads)}
     assert others == set(CATALOGUE['reviewed']) == {'iam:GenerateCredentialReport'}

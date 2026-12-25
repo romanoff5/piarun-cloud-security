@@ -1,0 +1,52 @@
+<!-- API Gateway API with its stages and routes -->
+<script id="services.apigateway.regions.id.apis.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Information</h4>
+  <div class="list-group-item-text">ARN: <samp>{{arn}}</samp></div>
+  <div class="list-group-item-text">Region: {{region}}</div>
+  <div class="list-group-item-text">Protocol: {{protocol}}</div>
+  <div class="list-group-item-text">Description: {{description}}</div>
+  <div class="list-group-item-text">Created: {{created}}</div>
+  <div class="list-group-item-text">Endpoint types:{{#each endpoint_types}} <samp>{{this}}</samp>{{/each}}</div>
+  <div class="list-group-item-text">VPC endpoints:{{#each vpc_endpoint_ids}} <samp>{{this}}</samp>{{/each}}</div>
+  <div class="list-group-item-text">Default execute-api endpoint: {{convert_bool_to_enabled default_endpoint_enabled}}</div>
+  <div class="list-group-item-text">Authorization: <samp>{{authorization_status}}</samp></div>
+  <div class="list-group-item-text">Resource policy: <samp>{{policy_status}}</samp></div>
+  <div class="list-group-item-text">Route list: <samp>{{routes_status}}</samp>; stage list: <samp>{{stages_status}}</samp></div>
+  {{#each warnings}}<div class="list-group-item-text">AWS warning: {{this}}</div>{{/each}}
+  {{#each tags}}<div class="list-group-item-text">Tag {{@key}}: <samp>{{this}}</samp></div>{{/each}}
+</div>
+{{#if open_routes}}
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Routes without authorization</h4>
+  <ul>{{#each open_routes}}<li><samp>{{this}}</samp></li>{{/each}}</ul>
+</div>
+{{/if}}
+{{#each stages}}
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Stage {{name}}</h4>
+  <ul>
+    <li>ARN: <samp>{{arn}}</samp></li>
+    <li>Logging: <samp>{{logging_status}}</samp>; access log: <samp>{{access_log_destination}}</samp></li>
+    <li>Execution log levels:{{#each execution_log_levels}} {{@key}}: <samp>{{this}}</samp>{{/each}}</li>
+    <li>Data tracing: <samp>{{data_trace_status}}</samp>{{#each data_trace_methods}} <samp>{{this}}</samp>{{/each}}</li>
+    <li>Web ACL: <samp>{{waf_status}}</samp> <samp>{{web_acl_arn}}</samp></li>
+    <li>Response cache: <samp>{{cache_status}}</samp>{{#each unencrypted_cache_methods}} <samp>{{this}}</samp>{{/each}}</li>
+    <li>Throttling:{{#each throttling}} {{@key}}: {{rate}} per second, burst {{burst}};{{/each}}</li>
+    <li>Client certificate: <samp>{{client_certificate_id}}</samp></li>
+    <li>Stage variables (names only):{{#each variable_names}} <samp>{{this}}</samp>{{/each}}</li>
+  </ul>
+</div>
+{{/each}}
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Routes</h4>
+  <ul>{{#each routes}}<li><samp>{{route}}</samp>: {{authorization}} <samp>{{authorizer_id}}</samp>{{#if api_key_required}} API key{{/if}}</li>{{/each}}</ul>
+</div>
+{{#if policy.Statement}}<div class="list-group-item">{{> accordion_policy name='Resource policy' document=policy policy_path=(concat 'apigateway.regions' region 'apis' id 'policy')}}</div>{{/if}}
+</script>
+<script>Handlebars.registerPartial("services.apigateway.regions.id.apis", $("#services\\.apigateway\\.regions\\.id\\.apis\\.partial").html());</script>
+<script id="single_apigateway_api-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.apigateway.regions.id.apis'}}
+</script>
+<script>var single_apigateway_api_template = Handlebars.compile($("#single_apigateway_api-template").html());</script>

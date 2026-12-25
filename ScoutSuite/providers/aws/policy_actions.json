@@ -4,6 +4,7 @@
     "iam:GenerateCredentialReport": "Read access level. It refreshes the account credential report and changes no resource; root MFA and key-age rules need the report."
   },
   "not_called": {
+    "apigatewayv2:GetDomainNames": "facade/apigateway.py calls get_domain_names on the v1 client, which lists the same domain names",
     "ec2:DescribeTags": "facade/elbv2.py calls describe_tags on the ELBv2 client; the EC2 client there only reads prefix lists",
     "s3:GetObjectAcl": "S3Facade._get_and_set_s3_acls supports it, but no caller passes key_name",
     "s3control:GetBucketPolicy": "S3 on Outposts operation; the collectors call the S3 operation of the same name",
@@ -17,6 +18,13 @@
     "account:ListRegions": {"account:ListRegions": "List"},
     "acm:DescribeCertificate": {"acm:DescribeCertificate": "Read"},
     "acm:ListCertificates": {"acm:ListCertificates": "List"},
+    "apigateway:GetDomainNames": {"apigateway:GET": "Read"},
+    "apigateway:GetResources": {"apigateway:GET": "Read"},
+    "apigateway:GetRestApis": {"apigateway:GET": "Read"},
+    "apigateway:GetStages": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetApis": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetRoutes": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetStages": {"apigateway:GET": "Read"},
     "athena:GetWorkGroup": {"athena:GetWorkGroup": "Read"},
     "athena:ListWorkGroups": {"athena:ListWorkGroups": "List"},
     "backup:DescribeBackupVault": {"backup:DescribeBackupVault": "Read"},

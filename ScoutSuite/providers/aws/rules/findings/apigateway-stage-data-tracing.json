@@ -1,0 +1,29 @@
+{
+    "description": "API Gateway Stage Logs Full Requests and Responses",
+    "rationale": "Data tracing is on for at least one method of the stage. It writes complete request and response data to CloudWatch Logs, which can include tokens and personal data. AWS advises against it for production APIs.",
+    "remediation": "Turn data tracing off, and use access logs with selected fields instead.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html"
+    ],
+    "dashboard_name": "Stages",
+    "display_path": "apigateway.regions.id.apis.id",
+    "path": "apigateway.regions.id.apis.id.stages.id",
+    "conditions": [
+        "and",
+        [
+            "data_trace_status",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.apis.id.stages.id",
+        "fields": {
+            "data_trace_status": [
+                "enabled",
+                "disabled"
+            ]
+        }
+    }
+}

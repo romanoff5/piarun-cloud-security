@@ -1,0 +1,29 @@
+{
+    "description": "API Gateway Stage Without Logging",
+    "rationale": "The stage writes neither access logs nor execution logs, so calls to the API cannot be investigated.",
+    "remediation": "Turn on access logging for the stage, with a format that records the caller, the route and the status.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html"
+    ],
+    "dashboard_name": "Stages",
+    "display_path": "apigateway.regions.id.apis.id",
+    "path": "apigateway.regions.id.apis.id.stages.id",
+    "conditions": [
+        "and",
+        [
+            "logging_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.apis.id.stages.id",
+        "fields": {
+            "logging_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

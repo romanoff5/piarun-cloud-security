@@ -1,0 +1,31 @@
+{
+    "description": "API Gateway Routes Callable Without Authorization",
+    "rationale": "At least one route of this deployed, publicly reachable API has authorization type NONE, and no resource policy limits the callers. An API key alone counts as no authorization, because AWS intends keys for metering. For a WebSocket API the $connect route decides. CORS preflight (OPTIONS) methods are ignored. The backend may still authenticate callers; that is not visible here.",
+    "remediation": "Add an IAM, JWT, Cognito or Lambda authorizer to the listed routes, or confirm that they are meant to be public.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html"
+    ],
+    "dashboard_name": "APIs",
+    "path": "apigateway.regions.id.apis.id",
+    "conditions": [
+        "and",
+        [
+            "authorization_status",
+            "equal",
+            "open"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.apis.id",
+        "fields": {
+            "authorization_status": [
+                "open",
+                "protected",
+                "private",
+                "policy_restricted",
+                "not_deployed"
+            ]
+        }
+    }
+}

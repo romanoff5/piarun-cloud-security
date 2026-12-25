@@ -1,0 +1,35 @@
+{
+    "description": "API Gateway REST Stage Without AWS WAF",
+    "rationale": "No web ACL is associated with this stage of a REST API that is not private. HTTP and WebSocket APIs accept no web ACL and are not assessed. Another WAF or CDN in front of the API is not visible here.",
+    "remediation": "Associate a regional web ACL with the stage if the API is reachable from the internet and no other WAF protects it.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+    ],
+    "dashboard_name": "Stages",
+    "display_path": "apigateway.regions.id.apis.id",
+    "path": "apigateway.regions.id.apis.id.stages.id",
+    "conditions": [
+        "and",
+        [
+            "waf_status",
+            "equal",
+            "none"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.apis.id.stages.id",
+        "fields": {
+            "waf_status": [
+                "none",
+                "associated",
+                "private"
+            ]
+        },
+        "applies": {
+            "protocol": [
+                "REST"
+            ]
+        }
+    }
+}

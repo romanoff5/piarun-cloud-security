@@ -196,20 +196,25 @@
         "rds:DescribeDBClusters",
         "rds:DescribeDBInstances",
         "rds:DescribeDBParameterGroups",
-        "rds:DescribeDBParameters",
-        "rds:DescribeDBProxies",
-        "rds:DescribeDBProxyTargets",
-        "rds:DescribeDBSecurityGroups",
-        "rds:DescribeDBSnapshotAttributes",
-        "rds:DescribeDBSnapshots",
-        "rds:DescribeDBSubnetGroups",
-        "rds:DescribeEventSubscriptions",
-        "rds:ListTagsForResource",
-        "redshift:DescribeClusterParameterGroups",
-        "redshift:DescribeClusterParameters",
-        "redshift:DescribeClusterSecurityGroups"
+        "rds:DescribeDBParameters"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "ScoutSuiteApigatewayGet",
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:GET"
+      ],
+      "Resource": [
+        "arn:aws:apigateway:*::/apis",
+        "arn:aws:apigateway:*::/apis/*/routes",
+        "arn:aws:apigateway:*::/apis/*/stages",
+        "arn:aws:apigateway:*::/domainnames",
+        "arn:aws:apigateway:*::/restapis",
+        "arn:aws:apigateway:*::/restapis/*/resources",
+        "arn:aws:apigateway:*::/restapis/*/stages"
+      ]
     }
   ]
 }

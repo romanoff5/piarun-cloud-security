@@ -45,6 +45,7 @@ from ScoutSuite.providers.aws.facade.ses import SESFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade
 from ScoutSuite.providers.aws.facade.sqs import SQSFacade
 from ScoutSuite.providers.aws.facade.secretsmanager import SecretsManagerFacade
+from ScoutSuite.providers.aws.facade.apigateway import APIGatewayFacade
 from ScoutSuite.providers.aws.utils import get_aws_account_id, get_partition_name
 from ScoutSuite.providers.utils import run_concurrently
 
@@ -192,6 +193,7 @@ class AWSFacade(AWSBaseFacade):
         self.sns = SNSFacade(self.session)
         self.sqs = SQSFacade(self.session)
         self.secretsmanager = SecretsManagerFacade(self.session)
+        self.apigateway = APIGatewayFacade(self.session)
         self.emr = EMRFacade(self.session)
         self.guardduty = GuardDutyPublicFacade(self.session)
         self.ecr = ECRPublicFacade(self.session, self.owner_id)

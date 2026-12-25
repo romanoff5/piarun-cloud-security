@@ -113,11 +113,10 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
 
 ### P6-E - Coverage
 
-- CIS 7.1.0: work through the 13 partial and 8 unimplemented controls. Start with remote-admin exposure over IPv4 and IPv6
-  (6.2-6.4), VPC flow logs and S3 object logging (4.7-4.9), and all-region Access Analyzer coverage.
-- Close quality-gate gap A-39: `iam-no-support-role` exists but is disabled in the default ruleset.
-- Services with no public collector, in suggested order: API Gateway, Cognito, OpenSearch, DocumentDB, Step Functions,
-  EventBridge, Kinesis/MSK, SageMaker. Cognito and DocumentDB currently exist only as optional private imports.
+- **Done 2026-12-25:** evidence for ten more CIS controls and gap A-39 ([P6E_CIS_EVIDENCE.md](P6E_CIS_EVIDENCE.md)), and API
+  Gateway ([P6E_API_GATEWAY.md](P6E_API_GATEWAY.md)).
+- Services with no public collector, in suggested order: OpenSearch, Step Functions, EventBridge, Kinesis/MSK, SageMaker, Cognito,
+  DocumentDB. The last two currently exist only as optional private imports.
 - Each service is one slice: permissions, pagination, normalization, rules, template, tests, documentation.
 
 ### P6-F - Using the results (done 2026-12-25)
@@ -149,5 +148,5 @@ The SARIF output was not validated against the official JSON schema.
 
 ## Suggested next batch
 
-P6-D (attack paths that end at sensitive data). Its prerequisite, tested IAM rules, is met. Step 4 of P6-B (missing remediation
-text) is small and can go with it. Before that, try the AWS policy and `--preflight` on an account the owner approves.
+P6-B, P6-D, P6-F, the CIS part of P6-E and API Gateway are done. Next: OpenSearch, then the other services of P6-E, one slice
+each. The rest of P6-G (splitting `rule_evidence.py`, archiving the progress file, old branches) can be done at any time.

@@ -2247,6 +2247,42 @@
                 "enabled": true,
                 "level": "warning"
             }
+        ],
+        "apigateway-api-without-authorization.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "apigateway-stage-without-logging.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "apigateway-stage-without-waf.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "apigateway-stage-cache-unencrypted.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "apigateway-stage-data-tracing.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "apigateway-domain-weak-tls.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
         ]
     }
 }

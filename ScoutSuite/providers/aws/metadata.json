@@ -275,6 +275,18 @@
           "path": "services.cloudfront.distributions"
         }
       }
+    },
+    "apigateway": {
+      "resources": {
+        "apis": {
+          "cols": 2,
+          "path": "services.apigateway.regions.id.apis"
+        },
+        "domains": {
+          "cols": 2,
+          "path": "services.apigateway.regions.id.domains"
+        }
+      }
     }
   },
   "compute": {

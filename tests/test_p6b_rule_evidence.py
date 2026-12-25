@@ -26,13 +26,13 @@ from ScoutSuite.providers.aws.resources.config.base import Config
 from ScoutSuite.providers.aws.resources.iam.credentialreports import CredentialReports
 from tests import test_p6b_danger_rules as danger, test_p6b_warning_rules as warning
 from tests.test_p6b_danger_rules import DEFAULT, REGION, ROOT, aws_call, evaluate, flagged, in_vpc, regional
-from tests import test_p6e_cis_evidence as cis
+from tests import test_p6e_api_gateway as api_gateway, test_p6e_cis_evidence as cis
 
 FINDINGS = ROOT / 'ScoutSuite/providers/aws/rules/findings'
 ENABLED = sorted(name[:-5] for name, entries in DEFAULT.items() if any(entry['enabled'] for entry in entries))
 DEFINITIONS = {name: json.loads((FINDINGS / (name + '.json')).read_text(encoding='utf-8')) for name in ENABLED}
 DECLARED = [name for name in ENABLED if DEFINITIONS[name].get('evidence_policy') == OBSERVED_FIELDS_POLICY]
-CASES = {**danger.CASES, **warning.CASES, **cis.CASES}
+CASES = {**danger.CASES, **warning.CASES, **cis.CASES, **api_gateway.CASES}
 # Not flagged by the rule, but because a value could not be read: (rule, position among its secure cases).
 UNREADABLE = {('iam-user-with-multiple-access-keys', 3), ('iam-user-with-password-and-key', 2),
               ('rds-instance-single-az', 1), ('vpc-subnet-with-bad-acls', 1)}

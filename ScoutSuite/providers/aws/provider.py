@@ -22,6 +22,7 @@ class AWSProvider(BaseProvider):
 
     COLLECTION_SCOPE_ALIASES = {
         'lambda': 'awslambda',
+        'apigatewayv2': 'apigateway',
         'macie2': 'macie',
         'network-firewall': 'networkfirewall',
         'bedrock-agent': 'bedrock',

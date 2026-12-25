@@ -1,0 +1,28 @@
+{
+    "description": "API Gateway Custom Domain Accepts TLS 1.0",
+    "rationale": "The security policy of this custom domain name is TLS_1_0, so clients can connect with outdated TLS versions and cipher suites.",
+    "remediation": "Select a security policy with TLS 1.2 or later, after checking that no client depends on an older version.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-custom-domain-tls-version.html"
+    ],
+    "dashboard_name": "Domain names",
+    "path": "apigateway.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "tls_status",
+            "equal",
+            "weak"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.domains.id",
+        "fields": {
+            "tls_status": [
+                "weak",
+                "strong"
+            ]
+        }
+    }
+}

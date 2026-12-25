@@ -8,7 +8,9 @@ There are two files because one customer managed policy is limited to 6,144 char
   key-age rules need the report.
 - `ec2:DescribeInstanceAttribute` returns instance user data, which can contain secrets that someone placed there. The
   scanner masks detected values, but treat the role and its reports as confidential.
-- `Resource` is `*` because most list actions do not support resource-level permissions.
+- `Resource` is `*` because most list actions do not support resource-level permissions. The exception is API Gateway, which
+  has one read action, `apigateway:GET`, for everything. It is limited to APIs, stages, routes and domain names, so the role
+  cannot read API key values. The ARNs name the `aws` partition; change it for GovCloud or China.
 - Not covered: the optional private modules (Cognito, DocumentDB and others) and organization policies that deny access.
 
 The policy was built from source and AWS's published action reference. It has not been tried against a live account, so

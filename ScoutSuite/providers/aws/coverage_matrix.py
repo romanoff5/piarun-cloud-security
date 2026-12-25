@@ -11,6 +11,7 @@ from ScoutSuite.providers.aws.policy_actions import actions_for
 
 SCOPE_ALIASES = {
     'lambda': 'awslambda',
+    'apigatewayv2': 'apigateway',
     'macie2': 'macie',
     'network-firewall': 'networkfirewall',
     'bedrock-agent': 'bedrock',

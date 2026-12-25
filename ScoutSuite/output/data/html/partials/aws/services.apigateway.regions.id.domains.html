@@ -1,0 +1,20 @@
+<!-- API Gateway custom domain name -->
+<script id="services.apigateway.regions.id.domains.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Status: {{status}}</li>
+  <li>Endpoint types:{{#each endpoint_types}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Security policy: <samp>{{security_policy}}</samp> ({{tls_status}})</li>
+  <li>Mutual TLS truststore: <samp>{{mutual_tls_truststore}}</samp></li>
+  <li>Certificates:{{#each certificate_arns}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Target: <samp>{{target}}</samp></li>
+  {{#each tags}}<li>Tag {{@key}}: <samp>{{this}}</samp></li>{{/each}}
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.apigateway.regions.id.domains", $("#services\\.apigateway\\.regions\\.id\\.domains\\.partial").html());</script>
+<script id="single_apigateway_domain-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.apigateway.regions.id.domains'}}
+</script>
+<script>var single_apigateway_domain_template = Handlebars.compile($("#single_apigateway_domain-template").html());</script>

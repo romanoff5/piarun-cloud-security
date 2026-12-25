@@ -53,6 +53,11 @@ SECRET_ACTIONS = {
     'dynamodb:Scan', 'logs:GetLogEvents', 'logs:FilterLogEvents', 'sts:AssumeRole', 'redshift:GetClusterCredentials',
     'athena:GetQueryResults', 'ecr:GetAuthorizationToken', 'acm:ExportCertificate',
 }
+# API Gateway has one read action for everything, API key values included. Only these paths are granted.
+SCOPED_RESOURCES = {
+    'apigateway:GET': ['arn:aws:apigateway:*::/' + path for path in (
+        'apis', 'apis/*/routes', 'apis/*/stages', 'domainnames', 'restapis', 'restapis/*/resources', 'restapis/*/stages')],
+}
 
 
 @functools.lru_cache(maxsize=None)
@@ -173,8 +178,11 @@ def build_policies(catalogue):
 
 
 def _document(actions, number):
-    return {'Version': '2012-10-17', 'Statement': [{
-        'Sid': f'ScoutSuiteReadOnly{number}', 'Effect': 'Allow', 'Action': actions, 'Resource': '*'}]}
+    general = [action for action in actions if action not in SCOPED_RESOURCES]
+    return {'Version': '2012-10-17', 'Statement': [
+        {'Sid': f'ScoutSuiteReadOnly{number}', 'Effect': 'Allow', 'Action': general, 'Resource': '*'},
+        *[{'Sid': 'ScoutSuite' + ''.join(part.title() for part in action.split(':')), 'Effect': 'Allow',
+           'Action': [action], 'Resource': SCOPED_RESOURCES[action]} for action in actions if action in SCOPED_RESOURCES]]}
 
 
 def _compact(document):

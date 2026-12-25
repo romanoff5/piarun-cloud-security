@@ -1,0 +1,35 @@
+{
+    "description": "API Gateway Stage Caches Responses Without Encryption",
+    "rationale": "The stage caches the responses of at least one method without encrypting them. Cached responses can contain personal or authentication data.",
+    "remediation": "Turn on \"Encrypt cache data\" for every method setting that has caching enabled.",
+    "references": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+    ],
+    "dashboard_name": "Stages",
+    "display_path": "apigateway.regions.id.apis.id",
+    "path": "apigateway.regions.id.apis.id.stages.id",
+    "conditions": [
+        "and",
+        [
+            "cache_status",
+            "equal",
+            "unencrypted"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "apigateway.regions.id.apis.id.stages.id",
+        "fields": {
+            "cache_status": [
+                "unencrypted",
+                "encrypted",
+                "disabled"
+            ]
+        },
+        "applies": {
+            "protocol": [
+                "REST"
+            ]
+        }
+    }
+}

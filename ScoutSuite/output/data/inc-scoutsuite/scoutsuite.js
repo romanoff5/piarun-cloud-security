@@ -1265,6 +1265,7 @@ function makeTitle(title) {
         'cloudformation': 'CloudFormation',
         'cloudfront': 'CloudFront',
         'awslambda': 'Lambda',
+        'apigateway': 'API Gateway',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',
