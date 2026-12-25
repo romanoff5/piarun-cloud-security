@@ -1,0 +1,28 @@
+{
+    "description": "DocumentDB Cluster Without Deletion Protection",
+    "rationale": "A single request can delete the cluster by mistake or on purpose.",
+    "remediation": "Turn on deletion protection for the cluster.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-delete.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "docdb.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "deletion_protection",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.clusters.id",
+        "fields": {
+            "deletion_protection": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

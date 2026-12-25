@@ -1,0 +1,29 @@
+{
+    "description": "Public DocumentDB Snapshot",
+    "rationale": "Every AWS account can restore the snapshot and read all of its data.",
+    "remediation": "Remove \"all\" from the accounts that may restore the snapshot. Assume that the data was copied while it was public: rotate credentials stored in it and assess the exposure.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/backup_restore-share_cluster_snapshots.html"
+    ],
+    "dashboard_name": "Snapshots",
+    "path": "docdb.regions.id.snapshots.id",
+    "conditions": [
+        "and",
+        [
+            "sharing",
+            "equal",
+            "public"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.snapshots.id",
+        "fields": {
+            "sharing": [
+                "public",
+                "shared",
+                "private"
+            ]
+        }
+    }
+}

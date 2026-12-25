@@ -1,0 +1,17 @@
+<!-- DocumentDB cluster snapshot -->
+<script id="services.docdb.regions.id.snapshots.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Cluster: <samp>{{cluster_id}}</samp>; type: {{type}}; status: {{status}}; created: {{created}}</li>
+  <li>Engine version: {{engine_version}}; VPC: <samp>{{vpc_id}}</samp></li>
+  <li>Encryption at rest: <samp>{{encryption_status}}</samp>; key: <samp>{{kms_key_id}}</samp></li>
+  <li>Sharing: <samp>{{sharing}}</samp>; may be restored by:{{#each shared_with}} <samp>{{this}}</samp>{{/each}}</li>
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.docdb.regions.id.snapshots", $("#services\\.docdb\\.regions\\.id\\.snapshots\\.partial").html());</script>
+<script id="single_docdb_snapshot-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.docdb.regions.id.snapshots'}}
+</script>
+<script>var single_docdb_snapshot_template = Handlebars.compile($("#single_docdb_snapshot-template").html());</script>

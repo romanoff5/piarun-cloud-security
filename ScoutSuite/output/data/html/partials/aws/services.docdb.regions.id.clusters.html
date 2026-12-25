@@ -1,0 +1,26 @@
+<!-- DocumentDB cluster -->
+<script id="services.docdb.regions.id.clusters.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Status: {{status}}; engine version: {{engine_version}}; created: {{created}}</li>
+  <li>Endpoint: <samp>{{endpoint}}</samp> port {{port}}</li>
+  <li>Instances:{{#each instances}} <samp>{{id}}</samp>{{#if writer}} (writer){{/if}}, parameters {{parameter_group_status}};{{/each}}</li>
+  <li>Subnet group: <samp>{{subnet_group}}</samp>; security groups:{{#each security_group_ids}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Encryption at rest: <samp>{{encryption_status}}</samp>; key: <samp>{{kms_key_id}}</samp></li>
+  <li>Parameter group: <samp>{{parameter_group}}</samp></li>
+  <li>TLS: <samp>{{tls_status}}</samp>; parameter: <samp>{{tls_setting}}</samp></li>
+  <li>Audit logs in CloudWatch: <samp>{{audit_log_status}}</samp>; parameter: <samp>{{audit_logs_setting}}</samp>; exported logs:{{#each log_exports}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Deletion protection: <samp>{{deletion_protection}}</samp></li>
+  <li>Automatic backups: {{backup_retention_days}} days</li>
+  <li>Main user: <samp>{{master_username}}</samp>; managed secret: <samp>{{master_secret_arn}}</samp></li>
+  <li>Roles:{{#each role_arns}} <samp>{{this}}</samp>{{/each}}</li>
+  {{#each tags}}<li>Tag {{@key}}: <samp>{{this}}</samp></li>{{/each}}
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.docdb.regions.id.clusters", $("#services\\.docdb\\.regions\\.id\\.clusters\\.partial").html());</script>
+<script id="single_docdb_cluster-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.docdb.regions.id.clusters'}}
+</script>
+<script>var single_docdb_cluster_template = Handlebars.compile($("#single_docdb_cluster-template").html());</script>

@@ -115,8 +115,8 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
 
 - **Done 2026-12-25:** evidence for ten more CIS controls and gap A-39 ([P6E_CIS_EVIDENCE.md](P6E_CIS_EVIDENCE.md)), API Gateway
   ([P6E_API_GATEWAY.md](P6E_API_GATEWAY.md)), OpenSearch ([P6E_OPENSEARCH.md](P6E_OPENSEARCH.md)), and Step Functions,
-  EventBridge, Kinesis, MSK and SageMaker ([P6E_MORE_SERVICES.md](P6E_MORE_SERVICES.md)).
-- Services with no public collector: Cognito and DocumentDB. They currently exist only as optional private imports.
+  EventBridge, Kinesis, MSK and SageMaker ([P6E_MORE_SERVICES.md](P6E_MORE_SERVICES.md)), and Cognito and DocumentDB
+  ([P6E_COGNITO_DOCUMENTDB.md](P6E_COGNITO_DOCUMENTDB.md)). No service depends on a private module any more.
 - Each service is one slice: permissions, pagination, normalization, rules, template, tests, documentation.
 
 ### P6-F - Using the results (done 2026-12-25)
@@ -148,5 +148,5 @@ The SARIF output was not validated against the official JSON schema.
 
 ## Suggested next batch
 
-P6-B, P6-D, P6-F, the CIS part of P6-E and seven new services are done. Next: a read-only scan of a real test account to check
-the new collectors, then Cognito and DocumentDB. The rest of P6-G (splitting `rule_evidence.py`, archiving the progress file, old branches) can be done at any time.
+P6-B, P6-D, P6-F, the CIS part of P6-E and nine new services are done. Next: a read-only scan of a real test account to check
+the new collectors. It needs an account that the owner names. Splitting `rule_evidence.py` (P6-G) can be done at any time.

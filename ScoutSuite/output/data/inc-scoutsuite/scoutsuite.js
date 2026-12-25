@@ -1272,6 +1272,7 @@ function makeTitle(title) {
         'kinesis': 'Kinesis',
         'msk': 'MSK',
         'sagemaker': 'SageMaker',
+        'cognito': 'Cognito',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

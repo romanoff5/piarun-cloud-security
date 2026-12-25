@@ -1,0 +1,28 @@
+{
+    "description": "DocumentDB Cluster Without Audit Logs in CloudWatch",
+    "rationale": "Authentication attempts and changes to the database do not reach CloudWatch Logs, so an attack is hard to notice or reconstruct. This needs both the parameter \"audit_logs\" and the export of the \"audit\" log.",
+    "remediation": "Set the parameter \"audit_logs\" in a custom cluster parameter group, and turn on the export of the audit log for the cluster.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/event-auditing.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "docdb.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "audit_log_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.clusters.id",
+        "fields": {
+            "audit_log_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

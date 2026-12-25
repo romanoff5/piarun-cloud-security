@@ -1,0 +1,28 @@
+{
+    "description": "DocumentDB Cluster Not Encrypted",
+    "rationale": "Data, indexes, logs and snapshots of the cluster are stored without encryption.",
+    "remediation": "Encryption cannot be turned on later. Restore a snapshot of the cluster into a new, encrypted cluster and move the applications to it.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/encryption-at-rest.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "docdb.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "encryption_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.clusters.id",
+        "fields": {
+            "encryption_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

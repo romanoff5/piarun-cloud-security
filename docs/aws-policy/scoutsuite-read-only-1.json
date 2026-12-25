@@ -57,6 +57,12 @@
         "cloudwatch:GetMetricData",
         "codebuild:BatchGetProjects",
         "codebuild:ListProjects",
+        "cognito-identity:DescribeIdentityPool",
+        "cognito-identity:GetIdentityPoolRoles",
+        "cognito-identity:ListIdentityPools",
+        "cognito-idp:DescribeUserPool",
+        "cognito-idp:ListUserPoolClients",
+        "cognito-idp:ListUserPools",
         "config:DescribeConfigRules",
         "config:DescribeConfigurationRecorderStatus",
         "config:DescribeConfigurationRecorders",
@@ -192,13 +198,7 @@
         "network-firewall:DescribeFirewallPolicy",
         "network-firewall:DescribeLoggingConfiguration",
         "network-firewall:DescribeRuleGroup",
-        "network-firewall:ListFirewallPolicies",
-        "network-firewall:ListFirewalls",
-        "network-firewall:ListRuleGroups",
-        "organizations:DescribeOrganization",
-        "organizations:DescribePolicy",
-        "organizations:ListAccounts",
-        "organizations:ListParents"
+        "network-firewall:ListFirewallPolicies"
       ],
       "Resource": "*"
     },

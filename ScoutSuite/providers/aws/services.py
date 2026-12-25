@@ -50,6 +50,8 @@ from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis
 from ScoutSuite.providers.aws.resources.msk.base import MSK
 from ScoutSuite.providers.aws.resources.sagemaker.base import SageMaker
+from ScoutSuite.providers.aws.resources.cognito.base import CognitoPublic
+from ScoutSuite.providers.aws.resources.docdb.base import DocDBPublic
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 # Try to import proprietary services
@@ -146,6 +148,8 @@ class AWSServicesConfig(BaseServicesConfig):
         self.kinesis = Kinesis(facade)
         self.msk = MSK(facade)
         self.sagemaker = SageMaker(facade)
+        self.cognito = CognitoPublic(facade)
+        self.docdb = DocDBPublic(facade)
         self.guardduty = GuardDutyPublic(facade)
         self.ecr = ECRPublic(facade)
         self.ecs = ECSPublic(facade)

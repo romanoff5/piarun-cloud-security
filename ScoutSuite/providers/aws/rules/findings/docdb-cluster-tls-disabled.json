@@ -1,0 +1,28 @@
+{
+    "description": "DocumentDB Cluster Accepts Connections Without TLS",
+    "rationale": "The parameter \"tls\" is disabled, so clients send credentials and data over the network without encryption.",
+    "remediation": "Set the parameter \"tls\" to \"tls1.2+\" or stricter in a custom cluster parameter group, make sure that all clients use TLS, then restart the instances.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/security.encryption.ssl.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "docdb.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "tls_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.clusters.id",
+        "fields": {
+            "tls_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

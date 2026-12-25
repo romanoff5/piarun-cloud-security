@@ -812,7 +812,12 @@
     "docdb": {
       "resources": {
         "clusters": {
+          "cols": 2,
           "path": "services.docdb.regions.id.clusters"
+        },
+        "snapshots": {
+          "cols": 2,
+          "path": "services.docdb.regions.id.snapshots"
         }
       }
     },

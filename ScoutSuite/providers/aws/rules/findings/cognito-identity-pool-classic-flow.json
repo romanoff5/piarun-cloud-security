@@ -1,0 +1,28 @@
+{
+    "description": "Identity Pool With Basic (Classic) Authentication",
+    "rationale": "In the basic flow the application, not the identity pool, chooses the role and the length of the session. A user can ask for any role whose trust policy accepts this identity pool.",
+    "remediation": "Move applications to the enhanced flow, then turn basic (classic) authentication off. Check the trust policies of roles that accept the identity pool.",
+    "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html"
+    ],
+    "dashboard_name": "Identity pools",
+    "path": "cognito.regions.id.identity_pools.id",
+    "conditions": [
+        "and",
+        [
+            "classic_flow",
+            "equal",
+            "allowed"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cognito.regions.id.identity_pools.id",
+        "fields": {
+            "classic_flow": [
+                "allowed",
+                "denied"
+            ]
+        }
+    }
+}

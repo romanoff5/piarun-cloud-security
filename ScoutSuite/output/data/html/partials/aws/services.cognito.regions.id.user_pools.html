@@ -1,0 +1,31 @@
+<!-- Cognito user pool -->
+<script id="services.cognito.regions.id.user_pools.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Configuration read: <samp>{{configuration_status}}</samp></li>
+  <li>Created: {{created}}; changed: {{modified}}</li>
+  <li>Feature plan: {{tier}}; users (estimate): {{estimated_users}}</li>
+  <li>Domain: <samp>{{domain}}</samp> <samp>{{custom_domain}}</samp></li>
+  <li>Multi-factor authentication: <samp>{{mfa_status}}</samp>; first factors:{{#each first_factors}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Password policy: <samp>{{password_policy_status}}</samp>; minimum length {{password_policy.MinimumLength}}; temporary passwords valid for {{password_policy.TemporaryPasswordValidityDays}} days</li>
+  {{#each password_weaknesses}}<li>Password policy: {{this}}</li>{{/each}}
+  <li>Threat protection: <samp>{{threat_protection}}</samp></li>
+  <li>Self-registration: <samp>{{self_registration}}</samp></li>
+  <li>Deletion protection: <samp>{{deletion_protection}}</samp></li>
+  <li>Sign-in names:{{#each sign_in_attributes}} <samp>{{this}}</samp>{{/each}}; verified:{{#each verified_attributes}} <samp>{{this}}</samp>{{/each}}; verified before a change:{{#each verified_before_update}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Account recovery:{{#each recovery_mechanisms}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Email sender: <samp>{{email_sender}}</samp> <samp>{{email_source_arn}}</samp>; SMS role: <samp>{{sms_role_arn}}</samp></li>
+  <li>Key: <samp>{{kms_key_id}}</samp></li>
+  {{#each lambda_triggers}}<li>Lambda trigger {{@key}}: <samp>{{this}}</samp></li>{{/each}}
+  <li>App clients (list <samp>{{clients_status}}</samp>):{{#each clients}} {{name}} <samp>{{id}}</samp>{{/each}}</li>
+  <li>The settings of app clients are not assessed, because AWS returns them only together with the client secret.</li>
+  {{#each tags}}<li>Tag {{@key}}: <samp>{{this}}</samp></li>{{/each}}
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.cognito.regions.id.user_pools", $("#services\\.cognito\\.regions\\.id\\.user_pools\\.partial").html());</script>
+<script id="single_cognito_user_pool-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.cognito.regions.id.user_pools'}}
+</script>
+<script>var single_cognito_user_pool_template = Handlebars.compile($("#single_cognito_user_pool-template").html());</script>

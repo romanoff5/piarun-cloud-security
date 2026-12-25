@@ -52,6 +52,8 @@ from ScoutSuite.providers.aws.facade.eventbridge import EventBridgeFacade
 from ScoutSuite.providers.aws.facade.kinesis import KinesisFacade
 from ScoutSuite.providers.aws.facade.msk import MSKFacade
 from ScoutSuite.providers.aws.facade.sagemaker import SageMakerFacade
+from ScoutSuite.providers.aws.facade.cognito import CognitoPublicFacade
+from ScoutSuite.providers.aws.facade.docdb import DocDBPublicFacade
 from ScoutSuite.providers.aws.utils import get_aws_account_id, get_partition_name
 from ScoutSuite.providers.utils import run_concurrently
 
@@ -206,6 +208,8 @@ class AWSFacade(AWSBaseFacade):
         self.kinesis = KinesisFacade(self.session)
         self.msk = MSKFacade(self.session)
         self.sagemaker = SageMakerFacade(self.session)
+        self.cognito = CognitoPublicFacade(self.session)
+        self.docdb = DocDBPublicFacade(self.session)
         self.emr = EMRFacade(self.session)
         self.guardduty = GuardDutyPublicFacade(self.session)
         self.ecr = ECRPublicFacade(self.session, self.owner_id)

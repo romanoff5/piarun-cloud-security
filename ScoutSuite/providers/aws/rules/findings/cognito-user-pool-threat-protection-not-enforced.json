@@ -1,0 +1,34 @@
+{
+    "description": "User Pool Without Enforced Threat Protection",
+    "rationale": "Cognito does not block sign-ins with compromised passwords or unusual risk. In audit mode it only records them.",
+    "remediation": "Review whether the accounts justify the Plus feature plan. If so, start threat protection in audit mode, check the results, then change it to full function.",
+    "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.html"
+    ],
+    "dashboard_name": "User pools",
+    "path": "cognito.regions.id.user_pools.id",
+    "conditions": [
+        "or",
+        [
+            "threat_protection",
+            "equal",
+            "off"
+        ],
+        [
+            "threat_protection",
+            "equal",
+            "audit_only"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cognito.regions.id.user_pools.id",
+        "fields": {
+            "threat_protection": [
+                "off",
+                "audit_only",
+                "enforced"
+            ]
+        }
+    }
+}

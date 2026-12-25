@@ -1,0 +1,28 @@
+{
+    "description": "User Pool Without Deletion Protection",
+    "rationale": "A single request deletes the user pool with all of its accounts. Cognito keeps no backup of them.",
+    "remediation": "Turn on deletion protection for the user pool.",
+    "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-deletion-protection.html"
+    ],
+    "dashboard_name": "User pools",
+    "path": "cognito.regions.id.user_pools.id",
+    "conditions": [
+        "and",
+        [
+            "deletion_protection",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cognito.regions.id.user_pools.id",
+        "fields": {
+            "deletion_protection": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

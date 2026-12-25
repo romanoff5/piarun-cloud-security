@@ -1,0 +1,30 @@
+{
+    "description": "User Pool Without Multi-Factor Authentication",
+    "rationale": "Users sign in with a password alone, and cannot add a second factor. A guessed, reused or phished password is enough to take over an account.",
+    "remediation": "Turn on multi-factor authentication as required or, at least, optional. Prefer authenticator apps over SMS.",
+    "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html"
+    ],
+    "dashboard_name": "User pools",
+    "path": "cognito.regions.id.user_pools.id",
+    "conditions": [
+        "and",
+        [
+            "mfa_status",
+            "equal",
+            "off"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cognito.regions.id.user_pools.id",
+        "fields": {
+            "mfa_status": [
+                "off",
+                "optional",
+                "required",
+                "passwordless_sign_in"
+            ]
+        }
+    }
+}

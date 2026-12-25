@@ -1,0 +1,28 @@
+{
+    "description": "DocumentDB Cluster With Short Backup Retention",
+    "rationale": "Automatic backups are kept for fewer than 7 days. Damage that is found later cannot be undone with them.",
+    "remediation": "Keep automatic backups for at least 7 days.",
+    "references": [
+        "https://docs.aws.amazon.com/documentdb/latest/developerguide/backup_restore.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "docdb.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "backup_retention_status",
+            "equal",
+            "short"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "docdb.regions.id.clusters.id",
+        "fields": {
+            "backup_retention_status": [
+                "short",
+                "sufficient"
+            ]
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "description": "Identity Pool With Guest Access",
+    "rationale": "Everyone who knows the ID of the identity pool, which applications contain, gets temporary AWS credentials for the guest role without signing in.",
+    "remediation": "Turn guest access off. If the application needs it, limit the guest role to the few actions and resources that guests may use.",
+    "references": [
+        "https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html"
+    ],
+    "dashboard_name": "Identity pools",
+    "path": "cognito.regions.id.identity_pools.id",
+    "conditions": [
+        "and",
+        [
+            "guest_access",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cognito.regions.id.identity_pools.id",
+        "fields": {
+            "guest_access": [
+                "enabled",
+                "disabled"
+            ]
+        }
+    }
+}

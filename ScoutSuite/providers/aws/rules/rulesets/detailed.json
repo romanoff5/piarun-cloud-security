@@ -2445,6 +2445,84 @@
                 "enabled": true,
                 "level": "review"
             }
+        ],
+        "cognito-user-pool-mfa-off.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "cognito-user-pool-weak-password-policy.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "cognito-user-pool-threat-protection-not-enforced.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "cognito-user-pool-open-registration.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "cognito-user-pool-deletion-protection-off.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "cognito-identity-pool-guest-access.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "cognito-identity-pool-classic-flow.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "docdb-cluster-not-encrypted.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "docdb-cluster-tls-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "docdb-cluster-without-audit-logs.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "docdb-cluster-deletion-protection-off.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "docdb-cluster-short-backup-retention.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "docdb-snapshot-public.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
         ]
     }
 }

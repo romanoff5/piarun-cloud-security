@@ -27,6 +27,8 @@ FIXED_REGION = {'s3control:ListMultiRegionAccessPoints': 'us-west-2'}
 
 # Arguments that keep a probe small, limited to this account, or free of secrets.
 PARAMETERS = {
+    'cognito-identity:ListIdentityPools': {'MaxResults': 1},
+    'cognito-idp:ListUserPools': {'MaxResults': 1},
     'ec2:DescribeImages': {'Owners': ['self']},
     'ec2:DescribeSnapshots': {'OwnerIds': ['self']},
     'glue:GetConnections': {'HidePassword': True},

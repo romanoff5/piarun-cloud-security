@@ -15,9 +15,18 @@ Older documents may still name the former repository, its branch `master`, or co
 - Known exception: the browser end-to-end gate is skipped on Windows with Python 3.11 only, because Chrome and Edge refused automation on
   that runner. All other jobs enforce it.
 
+## Cognito and DocumentDB (2026-12-25)
+
+- Before: only optional private modules, so a normal scan did not mention these services. After: both are in the default scan, with 13 rules,
+  seven new IAM actions and four report pages. Specification: [P6E_COGNITO_DOCUMENTDB.md](docs/modernization/P6E_COGNITO_DOCUMENTDB.md).
+- Settings of Cognito app clients are not assessed, because AWS returns them only together with the client secret.
+- A scanning role needs both updated policy files. Until then the new services appear as incomplete.
+- Checks: 1108 related tests on Python 3.11, 383 on 3.14, P5 and P3-C gates, the linter, and the four pages rendered with hostile sample
+  values. The full CI has not run on this change. Not tried against a live account.
+
 ## State of the scanner
 
-- AWS is developed actively. The last services added are API Gateway, OpenSearch, Step Functions, EventBridge, Kinesis, MSK and
-  SageMaker. They were tested offline only, not against a live account.
+- AWS is developed actively. The last services added are API Gateway, OpenSearch, Step Functions, EventBridge, Kinesis, MSK,
+  SageMaker, Cognito and DocumentDB. They were tested offline only, not against a live account.
 - Azure and Google Cloud are kept working; updates are deferred.
 - Open work is in the [improvement plan](docs/modernization/IMPROVEMENT_PLAN_2026-12.md).

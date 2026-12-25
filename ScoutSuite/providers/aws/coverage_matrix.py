@@ -13,6 +13,8 @@ SCOPE_ALIASES = {
     'lambda': 'awslambda',
     'apigatewayv2': 'apigateway',
     'kafka': 'msk',
+    'cognito-idp': 'cognito',
+    'cognito-identity': 'cognito',
     'events': 'eventbridge',
     'macie2': 'macie',
     'network-firewall': 'networkfirewall',
