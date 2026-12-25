@@ -9,7 +9,7 @@ description = "Piarun Cloud Security, a multi-cloud security assessment tool bas
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-2.0-only"
-license-files = ["LICENSE", "NOTICE.md"]
+license-files = ["LICENSE", "NOTICE.md", "CHANGES.md", "licenses/*.txt"]
 authors = [{name = "NCC Group"}, {name = "romanoff5"}]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -35,4 +35,4 @@ include = ["ScoutSuite*"]
 namespaces = true
 
 [tool.setuptools.package-data]
-"*" = ["*.json", "*.html", "*.js", "*.css", "*.zip", "*.ico", ".keep", ".gitkeep"]
+"*" = ["*.json", "*.html", "*.js", "*.css", "*.zip", "*.ico", "*.txt", ".keep", ".gitkeep"]

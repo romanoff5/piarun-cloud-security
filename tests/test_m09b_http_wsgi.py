@@ -51,6 +51,7 @@ def test_real_cherrypy_wsgi_report_and_api_routes(tmp_path):
     assets.mkdir()
     (report_root / 'sample.html').write_text('<html>synthetic</html>', encoding='utf-8')
     (assets / 'scoutsuite.js').write_text('/* offline */', encoding='utf-8')
+    (assets / 'NOTICE.txt').write_text('notice', encoding='utf-8')
     db = data / 'scoutsuite_results_sample.db'
     with SqliteDict(str(db)) as database:
         database['account_id'] = 'synthetic'
@@ -65,6 +66,7 @@ def test_real_cherrypy_wsgi_report_and_api_routes(tmp_path):
         assert b'synthetic' in html['body']
         js = _request(app, '/inc-scoutsuite/scoutsuite.js')
         assert js['status'] == 200, js
+        assert _request(app, '/inc-scoutsuite/NOTICE.txt')['body'] == b'notice'
         summary = _request(app, '/summary')
         assert summary['status'] == 200, summary
         assert json.loads(summary['body'])['data']['account_id'] == 'synthetic'

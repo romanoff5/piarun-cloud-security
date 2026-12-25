@@ -14,6 +14,15 @@ import tempfile
 from types import SimpleNamespace
 
 
+def check_metadata(dist, source):
+    """The package names the Python version, and brings the license, the notices and the dated list of changes."""
+    assert dist.metadata['Requires-Python'] == '>=3.11'
+    assert dist.metadata['License-Expression'] == 'GPL-2.0-only'
+    for name in ('LICENSE', 'NOTICE.md', 'CHANGES.md', 'licenses/Apache-2.0.txt'):
+        packaged, = [file for file in dist.files if file.as_posix().endswith('.dist-info/licenses/' + name)]
+        assert packaged.locate().read_bytes() == (source / name).read_bytes(), name
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, required=True)
@@ -76,7 +85,7 @@ def main():
         import ScoutSuite
         installed = Path(ScoutSuite.__file__).resolve().parent
         assert not installed.is_relative_to(source), 'Source checkout shadowed installed artifact'
-        extensions = {'.py', '.json', '.html', '.js', '.css', '.zip', '.ico'}
+        extensions = {'.py', '.json', '.html', '.js', '.css', '.zip', '.ico', '.txt'}
         count = 0
         for path in (source / 'ScoutSuite').rglob('*'):
             if path.is_file() and (path.suffix in extensions or path.name in ('.keep', '.gitkeep')):
@@ -90,7 +99,7 @@ def main():
         declared = {Requirement(line.strip()) for line in (source / 'requirements.txt').read_text().splitlines()
                     if line.strip() and not line.lstrip().startswith('#')}
         assert {Requirement(line) for line in dist.requires} == declared
-        assert dist.metadata['Requires-Python'] == '>=3.11'
+        check_metadata(dist, source)
         entry = next(ep for ep in dist.entry_points if ep.group == 'console_scripts' and ep.name == 'scout')
         assert entry.value == 'ScoutSuite.__main__:run_from_cli'
         old_argv = sys.argv

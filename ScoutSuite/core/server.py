@@ -66,7 +66,7 @@ class Server:
         if len(parts) == 1 and top == self.report_filename:
             pass
         elif (top.startswith('inc-') and
-              file.suffix.lower() in ('.css', '.js', '.ico', '.png', '.jpg',
+              file.suffix.lower() in ('.css', '.js', '.ico', '.txt', '.png', '.jpg',
                                       '.jpeg', '.gif', '.svg', '.woff', '.woff2', '.ttf')):
             pass
         elif (top == 'scoutsuite-results' and len(parts) == 2 and

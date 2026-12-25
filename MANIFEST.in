@@ -1,15 +1,16 @@
-include LICENSE NOTICE.md README.md pyproject.toml setup.py
+include LICENSE NOTICE.md CHANGES.md README.md pyproject.toml setup.py
 include requirements*.txt dev-requirements.txt pytest.ini conftest.py .flake8
 recursive-include constraints *.txt *.lock
-recursive-include ScoutSuite *.py *.json *.html *.js *.css *.zip *.ico .keep .gitkeep
+recursive-include ScoutSuite *.py *.json *.html *.js *.css *.zip *.ico *.txt .keep .gitkeep
 recursive-include tests *.py *.json *.txt *.md *.coveragerc
 include tools/verify_distribution.py
 include tools/ci.py tools/ci_windows_firewall.ps1
 include .dockerignore .gitattributes
-recursive-include docker Dockerfile* *.sh *.md
+recursive-include docker Dockerfile* *.sh *.md LICENSE
 prune ScoutSuite.egg-info
 global-exclude __pycache__ *.py[cod]
 
+recursive-include licenses *.txt
 recursive-include scripts *.ps1
 recursive-include docs/releases *.md
 

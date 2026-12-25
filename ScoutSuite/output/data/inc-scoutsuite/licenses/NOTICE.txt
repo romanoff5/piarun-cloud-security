@@ -1,0 +1,62 @@
+Notices for the viewer in this report
+=====================================
+
+These notices cover the program files of the report, not the results of your
+assessment.
+
+Piarun Cloud Security
+  A modified version of Scout Suite, https://github.com/nccgroup/ScoutSuite,
+  copyright NCC Group and the Scout Suite contributors.
+  Modified since 2026-10-30 by romanoff5.
+  License: GNU General Public License, version 2, see GPL-2.0.txt.
+  There is no warranty.
+  Source code: https://github.com/romanoff5/piarun-cloud-security
+
+Bootstrap 4.2.1 and 4.6.2, https://getbootstrap.com
+  Copyright 2011-2018 The Bootstrap Authors
+  Copyright 2011-2018 Twitter, Inc.
+  Copyright 2011-2022 The Bootstrap Authors
+  License: MIT, see below.
+
+Bootswatch 4.2.1, https://bootswatch.com
+  Copyright 2012-2018 Thomas Park
+  License: MIT, see below.
+  Changed: the import of fonts from a web server is removed.
+
+Handlebars 4.7.10, https://handlebarsjs.com
+  Copyright (C) 2011-2019 by Yehuda Katz
+  License: MIT, see below.
+
+jQuery 3.8.0, https://jquery.com
+  Copyright OpenJS Foundation and other contributors
+  License: MIT, see below.
+
+Font Awesome Free 5.6.3 by @fontawesome, https://fontawesome.com
+  Copyright Fonticons, Inc.
+  Icons: Creative Commons Attribution 4.0 International,
+         https://creativecommons.org/licenses/by/4.0/
+  Fonts: SIL Open Font License 1.1, see OFL-1.1.txt.
+  Code:  MIT, see below.
+  The icons are not changed.
+
+
+The MIT License
+---------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -4,7 +4,7 @@ Piarun Cloud Security is a modified version of [Scout Suite](https://github.com/
 Scout Suite contributors. Both are licensed under the GNU General Public License, version 2 ([LICENSE](LICENSE)).
 
 - Based on Scout Suite revision `7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d`. The Git history before it is unchanged.
-- Modified since 2026-10-30 by romanoff5. The Git history lists each change with its date.
+- Modified since 2026-10-30 by romanoff5. [CHANGES.md](CHANGES.md) lists the changes with their dates, the Git history every changed file.
 - The project is independent. NCC Group does not maintain or endorse it.
 
 ## Where the names of the original remain
@@ -19,6 +19,15 @@ The product name is Piarun Cloud Security. The names Scout Suite and NCC Group r
 | Historical or a source | Git history, `docs/modernization`, `docs/releases`, links to upstream issues in code comments, NCC Group research cited by rules | Keep as written |
 
 Any other use is obsolete branding. `tests/test_product_identity.py` checks the visible texts.
+
+## Parts taken from other projects
+
+| Part | Source | License |
+|---|---|---|
+| `docker/` (container files) | Jason Ross, 2020, contributed to Scout Suite. Scout Suite removed the notice on 2020-09-06 (`2967a658c`); it is restored because the files descend from that contribution | BSD 3-Clause, [docker/LICENSE](docker/LICENSE) |
+| The list of error codes in `is_throttled`, `ScoutSuite/providers/aws/utils.py` | [botocore](https://github.com/boto/botocore), `botocore/retries/standard.py`. Botocore, copyright 2012-2022 Amazon.com, Inc. or its affiliates. All Rights Reserved | Apache 2.0, [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) |
+| The method `manage_object`, `ScoutSuite/providers/base/provider.py` | [Opinel](https://github.com/nccgroup/opinel), `opinel/utils/globals.py`, NCC Group. Changed to work with objects | GPL 2.0, [LICENSE](LICENSE) |
+| `CODE_OF_CONDUCT.md` | Follows the wording of the [Contributor Covenant](https://www.contributor-covenant.org), version 1.4, by its authors | See its website |
 
 ## Bundled files of other projects
 
@@ -36,6 +45,8 @@ lists each file with its hash.
 The files of the first four projects carry their copyright notices. The CSS and JavaScript files of Font
 Awesome were already without one in Scout Suite, so it is given here: Font Awesome Free 5.6.3 by @fontawesome, https://fontawesome.com, copyright Fonticons, Inc., license:
 https://fontawesome.com/license/free (icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT). The files are used without changes to the icons.
+
+Every report contains the license of this project and the notices of the bundled files in the folder `inc-scoutsuite/licenses`, and links them in its footer.
 
 The Piarun mark and favicon belong to the owner of this project. The other line icons of the report were drawn for it
 ([details](docs/design/DESIGN_SYSTEM.md)).
