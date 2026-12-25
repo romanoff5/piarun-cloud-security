@@ -2560,7 +2560,7 @@
   },
   "tools/pci_provenance.py": {
    "": {
-    "file_lines": 532
+    "file_lines": 462
    },
    "classify": {
     "cognitive": 23,

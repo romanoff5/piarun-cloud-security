@@ -38,6 +38,20 @@ Only Python has metrics for functions and classes. For JavaScript they are [tick
 Code that only moved keeps its allowance: files that Git recognizes as renamed, and functions or classes whose text is the same at another place or under another name. A copy gets no
 allowance.
 
+## Inherited lines
+
+`tools/ratchet/inherited_lines.json` holds, for each phase of the [PCI roadmap](pci/PCI-01/PCI-01-ROADMAP.md), how many lines of today's production files come from the audited upstream revision. The
+numbers only go down. They show progress and do not prove independence.
+
+```
+python tools/pci_inherited_lines.py           # check the files that changed since HEAD
+python tools/pci_inherited_lines.py update    # after a deletion: write the lower numbers
+python tools/pci_inherited_lines.py full      # count everything, at the end of a phase or after a change of the counting rules
+```
+
+`allowed` means that inherited lines came back, for example with a restored or copied file. `Run "update"` means that there are fewer now; commit the new numbers with the change. New lines of
+a repair do not count. The counting rules are those of `tools/pci_provenance.py`. A clone needs the audited revision; every full clone has it.
+
 ## Exceptions
 
 `tools/ratchet/exceptions.json` is a list. Every entry needs `path`, `symbol` (empty for the file), `metric`, `value`, `reason`, `alternatives`, `approval` (who and when), `ticket` (a file

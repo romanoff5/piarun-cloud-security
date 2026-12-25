@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.pci_exclusions import unread  # noqa: E402
-from tools.pci_provenance import git, read_blobs, tree  # noqa: E402
+from tools.pci_git import git, read_blobs, tree  # noqa: E402
 
 INHERITED = {'P1', 'P2', 'P3'}
 PROVIDERS = ('aws', 'azure', 'gcp', 'kubernetes', 'aliyun', 'oci', 'do')

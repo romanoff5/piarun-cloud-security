@@ -196,8 +196,7 @@ class Pipeline:
             raise RuntimeError('Cannot cache empty dependency wheelhouse')
         manifest = {'format': WHEELHOUSE_FORMAT,
                     'inputs': wheelhouse_inputs(),
-                    'wheels': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                               for p in wheels}}
+                    'wheels': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in wheels}}
         (self.root / 'wheelhouse-manifest.json').write_text(
             json.dumps(manifest, sort_keys=True) + '\n', encoding='utf-8')
 
@@ -352,7 +351,8 @@ class Pipeline:
 
     def lint(self):
         self.run([python_at(self.root, 'test'), '-m', 'flake8', '.'], cwd=SOURCE)
-        self._run_tool('tools/architecture_ratchet.py', 'check', '--base', os.environ.get('RATCHET_BASE', ''))
+        for script in ('tools/architecture_ratchet.py', 'tools/pci_inherited_lines.py'):
+            self._run_tool(script, 'check', '--base', os.environ.get('RATCHET_BASE', ''))
 
     def tests(self):
         self.run([python_at(self.root, 'test'), '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',

@@ -16,9 +16,7 @@ import difflib
 import fnmatch
 import hashlib
 import json
-import os
 import re
-import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -28,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.pci_exclusions import unread  # noqa: E402
+from tools.pci_git import (  # noqa: E402
+    BLAME_HEADER, blame, comparable_history, git, private_store, read_blobs, tree)
 
 UPSTREAM = '7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d'  # nccgroup/ScoutSuite master, version 5.14.0.
 WORKERS = 6
@@ -36,6 +36,7 @@ BINARY = ('.zip', '.ico', '.webp', '.png')
 # Content that somebody else publishes. Everything else is measured.
 THIRD_PARTY = {
     'LICENSE': 'License text of the Free Software Foundation',
+    'ScoutSuite/output/data/inc-scoutsuite/licenses/GPL-2.0.txt': 'License text of the Free Software Foundation',
     'ScoutSuite/output/data/includes.zip':
         'Bootstrap, Bootswatch, Handlebars, jQuery, Font Awesome; see tools/report_assets.json',
     'ScoutSuite/data/aws/ip-ranges/aws.json': 'IP ranges published by Amazon Web Services',
@@ -110,55 +111,6 @@ LICENCES = {
 }
 
 
-def git(*arguments, **options):
-    return subprocess.run(['git', '-C', str(ROOT), *arguments], check=True, capture_output=True, **options).stdout
-
-
-def comparable_history(upstream, audited, folder):
-    """Two commits, upstream then audited, without the excluded paths. Returns them and the environment to read them.
-
-    Copy detection of git blame reads any file of a commit. Files that are not in the commit cannot be read. The
-    trees hold blob IDs only, and all new objects go to a temporary folder, never to the repository.
-    """
-    store = Path(git('rev-parse', '--path-format=absolute', '--git-path', 'objects').decode().strip())
-    objects = Path(folder) / 'objects'
-    objects.mkdir()
-    environment = {**os.environ, 'GIT_OBJECT_DIRECTORY': str(objects), 'GIT_ALTERNATE_OBJECT_DIRECTORIES': str(store),
-                   'GIT_INDEX_FILE': str(Path(folder) / 'index')}
-    for role in ('AUTHOR', 'COMMITTER'):
-        environment.update({f'GIT_{role}_NAME': 'audit', f'GIT_{role}_EMAIL': 'audit@invalid', f'GIT_{role}_DATE': '@0 +0000'})
-    parent, commits = [], []
-    for commit in (upstream, audited):
-        git('read-tree', commit, env=environment)
-        excluded = [path for path in tree(commit) if unread(path)]
-        if excluded:
-            git('update-index', '--force-remove', '--', *excluded, env=environment)
-        content = git('write-tree', env=environment).decode().strip()
-        commits.append(git('commit-tree', *parent, '-m', 'audit', content, env=environment).decode().strip())
-        parent = ['-p', commits[-1]]
-    return commits, environment
-
-
-def tree(commit):
-    """Path to blob ID. A symlink's content is its target, as on a checkout without symlink support."""
-    rows = git('ls-tree', '-r', '-z', commit).decode('utf-8').split('\0')
-    return {row.split('\t', 1)[1]: row.split()[2] for row in rows if row}
-
-
-def read_blobs(blobs):
-    """Read many blobs through one git process."""
-    names = sorted(set(blobs))
-    raw = subprocess.run(['git', '-C', str(ROOT), 'cat-file', '--batch'], input='\n'.join(names).encode() + b'\n',
-                         check=True, capture_output=True).stdout
-    result, position = {}, 0
-    for name in names:
-        end = raw.index(b'\n', position)
-        size = int(raw[position:end].split()[2])
-        result[name] = raw[end + 1:end + 1 + size]
-        position = end + 1 + size + 1
-    return result
-
-
 def assessed_as(path):
     """Component ID and disposition from the component assessment."""
     component, disposition = next((one, two) for pattern, one, two in COMPONENTS if fnmatch.fnmatchcase(path, pattern))
@@ -230,28 +182,6 @@ def python_units(raw):
     except SyntaxError:
         pass
     return units
-
-
-BLAME_HEADER = re.compile(rb'^(\^?)([0-9a-f]{40}) \d+ \d+')
-
-
-def blame(upstream, audited, path, environment):
-    """(lines of the audited file that are already in the upstream tree, all lines), blank lines left out.
-
-    ``-w -M -C -C`` follows moved lines, and lines copied from any upstream file when this file is new.
-    """
-    raw = git('blame', '--porcelain', '-w', '-M', '-C', '-C', upstream + '..' + audited, '--', path, env=environment)
-    boundary, commit, old, total = set(), None, 0, 0
-    for line in raw.split(b'\n'):
-        header = BLAME_HEADER.match(line)
-        if header:
-            commit = header.group(2)
-        elif line == b'boundary':
-            boundary.add(commit)
-        elif line.startswith(b'\t') and line.strip():
-            total += 1
-            old += commit in boundary
-    return old, total
 
 
 def layer_of(path):
@@ -338,7 +268,7 @@ def measure(upstream, audited):
                   if before.get(path) != blob and blob not in by_blob and not path.endswith(BINARY)
                   and not unread(path)]
     with tempfile.TemporaryDirectory(prefix='pci-audit-') as folder, ThreadPoolExecutor(WORKERS) as pool:
-        (first, second), environment = comparable_history(upstream, audited, folder)
+        (first, second), environment = comparable_history(upstream, audited, private_store(folder))
         blamed = dict(zip(need_blame, pool.map(lambda path: blame(first, second, path, environment), need_blame)))
     pools = collections.defaultdict(dict)
     for path, blob in before.items():
