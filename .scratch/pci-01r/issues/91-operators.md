@@ -1,6 +1,6 @@
 # 91 — Operators with four outcomes
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-04. Size: M. Blocked by: [89](89-meaning-of-rule-files.md). Session: **new, without inherited code**.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

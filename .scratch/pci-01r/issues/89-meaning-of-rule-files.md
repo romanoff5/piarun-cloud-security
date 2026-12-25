@@ -1,6 +1,6 @@
 # 89 — Meaning of rule files
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-04. Size: M. Blocked by: -. Session: any; it records what it has read.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -33,3 +33,13 @@ None.
 ## Rollback
 
 Revert the commit; documents and cases only.
+
+## Comments
+
+2026-12-26: [RULE-FORMAT.md](../../../docs/pci/RULE-FORMAT.md), and the cases in `tests/contract/operator_cases.py` and `rule_file_cases.py`.
+
+- 46 operators, three groups and seven macros. A test fails when a rule file, condition file, filter or ruleset uses a word that the document does not have.
+- 348 cases run against today's engine. 23 of them name a disagreement; [X-24 to X-32](../../../docs/pci/PCI-02/DISAGREEMENTS.md) are new. Nothing was repaired here.
+- Faults put into `ScoutSuite.core.conditions`: 204. The new cases notice 189, the inherited test 136, and no fault is noticed by the inherited test only. 15 were noticed by neither (24 before). Some of them now
+  have a case; the others are messages, equality to the present moment, and units of time that are wrong today (X-28).
+- **Not shown:** that a reader without knowledge of the inherited engine understands the document. Ticket 92 starts with the ten questions at its end.
