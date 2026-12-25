@@ -1,19 +1,19 @@
 # M03 final and M04 incremental acceptance evidence
 
 Date: 2026-11-01. Fork: `romanoff5/ScoutSuite`. Starting base:
-`15bcb1bc8301d82f48ab413d1a9e65cab8f3217f`.
+`ce19762eea4cdef93f41ebd018c9b939c9eedd8f`.
 
 ## Implemented increments
 
-- M04-A `be2db62`: AWS SDK client isolation by live run and session;
+- M04-A `a97c04c`: AWS SDK client isolation by live run and session;
   cache hits do not create another client; disposal on cleanup.
-- M04-B `74b96c1`: structured collection issues (denied,
+- M04-B `ea70a02`: structured collection issues (denied,
   unsupported, failed, partial), scoped errors, incomplete findings
   and additive `collection_status` in RESULTS. Legacy fields remain.
-- M04-C `63ed73a`: bounded async worker tasks and in-flight API calls.
+- M04-C `296e63e`: bounded async worker tasks and in-flight API calls.
   Explicit max retry count, backoff with jitter, cancellation preservation.
   Application retries disabled by default to avoid multiplying SDK retries.
-- M04-D `87ba3f9`: optional `--strict-completeness` exit 201 when
+- M04-D `6970479`: optional `--strict-completeness` exit 201 when
   missing evidence or incomplete status; finite AWS SDK connect/read waits.
 - M04 acceptance tests: report JSON serialization and direct CLI
   strict-exit behavior; synthetic timeout and unsupported pagination.

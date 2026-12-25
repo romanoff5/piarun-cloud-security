@@ -1,4 +1,4 @@
-include LICENSE README.md pyproject.toml setup.py
+include LICENSE NOTICE.md README.md pyproject.toml setup.py
 include requirements*.txt dev-requirements.txt pytest.ini conftest.py .flake8
 recursive-include constraints *.txt *.lock
 recursive-include ScoutSuite *.py *.json *.html *.js *.css *.zip *.ico .keep .gitkeep

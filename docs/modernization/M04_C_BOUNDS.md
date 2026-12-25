@@ -1,6 +1,6 @@
 # M04-C — bounded work and explicit throttle retries
 
-Base: `74b96c123a0f3a45a4ec77c5a2f927b4f032b3d7`. Shared-runtime change; AWS, Azure and GCP preservation
+Base: `ea70a02b42cf258b2f2d475d5c9f4d70aeb9e015`. Shared-runtime change; AWS, Azure and GCP preservation
 tests must pass.
 
 - `get_and_set_concurrently` and `map_concurrently` use a fixed number of

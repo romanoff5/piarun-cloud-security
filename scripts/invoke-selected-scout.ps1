@@ -45,7 +45,7 @@ if ($mode -ne 'stable') {
     }
     $record = Get-Content -LiteralPath $provenance -Raw | ConvertFrom-Json
     $expectedVersion = if ($mode -eq 'fork') { '5.14.0+romanoff5.main' } else { '5.14.0+romanoff5.m10rc' + $mode.Substring(6) }
-    if ($record.repository -cne 'romanoff5/ScoutSuite' -or $record.version -cne $expectedVersion -or
+    if ($record.repository -cnotin @('romanoff5/piarun-cloud-security', 'romanoff5/ScoutSuite') -or $record.version -cne $expectedVersion -or
         $record.git_sha -notmatch '^[0-9a-f]{40}$' -or
         $record.wheel_sha256 -notmatch '^[0-9a-f]{64}$' -or
         ($expectedSha -and $record.git_sha -cne $expectedSha)) {

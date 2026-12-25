@@ -1,8 +1,8 @@
 # Description
 
-**PRs are optional for this fork. If requested, target a branch in `romanoff5/ScoutSuite`; do not open a PR in `nccgroup/ScoutSuite`. See [Contributing](../CONTRIBUTING.md).**
+**PRs are optional. Do not open a PR for this project in `nccgroup/ScoutSuite`. See [Contributing](../CONTRIBUTING.md).**
 
-Use a corresponding milestone when one exists. Human review is optional; no two-reviewer gate applies to this fork.
+Use a corresponding milestone when one exists. Human review is optional; no two-reviewer gate applies.
 
 Please include a summary of the change(s) and which issue(s) it addresses. Please also include relevant motivation and context.
 

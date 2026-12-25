@@ -1,6 +1,6 @@
 # M04-D — opt-in strict completeness and finite AWS SDK timeouts
 
-Base: `63ed73a0d82108d0f1b659279a7f4f3d5f1b10d6`. Scope is the AWS client factory and CLI/runtime integrity
+Base: `296e63e2e5a01f90e5ec087a9b3269c227995c69`. Scope is the AWS client factory and CLI/runtime integrity
 contract. Default exit codes remain backward compatible. `--strict-completeness`
 returns exit code **201** if the saved result is marked incomplete or no finding
 evaluated any resources (zero checked items). Otherwise the normal 0/200

@@ -1,6 +1,6 @@
 # M04-A — scoped SDK client lifetime (2026-11-01)
 
-Base: `15bcb1bc8301d82f48ab413d1a9e65cab8f3217f`. Scope: AWS client cache only, with shared-core
+Base: `ce19762eea4cdef93f41ebd018c9b939c9eedd8f`. Scope: AWS client cache only, with shared-core
 context propagation and lifecycle cleanup. Azure/GCP adapters and security rules
 are unchanged.
 

@@ -1,4 +1,4 @@
-"""Fork install safety contracts: install from committed local master (or verified origin/master), no release
+"""Fork install safety contracts: install from committed local main (or verified origin/main), no release
 candidates, no network or AWS scan."""
 import re
 from pathlib import Path
@@ -33,18 +33,20 @@ def test_release_candidate_publication_is_removed():
             assert forbidden not in text, (flow.name, forbidden)
 
 
-def test_installer_builds_only_a_committed_master_commit():
-    install, _, _ = scripts()
-    # Default: local master, no push needed; uncommitted edits are excluded and announced.
+def test_installer_builds_only_a_committed_main_commit():
+    install, select, wrapper = scripts()
+    # Default: local main, no push needed; uncommitted edits are excluded and announced.
     assert "[CmdletBinding(DefaultParameterSetName = 'Main')]" in install
-    assert "rev-parse 'refs/heads/master^{commit}'" in install and "$channel = 'local-master'" in install
+    assert "rev-parse 'refs/heads/main^{commit}'" in install and "$channel = 'local-main'" in install
     assert "status --porcelain --untracked-files=no" in install and "NOT included" in install
     # -FromOrigin: the remote commit, verified against ls-remote.
     assert "[switch]$FromOrigin" in install
-    assert "romanoff5/ScoutSuite" in install
-    assert "fetch --quiet origin master" in install
-    assert "ls-remote origin refs/heads/master" in install
-    assert "origin/master moved during install" in install
+    # Builds come from the new repository only; installs made before the move stay selectable.
+    assert "romanoff5/piarun-cloud-security" in install and "romanoff5/ScoutSuite" not in install
+    assert all("'romanoff5/ScoutSuite')" in script and "romanoff5/piarun-cloud-security" in script for script in (select, wrapper))
+    assert "fetch --quiet origin main" in install
+    assert "ls-remote origin refs/heads/main" in install
+    assert "origin/main moved during install" in install
     assert "archive --format=zip" in install  # Tracked files of that commit, never the working tree.
     assert "constraints\\build-py311.txt" in install and "build --no-isolation --wheel" in install
     assert "constraints\\combined-py311.txt" in install
@@ -75,7 +77,7 @@ def test_selection_keeps_stable_and_every_rc_environment_for_rollback():
     # Selections written while RC9 was current keep launching RC9.
     assert "if ($configuration.mode -eq 'fork') { 'forkrc9' }" in wrapper
     for script in (install, select, wrapper):
-        assert "C:\\Users\\Dzmitry" not in script
+        assert not re.search(r'(?i)C:\\Users\\\w', script), 'personal path in a public script'
         assert not re.search(r'(?<![0-9a-fA-F])[0-9]{12}(?![0-9a-fA-F])', script), 'account ID in a public script'
 
 
@@ -88,7 +90,7 @@ def test_ci_exercises_the_installer_and_fail_closed_selection_on_windows():
     assert "windows_install" in orchestrator
     assert "./scripts/install-fork.ps1 -WheelPath" in installer
     assert "'*romanoff5.main*.whl'" in installer
-    assert "Selector did not pick the newest master install" in flow
+    assert "Selector did not pick the newest main install" in flow
     assert "Modified fork executable was not rejected" in flow
     assert "Stable rollback selection failed" in flow
 
@@ -103,7 +105,7 @@ def test_packaging_ships_scripts_and_install_notes():
 
 def test_install_notes_cover_preflight_rollback_and_authorization():
     note = (ROOT / "docs/releases/TASK14_INSTALL.md").read_text(encoding="utf-8")
-    assert "local `master`" in note and "-FromOrigin" in note and "install-fork.ps1" in note
+    assert "local `main`" in note and "-FromOrigin" in note and "install-fork.ps1" in note
     assert "aws sts get-caller-identity" in note
     assert all(mode in note for mode in LEGACY_MODES) and "Stable" in note and "-GitSha" in note
     assert "PowerShell 7" in note

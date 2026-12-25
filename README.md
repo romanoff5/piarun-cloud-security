@@ -1,22 +1,24 @@
-# Scout Suite - romanoff5 fork
+# Piarun Cloud Security
 
-[![Offline CI](https://github.com/romanoff5/ScoutSuite/actions/workflows/offline.yml/badge.svg)](https://github.com/romanoff5/ScoutSuite/actions/workflows/offline.yml)
+[![Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/workflows/offline.yml/badge.svg)](https://github.com/romanoff5/piarun-cloud-security/actions/workflows/offline.yml)
 
-Scout Suite is an open source multi-cloud security-auditing tool. It reads the configuration of a cloud account through the
+Piarun Cloud Security is an open source multi-cloud security assessment tool. It reads the configuration of a cloud account through the
 provider's APIs and writes an offline HTML report of risk areas for manual review. It gives a point-in-time view and does
 not change the account.
 
-This is an independently maintained fork of [nccgroup/ScoutSuite](https://github.com/nccgroup/ScoutSuite), which was designed by
-security consultants at NCC Group. Report problems with this fork [here](https://github.com/romanoff5/ScoutSuite/issues), not
-to the upstream project. The PyPI package and Docker Hub images named `scoutsuite` are upstream's and do not contain this code.
+It is an independent project based on [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by security
+consultants at NCC Group. NCC Group does not maintain or endorse it. Report problems
+[here](https://github.com/romanoff5/piarun-cloud-security/issues), not to Scout Suite. The Python package, the `scout` command and
+parts of the report still have their Scout Suite names, so existing scripts and reports keep working. The PyPI package and
+Docker Hub images named `scoutsuite` belong to Scout Suite and do not contain this code.
 
 ## What is supported
 
-| Provider | State in this fork |
+| Provider | State in this project |
 |---|---|
 | Amazon Web Services | Actively developed |
-| Microsoft Azure, Google Cloud Platform | Kept working as in upstream; SDK and rule updates are deferred |
-| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha, as in upstream |
+| Microsoft Azure, Google Cloud Platform | Kept working as in Scout Suite; SDK and rule updates are deferred |
+| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha, as in Scout Suite |
 
 Python 3.11 and 3.14 are tested on Windows and Linux.
 
@@ -25,13 +27,13 @@ Python 3.11 and 3.14 are tested on Windows and Linux.
 There are no releases. Install from a checkout into its own virtual environment:
 
 ```
-git clone https://github.com/romanoff5/ScoutSuite
-cd ScoutSuite
+git clone https://github.com/romanoff5/piarun-cloud-security
+cd piarun-cloud-security
 python -m venv venv
 venv/bin/python -m pip install .
 ```
 
-On Windows the interpreter is `venv\Scripts\python`. `scripts/install-fork.ps1` installs the committed `master` next to
+On Windows the interpreter is `venv\Scripts\python`. `scripts/install-fork.ps1` installs the committed `main` next to
 an existing scanner, with rollback; see [TASK14_INSTALL.md](docs/releases/TASK14_INSTALL.md).
 
 ## Scan an AWS account
@@ -57,8 +59,9 @@ Only scan accounts that you are authorized to assess. `scout --help` and `scout 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the workflow, and [OFFLINE_VALIDATION.md](docs/modernization/OFFLINE_VALIDATION.md)
 the offline tests. Current work is in [MODERNIZATION_PROGRESS.md](MODERNIZATION_PROGRESS.md) and the
 [improvement plan](docs/modernization/IMPROVEMENT_PLAN_2026-12.md). General usage is documented in the
-[upstream wiki](https://github.com/nccgroup/ScoutSuite/wiki); parts of it do not apply to this fork.
+[Scout Suite wiki](https://github.com/nccgroup/ScoutSuite/wiki); parts of it do not apply here.
 
 ## License
 
 GPL-2.0, see [LICENSE](LICENSE). Copyright of the original work remains with NCC Group and the Scout Suite contributors.
+[NOTICE.md](NOTICE.md) describes the changes and the bundled third-party files.

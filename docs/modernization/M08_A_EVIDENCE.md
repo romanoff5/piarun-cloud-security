@@ -1,6 +1,6 @@
 # M08-A — evidence-aware AWS rules and first versioned policy profile
 
-Date: 2026-11-01. Branch base: `c1d8412b40afee2dce04d705435a6ca5b627f06c`.
+Date: 2026-11-01. Branch base: `a26d4ead454415fb79f7c6207b9c4b9d5f2925cf`.
 
 ## Shipped rule semantics
 

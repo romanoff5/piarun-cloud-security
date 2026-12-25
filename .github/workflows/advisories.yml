@@ -3,6 +3,7 @@ name: Dependency advisories
 # Online by design and separate from Offline CI: sends only public package names and versions to osv.dev.
 on:
   push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: '17 6 * * 1'

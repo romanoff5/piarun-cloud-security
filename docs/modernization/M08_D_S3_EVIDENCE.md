@@ -1,6 +1,6 @@
 # M08-D — S3 new-write encryption and bucket-level public exposure
 
-Date reviewed: **2026-11-01**. Base: `4a69b545`. Scope: AWS S3 general-purpose
+Date reviewed: **2026-11-01**. Base: `91c4ceb8`. Scope: AWS S3 general-purpose
 buckets already collected by ScoutSuite. No AWS writes, object downloads,
 live credentials, Azure/GCP changes, or benchmark recertification.
 

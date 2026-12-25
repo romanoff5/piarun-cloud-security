@@ -1,7 +1,7 @@
 FROM python:3.11-slim-bookworm
 
 ARG VCS_REF=unknown
-LABEL org.opencontainers.image.source="https://github.com/romanoff5/ScoutSuite" \
+LABEL org.opencontainers.image.source="https://github.com/romanoff5/piarun-cloud-security" \
       org.opencontainers.image.revision="${VCS_REF}"
 
 WORKDIR /opt/scoutsuite-source
@@ -10,7 +10,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        build-essential ca-certificates curl gnupg lsb-release unzip wget \
     && rm -rf /var/lib/apt/lists/*
-COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE requirements*.txt ./
+COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE NOTICE.md requirements*.txt ./
 COPY constraints ./constraints
 COPY ScoutSuite ./ScoutSuite
 RUN python -m venv /opt/scoutsuite \

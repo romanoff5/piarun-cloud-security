@@ -1,6 +1,6 @@
 # M04-B — additive completeness metadata and per-run errors
 
-Base: `be2db62de0fba04dda64fa38602b20dd710f93af`. Scope: no change to Azure/GCP collectors or rule catalogs.
+Base: `a97c04c9c60fff1b34d1249a2aac73948917ffe0`. Scope: no change to Azure/GCP collectors or rule catalogs.
 
 The new serialized provider `collection_status` field contains:
 `version`, `status`, `complete`, `checked_items`,

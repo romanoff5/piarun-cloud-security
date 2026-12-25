@@ -1,6 +1,6 @@
 # M06 — AWS collection correctness (2026-11-01)
 
-Base: `6799c9a3` (validated M05 master). No Azure/GCP SDK, collectors,
+Base: `d1c85458` (validated M05 master). No Azure/GCP SDK, collectors,
 rules or severities changed. Each correction has separate offline tests.
 
 ## M06-A RDS

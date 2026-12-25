@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve Scout Suite!
+about: Create a report to help us improve Piarun Cloud Security
 title: ''
 labels: bug, potential
 assignees: ''
@@ -13,7 +13,7 @@ Please provide:
 
 - A clear and concise description of what the bug is.
 - Console output using the `--debug` argument.
-- If possible, the errors JSON file generated at the end of execution (the CLI output will provide the path to this file). The file can be sent to <scoutsuite@nccgroup.com> to avoid including sensitive content in the GitHub issue.
+- If possible, the errors JSON file generated at the end of execution (the CLI output will provide the path to this file). Issues are public: remove account IDs, resource names and other sensitive content first, and never attach a report.
 
 **To Reproduce**
 

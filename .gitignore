@@ -49,6 +49,7 @@ nosetests.xml
 scoutsuite-report*
 inc-scoutsuite-run*
 report-*
+!/docs/report-tools.md
 *.db
 
 # IntelliJ files

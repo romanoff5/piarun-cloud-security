@@ -5,7 +5,7 @@ not started.** Continue it only when the owner resumes development in OpenCode.
 
 All accumulated work is integrated into `origin/master`; fork PRs #1, #2 and #3
 are marked merged by GitHub. Task 00 implementation/integration snapshot is
-`1a91b6811332a8c5b264341c0ff9b9189d4c7997`; the later documentation receipt
+`5ea688fe3f9298b5f6f679751d52ecc56ffdff45`; the later documentation receipt
 advances the final handoff head without changing implementation. Original topic
 branches remain available for provenance/rollback. Working checkout is left on
 `master`; the local GitHub CLI default is also `romanoff5/ScoutSuite`.

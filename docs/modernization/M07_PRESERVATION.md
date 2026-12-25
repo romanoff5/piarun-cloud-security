@@ -1,6 +1,6 @@
 # M07 — deferred Azure/GCP preservation gate
 
-Date: 2026-11-01. Baseline source: `612b9ab3f83021107563f2669efd7182f398ca7f`.
+Date: 2026-11-01. Baseline source: `b41f1f96169b90e98014504f5b4320964831914d`.
 
 ## Scope decision
 

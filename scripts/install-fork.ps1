@@ -1,6 +1,6 @@
 #requires -Version 7.0
-# Installs the fork scanner from the committed local master (default) or, with -FromOrigin, from verified
-# origin/master. There are no release candidates.
+# Installs the fork scanner from the committed local main (default) or, with -FromOrigin, from verified
+# origin/main. There are no release candidates.
 [CmdletBinding(DefaultParameterSetName = 'Main')]
 param(
     [Parameter(ParameterSetName = 'Main')][switch]$FromOrigin,
@@ -15,7 +15,7 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$repo = 'romanoff5/ScoutSuite'
+$repo = 'romanoff5/piarun-cloud-security'
 $version = '5.14.0+romanoff5.main'
 if (-not (Test-Path -LiteralPath $ToolkitRoot -PathType Container)) {
     throw "Toolkit root not found: $ToolkitRoot"
@@ -40,24 +40,24 @@ $verifiedInstall = $false
 try {
     if ($PSCmdlet.ParameterSetName -eq 'Main') {
         $remote = (git -C $RepoPath remote get-url origin).Trim()
-        if ($LASTEXITCODE -ne 0 -or $remote -notmatch '^(https://github\.com/|git@github\.com:)romanoff5/ScoutSuite(\.git)?/?$') {
+        if ($LASTEXITCODE -ne 0 -or $remote -notmatch '^(https://github\.com/|git@github\.com:)romanoff5/piarun-cloud-security(\.git)?/?$') {
             throw "origin does not resolve to ${repo}: $remote"
         }
         if ($FromOrigin) {
-            git -C $RepoPath fetch --quiet origin master
-            if ($LASTEXITCODE -ne 0) { throw 'git fetch origin master failed' }
-            $CommitSha = (git -C $RepoPath rev-parse 'refs/remotes/origin/master^{commit}').Trim()
-            $remoteSha = ((git -C $RepoPath ls-remote origin refs/heads/master) -split "`t")[0].Trim()
-            if ($LASTEXITCODE -ne 0 -or $remoteSha -cne $CommitSha) { throw 'origin/master moved during install; retry' }
-            $channel = 'origin/master'
+            git -C $RepoPath fetch --quiet origin main
+            if ($LASTEXITCODE -ne 0) { throw 'git fetch origin main failed' }
+            $CommitSha = (git -C $RepoPath rev-parse 'refs/remotes/origin/main^{commit}').Trim()
+            $remoteSha = ((git -C $RepoPath ls-remote origin refs/heads/main) -split "`t")[0].Trim()
+            if ($LASTEXITCODE -ne 0 -or $remoteSha -cne $CommitSha) { throw 'origin/main moved during install; retry' }
+            $channel = 'origin/main'
         } else {
-            # Local-first: committed local master, pushed or not. Uncommitted edits never enter the build.
-            $CommitSha = (git -C $RepoPath rev-parse 'refs/heads/master^{commit}').Trim()
-            if ($LASTEXITCODE -ne 0) { throw 'Local master branch not found' }
+            # Local-first: committed local main, pushed or not. Uncommitted edits never enter the build.
+            $CommitSha = (git -C $RepoPath rev-parse 'refs/heads/main^{commit}').Trim()
+            if ($LASTEXITCODE -ne 0) { throw 'Local main branch not found' }
             if (git -C $RepoPath status --porcelain --untracked-files=no) {
-                Write-Warning 'Uncommitted changes in the checkout are NOT included; commit them to master first.'
+                Write-Warning 'Uncommitted changes in the checkout are NOT included; commit them to main first.'
             }
-            $channel = 'local-master'
+            $channel = 'local-main'
         }
     }
     $CommitSha = $CommitSha.ToLowerInvariant()
@@ -95,7 +95,7 @@ try {
         $WheelPath = $wheels[0].FullName
         $ExpectedSha256 = (Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash
         $constraintsPath = Join-Path $source 'constraints\combined-py311.txt'
-        $origin = if ($FromOrigin) { "https://github.com/$repo/commit/$CommitSha" } else { "local:refs/heads/master@$CommitSha" }
+        $origin = if ($FromOrigin) { "https://github.com/$repo/commit/$CommitSha" } else { "local:refs/heads/main@$CommitSha" }
     } else {
         $WheelPath = (Resolve-Path -LiteralPath $WheelPath -ErrorAction Stop).Path
         $constraintsPath = Join-Path $RepoPath 'constraints\combined-py311.txt'

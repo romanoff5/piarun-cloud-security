@@ -2,7 +2,7 @@
 
 Status: **first batch implemented locally on 2026-12-25** (P6-A, step 1 of P6-B, steps 1-2 of P6-C).
 Second batch, same day: steps 2-3 of P6-B and step 3 of P6-C. The rest is a proposal.
-Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `a873529a`, Offline CI green on that commit.
+Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `1199fd28`, Offline CI green on that commit.
 It continues [ROADMAP.md](ROADMAP.md) (M01-M11) and the P0-P5 batches. The rules in [AGENTS.md](../../AGENTS.md) still
 apply: offline validation, read-only collection, UNKNOWN never becomes PASS, no upstream PRs.
 
@@ -131,12 +131,12 @@ The SARIF output was not validated against the official JSON schema.
 
 ### P6-G - Upkeep
 
-- CI runs twice for the same commit when a branch has a PR. This is intentional (see [M02_B_CI.md](M02_B_CI.md)); no change.
+- **Done 2026-12-25:** CI no longer runs twice for the same commit when a branch has a PR.
 - Split `core/rule_evidence.py` (1,725 lines) by service, with no behaviour change.
-- 58 remote branches are not ancestors of `master`. Check each one for unique work, then delete with owner approval.
+- **Done 2026-12-25:** the independent repository starts with `main` only, without the old branches.
 - **Done 2026-12-25:** the default toolkit path of the three `scripts/*.ps1`, a README for this fork, and the Kubernetes
   `SyntaxWarning`.
-- Fold `MODERNIZATION_PROGRESS.md` (1,205 lines) into a short current-status page plus an archive.
+- **Done 2026-12-25:** a short `MODERNIZATION_PROGRESS.md`.
 
 ## Decisions for the owner
 

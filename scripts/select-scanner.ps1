@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][ValidateSet('Stable', 'Fork', 'ForkRc9', 'ForkRc8', 'ForkRc7', 'ForkRc6', 'ForkRc5', 'ForkRc4', 'ForkRc3', 'ForkRc2', 'ForkRc1')][string]$Mode,
-    # Fork only: a commit (prefix) of an installed master build; the newest install when omitted.
+    # Fork only: a commit (prefix) of an installed main build; the newest install when omitted.
     [ValidatePattern('^[0-9a-fA-F]{7,40}$')][string]$GitSha,
     [string]$ToolkitRoot = (Join-Path $HOME 'Documents\SecurityTools\aws-audit-newclient-starter')
 )
@@ -10,6 +10,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path -LiteralPath $ToolkitRoot -PathType Container)) { throw "Missing toolkit root: $ToolkitRoot" }
 if ($GitSha -and $Mode -ne 'Fork') { throw '-GitSha applies only to -Mode Fork' }
+# Installs made before the repository moved keep their old record and stay available for rollback.
+$repositories = @('romanoff5/piarun-cloud-security', 'romanoff5/ScoutSuite')
 $selection = [ordered]@{ schema = 1; mode = $Mode.ToLowerInvariant() }
 if ($Mode -eq 'Fork') {
     $candidates = foreach ($dir in Get-ChildItem -LiteralPath $ToolkitRoot -Directory -Force) {
@@ -19,13 +21,13 @@ if ($Mode -eq 'Fork') {
         if (-not (Test-Path -LiteralPath (Join-Path $dir.FullName 'Scripts\scout.exe') -PathType Leaf) -or
             -not (Test-Path -LiteralPath $recordPath -PathType Leaf)) { continue }
         $record = Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
-        if ($record.repository -cne 'romanoff5/ScoutSuite' -or $record.version -cne '5.14.0+romanoff5.main' -or
+        if ($record.repository -cnotin $repositories -or $record.version -cne '5.14.0+romanoff5.main' -or
             $record.git_sha -cnotmatch '^[0-9a-f]{40}$' -or -not $record.git_sha.StartsWith($prefix)) { continue }
         if ($GitSha -and -not $record.git_sha.StartsWith($GitSha.ToLowerInvariant())) { continue }
         [pscustomobject]@{ Venv = $dir.Name; GitSha = $record.git_sha; InstalledAt = [string]$record.installed_at_utc }
     }
     $chosen = @($candidates | Sort-Object InstalledAt -Descending)
-    if (-not $chosen) { throw 'No verified master install found; run install-fork.ps1' }
+    if (-not $chosen) { throw 'No verified main install found; run install-fork.ps1' }
     $selection = [ordered]@{ schema = 2; mode = 'fork'; venv = $chosen[0].Venv; git_sha = $chosen[0].GitSha }
 } else {
     $venvName = switch ($Mode) {
@@ -46,7 +48,7 @@ if ($Mode -eq 'Fork') {
         $recordPath = Join-Path $ToolkitRoot (Join-Path $venvName 'fork-install.json')
         if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) { throw 'Fork provenance record missing' }
         $record = Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
-        if ($record.repository -cne 'romanoff5/ScoutSuite' -or
+        if ($record.repository -cnotin $repositories -or
             $record.version -cne ('5.14.0+romanoff5.m10rc' + $Mode.Substring(6))) {
             throw 'Fork provenance identity mismatch'
         }

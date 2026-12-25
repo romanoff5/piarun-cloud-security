@@ -1,6 +1,6 @@
 # M08-B/C — versioned RDS CA lifecycle and ALB TLS protocol-floor rules
 
-Date: 2026-11-01. Source baseline: `c1d8412b`.
+Date: 2026-11-01. Source baseline: `a26d4ead`.
 
 ## M08-B RDS certificate authority lifecycle
 

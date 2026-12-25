@@ -31,7 +31,7 @@ verified fixtures. Each combined artifact verifies 1,379 package files and all
 49 runtime requirements. No live cloud access or customer data was used.
 
 Current-head CI for the documentation closeout is linked from
-[PR #3](https://github.com/romanoff5/ScoutSuite/pull/3); the JSON deliberately
+PR #3 of the former repository; the JSON deliberately
 retains the measured implementation revision rather than rewriting earlier runs.
 
 ## Workflow contract
@@ -119,7 +119,7 @@ six false async passes. M02-A had **134 passed + 22 subtests**, 150 Windows /
 161 Linux warnings. Local M02-B Windows source suite has **146 passed + 22
 subtests, 150 warnings**, no failures/skips/xfails. Hosted acceptance evidence,
 exact final revision and log links are maintained in
-[PR #3](https://github.com/romanoff5/ScoutSuite/pull/3) and its per-job summaries.
+PR #3 of the former repository and its per-job summaries.
 Check the PR head's completed checks rather than interpreting this local result
 or an earlier branch run as final hosted acceptance.
 
