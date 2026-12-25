@@ -64,9 +64,8 @@ def test_real_cherrypy_wsgi_report_and_api_routes(tmp_path):
         html = _request(app, '/sample.html')
         assert html['status'] == 200, html
         assert b'synthetic' in html['body']
-        js = _request(app, '/inc-scoutsuite/scoutsuite.js')
-        assert js['status'] == 200, js
-        assert _request(app, '/inc-scoutsuite/NOTICE.txt')['body'] == b'notice'
+        served = _request(app, '/inc-scoutsuite/scoutsuite.js'), _request(app, '/inc-scoutsuite/NOTICE.txt')
+        assert (served[0]['body'], served[1]['body']) == (b'/* offline */', b'notice'), served
         summary = _request(app, '/summary')
         assert summary['status'] == 200, summary
         assert json.loads(summary['body'])['data']['account_id'] == 'synthetic'

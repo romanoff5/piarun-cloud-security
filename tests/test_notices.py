@@ -36,7 +36,8 @@ def test_every_bundled_project_has_a_notice():
     with zipfile.ZipFile(ROOT / 'ScoutSuite/output/data/includes.zip') as archive:
         folders = {name.partition('/')[0] for name in archive.namelist()}
     assert folders == set(BUNDLED)
-    for part in (*BUNDLED.values(), 'Bootswatch', 'Copyright Fonticons, Inc.', 'Copyright 2012-2018 Thomas Park',
+    for part in (*BUNDLED.values(), 'Bootswatch',
+                 'Copyright Fonticons, Inc.', 'Copyright 2012-2018 Thomas Park',
                  'Yehuda Katz', 'OpenJS Foundation', 'copyright NCC Group', 'The above copyright notice and this permission notice'):
         assert part in notice
     assert 'Creative Commons Attribution 4.0' in notice and 'no warranty' in notice
