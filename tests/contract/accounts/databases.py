@@ -23,7 +23,7 @@ GOOD_PARAMETERS = {'params-good': {}}
 BAD_PARAMETERS = {'params-nossl': {'require_ssl': 'false'}, 'params-nologs': {'enable_user_activity_logging': 'false'}}
 
 
-def _instance(name, change):
+def instance(name, change):
     return {'DBInstanceIdentifier': name, 'DBInstanceArn': f'arn:aws:rds:eu-west-1:{ACCOUNT}:db:{name}',
             'DBInstanceStatus': 'available', 'DBInstanceClass': 'db.t4g.micro', 'InstanceCreateTime': days_ago(90),
             'DBSubnetGroup': {'VpcId': 'vpc-1', 'DBSubnetGroupName': 'subnets'}, 'VpcSecurityGroups': [],
@@ -80,7 +80,7 @@ def _account(instances, snapshots, networks, clusters, parameters):
     ranges = {name: [{'CIDRIP': network, 'Status': 'authorized'}] for name, network in networks.items()}
     return {
         'ec2:DescribeVpcs': {'Vpcs': [vpc]}, **_snapshot_answers(snapshots), **_parameter_answers(parameters),
-        'rds:DescribeDBInstances': {'DBInstances': [_instance(name, change) for name, change in instances.items()]},
+        'rds:DescribeDBInstances': {'DBInstances': [instance(name, change) for name, change in instances.items()]},
         'rds:DescribeDBSecurityGroups': {'DBSecurityGroups': [
             {'DBSecurityGroupName': name, 'DBSecurityGroupArn': f'arn:aws:rds:eu-west-1:{ACCOUNT}:secgrp:{name}',
              'OwnerId': ACCOUNT, 'DBSecurityGroupDescription': 'synthetic', 'EC2SecurityGroups': [], 'IPRanges': values}

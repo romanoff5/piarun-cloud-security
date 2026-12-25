@@ -169,7 +169,7 @@ def test_pip_disables_eager_bytecode_compilation_only_for_installs(tmp_path):
 def test_ci_independent_gates_preserve_cross_platform_matrix():
     assert set(Pipeline.independent_gates('Linux', (3, 11))) == {
         'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'sqlite_http',
-        'xss_browser', 'report_e2e', 'packaging',
+        'xss_browser', 'report_e2e', 'report_budgets', 'packaging',
     }
     assert set(Pipeline.independent_gates('Linux', (3, 14))) == set(
         Pipeline.independent_gates('Linux', (3, 11)))

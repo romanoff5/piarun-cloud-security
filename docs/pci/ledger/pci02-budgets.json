@@ -1,0 +1,43 @@
+{
+  "component": "Budgets for speed, memory and size",
+  "ticket": ".scratch/pci-01r/issues/10-budgets-large-reports.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/budgets.py",
+    "tests/contract/test_budgets.py",
+    "tests/contract/accounts/large.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/10-budgets-large-reports.md",
+      "used_for": "Sizes and measurements"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "Service models of botocore",
+      "used_for": "Shape of the answers"
+    },
+    {
+      "type": "observed-output",
+      "reference": "docs/pci/PCI-02/BUDGETS.md",
+      "used_for": "Limits: about five times the measured values"
+    }
+  ],
+  "decisions": [
+    "A limit is far above the median of three runs, so that another computer or a busy one does not fail by chance",
+    "Growth is judged as well, because work that grows with the square stays below a fixed limit for long"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, ticket 09, external contracts"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited collectors and the engine"
+  },
+  "reviewer": "pending",
+  "limits": "Collection is not measured, since it depends on the APIs"
+}

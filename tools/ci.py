@@ -19,7 +19,7 @@ import zipfile
 
 SOURCE = Path(__file__).resolve().parents[1]
 PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
-          'sqlite_http', 'xss_browser', 'report_e2e', 'packaging', 'windows_install')
+          'sqlite_http', 'xss_browser', 'report_e2e', 'report_budgets', 'packaging', 'windows_install')
 CLI_CASES = {'test_empty', 'test_aws_provider', 'test_gcp_provider', 'test_azure_provider',
              'test_unauthenticated', 'test_keyboardinterrupted'}
 ACTIONLINT = {
@@ -257,10 +257,9 @@ class Pipeline:
         # On Windows/3.11 the full real wheel installer is the expensive
         # independent gate. Start it first to overlap with the existing suite.
         phases = ['windows_install'] if system == 'Windows' and python_version == (3, 11) else []
-        phases += ['dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
-                   'xss_browser', 'packaging']
+        phases += ['dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'packaging']
         if system == 'Linux':
-            phases.append('sqlite_http')
+            phases += ['sqlite_http', 'report_budgets']
         # The Windows 3.11 browser E2E exception is narrowly documented in
         # MODERNIZATION_PROGRESS.md; XSS parser/browser checks still execute.
         if system != 'Windows' or python_version != (3, 11):
@@ -377,8 +376,7 @@ class Pipeline:
 
     def p5_coverage(self):
         """Fail CI when any production P5 detector/rule lacks P/N/UNKNOWN tests."""
-        self.run([python_at(self.root, 'test'), '-I', '-B',
-                  SOURCE / 'tools/p5_coverage_matrix.py', '--check'], cwd=SOURCE)
+        self._run_tool('tools/p5_coverage_matrix.py', '--check')
 
     def sqlite_http(self):
         """Run true HTTP/TCP integration inside a loopback-only net namespace.
@@ -386,13 +384,17 @@ class Pipeline:
         Pytest stays socket-blocked; this isolated external gate gets no
         external interface and never receives cloud credentials.
         """
-        self.run([python_at(self.root, 'test'), '-I', '-B',
-                  SOURCE / 'tools/verify_sqlite_http.py'], cwd=SOURCE)
+        self._run_tool('tools/verify_sqlite_http.py')
         # P5 phase 2: same loopback-only OS network namespace and pinned
         # environment, real AWS rule engine + SQLite + HTTP + HTML browser.
         # A failing P5 case blocks this required gate on every Linux PR/push.
-        self.run([python_at(self.root, 'test'), '-I', '-B',
-                  SOURCE / 'tools/verify_p5_phase2_pipeline.py'], cwd=SOURCE)
+        self._run_tool('tools/verify_p5_phase2_pipeline.py')
+
+    def _run_tool(self, script, *arguments):
+        self.run([python_at(self.root, 'test'), '-I', '-B', SOURCE / script, *arguments], cwd=SOURCE)
+
+    def report_budgets(self):
+        self._run_tool('tools/verify_report_budgets.py')
 
     def xss_browser(self):
         """Run real browser/parser XSS checks with OS network isolation.
@@ -400,8 +402,7 @@ class Pipeline:
         Kept outside pytest because the M01 guard correctly denies all
         subprocess attempts, including local Node and Chromium.
         """
-        self.run([python_at(self.root, 'test'), '-I', '-B',
-                  SOURCE / 'tools/verify_report_xss.py'], cwd=SOURCE)
+        self._run_tool('tools/verify_report_xss.py')
 
     def report_e2e(self):
         """Drive a synthetic report in a real browser (Playwright) with OS network isolation.
@@ -409,8 +410,7 @@ class Pipeline:
         Uses the runner's installed Chrome/Edge; the gate never downloads a
         browser and fails on any non-file request, page error or console error.
         """
-        self.run([python_at(self.root, 'test'), '-I', '-B',
-                  SOURCE / 'tools/verify_report_e2e.py'], cwd=SOURCE)
+        self._run_tool('tools/verify_report_e2e.py')
 
     def packaging(self):
         def smoke(name):

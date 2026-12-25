@@ -7,7 +7,7 @@ Blocked operations remain failures even if a collector catches their exception.
 import atexit
 from contextlib import contextmanager
 from contextvars import ContextVar
-import importlib
+import importlib.util
 import os
 from pathlib import Path
 import platform

@@ -1,0 +1,42 @@
+# PCI-02 Budgets for speed, memory and size
+
+2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md). Ticket: [10](../../../.scratch/pci-01r/issues/10-budgets-large-reports.md).
+`tools/verify_report_budgets.py` measures, [`budgets.py`](../../../tests/contract/budgets.py) holds the limits. It is a gate of both Linux jobs of the CI.
+
+## Measured
+
+Synthetic account with security groups, interfaces, instances, volumes, snapshots and databases, a sixth each; every tenth has a mistake. Median of three runs with the range in brackets.
+Windows 11, 16 logical processors, Python 3.14.4, Chromium 159, nothing else running.
+
+| Measurement | 300 resources | 1,500 | 6,000 | Limit for 6,000 |
+|---|---:|---:|---:|---:|
+| Evaluate the rules, s | 0.91 (0.89-0.94) | 3.44 (3.20-4.11) | 12.27 (12.11-14.05) | 90 |
+| Write the report, s | 0.19 (0.18-0.19) | 0.29 (0.29-0.34) | 0.84 (0.73-0.90) | 10 |
+| Results file, MB | 1.77 | 8.05 | 31.59 | 45 |
+| Peak memory of the process, MB | 193 | 208 | 371 | 1,000 |
+| Open the report, s | 0.99 (0.97-1.02) | 2.06 (2.05-2.08) | 6.79 (6.69-6.97) | 50 |
+| Filter the findings of a service, s | 0.05 | 0.18 (0.15-0.19) | 0.88 (0.85-0.91) | 8 |
+| List all items of one finding (50, 250, 1,000), s | 0.12 | 0.86 (0.84-1.04) | 8.17 (8.00-8.18) | 60 |
+
+Time limits are five to nine times the median, because runners are slower and other gates run beside this one. Size and memory hardly vary, so their limits are
+closer. In addition, four times the resources may take at most eight times as long to evaluate and to write. That finds work that grows with the square.
+
+A deliberate slowdown fails: [`test_budgets.py`](../../../tests/contract/test_budgets.py).
+
+## What it found
+
+- **[D-17](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md):** a report of 6,000 resources never opened. The limit was near 3,400 resources. Repaired.
+- **[D-16](../../../.scratch/pci-01r/issues/69-d16-network-ranges-read-again.md):** security groups were compared with 5,700 ranges that were read again each time. 1,500 resources took
+  41 s; now 3.4 s. Repaired.
+
+## Compared with PCI-01
+
+The [earlier numbers](../PCI-01/PCI-01-CURRENT-ARCHITECTURE.md#performance) had seven services and no security groups, so they cannot be compared one to one. The parts that PCI-02A
+added cost little. In a profile of 1,500 resources, telling "not met" from "unknown" takes 7% of the evaluation. Copies made while the engine walks through the
+data take 70%; the new engine of PCI-04 should not need them.
+
+Listing 1,000 items takes 8 s and is the slowest step for a reader. Pages for long lists are part of PCI-07.
+
+## Limits of the measurement
+
+Collection is not measured, since it depends on the APIs. SQLite reports and the report server were not measured. Windows jobs do not run the gate.

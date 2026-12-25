@@ -1,7 +1,9 @@
 """Connects the contract tests with today's scanner. The only file of this folder that may import it."""
 import asyncio
+import contextlib
 import copy
 import json
+import time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -10,6 +12,8 @@ import ScoutSuite
 from ScoutSuite.__main__ import run_async
 from ScoutSuite.core import utils as engine_utils
 from ScoutSuite.core.findings_report import compare_results, finding_rows
+from ScoutSuite.core.processingengine import ProcessingEngine
+from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract.aws_account import REGION
 from tests.contract.aws_transport import connected
@@ -111,6 +115,26 @@ def scan_gcp_storage(buckets, folder, **options):
 def replay(folder, provider='aws', **options):
     """Evaluate a saved report again, without any provider."""
     return _run(provider, folder, fetch_local=True, **options)
+
+
+@contextlib.contextmanager
+def stopwatch():
+    """Yields a dictionary with the seconds that evaluating the rules and writing the report take."""
+    seconds = {'evaluate': 0.0, 'write': 0.0}
+
+    def timed(function, name):
+        def call(*args, **options):
+            start = time.perf_counter()
+            try:
+                return function(*args, **options)
+            finally:
+                seconds[name] += time.perf_counter() - start
+
+        return call
+
+    with patch.object(ProcessingEngine, 'run', timed(ProcessingEngine.run, 'evaluate')), \
+            patch.object(ScoutReport, 'save', timed(ScoutReport.save, 'write')):
+        yield seconds
 
 
 def read_results(path, result_format='json'):
