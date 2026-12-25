@@ -281,13 +281,19 @@ function showRow(path) {
 }
 
 /**
+ * All divs whose ID matches a pattern. Not $('div'), which fails on a page with more than about 120,000 of them
+ * @param {string} pattern
+ */
+function divsWithId(pattern) {
+    return $(Array.from(document.getElementsByTagName('div')).filter(div => div.id.match(pattern)))
+}
+
+/**
  * Shows the list
  * @param {string} path
  */
 function showList(path) {
-    $('div').filter(function () {
-        return this.id.match(path + '.list')
-    }).show()
+    divsWithId(path + '.list').show()
 }
 
 /**
@@ -295,9 +301,7 @@ function showList(path) {
  * @param {string} path
  */
 function showDetails(path) {
-    $('div').filter(function () {
-        return this.id.match(path + '.details')
-    }).show()
+    divsWithId(path + '.details').show()
 }
 
 /**
@@ -316,12 +320,8 @@ function hideList(path) {
  */
 function showItems(path) {
     path = path.replace(/.id./g, '.[^.]+.') + '.[^.]+.'
-    $('div').filter(function () {
-        return this.id.match(path + 'link')
-    }).show()
-    $('div').filter(function () {
-        return this.id.match(path + 'view')
-    }).show()
+    divsWithId(path + 'link').show()
+    divsWithId(path + 'view').show()
 }
 
 /**
@@ -330,9 +330,7 @@ function showItems(path) {
  */
 function hideItems(resourcePath) {
     let path = resourcePath.replace(/.id./g, '.[^.]+.') + '.[^.]+.view'
-    $('div').filter(function () {
-        return this.id.match(path)
-    }).hide()
+    divsWithId(path).hide()
 }
 
 /**
@@ -342,9 +340,7 @@ function hideItems(resourcePath) {
 function hideLinks(resourcePath) {
     // TODO: Handle Region and VPC hiding...
     let path = resourcePath.replace(/.id./g, '.[^.]+.') + '.[^.]+.link'
-    $('div').filter(function () {
-        return this.id.match(path)
-    }).hide()
+    divsWithId(path).hide()
 }
 
 /**
