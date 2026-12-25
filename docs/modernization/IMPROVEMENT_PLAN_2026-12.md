@@ -1,6 +1,7 @@
 # Improvement plan (proposed 2026-12-24)
 
-Status: **first batch implemented locally on 2026-12-25** (P6-A, step 1 of P6-B, steps 1-2 of P6-C); the rest is a proposal.
+Status: **first batch implemented locally on 2026-12-25** (P6-A, step 1 of P6-B, steps 1-2 of P6-C).
+Second batch, same day: steps 2-3 of P6-B and step 3 of P6-C. The rest is a proposal.
 Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `f3d94e7a`, Offline CI green on that commit.
 It continues [ROADMAP.md](ROADMAP.md) (M01-M11) and the P0-P5 batches. The rules in [AGENTS.md](../../AGENTS.md) still
 apply: offline validation, read-only collection, UNKNOWN never becomes PASS, no upstream PRs.
@@ -72,8 +73,15 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
    - `s3-bucket-world-policy-arg` skips every statement that has a `Condition`, even a weak one such as TLS-only. The
      separate S3 exposure check uses the public-policy status that AWS reports.
    - `route53-domain-transferlock-not-authorized` decides from the domain suffix only.
-2. Test the remaining 40.
-3. Add evidence policies to the 105 rules without one, starting with those that read optional or often-denied fields.
+2. Test the remaining 44 (the first estimate was 40). **Done 2026-12-25**; six more detection defects fixed. Limits left as is:
+   - `vpc-routing-tables-with-peering` cannot fire, because route tables are not collected. It now reports `unknown` when a
+     peering connection exists. Collecting route tables belongs to P6-E.
+   - `iam-managed-policy-no-attachments` cannot fire in a scan: only attached policies are collected. Collecting all of them
+     would make the other policy rules flag unattached policies.
+   - The ICMP rule does not cover ICMPv6, and the CloudFront origin rule accepts TLS 1.1.
+   - `ec2-unused-security-group` flags every group, and `iam-ec2-role-without-instances` every EC2 role, if the matching
+     network interface or instance listing failed.
+3. Add evidence policies to the 105 rules without one. **Done 2026-12-25**; see [RULE_EVIDENCE.md](RULE_EVIDENCE.md).
 4. Write the missing remediation text, danger-level rules first.
 
 Done when: every enabled rule has vulnerable, secure, absent and collection-error cases; a gate fails if a new enabled rule
@@ -83,7 +91,7 @@ has none; the untested list in `tests/data/rule-fixtures.json` also counts tests
 
 Most of the last lab report was DENIED, and the repository contains no versioned scanner policy.
 
-**Steps 1 and 2 done 2026-12-25**: see [docs/aws-policy](../aws-policy/README.md). Not yet tried against a live account.
+**All three steps done 2026-12-25**: see [docs/aws-policy](../aws-policy/README.md). Not yet tried against a live account.
 
 1. Generate the minimal policy from the API operations the collectors really call. Use upstream commit `2313966b2`
    as a reference, not as the source of truth, because this fork calls many more services.
@@ -137,4 +145,5 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
 
 ## Suggested next batch
 
-Step 3 of P6-C (preflight), then steps 2 and 3 of P6-B. The preflight needs only actions that are already in the policy.
+P6-D (attack paths that end at sensitive data). Its prerequisite, tested IAM rules, is met. Step 4 of P6-B (missing remediation
+text) is small and can go with it. Before that, try the AWS policy and `--preflight` on an account the owner approves.
