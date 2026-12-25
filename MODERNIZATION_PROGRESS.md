@@ -4,6 +4,12 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-03: review of the local modules (2026-12-25)
+
+- Ticket 83: 50 local modules without inherited imports have a [result with a reason](docs/pci/PCI-03/LOCAL-MODULES.md): 4 keep, 30 keep after changes, 3 write anew, 13 retire (package files).
+- Found while reading: X-19 to X-21 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md). X-19 can hide an open OpenSearch domain; [ticket 84](.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) waits for the owner.
+- No change of the product. One test was added. Rollback: revert the commit.
+
 ## CI and installer use Python 3.14 only (2026-12-25)
 
 - [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51828696058) passed for `f741b24d5` in both jobs with 3,620 tests, with the wheel installation on Windows.

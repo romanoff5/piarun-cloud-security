@@ -1,7 +1,7 @@
 # Disagreements between documentation and product
 
 Found by independent expectations in PCI-02. They are not adjusted in the tests; the owner decides which are repaired.
-X-08, X-10 and X-12 were repaired on 2026-12-25 by the owner's decision. The others are open.
+X-08, X-10 and X-12 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
 [Charter](../../../.scratch/pci-programme/spec.md), [specification](../../../.scratch/pci-02/spec.md).
 
 | ID | Expectation and source | Product | State |
@@ -24,3 +24,6 @@ X-08, X-10 and X-12 were repaired on 2026-12-25 by the owner's decision. The oth
 | X-16 | An alarm with `ActionsEnabled: false` does nothing, whatever actions it lists ([documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html)) | `cloudwatch-alarm-without-actions` looks at the list only | Possible false clean result of level "warning" |
 | X-17 | When AWS refuses the second page of a list, the resources of the first page are known | `get_all_pages` drops them. The service is incomplete, so nothing looks clean | Evidence is lost, but no wrong result |
 | X-18 | A finding shows what it is about ([AGENTS.md](../../../AGENTS.md): findings identify the affected objects) | The page of `cloudwatch-security-metric-alerting-missing` lists nothing, because the affected object is a Region. The results and the exports name it. Found on 2026-12-25 by opening all 166 flagged findings of the synthetic accounts in a browser; all others show their items | Display only, level "warning" |
+| X-19 | A Deny applies only when its condition is met ([documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html)). A policy that lets everyone in and denies connections without TLS is still public | `allows_everyone` calls a policy restricted as soon as it has any Deny with a condition. The notes for API Gateway named this as a limit | Possible false clean result of `opensearch-domain-open-to-everyone`, level "danger", and `apigateway-api-without-authorization`, level "warning". [Ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
+| X-20 | Broad reading rights are rights to read objects, however the pattern is written ([documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html): wildcards can stand anywhere) | `ec2-running-instance-role-broad-s3-read-candidate` compares the beginning of the text: `s3:GetBucketLocation` is flagged, `s3:G*` is not | False alarm and possible false clean result of level "warning" |
+| X-21 | `0.0.0.0/1` and `128.0.0.0/1` together are the whole internet | The rules for direct HTTPS, load balancers without a WAF, ways around a WAF and unlimited egress look for `0.0.0.0/0` or `::/0` only. The CIS rules for administration ports are right | Possible false clean result of level "warning" |
