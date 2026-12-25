@@ -51,7 +51,7 @@ No new AWS API permissions, cloud credentials, network probes or live scans.
 
 ## P5-A IAM accuracy compatibility
 
-P5-B is integrated **on top of** P5-A (`bbc9644b`) rather than replacing
+P5-B is integrated **on top of** P5-A (`d0ee8cfa`) rather than replacing
 its action/resource-scoped `identity_permission` and
 `creation_permission` checks. P5-A includes conditional Deny precedence,
 resource-specific Lambda/EC2 creation-ARN witnesses and its own regression

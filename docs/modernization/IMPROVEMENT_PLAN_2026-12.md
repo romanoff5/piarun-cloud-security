@@ -2,7 +2,7 @@
 
 Status: **first batch implemented locally on 2026-12-25** (P6-A, step 1 of P6-B, steps 1-2 of P6-C).
 Second batch, same day: steps 2-3 of P6-B and step 3 of P6-C. The rest is a proposal.
-Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `f3d94e7a`, Offline CI green on that commit.
+Evidence is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md). Baseline: `master` at `a2a08938`, Offline CI green on that commit.
 It continues [ROADMAP.md](ROADMAP.md) (M01-M11) and the P0-P5 batches. The rules in [AGENTS.md](../../AGENTS.md) still
 apply: offline validation, read-only collection, UNKNOWN never becomes PASS, no upstream PRs.
 
