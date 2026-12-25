@@ -1,4 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.base import AWSResources
 from ScoutSuite.providers.aws.utils import get_name, format_arn
 from ScoutSuite.core.fs import load_data
@@ -18,6 +19,7 @@ class NetworkACLs(AWSResources):
 
     async def fetch_all(self):
         raw_network_acls = await self.facade.ec2.get_network_acls(self.region, self.vpc)
+        AWSFacadeUtils.record_incomplete('vpc', raw_network_acls, 'DescribeNetworkAcls', self.region)
         for raw_network_acl in raw_network_acls:
             id, network_acl = self._parse_network_acl(raw_network_acl)
             self[id] = network_acl

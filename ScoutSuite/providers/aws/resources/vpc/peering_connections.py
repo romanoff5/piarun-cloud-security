@@ -1,7 +1,7 @@
 import ipaddress
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.facade.utils import IncompleteList
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.resources.base import AWSResources
 from ScoutSuite.providers.aws.utils import format_arn
 
@@ -17,9 +17,11 @@ class PeeringConnections(AWSResources):
 
     async def fetch_all(self):
         raw_peering_connections = await self.facade.ec2.get_peering_connections(self.region)
+        AWSFacadeUtils.record_incomplete('vpc', raw_peering_connections, 'DescribeVpcPeeringConnections', self.region)
 
         # Only needed, and only requested, when there is a connection that routes could use.
         route_tables = await self.facade.ec2.get_route_tables(self.region) if raw_peering_connections else []
+        AWSFacadeUtils.record_incomplete('vpc', route_tables, 'DescribeRouteTables', self.region)
         for raw_peering_connection in raw_peering_connections:
             id, peering_connection = self._parse_peering_connections(raw_peering_connection)
             peering_connection['route_table_inventory_status'] = (

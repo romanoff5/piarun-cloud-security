@@ -1,6 +1,7 @@
 import asyncio
 
 from ScoutSuite.core.console import print_exception, print_debug, print_info
+from ScoutSuite.core.run_context import current_service
 from ScoutSuite.providers.aws.utils import get_partition_name
 from ScoutSuite.utils import format_service_name
 
@@ -37,6 +38,7 @@ class BaseServicesConfig:
                 await asyncio.wait(tasks)
 
     async def _fetch(self, service, regions=None, excluded_regions=None):
+        current_service.set(service)
         try:
             print_info('Fetching resources for the {} service'.format(format_service_name(service)))
             service_config = getattr(self, service)

@@ -55,8 +55,9 @@ class IAMFacade(AWSBaseFacade):
                     n_attempts -= 1
                     await asyncio.sleep(0.1)  # Wait for 100ms before doing a new attempt.
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'GetCredentialReport')
             print_exception(f'Failed to generate credential report: {e}')
-            return []
+            return IncompleteList()
         if not report_generated and n_attempts == 0:
             print_exception(f'Failed to complete credential report generation in {n_attempts} attempts')
             return []
@@ -83,8 +84,9 @@ class IAMFacade(AWSBaseFacade):
             if 'ReportNotPresent' in str(e):
                 print_warning(f'Failed to download credential report: {e}')
             else:
+                AWSFacadeUtils.record_listing_failure('iam', e, 'GetCredentialReport')
                 print_exception(f'Failed to download credential report: {e}')
-            return []
+            return IncompleteList()
 
     async def get_groups(self):
         groups = await AWSFacadeUtils.get_all_pages('iam', None, self.session, 'list_groups', 'Groups')

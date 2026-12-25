@@ -4,7 +4,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception, print_debug, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
@@ -46,8 +46,9 @@ class S3Facade(AWSBaseFacade):
             if not buckets:
                 return []
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('s3', e, 'ListBuckets')
             print_exception(f'Failed to list buckets: {e}')
-            return []
+            return IncompleteList()
         else:
             # We need first to retrieve bucket locations before retrieving bucket details
             await get_and_set_concurrently([self._get_and_set_s3_bucket_location], buckets, region=region)

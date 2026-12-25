@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
@@ -12,8 +12,9 @@ class EFSFacade(AWSBaseFacade):
             file_systems = await AWSFacadeUtils.get_all_pages(
                 'efs', region, self.session, 'describe_file_systems', 'FileSystems')
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('efs', e, 'DescribeFileSystems', region=region)
             print_exception(f'Failed to get EFS file systems: {e}')
-            file_systems = []
+            file_systems = IncompleteList()
         else:
             await get_and_set_concurrently(
                 [self._get_and_set_tags, self._get_and_set_mount_targets], file_systems, region=region)

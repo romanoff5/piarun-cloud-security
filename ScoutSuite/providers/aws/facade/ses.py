@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import map_concurrently
 from ScoutSuite.providers.utils import run_concurrently
 
@@ -13,8 +13,9 @@ class SESFacade(AWSBaseFacade):
 
             return await map_concurrently(self._get_identity_dkim_attributes, identity_names, region=region)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ses', e, 'ListIdentities', region=region)
             print_exception(f'Failed to get SES identities: {e}')
-            return []
+            return IncompleteList()
 
     async def _get_identity_dkim_attributes(self, identity_name: str, region: str):
         ses_client = AWSFacadeUtils.get_client('ses', self.session, region)
@@ -35,8 +36,9 @@ class SESFacade(AWSBaseFacade):
                 lambda: ses_client.list_identity_policies(Identity=identity_name)['PolicyNames']
             )
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ses', e, 'IdentityPolicies', region=region)
             print_exception(f'Failed to list SES policies: {e}')
-            policy_names = []
+            policy_names = IncompleteList()
 
         if len(policy_names) == 0:
             return {}
@@ -46,5 +48,6 @@ class SESFacade(AWSBaseFacade):
                 lambda: ses_client.get_identity_policies(Identity=identity_name, PolicyNames=policy_names)['Policies']
             )
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ses', e, 'IdentityPolicies', region=region)
             print_exception(f'Failed to get SES policies: {e}')
             return None

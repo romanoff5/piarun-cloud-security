@@ -36,6 +36,13 @@ class AWSFacadeUtils:
             region=region)
 
     @staticmethod
+    def record_incomplete(scope: str, items: list, operation: str, region: str = None) -> None:
+        """Record the gap for a service that uses a list which another service's facade failed to read."""
+        context = get_current_run_context()
+        if context is not None and isinstance(items, IncompleteList):
+            context.record_collection_issue('partial', scope, operation + 'Incomplete', region=region)
+
+    @staticmethod
     async def get_all_pages(service: str, region: str, session: boto3.session.Session, paginator_name: str,
                             entity: str, **paginator_args):
         """

@@ -1,4 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.base import AWSResources
 from ScoutSuite.providers.aws.utils import get_name
 
@@ -12,6 +13,7 @@ class Subnets(AWSResources):
 
     async def fetch_all(self):
         raw_subnets = await self.facade.ec2.get_subnets(self.region, self.vpc)
+        AWSFacadeUtils.record_incomplete('vpc', raw_subnets, 'DescribeSubnets', self.region)
         for raw_subnet in raw_subnets:
             id, subnet = self._parse_subnet(raw_subnet)
             self[id] = subnet

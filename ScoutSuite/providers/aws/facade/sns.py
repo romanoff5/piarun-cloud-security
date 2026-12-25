@@ -2,21 +2,25 @@ import asyncio
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
 
 class SNSFacade(AWSBaseFacade):
-    regional_subscriptions_cache_locks = {}
-    subscriptions_cache = {}
+    def __init__(self, session):
+        super().__init__(session)
+        # Per facade, so that two scans in one process never share an inventory.
+        self.regional_subscriptions_cache_locks = {}
+        self.subscriptions_cache = {}
 
     async def get_topics(self, region: str):
         try:
             topics = await AWSFacadeUtils.get_all_pages('sns', region, self.session, 'list_topics', 'Topics')
             await get_and_set_concurrently([self._get_and_set_topic_attributes], topics, region=region)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('sns', e, 'ListTopics', region=region)
             print_exception(f'Failed to get CloudWatch alarms: {e}')
-            topics = []
+            topics = IncompleteList()
         return topics
 
     async def _get_and_set_topic_attributes(self, topic: {}, region: str):

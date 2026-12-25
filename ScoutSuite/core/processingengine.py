@@ -162,8 +162,12 @@ class ProcessingEngine:
         issues = context.collection_issues if context is not None else (
             getattr(cloud_provider, 'collection_status', {}) or {}
         ).get('issues', [])
+        # Collectors record the SDK's service name; rules use ScoutSuite's.
+        aliases = getattr(cloud_provider, 'COLLECTION_SCOPE_ALIASES', None)
+        aliases = aliases if isinstance(aliases, dict) else {}
         return frozenset(
-            issue['scope'] for issue in issues if issue.get('reason_code') not in RULE_EVALUATION_REASON_CODES
+            aliases.get(issue['scope'], issue['scope']) for issue in issues
+            if issue.get('reason_code') not in RULE_EVALUATION_REASON_CODES
         )
 
     @staticmethod

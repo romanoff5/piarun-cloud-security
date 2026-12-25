@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import map_concurrently, run_concurrently
 
 
@@ -20,8 +20,9 @@ class AcmFacade(AWSBaseFacade):
             )
             cert_arns = [cert['CertificateArn'] for cert in cert_list]
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('acm', e, 'ListCertificates', region=region)
             print_exception(f'Failed to get acm certificates: {e}')
-            return []
+            return IncompleteList()
         else:
             return await map_concurrently(self._get_certificate, cert_arns, region=region)
 

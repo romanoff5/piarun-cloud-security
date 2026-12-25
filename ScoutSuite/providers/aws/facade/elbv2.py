@@ -2,22 +2,26 @@ import asyncio
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import ec2_classic
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
 
 class ELBv2Facade(AWSBaseFacade):
-    regional_load_balancers_cache_locks = {}
-    load_balancers_cache = {}
+    def __init__(self, session):
+        super().__init__(session)
+        # Per facade, so that two scans in one process never share an inventory.
+        self.regional_load_balancers_cache_locks = {}
+        self.load_balancers_cache = {}
 
     async def get_load_balancers(self, region: str, vpc: str):
         try:
             await self.cache_load_balancers(region)
             return [load_balancer for load_balancer in self.load_balancers_cache[region] if load_balancer['VpcId'] == vpc]
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('elbv2', e, 'DescribeLoadBalancers', region=region)
             print_exception(f'Failed to get ELBv2 load balancers: {e}')
-            return []
+            return IncompleteList()
 
     async def cache_load_balancers(self, region):
         async with self.regional_load_balancers_cache_locks.setdefault(region, asyncio.Lock()):

@@ -7,7 +7,10 @@ used to reflect that.
 
 import abc
 import asyncio
+import re
+
 from ScoutSuite.core.console import print_exception
+from ScoutSuite.core.run_context import current_service, get_current_run_context, safe_collection_issue_code
 
 
 async def call(child_name, child):
@@ -16,6 +19,13 @@ async def call(child_name, child):
         task = asyncio.ensure_future(child())
         await task
     except Exception as e:
+        # The resources of this type are now missing, which must not look like an empty inventory.
+        context, service = get_current_run_context(), current_service.get()
+        if context is not None and service is not None:
+            region = getattr(getattr(child, '__self__', None), 'region', None)
+            context.record_collection_issue(
+                'failed', service, safe_collection_issue_code(f'ResourceFetchFailed.{child_name}'),
+                region=region if isinstance(region, str) and re.fullmatch(r'[A-Za-z0-9-]{1,64}', region) else None)
         print_exception(f'Failed to call {child.__name__}() for resource {child_name}: {e}')
 
 

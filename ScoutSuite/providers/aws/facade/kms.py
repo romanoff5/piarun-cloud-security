@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 import json
 from botocore.exceptions import ClientError
@@ -22,8 +22,9 @@ class KMSFacade(AWSBaseFacade):
                  self._get_and_set_key_aliases],
                 keys, region=region)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('kms', e, 'ListKeys', region=region)
             print_exception(f'Failed to get KMS keys: {e}')
-            keys = []
+            keys = IncompleteList()
         return keys
 
     async def _get_and_set_key_policy(self, key: {}, region: str):

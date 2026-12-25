@@ -4,16 +4,19 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import ec2_classic
 from ScoutSuite.providers.utils import get_and_set_concurrently
 
 
 class ElastiCacheFacade(AWSBaseFacade):
-    regional_clusters_cache_locks = {}
-    regional_subnets_cache_locks = {}
-    clusters_cache = {}
-    subnets_cache = {}
+    def __init__(self, session):
+        super().__init__(session)
+        # Per facade, so that two scans in one process never share an inventory.
+        self.regional_clusters_cache_locks = {}
+        self.regional_subnets_cache_locks = {}
+        self.clusters_cache = {}
+        self.subnets_cache = {}
 
     async def get_clusters(self, region, vpc):
         await self.cache_clusters(region)
@@ -51,6 +54,7 @@ class ElastiCacheFacade(AWSBaseFacade):
             # describe_cache_security_groups will throw an InvalidParameterValueException exception.
             pass
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('elasticache', e, 'DescribeCacheSecurityGroups', region=region)
             print_exception(f'Failed to get ElastiCache security groups: {e}')
 
         return []
@@ -80,5 +84,7 @@ class ElastiCacheFacade(AWSBaseFacade):
                 'elasticache', region, self.session, 'describe_cache_parameter_groups', 'CacheParameterGroups')
         except ClientError as e:
             if e.response['Error']['Code'] != 'InvalidParameterValue':
+                AWSFacadeUtils.record_listing_failure('elasticache', e, 'DescribeCacheParameterGroups', region=region)
                 print_exception(f'Failed to describe cache parameter groups: {e}')
+                return IncompleteList()
             return []

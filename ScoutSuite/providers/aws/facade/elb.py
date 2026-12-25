@@ -2,24 +2,28 @@ import asyncio
 
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import ec2_classic
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently, map_concurrently
 from ScoutSuite.providers.utils import get_non_provider_id
 
 
 class ELBFacade(AWSBaseFacade):
-    regional_load_balancers_cache_locks = {}
-    load_balancers_cache = {}
-    policies_cache = set()
+    def __init__(self, session):
+        super().__init__(session)
+        # Per facade, so that two scans in one process never share an inventory.
+        self.regional_load_balancers_cache_locks = {}
+        self.load_balancers_cache = {}
+        self.policies_cache = set()
 
     async def get_load_balancers(self, region: str, vpc: str):
         try:
             await self.cache_load_balancers(region)
             return [load_balancer for load_balancer in self.load_balancers_cache[region] if load_balancer['VpcId'] == vpc]
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('elb', e, 'DescribeLoadBalancers', region=region)
             print_exception(f'Failed to get ELB load balancers: {e}')
-            return []
+            return IncompleteList()
 
     async def cache_load_balancers(self, region):
         async with self.regional_load_balancers_cache_locks.setdefault(region, asyncio.Lock()):
@@ -76,8 +80,9 @@ class ELBFacade(AWSBaseFacade):
             # Because _get_policies returns a list, policies has to be flatten:
             return [policy for nested_policy in policies for policy in nested_policy]
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('elb', e, 'DescribeLoadBalancers', region=region)
             print_exception(f'Failed to describe ELB policies: {e}')
-            return []
+            return IncompleteList()
 
     async def _get_policies(self, load_balancer: dict, region: str):
             if len(load_balancer['policy_names']) == 0:
@@ -90,5 +95,6 @@ class ELBFacade(AWSBaseFacade):
                     PolicyNames=load_balancer['policy_names'])['PolicyDescriptions']
                 )
             except Exception as e:
+                AWSFacadeUtils.record_listing_failure('elb', e, 'DescribeLoadBalancerPolicies', region=region)
                 print_exception(f'Failed to retrieve load balancer policies: {e}')
-                return []
+                return IncompleteList()

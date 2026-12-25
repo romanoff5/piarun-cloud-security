@@ -1,3 +1,4 @@
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
 from ScoutSuite.providers.aws.utils import format_arn
 
@@ -17,6 +18,8 @@ class Vpcs(AWSCompositeResources):
 
     async def fetch_all(self):
         raw_vpcs = await self.facade.ec2.get_vpcs(self.region)
+        # Every service that walks its resources per VPC is blind without this list, not only EC2.
+        AWSFacadeUtils.record_incomplete(type(self).__module__.split('.')[-2], raw_vpcs, 'DescribeVpcs', self.region)
 
         for raw_vpc in raw_vpcs:
             vpc_id, vpc = self._parse_vpc(raw_vpc)

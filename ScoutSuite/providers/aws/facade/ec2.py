@@ -11,13 +11,14 @@ from ScoutSuite.providers.utils import run_concurrently
 
 
 class EC2Facade(AWSBaseFacade):
-    regional_flow_logs_cache_locks = {}
-    flow_logs_cache = {}
 
     def __init__(self, session: boto3.session.Session, owner_id: str):
         self.owner_id = owner_id
 
         super().__init__(session)
+        # Per facade, so that two scans in one process never share an inventory.
+        self.regional_flow_logs_cache_locks = {}
+        self.flow_logs_cache = {}
 
     async def get_instance_user_data(self, region: str, instance_id: str):
         ec2_client = AWSFacadeUtils.get_client('ec2', self.session, region)
@@ -98,8 +99,9 @@ class EC2Facade(AWSBaseFacade):
 
             return instances
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeInstances', region=region)
             print_exception(f'Failed to describe EC2 instances: {e}')
-            return []
+            return IncompleteList()
 
     async def get_security_groups(self, region: str, vpc: str):
         filters = [{'Name': 'vpc-id', 'Values': [vpc]}]
@@ -107,8 +109,9 @@ class EC2Facade(AWSBaseFacade):
             return await AWSFacadeUtils.get_all_pages(
                 'ec2', region, self.session, 'describe_security_groups', 'SecurityGroups', Filters=filters)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeSecurityGroups', region=region)
             print_exception(f'Failed to describe EC2 security groups: {e}')
-            return []
+            return IncompleteList()
 
     async def get_default_vpc_usage(self, region, vpc_id):
         """Bounded IGW and ENI census; denied/partial inventory stays UNKNOWN."""
@@ -156,8 +159,9 @@ class EC2Facade(AWSBaseFacade):
         try:
             return await run_concurrently(lambda: ec2_client.describe_vpcs()['Vpcs'])
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeVpcs', region=region)
             print_exception(f'Failed to describe EC2 VPC: {e}')
-            return []
+            return IncompleteList()
 
     async def get_images(self, region: str):
         filters = [{'Name': 'owner-id', 'Values': [self.owner_id]}]
@@ -165,8 +169,9 @@ class EC2Facade(AWSBaseFacade):
         try:
             return await run_concurrently(lambda: client.describe_images(Filters=filters)['Images'])
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeImages', region=region)
             print_exception(f'Failed to get EC2 images: {e}')
-            return []
+            return IncompleteList()
 
     async def get_network_interfaces(self, region: str, vpc: str):
         filters = [{'Name': 'vpc-id', 'Values': [vpc]}]
@@ -174,8 +179,9 @@ class EC2Facade(AWSBaseFacade):
             return await AWSFacadeUtils.get_all_pages(
                 'ec2', region, self.session, 'describe_network_interfaces', 'NetworkInterfaces', Filters=filters)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeNetworkInterfaces', region=region)
             print_exception(f'Failed to get EC2 network interfaces: {e}')
-            return []
+            return IncompleteList()
 
     async def get_volumes(self, region: str):
         try:
@@ -183,8 +189,9 @@ class EC2Facade(AWSBaseFacade):
             await get_and_set_concurrently([self._get_and_set_key_manager], volumes, region=region)
             return volumes
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeVolumes', region=region)
             print_exception(f'Failed to get EC2 volumes: {e}')
-            return []
+            return IncompleteList()
 
     async def _get_and_set_key_manager(self, volume: {}, region: str):
         kms_client = AWSFacadeUtils.get_client('kms', self.session, region)
@@ -209,8 +216,9 @@ class EC2Facade(AWSBaseFacade):
             snapshots = await AWSFacadeUtils.get_all_pages(
                 'ec2', region, self.session, 'describe_snapshots', 'Snapshots', Filters=filters)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeSnapshots', region=region)
             print_exception(f'Failed to get snapshots: {e}')
-            snapshots = []
+            snapshots = IncompleteList()
         else:
             await get_and_set_concurrently([self._get_and_set_snapshot_attributes], snapshots, region=region)
         return snapshots
@@ -234,16 +242,13 @@ class EC2Facade(AWSBaseFacade):
             return await AWSFacadeUtils.get_all_pages(
                 'ec2', region, self.session, 'describe_network_acls', 'NetworkAcls', Filters=filters)
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeNetworkAcls', region=region)
             print_exception(f'Failed to get EC2 network ACLs: {e}')
-            return []
+            return IncompleteList()
 
     async def get_flow_logs(self, region: str):
-        try:
-            await self.cache_flow_logs(region)
-            return self.flow_logs_cache[region]
-        except Exception as e:
-            print_exception(f'Failed to get EC2 flow logs: {e}')
-            return []
+        await self.cache_flow_logs(region)  # Records its own failure.
+        return self.flow_logs_cache[region]
 
     async def cache_flow_logs(self, region: str):
         async with self.regional_flow_logs_cache_locks.setdefault(region, asyncio.Lock()):
@@ -265,8 +270,9 @@ class EC2Facade(AWSBaseFacade):
         try:
             subnets = await run_concurrently(lambda: ec2_client.describe_subnets(Filters=filters)['Subnets'])
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeSubnets', region=region)
             print_exception(f'Failed to describe EC2 subnets: {e}')
-            return None
+            return IncompleteList()
         else:
             await get_and_set_concurrently([self._get_and_set_subnet_flow_logs], subnets, region=region)
             return subnets

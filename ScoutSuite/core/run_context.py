@@ -17,6 +17,8 @@ from asyncio_throttle import Throttler
 
 
 _active_context: ContextVar[Optional['RunContext']] = ContextVar('scoutsuite_context', default=None)
+# The service that the current task collects. Tasks started for its resources inherit it.
+current_service: ContextVar[Optional[str]] = ContextVar('scoutsuite_service', default=None)
 
 
 def safe_collection_issue_code(reason: str) -> str:

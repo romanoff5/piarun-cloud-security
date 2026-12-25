@@ -2,7 +2,7 @@ import json
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import get_and_set_concurrently
 from ScoutSuite.providers.utils import run_concurrently
 
@@ -14,8 +14,9 @@ class CloudFormation(AWSBaseFacade):
             stacks = await AWSFacadeUtils.get_all_pages(
                 'cloudformation', region, self.session, 'list_stacks', 'StackSummaries')
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('cloudformation', e, 'ListStacks', region=region)
             print_exception(f'Failed to get CloudFormation stack: {e}')
-            stacks = []
+            stacks = IncompleteList()
         else:
             stacks = [stack for stack in stacks if not CloudFormation._is_stack_deleted(stack)]
             await get_and_set_concurrently(
