@@ -1,6 +1,6 @@
 # PCI-01 Current architecture
 
-Read from the code at the [audited commit](PCI-01-PROVENANCE-ANALYSIS.md#baseline) and checked with synthetic data. No cloud API was called.
+Revision 2, 2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md). Read from the code at the [audited commit](PCI-01-PROVENANCE-ANALYSIS.md#baseline) and checked with synthetic data. No cloud API was called.
 
 ## Life of a scan
 
@@ -42,7 +42,7 @@ separate requirement files and locks exist for AWS only.
 
 ## Coupling
 
-661 modules with 1,641 internal imports, of which 36 are inside functions.
+660 modules read, with 1,646 distinct imports of each other and 28 more that exist only inside functions ([counting](PCI-01R-RECONCILIATION.md#imports)).
 
 | Finding | Evidence | Effect |
 |---|---|---|
@@ -69,35 +69,38 @@ Observed with synthetic inputs under the offline guard. Rows marked "read" were 
 
 | ID | Behaviour | How seen | Consequence |
 |---|---|---|---|
-| D-01 | If a child collector fails while it is created, the error is dropped. The run had no error, no collection gap and the status `success`. The task results of `asyncio.wait` are never read (`providers/base/resources/base.py`) | Run | Missing resources look like an empty account |
-| D-02 | A rule without an evidence policy counts a missing or malformed value as checked and not flagged. Confidence says `UNKNOWN`, but the count is the same as for a secure value | Run, Azure rule | False clean result. All 294 AWS rules of the default ruleset have a policy; the 378 default rules of the other providers have none |
-| D-03 | If the results cannot be serialized, the JavaScript file stops after its first line (22 bytes), the SQLite file has no usable results, and the report is still created. The error is logged, exit code 200 | Run, JavaScript and SQLite | Empty report; an older results file of the same name is overwritten |
+| D-01 | If a child collector fails while it is *created*, the error is dropped. The run had no error, no collection gap and the status `success`. The task results of `asyncio.wait` are never read (`providers/base/resources/base.py`). A failure while it runs, or of a whole service, is recorded | Run | Missing resources look like an empty account |
+| D-02 | A rule without an evidence policy counts a missing or malformed value as checked and not flagged. Confidence says `UNKNOWN`, but the count is the same as for a secure value, and a service without other findings gets the status "passed" | Run, Azure rule | False clean result. All 294 AWS rules of the default ruleset have a policy; the 378 default rules of the other providers have none |
+| D-03 | If the results cannot be serialized, the JavaScript file stops after its first line (22 bytes), the SQLite file has no usable results, and the report is still created. The error is logged, exit code 200. An older results file of the same name is lost: 129 bytes became 22 | Run, JavaScript and SQLite | Empty report and lost earlier results |
 | D-04 | `--update` copies older services without their collection gaps. For Azure, a denied service changed from `incomplete` to `not_in_use`. AWS stays incomplete but loses the reason | Run | False clean result after an update |
-| D-05 | Item paths contain list positions where the data is a list. After a reorder, comparison reported one new and one resolved item for the same rule | Run | False changes. By the same mechanism an exception can hide a different object |
+| D-05 | Item paths contain list positions where the data is a list. After a reorder, comparison reported one new and one resolved item for the same rule, and an exception written for port 22 hid port 3389 | Run | False changes; an exception can hide a real finding |
 | D-06 | `map_concurrently` returns results in order of completion | Run | Where the caller keeps the list, D-05 can happen without any change in the account |
 | D-07 | `--local` assumes the partition `aws` when a provider has none | Read | Low; metadata only |
-| D-08 | Rules, templates and results are opened in the encoding of the operating system | Read | Possible failure or wrong characters on Windows |
+| D-08 | Rules, templates and results are opened in the encoding of the operating system | Run on Windows (cp1252): no fault. Results are pure ASCII and the HTML stays valid UTF-8 | Low; close or make the encoding explicit |
 | D-09 | One deferred provider may keep diagnostic values that today's evidence rules exclude | Read | Reported to the owner directly |
 
-D-01 to D-05 are in inherited code. PCI-01 does not change them.
+D-01 to D-05 are in files of inherited origin; `map_concurrently` (D-06) is local code. Neither PCI-01 nor PCI-01R changes them. Repairs are proposed as
+[PCI-02A](PCI-01-ROADMAP.md#pci-02a-assessment-correctness-and-data-integrity-stabilisation---effort-m).
 
 **Report.** The viewer runs offline and escapes values. The local server listens on loopback only, limits response sizes and checks the origin.
 SQLite results are read with a data-only decoder.
 
 ## Performance
 
-Synthetic AWS data, seven services, default ruleset, Python 3.14.4 on a Windows laptop, single runs with other work in parallel. Use the
-numbers for proportions, not as limits.
+Synthetic AWS data, seven services, default ruleset, Python 3.14.4 on a Windows laptop. Median of three runs without other work, with the range in
+brackets; the largest size ran once. Use the numbers for proportions, not as limits.
 
 | Resources | Checked items | Load ruleset | Evaluate | Save report | Results | Whole report |
 |---:|---:|---:|---:|---:|---:|---:|
-| 30 | 266 | 0.22 s | 0.03 s | 0.12 s | 0.27 MB | 6.8 MB |
-| 300 | 2,606 | 0.20 s | 0.16 s | 0.24 s | 2.2 MB | 8.7 MB |
-| 1,500 | 13,006 | 0.25 s | 0.96 s | 0.54 s | 10.9 MB | 17.4 MB |
-| 300, SQLite | 2,606 | 0.26 s | 0.19 s | 0.20 s | 2.2 MB | 8.7 MB |
+| 30 | 266 | 0.20 s | 0.02 s (0.02-0.03) | 0.12 s (0.11-0.15) | 0.27 MB | 6.8 MB |
+| 300 | 2,606 | 0.20 s | 0.13 s (0.13-0.17) | 0.18 s (0.16-0.20) | 2.2 MB | 8.7 MB |
+| 1,500 | 13,006 | 0.23 s | 0.80 s (0.79-0.84) | 0.46 s (0.40-0.47) | 10.9 MB | 17.4 MB |
+| 6,000 | 52,006 | 0.17 s | 2.7 s | 1.4 s | 43.4 MB | 49.9 MB |
+| 300, SQLite | 2,606 | 0.23 s | 0.14 s (0.13-0.16) | 0.17 s | 2.2 MB | 8.7 MB |
 
-Importing the program took 0.5 s. Peak Python memory for 300 resources was 19 MB.
+Importing the program took 0.4 s. Peak Python memory for 300 resources was 19 MB, measured once with tracing.
 
 - **Measured:** time and size grow about linearly. Evidence cards are half of the results file and rule observations a third, because both
   repeat resource data. Copying objects during traversal is the largest part of the evaluation time.
-- **Suspected, not measured:** memory for very large accounts, since everything is in memory at once; collection time, which depends on APIs.
+- **Not measured:** how the browser handles a results file of 43 MB; memory for very large accounts, since everything is in memory at once; collection time,
+  which depends on APIs.

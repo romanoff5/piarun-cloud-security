@@ -16,8 +16,10 @@ import difflib
 import fnmatch
 import hashlib
 import json
+import os
 import re
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,6 +29,7 @@ WORKERS = 6
 BINARY = ('.zip', '.ico', '.webp', '.png')
 # AGENTS.md excludes these from reading. They are compared by blob ID only and count no lines.
 UNREAD = ('.env*', '*.pem', '*.key', 'id_rsa*', 'secrets.*', '*.pcap*', '*.har', '*.log', '*.sqlite*', '*.db')
+UNREAD_FOLDERS = {'wordlists', 'node_modules', '.git', 'dist', 'build'}
 
 # Content that somebody else publishes. Everything else is measured.
 THIRD_PARTY = {
@@ -91,9 +94,12 @@ COMPONENTS = (
     ('*', 'C19', 'RETAIN'),
 )
 RULES = {'aws': ('C11', 'RETAIN'), 'azure': ('C12', 'DEFER'), 'gcp': ('C12', 'DEFER')}
-# Phase of docs/pci/PCI-01/PCI-01-ROADMAP.md that replaces or reviews a component.
+PROVIDER_PHASES = {'azure': 'PCI-09A', 'gcp': 'PCI-09B', 'kubernetes': 'PCI-10A', 'aliyun': 'PCI-10B', 'oci': 'PCI-10C',
+                   'do': 'PCI-10D'}
+# Phase of docs/pci/PCI-01/PCI-01-ROADMAP.md that replaces or reviews a component;
+# for tests, the phase that writes the contract tests.
 PHASES = {'C01': 'PCI-08', 'C02': 'PCI-08', 'C03': 'PCI-05', 'C04': 'PCI-05', 'C05': 'PCI-05', 'C06': 'PCI-05',
-          'C07': 'PCI-09', 'C08': 'PCI-10', 'C09': 'PCI-04', 'C10': 'PCI-04', 'C11': 'PCI-06', 'C12': 'PCI-09',
+          'C09': 'PCI-04', 'C10': 'PCI-04', 'C11': 'PCI-06',
           'C14': 'PCI-07', 'C15': 'PCI-07', 'C16': 'PCI-07', 'C17': 'PCI-07', 'C18': 'PCI-02', 'C19': 'PCI-08',
           'C13': 'PCI-05', 'C20': 'PCI-11'}
 LICENCES = {
@@ -102,8 +108,33 @@ LICENCES = {
 }
 
 
-def git(*arguments):
-    return subprocess.run(['git', '-C', str(ROOT), *arguments], check=True, capture_output=True).stdout
+def git(*arguments, **options):
+    return subprocess.run(['git', '-C', str(ROOT), *arguments], check=True, capture_output=True, **options).stdout
+
+
+def comparable_history(upstream, audited, folder):
+    """Two commits, upstream then audited, without the excluded paths. Returns them and the environment to read them.
+
+    Copy detection of git blame reads any file of a commit. Files that are not in the commit cannot be read. The
+    trees hold blob IDs only, and all new objects go to a temporary folder, never to the repository.
+    """
+    store = Path(git('rev-parse', '--path-format=absolute', '--git-path', 'objects').decode().strip())
+    objects = Path(folder) / 'objects'
+    objects.mkdir()
+    environment = {**os.environ, 'GIT_OBJECT_DIRECTORY': str(objects), 'GIT_ALTERNATE_OBJECT_DIRECTORIES': str(store),
+                   'GIT_INDEX_FILE': str(Path(folder) / 'index')}
+    for role in ('AUTHOR', 'COMMITTER'):
+        environment.update({f'GIT_{role}_NAME': 'audit', f'GIT_{role}_EMAIL': 'audit@invalid', f'GIT_{role}_DATE': '@0 +0000'})
+    parent, commits = [], []
+    for commit in (upstream, audited):
+        git('read-tree', commit, env=environment)
+        excluded = [path for path in tree(commit) if unread(path)]
+        if excluded:
+            git('update-index', '--force-remove', '--', *excluded, env=environment)
+        content = git('write-tree', env=environment).decode().strip()
+        commits.append(git('commit-tree', *parent, '-m', 'audit', content, env=environment).decode().strip())
+        parent = ['-p', commits[-1]]
+    return commits, environment
 
 
 def tree(commit):
@@ -127,7 +158,8 @@ def read_blobs(blobs):
 
 
 def unread(path):
-    return any(fnmatch.fnmatchcase(path.rsplit('/', 1)[-1], pattern) for pattern in UNREAD)
+    *folders, name = path.split('/')
+    return bool(UNREAD_FOLDERS & set(folders)) or any(fnmatch.fnmatchcase(name.lower(), pattern) for pattern in UNREAD)
 
 
 def assessed_as(path):
@@ -147,11 +179,7 @@ def phase_of(path, component):
     parts = path.split('/')
     provider = parts[2] if path.startswith('ScoutSuite/providers/') else \
         parts[5] if path.startswith('ScoutSuite/output/data/html/partials/') and len(parts) > 6 else ''
-    if provider in ('azure', 'gcp'):
-        return 'PCI-09'
-    if provider in ('kubernetes', 'aliyun', 'oci', 'do'):
-        return 'PCI-10'
-    return PHASES[component]
+    return PROVIDER_PHASES.get(provider) or PHASES[component]
 
 
 def licence_of(row):
@@ -210,12 +238,12 @@ def python_units(raw):
 BLAME_HEADER = re.compile(rb'^(\^?)([0-9a-f]{40}) \d+ \d+')
 
 
-def blame(upstream, audited, path):
-    """(lines that reached the audited commit from upstream, all lines), blank lines left out.
+def blame(upstream, audited, path, environment):
+    """(lines of the audited file that are already in the upstream tree, all lines), blank lines left out.
 
-    ``-w -M -C -C`` follows moved lines, and lines copied from any file that existed when this one was created.
+    ``-w -M -C -C`` follows moved lines, and lines copied from any upstream file when this file is new.
     """
-    raw = git('blame', '--porcelain', '-w', '-M', '-C', '-C', upstream + '..' + audited, '--', path)
+    raw = git('blame', '--porcelain', '-w', '-M', '-C', '-C', upstream + '..' + audited, '--', path, env=environment)
     boundary, commit, old, total = set(), None, 0, 0
     for line in raw.split(b'\n'):
         header = BLAME_HEADER.match(line)
@@ -312,8 +340,9 @@ def measure(upstream, audited):
     need_blame = [path for path, blob in after.items()
                   if before.get(path) != blob and blob not in by_blob and not path.endswith(BINARY)
                   and not unread(path)]
-    with ThreadPoolExecutor(WORKERS) as pool:
-        blamed = dict(zip(need_blame, pool.map(lambda path: blame(upstream, audited, path), need_blame)))
+    with tempfile.TemporaryDirectory(prefix='pci-audit-') as folder, ThreadPoolExecutor(WORKERS) as pool:
+        (first, second), environment = comparable_history(upstream, audited, folder)
+        blamed = dict(zip(need_blame, pool.map(lambda path: blame(first, second, path, environment), need_blame)))
     pools = collections.defaultdict(dict)
     for path, blob in before.items():
         if not path.endswith(BINARY) and not unread(path) and len(content[blob]) < 500000:

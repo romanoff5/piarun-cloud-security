@@ -1,47 +1,43 @@
 # PCI-01 Executive summary
 
-Audit of Piarun Cloud Security at `f8b62485e` against Scout Suite `7909f2fc6` (5.14.0), its direct ancestor. Status: **PASS**
-([criteria](PCI-01-ACCEPTANCE-REPORT.md)). No scanner code was changed.
+Revision 2, 2026-12-25, after the [reconciliation PCI-01R](PCI-01R-RECONCILIATION.md).
 
-The [programme charter](../../../.scratch/pci-programme/spec.md) sets the direction: complete implementation independence and licensing autonomy.
+Audit of Piarun Cloud Security at `f8b62485e` against Scout Suite `7909f2fc6` (5.14.0), its direct ancestor. The analysis is complete
+([criteria](PCI-01-ACCEPTANCE-REPORT.md)). No scanner code was changed. The [programme charter](../../../.scratch/pci-programme/spec.md) sets the direction: complete
+implementation independence and licensing autonomy.
 
-**Independence is achievable, but only by writing new code beside the old, not by editing it.** 61% of the production lines still come from Scout
-Suite. More than half of them belong to providers other than AWS.
+**Independence is achievable, but only by writing new code beside the old, not by editing it.** 62% of the production lines still come from Scout Suite. More than half of
+these belong to providers other than AWS.
 
 ## Answers
 
-**How much inherited implementation remains?** 57,655 of 94,257 production lines (61%), without third-party data. In Python functions, 12,031 lines
-are unchanged, 3,904 modified, 1,054 rewritten and 18,966 new. Tests: 5%. Every main step of a scan except the run context and the evidence
-policies passes through inherited code. [Details](PCI-01-PROVENANCE-ANALYSIS.md#result)
+**How much inherited implementation remains?** 58,086 of 94,257 production lines (62%), without third-party data. In Python functions, 12,031 lines are unchanged, 3,904
+modified, 1,054 rewritten and 18,966 new. Tests: 5%. Every main step of a scan except the run context and the evidence policies passes through inherited code.
+[Details](PCI-01-PROVENANCE-ANALYSIS.md#result)
 
 **Which parts are significant?**
 
 | Inherited | Local |
 |---|---|
-| Azure and GCP (17,786 lines), four small providers (15,380) | Evidence policies, evidence cards, comparison, replay |
+| Azure and Google Cloud (17,786 lines), four smaller providers (15,380) | Evidence policies, evidence cards, comparison, replay |
 | Rule conditions, traversal, ruleset loading | Attack paths, coverage matrix, run context |
-| Provider base, AWS preprocessing | 183 of 294 default AWS rules, newer AWS services |
-| Main viewer script, 72% of the templates | Almost all tests, tools and CI |
+| Provider base, AWS preprocessing | 183 of the 294 AWS rules enabled by default, newer AWS services |
+| Main viewer script, 72% of the template lines | Almost all tests, tools and CI |
 
-**What constrains development?** One dictionary without a schema is model, input, result and viewer data at once. Shared code knows single providers.
-Adding one AWS service touched 47 files. 89 of 139 local modules import inherited ones, mostly the same five.
-[Details](PCI-01-CURRENT-ARCHITECTURE.md#coupling)
+**What constrains development?** One dictionary without a schema is model, input, result and viewer data at once. Shared code knows single providers. Adding one AWS service
+touched 47 files. 89 of 139 local modules import inherited ones, mostly the same five. [Details](PCI-01-CURRENT-ARCHITECTURE.md#coupling)
 
-**What should not be rewritten?** The local modules named above: review and move them. The hardened report server, authentication and tested AWS
-collectors are sound; replace them last within their phase. [Details](PCI-01-COMPONENT-ASSESSMENT.md#what-must-not-be-rewritten)
+**What should not be rewritten?** The local modules named above: review and move them. The hardened report server, authentication and tested AWS collectors are sound; replace
+them last within their phase. [Details](PCI-01-COMPONENT-ASSESSMENT.md#what-must-not-be-rewritten)
 
-**What does replacement bring besides independence?** It removes five confirmed ways to lose or misjudge results. The most important: a
-failed collector can be reported as success, and rules of other providers count missing values as clean.
+**What is wrong today?** Confirmed with synthetic data: failures and gaps can get lost, missing values count as clean, a failed write destroys earlier results, and an exception can
+hide another object after a reorder. These are repaired first, in PCI-02A, and do not wait for replacements.
 [Details](PCI-01-CURRENT-ARCHITECTURE.md#data-integrity)
 
-**What must come first?** The owner's review of the roadmap. Then contract tests that do not depend on modules, a written independence standard, and a CI
-check that inherited lines only decrease.
+**What stays stable for users?** Results schema 1, rule IDs, exception files, exports, flags, exit codes and the `scout` commands. [Contracts](PCI-01-TARGET-ARCHITECTURE.md#contracts)
 
-**Which phase is safest next?** PCI-02, the regression safety net. It changes no production code.
-
-**Which licence questions are open?** Eight, L-01 to L-08. The urgent ones: what the independent product may keep from formats, IDs and names; whether
-AI-assisted and local code can count as independent; the notice for container files; GPL duties for HTML reports sent to customers.
-[Details](PCI-01-LICENCE-ASSESSMENT.md#open-questions)
+**Which licence questions are open?** Eleven, in two groups. *Distribution today*: four have cheap precautions that only need approval (L-02, L-03, L-05, L-09). *Licensing autonomy
+later*: decided in PCI-12. They do not stop engineering work. [Details](PCI-01-LICENCE-ASSESSMENT.md#open-questions)
 
 ## Direction
 
@@ -50,17 +46,15 @@ A new `piarun` package grows beside the old one, never imports it, and takes ove
 
 | Phase | Result |
 |---|---|
-| PCI-02, PCI-03 | Safety net; governance and contracts |
-| PCI-04 to PCI-08 | Engine, AWS, AWS rules, reporting, application. **AWS-only product without inherited code**, 44% of the lines |
-| PCI-09, PCI-10 | Other providers, replaced or removed; 56% |
-| PCI-11, PCI-12 | Retirement; final verification with two separate answers: technical independence and licensing autonomy |
+| PCI-02, PCI-02A | Governance, safety net; repaired defects |
+| PCI-03 to PCI-08 | Contracts, engine, AWS adapter, AWS rules, reporting, application |
+| **AWS Independence Gate** | Wheel, source distribution, image, report, assets, dependencies and notices examined. 44.5% of the inherited lines are replaced by then |
+| PCI-09A, PCI-09B | Azure and Google Cloud, strategic providers, 29.7% |
+| PCI-10A to PCI-10D | Kubernetes, Alibaba Cloud, Oracle Cloud, DigitalOcean: evaluated one by one, 25.7% |
+| PCI-11, PCI-12 | Retirement; final gate with two separate answers: technical independence and licensing autonomy |
 
-[Roadmap](PCI-01-ROADMAP.md) and [risks](PCI-01-RISK-REGISTER.md).
+[Roadmap](PCI-01-ROADMAP.md), [risks](PCI-01-RISK-REGISTER.md), [decisions and open questions](PCI-01R-DECISION-LOG.md).
 
-## Decisions for the owner
+## Needed from the owner
 
-1. Review the roadmap. PCI-02 waits for this.
-2. Fix D-01, D-03 and D-04 now as small separate changes, or leave them for their phases?
-3. Same repository with a separate package (recommended), or a new repository?
-4. Which of the six other providers are really needed? This decides more than half of the work.
-5. Which of L-01 to L-08 need legal review now? L-02 and L-03 concern today's releases.
+The [list of approvals](PCI-01R-DECISION-LOG.md#approvals-needed). First: approval of the roadmap, then of PCI-02 and PCI-02A.

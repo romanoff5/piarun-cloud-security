@@ -1,6 +1,6 @@
 # PCI-01 Target architecture and migration
 
-Objective, from the [programme charter](../../../.scratch/pci-programme/spec.md): an independently implemented Piarun Cloud
+Revision 2, 2026-12-25. Objective, from the [programme charter](../../../.scratch/pci-programme/spec.md): an independently implemented Piarun Cloud
 Security, including engine, adapters, rules, data models, tests, templates and reports. Equivalent functions and interoperability are allowed. This
 document proposes; it does not authorize work.
 
@@ -19,7 +19,7 @@ flowchart TD
     INV --> ENG[Assessment engine]
     RULES[Rules and rulesets] --> ENG
     ENG --> FIND[(Findings with evidence)]
-    FIND --> RES[(Results, versioned schema)]
+    FIND --> RES[(Results, external schema 1)]
     INV --> RES
     RES --> REP[HTML report]
     RES --> EXP[Exports and comparison]
@@ -28,13 +28,14 @@ flowchart TD
 
 | Module | Responsibility | Rule |
 |---|---|---|
-| `piarun.model` | Resource, gap, finding, item, evidence, results | No provider and no output code. Versioned schema |
+| `piarun.model` | Resource, gap, finding, item, evidence | Internal and typed. No provider and no output code |
+| `piarun.contracts` | Mapping between the model and the external formats | The only place that knows field names of schema 1 |
 | `piarun.engine` | Load rules, evaluate, aggregate | Outcomes: passed, flagged, unknown, not applicable. An error is always unknown |
 | `piarun.rules` | Rules as data, rulesets, control mappings, texts | Own format, own texts, public sources named |
 | `piarun.providers.*` | Authentication, collection, normalization | Only place with SDK calls. Failures become gaps. One package for each provider |
 | `piarun.scan` | Stages, limits, cancellation, exit codes | No provider names |
 | `piarun.report` | Results writer, HTML, exports, local viewer | Works from results only, offline, escapes everything |
-| `piarun.legacy` | Old report reader and rule ID aliases | Written from the documented format. Removed when no longer needed |
+| `piarun.legacy` | Reader for reports of schema 0 | Written from observed files |
 
 Not needed: services, databases, message queues, plugin frameworks, a web framework.
 
@@ -53,31 +54,41 @@ flowchart LR
 
 - New code goes to a new package, `piarun`. **It never imports `ScoutSuite`**; a CI check enforces this.
 - The inherited program calls new modules through a bridge. The bridge belongs to the old side and is deleted with it.
-- Each part goes through the same steps: written contract, implementation, contract tests, both versions side by side on synthetic data, switch
-  with a way back, one release of observation, deletion of the old part.
-- The provenance tool counts inherited lines for each phase. **CI lets the number only go down.**
+- Each part goes through the same steps: written contract, contract tests, implementation, both versions side by side on synthetic data, switch
+  with a way back, one release of observation, deletion of the old part and of tests that are proven to be replaced.
+- The provenance tool counts inherited lines for each phase. After PCI-03 CI lets the number only go down. This shows progress, not independence.
+- From PCI-08 there are **two distributions**: `piarun` with AWS, and a compatibility distribution with the inherited adapters of the other providers. Without this
+  split no artefact could pass the [AWS gate](PCI-01-ROADMAP.md#aws-independence-gate---effort-m), and no provider would have to be removed for it.
 
 ### Alternatives
 
 | Option | For | Against | Decision |
 |---|---|---|---|
 | A. Edit inherited files step by step | Smallest steps | The result remains derived from the original; independence cannot be shown | Rejected |
-| B. New package beside the old one in this repository | Small steps, rollback, shared tests, one release | Old source is close at hand; the discipline must be enforced | **Recommended** |
+| B. New package beside the old one in this repository | Small steps, rollback, shared tests, one release | Old source is close at hand; the discipline must be enforced | **Chosen by the owner** |
 | C. New repository from the start | Clearest record | Two products to maintain, late integration, heavy for one maintainer | Not needed. The Git history stays as it is; it is also evidence |
 | D. Complete rewrite, then one switch | No bridge | Long time without a product, no comparison | Rejected |
 
 If stronger separation is wanted, write the parts with much free expression in a separate workspace and import the result with its ledger entry.
-If the owner prefers C, decide before PCI-04; that is the cheapest moment.
 
-### Contracts and compatibility
+### Contracts
 
-| Contract | During the transition | Final |
-|---|---|---|
-| Flags, exit codes | Unchanged | Own command; old name as an alias until PCI-11 |
-| Results schema 1 | Still written, converted from the new model | Schema 2 only; old reports open through the reader |
-| Rule IDs | Unchanged | Own IDs with an alias table, so comparison and exceptions continue |
-| Item paths | Kept in old results | Content-based keys; exceptions are converted, and one that cannot be matched is reported |
-| Exports | Fingerprints unchanged | A change is announced once with a mapping |
+**The internal model and the external formats are different things.** The internal model is typed, belongs to `piarun`, and may change with every release. The external
+formats are what users, scripts and old reports depend on. One small mapping connects them, so that a change inside does not reach outside.
+
+| External contract | Rule for the whole programme and after it |
+|---|---|
+| Results schema 1, JavaScript and SQLite | Stays the written format. New fields may be added; no field is renamed, removed or given another meaning. Versions 0 and 1 stay readable |
+| New results schema | Only if a need is shown that additions cannot meet. It then needs a decision record, a converter in both directions and the owner's approval |
+| Rule IDs | Stay as they are, also when a rule is written anew. No alias table is planned. If a legal review objects to the list as a whole (L-06, L-11), an alias table is the fallback |
+| Finding, resource and exception identifiers | Stay. Old exception files work. A content key for items in lists is *added*; an exception that points to a list position is reported |
+| Exports | SARIF, OCSF, CSV, JSON lines keep their fields and fingerprints. A better fingerprint is added under a new version name |
+| Flags, exit codes, `scout` commands | Stay. New command names are added |
+| Report file names | Old names stay readable. New names, if wanted, come in PCI-08 with both accepted |
+| Python imports of `ScoutSuite` | Not a promised interface, except `run` and `run_async`. They end with PCI-11, announced one release before |
+
+Existing formats are described from observed files, not from the code that writes them, because of
+[paragraph 43 of C-406/10](PCI-01-LICENCE-ASSESSMENT.md#limits-of-the-case-for-this-project).
 
 ### Replacements
 
@@ -91,4 +102,5 @@ Prerequisites and tests are in the [roadmap](PCI-01-ROADMAP.md), sizes in the [a
 | C11 inherited AWS rules | Own rules and texts | Four outcomes for every rule, maintained remediation | Ruleset version | Different judgement from users' habits |
 | C14, C15, C16 reporting | `piarun.report` | Atomic files (D-03), one generic renderer, smaller reports | Old renderer reads schema 1 | Details users rely on in old pages |
 | C01, C02, C19 application | `piarun.scan`, own packaging | Clear stages, provider extras | Old command stays installed | Scripts that use internals |
-| C07, C08, C12 other providers | New adapters, or removal | Supported SDKs, real gaps | Last release with the old adapter | Cost against real use |
+| C07, C12 Azure and Google Cloud | New adapters and rules | Supported SDKs, real gaps | Compatibility distribution | Size of the work |
+| C08, C12 other four providers | Decided for each after evaluation | Clear state for users | Compatibility distribution | Cost against real use |

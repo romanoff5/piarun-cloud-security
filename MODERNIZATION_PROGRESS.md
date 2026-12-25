@@ -4,7 +4,21 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-01R: roadmap review and reconciliation (2026-12-25)
+
+- Documents, planning and two audit tools only. No scanner code, rule, test, gate, license or provider changed. PCI-02 has not started.
+- Figures were measured again without excluded paths and now come from one file. Inherited production lines: 58,086 of 94,257 (62%); the first count was 57,655 (61%). Every
+  change is explained in the [reconciliation](docs/pci/PCI-01/PCI-01R-RECONCILIATION.md).
+- The [roadmap](docs/pci/PCI-01/PCI-01-ROADMAP.md) starts with minimum provenance governance, adds PCI-02A for confirmed defects and an AWS Independence Gate, keeps results
+  schema 1 and rule IDs stable, and splits the large phases into [61 proposed tickets](.scratch/pci-01r/spec.md#tickets).
+- The [licence assessment](docs/pci/PCI-01/PCI-01-LICENCE-ASSESSMENT.md) uses the full judgment C-406/10 and the Polish act, and separates distribution today from later autonomy.
+- Waiting for the owner: [approvals](docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed) and the [PCI-02 proposal](.scratch/pci-02/spec.md).
+- Rollback: revert the commit.
+
 ## PCI-01: provenance and architecture audit (2026-12-25)
+
+Figures in this entry are from the first count; the entry above has the reconciled ones.
+
 
 - Analysis only: no scanner code, rule, test or gate changed. Audited commit `f8b62485e`, reference Scout Suite `7909f2fc6`.
 - 61% of the production lines still come from Scout Suite; more than half of these belong to providers other than AWS.

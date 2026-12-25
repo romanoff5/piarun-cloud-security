@@ -1,7 +1,8 @@
 # PCI-01 Provenance analysis
 
-Data: [PCI-01-PROVENANCE-INVENTORY.csv](PCI-01-PROVENANCE-INVENTORY.csv), one row for each of the 2,262 tracked files. The numbers show how
-text and structure correspond to Scout Suite. They are not proof of authorship, ownership or independence.
+Revision 2, 2026-12-25; all numbers follow the [reconciliation](PCI-01R-RECONCILIATION.md) under the [programme charter](../../../.scratch/pci-programme/spec.md).
+Data: [PCI-01-PROVENANCE-INVENTORY.csv](PCI-01-PROVENANCE-INVENTORY.csv), one row for each of the 2,262 tracked files, and the
+[metrics](PCI-01-METRICS.json) made from it. The numbers show how text and structure correspond to Scout Suite. They are not proof of authorship, ownership or independence.
 
 ## Baseline
 
@@ -22,15 +23,17 @@ has no tag for 5.14.0; its last tag is in the 5.13 series.
 ## Method
 
 ```text
-python -B tools/pci_provenance.py --audited f8b62485ef359745e78189daf93564a1954c76c1 --csv FILE --json FILE --authors
+python -B tools/pci_provenance.py --audited f8b62485e --csv FILE --json SUMMARY
+python -B tools/pci_metrics.py --audited f8b62485e --inventory FILE --provenance SUMMARY --output METRICS
 ```
 
-It needs a full clone, reads Git objects only and takes about 75 seconds. Lines are non-blank lines.
+Both need a full clone, read Git objects only and take about two minutes. Lines are non-blank lines.
 
 1. Compare each file with the reference: same blob, moved blob, or same content after formatting is removed (syntax tree for Python, sorted
    keys for JSON).
-2. For the rest, `git blame -w -M -C -C` counts the lines that come from the reference, including moved and copied lines.
-3. A second, independent count compares the two versions of a file with a sequence matcher. For production it gives 56,110 lines instead of 57,655, a difference of 3%.
+2. For the rest, `git blame -w -M -C -C` between the two trees, without the excluded paths, counts the lines that come from the reference, including
+   moved and copied lines.
+3. A second, independent count compares the two versions of a file with a sequence matcher. For production it gave 3% fewer lines.
 4. New files are compared with every upstream file of the same type, to find copies that blame missed.
 5. Python functions are compared by syntax tree across all files.
 
@@ -49,22 +52,22 @@ do-not-read list. They were compared by blob ID only; the second one changed and
 
 ## Result
 
-Production is `ScoutSuite/` and `scout.py`. Of 145,745 production lines, 51,566 are third-party data (almost all of it the AWS IP range
-list). **Of the other 94,257 lines, 57,655 (61%) come from upstream.**
+Production is `ScoutSuite/` and `scout.py`. Of 145,823 production lines, 51,566 are third-party data (almost all of it the AWS IP range
+list). **Of the other 94,257 lines, 58,086 (62%) come from upstream.**
 
 | Category | Production files | Lines | From upstream | Test files | Lines | From upstream |
 |---|---:|---:|---:|---:|---:|---:|
 | P1 original | 1,100 | 34,292 | 34,292 | 58 | 806 | 806 |
-| P2 modified | 262 | 30,314 | 22,492 | 6 | 598 | 568 |
-| P3 redesigned | 12 | 1,066 | 285 | 5 | 564 | 22 |
-| P4 local | 441 | 28,408 | 539 | 177 | 30,319 | 251 |
-| P7 uncertain | 10 | 177 | 47 | 0 | 0 | 0 |
-| Counted | 1,825 | 94,257 | 57,655 (61%) | 246 | 32,287 | 1,647 (5%) |
+| P2 modified | 262 | 30,314 | 22,882 | 6 | 598 | 568 |
+| P3 redesigned | 12 | 1,066 | 286 | 5 | 564 | 23 |
+| P4 local | 442 | 28,463 | 590 | 177 | 30,319 | 214 |
+| P7 uncertain | 9 | 122 | 36 | 0 | 0 | 0 |
+| Counted | 1,825 | 94,257 | 58,086 (62%) | 246 | 32,287 | 1,611 (5%) |
 | P5 third-party | 2 | 51,566 | - | 0 | 0 | - |
 | P6 generated | 0 | 0 | - | 3 | 1,960 | - |
 
-Documentation, tools, CI and packaging: 186 files, 13,694 lines, of which 1,219 come from upstream (236 of them are the license text).
-Confidence over all files: 2,134 high, 117 medium, 10 low, 1 unknown.
+Documentation, tools, CI and packaging: 186 files, 13,693 lines, of which 1,219 come from upstream (236 of them are the license text).
+Confidence over all files: 2,127 high, 125 medium, 9 low, 1 unknown.
 
 Python functions in production:
 
@@ -79,7 +82,7 @@ Python functions in production:
 
 | Component | Lines | From upstream |
 |---|---:|---:|
-| AWS provider with its rules | 41,774 | 36% |
+| AWS provider with its rules | 41,774 | 37% |
 | Core: command line, orchestration, rule engine, evidence | 7,632 | 36% |
 | Shared provider base | 700 | 90% |
 | Report: shared part and AWS pages | 10,874 | 55% |
@@ -89,7 +92,7 @@ Python functions in production:
 | Alibaba Cloud, DigitalOcean, Oracle Cloud, with rules and pages | 4,810 | 100% |
 
 **Azure and Google Cloud hold 17,786 upstream
-lines and the four smaller providers 15,380. Together that is 58% of all inherited production lines.**
+lines and the four smaller providers 15,380. Together that is 57% of all inherited production lines.**
 
 ### Inherited code on the critical path
 

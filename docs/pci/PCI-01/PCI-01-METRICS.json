@@ -1,0 +1,2085 @@
+{
+ "aws_services": {
+  "__init__": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "accessanalyzer": {
+   "code_lines": 144,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "acm": {
+   "code_lines": 107,
+   "code_upstream": 40,
+   "rule_upstream": 32,
+   "rules": 3,
+   "rules_inherited": 2
+  },
+  "apigateway": {
+   "code_lines": 218,
+   "code_upstream": 14,
+   "rule_upstream": 0,
+   "rules": 6,
+   "rules_inherited": 0
+  },
+  "athena": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "athena_audit": {
+   "code_lines": 127,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "awslambda": {
+   "code_lines": 139,
+   "code_upstream": 100,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "backup": {
+   "code_lines": 932,
+   "code_upstream": 15,
+   "rule_upstream": 0,
+   "rules": 4,
+   "rules_inherited": 0
+  },
+  "base": {
+   "code_lines": 252,
+   "code_upstream": 135,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "basefacade": {
+   "code_lines": 4,
+   "code_upstream": 4,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "bedrock": {
+   "code_lines": 505,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "cis_evidence": {
+   "code_lines": 222,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "cloudformation": {
+   "code_lines": 130,
+   "code_upstream": 124,
+   "rule_upstream": 22,
+   "rules": 1,
+   "rules_inherited": 1
+  },
+  "cloudfront": {
+   "code_lines": 78,
+   "code_upstream": 52,
+   "rule_upstream": 44,
+   "rules": 3,
+   "rules_inherited": 3
+  },
+  "cloudtrail": {
+   "code_lines": 354,
+   "code_upstream": 88,
+   "rule_upstream": 301,
+   "rules": 10,
+   "rules_inherited": 9
+  },
+  "cloudwatch": {
+   "code_lines": 314,
+   "code_upstream": 121,
+   "rule_upstream": 25,
+   "rules": 6,
+   "rules_inherited": 1
+  },
+  "codebuild": {
+   "code_lines": 60,
+   "code_upstream": 57,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "cognito": {
+   "code_lines": 139,
+   "code_upstream": 12,
+   "rule_upstream": 0,
+   "rules": 7,
+   "rules_inherited": 0
+  },
+  "config": {
+   "code_lines": 166,
+   "code_upstream": 66,
+   "rule_upstream": 35,
+   "rules": 1,
+   "rules_inherited": 1
+  },
+  "coverage_reconciliation": {
+   "code_lines": 405,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "coverage_reconciliation_deep": {
+   "code_lines": 507,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "directconnect": {
+   "code_lines": 44,
+   "code_upstream": 41,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "docdb": {
+   "code_lines": 114,
+   "code_upstream": 13,
+   "rule_upstream": 0,
+   "rules": 6,
+   "rules_inherited": 0
+  },
+  "dynamodb": {
+   "code_lines": 105,
+   "code_upstream": 104,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "ec2": {
+   "code_lines": 899,
+   "code_upstream": 481,
+   "rule_upstream": 707,
+   "rules": 37,
+   "rules_inherited": 26
+  },
+  "ecr": {
+   "code_lines": 221,
+   "code_upstream": 13,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "ecs": {
+   "code_lines": 366,
+   "code_upstream": 12,
+   "rule_upstream": 0,
+   "rules": 4,
+   "rules_inherited": 0
+  },
+  "efs": {
+   "code_lines": 93,
+   "code_upstream": 71,
+   "rule_upstream": 0,
+   "rules": 1,
+   "rules_inherited": 0
+  },
+  "eks": {
+   "code_lines": 527,
+   "code_upstream": 9,
+   "rule_upstream": 3,
+   "rules": 5,
+   "rules_inherited": 0
+  },
+  "elasticache": {
+   "code_lines": 171,
+   "code_upstream": 160,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "elb": {
+   "code_lines": 164,
+   "code_upstream": 146,
+   "rule_upstream": 56,
+   "rules": 3,
+   "rules_inherited": 3
+  },
+  "elbv2": {
+   "code_lines": 1048,
+   "code_upstream": 124,
+   "rule_upstream": 144,
+   "rules": 10,
+   "rules_inherited": 5
+  },
+  "emr": {
+   "code_lines": 70,
+   "code_upstream": 69,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "eventbridge": {
+   "code_lines": 78,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "glue": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "glue_audit": {
+   "code_lines": 107,
+   "code_upstream": 4,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "guardduty": {
+   "code_lines": 174,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "iam": {
+   "code_lines": 3163,
+   "code_upstream": 499,
+   "rule_upstream": 1846,
+   "rules": 59,
+   "rules_inherited": 41
+  },
+  "identitycenter": {
+   "code_lines": 560,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "inspector2": {
+   "code_lines": 545,
+   "code_upstream": 14,
+   "rule_upstream": 0,
+   "rules": 4,
+   "rules_inherited": 0
+  },
+  "inspector2_organization": {
+   "code_lines": 231,
+   "code_upstream": 1,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "kinesis": {
+   "code_lines": 57,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "kms": {
+   "code_lines": 286,
+   "code_upstream": 115,
+   "rule_upstream": 50,
+   "rules": 2,
+   "rules_inherited": 1
+  },
+  "listing": {
+   "code_lines": 50,
+   "code_upstream": 4,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "logs": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 448,
+   "rules": 14,
+   "rules_inherited": 14
+  },
+  "m10q": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 4,
+   "rules": 5,
+   "rules_inherited": 0
+  },
+  "m10s": {
+   "code_lines": 0,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 1,
+   "rules_inherited": 0
+  },
+  "macie": {
+   "code_lines": 445,
+   "code_upstream": 6,
+   "rule_upstream": 0,
+   "rules": 5,
+   "rules_inherited": 0
+  },
+  "msk": {
+   "code_lines": 94,
+   "code_upstream": 8,
+   "rule_upstream": 0,
+   "rules": 7,
+   "rules_inherited": 0
+  },
+  "networkfirewall": {
+   "code_lines": 332,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 6,
+   "rules_inherited": 0
+  },
+  "opensearch": {
+   "code_lines": 103,
+   "code_upstream": 7,
+   "rule_upstream": 0,
+   "rules": 6,
+   "rules_inherited": 0
+  },
+  "operational_evidence": {
+   "code_lines": 318,
+   "code_upstream": 2,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "organization_cloudtrail_coverage": {
+   "code_lines": 247,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "organizations": {
+   "code_lines": 494,
+   "code_upstream": 6,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "pagination": {
+   "code_lines": 95,
+   "code_upstream": 1,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "public_policy": {
+   "code_lines": 30,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "rds": {
+   "code_lines": 835,
+   "code_upstream": 276,
+   "rule_upstream": 233,
+   "rules": 26,
+   "rules_inherited": 10
+  },
+  "redshift": {
+   "code_lines": 171,
+   "code_upstream": 159,
+   "rule_upstream": 107,
+   "rules": 6,
+   "rules_inherited": 6
+  },
+  "regions": {
+   "code_lines": 28,
+   "code_upstream": 28,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "route53": {
+   "code_lines": 88,
+   "code_upstream": 83,
+   "rule_upstream": 72,
+   "rules": 3,
+   "rules_inherited": 3
+  },
+  "s3": {
+   "code_lines": 726,
+   "code_upstream": 241,
+   "rule_upstream": 304,
+   "rules": 20,
+   "rules_inherited": 8
+  },
+  "s3_advanced": {
+   "code_lines": 368,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "sagemaker": {
+   "code_lines": 128,
+   "code_upstream": 16,
+   "rule_upstream": 0,
+   "rules": 6,
+   "rules_inherited": 0
+  },
+  "secret_detection": {
+   "code_lines": 85,
+   "code_upstream": 0,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "secretsmanager": {
+   "code_lines": 108,
+   "code_upstream": 23,
+   "rule_upstream": 0,
+   "rules": 4,
+   "rules_inherited": 0
+  },
+  "securityhub": {
+   "code_lines": 220,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "ses": {
+   "code_lines": 105,
+   "code_upstream": 97,
+   "rule_upstream": 78,
+   "rules": 3,
+   "rules_inherited": 3
+  },
+  "sns": {
+   "code_lines": 114,
+   "code_upstream": 100,
+   "rule_upstream": 46,
+   "rules": 1,
+   "rules_inherited": 1
+  },
+  "sqs": {
+   "code_lines": 100,
+   "code_upstream": 46,
+   "rule_upstream": 69,
+   "rules": 2,
+   "rules_inherited": 2
+  },
+  "ssm": {
+   "code_lines": 627,
+   "code_upstream": 5,
+   "rule_upstream": 0,
+   "rules": 7,
+   "rules_inherited": 0
+  },
+  "stepfunctions": {
+   "code_lines": 59,
+   "code_upstream": 9,
+   "rule_upstream": 0,
+   "rules": 2,
+   "rules_inherited": 0
+  },
+  "utils": {
+   "code_lines": 184,
+   "code_upstream": 61,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "vpc": {
+   "code_lines": 255,
+   "code_upstream": 180,
+   "rule_upstream": 174,
+   "rules": 10,
+   "rules_inherited": 7
+  },
+  "vpcs": {
+   "code_lines": 42,
+   "code_upstream": 39,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  },
+  "wafv2": {
+   "code_lines": 341,
+   "code_upstream": 6,
+   "rule_upstream": 0,
+   "rules": 3,
+   "rules_inherited": 0
+  },
+  "wafv2_associations": {
+   "code_lines": 146,
+   "code_upstream": 2,
+   "rule_upstream": 0,
+   "rules": 0,
+   "rules_inherited": 0
+  }
+ },
+ "by_component": {
+  "C01": {
+   "files": 3,
+   "lines": 542,
+   "upstream_lines": 410
+  },
+  "C02": {
+   "files": 2,
+   "lines": 1278,
+   "upstream_lines": 289
+  },
+  "C03": {
+   "files": 15,
+   "lines": 1582,
+   "upstream_lines": 1317
+  },
+  "C04": {
+   "files": 9,
+   "lines": 382,
+   "upstream_lines": 379
+  },
+  "C05": {
+   "files": 301,
+   "lines": 20158,
+   "upstream_lines": 5064
+  },
+  "C06": {
+   "files": 1,
+   "lines": 913,
+   "upstream_lines": 805
+  },
+  "C07": {
+   "files": 192,
+   "lines": 6143,
+   "upstream_lines": 6082
+  },
+  "C08": {
+   "files": 122,
+   "lines": 3417,
+   "upstream_lines": 3416
+  },
+  "C09": {
+   "files": 11,
+   "lines": 1431,
+   "upstream_lines": 1210
+  },
+  "C10": {
+   "files": 6,
+   "lines": 3206,
+   "upstream_lines": 0
+  },
+  "C11": {
+   "files": 367,
+   "lines": 17910,
+   "upstream_lines": 9669
+  },
+  "C12": {
+   "files": 456,
+   "lines": 18716,
+   "upstream_lines": 18708
+  },
+  "C13": {
+   "files": 6,
+   "lines": 2746,
+   "upstream_lines": 0
+  },
+  "C14": {
+   "files": 5,
+   "lines": 447,
+   "upstream_lines": 272
+  },
+  "C15": {
+   "files": 328,
+   "lines": 15129,
+   "upstream_lines": 10357
+  },
+  "C16": {
+   "files": 1,
+   "lines": 257,
+   "upstream_lines": 108
+  },
+  "C18": {
+   "files": 287,
+   "lines": 38558,
+   "upstream_lines": 2142
+  },
+  "C19": {
+   "files": 45,
+   "lines": 1483,
+   "upstream_lines": 406
+  },
+  "C20": {
+   "files": 102,
+   "lines": 7663,
+   "upstream_lines": 46
+  }
+ },
+ "by_component_and_disposition": {
+  "C01 REPLACE": {
+   "files": 2,
+   "lines": 461,
+   "upstream_lines": 406
+  },
+  "C01 RETAIN": {
+   "files": 1,
+   "lines": 81,
+   "upstream_lines": 4
+  },
+  "C02 REPLACE": {
+   "files": 1,
+   "lines": 896,
+   "upstream_lines": 288
+  },
+  "C02 RETAIN": {
+   "files": 1,
+   "lines": 382,
+   "upstream_lines": 1
+  },
+  "C03 REPLACE": {
+   "files": 15,
+   "lines": 1582,
+   "upstream_lines": 1317
+  },
+  "C03 RETAIN": {
+   "files": 1,
+   "lines": 51566,
+   "upstream_lines": 51566
+  },
+  "C04 REPLACE": {
+   "files": 9,
+   "lines": 382,
+   "upstream_lines": 379
+  },
+  "C05 INVESTIGATE": {
+   "files": 8,
+   "lines": 83,
+   "upstream_lines": 20
+  },
+  "C05 REPLACE": {
+   "files": 158,
+   "lines": 7965,
+   "upstream_lines": 4793
+  },
+  "C05 RETAIN": {
+   "files": 135,
+   "lines": 12110,
+   "upstream_lines": 251
+  },
+  "C06 REPLACE": {
+   "files": 1,
+   "lines": 913,
+   "upstream_lines": 805
+  },
+  "C07 REPLACE": {
+   "files": 192,
+   "lines": 6143,
+   "upstream_lines": 6082
+  },
+  "C08 REPLACE": {
+   "files": 122,
+   "lines": 3417,
+   "upstream_lines": 3416
+  },
+  "C09 REPLACE": {
+   "files": 10,
+   "lines": 1379,
+   "upstream_lines": 1210
+  },
+  "C09 RETAIN": {
+   "files": 1,
+   "lines": 52,
+   "upstream_lines": 0
+  },
+  "C10 RETAIN": {
+   "files": 6,
+   "lines": 3206,
+   "upstream_lines": 0
+  },
+  "C11 INVESTIGATE": {
+   "files": 1,
+   "lines": 39,
+   "upstream_lines": 16
+  },
+  "C11 REPLACE": {
+   "files": 166,
+   "lines": 11685,
+   "upstream_lines": 9339
+  },
+  "C11 RETAIN": {
+   "files": 200,
+   "lines": 6186,
+   "upstream_lines": 314
+  },
+  "C12 REPLACE": {
+   "files": 456,
+   "lines": 18716,
+   "upstream_lines": 18708
+  },
+  "C13 RETAIN": {
+   "files": 6,
+   "lines": 2746,
+   "upstream_lines": 0
+  },
+  "C14 REPLACE": {
+   "files": 4,
+   "lines": 398,
+   "upstream_lines": 272
+  },
+  "C14 RETAIN": {
+   "files": 1,
+   "lines": 49,
+   "upstream_lines": 0
+  },
+  "C15 REPLACE": {
+   "files": 237,
+   "lines": 11478,
+   "upstream_lines": 10337
+  },
+  "C15 RETAIN": {
+   "files": 91,
+   "lines": 3651,
+   "upstream_lines": 20
+  },
+  "C16 REPLACE": {
+   "files": 1,
+   "lines": 257,
+   "upstream_lines": 108
+  },
+  "C17 RETAIN": {
+   "files": 1,
+   "lines": 0,
+   "upstream_lines": 0
+  },
+  "C18 REPLACE": {
+   "files": 83,
+   "lines": 2530,
+   "upstream_lines": 1923
+  },
+  "C18 RETAIN": {
+   "files": 204,
+   "lines": 36028,
+   "upstream_lines": 219
+  },
+  "C19 INVESTIGATE": {
+   "files": 1,
+   "lines": 3,
+   "upstream_lines": 0
+  },
+  "C19 REPLACE": {
+   "files": 27,
+   "lines": 494,
+   "upstream_lines": 406
+  },
+  "C19 RETAIN": {
+   "files": 18,
+   "lines": 1222,
+   "upstream_lines": 236
+  },
+  "C20 REPLACE": {
+   "files": 2,
+   "lines": 59,
+   "upstream_lines": 46
+  },
+  "C20 RETAIN": {
+   "files": 100,
+   "lines": 7604,
+   "upstream_lines": 0
+  }
+ },
+ "by_phase_and_disposition": {
+  "PCI-02 REPLACE": {
+   "files": 83,
+   "lines": 2530,
+   "upstream_lines": 1923
+  },
+  "PCI-02 RETAIN": {
+   "files": 204,
+   "lines": 36028,
+   "upstream_lines": 219
+  },
+  "PCI-04 REPLACE": {
+   "files": 10,
+   "lines": 1379,
+   "upstream_lines": 1210
+  },
+  "PCI-04 RETAIN": {
+   "files": 7,
+   "lines": 3258,
+   "upstream_lines": 0
+  },
+  "PCI-05 INVESTIGATE": {
+   "files": 8,
+   "lines": 83,
+   "upstream_lines": 20
+  },
+  "PCI-05 REPLACE": {
+   "files": 177,
+   "lines": 10543,
+   "upstream_lines": 6995
+  },
+  "PCI-05 RETAIN": {
+   "files": 142,
+   "lines": 66422,
+   "upstream_lines": 51817
+  },
+  "PCI-06 INVESTIGATE": {
+   "files": 1,
+   "lines": 39,
+   "upstream_lines": 16
+  },
+  "PCI-06 REPLACE": {
+   "files": 166,
+   "lines": 11685,
+   "upstream_lines": 9339
+  },
+  "PCI-06 RETAIN": {
+   "files": 200,
+   "lines": 6186,
+   "upstream_lines": 314
+  },
+  "PCI-07 REPLACE": {
+   "files": 127,
+   "lines": 7431,
+   "upstream_lines": 6056
+  },
+  "PCI-07 RETAIN": {
+   "files": 93,
+   "lines": 3700,
+   "upstream_lines": 20
+  },
+  "PCI-08 INVESTIGATE": {
+   "files": 1,
+   "lines": 3,
+   "upstream_lines": 0
+  },
+  "PCI-08 REPLACE": {
+   "files": 30,
+   "lines": 1851,
+   "upstream_lines": 1100
+  },
+  "PCI-08 RETAIN": {
+   "files": 20,
+   "lines": 1685,
+   "upstream_lines": 241
+  },
+  "PCI-09A REPLACE": {
+   "files": 228,
+   "lines": 8703,
+   "upstream_lines": 8650
+  },
+  "PCI-09B REPLACE": {
+   "files": 247,
+   "lines": 9162,
+   "upstream_lines": 9136
+  },
+  "PCI-10A REPLACE": {
+   "files": 223,
+   "lines": 10602,
+   "upstream_lines": 10575
+  },
+  "PCI-10B REPLACE": {
+   "files": 77,
+   "lines": 2048,
+   "upstream_lines": 2045
+  },
+  "PCI-10C REPLACE": {
+   "files": 45,
+   "lines": 991,
+   "upstream_lines": 990
+  },
+  "PCI-10D REPLACE": {
+   "files": 71,
+   "lines": 1771,
+   "upstream_lines": 1770
+  },
+  "PCI-11 REPLACE": {
+   "files": 2,
+   "lines": 59,
+   "upstream_lines": 46
+  },
+  "PCI-11 RETAIN": {
+   "files": 100,
+   "lines": 7604,
+   "upstream_lines": 0
+  }
+ },
+ "denominators": {
+  "all_tracked_files": {
+   "files": 2262,
+   "lines": 193763,
+   "upstream_lines": 112482
+  },
+  "production": {
+   "files": 1827,
+   "lines": 145823,
+   "upstream_lines": 109652
+  },
+  "production_without_third_party_and_generated": {
+   "files": 1825,
+   "lines": 94257,
+   "upstream_lines": 58086
+  },
+  "to_replace_or_resolve": {
+   "files": 1496,
+   "lines": 68880,
+   "upstream_lines": 59871
+  },
+  "to_replace_or_resolve_production": {
+   "files": 1383,
+   "lines": 65794,
+   "upstream_lines": 57496
+  },
+  "to_replace_or_resolve_tests_docs_tools": {
+   "files": 113,
+   "lines": 3086,
+   "upstream_lines": 2375
+  },
+  "upstream_lines_inside_retained_production_files": 590
+ },
+ "imports": {
+  "inherited_modules_most_used_by_local": [
+   [
+    "ScoutSuite/providers/utils.py",
+    61
+   ],
+   [
+    "ScoutSuite/providers/aws/facade/utils.py",
+    32
+   ],
+   [
+    "ScoutSuite/providers/aws/resources/base.py",
+    31
+   ],
+   [
+    "ScoutSuite/providers/aws/resources/regions.py",
+    20
+   ],
+   [
+    "ScoutSuite/providers/aws/facade/basefacade.py",
+    18
+   ],
+   [
+    "ScoutSuite/providers/aws/facade/base.py",
+    5
+   ]
+  ],
+  "local_modules_that_import_inherited": {
+   "files": 89,
+   "lines": 10398,
+   "upstream_lines": 251
+  },
+  "local_modules_with_code": {
+   "files": 139,
+   "lines": 18293,
+   "upstream_lines": 256
+  },
+  "local_modules_without_inherited_imports": {
+   "files": 50,
+   "lines": 7895,
+   "upstream_lines": 5
+  },
+  "local_modules_without_inherited_imports_list": [
+   "ScoutSuite/core/finding_cards.py",
+   "ScoutSuite/core/finding_confidence.py",
+   "ScoutSuite/core/policy_profiles.py",
+   "ScoutSuite/core/rule_evidence.py",
+   "ScoutSuite/core/run_context.py",
+   "ScoutSuite/output/safe_sqlite.py",
+   "ScoutSuite/providers/aws/coverage_matrix.py",
+   "ScoutSuite/providers/aws/policy_actions.py",
+   "ScoutSuite/providers/aws/resources/accessanalyzer/__init__.py",
+   "ScoutSuite/providers/aws/resources/backup/__init__.py",
+   "ScoutSuite/providers/aws/resources/backup/restore_assurance.py",
+   "ScoutSuite/providers/aws/resources/bedrock/__init__.py",
+   "ScoutSuite/providers/aws/resources/cis_evidence.py",
+   "ScoutSuite/providers/aws/resources/cloudwatch/security_alerting.py",
+   "ScoutSuite/providers/aws/resources/coverage_reconciliation.py",
+   "ScoutSuite/providers/aws/resources/coverage_reconciliation_deep.py",
+   "ScoutSuite/providers/aws/resources/ec2/direct_https.py",
+   "ScoutSuite/providers/aws/resources/ec2/p2_checks.py",
+   "ScoutSuite/providers/aws/resources/ec2/p4a_monitoring.py",
+   "ScoutSuite/providers/aws/resources/ecr_public/__init__.py",
+   "ScoutSuite/providers/aws/resources/ecs_public/__init__.py",
+   "ScoutSuite/providers/aws/resources/eks_public/__init__.py",
+   "ScoutSuite/providers/aws/resources/eks_public/access_review.py",
+   "ScoutSuite/providers/aws/resources/elbv2/p3b_correlation.py",
+   "ScoutSuite/providers/aws/resources/elbv2/p3d_health.py",
+   "ScoutSuite/providers/aws/resources/elbv2/waf_exposure.py",
+   "ScoutSuite/providers/aws/resources/guardduty/__init__.py",
+   "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py",
+   "ScoutSuite/providers/aws/resources/iam/collection_completeness.py",
+   "ScoutSuite/providers/aws/resources/iam/data_paths_p6d.py",
+   "ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py",
+   "ScoutSuite/providers/aws/resources/iam/policy_accuracy.py",
+   "ScoutSuite/providers/aws/resources/iam/relationship_graph.py",
+   "ScoutSuite/providers/aws/resources/iam/relationship_graph_b2.py",
+   "ScoutSuite/providers/aws/resources/iam/trust_review.py",
+   "ScoutSuite/providers/aws/resources/identitycenter/__init__.py",
+   "ScoutSuite/providers/aws/resources/inspector2/__init__.py",
+   "ScoutSuite/providers/aws/resources/inspector2/reconciliation.py",
+   "ScoutSuite/providers/aws/resources/macie/__init__.py",
+   "ScoutSuite/providers/aws/resources/organization_cloudtrail_coverage.py",
+   "ScoutSuite/providers/aws/resources/organizations/__init__.py",
+   "ScoutSuite/providers/aws/resources/public_policy.py",
+   "ScoutSuite/providers/aws/resources/rds/p3d_monitoring.py",
+   "ScoutSuite/providers/aws/resources/rds/p4a_controls.py",
+   "ScoutSuite/providers/aws/resources/rds/proxy_health.py",
+   "ScoutSuite/providers/aws/resources/s3/exposure.py",
+   "ScoutSuite/providers/aws/resources/securityhub/__init__.py",
+   "ScoutSuite/providers/aws/resources/vpc/p4a_default_vpc.py",
+   "ScoutSuite/providers/aws/resources/wafv2/__init__.py",
+   "ScoutSuite/report_tools.py"
+  ],
+  "modules": 660,
+  "modules_most_used": [
+   [
+    "ScoutSuite/providers/utils.py",
+    201
+   ],
+   [
+    "ScoutSuite/core/console.py",
+    108
+   ],
+   [
+    "ScoutSuite/providers/aws/resources/base.py",
+    97
+   ],
+   [
+    "ScoutSuite/providers/aws/facade/base.py",
+    91
+   ],
+   [
+    "ScoutSuite/core/run_context.py",
+    71
+   ],
+   [
+    "ScoutSuite/providers/aws/facade/utils.py",
+    65
+   ]
+  ],
+  "pairs_only_in_functions": 28,
+  "top_level_pairs": 1646
+ },
+ "production_by_provider": {
+  "core": {
+   "files": 31,
+   "lines": 7632,
+   "upstream_lines": 2738
+  },
+  "provider aliyun": {
+   "files": 66,
+   "lines": 1566,
+   "upstream_lines": 1565
+  },
+  "provider aws": {
+   "files": 676,
+   "lines": 41774,
+   "upstream_lines": 15582
+  },
+  "provider azure": {
+   "files": 193,
+   "lines": 7220,
+   "upstream_lines": 7171
+  },
+  "provider base": {
+   "files": 9,
+   "lines": 700,
+   "upstream_lines": 632
+  },
+  "provider do": {
+   "files": 64,
+   "lines": 1570,
+   "upstream_lines": 1569
+  },
+  "provider gcp": {
+   "files": 213,
+   "lines": 7663,
+   "upstream_lines": 7651
+  },
+  "provider kubernetes": {
+   "files": 200,
+   "lines": 9766,
+   "upstream_lines": 9760
+  },
+  "provider oci": {
+   "files": 40,
+   "lines": 790,
+   "upstream_lines": 789
+  },
+  "report aliyun": {
+   "files": 11,
+   "lines": 482,
+   "upstream_lines": 480
+  },
+  "report aws": {
+   "files": 146,
+   "lines": 5295,
+   "upstream_lines": 2681
+  },
+  "report azure": {
+   "files": 35,
+   "lines": 1483,
+   "upstream_lines": 1479
+  },
+  "report do": {
+   "files": 7,
+   "lines": 201,
+   "upstream_lines": 201
+  },
+  "report gcp": {
+   "files": 34,
+   "lines": 1499,
+   "upstream_lines": 1485
+  },
+  "report kubernetes": {
+   "files": 23,
+   "lines": 836,
+   "upstream_lines": 815
+  },
+  "report oci": {
+   "files": 5,
+   "lines": 201,
+   "upstream_lines": 201
+  },
+  "report shared": {
+   "files": 72,
+   "lines": 5579,
+   "upstream_lines": 3287
+  }
+ },
+ "provenance": {
+  "audited": "f8b62485ef359745e78189daf93564a1954c76c1",
+  "audited_tree": "52a4e120b87de385bc2cf306172f655ca5ce634e",
+  "by_scope": {
+   "other": {
+    "P1": {
+     "files": 20,
+     "loc": 385,
+     "upstream_lines": 385
+    },
+    "P2": {
+     "files": 19,
+     "loc": 673,
+     "upstream_lines": 588
+    },
+    "P3": {
+     "files": 4,
+     "loc": 57,
+     "upstream_lines": 5
+    },
+    "P4": {
+     "files": 121,
+     "loc": 9517,
+     "upstream_lines": 5
+    },
+    "P5": {
+     "files": 1,
+     "loc": 236,
+     "upstream_lines": 236
+    },
+    "P6": {
+     "files": 20,
+     "loc": 2822,
+     "upstream_lines": 0
+    },
+    "P7": {
+     "files": 1,
+     "loc": 3,
+     "upstream_lines": 0
+    }
+   },
+   "production": {
+    "P1": {
+     "files": 1100,
+     "loc": 34292,
+     "upstream_lines": 34292
+    },
+    "P2": {
+     "files": 262,
+     "loc": 30314,
+     "upstream_lines": 22882
+    },
+    "P3": {
+     "files": 12,
+     "loc": 1066,
+     "upstream_lines": 286
+    },
+    "P4": {
+     "files": 442,
+     "loc": 28463,
+     "upstream_lines": 590
+    },
+    "P5": {
+     "files": 2,
+     "loc": 51566,
+     "upstream_lines": 51566
+    },
+    "P7": {
+     "files": 9,
+     "loc": 122,
+     "upstream_lines": 36
+    }
+   },
+   "tests": {
+    "P1": {
+     "files": 58,
+     "loc": 806,
+     "upstream_lines": 806
+    },
+    "P2": {
+     "files": 6,
+     "loc": 598,
+     "upstream_lines": 568
+    },
+    "P3": {
+     "files": 5,
+     "loc": 564,
+     "upstream_lines": 23
+    },
+    "P4": {
+     "files": 177,
+     "loc": 30319,
+     "upstream_lines": 214
+    },
+    "P6": {
+     "files": 3,
+     "loc": 1960,
+     "upstream_lines": 0
+    }
+   }
+  },
+  "confidence": {
+   "high": 2127,
+   "low": 9,
+   "medium": 125,
+   "unknown": 1
+  },
+  "files": 2262,
+  "files_without_third_party_and_generated": 2236,
+  "production_by_component": {
+   "core": {
+    "P1": {
+     "files": 9,
+     "loc": 727,
+     "upstream_lines": 727
+    },
+    "P2": {
+     "files": 13,
+     "loc": 3184,
+     "upstream_lines": 2006
+    },
+    "P4": {
+     "files": 9,
+     "loc": 3721,
+     "upstream_lines": 5
+    }
+   },
+   "provider aliyun": {
+    "P1": {
+     "files": 65,
+     "loc": 1562,
+     "upstream_lines": 1562
+    },
+    "P2": {
+     "files": 1,
+     "loc": 4,
+     "upstream_lines": 3
+    }
+   },
+   "provider aws": {
+    "P1": {
+     "files": 140,
+     "loc": 2923,
+     "upstream_lines": 2923
+    },
+    "P2": {
+     "files": 177,
+     "loc": 17033,
+     "upstream_lines": 11844
+    },
+    "P3": {
+     "files": 9,
+     "loc": 654,
+     "upstream_lines": 214
+    },
+    "P4": {
+     "files": 341,
+     "loc": 21042,
+     "upstream_lines": 565
+    },
+    "P7": {
+     "files": 9,
+     "loc": 122,
+     "upstream_lines": 36
+    }
+   },
+   "provider azure": {
+    "P1": {
+     "files": 188,
+     "loc": 6818,
+     "upstream_lines": 6818
+    },
+    "P2": {
+     "files": 5,
+     "loc": 402,
+     "upstream_lines": 353
+    }
+   },
+   "provider base": {
+    "P1": {
+     "files": 6,
+     "loc": 137,
+     "upstream_lines": 137
+    },
+    "P2": {
+     "files": 3,
+     "loc": 563,
+     "upstream_lines": 495
+    }
+   },
+   "provider do": {
+    "P1": {
+     "files": 63,
+     "loc": 1566,
+     "upstream_lines": 1566
+    },
+    "P2": {
+     "files": 1,
+     "loc": 4,
+     "upstream_lines": 3
+    }
+   },
+   "provider gcp": {
+    "P1": {
+     "files": 208,
+     "loc": 7184,
+     "upstream_lines": 7184
+    },
+    "P2": {
+     "files": 5,
+     "loc": 479,
+     "upstream_lines": 467
+    }
+   },
+   "provider kubernetes": {
+    "P1": {
+     "files": 194,
+     "loc": 6251,
+     "upstream_lines": 6251
+    },
+    "P2": {
+     "files": 6,
+     "loc": 3515,
+     "upstream_lines": 3509
+    }
+   },
+   "provider oci": {
+    "P1": {
+     "files": 39,
+     "loc": 786,
+     "upstream_lines": 786
+    },
+    "P2": {
+     "files": 1,
+     "loc": 4,
+     "upstream_lines": 3
+    }
+   },
+   "report aliyun": {
+    "P1": {
+     "files": 10,
+     "loc": 448,
+     "upstream_lines": 448
+    },
+    "P2": {
+     "files": 1,
+     "loc": 34,
+     "upstream_lines": 32
+    }
+   },
+   "report aws": {
+    "P1": {
+     "files": 47,
+     "loc": 1587,
+     "upstream_lines": 1587
+    },
+    "P2": {
+     "files": 21,
+     "loc": 1337,
+     "upstream_lines": 1074
+    },
+    "P4": {
+     "files": 78,
+     "loc": 2371,
+     "upstream_lines": 20
+    }
+   },
+   "report azure": {
+    "P1": {
+     "files": 32,
+     "loc": 1336,
+     "upstream_lines": 1336
+    },
+    "P2": {
+     "files": 3,
+     "loc": 147,
+     "upstream_lines": 143
+    }
+   },
+   "report do": {
+    "P1": {
+     "files": 7,
+     "loc": 201,
+     "upstream_lines": 201
+    }
+   },
+   "report gcp": {
+    "P1": {
+     "files": 31,
+     "loc": 1387,
+     "upstream_lines": 1387
+    },
+    "P2": {
+     "files": 3,
+     "loc": 112,
+     "upstream_lines": 98
+    }
+   },
+   "report kubernetes": {
+    "P1": {
+     "files": 18,
+     "loc": 613,
+     "upstream_lines": 613
+    },
+    "P2": {
+     "files": 5,
+     "loc": 223,
+     "upstream_lines": 202
+    }
+   },
+   "report oci": {
+    "P1": {
+     "files": 5,
+     "loc": 201,
+     "upstream_lines": 201
+    }
+   },
+   "report shared": {
+    "P1": {
+     "files": 38,
+     "loc": 565,
+     "upstream_lines": 565
+    },
+    "P2": {
+     "files": 17,
+     "loc": 3273,
+     "upstream_lines": 2650
+    },
+    "P3": {
+     "files": 3,
+     "loc": 412,
+     "upstream_lines": 72
+    },
+    "P4": {
+     "files": 14,
+     "loc": 1329,
+     "upstream_lines": 0
+    }
+   }
+  },
+  "production_by_kind": {
+   "data or other": {
+    "P1": {
+     "files": 696,
+     "loc": 24561,
+     "upstream_lines": 24561
+    },
+    "P2": {
+     "files": 169,
+     "loc": 19010,
+     "upstream_lines": 15442
+    },
+    "P3": {
+     "files": 5,
+     "loc": 454,
+     "upstream_lines": 95
+    },
+    "P4": {
+     "files": 292,
+     "loc": 10170,
+     "upstream_lines": 334
+    },
+    "P5": {
+     "files": 2,
+     "loc": 51566,
+     "upstream_lines": 51566
+    },
+    "P7": {
+     "files": 1,
+     "loc": 39,
+     "upstream_lines": 16
+    }
+   },
+   "python": {
+    "P1": {
+     "files": 404,
+     "loc": 9731,
+     "upstream_lines": 9731
+    },
+    "P2": {
+     "files": 93,
+     "loc": 11304,
+     "upstream_lines": 7440
+    },
+    "P3": {
+     "files": 7,
+     "loc": 612,
+     "upstream_lines": 191
+    },
+    "P4": {
+     "files": 150,
+     "loc": 18293,
+     "upstream_lines": 256
+    },
+    "P7": {
+     "files": 8,
+     "loc": 83,
+     "upstream_lines": 20
+    }
+   }
+  },
+  "production_by_layer": {
+   "authentication": {
+    "P1": {
+     "files": 8,
+     "loc": 335,
+     "upstream_lines": 335
+    },
+    "P2": {
+     "files": 1,
+     "loc": 47,
+     "upstream_lines": 44
+    }
+   },
+   "catalog": {
+    "P4": {
+     "files": 6,
+     "loc": 1019,
+     "upstream_lines": 4
+    }
+   },
+   "command line": {
+    "P1": {
+     "files": 1,
+     "loc": 5,
+     "upstream_lines": 5
+    },
+    "P2": {
+     "files": 1,
+     "loc": 456,
+     "upstream_lines": 401
+    },
+    "P4": {
+     "files": 1,
+     "loc": 81,
+     "upstream_lines": 4
+    }
+   },
+   "orchestration": {
+    "P2": {
+     "files": 1,
+     "loc": 896,
+     "upstream_lines": 288
+    },
+    "P4": {
+     "files": 1,
+     "loc": 382,
+     "upstream_lines": 1
+    }
+   },
+   "provider core": {
+    "P1": {
+     "files": 33,
+     "loc": 1579,
+     "upstream_lines": 1579
+    },
+    "P2": {
+     "files": 8,
+     "loc": 3141,
+     "upstream_lines": 2294
+    },
+    "P4": {
+     "files": 4,
+     "loc": 764,
+     "upstream_lines": 1
+    }
+   },
+   "provider facade": {
+    "P1": {
+     "files": 55,
+     "loc": 2074,
+     "upstream_lines": 2074
+    },
+    "P2": {
+     "files": 30,
+     "loc": 3948,
+     "upstream_lines": 2336
+    },
+    "P3": {
+     "files": 6,
+     "loc": 572,
+     "upstream_lines": 177
+    },
+    "P4": {
+     "files": 32,
+     "loc": 5628,
+     "upstream_lines": 84
+    }
+   },
+   "report asset": {
+    "P1": {
+     "files": 1,
+     "loc": 8,
+     "upstream_lines": 8
+    }
+   },
+   "report encoder": {
+    "P1": {
+     "files": 2,
+     "loc": 66,
+     "upstream_lines": 66
+    },
+    "P2": {
+     "files": 2,
+     "loc": 332,
+     "upstream_lines": 206
+    },
+    "P4": {
+     "files": 1,
+     "loc": 49,
+     "upstream_lines": 0
+    }
+   },
+   "report script or style": {
+    "P1": {
+     "files": 1,
+     "loc": 7,
+     "upstream_lines": 7
+    },
+    "P2": {
+     "files": 5,
+     "loc": 2299,
+     "upstream_lines": 2091
+    },
+    "P3": {
+     "files": 2,
+     "loc": 209,
+     "upstream_lines": 10
+    },
+    "P4": {
+     "files": 10,
+     "loc": 1237,
+     "upstream_lines": 0
+    }
+   },
+   "report server": {
+    "P2": {
+     "files": 1,
+     "loc": 257,
+     "upstream_lines": 108
+    }
+   },
+   "report template": {
+    "P1": {
+     "files": 184,
+     "loc": 6257,
+     "upstream_lines": 6257
+    },
+    "P2": {
+     "files": 43,
+     "loc": 2495,
+     "upstream_lines": 1902
+    },
+    "P3": {
+     "files": 1,
+     "loc": 203,
+     "upstream_lines": 62
+    },
+    "P4": {
+     "files": 81,
+     "loc": 2414,
+     "upstream_lines": 20
+    }
+   },
+   "resource model": {
+    "P1": {
+     "files": 307,
+     "loc": 6040,
+     "upstream_lines": 6040
+    },
+    "P2": {
+     "files": 42,
+     "loc": 2089,
+     "upstream_lines": 1371
+    },
+    "P3": {
+     "files": 1,
+     "loc": 40,
+     "upstream_lines": 14
+    },
+    "P4": {
+     "files": 105,
+     "loc": 8464,
+     "upstream_lines": 166
+    },
+    "P7": {
+     "files": 8,
+     "loc": 83,
+     "upstream_lines": 20
+    }
+   },
+   "rule": {
+    "P1": {
+     "files": 467,
+     "loc": 13611,
+     "upstream_lines": 13611
+    },
+    "P2": {
+     "files": 109,
+     "loc": 4636,
+     "upstream_lines": 3443
+    },
+    "P3": {
+     "files": 2,
+     "loc": 42,
+     "upstream_lines": 23
+    },
+    "P4": {
+     "files": 191,
+     "loc": 4505,
+     "upstream_lines": 243
+    }
+   },
+   "rule condition or filter": {
+    "P1": {
+     "files": 20,
+     "loc": 315,
+     "upstream_lines": 315
+    }
+   },
+   "rule engine and evidence": {
+    "P1": {
+     "files": 4,
+     "loc": 298,
+     "upstream_lines": 298
+    },
+    "P2": {
+     "files": 6,
+     "loc": 1081,
+     "upstream_lines": 912
+    },
+    "P4": {
+     "files": 7,
+     "loc": 3258,
+     "upstream_lines": 0
+    }
+   },
+   "ruleset": {
+    "P1": {
+     "files": 13,
+     "loc": 3273,
+     "upstream_lines": 3273
+    },
+    "P2": {
+     "files": 11,
+     "loc": 8524,
+     "upstream_lines": 7382
+    },
+    "P4": {
+     "files": 3,
+     "loc": 662,
+     "upstream_lines": 67
+    },
+    "P7": {
+     "files": 1,
+     "loc": 39,
+     "upstream_lines": 16
+    }
+   },
+   "shared utility": {
+    "P1": {
+     "files": 4,
+     "loc": 424,
+     "upstream_lines": 424
+    },
+    "P2": {
+     "files": 2,
+     "loc": 113,
+     "upstream_lines": 104
+    }
+   }
+  },
+  "python_functions": {
+   "other": {
+    "modified": {
+     "functions": 1,
+     "lines": 54
+    },
+    "new": {
+     "functions": 124,
+     "lines": 2860
+    },
+    "unchanged": {
+     "functions": 11,
+     "lines": 194
+    }
+   },
+   "production": {
+    "modified": {
+     "functions": 184,
+     "lines": 3904
+    },
+    "new": {
+     "functions": 885,
+     "lines": 18966
+    },
+    "rewritten": {
+     "functions": 38,
+     "lines": 1054
+    },
+    "unchanged": {
+     "functions": 1157,
+     "lines": 12031
+    }
+   },
+   "tests": {
+    "modified": {
+     "functions": 5,
+     "lines": 88
+    },
+    "new": {
+     "functions": 1549,
+     "lines": 20855
+    },
+    "rewritten": {
+     "functions": 18,
+     "lines": 159
+    },
+    "unchanged": {
+     "functions": 34,
+     "lines": 528
+    }
+   }
+  },
+  "replacement_by_phase": {
+   "PCI-02": {
+    "files": 83,
+    "loc": 2530,
+    "upstream_lines": 1923
+   },
+   "PCI-04": {
+    "files": 10,
+    "loc": 1379,
+    "upstream_lines": 1210
+   },
+   "PCI-05": {
+    "files": 185,
+    "loc": 10626,
+    "upstream_lines": 7015
+   },
+   "PCI-06": {
+    "files": 167,
+    "loc": 11724,
+    "upstream_lines": 9355
+   },
+   "PCI-07": {
+    "files": 127,
+    "loc": 7431,
+    "upstream_lines": 6056
+   },
+   "PCI-08": {
+    "files": 31,
+    "loc": 1854,
+    "upstream_lines": 1100
+   },
+   "PCI-09A": {
+    "files": 228,
+    "loc": 8703,
+    "upstream_lines": 8650
+   },
+   "PCI-09B": {
+    "files": 247,
+    "loc": 9162,
+    "upstream_lines": 9136
+   },
+   "PCI-10A": {
+    "files": 223,
+    "loc": 10602,
+    "upstream_lines": 10575
+   },
+   "PCI-10B": {
+    "files": 77,
+    "loc": 2048,
+    "upstream_lines": 2045
+   },
+   "PCI-10C": {
+    "files": 45,
+    "loc": 991,
+    "upstream_lines": 990
+   },
+   "PCI-10D": {
+    "files": 71,
+    "loc": 1771,
+    "upstream_lines": 1770
+   },
+   "PCI-11": {
+    "files": 2,
+    "loc": 59,
+    "upstream_lines": 46
+   }
+  },
+  "upstream": "7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d",
+  "upstream_files": 1498,
+  "upstream_files_removed": [
+   ".github/workflows/frontend-build.yml",
+   ".github/workflows/testing.yml",
+   "docker/tag.sh"
+  ]
+ },
+ "rules": {
+  "aliyun": {
+   "default_by_category": {
+    "P1": 15
+   },
+   "default_rule_files": 15,
+   "default_rule_instances": 15,
+   "default_with_evidence_policy": 0,
+   "rule_files": 18,
+   "rule_files_by_category": {
+    "P1": 18
+   },
+   "rule_files_listed_in_default_ruleset": 18,
+   "without_remediation": 18
+  },
+  "aws": {
+   "default_by_category": {
+    "P2": 109,
+    "P3": 2,
+    "P4": 183
+   },
+   "default_rule_files": 294,
+   "default_rule_instances": 341,
+   "default_with_evidence_policy": 294,
+   "rule_files": 338,
+   "rule_files_by_category": {
+    "P1": 36,
+    "P2": 109,
+    "P3": 2,
+    "P4": 191
+   },
+   "rule_files_listed_in_default_ruleset": 336,
+   "without_remediation": 17
+  },
+  "azure": {
+   "default_by_category": {
+    "P1": 78
+   },
+   "default_rule_files": 78,
+   "default_rule_instances": 84,
+   "default_with_evidence_policy": 0,
+   "rule_files": 81,
+   "rule_files_by_category": {
+    "P1": 81
+   },
+   "rule_files_listed_in_default_ruleset": 81,
+   "without_remediation": 18
+  },
+  "do": {
+   "default_by_category": {
+    "P1": 27
+   },
+   "default_rule_files": 27,
+   "default_rule_instances": 27,
+   "default_with_evidence_policy": 0,
+   "rule_files": 29,
+   "rule_files_by_category": {
+    "P1": 29
+   },
+   "rule_files_listed_in_default_ruleset": 27,
+   "without_remediation": 29
+  },
+  "gcp": {
+   "default_by_category": {
+    "P1": 119
+   },
+   "default_rule_files": 119,
+   "default_rule_instances": 123,
+   "default_with_evidence_policy": 0,
+   "rule_files": 119,
+   "rule_files_by_category": {
+    "P1": 119
+   },
+   "rule_files_listed_in_default_ruleset": 119,
+   "without_remediation": 61
+  },
+  "kubernetes": {
+   "default_by_category": {
+    "P1": 129
+   },
+   "default_rule_files": 129,
+   "default_rule_instances": 129,
+   "default_with_evidence_policy": 0,
+   "rule_files": 174,
+   "rule_files_by_category": {
+    "P1": 174
+   },
+   "rule_files_listed_in_default_ruleset": 129,
+   "without_remediation": 159
+  },
+  "oci": {
+   "default_by_category": {
+    "P1": 10
+   },
+   "default_rule_files": 10,
+   "default_rule_instances": 10,
+   "default_with_evidence_policy": 0,
+   "rule_files": 10,
+   "rule_files_by_category": {
+    "P1": 10
+   },
+   "rule_files_listed_in_default_ruleset": 10,
+   "without_remediation": 10
+  }
+ },
+ "tests": {
+  "files_that_import_scanner_modules": 152,
+  "files_that_name_a_provider_package": {
+   "aliyun": 0,
+   "aws": 129,
+   "azure": 4,
+   "do": 0,
+   "gcp": 3,
+   "kubernetes": 0,
+   "oci": 0
+  },
+  "files_that_patch_objects": 89,
+  "python_files_in_tests": 171,
+  "test_modules": 167
+ }
+}

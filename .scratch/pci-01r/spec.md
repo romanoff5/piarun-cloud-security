@@ -1,0 +1,67 @@
+# PCI-01R — Independent roadmap review and reconciliation
+
+Date: 2026-12-25. Status: done; the results wait for the owner's approval.
+Charter: [PCI programme charter](../pci-programme/spec.md). It is authoritative where this document differs.
+
+## Objective
+
+Make the results of [PCI-01](../pci-01/spec.md) consistent, and make the roadmap ready for a decision, before any implementation starts. This is documentation,
+planning and reconciliation. No production behaviour, gate, license or provider changes, and PCI-02 does not start.
+
+## Requirements and where they are met
+
+| No. | Requirement of the owner | Charter section | Result |
+|---:|---|---|---|
+| 1 | Reconcile figures, explain differences, no silent change | Engineering principles | [Reconciliation](../../docs/pci/PCI-01/PCI-01R-RECONCILIATION.md), [metrics](../../docs/pci/PCI-01/PCI-01-METRICS.json) |
+| 2 | Minimum provenance governance before PCI-02 creates material | Programme governance | [Ticket 01](issues/01-provenance-governance.md); PCI-03 keeps contracts and full governance |
+| 3 | Keep regression coverage; proof before deletion | Engineering principles | [Rule for every phase](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#rules-for-every-phase), [ticket 11](issues/11-coverage-equivalence.md) |
+| 4 | PCI-02A for confirmed defects | Engineering principles: correctness | [Phase](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-02a-assessment-correctness-and-data-integrity-stabilisation---effort-m), tickets 12 to 19 |
+| 5 | Stable external contracts; internal model apart from formats | Engineering principles: compatibility | [Contracts](../../docs/pci/PCI-01/PCI-01-TARGET-ARCHITECTURE.md#contracts), decisions E-07 to E-09 |
+| 6 | Stronger PCI-07 | Engineering principles | [Phase](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-07-reporting---effort-xl), tickets 39 to 46 |
+| 7 | Split XL phases | Engineering principles: incremental, reversible | [Tickets](#tickets) for PCI-05, PCI-06, PCI-07, PCI-09A and PCI-09B |
+| 8 | AWS Independence Gate after PCI-08, on real artefacts | Final acceptance | [Gate](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#aws-independence-gate---effort-m), [ticket 49](issues/49-aws-gate.md) |
+| 9 | AWS first; Azure and Google Cloud strategic; others evaluated; no removal without approval | Engineering principles: provider scope | [Order of work](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#order-of-work), decisions E-02, E-03 |
+| 10 | Legal context from primary sources | European software copyright framework | [Law as design context](../../docs/pci/PCI-01/PCI-01-LICENCE-ASSESSMENT.md#eu-and-polish-copyright-law-as-design-context) |
+| 11 | Distribution today apart from later autonomy | Licensing and product identity | [Part A and Part B](../../docs/pci/PCI-01/PCI-01-LICENCE-ASSESSMENT.md#part-a-distribution-today), tickets 20 and 21 |
+| 12 | Acceptance report agrees with CI, local limits and exclusions | Public repository safety | [Acceptance report](../../docs/pci/PCI-01/PCI-01-ACCEPTANCE-REPORT.md), [evidence](../../docs/pci/PCI-01/PCI-01R-RECONCILIATION.md#ci-evidence) |
+| 13 | Similarity, line counts and categories only support a decision | Final acceptance | [Standard](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#independence-standard), [PCI-12](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-12-final-implementation-provenance-and-independence-gate---effort-m) |
+
+Decisions, approvals and open questions: [decision log](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md). Next phase: [proposed PCI-02 specification](../pci-02/spec.md).
+
+## Conditions for every ticket
+
+They apply to each ticket below and are not repeated there.
+
+- The phase has been approved, and approvals named in the ticket were given. `needs-triage` means: proposed, not started.
+- `AGENTS.md` and the [rules for every phase](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#rules-for-every-phase) apply: offline, synthetic data, no weaker gate, notices stay.
+- New independent code and tests meet the [independence standard](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#independence-standard) and have a ledger entry.
+- Existing tests stay and pass. A changed expectation is named in the commit.
+- One ticket is one branch or a short series of commits that can be reviewed and reverted alone. A ticket that grows beyond its size is split.
+- Changed shared code needs the offline checks of AWS, Azure and Google Cloud. The full CI passes before the ticket is `done`.
+- Progress, checks and limits are recorded in `MODERNIZATION_PROGRESS.md`.
+
+## Tickets
+
+Sizes: S, M, L are relative. Phases without a table row have no tickets yet: PCI-03 (M) and PCI-04 (L) get them with their own specification, which depends on
+results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluations of PCI-10. When a phase starts, its specification links its tickets here.
+
+| Tickets | Phase | Content |
+|---|---|---|
+| 01-11 | PCI-02 | [Minimum provenance governance](issues/01-provenance-governance.md); [Contract test harness](issues/02-contract-test-harness.md); [Written description of the external contracts](issues/03-external-contracts.md); [Canonical comparison of two results](issues/04-canonical-comparison.md); [Independent rule cases: IAM and KMS](issues/05-rule-cases-iam-kms.md); [Independent rule cases: network services](issues/06-rule-cases-network.md); [Independent rule cases: storage and databases](issues/07-rule-cases-storage-databases.md); [Independent rule cases: logging, configuration, messaging and certificates](issues/08-rule-cases-logging-messaging.md); [Failure, order and history cases](issues/09-failure-order-history-cases.md); [Budgets for speed, memory and large reports](issues/10-budgets-large-reports.md); [Proof of equal coverage before a test is deleted](issues/11-coverage-equivalence.md) |
+| 12-19 | PCI-02A | [D-01: a failing child collector is lost](issues/12-d01-lost-child-failure.md); [D-04: --update drops collection gaps](issues/13-d04-update-keeps-gaps.md); [D-03: a failed write destroys results](issues/14-d03-atomic-results.md); [D-06: order of collected lists depends on timing](issues/15-d06-stable-order.md); [D-02: missing values count as clean](issues/16-d02-missing-values.md); [D-05: identity of items in lists](issues/17-d05-item-identity.md); [D-09: diagnostic values of a deferred provider](issues/18-d09-deferred-provider-values.md); [D-07 and D-08: confirm or close](issues/19-d07-d08-confirm-or-close.md) |
+| 20-21 | Distribution, Part A | [Notices for the repository and source distributions](issues/20-notices-repository.md); [Notices in reports and in the package](issues/21-notices-reports-package.md) |
+| 22-31 | PCI-05 | [Provider runtime](issues/22-provider-runtime.md); [AWS authentication](issues/23-aws-authentication.md); [Move local AWS modules to the new runtime](issues/24-move-local-aws-modules.md); [AWS collectors: IAM and KMS](issues/25-aws-collectors-iam-kms.md); [AWS collectors: network services](issues/26-aws-collectors-network.md); [AWS collectors: storage and databases](issues/27-aws-collectors-storage-databases.md); [AWS collectors: logging and configuration](issues/28-aws-collectors-logging.md); [AWS collectors: messaging, compute and certificates](issues/29-aws-collectors-messaging-compute.md); [AWS enrichment steps](issues/30-aws-preprocessing.md); [AWS service catalogue and switch](issues/31-aws-catalogue-switch.md) |
+| 32-38 | PCI-06 | [Reasoned rule list and guide for texts](issues/32-rule-list-and-texts.md); [AWS rules: IAM and KMS](issues/33-rules-iam-kms.md); [AWS rules: network services](issues/34-rules-network.md); [AWS rules: storage and databases](issues/35-rules-storage-databases.md); [AWS rules: logging and configuration](issues/36-rules-logging.md); [AWS rules: messaging and certificates](issues/37-rules-messaging-compute.md); [AWS rulesets, profiles, conditions and filters](issues/38-rulesets-profiles-filters.md) |
+| 39-46 | PCI-07 | [Visual regression gate](issues/39-visual-regression-gate.md); [Results writer and reader](issues/40-results-writer.md); [Viewer: frame, navigation, dashboard](issues/41-viewer-shell.md); [Viewer: resource pages](issues/42-resource-renderer.md); [Viewer: findings and evidence](issues/43-finding-pages.md); [Report server](issues/44-report-server.md); [Exports, comparison and historical reports](issues/45-exports-history.md); [Large reports](issues/46-large-reports.md) |
+| 47-48 | PCI-08 | [Scan stages and command line](issues/47-scan-application.md); [Two distributions](issues/48-two-distributions.md) |
+| 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md) |
+| 50-53 | PCI-09A | [Azure: SDK choice, authentication, fixtures](issues/50-azure-foundation.md); [Azure: collectors, part 1](issues/51-azure-collectors-1.md); [Azure: collectors, part 2](issues/52-azure-collectors-2.md); [Azure: rules](issues/53-azure-rules.md) |
+| 54-57 | PCI-09B | [Google Cloud: SDK choice, authentication, fixtures](issues/54-gcp-foundation.md); [Google Cloud: collectors, part 1](issues/55-gcp-collectors-1.md); [Google Cloud: collectors, part 2](issues/56-gcp-collectors-2.md); [Google Cloud: rules](issues/57-gcp-rules.md) |
+| 58 | PCI-10A | [Kubernetes: evaluation](issues/58-kubernetes-evaluation.md) |
+| 59 | PCI-10B | [Alibaba Cloud: evaluation](issues/59-aliyun-evaluation.md) |
+| 60 | PCI-10C | [Oracle Cloud: evaluation](issues/60-oci-evaluation.md) |
+| 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
+
+## Review
+
+Two passes were made with different methods; the results are in the [acceptance report](../../docs/pci/PCI-01/PCI-01-ACCEPTANCE-REPORT.md#review-passes-of-pci-01r).

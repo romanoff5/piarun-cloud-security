@@ -1,0 +1,56 @@
+# PCI-01R Decision log and open questions
+
+Date: 2026-12-25. [Specification](../../../.scratch/pci-01r/spec.md), [charter](../../../.scratch/pci-programme/spec.md).
+
+"Owner" marks a decision given in the owner's instructions. "Proposed" waits for approval with the roadmap.
+
+## Decisions
+
+| ID | Decision | By | Reason | Alternative |
+|---|---|---|---|---|
+| E-01 | Incremental replacement in a separate `piarun` package in this repository | Owner | Small steps, rollback, one release | New repository, complete rewrite |
+| E-02 | Order: AWS first; Azure and Google Cloud are strategic and follow; the other four are evaluated one by one | Owner | Priority of use | Equal order for all |
+| E-03 | No provider is removed without explicit approval | Owner | Users may depend on it | Removal to save work |
+| E-04 | Confirmed defects are repaired now, in PCI-02A, in inherited files | Owner asked for the phase; content proposed | A false clean result harms users today. These repairs do not count towards independence | Wait for the new engine and adapter |
+| E-05 | Minimum provenance governance is the first ticket of PCI-02. Contracts and CI checks stay in PCI-03 | Owner; content proposed | A test without a record of its sources cannot prove anything later | All governance in PCI-03 |
+| E-06 | Existing tests stay until a new test is shown to catch the same faults | Owner; method proposed | Coverage in percent does not show whether a test finds errors. Injected faults do | Comparison of coverage in percent |
+| E-07 | Results schema 1, rule IDs, exception files, exports, flags and `scout` commands stay external contracts | Proposed | Data file formats and single names are not protected as expression of a program (C-406/10, 39 and 66). A change would break reports, exceptions and scripts without helping independence | Schema 2 and new IDs with aliases, as in revision 1 |
+| E-08 | Existing formats are described from observed files | Proposed | C-406/10, 43: using the source to build a similar format element can be partial reproduction | Read the encoder |
+| E-09 | The internal model is typed and separate; one module maps it to schema 1 | Proposed | Inside and outside can change at different speeds | One format for both, as today |
+| E-10 | PCI-07 is XL and has eight acceptance areas, among them image comparison in CI | Owner; content proposed | The viewer is the largest inherited part of the AWS product, and nothing compares its appearance today | - |
+| E-11 | Two distributions from PCI-08: `piarun` with AWS, and a compatibility distribution for the other providers | Proposed | The AWS gate examines delivered files. Without a split it could pass only if providers were removed, which E-03 forbids | Optional dependencies in one wheel: the inherited files would still be in it |
+| E-12 | The AWS gate examines artefacts file by file; it says nothing about the repository or its history | Owner; method proposed | An unused inherited file is still distributed | Check of imports at run time |
+| E-13 | In PCI-12 and at the AWS gate, similarity scores, line counts and categories only support a decision | Owner | They measure text, not origin or rights | Threshold as pass mark |
+| E-14 | Licence questions are split into distribution today (Part A) and later autonomy (Part B) | Owner | Different urgency and different answers | One list |
+| E-15 | Open legal questions limit only the actions named in the assessment | Owner; table proposed | They concern claims and distribution, not independent engineering | Stop at PCI-03 until all are answered |
+| E-16 | Audit tools compare trees without excluded paths; revision 2 of the figures is official, revision 1 is kept in the reconciliation | Proposed | The earlier search could read excluded files | Filter results afterwards |
+| E-17 | Metrics have one source, a file made by a committed tool | Proposed | Several figures of revision 1 could not be repeated | Figures in each document |
+| E-18 | Upstream `develop` is not merged | Owner, charter | No further synchronization | Take single changes |
+| E-19 | Tickets for all XL phases stand in `.scratch/pci-01r/issues/` with status `needs-triage`. When a phase starts, its specification links them | Proposed | One place for review now; the tracker allows a status only for approved work | A folder for each future phase now |
+
+## Approvals needed
+
+| ID | Question | Recommendation | If there is no decision |
+|---|---|---|---|
+| A-01 | Approve the revised roadmap? | Yes | Nothing starts |
+| A-02 | Start PCI-02, beginning with governance? | Yes | - |
+| A-03 | Start PCI-02A right after the governance ticket, beside the rest of PCI-02? | Yes | Defects stay |
+| A-04 | D-03: should a scan whose results cannot be written end with exit code 109 instead of 200? | Yes. 109 already means "report failed" | Scripts keep reading 200 as "finished with errors" |
+| A-05 | D-02: may providers without evidence policies show "incomplete" where a compared value is missing? | Yes, for comparisons that need a value | Clean results of six providers stay unproven |
+| A-06 | D-02 and D-09 touch results of Azure or Google Cloud, whose files are frozen. Is this an accepted exception? D-09 needs an edit of a frozen file and of its preservation record | Yes for D-09, because of its sensitivity. D-02 is repaired in shared code only | Both wait for PCI-09A, PCI-09B |
+| A-07 | Restore the BSD-3-Clause notice for `docker/` (L-02) and name the copied parts (L-10)? | Yes | The gap in the public repository stays |
+| A-08 | Add license text and asset notices to generated reports, and a change list to the package (L-03, L-05, L-09)? | Yes | Delivered reports keep the gap |
+| A-09 | May audit tools read `secrets.py` files that are source code, by an exception in `AGENTS.md`? | Yes, for tracked `*.py` files | One file with 149 lines stays P7 |
+| A-10 | Which questions of Part B should a lawyer see now? | None is urgent. L-03 and L-04 before reports or images go to customers on a larger scale | - |
+
+## Open questions
+
+| ID | Question | Needed for | How to answer |
+|---|---|---|---|
+| Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; note in a release |
+| Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | Owner: update only that package, make Azure optional, or extend the exception |
+| Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | Measure in PCI-02 with synthetic data; the owner names a typical account size |
+| Q-04 | Are the 36 inherited AWS rules that are not enabled by default still wanted? | PCI-06 | Owner, with the list in the ticket |
+| Q-05 | How much evidence of independent work is enough for a single maintainer with AI tools? | PCI-12 | Practice in PCI-02 and PCI-03; legal review where doubt remains |
+| Q-06 | Do rules collected from CIS and AWS documents carry conditions of those sources? | PCI-06 | Check the terms of each source before use |
+| Q-07 | L-01 to L-11 | [Assessment](PCI-01-LICENCE-ASSESSMENT.md#open-questions) | As stated there |
