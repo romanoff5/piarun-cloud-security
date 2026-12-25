@@ -1,0 +1,29 @@
+{
+  "component": "Reusable test suites of the parts, and fakes",
+  "ticket": ".scratch/pci-01r/issues/81-part-contracts.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/suite.py",
+    "tests/contract/provider_suite.py",
+    "tests/contract/rule_suite.py",
+    "tests/contract/engine_suite.py",
+    "tests/contract/report_suite.py",
+    "tests/contract/fakes.py",
+    "tests/contract/broken_fakes.py",
+    "tests/contract/test_parts.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/81-part-contracts.md", "used_for": "List of tests and of broken fakes"},
+    {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Expected outcomes"}
+  ],
+  "decisions": [
+    "A suite returns the names of broken promises, so that a test can demand that a broken part is noticed",
+    "Every member of a contract is removed once, and the suite has to notice it; so no contract has an unused member",
+    "The fake with random order changes it every time, so that the test does not depend on luck"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "reviewer": "pending",
+  "limits": "The suites check what can be seen from outside. They cannot show that a provider reads everything that a service has"
+}

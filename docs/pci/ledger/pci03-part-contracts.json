@@ -1,0 +1,23 @@
+{
+  "component": "Contracts of provider, rule, engine and report",
+  "ticket": ".scratch/pci-01r/issues/81-part-contracts.md",
+  "date": "2026-12-25",
+  "kind": "component",
+  "files": ["piarun/rules/*", "piarun/engine/*", "piarun/providers/*", "piarun/report/*"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/81-part-contracts.md", "used_for": "What each part takes, gives and promises"},
+    {"type": "requirement", "reference": "docs/adr/0001-separate-package-with-a-bridge.md", "used_for": "Parts and directions"},
+    {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Errors and gaps become unknown"},
+    {"type": "standard", "reference": "PEP 525 and PEP 544, https://peps.python.org/", "used_for": "Closing of asynchronous generators; protocols"}
+  ],
+  "decisions": [
+    "Each contract lives in the part that keeps it, so that no part has to import one that ADR 1 forbids",
+    "A rule decides about one subject at a time, so that an error concerns this subject only",
+    "The kind of an error is evidence and its message is not, because messages can contain sensitive values",
+    "Limits, cancellation and cleanup belong to the stream of the provider and not to its callers"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "reviewer": "pending",
+  "limits": "Tried with small fakes only. A real provider or engine may need an addition, which then starts here"
+}
