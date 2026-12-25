@@ -1,0 +1,44 @@
+{
+  "component": "Failure, order and history cases",
+  "ticket": ".scratch/pci-01r/issues/09-failure-order-history-cases.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/faults.py",
+    "tests/contract/test_failures.py",
+    "tests/contract/test_history.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-01/PCI-01-REGRESSION-READINESS.md",
+      "used_for": "Situations that need a case"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "Common errors of the AWS APIs, https://docs.aws.amazon.com/IAM/latest/APIReference/CommonErrors.html",
+      "used_for": "Codes and statuses of the injected errors"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Exit codes, files and schemas"
+    }
+  ],
+  "decisions": [
+    "Each operation that a scan uses is refused once. A rule that then finds less must be incomplete",
+    "The same answers in another order, and a report that is evaluated again, mean the same",
+    "--update is covered by tests/test_pci02a_earlier_reports.py, a failing writer by tests/test_pci02a_writing.py"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, ticket 09, external contracts"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited collectors and the engine"
+  },
+  "reviewer": "pending",
+  "limits": "An error inside a page and errors that only occur together are not covered"
+}

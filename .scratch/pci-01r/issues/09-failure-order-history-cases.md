@@ -1,6 +1,6 @@
 # 09 — Failure, order and history cases
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02. Size: M. Blocked by: [02](02-contract-test-harness.md), [03](03-external-contracts.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
