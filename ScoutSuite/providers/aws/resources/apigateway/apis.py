@@ -1,25 +1,8 @@
 """REST, HTTP and WebSocket APIs in one shape, with the statuses that the rules read."""
-import json
-
-from ScoutSuite.providers.aws.facade.utils import IncompleteList
+from ScoutSuite.providers.aws.facade.listing import status_of
 from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.aws.resources.public_policy import allows_everyone
+from ScoutSuite.providers.aws.resources.public_policy import allows_everyone, load_policy
 from ScoutSuite.providers.utils import get_non_provider_id
-
-
-def parse_policy(text):
-    """(policy, status). GetRestApis returns the document with its quotes escaped a second time."""
-    if not text:
-        return {}, 'none'
-    for candidate in (text, f'"{text}"'):
-        try:
-            policy = json.loads(candidate)
-            policy = json.loads(policy) if isinstance(policy, str) else policy
-        except (TypeError, ValueError):
-            continue
-        if isinstance(policy, dict):
-            return policy, 'present'
-    return {}, 'unknown'
 
 
 def open_routes(api):
@@ -70,13 +53,9 @@ class Apis(AWSResources):
     def _arn(self, path):
         return f'arn:{self.facade.partition}:apigateway:{self.region}::/{path}'
 
-    @staticmethod
-    def _status(items):
-        return 'failed' if isinstance(items, IncompleteList) else 'complete'
-
     def _parse_rest_api(self, raw):
         endpoint = raw.get('endpointConfiguration') or {}
-        policy, policy_status = parse_policy(raw.get('policy'))
+        policy, policy_status = load_policy(raw.get('policy'))
         api = {
             'id': raw['id'], 'name': raw.get('name') or raw['id'], 'arn': self._arn('restapis/' + raw['id']),
             'region': self.region, 'protocol': 'REST', 'description': raw.get('description'),
@@ -92,7 +71,7 @@ class Apis(AWSResources):
                 'scopes': details.get('authorizationScopes') or [],
             } for resource in raw['_resources'] for method, details in (resource.get('resourceMethods') or {}).items()),
                 key=lambda row: row['route']),
-            'routes_status': self._status(raw['_resources']), 'stages_status': self._status(raw['_stages']),
+            'routes_status': status_of(raw['_resources']), 'stages_status': status_of(raw['_stages']),
         }
         api['stages'] = dict(self._parse_rest_stage(api, stage) for stage in raw['_stages'])
         return api
@@ -113,7 +92,7 @@ class Apis(AWSResources):
                 'authorizer_id': row.get('AuthorizerId'), 'api_key_required': row.get('ApiKeyRequired') is True,
                 'scopes': row.get('AuthorizationScopes') or [],
             } for row in raw['_routes']), key=lambda row: str(row['route'])),
-            'routes_status': self._status(raw['_routes']), 'stages_status': self._status(raw['_stages']),
+            'routes_status': status_of(raw['_routes']), 'stages_status': status_of(raw['_stages']),
         }
         api['stages'] = dict(self._parse_http_stage(api, stage) for stage in raw['_stages'])
         return api

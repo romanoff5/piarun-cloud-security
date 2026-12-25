@@ -1,7 +1,5 @@
-import json
-
 from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.aws.resources.public_policy import allows_everyone
+from ScoutSuite.providers.aws.resources.public_policy import allows_everyone, load_policy
 
 
 def enabled_status(options, key='Enabled'):
@@ -16,17 +14,6 @@ def tls_status(policy):
     return 'strong' if str(policy).startswith('Policy-Min-TLS-1-2') else 'unknown'
 
 
-def parse_policy(text):
-    """(policy, status). A domain without a policy accepts no request that is not allowed by an IAM policy."""
-    if not text:
-        return {}, 'none'
-    try:
-        policy = json.loads(text)
-    except (TypeError, ValueError):
-        return {}, 'unknown'
-    return (policy, 'present') if isinstance(policy, dict) else ({}, 'unknown')
-
-
 def access_status(domain):
     """open, login_required, restricted, vpc or unknown."""
     if domain['configuration_status'] != 'complete':
@@ -34,6 +21,7 @@ def access_status(domain):
     if domain['vpc_id']:
         return 'vpc'
     if domain['policy_status'] == 'none':
+        # Only callers with an IAM policy for the domain get in.
         return 'restricted'
     everyone = allows_everyone(domain['policy'])
     if everyone is None:
@@ -58,7 +46,7 @@ class Domains(AWSResources):
         vpc, endpoint = raw.get('VPCOptions') or {}, raw.get('DomainEndpointOptions') or {}
         security, encryption = raw.get('AdvancedSecurityOptions') or {}, raw.get('EncryptionAtRestOptions') or {}
         software = raw.get('ServiceSoftwareOptions') or {}
-        policy, policy_status = parse_policy(raw.get('AccessPolicies'))
+        policy, policy_status = load_policy(raw.get('AccessPolicies'))
         logs = {kind: {'enabled': row.get('Enabled') is True, 'log_group_arn': row.get('CloudWatchLogsLogGroupArn')}
                 for kind, row in (raw.get('LogPublishingOptions') or {}).items()}
         complete = 'ARN' in raw

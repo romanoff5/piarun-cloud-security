@@ -1,6 +1,23 @@
-"""Does a resource policy let everyone in?"""
+"""Read a resource policy: is it there, and does it let everyone in?"""
+import json
 
 EVERYONE = ('*', {'AWS': '*'}, {'AWS': ['*']})
+
+
+def load_policy(text):
+    """(policy, status), where status is none, present or unknown."""
+    if not text:
+        return {}, 'none'
+    # API Gateway returns the document with its quotes escaped a second time.
+    for candidate in (text, f'"{text}"'):
+        try:
+            policy = json.loads(candidate)
+            policy = json.loads(policy) if isinstance(policy, str) else policy
+        except (TypeError, ValueError):
+            continue
+        if isinstance(policy, dict):
+            return policy, 'present' if policy else 'none'
+    return {}, 'unknown'
 
 
 def allows_everyone(policy):
