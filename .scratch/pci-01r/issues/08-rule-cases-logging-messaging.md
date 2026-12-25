@@ -1,6 +1,6 @@
 # 08 — Independent rule cases: logging, configuration, messaging and certificates
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-02. Size: M. Blocked by: [02](02-contract-test-harness.md), [04](04-canonical-comparison.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

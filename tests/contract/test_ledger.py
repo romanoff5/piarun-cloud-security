@@ -18,7 +18,7 @@ def test_a_file_without_an_entry_is_found():
 
 @pytest.mark.parametrize('change, expected', [
     (lambda entry: entry.pop('exposure'), 'fields differ'),
-    (lambda entry: entry.update(sources=[]), 'sources and decisions are required'),
+    (lambda entry: entry.update(sources=[]), 'sources are required'),
     (lambda entry: entry.update(date='soon'), 'date is not a date'),
     (lambda entry: entry.update(files=['tests/contract/none_*.py']), 'no file matches'),
     (lambda entry: entry['exposure'].update(level='unknown'), 'incomplete exposure'),

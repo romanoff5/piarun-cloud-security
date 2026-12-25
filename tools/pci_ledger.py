@@ -30,44 +30,57 @@ def _filled(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def entry_problems(name, entry, root=ROOT):
-    if set(entry) != FIELDS:
-        return [f'{name}: fields differ: {sorted(set(entry) ^ FIELDS)}']
-    problems = [f'{name}: {field} is empty' for field in ('component', 'reviewer', 'limits') if not _filled(entry[field])]
+def _is_date(value):
     try:
-        datetime.date.fromisoformat(entry['date'])
+        return bool(datetime.date.fromisoformat(value))
     except (TypeError, ValueError):
-        problems.append(f'{name}: date is not a date')
-    if not (root / str(entry['ticket'])).is_file():
-        problems.append(f'{name}: ticket does not exist')
-    if entry['kind'] not in KINDS:
-        return problems + [f'{name}: unknown kind {entry["kind"]}']
-    if not entry['sources'] or not entry['decisions']:
-        problems.append(f'{name}: sources and decisions are required')
+        return False
+
+
+def _complete(record, fields):
+    return set(record) == fields and all(_filled(value) for value in record.values())
+
+
+def source_problems(name, entry):
+    allowed = KINDS.get(entry['kind'], set())
+    problems = [] if entry['sources'] else [f'{name}: sources are required']
     for source in entry['sources']:
-        if set(source) != {'type', 'reference', 'used_for'} or not all(_filled(value) for value in source.values()):
+        if not _complete(source, {'type', 'reference', 'used_for'}):
             problems.append(f'{name}: incomplete source')
-        elif source['type'] not in KINDS[entry['kind']]:
+        elif source['type'] not in allowed:
             problems.append(f'{name}: source {source["type"]} is not allowed for {entry["kind"]}')
-    if set(entry['author']) != {'responsible', 'tool', 'input'} or not all(_filled(value) for value in entry['author'].values()):
-        problems.append(f'{name}: incomplete author')
-    if (set(entry['exposure']) != {'level', 'detail'} or entry['exposure']['level'] not in EXPOSURE
-            or not _filled(entry['exposure']['detail'])):
-        problems.append(f'{name}: incomplete exposure')
     return problems
 
 
-def ledger_problems(ledger, files, root=ROOT):
-    problems = [problem for name, entry in ledger.items() for problem in entry_problems(name, entry, root)]
-    patterns = [(name, pattern) for name, entry in ledger.items() for pattern in entry.get('files', [])]
+def entry_problems(name, entry, root=ROOT):
+    if set(entry) != FIELDS:
+        return [f'{name}: fields differ: {sorted(set(entry) ^ FIELDS)}']
+    checks = (
+        (_filled(entry['component']) and _filled(entry['reviewer']) and _filled(entry['limits']), 'an empty text field'),
+        (_is_date(entry['date']), 'date is not a date'),
+        ((root / str(entry['ticket'])).is_file(), 'ticket does not exist'),
+        (entry['kind'] in KINDS, 'unknown kind'),
+        (bool(entry['decisions']), 'decisions are required'),
+        (_complete(entry['author'], {'responsible', 'tool', 'input'}), 'incomplete author'),
+        (_complete(entry['exposure'], {'level', 'detail'}) and entry['exposure']['level'] in EXPOSURE, 'incomplete exposure'),
+    )
+    return [f'{name}: {message}' for passed, message in checks if not passed] + source_problems(name, entry)
+
+
+def ownership_problems(patterns, files):
+    problems = []
     for path in files:
         owners = {name for name, pattern in patterns if fnmatch.fnmatchcase(path, pattern)}
         if len(owners) != 1:
             problems.append(f'{path}: belongs to {len(owners)} ledger entries instead of one')
-    for name, pattern in patterns:
-        if not any(root.glob(pattern)):
-            problems.append(f'{name}: no file matches {pattern}')
     return problems
+
+
+def ledger_problems(ledger, files, root=ROOT):
+    patterns = [(name, pattern) for name, entry in ledger.items() for pattern in entry.get('files', [])]
+    problems = [problem for name, entry in ledger.items() for problem in entry_problems(name, entry, root)]
+    unmatched = [f'{name}: no file matches {pattern}' for name, pattern in patterns if not any(root.glob(pattern))]
+    return problems + ownership_problems(patterns, files) + unmatched
 
 
 def main():

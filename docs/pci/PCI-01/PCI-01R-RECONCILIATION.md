@@ -150,9 +150,9 @@ and no warnings. [Advisories](https://github.com/romanoff5/piarun-cloud-security
 
 - Excluded: names such as `.env*`, `*.key`, `secrets.*`, and folders such as `build`. Two tracked files match: `docker/.env` and
   `ScoutSuite/providers/aws/resources/secretsmanager/secrets.py`.
-- **Exception, approved by the owner (A-09):** the second file is source code. It was checked and is named with its full path in `READABLE_SOURCE` of `tools/pci_provenance.py`.
+- **Exception, approved by the owner (A-09):** the second file is source code. It was checked and is named with its full path in `READABLE_SOURCE` of `tools/pci_exclusions.py`.
   The exception covers no pattern and no other file. A new file of that name stays excluded until a person has checked and listed it. Actual secrets, credentials, environment
   files, private configuration and customer data are never read.
 - Before revision 2 the rule was broken: early tool runs and one text search over `docker/` read them. Nothing except line counts was kept.
 - Now the tools leave them out before Git compares anything, and refuse to read them. `docker/.env` appears in the inventory without lines.
-- **Rule for every later tool:** use `unread()` from `tools/pci_provenance.py`, and never run a search that cannot be limited in this way.
+- **Rule for every later tool:** use `unread()` from `tools/pci_exclusions.py`, and never run a search that cannot be limited in this way.
