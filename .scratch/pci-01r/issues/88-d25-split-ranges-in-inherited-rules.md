@@ -44,6 +44,7 @@ X-23 in the [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md): ranges t
 - The former comparisons stay beside it, so a CIDR without a value is still undetermined. The list of conditions still begins with `and`, because a ruleset may add its own.
 - `tests/test_pci02a_split_ranges_inherited.py`: 75 of 178 tests failed with the former code.
 - The Redshift rule now flags `::/0` as well.
+- Afterwards, on the owner's request: five remediation texts named only `0.0.0.0/0`. They now say to replace every flagged range and name split ranges. The rule for known ports names no range and stays.
 
 ## Rollback
 

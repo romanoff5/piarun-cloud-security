@@ -1,7 +1,7 @@
 {
     "description": "Security Group Allows ICMP Traffic to All",
     "rationale": "ICMP traffic was allowed to the resources assigned to this security group without restriction of the source address. This could potentially be leveraged by an attacker trying to perform an attack or gather information about the deployed infrastructure.",
-    "remediation": "Replace 0.0.0.0/0 and ::/0 with the source ranges or security groups that need access. If the rule exists for path MTU discovery, allow only ICMP type 3 code 4 (\"fragmentation needed\") and, for IPv6, ICMPv6 \"packet too big\".",
+    "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the source ranges or security groups that need access. If the rule exists for path MTU discovery, allow only ICMP type 3 code 4 (\"fragmentation needed\") and, for IPv6, ICMPv6 \"packet too big\".",
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",

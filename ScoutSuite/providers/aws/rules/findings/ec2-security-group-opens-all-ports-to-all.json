@@ -1,7 +1,7 @@
 {
     "description": "Security Group Opens All Ports to All",
     "rationale": "It was detected that all ports in the security group are open, and any source IP address could send traffic to these ports, which creates a wider attack surface for resources assigned to it. Open ports should be reduced to the minimum needed to correctly operate and, when possible, source address restrictions should be implemented.",
-    "remediation": "Replace 0.0.0.0/0 and ::/0 with the source ranges or security groups that need access. Open only the ports the workload serves. Check VPC flow logs for traffic in use before removing the rule, and use Session Manager instead of open administration ports.",
+    "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the source ranges or security groups that need access. Open only the ports the workload serves. Check VPC flow logs for traffic in use before removing the rule, and use Session Manager instead of open administration ports.",
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",

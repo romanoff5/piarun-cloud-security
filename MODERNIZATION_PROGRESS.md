@@ -22,6 +22,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - D-25, [ticket 88](.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md), by the owner's decision (E-32). The four rules for ports that are open to all, and the ones for RDS and Redshift security groups, compared one range at a
   time with `0.0.0.0/0`. Now `0.0.0.0/1` and `128.0.0.0/1` together count too. The new operator `openToEveryoneWith` asks whether a range is needed to let everyone in, so each needed range is one flagged item.
 - **Scan results change** for these six rules, up to level "danger"; the Redshift rule also flags `::/0`. Item paths, rule names, exceptions and the results of the other five rules for `0.0.0.0/0` and `::/0` are the same.
+- Follow-up: the remediation texts of five of these rules name split ranges too, and say to replace every flagged range. Text only, no other result.
 - Only the ranges of one port entry, or of one database security group, add up. No new permission. The baseline of the ratchet only went down.
 - Checks, Windows with Python 3.14: 75 of 178 new tests failed before; 2,385 targeted tests pass, one about symbolic links cannot run on this laptop (missing Windows right, the same before); ratchet, boundaries, ledger, flake8. **Not run here:** the full CI, which runs after the push.
 - Cost: 6,000 ranges in 100 security groups take about 6 instead of 3 seconds in the ten rules for known ports. Rollback: revert the commit.

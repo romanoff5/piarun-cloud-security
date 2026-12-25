@@ -119,6 +119,13 @@ def test_a_range_without_a_value_stays_undetermined(rule):
     assert undetermined.evaluate(services, [*path, '0', 'CIDRIP'], [*conditions, ['this', 'equal', '10.0.0.0/8']]) is False
 
 
+@pytest.mark.parametrize('rule', sorted({case[0] for case in EC2_RULES} | set(DATABASE_RULES)))
+def test_the_advice_fits_split_ranges(rule):
+    """Whoever narrows only one half still lets half of the internet in."""
+    advice = json.loads((RULES / f'{rule}.json').read_text(encoding='utf-8'))['remediation']
+    assert '0.0.0.0/0' not in advice or ('every flagged range' in advice and all(cidr in advice for cidr in HALVES))
+
+
 @pytest.mark.parametrize('field', ['CIDR', 'CIDRIP'])
 def test_the_operator(field):
     ranges = [{field: cidr, 'Status': 'authorized'} for cidr in ['10.0.0.0/8', *HALVES]]
