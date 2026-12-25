@@ -6,6 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## CI and installer use Python 3.14 only (2026-12-25)
 
+- [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51828696058) passed for `f741b24d5` in both jobs with 3,620 tests, with the wheel installation on Windows.
 - Owner's decision: no tests with Python 3.11. The offline CI has two jobs instead of four: Ubuntu and Windows, both with 3.14.
 - No gate is lost. The installation of the real wheel ran in the Windows 3.11 job only and now runs with 3.14. The browser check of the report has no exception for Windows any more.
 - `scripts/install-fork.ps1` installs with Python 3.14, so that the installed scanner has the tested runtime. Existing installs stay as they are.
