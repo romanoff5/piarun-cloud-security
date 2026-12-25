@@ -1,0 +1,35 @@
+{
+  "component": "Regression test for D-16",
+  "ticket": ".scratch/pci-01r/issues/69-d16-network-ranges-read-again.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_network_ranges.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/conditions.py, ScoutSuite/core/network_ranges.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/69-d16-network-ranges-read-again.md",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "Remembering a range or an answer must change neither a result nor an error"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

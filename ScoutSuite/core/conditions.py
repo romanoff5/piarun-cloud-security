@@ -1,7 +1,6 @@
 import datetime
 import dateutil.parser
 import json
-import netaddr
 import re
 import ipaddress
 
@@ -9,6 +8,7 @@ from policyuniverse.expander_minimizer import get_actions_from_statement, _expan
 
 from ScoutSuite.core.condition_values import resolve_condition
 from ScoutSuite.core.console import print_error, print_exception
+from ScoutSuite.core.network_ranges import is_inside
 
 
 def pass_conditions(all_info, current_path, conditions, unknown_as_pass_condition=False):
@@ -203,15 +203,7 @@ def pass_condition(b, test, a):
 
     # CIDR tests
     elif test == 'inSubnets':
-        result = False
-        grant = netaddr.IPNetwork(b)
-        if type(a) != list:
-            a = [a]
-        for c in a:
-            known_subnet = netaddr.IPNetwork(c)
-            if grant in known_subnet:
-                result = True
-                break
+        result = is_inside(b, a)
     elif test == 'notInSubnets':
         result = (not pass_condition(b, 'inSubnets', a))
     elif test == 'isSubnetRange':
