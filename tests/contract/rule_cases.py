@@ -11,8 +11,11 @@ from tests.contract.verdicts import chosen, verdict
 
 
 # file: the rule file. level: today's level, which must not become lower. insecure: every resource that breaks the rule.
-# missed: those of them that the product does not flag. differs: their ID in docs/pci/PCI-02/DISAGREEMENTS.md.
-Case = collections.namedtuple('Case', 'file rule level insecure source missed differs', defaults=(frozenset(), ''))
+# missed: those of them that the product does not flag. excess: careful resources that it does flag.
+# differs: the ID of this disagreement in docs/pci/PCI-02/DISAGREEMENTS.md.
+Case = collections.namedtuple('Case', 'file rule level insecure source missed excess differs',
+                              defaults=(frozenset(), frozenset(), ''))
+NO_LONGER_POSSIBLE = {'s3-bucket-no-default-encryption': 'AWS encrypts every new object since January 2023'}
 LEVELS = ('review', 'warning', 'danger')
 
 
@@ -31,8 +34,9 @@ class RefusingAccount(SyntheticAccount):
 
 def problems_in_bad_account(results, case):
     found = verdict(results, case.rule)
-    named, others = chosen(found.flagged, case.insecure)
-    expected = set(case.insecure) - set(case.missed)
+    known = set(case.insecure) | set(case.excess)
+    named, others = chosen(found.flagged, known)
+    expected = known - set(case.missed)
     checks = (((found.status == 'flagged') == bool(expected), f'status is {found.status}'),
               (expected <= named, f'not flagged: {sorted(expected - named)}'),
               (not named & set(case.missed), f'the product agrees now; close {case.differs} and remove the mark'),
@@ -44,7 +48,9 @@ def problems_in_bad_account(results, case):
 
 def problems_in_good_account(results, case):
     found = verdict(results, case.rule)
-    checks = ((not found.flagged, f'flagged: {[sorted(names) for names in found.flagged][:5]}'),
+    named, others = chosen(found.flagged, case.excess)
+    checks = ((not others, f'flagged: {[sorted(names) for names in found.flagged][:5]}'),
+              (named == set(case.excess), f'the product agrees now; close {case.differs} and remove the mark'),
               (not found.unknown, f'{len(found.unknown)} items unknown'),
               (found.evidence == 'evaluated', f'evidence is {found.evidence}'))
     return [text for passed, text in checks if not passed]

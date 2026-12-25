@@ -12,10 +12,14 @@
     "tests/contract/accounts/network.py",
     "tests/contract/accounts/ec2_api.py",
     "tests/contract/accounts/edge.py",
+    "tests/contract/accounts/s3.py",
+    "tests/contract/accounts/databases.py",
     "tests/contract/cases/__init__.py",
     "tests/contract/cases/iam.py",
     "tests/contract/cases/network.py",
-    "tests/contract/cases/edge.py"
+    "tests/contract/cases/edge.py",
+    "tests/contract/cases/s3.py",
+    "tests/contract/cases/databases.py"
   ],
   "sources": [
     {

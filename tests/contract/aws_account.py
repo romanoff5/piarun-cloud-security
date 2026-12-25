@@ -7,7 +7,7 @@ import collections
 import copy
 import datetime
 
-from botocore.exceptions import ParamValidationError
+from botocore.exceptions import ClientError, ParamValidationError
 from botocore.validate import validate_parameters
 
 from tests.contract.aws_defaults import DEFAULTS
@@ -56,17 +56,27 @@ class SyntheticAccount:
         except ParamValidationError as problem:
             self.mistakes.append(f'{what}: {problem}')
 
+    def _prepared(self, name, parameters):
+        """The answer that the test describes, or None. A mistake in the description must not look like an AWS error."""
+        result = self.answers.get(name)
+        try:
+            result = result(parameters) if callable(result) else result
+        except ClientError:
+            raise
+        except Exception as problem:
+            self.mistakes.append(f'Answer {name}: {problem!r}')
+            raise
+        if isinstance(result, Exception):
+            raise result
+        return result
+
     def answer(self, model, operation, parameters):
         """What AWS would return for one request. The model is the SDK's service model."""
         name = f'{model.service_name}:{operation}'
         self.requests[name] += 1
         shapes = model.operation_model(operation)
         self._check(parameters, shapes.input_shape, 'Request ' + name)
-        result = self.answers.get(name)
-        if callable(result):
-            result = result(parameters)
-        if isinstance(result, Exception):
-            raise result
+        result = self._prepared(name, parameters)
         if result is None:
             if not operation.startswith(('List', 'Describe', 'Get', 'Lookup')):
                 self.mistakes.append('No answer for ' + name)

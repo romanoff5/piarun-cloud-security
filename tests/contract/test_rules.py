@@ -7,10 +7,11 @@ import pytest
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.rule_cases import (
-    RefusingAccount, problems_in_bad_account, problems_in_good_account, problems_without_access)
+    NO_LONGER_POSSIBLE, RefusingAccount, problems_in_bad_account, problems_in_good_account, problems_without_access)
 
 
-GROUPS = {name: importlib.import_module('tests.contract.cases.' + name) for name in ('iam', 'network', 'edge')}
+GROUPS = {name: importlib.import_module('tests.contract.cases.' + name)
+          for name in ('iam', 'network', 'edge', 's3', 'databases')}
 ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
 
 
@@ -60,5 +61,7 @@ def test_a_wrong_rule_is_noticed(wrong_report, group, case):
 
 def test_cases_name_their_source():
     for case in (case for group in GROUPS.values() for case in group.CASES):
-        assert case.source.startswith('https://') and case.insecure and set(case.missed) <= set(case.insecure), case.rule
-        assert bool(case.missed) == bool(case.differs), case.rule
+        assert case.source.startswith('https://'), case.rule
+        assert bool(case.insecure) != (case.rule in NO_LONGER_POSSIBLE), case.rule
+        assert set(case.missed) <= set(case.insecure) and not set(case.excess) & set(case.insecure), case.rule
+        assert bool(case.missed or case.excess) == bool(case.differs), case.rule

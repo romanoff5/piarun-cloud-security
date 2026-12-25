@@ -96,7 +96,8 @@ def _modern_answers(balancers):
         return {'Attributes': [{'Key': key, 'Value': value} for key, value in values.items()]}
 
     listing = [{'LoadBalancerArn': arn, 'LoadBalancerName': name, 'Type': data.get('type', 'application'),
-                'DNSName': name + '.example.com', 'Scheme': 'internal', 'VpcId': 'vpc-1', 'State': {'Code': 'active'}, 'SecurityGroups': []}
+                'DNSName': name + '.example.com', 'Scheme': 'internal', 'VpcId': 'vpc-1',
+                'State': {'Code': 'active'}, 'SecurityGroups': []}
                for arn, (name, data) in arns.items()]
     return {'elbv2:DescribeLoadBalancers': {'LoadBalancers': listing}, 'elbv2:DescribeListeners': listeners,
             'elbv2:DescribeLoadBalancerAttributes': attributes,

@@ -15,17 +15,17 @@ def open_port(service, names, in_range=False):
     """A port that anyone reaches. A rule for the ports 20 to 25 opens each of them."""
     missed = {'sg-openrange'} if in_range else set()
     return Case('ec2-security-group-opens-known-port-to-all', f'ec2-security-group-opens-{service}-port-to-all', 'danger',
-                names | missed, PORTS, missed, 'X-05' if in_range else '')
+                names | missed, PORTS, missed, differs='X-05' if in_range else '')
 
 
 def plain_port(service, name):
     return Case('ec2-security-group-opens-plaintext-port', f'ec2-security-group-opens-plaintext-port-{service}', 'danger',
-                {name, 'sg-openrange'}, PORTS, {'sg-openrange'}, 'X-05')
+                {name, 'sg-openrange'}, PORTS, {'sg-openrange'}, differs='X-05')
 
 
 def open_acls(kind, names, missed=()):
     return [Case(f'vpc-{kind}-network-acls-allow-all', f'vpc-{kind}-network-acls-allow-all-{direction}', 'warning',
-                 names, ACLS, frozenset(missed), 'X-07' if missed else '') for direction in ('ingress', 'egress')]
+                 names, ACLS, frozenset(missed), differs='X-07' if missed else '') for direction in ('ingress', 'egress')]
 
 
 CASES = [
@@ -41,7 +41,7 @@ CASES = [
     Case('ec2-ebs-default-encryption-disabled', 'ec2-ebs-default-encryption-disabled', 'warning', {'eu-west-1'},
          EBS + 'encryption-by-default.html'),
     Case('ec2-instance-with-user-data-secrets', 'ec2-instance-with-user-data-secrets', 'danger',
-         {'i-password', 'i-dbpassword'}, EC2 + 'user-data.html', {'i-dbpassword'}, 'X-08'),
+         {'i-password', 'i-dbpassword'}, EC2 + 'user-data.html', {'i-dbpassword'}, differs='X-08'),
     Case('ec2-security-group-opens-all-ports-to-all', 'ec2-security-group-opens-all-ports-to-all', 'danger',
          {'sg-everything'}, GROUPS),
     Case('ec2-security-group-opens-all-ports-to-self', 'ec2-security-group-opens-all-ports-to-self', 'warning',
@@ -49,7 +49,7 @@ CASES = [
     Case('ec2-security-group-opens-all-ports', 'ec2-security-group-opens-all-ports', 'warning',
          {'sg-everything', 'sg-everyport', 'sg-self', 'sg-default2'}, GROUPS),
     Case('ec2-security-group-opens-icmp-to-all', 'ec2-security-group-opens-icmp-to-all', 'warning',
-         {'sg-ping', 'sg-pingv6'}, PORTS, {'sg-pingv6'}, 'X-06'),
+         {'sg-ping', 'sg-pingv6'}, PORTS, {'sg-pingv6'}, differs='X-06'),
     open_port('SSH', {'sg-ssh', 'sg-sshv6'}, in_range=True), open_port('SMTP', {'sg-smtp'}, in_range=True),
     *[open_port(service, {name}) for service, name in (
         ('MySQL', 'sg-mysql'), ('DNS', 'sg-dns'), ('MongoDB', 'sg-mongo'), ('MsSQL', 'sg-mssql'), ('Oracle DB', 'sg-oracle'),
@@ -69,6 +69,6 @@ CASES = [
     Case('vpc-routing-tables-with-peering', 'vpc-routing-tables-with-peering', 'warning', {'pcx-whole'},
          'https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html'),
     *[Case('vpc-subnet-with-bad-acls', f'vpc-subnet-with-allow-all-{direction}-acls', 'warning', OPEN_SUBNETS, ACLS,
-           {'subnet-denyone'}, 'X-07') for direction in ('ingress', 'egress')],
+           {'subnet-denyone'}, differs='X-07') for direction in ('ingress', 'egress')],
     Case('vpc-subnet-without-flow-log', 'vpc-subnet-without-flow-log', 'warning', {'subnet-nolog'}, VPC + 'flow-logs.html'),
 ]
