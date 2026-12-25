@@ -113,6 +113,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-02 Regression safety net - effort L
 
+- **Status:** done on 2026-12-25, [acceptance](../PCI-02/ACCEPTANCE.md); the owner's review is open.
 - **Objective:** prove behaviour without knowing the implementation. [Proposed specification](../../../.scratch/pci-02/spec.md).
 - **Scope:** first the minimum governance (ledger, source rules, exclusion-safe tools), so that new tests are recorded from the first one. Then contract
   harness, canonical comparison, external contracts, rule cases, failure and history cases, budgets.
@@ -125,6 +126,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-02A Assessment correctness and data integrity stabilisation - effort M
 
+- **Status:** done on 2026-12-25 with D-10 to D-17 in addition, [acceptance](../PCI-02A/ACCEPTANCE.md); the owner's review is open.
 - **Objective:** repair confirmed defects now, in today's product, instead of waiting for replacements.
 - **Scope:** [D-01 to D-06 and D-09](PCI-01-CURRENT-ARCHITECTURE.md#data-integrity), one ticket each, in this order of priority: lost failures (D-01), lost gaps
   after `--update` (D-04), damaged results file (D-03), stable order (D-06), missing values (D-02), item identity (D-05), and D-09. D-07 and D-08 are
@@ -142,7 +144,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 - **Objective:** define what the new product exchanges, before the first replacement.
 - **Scope:** typed internal model; provider, engine, rule and report contracts; mapping of the model to results schema 1; decision records in `docs/adr/`;
-  CI checks for imports, ledger completeness and falling line counts; review of the 50 local modules without inherited imports.
+  CI checks for imports, ledger completeness and falling line counts; review of the 50 local modules without inherited imports. First ticket: the
+  [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md) (tickets 71 and 72, not approved yet), so that new code of this phase is already checked by it.
 - **Exclusions:** engine, collectors, a new external schema.
 - **Prerequisites:** PCI-02; PCI-02A, or a list of its open defects.
 - **Tests:** round trip from model to schema 1; a deliberate violation fails each new check.
@@ -270,7 +273,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 ticket 01 (minimum governance), then PCI-02 and PCI-02A side by side.** After both, the results go to the owner. PCI-03 does not start before that.
+**PCI-02 and PCI-02A are done; their results are with the owner.** PCI-03 does not start before the owner's decision. To decide first: the [disagreements](../PCI-02/DISAGREEMENTS.md), above
+all X-08, X-10 and X-12, and the [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md).
 
 ## Relation to the improvement plan
 

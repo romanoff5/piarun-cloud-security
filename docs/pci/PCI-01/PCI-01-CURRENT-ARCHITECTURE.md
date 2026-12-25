@@ -65,6 +65,8 @@ without `.json`, plus an optional suffix. A flagged item is the path to the reso
 **Deduplication**: one path is flagged once for each finding; different rules can report the same cause. **Compliance mappings** are in the
 rules, rulesets and catalogs.
 
+**All rows were repaired or closed in [PCI-02A](../PCI-02A/ACCEPTANCE.md) on 2026-12-25**, together with D-10 to D-17, which were found later. The table keeps the state of the audit.
+
 Observed with synthetic inputs under the offline guard. Rows marked "read" were found in the code but not run.
 
 | ID | Behaviour | How seen | Consequence |
@@ -102,5 +104,5 @@ Importing the program took 0.4 s. Peak Python memory for 300 resources was 19 MB
 
 - **Measured:** time and size grow about linearly. Evidence cards are half of the results file and rule observations a third, because both
   repeat resource data. Copying objects during traversal is the largest part of the evaluation time.
-- **Not measured:** how the browser handles a results file of 43 MB; memory for very large accounts, since everything is in memory at once; collection time,
+- **Not measured** here: how the browser handles a results file of 43 MB (since then [measured](../PCI-02/BUDGETS.md)); memory for very large accounts, since everything is in memory at once; collection time,
   which depends on APIs.

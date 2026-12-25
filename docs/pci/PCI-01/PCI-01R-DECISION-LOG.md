@@ -53,6 +53,8 @@ Further instructions of the same day:
 | E-22 | The `azure-identity` exception ends on 2027-03-31 and is not extended automatically | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md) |
 | E-23 | No container image is published while L-02 or L-04 is open | [Licence assessment](PCI-01-LICENCE-ASSESSMENT.md#open-questions) |
 | E-24 | PCI-03 starts only after the owner has seen the results of PCI-02 and PCI-02A | [Roadmap](PCI-01-ROADMAP.md#next-step) |
+| E-25 | Defects that the tests of PCI-02 find are repaired in PCI-02A if they lose, hide or invent assessment data (A-05). Disagreements about the meaning of a rule are recorded for the owner | [Acceptance](../PCI-02A/ACCEPTANCE.md), [disagreements](../PCI-02/DISAGREEMENTS.md) |
+| E-26 | The limits of AGENTS.md get an automated ratchet, proposed as first ticket of PCI-03. The tickets need the owner's approval | [Proposal](../PCI-02/ARCHITECTURE-RATCHET.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
@@ -62,7 +64,7 @@ Still open, not needed for these phases: **A-10**, which questions a lawyer shou
 |---|---|---|---|
 | Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; note in a release |
 | Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md); the owner decides before that date |
-| Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | Measure in PCI-02 with synthetic data; the owner names a typical account size |
+| Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | [Measured](../PCI-02/BUDGETS.md) up to 6,000 resources; the owner names a typical account size |
 | Q-04 | Are the 36 inherited AWS rules that are not enabled by default still wanted? | PCI-06 | Owner, with the list in the ticket |
 | Q-05 | How much evidence of independent work is enough for a single maintainer with AI tools? | PCI-12 | Practice in PCI-02 and PCI-03; legal review where doubt remains |
 | Q-06 | Do rules collected from CIS and AWS documents carry conditions of those sources? | PCI-06 | Check the terms of each source before use |

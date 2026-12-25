@@ -29,7 +29,7 @@ CASES = [
     case('ses-identity-dkim-not-enabled', 'warning', {'nodkim.example.com'}, SES + 'send-email-authentication-dkim.html'),
     case('ses-identity-dkim-not-verified', 'warning', {'pending.example.com'}, SES + 'send-email-authentication-dkim.html'),
     *[Case('ses-identity-world-policy', f'ses-identity-world-{action}-policy', 'danger', {f'{action.lower()}.example.com'},
-           SES + 'sending-authorization-policies.html') for action in account.MAIL_ACTIONS],
+           SES + 'sending-authorization.html') for action in account.MAIL_ACTIONS],
     *[Case('sns-topic-world-policy', f'sns-topic-world-{action}-policy', 'danger', {'topic-' + action, 'topic-star'}, SNS)
       for action in account.TOPIC_ACTIONS],
     case('sqs-queue-server-side-encryption-disabled', 'warning', {'queue-plain'}, SQS + 'sqs-server-side-encryption.html'),

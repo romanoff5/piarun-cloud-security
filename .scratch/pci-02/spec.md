@@ -1,6 +1,6 @@
 # PCI-02 — Regression safety net
 
-Date: 2026-12-25. **Status: approved on 2026-12-25** with [conditions](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
+Date: 2026-12-25. **Status: done on 2026-12-25**, see the [acceptance](../../docs/pci/PCI-02/ACCEPTANCE.md). Approved with [conditions](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-02](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-02-regression-safety-net---effort-l).
 
 ## Problem

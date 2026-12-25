@@ -107,15 +107,15 @@ IDs are stable; L-09 to L-11 are new in revision 2.
 | ID | Part | Question | Proposed step |
 |---|---|---|---|
 | L-01 | B | Which terms cover contributions before 2014 and in the AGPL period? No record of consent was found | Only relevant while inherited code is distributed. Lawyer if a dispute arises |
-| L-02 | A | The container files descend from files under BSD-3-Clause (Jason Ross, 2020). Upstream deleted that notice on 2020-09-06 (`2967a658c`). The files are in the public repository and in source distributions, not only in images | Restore the notice. Needs the owner's approval; cheap and without risk |
-| L-03 | A | Does a delivered report need the license text beside the present notice? | Put the text into the report folder as a precaution; confirm with a lawyer |
+| L-02 | A | The container files descend from files under BSD-3-Clause (Jason Ross, 2020). Upstream deleted that notice on 2020-09-06 (`2967a658c`). The files are in the public repository and in source distributions, not only in images | **Done** 2026-12-25: `docker/LICENSE` and NOTICE.md |
+| L-03 | A | Does a delivered report need the license text beside the present notice? | **Text added** 2026-12-25 to every report; the legal answer is open |
 | L-04 | A | May an image with GPL-2.0-only code and Apache-2.0 packages be distributed? The FSF regards the licenses as incompatible in one work; whether imports make one work is disputed | Publish no image until a lawyer has answered |
-| L-05 | A | Are changes marked well enough for section 2(a) in a wheel without Git history? | Add a dated change list to the package |
+| L-05 | A | Are changes marked well enough for section 2(a) in a wheel without Git history? | **Done** 2026-12-25: [CHANGES.md](../../../CHANGES.md), in the package |
 | L-06 | B | May the independent product keep formats, rule IDs and names? Single names and functional formats speak for it (39, 66); whole selections and use of the source against it (43, 67) | Keep them as external contracts, described from observation. Review before PCI-12 |
 | L-07 | B | Who owns AI-assisted code, and is it independent? Scout Suite may be in training data | Record tool, input and sources; review of hits |
 | L-08 | B | Can local code (P4), written for and next to GPL code, be licensed on its own? | Provenance check for each module; legal review where doubt remains |
-| L-09 | A | Reports contain Font Awesome Free without its notice; its CSS and scripts have none. Fonts are OFL-1.1, icons CC-BY-4.0 | Add notices to the report. Needs the owner's approval |
-| L-10 | A | Short copied parts: a list of error codes "taken from" botocore (Apache-2.0) in `aws/utils.py`; a function copied from Opinel, an older tool, in `providers/base/provider.py`; a code of conduct that resembles a public template | Name the sources in NOTICE.md; check the license of Opinel |
+| L-09 | A | Reports contain Font Awesome Free without its notice; its CSS and scripts have none. Fonts are OFL-1.1, icons CC-BY-4.0 | **Done** 2026-12-25: `inc-scoutsuite/licenses` in every report |
+| L-10 | A | Short copied parts: a list of error codes "taken from" botocore (Apache-2.0) in `aws/utils.py`; a function copied from Opinel, an older tool, in `providers/base/provider.py`; a code of conduct that resembles a public template | **Done** 2026-12-25: Opinel is under GPL-2.0, like this project; named in NOTICE.md |
 | L-11 | B | Is the selection and arrangement of the inherited rule set protected as a collection? | Build the rule list of PCI-06 from public standards and requirements, and record why each rule exists |
 
 ### What may continue while questions are open
@@ -133,5 +133,5 @@ IDs are stable; L-09 to L-11 are new in revision 2.
 1. Transitional releases stay `GPL-2.0-only` with all notices.
 2. Independence comes from independent implementation, not from relicensing, renaming or gradual editing.
 3. Technical independence and licensing autonomy are separate questions. Similarity numbers, the amount of change and the end of upstream maintenance answer neither.
-4. Four distribution questions (L-02, L-03, L-05, L-09) have cheap precautions that need only the owner's approval.
+4. Four distribution questions (L-02, L-03, L-05, L-09) have cheap precautions that need only the owner's approval. Approved and done on 2026-12-25.
 5. Removing inherited code from the current tree does not remove it from the Git history or from released versions. Those keep their license.

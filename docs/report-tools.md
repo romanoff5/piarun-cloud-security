@@ -26,6 +26,9 @@ Each row has a `status`:
 - `not_assessed`: the rule is incomplete and no single resource can be named. Not a pass.
 - `excepted`: hidden by an exceptions file. Reports made before this version do not record this.
 
+`resource_key` names an element of a list by its content. It is empty for other rows. The position in `resource_path` can change from scan to scan, the key does not.
+SARIF carries it in the fingerprint `scoutsuiteFinding/v2`; `v1` is unchanged.
+
 `--flagged-only` leaves the last three out. SARIF marks unknown rows as `open`, and OCSF gives them compliance status Unknown.
 
 ## Compare

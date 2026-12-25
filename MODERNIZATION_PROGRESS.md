@@ -4,6 +4,20 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-02 and PCI-02A: safety net and repaired defects (2026-12-25)
+
+- **Repaired, all providers:** missing, refused or unusable data is "incomplete" and no longer "passed" or flagged; `--update` and `--local` keep the gaps of a saved report; report files are written
+  completely or not at all (exit code 109); items of lists are followed by content; reports with thousands of resources open. 17 defects, D-01 to D-17:
+  [acceptance of PCI-02A](docs/pci/PCI-02A/ACCEPTANCE.md).
+- **New tests** in `tests/contract`: 158 AWS rules against a synthetic account, written from the documentation of AWS; every used API operation refused once; order; old reports; budgets with a
+  new CI gate `report_budgets` on Linux. [Acceptance of PCI-02](docs/pci/PCI-02/ACCEPTANCE.md).
+- **Not repaired:** 17 [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) between rules and documentation. The owner decides.
+- **Notices:** license texts and notices in every report, restored BSD notice for `docker/`, [CHANGES.md](CHANGES.md).
+- **Visible to users:** more "incomplete", above all for Azure and Google Cloud. Permissions, rule IDs, flags and results schema 1 are unchanged; some fields were added.
+- **Proposed:** an automated [architecture ratchet](docs/pci/PCI-02/ARCHITECTURE-RATCHET.md), tickets 71 to 73. There is no such gate yet.
+- Integrated in `main` from `5152da530` to `09951db7a`, documents after it. Checks: [offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51817497887), 3,474 tests in each of four jobs, and advisories passed. PCI-03 has not started.
+- Rollback: revert the commits of a ticket. Old reports stay readable.
+
 ## PCI-01R: roadmap review and reconciliation (2026-12-25)
 
 - Documents, planning and two audit tools only. No scanner code, rule, test, gate, license or provider changed. PCI-02 has not started.

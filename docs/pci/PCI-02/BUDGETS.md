@@ -23,6 +23,8 @@ closer. In addition, four times the resources may take at most eight times as lo
 
 A deliberate slowdown fails: [`test_budgets.py`](../../../tests/contract/test_budgets.py).
 
+In the CI (4 processors, other gates running at the same time) 6,000 resources took 13 s with Python 3.14 and 25 s with 3.11 to evaluate, 8 to 10 s to open and 16 to 17 s to list 1,000 items.
+
 ## What it found
 
 - **[D-17](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md):** a report of 6,000 resources never opened. The limit was near 3,400 resources. Repaired.

@@ -1,0 +1,57 @@
+# PCI-02A Acceptance: assessment correctness and data integrity
+
+2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md) and the [approvals](../PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed) A-03 to A-06.
+Base commit `86def4779`. **Result: accepted by the reviewing session; the owner's review is open.** The person who wrote the code also reviewed it.
+
+## Repairs
+
+Every repair has a regression test in `tests/test_pci02a_*.py`. Each test ran on the former code as well; "failed before" gives the result there.
+
+| ID | Defect | Now | Failed before | Ticket |
+|---|---|---|---|---|
+| D-01, D-06 | A collector that failed while it was created was lost; order of lists depended on timing | A gap of its service; order of the input | 5 of 9 | [12](../../../.scratch/pci-01r/issues/12-d01-lost-child-failure.md), [15](../../../.scratch/pci-01r/issues/15-d06-stable-order.md) |
+| D-02 | A missing value counted as "not flagged" | The item is undetermined, rule and service are incomplete | 2 of 4 probes | [16](../../../.scratch/pci-01r/issues/16-d02-missing-values.md) |
+| D-03, D-08 | A failed write destroyed the results; encoding of the operating system | A file is replaced completely or not at all, exit code 109; UTF-8 | 18 of 23 | [14](../../../.scratch/pci-01r/issues/14-d03-atomic-results.md), [19](../../../.scratch/pci-01r/issues/19-d07-d08-confirm-or-close.md) |
+| D-04, D-10 | `--update` dropped gaps; a logged error left none | Gaps, coverage and time of collection are taken over | 8 of 12 | [13](../../../.scratch/pci-01r/issues/13-d04-update-keeps-gaps.md), [63](../../../.scratch/pci-01r/issues/63-d10-logged-errors-leave-a-gap.md) |
+| D-05 | Items of lists were followed by position | Additional key from the content in results, exceptions, exports and comparison | Checked in Chrome too | [17](../../../.scratch/pci-01r/issues/17-d05-item-identity.md) |
+| D-09 | A frozen provider kept diagnostic values | Names and kinds only | 2 of 8 | [18](../../../.scratch/pci-01r/issues/18-d09-deferred-provider-values.md) |
+
+Found by the new tests of PCI-02 and repaired under A-05:
+
+| ID | Defect | Failed before | Ticket |
+|---|---|---|---|
+| D-11 | Whether the inline policies of a role were read got lost | 1 of 2 | [64](../../../.scratch/pci-01r/issues/64-d11-role-policy-status-is-lost.md) |
+| D-12 | One refused list of subnets cost the whole report | 1 of 2 | [65](../../../.scratch/pci-01r/issues/65-d12-unlisted-subnet-loses-the-report.md) |
+| D-13 | Refused details looked like empty ones: false alarms, or no report | 6 of 6 | [66](../../../.scratch/pci-01r/issues/66-d13-refused-details-look-empty.md) |
+| D-14 | A report that `--local` evaluated again lost its gaps and became clean | 3 of 4, with D-15 | [67](../../../.scratch/pci-01r/issues/67-d14-replay-loses-gaps.md) |
+| D-15 | An SQLite report could not be evaluated again on Windows; caused by the repair of D-03 | with D-14 | [68](../../../.scratch/pci-01r/issues/68-d15-sqlite-replay-on-windows.md) |
+| D-16 | Known network ranges were read again for each grant; the repair of D-02 nearly doubled that | 1 of 13 | [69](../../../.scratch/pci-01r/issues/69-d16-network-ranges-read-again.md) |
+| D-17 | A report with more than about 3,400 resources did not open | Seen in Chromium | [70](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md) |
+
+D-07 is closed without a change. **D-15 and half of D-16 were mistakes of this phase**, found by its own tests before the first push.
+
+## Acceptance criteria
+
+| Criterion | Evidence |
+|---|---|
+| Each defect has a test that failed before | Tables above |
+| No other result changes | Comparison of 434 verdicts before and after D-02: 6 changed, all from "passed" to "incomplete". Golden and characterization files are unchanged |
+| Schema 1 stays readable, schema 0 too | [`test_history.py`](../../../tests/contract/test_history.py), both formats |
+| Exit code 109 conflicts with nothing | [External contracts](../EXTERNAL-CONTRACTS.md); 109 already meant a failed HTML report and now covers every file of the report. All other codes keep their meaning |
+| Frozen providers | Three files of Google Cloud functions, D-09 only. No file of Azure, Kubernetes or another provider changed |
+
+## What users notice
+
+- "Incomplete" in places that said "passed", above all for Azure and Google Cloud, whose rules have no evidence policy.
+- A saved report without a status is incomplete when it is evaluated again or used with `--update`.
+- Exit code 109 instead of 200 when results cannot be written.
+- Additional fields: `item_keys`, `undetermined_items`, `services_from_earlier_run`, `instance_profiles_inventory_status`, `inline_policy_collection_status`; `resource_key` in
+  exports and the fingerprint `scoutsuiteFinding/v2` beside v1.
+
+## Residual risks
+
+- Exceptions without a key still name a position. The report warns, but the user must renew them.
+- Known disagreements between documentation and rules are **not** repaired: [list](../PCI-02/DISAGREEMENTS.md).
+- Repairs in inherited files are maintenance. They do not count towards independence.
+
+Checks and limits of the ratchet: [PCI-02 acceptance](../PCI-02/ACCEPTANCE.md#checks). Rollback: revert the commits of a ticket; D-13 to D-17 depend on D-02 to D-04.

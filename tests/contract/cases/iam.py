@@ -9,7 +9,7 @@ PRACTICE, POLICIES = GUIDE + 'best-practices.html', GUIDE + 'reference_policies_
 NOT_ACTION, PASS_ROLE = GUIDE + 'reference_policies_elements_notaction.html', GUIDE + 'id_roles_use_passrole.html'
 PASSWORDS, REPORT = GUIDE + 'id_credentials_passwords_account-policy.html', GUIDE + 'id_credentials_getting-report.html'
 KEYS, ROOT = GUIDE + 'id_credentials_access-keys.html', GUIDE + 'root-user-best-practices.html'
-REFERENCE = 'https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentityandaccessmanagementiam.html'
+REFERENCE = 'https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html'
 INLINE = GUIDE + 'access_policies_managed-vs-inline.html'
 CONFUSED, PRINCIPAL = GUIDE + 'confused-deputy.html', GUIDE + 'reference_policies_elements_principal.html'
 

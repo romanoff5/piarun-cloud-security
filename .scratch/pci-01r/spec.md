@@ -62,6 +62,8 @@ results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluation
 | 59 | PCI-10B | [Alibaba Cloud: evaluation](issues/59-aliyun-evaluation.md) |
 | 60 | PCI-10C | [Oracle Cloud: evaluation](issues/60-oci-evaluation.md) |
 | 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
+| 63-70 | PCI-02A, found on the way | [D-10: a logged error leaves no gap](issues/63-d10-logged-errors-leave-a-gap.md); [D-11: status of role policies is lost](issues/64-d11-role-policy-status-is-lost.md); [D-12: an unlisted subnet loses the report](issues/65-d12-unlisted-subnet-loses-the-report.md); [D-13: refused details look empty](issues/66-d13-refused-details-look-empty.md); [D-14: a replay loses gaps](issues/67-d14-replay-loses-gaps.md); [D-15: SQLite replay on Windows](issues/68-d15-sqlite-replay-on-windows.md); [D-16: network ranges are read again](issues/69-d16-network-ranges-read-again.md); [D-17: a large report does not open](issues/70-d17-large-report-does-not-open.md) |
+| 71-73 | PCI-03, PCI-07 | Architecture ratchet: [checker](issues/71-ratchet-checker.md), [CI gate](issues/72-ratchet-ci.md), [JavaScript and dependency direction](issues/73-ratchet-javascript.md) |
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 
 ## Review
