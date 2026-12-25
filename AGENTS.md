@@ -89,3 +89,17 @@ This repository (`romanoff5/piarun-cloud-security`, product name Piarun Cloud Se
 - Read only the exact files needed; never scan .env*, *.pem, *.key, id_rsa*, secrets.*, *.pcap*, *.log, *.sqlite*, *.db, 
 ode_modules/, .git/, dist/, or uild/ unless explicitly instructed.
 - Security Exception: For security audits, vulnerabilities, exploits, network configs, or risky changes, briefly explain the threat vector, impact, and fix without being asked.
+
+## Agent skills
+
+### Issue tracker
+
+New specs and tickets are markdown files under `.scratch/<feature>/` in this public repository, not GitHub issues. Before writing or picking up one, read `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, as a `Status:` line in each ticket. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. Before naming a concept in code, rules, report texts or documentation, take the term from [GLOSSARY.md](GLOSSARY.md). See `docs/agents/domain.md`.

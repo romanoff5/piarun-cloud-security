@@ -14,6 +14,11 @@ Older documents may still name the former repository, its branch `master`, or co
   symlink test and two parameters of a JSON limit test fail on this computer, and fail the same way without this change. The full CI has not run.
 - Rollback: revert the commits of the branch `feat/design-unification`. Old reports keep the files that they were created with.
 
+## Specs, tickets and glossary (2026-12-25)
+
+New specs and tickets are kept in `.scratch/`; see [issue-tracker.md](docs/agents/issue-tracker.md). [GLOSSARY.md](GLOSSARY.md) defines the
+project's terms. Existing code, screens and documents were not renamed to match it.
+
 ## Product name (2026-12-25)
 
 - Before: the command line, exports, cloud API user agents and parts of the documentation said Scout Suite. After: Piarun Cloud Security.
