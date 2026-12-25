@@ -8,11 +8,21 @@
     "conditions": [
         "and",
         [
-            "this",
-            "containAtLeastOneOf",
+            "or",
             [
-                "0.0.0.0/0",
+                "this",
+                "equal",
+                "0.0.0.0/0"
+            ],
+            [
+                "this",
+                "equal",
                 "::/0"
+            ],
+            [
+                "rds.regions.id.security_groups.id.IPRanges",
+                "openToEveryoneWith",
+                "_GET_VALUE_AT_(this)"
             ]
         ]
     ],

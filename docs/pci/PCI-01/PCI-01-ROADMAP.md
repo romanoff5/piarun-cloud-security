@@ -274,7 +274,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 and PCI-02A are done; PCI-03 has started.** Tickets 80 to 82 are done, in a session that had not read inherited code. X-08, X-10, X-12 and X-19 to X-22 are repaired. Still to decide: the other
+**PCI-02 and PCI-02A are done; PCI-03 has started.** Tickets 80 to 82 are done, in a session that had not read inherited code. X-08, X-10, X-12 and X-19 to X-23 are repaired. Still to decide: the other
 [disagreements](../PCI-02/DISAGREEMENTS.md).
 
 ## Relation to the improvement plan

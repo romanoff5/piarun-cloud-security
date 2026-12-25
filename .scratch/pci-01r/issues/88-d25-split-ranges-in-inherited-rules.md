@@ -1,6 +1,6 @@
 # 88 — D-25: split address ranges in the inherited rules
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02A. Size: S. Blocked by: -.
 Approval: the owner, 2026-12-25 (E-32).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -37,6 +37,13 @@ X-23 in the [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md): ranges t
 - The new tests fail with the former code and pass now. Results for `0.0.0.0/0` and `::/0`, item paths, rule names and exceptions are unchanged.
 - X-23 is marked as repaired; decision log, [acceptance](../../../docs/pci/PCI-02A/ACCEPTANCE.md), ledger and `MODERNIZATION_PROGRESS.md` are updated.
 - Ratchet, boundaries, ledger and flake8 pass.
+
+## Result
+
+- `openToEveryoneWith` in `ScoutSuite/core/conditions.py` compares the list of ranges beside a CIDR with that CIDR; the logic is `is_part_of_everyone` in `ScoutSuite/core/address_ranges.py`.
+- The former comparisons stay beside it, so a CIDR without a value is still undetermined. The list of conditions still begins with `and`, because a ruleset may add its own.
+- `tests/test_pci02a_split_ranges_inherited.py`: 75 of 178 tests failed with the former code.
+- The Redshift rule now flags `::/0` as well.
 
 ## Rollback
 

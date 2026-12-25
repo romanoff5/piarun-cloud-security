@@ -35,6 +35,7 @@ COMPARISONS = {
     'notInSubnets': (['10.0.0.0/8'], '192.0.2.0/24', '10.1.0.0/16', 'x'),
     'isSubnetRange': ('', '10.0.0.0/24', '10.0.0.1/32', 'x'), 'isPrivateSubnet': ('', '10.0.0.0/8', '8.8.8.0/24', 'x'),
     'isPublicSubnet': ('', '8.8.8.0/24', '10.0.0.0/8', 'x'), 'portsInPortList': (NUMBERS, '1-100', '1-50', 7),
+    'openToEveryoneWith': ('::/1', [{'CIDR': '::/1'}, {'CIDR': '8000::/1'}], [{'CIDR': '::/1'}], 7),
     'containAction': ('s3:GetObject', POLICY, {**POLICY, 'Action': 'ec2:RunInstances'}, 'x'),
     'notContainAction': ('s3:GetObject', {**POLICY, 'Action': 'ec2:RunInstances'}, POLICY, 'x'),
     'containAtLeastOneAction': (['s3:GetObject'], POLICY, {**POLICY, 'Action': 'ec2:RunInstances'}, 'x'),

@@ -1,7 +1,10 @@
 """Decide whether address ranges together are the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1."""
+import functools
 import ipaddress
 
 ANYWHERE = {4: '0.0.0.0/0', 6: '::/0'}
+# Names that AWS gives the range in security groups of EC2, and of RDS and Redshift.
+RANGE_FIELDS = ('CIDR', 'CIDRIP')
 
 
 def covers_everything(networks, version):
@@ -31,6 +34,17 @@ def whole_internet(cidrs, versions=(4, 6)):
             found.update(cidr for cidr, network in networks.items()
                          if not any(network != other and network.subnet_of(other) for other in networks.values()))
     return found
+
+
+# A rule asks about each range of a list, and many rules ask about the same list.
+@functools.lru_cache(maxsize=4096)
+def _whole_internet(cidrs):
+    return whole_internet(cidrs)
+
+
+def is_part_of_everyone(ranges, cidr):
+    """Whether this range is needed for the ranges, such as [{'CIDR': '0.0.0.0/1'}], to let every address in."""
+    return cidr in _whole_internet(tuple(entry[field] for entry in ranges for field in RANGE_FIELDS if field in entry))
 
 
 def sources_of_everyone(ranges, versions):

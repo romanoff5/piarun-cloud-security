@@ -1,0 +1,41 @@
+{
+  "component": "Regression tests for D-25",
+  "ticket": ".scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_split_ranges_inherited.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/conditions.py, ScoutSuite/core/condition_values.py, ScoutSuite/providers/aws/rules/conditions/cidr-is-all.json, ScoutSuite/providers/aws/rules/findings/rds-security-group-allows-all.json, ScoutSuite/providers/aws/rules/findings/redshift-security-group-whitelists-all.json, ScoutSuite/providers/aws/resources/ec2/securitygroups.py, ScoutSuite/providers/aws/resources/rds/securitygroups.py, ScoutSuite/providers/aws/resources/redshift/cluster_security_groups.py",
+      "used_for": "Locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "X-23: observed defect and required behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html, https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBSecurityGroup.html",
+      "used_for": "Rules of a security group add up; fields of a database security group"
+    }
+  ],
+  "decisions": [
+    "Only the ranges of one port entry, or of one database security group, add up",
+    "Each range that is needed is an item of its own, so item paths stay as they are"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code before"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product"
+}

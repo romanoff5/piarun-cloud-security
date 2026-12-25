@@ -1,6 +1,11 @@
 {
     "conditions": [ "or",
         [ "this", "equal", "0.0.0.0/0" ],
-        [ "this", "equal", "::/0" ]
+        [ "this", "equal", "::/0" ],
+        [
+            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs",
+            "openToEveryoneWith",
+            "_GET_VALUE_AT_(this)"
+        ]
     ]
 }

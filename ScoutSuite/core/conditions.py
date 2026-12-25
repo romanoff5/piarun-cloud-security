@@ -6,6 +6,7 @@ import ipaddress
 
 from policyuniverse.expander_minimizer import get_actions_from_statement, _expand_wildcard_action
 
+from ScoutSuite.core.address_ranges import is_part_of_everyone
 from ScoutSuite.core.condition_values import resolve_condition
 from ScoutSuite.core.console import print_error, print_exception
 from ScoutSuite.core.network_ranges import is_inside
@@ -120,11 +121,7 @@ def pass_condition(b, test, a):
             a = str(a)
         result = a in b
     elif test == 'notContainString':
-        if not type(b) == str:
-            b = str(b)
-        if not type(a) == str:
-            a = str(a)
-        result = a not in b
+        result = (not pass_condition(b, 'containString', a))
 
     # List tests
     elif test == 'containAtLeastOneOf':
@@ -211,6 +208,8 @@ def pass_condition(b, test, a):
         result = ipaddress.ip_network(b, strict=False).is_private
     elif test == 'isPublicSubnet':
         result = not ipaddress.ip_network(b, strict=False).is_private
+    elif test == 'openToEveryoneWith':
+        result = is_part_of_everyone(b, a)
 
     # Port/port ranges tests
     elif test == 'portsInPortList':

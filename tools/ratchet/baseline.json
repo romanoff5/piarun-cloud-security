@@ -59,12 +59,12 @@
   },
   "ScoutSuite/core/conditions.py": {
    "": {
-    "file_lines": 321
+    "file_lines": 320
    },
    "pass_condition": {
-    "cognitive": 204,
-    "cyclomatic": 100,
-    "function_lines": 254,
+    "cognitive": 201,
+    "cyclomatic": 99,
+    "function_lines": 252,
     "nesting": 5
    },
    "pass_conditions": {

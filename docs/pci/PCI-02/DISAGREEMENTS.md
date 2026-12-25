@@ -1,7 +1,7 @@
 # Disagreements between documentation and product
 
 Found by independent expectations in PCI-02. They are not adjusted in the tests; the owner decides which are repaired.
-X-08, X-10, X-12 and X-19 to X-22 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
+X-08, X-10, X-12 and X-19 to X-23 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
 [Charter](../../../.scratch/pci-programme/spec.md), [specification](../../../.scratch/pci-02/spec.md).
 
 | ID | Expectation and source | Product | State |
@@ -28,4 +28,4 @@ X-08, X-10, X-12 and X-19 to X-22 were repaired on 2026-12-25 by the owner's dec
 | X-20 | Broad reading rights are rights to read objects, however the pattern is written ([documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html): wildcards can stand anywhere) | `ec2-running-instance-role-broad-s3-read-candidate` compares the beginning of the text: `s3:GetBucketLocation` is flagged, `s3:G*` is not | **Repaired**, [ticket 86](../../../.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md) |
 | X-21 | `0.0.0.0/1` and `128.0.0.0/1` together are the whole internet | The rules for direct HTTPS, load balancers without a WAF, ways around a WAF and unlimited egress look for `0.0.0.0/0` or `::/0` only. The CIS rules for administration ports are right | **Repaired**, [ticket 87](../../../.scratch/pci-01r/issues/87-d24-split-address-ranges.md) |
 | X-22 | An Allow for everyone with a condition that limits nobody, such as "only with TLS", lets everyone in (as X-12) | For OpenSearch and API Gateway any condition of an Allow counts as a limit. [Named as a limit](../../modernization/P6E_OPENSEARCH.md) when the services were added | **Repaired**, [ticket 85](../../../.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md) |
-| X-23 | As X-21 | The inherited rules for open ports, and those for RDS and Redshift security groups, compare one range at a time with `0.0.0.0/0` or `::/0` | Possible false clean result, up to level "danger"; [ticket 88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md) |
+| X-23 | As X-21 | The inherited rules for open ports, and those for RDS and Redshift security groups, compare one range at a time with `0.0.0.0/0` or `::/0` | **Repaired**, [ticket 88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md) |

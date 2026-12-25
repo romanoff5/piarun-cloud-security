@@ -17,13 +17,22 @@ Older documents may still name the former repository, its branch `master`, or co
 - Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
 - Rollback: revert the commits, the last one first. Nothing depends on them.
 
+## Repair: split address ranges in the inherited rules (2026-12-25)
+
+- D-25, [ticket 88](.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md), by the owner's decision (E-32). The four rules for ports that are open to all, and the ones for RDS and Redshift security groups, compared one range at a
+  time with `0.0.0.0/0`. Now `0.0.0.0/1` and `128.0.0.0/1` together count too. The new operator `openToEveryoneWith` asks whether a range is needed to let everyone in, so each needed range is one flagged item.
+- **Scan results change** for these six rules, up to level "danger"; the Redshift rule also flags `::/0`. Item paths, rule names, exceptions and the results of the other five rules for `0.0.0.0/0` and `::/0` are the same.
+- Only the ranges of one port entry, or of one database security group, add up. No new permission. The baseline of the ratchet only went down.
+- Checks, Windows with Python 3.14: 75 of 178 new tests failed before; 2,385 targeted tests pass, one about symbolic links cannot run on this laptop (missing Windows right, the same before); ratchet, boundaries, ledger, flake8. **Not run here:** the full CI, which runs after the push.
+- Cost: 6,000 ranges in 100 security groups take about 6 instead of 3 seconds in the ten rules for known ports. Rollback: revert the commit.
+
 ## Repair: broad reads of S3 and split address ranges (2026-12-25)
 
 - D-23, [ticket 86](.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md): the rule for roles with broad S3 reading rights compares patterns as IAM does. `s3:G*` is flagged, `s3:GetBucketLocation` is not. 17 of 50 tests failed before.
 - D-24, [ticket 87](.scratch/pci-01r/issues/87-d24-split-address-ranges.md): `0.0.0.0/1` and `128.0.0.0/1` together are the whole internet, also across security groups. Five rules: direct HTTPS, load balancers without a WAF,
   ways around a WAF, unlimited egress, public EKS API. 25 of 54 tests failed before.
 - **Scan results change** for these six rules; only a new scan shows it. No new permission. The baseline of the ratchet only went down.
-- Checks: 2,335 targeted tests on Windows with Python 3.14. **Not run:** the full CI. Open: X-23, the same gap in inherited rules. Rollback: revert the commit.
+- Checks: 2,335 targeted tests on Windows with Python 3.14. **Not run:** the full CI. X-23, the same gap in inherited rules, was repaired later. Rollback: revert the commit.
 
 ## Repair: public policies with a condition (2026-12-25)
 

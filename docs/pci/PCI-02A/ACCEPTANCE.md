@@ -39,6 +39,7 @@ Repaired by the owner's decision after the first acceptance, all at the level "d
 | D-22 (X-22) | The same for an Allow with any condition | 10 of 49 | [85](../../../.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md) |
 | D-23 (X-20) | Broad reading rights for S3 were compared as text | 17 of 50 | [86](../../../.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md) |
 | D-24 (X-21) | Split address ranges did not count as the whole internet | 25 of 54 | [87](../../../.scratch/pci-01r/issues/87-d24-split-address-ranges.md) |
+| D-25 (X-23) | The same in the inherited rules for open ports, RDS and Redshift; the Redshift rule did not know `::/0` | 75 of 178 | [88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md) |
 
 D-07 is closed without a change. **D-15 and half of D-16 were mistakes of this phase**, found by its own tests before the first push.
 

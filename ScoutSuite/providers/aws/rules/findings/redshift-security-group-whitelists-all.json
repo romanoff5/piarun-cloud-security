@@ -8,9 +8,22 @@
     "conditions": [
         "and",
         [
-            "this",
-            "equal",
-            "0.0.0.0/0"
+            "or",
+            [
+                "this",
+                "equal",
+                "0.0.0.0/0"
+            ],
+            [
+                "this",
+                "equal",
+                "::/0"
+            ],
+            [
+                "redshift.regions.id.security_groups.id.IPRanges",
+                "openToEveryoneWith",
+                "_GET_VALUE_AT_(this)"
+            ]
         ]
     ],
     "evidence_policy": "aws-observed-fields-v1",
