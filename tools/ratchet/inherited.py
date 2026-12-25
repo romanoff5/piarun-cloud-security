@@ -87,7 +87,9 @@ class Upstream:
         others = [path for path in blobs if path not in whole]
         if not others:
             return whole
-        (old, new), environment = pci_git.comparable_history(UPSTREAM, commit, self.environment)
+        # An archive or a published list is no source of inherited code, but takes half of the time of each search.
+        (old, new), environment = pci_git.comparable_history(
+            UPSTREAM, commit, self.environment, lambda path: is_external(path) or path.endswith(BINARY))
         with ThreadPoolExecutor(WORKERS) as pool:
             found = pool.map(lambda path: pci_git.blame(old, new, path, environment)[0], others)
             return {**whole, **dict(zip(others, found))}

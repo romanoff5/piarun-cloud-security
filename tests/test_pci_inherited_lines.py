@@ -18,7 +18,7 @@ def upstream(monkeypatch):
     trees = {UPSTREAM: {ENGINE: OLD, IAM: OLD + b'x = 3\n'}}
     monkeypatch.setattr(pci_git, 'tree', lambda commit, **_: trees[commit])
     monkeypatch.setattr(pci_git, 'read_blobs', lambda blobs, **_: {blob: blob for blob in blobs})
-    monkeypatch.setattr(pci_git, 'comparable_history', lambda old, new, environment: ((old, new), environment))
+    monkeypatch.setattr(pci_git, 'comparable_history', lambda old, new, environment, skip: ((old, new), environment))
 
     def blame(old, new, path, environment):
         lines = [line for line in trees[new][path].splitlines() if line.strip()]

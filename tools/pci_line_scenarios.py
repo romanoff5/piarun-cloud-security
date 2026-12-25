@@ -106,12 +106,22 @@ def change_of_50_files(clone):
     _touch(clone, 50)
 
 
-def change_of_200_files(clone):
-    _touch(clone, 200)
+def change_of_125_files(clone):
+    """The largest commit of this repository since the fork changed 122 production files."""
+    _touch(clone, 125)
+
+
+def change_of_250_files(clone):
+    _touch(clone, 250)
+
+
+def deletion_of_a_provider(clone):
+    """The kind of large change that the next phases make."""
+    clone.git('rm', '-r', '--quiet', 'ScoutSuite/providers/gcp')
 
 
 STEPS = (additions, modifications, deletions, renames, moves, copies, extensions, windows_line_endings, unix_line_endings, merge,
-         change_of_50_files, change_of_200_files)
+         change_of_50_files, change_of_125_files, change_of_250_files, deletion_of_a_provider)
 
 
 def full(commit):

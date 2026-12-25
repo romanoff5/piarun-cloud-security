@@ -36,16 +36,16 @@ def commit_index(environment, *parent):
     return git('commit-tree', *parent, '-m', 'audit', content, env=environment).decode().strip()
 
 
-def comparable_history(upstream, audited, environment):
+def comparable_history(upstream, audited, environment, skip=lambda path: False):
     """Two commits, upstream then audited, without the excluded paths, and the environment to read them.
 
     Copy detection of git blame reads any file of a commit. Files that are not in the commit cannot be read. The
-    trees hold blob IDs only.
+    trees hold blob IDs only. skip: names further files in which no copied lines are looked for.
     """
     parent, commits = [], []
     for commit in (upstream, audited):
         git('read-tree', commit, env=environment)
-        excluded = [path for path in tree(commit, env=environment) if unread(path)]
+        excluded = [path for path in tree(commit, env=environment) if unread(path) or skip(path)]
         if excluded:
             git('update-index', '--force-remove', '--', *excluded, env=environment)
         commits.append(commit_index(environment, *parent))
