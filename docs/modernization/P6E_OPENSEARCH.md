@@ -23,7 +23,7 @@ All six are on in `default` and `detailed`.
 
 | Rule | Level | Flagged when |
 |---|---|---|
-| `opensearch-domain-open-to-everyone` | danger | Public endpoint, a policy that allows everyone without a condition, and no login (no fine-grained access control, or anonymous access is on) |
+| `opensearch-domain-open-to-everyone` | danger | Public endpoint, a policy that allows everyone without a condition that limits the callers, and no login (no fine-grained access control, or anonymous access is on) |
 | `opensearch-domain-not-encrypted-at-rest` | warning | Encryption at rest is off |
 | `opensearch-domain-without-node-to-node-encryption` | warning | Node-to-node encryption is off |
 | `opensearch-domain-https-not-required` | warning | HTTP is accepted |
@@ -34,8 +34,8 @@ A value that AWS did not return, an unreadable policy and an unknown TLS policy 
 
 ## Limits
 
-- The condition of an Allow is not judged: any condition, even a very wide IP range, counts as a limit. A conditional Deny is judged since 2026-12-25: it counts only if just fixed networks,
-  organizations or accounts are left.
+- Conditions are judged since 2026-12-25. An Allow is limited only if its condition names fixed networks, organizations or accounts; a conditional Deny counts only if just such callers are left.
+  Other conditions, for example on the time or on multi-factor sign-in, do not count as a limit of an Allow.
 - For a domain in a VPC the security groups are listed but not analysed.
 - Tags are not collected; that needs one more call for each domain.
 - Not run against a live account.

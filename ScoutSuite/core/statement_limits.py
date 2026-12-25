@@ -45,6 +45,10 @@ def _limits_caller(operator, key, values):
     return operator in COMPARISONS and key in NAMES_CALLER and bool(values) and all(map(_is_fixed, values))
 
 
+def is_readable(condition):
+    return isinstance(condition, dict) and all(isinstance(block, dict) for block in condition.values())
+
+
 def allows_everyone(statement):
     """Whether nothing in the condition of a statement limits its callers. All parts must be met, so one limit is enough."""
     condition = statement.get('Condition') or {}
@@ -64,7 +68,7 @@ def _denied_by(operator, key, values):
 
 def denied_callers(condition):
     """Whom a Deny with this condition stops. It needs all parts to be met, so one part that few callers meet decides."""
-    if not isinstance(condition, dict) or not all(isinstance(block, dict) for block in condition.values()):
+    if not is_readable(condition):
         return UNCLEAR
     parts = {_denied_by(operator, key, values) for operator, block in condition.items() for key, values in block.items()}
     if SOME_CALLERS in parts:

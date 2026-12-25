@@ -1,7 +1,7 @@
 # Disagreements between documentation and product
 
 Found by independent expectations in PCI-02. They are not adjusted in the tests; the owner decides which are repaired.
-X-08, X-10, X-12 and X-19 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
+X-08, X-10, X-12, X-19 and X-22 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
 [Charter](../../../.scratch/pci-programme/spec.md), [specification](../../../.scratch/pci-02/spec.md).
 
 | ID | Expectation and source | Product | State |
@@ -27,4 +27,4 @@ X-08, X-10, X-12 and X-19 were repaired on 2026-12-25 by the owner's decision. T
 | X-19 | A Deny applies only when its condition is met ([documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html)). A policy that lets everyone in and denies connections without TLS is still public | `allows_everyone` calls a policy restricted as soon as it has any Deny with a condition. The notes for API Gateway named this as a limit | **Repaired**, [ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
 | X-20 | Broad reading rights are rights to read objects, however the pattern is written ([documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html): wildcards can stand anywhere) | `ec2-running-instance-role-broad-s3-read-candidate` compares the beginning of the text: `s3:GetBucketLocation` is flagged, `s3:G*` is not | False alarm and possible false clean result of level "warning" |
 | X-21 | `0.0.0.0/1` and `128.0.0.0/1` together are the whole internet | The rules for direct HTTPS, load balancers without a WAF, ways around a WAF and unlimited egress look for `0.0.0.0/0` or `::/0` only. The CIS rules for administration ports are right | Possible false clean result of level "warning" |
-| X-22 | An Allow for everyone with a condition that limits nobody, such as "only with TLS", lets everyone in (as X-12) | For OpenSearch and API Gateway any condition of an Allow counts as a limit. [Named as a limit](../../modernization/P6E_OPENSEARCH.md) when the services were added | Possible false clean result of `opensearch-domain-open-to-everyone`, level "danger", and `apigateway-api-without-authorization`, level "warning" |
+| X-22 | An Allow for everyone with a condition that limits nobody, such as "only with TLS", lets everyone in (as X-12) | For OpenSearch and API Gateway any condition of an Allow counts as a limit. [Named as a limit](../../modernization/P6E_OPENSEARCH.md) when the services were added | **Repaired**, [ticket 85](../../../.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md) |

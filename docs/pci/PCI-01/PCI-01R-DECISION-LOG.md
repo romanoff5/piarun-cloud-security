@@ -58,6 +58,7 @@ Further instructions of the same day:
 | E-27 | Owner, 2026-12-25: X-08, X-10 and X-12 are repaired before PCI-03 | [Disagreements](../PCI-02/DISAGREEMENTS.md), tickets [74](../../../.scratch/pci-01r/issues/74-d18-secrets-with-a-prefix.md) to [76](../../../.scratch/pci-01r/issues/76-d20-public-statements-with-a-condition.md) |
 | E-28 | Owner, 2026-12-25: PCI-03 starts, with tickets 71 and 72 first | [Architecture ratchet](../../architecture-ratchet.md) |
 | E-29 | Owner, 2026-12-25: X-19 is repaired at once | [Ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
+| E-30 | Owner, 2026-12-25: X-22 is repaired too | [Ticket 85](../../../.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

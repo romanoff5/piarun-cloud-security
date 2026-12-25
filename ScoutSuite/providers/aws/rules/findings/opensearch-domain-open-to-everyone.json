@@ -1,6 +1,6 @@
 {
     "description": "OpenSearch Domain Open to Everyone",
-    "rationale": "The domain has a public endpoint, its access policy allows everyone without a condition, and no login is required. Anyone on the internet who finds the endpoint can use the requests that the policy allows, which can include reading and deleting data.",
+    "rationale": "The domain has a public endpoint, its access policy allows everyone without a condition that limits the callers, and no login is required. Anyone on the internet who finds the endpoint can use the requests that the policy allows, which can include reading and deleting data.",
     "remediation": "Limit the access policy to the IAM roles that need the domain, or turn on fine-grained access control without anonymous access. Moving the domain into a VPC requires a new domain.",
     "references": [
         "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ac.html"

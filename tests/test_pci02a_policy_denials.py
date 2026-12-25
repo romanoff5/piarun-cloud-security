@@ -1,4 +1,4 @@
-"""X-19: when a Deny takes back what a resource policy allows to everyone.
+"""X-19 and X-22: whether the conditions of a resource policy keep everyone out.
 
 Expectations follow the evaluation of conditions in IAM: a Deny applies only when all of its conditions are met, and a negated
 operator is also met when the key is absent.
@@ -86,11 +86,29 @@ def test_one_open_statement_is_enough_and_each_deny_counts():
     assert allows_everyone({'Statement': [deny(NOT_ENCRYPTED)]}) is False
 
 
-def test_only_a_conditional_deny_and_an_allow_without_condition_are_judged():
+@pytest.mark.parametrize('condition, everyone', [
+    ({'IpAddress': {'aws:SourceIp': '192.0.2.0/24'}}, False), ({'StringEquals': {'aws:PrincipalOrgID': 'o-abcdefghij'}}, False),
+    ({'Bool': {'aws:SecureTransport': 'true'}, 'StringEquals': {'aws:SourceVpce': 'vpce-1'}}, False),
+    ({'Bool': {'aws:SecureTransport': 'true'}}, True), ({'IpAddress': {'aws:SourceIp': ['0.0.0.0/1', '128.0.0.0/1']}}, True),
+    ({'StringLike': {'aws:Referer': 'https://example.com/*'}}, True), (OTHER_NETWORK, True),
+    ({'StringEqualsIfExists': {'aws:SourceVpce': 'vpce-1'}}, True), ({'Bool': 'malformed'}, None), ('malformed', None)], ids=str)
+def test_only_a_fixed_caller_limits_an_allow(condition, everyone):
+    allow = {**ALLOW, 'Condition': condition}
+    assert allows_everyone({'Statement': [allow]}) is everyone
+    assert allows_everyone({'Statement': [allow, deny(NOT_ENCRYPTED)]}) is everyone
+    assert allows_everyone({'Statement': [allow, ALLOW]}) is True
+
+
+def test_a_deny_closes_an_allow_whose_condition_limits_nobody():
+    encrypted = {**ALLOW, 'Condition': {'Bool': {'aws:SecureTransport': 'true'}}}
+    assert allows_everyone({'Statement': [encrypted, deny(OTHER_NETWORK)]}) is False
+    assert allows_everyone({'Statement': [encrypted, deny(UNDECIDED[0])]}) is None
+
+
+def test_a_deny_without_condition_is_not_judged():
     absolute = {key: value for key, value in deny(None).items() if key != 'Condition'}
-    limited = {**ALLOW, 'Condition': OTHER_NETWORK}
-    assert allows_everyone({'Statement': [limited]}) is False and allows_everyone({'Statement': [absolute]}) is False
-    assert allows_everyone({'Statement': [ALLOW, limited]}) is True and allows_everyone({'Statement': [ALLOW, absolute]}) is True
+    assert allows_everyone({'Statement': [absolute]}) is False
+    assert allows_everyone({'Statement': [ALLOW, absolute]}) is True
 
 
 def test_everyone_beside_a_named_principal_is_everyone():
@@ -103,11 +121,14 @@ RULES = [('opensearch-domain-open-to-everyone', lambda rows: opensearch.domain(s
 
 
 @pytest.mark.parametrize('rule, account, allow', RULES, ids=[rule for rule, *_ in RULES])
-def test_the_rules_report_an_open_policy_that_only_refuses_unencrypted_calls(rule, account, allow, tmp_path):
-    def finding(condition):
-        services = account([allow, {**allow, 'Effect': 'Deny', 'Condition': condition}])
+def test_the_rules_report_an_open_policy_that_only_asks_for_encryption(rule, account, allow, tmp_path):
+    def finding(condition, effect='Deny'):
+        services = account([allow, {**allow, 'Effect': 'Deny', 'Condition': condition}] if effect == 'Deny' else [
+            {**allow, 'Condition': condition}])
         row, = evaluate(rule, json.loads(json.dumps(services, default=str)), tmp_path).values()
         return row['flagged_items'], row.get('assessment_status', 'complete')
     assert finding(NOT_ENCRYPTED) == (1, 'complete')
     assert finding(OTHER_NETWORK) == (0, 'complete')
     assert finding(UNDECIDED[0]) == (0, 'incomplete')
+    assert finding({'Bool': {'aws:SecureTransport': 'true'}}, 'Allow') == (1, 'complete')
+    assert finding({'IpAddress': {'aws:SourceIp': '192.0.2.0/24'}}, 'Allow') == (0, 'complete')

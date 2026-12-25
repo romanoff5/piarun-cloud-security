@@ -1,5 +1,5 @@
 {
-  "component": "Regression tests for D-21",
+  "component": "Regression tests for D-21 and D-22",
   "ticket": ".scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md",
   "date": "2026-12-25",
   "kind": "regression-test",
@@ -15,12 +15,12 @@
     {
       "type": "requirement",
       "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
-      "used_for": "X-19: observed defect and required behaviour"
+      "used_for": "X-19 and X-22: observed defects and required behaviour"
     },
     {
       "type": "provider-documentation",
-      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html, https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies-examples.html",
-      "used_for": "When a Deny applies; policies that allow or block networks"
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html, https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies-examples.html, https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "used_for": "When a Deny applies; policies that allow or block networks; which conditions limit an Allow"
     }
   ],
   "decisions": [

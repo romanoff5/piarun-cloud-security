@@ -2,6 +2,7 @@
 import json
 import re
 
+from ScoutSuite.core import statement_limits
 from ScoutSuite.core.statement_limits import ALL_CALLERS, SOME_CALLERS, denied_callers
 
 
@@ -42,6 +43,10 @@ def _covers(deny, allow, element):
 
 def _still_open(allow, denials):
     """True, False or None (not known) for an Allow for everyone after the conditional Deny statements for everyone."""
+    if not statement_limits.is_readable(allow.get('Condition') or {}):
+        return None
+    if not statement_limits.allows_everyone(allow):
+        return False
     unclear = False
     for deny in denials:
         callers = denied_callers(deny['Condition'])
@@ -54,8 +59,8 @@ def _still_open(allow, denials):
 def allows_everyone(policy):
     """True, False, or None if that cannot be told. A missing policy is for the caller to interpret.
 
-    Only an Allow without a condition counts. A conditional Deny closes it if just callers from a fixed network,
-    organization or account are left. A Deny without a condition is not considered.
+    An Allow counts unless its condition names a fixed network, organization or account. A conditional Deny closes it if
+    just such callers are left. A Deny without a condition is not considered.
     """
     statements = policy.get('Statement') if isinstance(policy, dict) else None
     statements = [statements] if isinstance(statements, dict) else statements
@@ -63,5 +68,5 @@ def allows_everyone(policy):
         return None
     everyone = [row for row in statements if _is_for_everyone(row)]
     denials = [row for row in everyone if row.get('Effect') == 'Deny' and row.get('Condition')]
-    answers = [_still_open(row, denials) for row in everyone if row.get('Effect') == 'Allow' and not row.get('Condition')]
+    answers = [_still_open(row, denials) for row in everyone if row.get('Effect') == 'Allow']
     return True if True in answers else None if None in answers else False

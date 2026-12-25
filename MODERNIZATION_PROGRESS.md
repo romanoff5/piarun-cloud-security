@@ -17,14 +17,16 @@ Older documents may still name the former repository, its branch `master`, or co
 - Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
 - Rollback: revert the commits, the last one first. Nothing depends on them.
 
-## Repair: public policies with a conditional Deny (2026-12-25)
+## Repair: public policies with a condition (2026-12-25)
 
 - D-21, [ticket 84](.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md), by the owner's decision. An OpenSearch domain or an API that lets everyone in counted as restricted as soon as its
   policy had a Deny with a condition, such as the usual one for calls without TLS.
 - **Scan results change:** `opensearch-domain-open-to-everyone` (danger) and `apigateway-api-without-authorization` (warning) can report more. A Deny that cannot be judged now gives "unknown".
   Saved reports keep their old status; only a new scan shows the difference. No new permission.
 - 27 of the 38 new tests failed before. One older test expected the wrong result and was corrected.
-- Open: X-22, the same gap for a condition of an Allow. Rollback: revert the commit.
+- D-22, [ticket 85](.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md): the same for an Allow with a condition that limits nobody, such as "only with TLS" or a very wide address range. 10 of 49 tests failed before.
+  Conditions on the time or on multi-factor sign-in do not count as a limit, so such a policy is flagged.
+- Rollback: revert the commits.
 
 ## PCI-03: review of the local modules (2026-12-25)
 
