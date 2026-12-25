@@ -168,7 +168,8 @@ def test_every_page_and_identifier_is_kept():
 
 @pytest.mark.parametrize('statements,status', [
     ([OPEN], 'open'), ([{**OPEN, 'Principal': {'AWS': ['*']}}], 'open'),
-    ([OPEN, {**OPEN, 'Effect': 'Deny', 'Condition': CONDITION}], 'policy_restricted'),
+    ([OPEN, {**OPEN, 'Effect': 'Deny', 'Condition': {'NotIpAddress': CONDITION['IpAddress']}}], 'policy_restricted'),
+    ([OPEN, {**OPEN, 'Effect': 'Deny', 'Condition': CONDITION}], 'open'),  # Refuses one network and nobody else.
     ([{**OPEN, 'Principal': {'AWS': '222222222222'}}], 'policy_restricted'), (['malformed'], 'unknown')])
 def test_resource_policy_decides_whether_an_open_route_is_public(statements, status):
     api = only(rest(statements=statements))

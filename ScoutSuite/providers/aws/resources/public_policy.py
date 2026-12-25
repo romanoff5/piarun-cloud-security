@@ -1,7 +1,8 @@
 """Read a resource policy: is it there, and does it let everyone in?"""
 import json
+import re
 
-EVERYONE = ('*', {'AWS': '*'}, {'AWS': ['*']})
+from ScoutSuite.core.statement_limits import ALL_CALLERS, SOME_CALLERS, denied_callers
 
 
 def load_policy(text):
@@ -20,17 +21,47 @@ def load_policy(text):
     return {}, 'unknown'
 
 
-def allows_everyone(policy):
-    """True, False, or None if the policy cannot be read. A missing policy is for the caller to interpret.
+def _listed(value):
+    return value if isinstance(value, list) else [value]
 
-    Only an unconditional Allow for everyone counts, and not if a conditional Deny takes most of it back.
-    The conditions themselves are not judged.
+
+def _is_for_everyone(row):
+    principal = row.get('Principal')
+    named = principal.get('AWS') if isinstance(principal, dict) else principal
+    return 'NotPrincipal' in row or '*' in _listed(named)
+
+
+def _covers(deny, allow, element):
+    """Whether a Deny names every action or resource of an Allow. Compares patterns as text, so False can mean "not known"."""
+    denied = [] if 'Not' + element in deny else _listed(deny.get(element, '*'))
+    allowed = ['*'] if 'Not' + element in allow else _listed(allow.get(element, '*'))
+    case = re.IGNORECASE if element == 'Action' else 0
+    patterns = [re.compile(re.escape(str(name)).replace(r'\*', '.*'), case) for name in denied]
+    return all(any(pattern.fullmatch(str(name)) for pattern in patterns) for name in allowed)
+
+
+def _still_open(allow, denials):
+    """True, False or None (not known) for an Allow for everyone after the conditional Deny statements for everyone."""
+    unclear = False
+    for deny in denials:
+        callers = denied_callers(deny['Condition'])
+        if callers == ALL_CALLERS and _covers(deny, allow, 'Action') and _covers(deny, allow, 'Resource'):
+            return False
+        unclear |= callers != SOME_CALLERS
+    return None if unclear else True
+
+
+def allows_everyone(policy):
+    """True, False, or None if that cannot be told. A missing policy is for the caller to interpret.
+
+    Only an Allow without a condition counts. A conditional Deny closes it if just callers from a fixed network,
+    organization or account are left. A Deny without a condition is not considered.
     """
     statements = policy.get('Statement') if isinstance(policy, dict) else None
     statements = [statements] if isinstance(statements, dict) else statements
     if not isinstance(statements, list) or not all(isinstance(row, dict) for row in statements):
         return None
-    if any(row.get('Effect') == 'Deny' and row.get('Condition') for row in statements):
-        return False
-    return any(row.get('Effect') == 'Allow' and not row.get('Condition') and
-               ('NotPrincipal' in row or row.get('Principal') in EVERYONE) for row in statements)
+    everyone = [row for row in statements if _is_for_everyone(row)]
+    denials = [row for row in everyone if row.get('Effect') == 'Deny' and row.get('Condition')]
+    answers = [_still_open(row, denials) for row in everyone if row.get('Effect') == 'Allow' and not row.get('Condition')]
+    return True if True in answers else None if None in answers else False

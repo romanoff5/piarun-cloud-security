@@ -1,0 +1,42 @@
+{
+  "component": "Regression tests for D-21",
+  "ticket": ".scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_policy_denials.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/statement_limits.py, ScoutSuite/providers/aws/resources/public_policy.py",
+      "used_for": "Locating the defect. Both files are local code"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "X-19: observed defect and required behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html, https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies-examples.html",
+      "used_for": "When a Deny applies; policies that allow or block networks"
+    }
+  ],
+  "decisions": [
+    "A Deny that cannot be judged gives unknown, not restricted",
+    "Patterns of actions and resources are compared as text; what is not covered for certain is unknown",
+    "A Deny without a condition is not considered, as before"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code before"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product"
+}

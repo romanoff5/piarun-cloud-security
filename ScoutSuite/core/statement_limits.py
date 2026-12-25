@@ -19,6 +19,10 @@ NOT_FIXED = re.compile(r'[*?]|\$\{')
 # A wildcard after the account or the organization still leaves the caller inside of it.
 FIXED_OWNER = re.compile(r'(arn:[^:]*:[^:]*:[^:]*:\d{12}:|o-[a-z0-9]{10,32}/)[^$]*$')
 WIDEST_RANGE = {4: 8, 6: 32}
+# In a Deny these spare the named callers. They are also met, and so deny, when the request lacks the key.
+NEGATIONS = {'stringnotequals': 'stringequals', 'stringnotequalsignorecase': 'stringequalsignorecase',
+             'stringnotlike': 'stringlike', 'arnnotequals': 'arnequals', 'arnnotlike': 'arnlike', 'notipaddress': 'ipaddress'}
+ALL_CALLERS, SOME_CALLERS, UNCLEAR = 'all but fixed callers', 'some callers', 'unclear'
 
 
 def _is_fixed(value):
@@ -46,3 +50,23 @@ def allows_everyone(statement):
     condition = statement.get('Condition') or {}
     return not any(_limits_caller(operator, key, values)
                    for operator, block in condition.items() for key, values in block.items())
+
+
+def _denied_by(operator, key, values):
+    positive = NEGATIONS.get(operator.lower().removesuffix('ifexists'))
+    if positive:
+        return ALL_CALLERS if _limits_caller(positive, key, values) else UNCLEAR
+    if key.lower() == 'aws:securetransport' and operator.lower() in ('bool', 'boolifexists'):
+        values = values if isinstance(values, list) else [values]
+        return SOME_CALLERS if [str(value).lower() for value in values] == ['false'] else UNCLEAR
+    return SOME_CALLERS if _limits_caller(operator, key, values) else UNCLEAR
+
+
+def denied_callers(condition):
+    """Whom a Deny with this condition stops. It needs all parts to be met, so one part that few callers meet decides."""
+    if not isinstance(condition, dict) or not all(isinstance(block, dict) for block in condition.values()):
+        return UNCLEAR
+    parts = {_denied_by(operator, key, values) for operator, block in condition.items() for key, values in block.items()}
+    if SOME_CALLERS in parts:
+        return SOME_CALLERS
+    return ALL_CALLERS if parts == {ALL_CALLERS} else UNCLEAR

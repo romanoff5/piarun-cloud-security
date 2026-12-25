@@ -39,11 +39,11 @@ Three things exist several times. They are written once, before the modules that
 
 ## Defects found while reading
 
-Each one was confirmed with a synthetic call. None is repaired here. F-1 to F-3 are in the [list of disagreements](../PCI-02/DISAGREEMENTS.md).
+Each one was confirmed with a synthetic call. None was repaired in the review itself. F-1 to F-3 are in the [list of disagreements](../PCI-02/DISAGREEMENTS.md).
 
 | ID | Defect | List |
 |---|---|---|
-| F-1 | A resource policy that lets everyone in counts as restricted as soon as it has any Deny with a condition, for example the usual one for connections without TLS. The rule for open OpenSearch domains (level "danger") and the one for API Gateway miss it | X-19, [ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
+| F-1 | A resource policy that lets everyone in counts as restricted as soon as it has any Deny with a condition, for example the usual one for connections without TLS. The rule for open OpenSearch domains (level "danger") and the one for API Gateway miss it. **Repaired the same day** | X-19, [ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
 | F-2 | Broad reading rights for S3: `s3:GetBucketLocation` counts as broad reading, `s3:G*` does not | X-20 |
 | F-3 | Two rules for `0.0.0.0/1` and `128.0.0.0/1` open a port to the whole internet, but four modules look for `0.0.0.0/0` only | X-21 |
 | F-4 | Evidence is cut without a note: 50 targets behind a load balancer, 64 gaps of a Region. `AGENTS.md` asks for an explicit note. The result itself stays right | PCI-05, PCI-06 |
@@ -86,7 +86,7 @@ Each one was confirmed with a synthetic call. None is repaired here. F-1 to F-3 
 | `ScoutSuite/providers/aws/resources/iam/trust_review.py` | 113 | 4 | 2 | 36% | **keep after changes** | rules | PCI-06 | Pure. Two functions above the limits; uses the common IAM part |
 | `ScoutSuite/providers/aws/resources/inspector2/reconciliation.py` | 116 | 3 | 1 | 6% | **keep after changes** | rules | PCI-06 | Repeats a comparison that `coverage_reconciliation.py` makes with more care. Merge; the comparison of the accounts stays |
 | `ScoutSuite/providers/aws/resources/organization_cloudtrail_coverage.py` | 263 | 6 | 1 | 7% | **keep after changes** | rules | PCI-06 | Careful about missing data. One long function; gaps are returned instead of written to the global run context |
-| `ScoutSuite/providers/aws/resources/public_policy.py` | 36 | 0 | 0 | 18% | **keep after changes** | rules | PCI-06 | Within all limits, but its answer is wrong for a common policy; F-1. Becomes part of the common IAM part |
+| `ScoutSuite/providers/aws/resources/public_policy.py` | 36 | 0 | 0 | 18% | **keep after changes** | rules | PCI-06 | Within all limits. Its answer was wrong for a common policy (F-1, repaired since). Becomes part of the common IAM part |
 | `ScoutSuite/providers/aws/resources/rds/p3d_monitoring.py` | 176 | 6 | 1 | 26% | **keep after changes** | rules | PCI-06 | Pure. Alarms and subscriptions are two subjects: split |
 | `ScoutSuite/providers/aws/resources/rds/p4a_controls.py` | 37 | 1 | 1 | 81% | **keep after changes** | rules | PCI-06 | Pure, takes the answer of the API. One function above one limit |
 | `ScoutSuite/providers/aws/resources/rds/proxy_health.py` | 49 | 2 | 2 | 6% | **keep after changes** | rules | PCI-06 | Pure. One function above two limits; its third parameter is never used |

@@ -1,8 +1,8 @@
 # 84 — D-21: a public resource policy with a conditional Deny counts as restricted
 
-Status: needs-triage
+Status: done
 Phase: PCI-02A. Size: S. Blocked by: nothing.
-Approval: open. It changes findings, so the owner decides.
+Approval: the owner, 2026-12-25 (E-29).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -25,6 +25,11 @@ A policy that lets everyone in is reported as public, also when a Deny with a co
 ## Acceptance
 
 - X-19 is marked as repaired; the limit in [P6E_API_GATEWAY.md](../../../docs/modernization/P6E_API_GATEWAY.md) is corrected.
+
+- Done on 2026-12-25. A Deny closes a policy only if all its conditions spare fixed callers and it names the actions and resources of the Allow. If one condition is met by few callers, such as
+  "without TLS" or one blocked network, the policy stays open. Everything else is unknown.
+- `tests/test_p6e_api_gateway.py` expected that blocking one network makes an API restricted. That contradicts the documentation of AWS; the test now expects "open".
+- Left out: an **Allow** with a condition still counts as limited, whatever the condition says (X-22).
 
 ## Rollback
 

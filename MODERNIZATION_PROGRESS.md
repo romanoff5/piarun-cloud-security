@@ -17,10 +17,19 @@ Older documents may still name the former repository, its branch `master`, or co
 - Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
 - Rollback: revert the commits, the last one first. Nothing depends on them.
 
+## Repair: public policies with a conditional Deny (2026-12-25)
+
+- D-21, [ticket 84](.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md), by the owner's decision. An OpenSearch domain or an API that lets everyone in counted as restricted as soon as its
+  policy had a Deny with a condition, such as the usual one for calls without TLS.
+- **Scan results change:** `opensearch-domain-open-to-everyone` (danger) and `apigateway-api-without-authorization` (warning) can report more. A Deny that cannot be judged now gives "unknown".
+  Saved reports keep their old status; only a new scan shows the difference. No new permission.
+- 27 of the 37 new tests failed before. One older test expected the wrong result and was corrected.
+- Open: X-22, the same gap for a condition of an Allow. Rollback: revert the commit.
+
 ## PCI-03: review of the local modules (2026-12-25)
 
 - Ticket 83: 50 local modules without inherited imports have a [result with a reason](docs/pci/PCI-03/LOCAL-MODULES.md): 4 keep, 30 keep after changes, 3 write anew, 13 retire (package files).
-- Found while reading: X-19 to X-21 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md). X-19 can hide an open OpenSearch domain; [ticket 84](.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) waits for the owner.
+- Found while reading: X-19 to X-21 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md). X-19 can hide an open OpenSearch domain; repaired since.
 - No change of the product. One test was added. Rollback: revert the commit.
 
 ## CI and installer use Python 3.14 only (2026-12-25)

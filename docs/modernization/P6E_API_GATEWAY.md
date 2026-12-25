@@ -37,7 +37,7 @@ All six are on in `default` and `detailed`.
 ## Limits
 
 - Backends that authenticate callers themselves, and a CDN or WAF in front of the API, are not visible.
-- A resource policy with any conditional Deny counts as limiting callers. The condition itself is not judged.
+- A conditional Deny counts as limiting callers only if just fixed networks, organizations or accounts are left (since 2026-12-25). A condition of an Allow is not judged: it always counts as a limit.
 - Authorizers are identified but not examined.
 - Not run against a live account.
 

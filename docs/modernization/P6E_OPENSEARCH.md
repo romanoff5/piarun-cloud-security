@@ -34,7 +34,8 @@ A value that AWS did not return, an unreadable policy and an unknown TLS policy 
 
 ## Limits
 
-- Policy conditions are not judged: any condition, even a very wide IP range, counts as a limit.
+- The condition of an Allow is not judged: any condition, even a very wide IP range, counts as a limit. A conditional Deny is judged since 2026-12-25: it counts only if just fixed networks,
+  organizations or accounts are left.
 - For a domain in a VPC the security groups are listed but not analysed.
 - Tags are not collected; that needs one more call for each domain.
 - Not run against a live account.
