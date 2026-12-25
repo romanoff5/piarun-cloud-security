@@ -157,7 +157,7 @@ def design_problems(context, url):
     label = page.get_attribute('#modal-container', 'aria-labelledby')
     check(label and page.locator('#' + label).inner_text() == 'Execution Details', 'the dialog has no name')
     page.keyboard.press('Escape')
-    page.wait_for_selector('#modal-container', state='hidden', timeout=5000)
+    page.wait_for_selector('body:not(.modal-open)', timeout=5000)  # The last step of closing, right before focus returns.
     check(page.evaluate("s => document.activeElement.matches('.dropdown-toggle') && "
                         "!!document.activeElement.querySelector('.fa-cog')", None), 'focus is lost when the dialog closes')
 
