@@ -1,0 +1,35 @@
+{
+  "component": "Regression test for D-11",
+  "ticket": ".scratch/pci-01r/issues/64-d11-role-policy-status-is-lost.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_role_policies.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/resources/iam/roles.py, ScoutSuite/providers/aws/facade/iam.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/64-d11-role-policy-status-is-lost.md",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "The report keeps the status that the collector already records. A role without inline policies is clean only if its list was read"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

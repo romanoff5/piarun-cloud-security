@@ -22,6 +22,7 @@ class Roles(AWSResources):
         role_dict['instances_count'] = raw_role.get('instances_count')
         role_dict['inline_policies'] = raw_role.get('inline_policies')
         role_dict['inline_policies_count'] = raw_role.get('inline_policies_count')
+        role_dict['inline_policy_collection_status'] = raw_role.get('inline_policy_collection_status')
         role_dict['assume_role_policy'] = raw_role.get('assume_role_policy')
         # Verified by GetRole/ListAttachedRolePolicies; ListRoles is insufficient.
         role_dict['permissions_boundary'] = raw_role.get('permissions_boundary')
