@@ -67,6 +67,7 @@ results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluation
 | 77-83 | PCI-03 | [Specification](../pci-03/spec.md) with the list of tickets |
 | 84-85 | PCI-02A, owner's decision | [D-21: public policy with a conditional Deny](issues/84-d21-public-policy-with-a-conditional-deny.md); [D-22: public policy with a condition](issues/85-d22-public-policy-with-a-condition.md) |
 | 86-87 | PCI-02A, owner's decision | [D-23: broad reads of S3](issues/86-d23-broad-reads-of-s3.md); [D-24: split address ranges](issues/87-d24-split-address-ranges.md) |
+| 88 | PCI-02A, owner's decision | [D-25: split ranges in the inherited rules](issues/88-d25-split-ranges-in-inherited-rules.md) |
 | 71-73 | PCI-03, PCI-07 | Architecture ratchet: [checker](issues/71-ratchet-checker.md), [CI gate](issues/72-ratchet-ci.md), [JavaScript and dependency direction](issues/73-ratchet-javascript.md) |
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 

@@ -60,6 +60,7 @@ Further instructions of the same day:
 | E-29 | Owner, 2026-12-25: X-19 is repaired at once | [Ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
 | E-30 | Owner, 2026-12-25: X-22 is repaired too | [Ticket 85](../../../.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md) |
 | E-31 | Owner, 2026-12-25: X-20 and X-21 are repaired | [Ticket 86](../../../.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md), [ticket 87](../../../.scratch/pci-01r/issues/87-d24-split-address-ranges.md) |
+| E-32 | Owner, 2026-12-25: X-23 is repaired too | [Ticket 88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
