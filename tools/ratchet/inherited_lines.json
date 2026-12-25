@@ -1,13 +1,44 @@
 {
- "PCI-04": 1156,
- "PCI-05": 7176,
- "PCI-06": 9655,
- "PCI-07": 5969,
- "PCI-08": 692,
- "PCI-09A": 8650,
- "PCI-09B": 9124,
- "PCI-10A": 10575,
- "PCI-10B": 2045,
- "PCI-10C": 990,
- "PCI-10D": 1770
+ "audited": {
+  "PCI-04": 1210,
+  "PCI-05": 7287,
+  "PCI-06": 9669,
+  "PCI-07": 6076,
+  "PCI-08": 699,
+  "PCI-09A": 8650,
+  "PCI-09B": 9136,
+  "PCI-10A": 10575,
+  "PCI-10B": 2045,
+  "PCI-10C": 990,
+  "PCI-10D": 1770
+ },
+ "adjustments": [
+  {
+   "date": "2026-12-25",
+   "ticket": ".scratch/pci-01r/issues/78-inherited-lines-go-down.md",
+   "approval": "Owner, 2026-12-25",
+   "reason": "ScoutSuite/output/data/inc-scoutsuite/licenses/GPL-2.0.txt is the licence text of the Free Software Foundation and not code. It was added after the audit, by 938aea89f, and stays in every report",
+   "lines": {
+    "PCI-07": -236
+   }
+  }
+ ],
+ "rollbacks": [],
+ "rules": "e9a3580b5b836be00b5fd0b02e4f0024712b1367606c3fdc1d64b883d6f9e684",
+ "not_counted": {
+  "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
+ },
+ "lines": {
+  "PCI-04": 1156,
+  "PCI-05": 7176,
+  "PCI-06": 9655,
+  "PCI-07": 5969,
+  "PCI-08": 692,
+  "PCI-09A": 8650,
+  "PCI-09B": 9124,
+  "PCI-10A": 10575,
+  "PCI-10B": 2045,
+  "PCI-10C": 990,
+  "PCI-10D": 1770
+ }
 }

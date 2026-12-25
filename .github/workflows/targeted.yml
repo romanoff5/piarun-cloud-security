@@ -1,0 +1,114 @@
+name: Targeted checks
+
+# Started by hand, for checks that are too slow for each push or for the computer of a developer.
+# No gate: Offline CI decides whether a commit is good.
+on:
+  workflow_dispatch:
+    inputs:
+      check:
+        description: What to run
+        type: choice
+        options: [violations, line-counts, shallow, tests, all]
+        default: violations
+      tests:
+        description: Test files for "tests", separated by a space
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  evidence:
+    name: Evidence / ${{ matrix.check }}
+    if: contains(fromJSON('["violations", "line-counts", "all"]'), inputs.check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(inputs.check == 'all' && '["violations", "line-counts"]' || format('["{0}"]', inputs.check)) }}
+    env:
+      CHECK: ${{ matrix.check }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Run the check in a disposable clone and show its table
+        run: |
+          python -m pip install --quiet --no-deps -c constraints/ci-py314.txt mccabe
+          status=0
+          if [[ "$CHECK" == violations ]]; then
+            python -B -W ignore tools/pci_negative_checks.py --output "$RUNNER_TEMP/table.csv" || status=$?
+          else
+            python -B -W ignore tools/pci_line_scenarios.py "$RUNNER_TEMP/table.csv" || status=$?
+          fi
+          echo '--- table'
+          cat "$RUNNER_TEMP/table.csv"
+          exit $status
+      - name: Make the published inventory of the audited commit again
+        if: "!cancelled() && matrix.check == 'line-counts'"
+        run: |
+          python -B -W ignore tools/pci_provenance.py --audited f8b62485e --csv "$RUNNER_TEMP/inventory.csv" --json "$RUNNER_TEMP/summary.json" | tail -3
+          git show HEAD:docs/pci/PCI-01/PCI-01-PROVENANCE-INVENTORY.csv | cmp - "$RUNNER_TEMP/inventory.csv" && echo 'inventory: identical'
+  shallow:
+    name: Count in a shallow checkout / ${{ matrix.os }}
+    if: inputs.check == 'shallow' || inputs.check == 'all'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Count both ways
+        run: |
+          git fetch --quiet --depth=1 origin "$(python -B -c 'from tools.pci_provenance import UPSTREAM; print(UPSTREAM)')"
+          echo "shallow: $(git rev-parse --is-shallow-repository), line endings: $(git config core.autocrlf || true)"
+          git --version
+          for command in check full compare; do
+            python -B -W ignore tools/pci_inherited_lines.py "$command" --base 'HEAD^'
+          done
+  tests:
+    name: Selected tests
+    if: inputs.check == 'tests'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SCOUT_CI_ENFORCE_OS_ISOLATION: '1'
+      SOURCE_DATE_EPOCH: '1793404800'
+      TESTS: ${{ inputs.tests }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Accept only paths of tests
+        run: '[[ "$TESTS" =~ ^tests/[A-Za-z0-9_/]+\.py( tests/[A-Za-z0-9_/]+\.py)*$ ]]'
+      - name: Prepare the environment of the CI and run the tests
+        run: |
+          export SCOUT_CI_ROOT="$RUNNER_TEMP/scoutsuite-ci"
+          python -B tools/ci.py acquire
+          python -B tools/ci.py build
+          read -ra paths <<< "$TESTS"
+          "$SCOUT_CI_ROOT/test/bin/python" -B -m pytest -q -p no:cacheprovider "${paths[@]}"

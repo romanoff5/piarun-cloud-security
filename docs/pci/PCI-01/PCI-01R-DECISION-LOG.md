@@ -62,6 +62,9 @@ Further instructions of the same day:
 | E-31 | Owner, 2026-12-25: X-20 and X-21 are repaired | [Ticket 86](../../../.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md), [ticket 87](../../../.scratch/pci-01r/issues/87-d24-split-address-ranges.md) |
 | E-32 | Owner, 2026-12-25: X-23 is repaired too | [Ticket 88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md) |
 | E-33 | The number of inherited lines is a gate in CI, not only a report. From the target architecture that the owner approved with the roadmap | [Ticket 78](../../../.scratch/pci-01r/issues/78-inherited-lines-go-down.md) |
+| E-34 | Owner, 2026-12-25: PCI-03 is provisionally accepted. Final acceptance needs the verification, and the CI on the published commit. The engine waits for this evidence and for the reviewed plan of PCI-04 | [Verification](../PCI-03/VERIFICATION.md), [plan](../../../.scratch/pci-04/spec.md) |
+| E-35 | Owner, 2026-12-25: the audited number, the number after changes of the method and the number now are stated apart. The change for the licence text is no replaced code | [Verification](../PCI-03/VERIFICATION.md#inherited-lines) |
+| E-36 | Owner, 2026-12-25: experiments with history, shallow or broken repositories only in disposable clones; slow checks on GitHub | `AGENTS.md` |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

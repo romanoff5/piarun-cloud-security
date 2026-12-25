@@ -17,6 +17,8 @@ This repository (`romanoff5/piarun-cloud-security`, product name Piarun Cloud Se
 ## Development workflow
 
 - Implement and test locally in this checkout and commit to local `main`. Push to `origin` (after confirming it resolves to `romanoff5/piarun-cloud-security`) only when the owner asks; the owner batches pushes (2026-11-03). Keep the stable scanner installation and unrelated workspaces unchanged.
+- Experiments with shallow clones, history, destructive Git operations or deliberately invalid repository states happen in disposable clones only (owner, 2026-12-25). Never change the history or the shallow state of the working repository for a test; `git fetch --depth` does that too.
+- Slow checks and tests run on GitHub, not on the owner's computer (owner, 2026-12-25): start `.github/workflows/targeted.yml` by hand for the checks that a change needs.
 - Do not create pull requests or push changes to `nccgroup/ScoutSuite`. Upstream is a read-only reference.
 - Do not create PRs per task unless a repository rule requires one or the owner asks. Human review is optional; two human reviews are not a completion or merge requirement. This owner policy supersedes older review requirements in historical modernization notes.
 - After change-specific gates pass, integrate validated work into local `main`; when the owner asks for a push, push it and verify the remote SHA. Reconcile existing branches/commits rather than restarting or dropping work. Respect GitHub protection/rulesets; never force-push or bypass controls. No per-task approval is needed for the assigned batch.

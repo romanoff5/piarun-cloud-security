@@ -10,11 +10,13 @@ import subprocess
 from tools.pci_exclusions import unread
 
 ROOT = Path(__file__).resolve().parents[1]
+# Settings of a user, replaced objects and converters must not change a count.
+NEUTRAL = ('--no-replace-objects', '-c', 'diff.algorithm=myers', '-c', 'blame.ignoreRevsFile=')
 BLAME_HEADER = re.compile(rb'^(\^?)([0-9a-f]{40}) \d+ \d+')
 
 
 def git(*arguments, **options):
-    return subprocess.run(['git', '-C', str(ROOT), *arguments], check=True, capture_output=True, **options).stdout
+    return subprocess.run(['git', '-C', str(ROOT), *NEUTRAL, *arguments], check=True, capture_output=True, **options).stdout
 
 
 def private_store(folder):
@@ -73,11 +75,12 @@ def read_blobs(blobs, **options):
 def blame(upstream, audited, path, environment):
     """(lines of the audited file that are already in the upstream tree, all lines), blank lines left out.
 
-    ``-w -M -C -C`` follows moved lines, and lines copied from any upstream file when this file is new. ``--no-follow``
-    ignores which other files were deleted, so the result depends on this file and on the upstream tree only.
+    ``-M`` follows moved lines. ``-C`` three times looks for copied lines in every upstream file; with less, Git looks
+    only in files that also changed, or only for new files. ``--no-follow`` ignores which files were deleted. So the
+    result depends on this file and on the upstream tree, and on no other file of the audited tree.
     """
-    raw = git('blame', '--no-follow', '--porcelain', '-w', '-M', '-C', '-C', upstream + '..' + audited, '--', path,
-              env=environment)
+    raw = git('blame', '--no-follow', '--no-textconv', '--porcelain', '-w', '-M', '-C', '-C', '-C',
+              upstream + '..' + audited, '--', path, env=environment)
     boundary, commit, old, total = set(), None, 0, 0
     for line in raw.split(b'\n'):
         header = BLAME_HEADER.match(line)

@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from tools import pci_git, pci_inherited_lines
+from tools import ci, pci_git, pci_inherited_lines
 from tools.pci_provenance import UPSTREAM
 from tools.ratchet import inherited
 
@@ -50,7 +50,7 @@ def test_two_empty_files_are_not_the_same_file(upstream):
 
 
 @pytest.mark.parametrize('path, counted', [
-    (ENGINE, True), ('scout.py', True), ('piarun/model/place.py', False), ('tests/test_rule.py', False), ('LICENSE', False),
+    (ENGINE, True), ('scout.py', True), ('piarun/model/place.py', True), ('tests/test_rule.py', False), ('LICENSE', False),
     ('ScoutSuite/output/data/includes.zip', False), ('ScoutSuite/data/aws/ip-ranges/aws.json', False),
     ('ScoutSuite/output/data/inc-scoutsuite/licenses/GPL-2.0.txt', False), ('ScoutSuite/example.key', False)])
 def test_only_production_files_that_somebody_wrote_are_counted(path, counted):
@@ -58,30 +58,18 @@ def test_only_production_files_that_somebody_wrote_are_counted(path, counted):
 
 
 def test_a_file_belongs_to_the_phase_that_replaces_it():
-    assert inherited.by_phase({ENGINE: 4, IAM: 5, 'ScoutSuite/providers/gcp/provider.py': 6}) == {
-        'PCI-04': 4, 'PCI-05': 5, 'PCI-09B': 6}
+    lines = {ENGINE: 4, IAM: 5, 'ScoutSuite/providers/gcp/provider.py': 6, 'piarun/engine/run.py': 1}
+    assert inherited.by_phase(lines) == {'PCI-04': 4, 'PCI-05': 5, 'PCI-09B': 6, 'piarun': 1}
 
 
-def test_the_expected_number_follows_from_the_files_that_changed():
-    recorded = {'PCI-04': 10, 'PCI-05': 5, 'PCI-06': 1}
-    assert inherited.expected(recorded, {ENGINE: 4, IAM: 5}, {ENGINE: 3}) == {'PCI-04': 9, 'PCI-06': 1}
-    assert inherited.expected(recorded, {}, {IAM: 2}) == {'PCI-04': 10, 'PCI-05': 7, 'PCI-06': 1}
+def test_hidden_files_and_undeclared_folders_are_found():
+    assert inherited.not_counted([ENGINE, 'ScoutSuite/a.key', 'piarun/b.png', 'tests/c.png', 'ScoutSuite/output/data/includes.zip']) \
+        == {'ScoutSuite/a.key', 'piarun/b.png'}
+    assert inherited.unsorted([ENGINE, 'tests/a.py', 'setup.py', 'elsewhere/a.py']) == {'elsewhere'}
 
 
-@pytest.mark.parametrize('recorded, counted, before, messages', [
-    (5, 5, 5, []), (4, 4, 5, []), (5, 5, None, []),
-    (5, 6, 5, ['PCI-04: 6 inherited lines, allowed 5']),
-    (5, 4, 5, ['PCI-04: 4 inherited lines, recorded 5. Run "update"']),
-    (6, 6, 5, ['PCI-04: the recorded number was raised from 5 to 6']),
-    (0, 3, 0, ['PCI-04: 3 inherited lines, allowed 0'])])
-def test_higher_fails_and_lower_must_be_recorded(recorded, counted, before, messages):
-    numbers = [None if value is None else {'PCI-04': value} if value else {} for value in (recorded, counted, before)]
-    assert inherited.problems(*numbers) == messages
-
-
-def test_less_in_one_phase_does_not_allow_more_in_another():
-    found = inherited.problems({'PCI-04': 1, 'PCI-05': 9}, {'PCI-04': 1, 'PCI-05': 9}, {'PCI-04': 5, 'PCI-05': 5})
-    assert found == ['PCI-05: the recorded number was raised from 5 to 9']
+def record(rules):
+    return {'rules': rules, 'lines': {}, 'audited': {}, 'adjustments': [], 'rollbacks': [], 'not_counted': {}}
 
 
 def test_a_missing_commit_is_an_error(monkeypatch):
@@ -90,19 +78,72 @@ def test_a_missing_commit_is_an_error(monkeypatch):
     monkeypatch.setattr(pci_git, 'git', missing)
     for commit, message in (('', 'no commit to compare with'), ('abc', 'commit abc is not in this repository')):
         with pytest.raises(RuntimeError, match=message):
-            pci_inherited_lines.count(commit, everything=False)
+            pci_inherited_lines.main(['check', '--base', commit])
 
 
-def test_update_writes_lower_numbers_only(monkeypatch, tmp_path, capsys):
-    (tmp_path / 'tools/ratchet').mkdir(parents=True)
-    record = tmp_path / pci_inherited_lines.RECORD
-    record.write_text('{"PCI-04": 5}', encoding='utf-8')
-    monkeypatch.setattr(pci_inherited_lines, 'ROOT', tmp_path)
-    for counted, code, text in (({'PCI-04': 6}, 1, '{"PCI-04": 5}'), ({'PCI-04': 4}, 0, '{\n "PCI-04": 4\n}\n')):
-        monkeypatch.setattr(pci_inherited_lines, 'count', lambda *_, result=counted: (result, {'PCI-04': 5}))
-        assert pci_inherited_lines.main(['update']) == code
-        assert record.read_text(encoding='utf-8') == text
-    assert 'raised from 5 to 6' in capsys.readouterr().out
+@pytest.fixture
+def two_commits(monkeypatch, upstream):
+    """A base with the engine file and an own file, and a folder without the first and with a copy of it."""
+    upstream()
+    trees = {UPSTREAM: {ENGINE: OLD, IAM: OLD + b'x = 3\n'}, 'base': {ENGINE: OLD, OWN: b'y = 1\n'},
+             'folder': {OWN: b'y = 1\n', 'ScoutSuite/core/copy.py': OLD, IAM: b'x = 3\n'}}
+    monkeypatch.setattr(pci_git, 'tree', lambda commit, **_: trees[commit])
+    monkeypatch.setattr(pci_git, 'blame', lambda old, new, path, environment: (
+        sum(line in trees[old].get(path, b'').splitlines() for line in trees[new][path].splitlines()), 0))
+    monkeypatch.setattr(pci_inherited_lines, 'snapshot', lambda environment: 'folder')
+    return pci_inherited_lines.Count('base', {})
+
+
+def test_the_short_way_equals_a_full_count(two_commits):
+    assert sorted(two_commits.changed) == ['ScoutSuite/core/copy.py', ENGINE, IAM]
+    assert two_commits.since({'PCI-04': 4}) == {'PCI-04': 4, 'PCI-05': 1}
+    assert two_commits.numbers(None, short=False) == ({'PCI-04': 4, 'PCI-05': 1}, {'PCI-04': 4, 'PCI-05': 0})
+    assert pci_inherited_lines.compare(two_commits) == []
+
+
+def test_a_difference_between_both_ways_is_reported(two_commits, monkeypatch):
+    monkeypatch.setattr(two_commits, 'since', lambda recorded: {'PCI-04': 5})
+    assert pci_inherited_lines.compare(two_commits) == [
+        'PCI-04: 5 by the short way, 4 by the full count', 'PCI-05: 0 by the short way, 1 by the full count']
+
+
+@pytest.mark.parametrize('command, rules, short', [('check', 'now', True), ('check', 'earlier', False), ('full', 'now', False)])
+def test_the_short_way_is_used_only_with_unchanged_rules(monkeypatch, command, rules, short):
+    class Count:
+        base, changed, new = 'base', [], []
+
+        def numbers(self, before, asked):
+            assert asked is short
+            return {}, {}
+    monkeypatch.setattr(pci_inherited_lines, 'record_of', lambda commit: record(rules))
+    monkeypatch.setattr(inherited, 'rules_digest', lambda root: 'now')
+    pci_inherited_lines.judge(Count(), command)
+
+
+def test_every_module_that_decides_what_is_counted_belongs_to_the_rules():
+    root = Path(__file__).resolve().parents[1]
+    for path in inherited.RULES:
+        used = re.findall(r'^from tools(?:\.(\w+))? import ([\w, ]+)', (root / path).read_text(encoding='utf-8'), re.M)
+        names = {f'tools/{module}.py' if module else f'tools/{name.strip()}.py' for module, found in used
+                 for name in found.split(',') if module != 'ratchet'}
+        assert names <= set(inherited.RULES)
+
+
+def test_the_licence_text_is_still_in_the_repository_and_in_the_reports():
+    root = Path(__file__).resolve().parents[1]
+    texts = [(root / path).read_text(encoding='utf-8') for path in (
+        'LICENSE', 'ScoutSuite/output/data/inc-scoutsuite/licenses/GPL-2.0.txt')]
+    assert texts[0] == texts[1] and 'GNU GENERAL PUBLIC LICENSE' in texts[0]
+
+
+def test_the_ci_runs_the_gate(monkeypatch, tmp_path):
+    commands = []
+    pipeline = ci.Pipeline(tmp_path, 'lint')
+    monkeypatch.setattr(pipeline, 'run', lambda command, **_: None)
+    monkeypatch.setattr(pipeline, '_run_tool', lambda *arguments: commands.append(arguments))
+    monkeypatch.setenv('RATCHET_BASE', 'abc')
+    pipeline.lint()
+    assert ('tools/pci_inherited_lines.py', 'check', '--base', 'abc') in commands
 
 
 def test_the_ci_fetches_the_audited_revision():

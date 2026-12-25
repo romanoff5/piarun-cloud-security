@@ -40,17 +40,46 @@ allowance.
 
 ## Inherited lines
 
-`tools/ratchet/inherited_lines.json` holds, for each phase of the [PCI roadmap](pci/PCI-01/PCI-01-ROADMAP.md), how many lines of today's production files come from the audited upstream revision. The
-numbers only go down. They show progress and do not prove independence.
+`tools/ratchet/inherited_lines.json` holds, for each phase of the [PCI roadmap](pci/PCI-01/PCI-01-ROADMAP.md), how many lines of production files come from the audited upstream revision. The numbers
+only go down. **They are an engineering indicator of the migration. They prove neither independence nor anything about a licence.**
 
 ```
 python tools/pci_inherited_lines.py           # check the files that changed since HEAD
-python tools/pci_inherited_lines.py update    # after a deletion: write the lower numbers
-python tools/pci_inherited_lines.py full      # count everything, at the end of a phase or after a change of the counting rules
+python tools/pci_inherited_lines.py update    # write lower numbers
+python tools/pci_inherited_lines.py full      # count every file
+python tools/pci_inherited_lines.py compare   # count both ways and show differences
 ```
 
-`allowed` means that inherited lines came back, for example with a restored or copied file. `Run "update"` means that there are fewer now; commit the new numbers with the change. New lines of
-a repair do not count. The counting rules are those of `tools/pci_provenance.py`. A clone needs the audited revision; every full clone has it.
+**How it counts.** A file that is an upstream file apart from its name or format counts whole. In every other file `git blame -w -M -C -C -C --no-follow` finds the lines that some upstream file
+already had. The result depends on the file and on the upstream revision, and on no other file. So a check counts the files that changed and adds the difference to the recorded numbers. If the
+counting rules themselves changed, it counts everything.
+
+**What the record holds**
+
+| Field | Rule |
+|---|---|
+| `audited` | Numbers of the audited commit. Never change |
+| `adjustments` | Changes of the counting rules, with size, reason, ticket and approval. The size must be exactly what the new rules change. **An adjustment is no replaced code** |
+| `rollbacks` | Approved returns of inherited code, for example when a replacement is reverted. Allow exactly their lines, once |
+| `rules` | Digest of the files that decide what is counted |
+| `not_counted` | Production files without countable lines, each with a reason |
+| `lines` | Numbers now, by phase. `piarun` stays at 0 |
+
+Earlier entries of the two lists cannot be changed. A new folder at the top must be declared as production or not in `tools/ratchet/inherited.py`.
+
+| Message | What to do |
+|---|---|
+| `allowed` | Inherited lines came back. Remove them, or ask the owner for an entry in `rollbacks` |
+| `Run "update"` | There are fewer lines or other rules. Commit the new record with the change |
+| `adjustments name` | The counting rules change a number. Name it in `adjustments`, with the approval of the owner |
+| `not named in the record` | A production file got a name or ending that is not counted |
+
+A clone needs the audited revision; every full clone has it. In a shallow one, fetch it as `offline.yml` does.
+
+**Limit:** a person who changes the check, its tests and the record in one commit can still weaken it. This shows in the diff; the check protects against accidents.
+
+**Evidence.** `tools/pci_negative_checks.py` breaks each rule of all four PCI gates, and `tools/pci_line_scenarios.py` compares the short with the full count for each kind of change. Both work in
+a disposable clone. Start them on GitHub with the workflow "Targeted checks".
 
 ## Exceptions
 

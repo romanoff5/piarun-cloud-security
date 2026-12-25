@@ -39,3 +39,12 @@ Revert the commit; nothing else depends on it.
 - The 20 commits that changed the product since the audit were replayed: none would have failed by mistake.
 - The GPL text that the report shows (236 lines) is now third-party text, because the Free Software Foundation wrote it.
 - Limit: a repair that repeats a line of an inherited file can raise the number by this line.
+
+2026-12-25, verification asked for by the owner. Three statements above were wrong or incomplete:
+
+- "A file's number depends on this file and on upstream only" was not true for `b619e6ff8`. With `-C` given twice, Git looks for copied lines only in files that also changed, so a
+  number could depend on other files. With `-C` three times it is true. No number changed: all 1,824 files of the audited commit have the count of the published inventory.
+- The GPL text did not exist in the audited commit. It was added afterwards by `938aea89f`. It explains nothing of the difference between the audit and today.
+- A change of the counting rules could lower the numbers without a word. Now it needs a named adjustment.
+
+The record, its rules and the evidence are described in [architecture-ratchet.md](../../../docs/architecture-ratchet.md#inherited-lines).
