@@ -121,7 +121,10 @@ Done when: positive, explicit-Deny, condition and denied-API cases pass, and res
   EventBridge, Kinesis/MSK, SageMaker. Cognito and DocumentDB currently exist only as optional private imports.
 - Each service is one slice: permissions, pagination, normalization, rules, template, tests, documentation.
 
-### P6-F - Using the results
+### P6-F - Using the results (done 2026-12-25)
+
+See [report-tools.md](../report-tools.md). Both SARIF and OCSF are available, so decision 3 below no longer blocks anything.
+The SARIF output was not validated against the official JSON schema.
 
 1. Export findings to CSV/JSON Lines and to SARIF or OCSF, carrying confidence and UNKNOWN status.
 2. Compare two reports: new, resolved, changed and *no longer assessable* findings. The last one must never show as resolved.

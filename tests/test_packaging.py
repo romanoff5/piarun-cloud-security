@@ -38,6 +38,7 @@ def test_requirement_syntax_and_default_install_contract():
     assert 'policyuniverse' in {canonicalize_name(req.name) for req in core}
     metadata = tomllib.loads((ROOT / 'pyproject.toml').read_text())
     assert metadata['project']['scripts']['scout'] == 'ScoutSuite.__main__:run_from_cli'
+    assert metadata['project']['scripts']['scout-report'] == 'ScoutSuite.report_tools:main'
 
 
 def test_aws_core_constraints_cover_transitive_requirements():

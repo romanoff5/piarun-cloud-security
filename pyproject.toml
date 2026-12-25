@@ -24,6 +24,7 @@ Repository = "https://github.com/romanoff5/ScoutSuite"
 
 [project.scripts]
 scout = "ScoutSuite.__main__:run_from_cli"
+scout-report = "ScoutSuite.report_tools:main"
 
 [tool.setuptools.dynamic]
 version = {attr = "ScoutSuite.__version__"}
