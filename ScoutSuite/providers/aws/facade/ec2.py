@@ -19,6 +19,8 @@ class EC2Facade(AWSBaseFacade):
         # Per facade, so that two scans in one process never share an inventory.
         self.regional_flow_logs_cache_locks = {}
         self.flow_logs_cache = {}
+        # (region, VPC, list) of the per-VPC lists that could not be read.
+        self.failed_vpc_listings = set()
 
     async def get_instance_user_data(self, region: str, instance_id: str):
         ec2_client = AWSFacadeUtils.get_client('ec2', self.session, region)
@@ -90,6 +92,8 @@ class EC2Facade(AWSBaseFacade):
                 await AWSFacadeUtils.get_all_pages(
                     'ec2', region, self.session, 'describe_instances', 'Reservations', Filters=filters)
 
+            if isinstance(reservations, IncompleteList):
+                self.failed_vpc_listings.add((region, vpc, 'instances'))
             instances = []
             for reservation in reservations:
                 for instance in reservation['Instances']:
@@ -100,6 +104,7 @@ class EC2Facade(AWSBaseFacade):
             return instances
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeInstances', region=region)
+            self.failed_vpc_listings.add((region, vpc, 'instances'))
             print_exception(f'Failed to describe EC2 instances: {e}')
             return IncompleteList()
 
@@ -176,10 +181,14 @@ class EC2Facade(AWSBaseFacade):
     async def get_network_interfaces(self, region: str, vpc: str):
         filters = [{'Name': 'vpc-id', 'Values': [vpc]}]
         try:
-            return await AWSFacadeUtils.get_all_pages(
+            interfaces = await AWSFacadeUtils.get_all_pages(
                 'ec2', region, self.session, 'describe_network_interfaces', 'NetworkInterfaces', Filters=filters)
+            if isinstance(interfaces, IncompleteList):
+                self.failed_vpc_listings.add((region, vpc, 'network_interfaces'))
+            return interfaces
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeNetworkInterfaces', region=region)
+            self.failed_vpc_listings.add((region, vpc, 'network_interfaces'))
             print_exception(f'Failed to get EC2 network interfaces: {e}')
             return IncompleteList()
 

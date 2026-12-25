@@ -84,6 +84,8 @@ class BaseProvider:
         """
         regions = [] if regions is None else regions
         excluded_regions = [] if excluded_regions is None else excluded_regions
+        # "Used nowhere" cannot be concluded from a scan that left Regions out. Private: not part of the report.
+        self._regions_limited = bool(regions or excluded_regions)
         # TODO: determine partition name based on regions and warn if multiple partitions...
         await self.services.fetch(self.service_list, regions, excluded_regions)
 

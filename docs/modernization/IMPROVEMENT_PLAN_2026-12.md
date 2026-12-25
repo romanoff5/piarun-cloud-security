@@ -78,8 +78,8 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
    - `iam-managed-policy-no-attachments` cannot fire in a scan: only attached policies are collected. Collecting all of them
      would make the other policy rules flag unattached policies.
    - The ICMP rule does not cover ICMPv6, and the CloudFront origin rule accepts TLS 1.1.
-   - `ec2-unused-security-group` flags every group, and `iam-ec2-role-without-instances` every EC2 role, if the matching
-     network interface or instance listing failed.
+   - `ec2-unused-security-group` and `iam-ec2-role-without-instances` flagged everything if the network interface or instance
+     list failed, and the second one also after a scan of selected Regions. Fixed; both are now unknown in that case.
 3. Add evidence policies to the 105 rules without one. **Done 2026-12-25**; see [RULE_EVIDENCE.md](RULE_EVIDENCE.md).
 4. Write the missing remediation text. **Done 2026-12-25** for all 82 enabled rules without one; a gate keeps it complete.
 

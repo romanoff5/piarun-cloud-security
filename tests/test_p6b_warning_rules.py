@@ -89,6 +89,7 @@ def raw_group(name='demo', protocol='tcp', port=443, cidr='192.0.2.0/24'):
 
 def group(used=False, **options):
     _, item = SecurityGroups(FACADE, REGION, 'vpc-1')._parse_security_group(raw_group(**options))
+    item['usage_inventory_status'] = 'complete'  # Set by Ec2Vpcs.
     services = {'ec2': in_vpc(security_groups={'sg-1': item})}
     if used:
         name, interface = NetworkInterfaces(FACADE, REGION, 'vpc-1')._parse_network_interface(
@@ -257,7 +258,7 @@ def access_logs(value):
 
 def ec2_role(instances):
     services = role(assume({'Service': 'ec2.amazonaws.com'}))
-    services['iam']['roles']['AROA1']['instances_count'] = instances
+    services['iam']['roles']['AROA1'].update(instances_count=instances, instances_inventory_status='complete')
     return services
 
 

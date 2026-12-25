@@ -23,7 +23,7 @@ from ScoutSuite.providers.aws.resources.redshift.vpcs import RedshiftVpcs
 from ScoutSuite.providers.aws.resources.vpc.vpcs import RegionalVpcs
 from ScoutSuite.providers.base.services import BaseServicesConfig
 from tests.fixtures import ROOT
-from tests.test_p6b_danger_rules import DEFAULT
+from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
 
 REGION = 'eu-west-1'
 FACADES = ROOT / 'ScoutSuite/providers/aws/facade'
@@ -191,6 +191,71 @@ def test_crashed_collector_is_a_gap_of_its_service(provider):
     finally:
         context.cleanup()
     assert current_service.get() is None, 'The service name does not leak out of its task'
+
+
+# --- Conclusions from an unread list ---
+
+def ec2_inventory(broken=()):
+    """One VPC with one group, collected while some of the listings are denied."""
+    pages = {
+        'describe_instances': [], 'describe_network_interfaces': [],
+        'describe_security_groups': [{'GroupName': 'demo', 'GroupId': 'sg-1', 'OwnerId': '1', 'Description': '',
+                                      'IpPermissions': [], 'IpPermissionsEgress': []}]}
+
+    async def get_all_pages(service, region, session, paginator, entity, **_):
+        if paginator in broken:
+            if broken[paginator] == 'raised':
+                raise error('ThrottlingException')
+            return IncompleteList()  # A denied listing, already recorded by the helper.
+        return copy.deepcopy(pages[paginator])
+
+    client = Mock()
+    client.describe_vpcs.return_value = {'Vpcs': [
+        {'VpcId': 'vpc-1', 'CidrBlock': '10.0.0.0/16', 'IsDefault': False, 'State': 'available', 'OwnerId': '1'}]}
+    facade = SimpleNamespace(partition='aws', ec2=ec2.EC2Facade(None, '1'))
+    context = RunContext('aws').setup()
+    try:
+        with patch.object(AWSFacadeUtils, 'get_all_pages', get_all_pages), \
+                patch.object(AWSFacadeUtils, 'get_client', return_value=client):
+            vpcs = Ec2Vpcs(facade, REGION)
+            context.loop.run_until_complete(vpcs.fetch_all())
+        return {'regions': {REGION: {'vpcs': dict(vpcs)}}}
+    finally:
+        context.cleanup()
+
+
+@pytest.mark.parametrize('broken,flagged,incomplete', [
+    ({}, 1, False), ({'describe_network_interfaces': 'denied'}, 0, True), ({'describe_network_interfaces': 'raised'}, 0, True),
+    ({'describe_instances': 'denied'}, 1, False)])
+def test_groups_are_not_unused_if_the_interfaces_were_not_read(broken, flagged, incomplete, tmp_path):
+    finding, = evaluate('ec2-unused-security-group', {'ec2': ec2_inventory(broken)}, tmp_path).values()
+    assert finding['flagged_items'] == flagged
+    assert (finding.get('assessment_status') == 'incomplete') is incomplete
+
+
+@pytest.mark.parametrize('broken,limited,issue,status', [
+    ({}, False, None, 'complete'), ({'describe_instances': 'denied'}, False, None, 'failed'),
+    ({'describe_instances': 'raised'}, False, None, 'failed'), ({}, True, None, 'regions_limited'),
+    ({}, False, 'DescribeVpcsAccessDenied', 'failed'), ({}, False, 'DescribeImagesAccessDenied', 'complete'),
+    ({}, None, None, None)])
+def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, issue, status, tmp_path):
+    services = role(assume({'Service': 'ec2.amazonaws.com'}))
+    services['iam']['roles']['AROA1']['instance_profiles'] = {}
+    services['ec2'] = ec2_inventory(broken)
+    provider = SimpleNamespace(services=services, service_list=['ec2', 'iam'], _regions_limited=limited)
+    provider._instance_inventory_status = lambda config: AWSProvider._instance_inventory_status(provider, config)
+    context = RunContext('aws').setup()
+    try:
+        if issue:
+            context.record_collection_issue('denied', 'ec2', issue, region=REGION)
+        AWSProvider._match_instances_and_roles(provider)
+    finally:
+        context.cleanup()
+    assert services['iam']['roles']['AROA1'].get('instances_inventory_status') == status
+    finding, = evaluate('iam-ec2-role-without-instances', {'iam': services['iam']}, tmp_path).values()
+    # An older saved report has no status: its finding stays visible, but is marked incomplete.
+    assert finding['flagged_items'] == (status in ('complete', None))
+    assert (finding.get('assessment_status') == 'incomplete') is (status != 'complete')
 
 
 # --- Isolation between scans ---

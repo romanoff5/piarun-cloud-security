@@ -452,7 +452,7 @@ def test_public_cluster_snapshot_is_flagged(tmp_path):
 def test_unused_ec2_role_rule_reads_the_collected_trust_policy(tmp_path):
     services = role(assume({'Service': 'ec2.amazonaws.com'}))
     for count, expected in ((0, 1), (2, 0)):
-        services['iam']['roles']['AROA1']['instances_count'] = count
+        services['iam']['roles']['AROA1'].update(instances_count=count, instances_inventory_status='complete')
         assert len(flagged(evaluate('iam-ec2-role-without-instances', services, tmp_path))) == expected
 
 

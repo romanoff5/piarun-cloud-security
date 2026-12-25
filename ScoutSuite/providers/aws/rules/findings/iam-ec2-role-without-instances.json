@@ -24,6 +24,14 @@
             "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.Service",
             "equal",
             "ec2.amazonaws.com"
+        ],
+        [
+            "iam.roles.id.instances_inventory_status",
+            "containNoneOf",
+            [
+                "failed",
+                "regions_limited"
+            ]
         ]
     ],
     "keys": [
@@ -35,7 +43,10 @@
     "evidence": {
         "resource": "iam.roles.id",
         "fields": {
-            "assume_role_policy.PolicyDocument": "object"
+            "assume_role_policy.PolicyDocument": "object",
+            "instances_inventory_status": [
+                "complete"
+            ]
         },
         "applies": {
             "instances_count": "number"

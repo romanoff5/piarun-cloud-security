@@ -18,13 +18,21 @@
             "ec2.regions.id.vpcs.id.security_groups.id.name",
             "notEqual",
             "default"
+        ],
+        [
+            "ec2.regions.id.vpcs.id.security_groups.id.usage_inventory_status",
+            "notEqual",
+            "failed"
         ]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
         "fields": {
-            "name": "string"
+            "name": "string",
+            "usage_inventory_status": [
+                "complete"
+            ]
         }
     }
 }

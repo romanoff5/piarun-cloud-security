@@ -3,6 +3,7 @@ import os
 from types import SimpleNamespace
 
 from ScoutSuite.core.console import print_error, print_exception, print_warning, print_debug
+from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.services import AWSServicesConfig
 from ScoutSuite.providers.aws.resources.vpc.base import put_cidr_name
 from ScoutSuite.providers.aws.resources.inspector2.reconciliation import reconcile_inspector_inventory
@@ -558,7 +559,10 @@ class AWSProvider(BaseProvider):
                                 manage_dictionary(
                                     role_instances, instance_profile_id, [])
                                 role_instances[instance_profile_id].append(i)
+            inventory = self._instance_inventory_status(ec2_config)
             for role_id in iam_config['roles']:
+                if inventory is not None:
+                    iam_config['roles'][role_id]['instances_inventory_status'] = inventory
                 iam_config['roles'][role_id]['instances_count'] = 0
                 for instance_profile_id in iam_config['roles'][role_id]['instance_profiles']:
                     if instance_profile_id in role_instances:
@@ -566,6 +570,20 @@ class AWSProvider(BaseProvider):
                             role_instances[instance_profile_id]
                         iam_config['roles'][role_id]['instances_count'] += len(
                             role_instances[instance_profile_id])
+
+    def _instance_inventory_status(self, ec2_config):
+        """Whether every instance of the account was listed. None for a saved report, which has its own answer."""
+        limited = getattr(self, '_regions_limited', None)
+        if limited is None:
+            return None
+        context = get_current_run_context()
+        unlisted = context is not None and any(
+            issue['scope'] == 'ec2' and issue['reason_code'].startswith('DescribeVpcs')
+            for issue in context.collection_issues)
+        failed = unlisted or any(
+            vpc.get('instances_inventory_status') != 'complete'
+            for region in ec2_config['regions'].values() for vpc in region['vpcs'].values())
+        return 'failed' if failed else 'regions_limited' if limited else 'complete'
 
     def _match_lambdas_and_roles(self):
         if self.services.get('awslambda') and self.services.get('iam'):
