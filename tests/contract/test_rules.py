@@ -10,8 +10,8 @@ from tests.contract.rule_cases import (
     RefusingAccount, problems_in_bad_account, problems_in_good_account, problems_without_access)
 
 
-GROUPS = {name: importlib.import_module('tests.contract.cases.' + name) for name in ('iam',)}
-ALL = [pytest.param(name, case, id=case.rule) for name, group in GROUPS.items() for case in group.CASES]
+GROUPS = {name: importlib.import_module('tests.contract.cases.' + name) for name in ('iam', 'network', 'edge')}
+ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
 
 
 @pytest.fixture(scope='module')
@@ -40,11 +40,7 @@ def wrong_report(tmp_path_factory):
 
 @pytest.mark.parametrize('group, case', ALL)
 def test_bad_account(report, group, case):
-    problems = problems_in_bad_account(report(group, 'bad'), case)
-    if case.differs:
-        assert problems, f'The product agrees now. Close {case.differs} and remove the mark.'
-    else:
-        assert problems == []
+    assert problems_in_bad_account(report(group, 'bad'), case) == []
 
 
 @pytest.mark.parametrize('group, case', ALL)
@@ -63,4 +59,6 @@ def test_a_wrong_rule_is_noticed(wrong_report, group, case):
 
 
 def test_cases_name_their_source():
-    assert all(case.source.startswith('https://') and case.insecure for group in GROUPS.values() for case in group.CASES)
+    for case in (case for group in GROUPS.values() for case in group.CASES):
+        assert case.source.startswith('https://') and case.insecure and set(case.missed) <= set(case.insecure), case.rule
+        assert bool(case.missed) == bool(case.differs), case.rule

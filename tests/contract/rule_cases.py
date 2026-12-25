@@ -10,8 +10,9 @@ from tests.contract.aws_errors import denied
 from tests.contract.verdicts import chosen, verdict
 
 
-# file: the rule file. level: today's level, which must not become lower. differs: ID in docs/pci/PCI-02/DISAGREEMENTS.md.
-Case = collections.namedtuple('Case', 'file rule level insecure source differs', defaults=('',))
+# file: the rule file. level: today's level, which must not become lower. insecure: every resource that breaks the rule.
+# missed: those of them that the product does not flag. differs: their ID in docs/pci/PCI-02/DISAGREEMENTS.md.
+Case = collections.namedtuple('Case', 'file rule level insecure source missed differs', defaults=(frozenset(), ''))
 LEVELS = ('review', 'warning', 'danger')
 
 
@@ -31,8 +32,10 @@ class RefusingAccount(SyntheticAccount):
 def problems_in_bad_account(results, case):
     found = verdict(results, case.rule)
     named, others = chosen(found.flagged, case.insecure)
-    checks = ((found.status == 'flagged', f'status is {found.status}'),
-              (named == set(case.insecure), f'not flagged: {sorted(set(case.insecure) - named)}'),
+    expected = set(case.insecure) - set(case.missed)
+    checks = (((found.status == 'flagged') == bool(expected), f'status is {found.status}'),
+              (expected <= named, f'not flagged: {sorted(expected - named)}'),
+              (not named & set(case.missed), f'the product agrees now; close {case.differs} and remove the mark'),
               (not others, f'{others} more items flagged: {[sorted(names) for names in found.flagged][:5]}'),
               (not found.unknown, f'{len(found.unknown)} items unknown'),
               (LEVELS.index(found.level) >= LEVELS.index(case.level), f'level is {found.level}'))

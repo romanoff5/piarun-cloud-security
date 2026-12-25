@@ -45,7 +45,7 @@ CASES = [
          POLICIES),
     Case('iam-managed-policy-for-role', 'iam-managed-policy-allows-iam-PassRole', 'danger', {'passany'}, PASS_ROLE),
     Case('iam-managed-policy-no-attachments', 'iam-managed-policy-no-attachments', 'warning', {'forgotten'},
-         GUIDE + 'access_policies_manage-attach-detach.html', 'X-04'),
+         GUIDE + 'access_policies_manage-attach-detach.html', {'forgotten'}, 'X-04'),
     Case('iam-no-support-role', 'iam-no-support-role', 'warning', {'support'},
          'https://docs.aws.amazon.com/securityhub/latest/userguide/iam-controls.html#iam-18'),
     Case('iam-password-policy-expiration-threshold', 'iam-password-policy-expiration-threshold', 'danger',
