@@ -1,6 +1,6 @@
 # 02 — Contract test harness
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-02. Size: M. Blocked by: [01](01-provenance-governance.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

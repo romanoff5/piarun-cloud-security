@@ -1,6 +1,6 @@
 # 01 — Minimum provenance governance
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02. Size: S. Blocked by: approval of the roadmap.
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

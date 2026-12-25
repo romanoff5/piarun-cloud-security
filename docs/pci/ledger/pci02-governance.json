@@ -1,0 +1,19 @@
+{
+  "component": "Governance checks",
+  "ticket": ".scratch/pci-01r/issues/01-provenance-governance.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": ["tests/contract/__init__.py", "tests/contract/test_ledger.py"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-programme/spec.md", "used_for": "Which evidence has to be kept"},
+    {"type": "requirement", "reference": "docs/pci/PROVENANCE-GOVERNANCE.md", "used_for": "Fields, source rules and governed places"}
+  ],
+  "decisions": [
+    "JSON files instead of one table, so that parallel work does not touch the same file",
+    "The commit is not stored, because a file cannot contain the ID of its own commit"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "Charter, roadmap, ticket 01"},
+  "exposure": {"level": "inherited-source", "detail": "The session had read much inherited code for PCI-01. None of it is relevant for this check"},
+  "reviewer": "pending",
+  "limits": "The check sees that an entry exists and is complete, not that it is true"
+}

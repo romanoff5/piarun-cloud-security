@@ -1,6 +1,6 @@
 # 16 — D-02: missing values count as clean
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-02A. Size: M. Blocked by: [01](01-provenance-governance.md).
 Approval: A-03, A-05, A-06. See the [decision log](../../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
