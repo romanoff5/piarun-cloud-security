@@ -1,6 +1,6 @@
 # 11 — Proof of equal coverage before a test is deleted
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02. Size: S. Blocked by: [02](02-contract-test-harness.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

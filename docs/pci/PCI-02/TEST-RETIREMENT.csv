@@ -1,0 +1,84 @@
+path,component,earliest_phase,inherited_share,protects
+.coveragerc,C18,PCI-08,1.00,Settings of the coverage measurement
+.github/ISSUE_TEMPLATE/bug_report.md,C18,PCI-08,0.83,Nothing: forms for issues and pull requests
+.github/ISSUE_TEMPLATE/feature_request.md,C18,PCI-08,0.93,Nothing: forms for issues and pull requests
+.github/PULL_REQUEST_TEMPLATE.md,C18,PCI-08,0.83,Nothing: forms for issues and pull requests
+pytest.ini,C18,PCI-08,0.38,Settings of the test run
+tests/data/invalid-file.json,C09,PCI-04,1.00,Fixture of tests/test_rules_ruleset.py
+tests/data/ip-ranges-1.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/data/ip-ranges-3.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/data/policy1.json,C09,PCI-04,1.00,Fixture of tests/test_utils_conditions.py
+tests/data/protocols.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/data/resources/dummy_resources.json,C03,PCI-05,1.00,Fixture of tests/test_resources.py
+tests/data/rule-configs/ec2-default-security-group-in-use.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-default-security-group-with-rules.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-ebs-default-encryption-disabled.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-all-ports-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-all-ports-to-self.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-all-ports.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-known-port-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-port-range.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-opens-port-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-whitelists-aws-ip-from-banned-region.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2-security-group-whitelists-aws.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/ec2.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-expiration-threshold.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-lowercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-minimum-length.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-no-expiration.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-no-lowercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-no-number-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-no-symbol-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-no-uppercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy-reuse-enabled.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-password-policy.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-configs/iam-root.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-default-security-group-in-use.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-default-security-group-with-rules.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-ebs-default-encryption-disabled.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-all-ports-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-all-ports-to-self.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-all-ports.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-known-port-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-port-range.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-opens-port-to-all.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-whitelists-aws-ip-from-banned-region.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/ec2-security-group-whitelists-aws.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-expiration-threshold.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-lowercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-minimum-length.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-no-expiration.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-no-lowercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-no-number-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-no-symbol-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-no-uppercase-required.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/rule-results/iam-password-policy-reuse-enabled.json,C09,PCI-04,1.00,Pairs of the rule fixture manifest
+tests/data/ruleset-test.json,C09,PCI-04,1.00,Fixture of tests/test_rules_ruleset.py
+tests/data/statement1.json,C09,PCI-04,1.00,Fixture of tests/test_utils_conditions.py
+tests/data/test-ruleset.json,C09,PCI-04,1.00,Fixture of tests/test_rules_ruleset.py
+tests/results/read_ip_ranges/ip-ranges-1a.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/results/read_ip_ranges/ip-ranges-1b.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/results/read_ip_ranges/ip-ranges-1c.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/results/read_ip_ranges/ip-ranges-3.json,C09,PCI-04,1.00,Fixture of tests/test_utils_fs.py
+tests/test_aws_provider.py,C04,PCI-05,0.88,Sign-in to AWS
+tests/test_azure_provider.py,C04,PCI-09A,1.00,Sign-in to Azure
+tests/test_core.py,"C01, C09",PCI-08,0.80,"Command line, conditions, console"
+tests/test_main.py,C02,PCI-08,0.01,"Whole run, exit codes, --update"
+tests/test_output.py,C14,PCI-07,0.21,Report files
+tests/test_resources.py,C03,PCI-05,0.95,Nested resources
+tests/test_rules_processingengine.py,C09,PCI-04,0.11,"Rule engine, rulesets"
+tests/test_rules_ruleset.py,C09,PCI-04,0.95,"Rule engine, rulesets"
+tests/test_scoutsuite.py,C02,PCI-08,0.13,Command line entry
+tests/test_utils.py,"C03, C05",PCI-05,0.99,Helpers for names and policies
+tests/test_utils_conditions.py,C09,PCI-04,0.99,Condition operators
+tests/test_utils_console.py,C09,PCI-08,1.00,Messages and prompts
+tests/test_utils_fs.py,C09,PCI-04,0.16,"Data files, address ranges"
+tools/README.md,C18,PCI-08,0.81,Description of the tools
+tools/__init__.py,C18,PCI-06,1.00,Package marker
+tools/aws_security_hub_export.py,C10,PCI-07,0.99,Export that writes to AWS; never run in tests
+tools/format_findings.py,C11,PCI-06,1.00,Helper for rule files
+tools/gen-tests.py,C11,PCI-06,1.00,Helper for rule tests
+tools/process_raw_response.py,C18,PCI-05,0.92,Helper for new collectors
+tools/sort-ruleset.py,C11,PCI-06,1.00,Helper for rulesets
+tools/update-aws-ips.sh,C11,PCI-06,1.00,Helper for address ranges
+tools/utils.py,C11,PCI-06,1.00,Used by the helpers above

@@ -1,4 +1,5 @@
 """PCI-02A: a comparison without a usable value is unknown, not clean (D-02)."""
+import copy
 import re
 
 import pytest
@@ -81,7 +82,7 @@ def test_equal_to_none_asks_for_absence():
 def test_a_deciding_part_outweighs_an_unknown_one(condition, result):
     services = {'s': {'x': True, 'y': False, 'none': None}}
     assert evaluate(services, ['s'], condition) is result
-    assert conditions.pass_conditions(services, ['s'], list(condition)) is (result is True)
+    assert conditions.pass_conditions(services, ['s'], copy.deepcopy(condition)) is (result is True)
 
 
 @pytest.mark.parametrize('value, status', [(False, 'flagged'), (True, 'passed'), (None, 'incomplete'), ('x', 'incomplete')])
