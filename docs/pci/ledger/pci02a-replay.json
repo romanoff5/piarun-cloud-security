@@ -1,0 +1,36 @@
+{
+  "component": "Regression tests for D-14 and D-15",
+  "ticket": ".scratch/pci-01r/issues/67-d14-replay-loses-gaps.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_replay.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/__main__.py, ScoutSuite/core/processingengine.py, ScoutSuite/output/result_encoder.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/67-d14-replay-loses-gaps.md, .scratch/pci-01r/issues/68-d15-sqlite-replay-on-windows.md",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "A gap belongs to the data, not to the run: evaluating a report again neither adds nor removes one",
+    "A report that does not say what is missing is not clean"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

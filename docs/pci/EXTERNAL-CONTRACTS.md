@@ -82,7 +82,8 @@ follows the content of list elements. Rows in JSONL have the additional field `r
 | 200 | Finished; errors were logged |
 | 201 | With `--strict-completeness`: finished, but evidence is incomplete |
 
-`--local` works for AWS. For other providers it ends with 102 and changes nothing (observed 2026-12-25).
+`--local` works for AWS. For other providers it ends with 102 and changes nothing (observed 2026-12-25). It keeps the gaps of the saved report. A report
+without `collection_status` gets the gap `EarlierReportWithoutStatus` and is incomplete, with `--local` as with `--update` (since PCI-02A).
 
 109 is checked before 200 and 201, because without a report there is no result to describe.
 

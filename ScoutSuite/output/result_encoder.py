@@ -3,6 +3,7 @@ import json
 import os
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 
 from dateutil import tz
 from sqlitedict import SqliteDict
@@ -107,8 +108,10 @@ class SqlLiteEncoder(ScoutResultEncoder):
                                           file_extension='db')
         if not os.path.isfile(config_path):
             raise FileNotFoundError(config_path)
-        with SqliteDict(config_path, flag='r', decode=decode_sqlite_value) as database:
-            payload = dict(database)
+        # Not with SqliteDict, whose reader keeps the file open on Windows, so that nobody can replace it.
+        with closing(sqlite3.connect(Path(config_path).resolve().as_uri() + '?mode=ro', uri=True)) as connection:
+            rows = connection.execute('SELECT key, value FROM unnamed ORDER BY rowid')
+            payload = {key: decode_sqlite_value(value) for key, value in rows}
         return validate_results(payload) if config_type == 'RESULTS' else payload
 
     @staticmethod
@@ -118,7 +121,6 @@ class SqlLiteEncoder(ScoutResultEncoder):
                 for key, value in payload.items():
                     database[key] = value
                 database.commit()
-            # Not with SqliteDict, whose reader keeps the file open on Windows.
             with closing(sqlite3.connect(temporary)) as connection:
                 keys = {key for key, in connection.execute('SELECT key FROM unnamed')}
                 if keys != set(payload) or connection.execute('PRAGMA quick_check').fetchall() != [('ok',)]:

@@ -18,13 +18,14 @@ from typing import Any, Optional, Dict, List
 from ScoutSuite import ERRORS_LIST
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
-from ScoutSuite.core.earlier_run import restore_coverage, take_over_services
+from ScoutSuite.core.earlier_run import restore_coverage, restore_report, take_over_services
 from ScoutSuite.core.exceptions import RuleExceptions
 from ScoutSuite.core.logged_errors import record_logged_errors
 from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.core.server import Server
+from ScoutSuite.core.service_coverage import apply_matrix
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.utils import get_filename
 from ScoutSuite.providers import get_provider
@@ -571,6 +572,7 @@ async def _run_impl(context: RunContext,
 
     # Complete run, including pulling data from provider
     earlier_rows = []  # Coverage of services that --update takes over
+    matrix = None  # Coverage of a saved report
     if not fetch_local:
         try:
             print_info('Gathering data from APIs')
@@ -593,9 +595,7 @@ async def _run_impl(context: RunContext,
     else:
         try:
             print_info('Using local data')
-            last_run_dict = report.encoder.load_from_file('RESULTS')
-            for key in last_run_dict:
-                setattr(cloud_provider, key, last_run_dict[key])
+            matrix = restore_report(cloud_provider, context, report.encoder.load_from_file('RESULTS'))
         except Exception as e:
             print_exception('Failure while loading local data: {}'.format(e))
             return 104
@@ -726,7 +726,7 @@ async def _run_impl(context: RunContext,
         cloud_provider.collection_status = current
 
     # Build AWS evidence coverage AFTER all collection and rule evaluation issues
-    # have been recorded. Offline --local replay retains the original matrix.
+    # have been recorded. A saved report keeps its own matrix.
     if provider == 'aws' and not fetch_local:
         from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
         enabled_rule_counts = {}
@@ -741,41 +741,8 @@ async def _run_impl(context: RunContext,
             skipped_services=skipped_services,
             enabled_rule_counts=enabled_rule_counts)
         restore_coverage(matrix, earlier_rows)
-        cloud_provider.collection_status['coverage_matrix'] = matrix
-        if not matrix['complete']:
-            cloud_provider.collection_status['complete'] = False
-            cloud_provider.collection_status['status'] = 'partial'
-
-        incomplete_services = {
-            row['service'] for row in matrix['rows']
-            if row['status'] not in ('OBSERVED_COMPLETE', 'SKIPPED')
-        }
-        skipped_services_in_matrix = {
-            row['service'] for row in matrix['rows']
-            if row['status'] == 'SKIPPED'
-        }
-        # One unknown Region invalidates a clean *service-wide* dashboard
-        # claim; preserve all observed findings and per-Region detail.
-        for service, details in cloud_provider.last_run.get('summary', {}).items():
-            if service in skipped_services_in_matrix:
-                details['coverage_status'] = 'skipped'
-                details['status'] = 'not_assessed'
-                continue
-            rows = [row for row in matrix['rows'] if row['service'] == service]
-            details['coverage_status'] = (
-                'incomplete' if service in incomplete_services else
-                'observed_complete' if rows else 'not_assessed')
-            if service in incomplete_services:
-                if details.get('status') in ('passed', 'not_in_use'):
-                    details['status'] = 'incomplete'
-                service_data = cloud_provider.services.get(service)
-                if isinstance(service_data, dict):
-                    for finding in service_data.get('findings', {}).values():
-                        if (isinstance(finding, dict)
-                                and not finding.get('flagged_items')
-                                and finding.get('assessment_status') != 'incomplete'):
-                            finding['assessment_status'] = 'incomplete'
-                            details['incomplete_rules'] = details.get('incomplete_rules', 0) + 1
+    if matrix:
+        apply_matrix(cloud_provider, matrix)
 
     # Save config and create HTML report
     try:

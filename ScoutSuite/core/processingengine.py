@@ -157,9 +157,9 @@ class ProcessingEngine:
     def _collection_gap_scopes(cloud_provider):
         """Scopes with a collection gap; rule evaluation issues stay with the rule that raised them."""
         context = get_current_run_context()
-        issues = context.collection_issues if context is not None else (
-            getattr(cloud_provider, 'collection_status', {}) or {}
-        ).get('issues', [])
+        saved = getattr(cloud_provider, 'collection_status', None)  # Only a saved report has it before the rules run.
+        issues = list(context.collection_issues) if context is not None else []
+        issues += (saved.get('issues') or []) if isinstance(saved, dict) else []
         # Collectors record the SDK's service name; rules use ScoutSuite's.
         aliases = getattr(cloud_provider, 'COLLECTION_SCOPE_ALIASES', None)
         aliases = aliases if isinstance(aliases, dict) else {}

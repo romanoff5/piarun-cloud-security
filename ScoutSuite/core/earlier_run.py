@@ -47,6 +47,17 @@ def take_over_services(provider, context, report):
     return [row for row in matrix.get('rows') or [] if row.get('service') in services]
 
 
+def restore_report(provider, context, report):
+    """Continue with a saved report instead of collected data. Returns its coverage matrix, if it has one."""
+    for key, value in report.items():
+        setattr(provider, key, value)
+    status = report.get('collection_status')
+    if not isinstance(status, dict):
+        context.record_collection_issue(scope='assessment', **UNKNOWN_STATUS)
+        return None
+    return status.get('coverage_matrix')
+
+
 def _merged(earlier, present):
     row = {**earlier, **{field: present[field] for field in EVALUATED_NOW if field in present}}
     if row['status'] == 'OBSERVED_COMPLETE' and row['unknown_resources']:
