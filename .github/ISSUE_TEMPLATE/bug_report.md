@@ -19,7 +19,7 @@ Please provide:
 
 Please provide:
 
-- The **exact** CLI parameters used to run Scout Suite.
+- The **exact** CLI parameters used to run the scanner.
 - Any specific configuration within the cloud account which might have lead to the issue.
 
 **Additional context**

@@ -1,6 +1,6 @@
 # AWS evidence completeness and coverage matrix
 
-Scout Suite writes a versioned `collection_status.coverage_matrix` into its
+Piarun Cloud Security writes a versioned `collection_status.coverage_matrix` into its
 normal AWS RESULTS file and displays it in **Execution Details** in the HTML
 report. The matrix is deliberately **not** a compliance score.
 

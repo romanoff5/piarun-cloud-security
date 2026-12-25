@@ -206,10 +206,10 @@ def export_evidence_snapshot(results, key):
     """Return an authenticated, safe-by-construction projection of RESULTS."""
     key = _checked_key(key)
     if not isinstance(results, dict) or not isinstance(results.get("services"), dict):
-        raise SnapshotError("Invalid Scout RESULTS structure")
+        raise SnapshotError("Invalid results structure")
     version = results.get("report_schema_version", 0)
     if type(version) is not int or version not in (0, 1):
-        raise SnapshotError("Unsupported Scout RESULTS version")
+        raise SnapshotError("Unsupported results version")
     account = _account_scope(results)
     services = results["services"]
     findings = {}

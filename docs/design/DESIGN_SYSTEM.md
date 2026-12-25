@@ -152,7 +152,8 @@ WCAG audit, and nobody has tried the report with a screen reader. `tools/capture
 | Line icons in `icons.css` | Drawn for this report | GPL v2, as this repository |
 | Status icons | Font Awesome Free, already bundled | See [NOTICE.md](../../NOTICE.md) |
 
-The favicon of NCC Group was replaced. The attribution to Scout Suite and NCC Group stays in the footer, in the About dialog and in NOTICE.md.
+The favicon of NCC Group was replaced. The attribution to the original
+project stays in the footer, in the About dialog and in NOTICE.md.
 Captures of the reference are not stored here, because that repository is private.
 
 ## Limits

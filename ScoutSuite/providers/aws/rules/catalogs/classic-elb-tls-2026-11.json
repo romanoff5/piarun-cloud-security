@@ -3,7 +3,7 @@
     "catalog_id": "aws-classic-elb-tls-protocols",
     "catalog_version": "2026.11.0",
     "review_date": "2026-11-01",
-    "owner": "ScoutSuite fork maintainer",
+    "owner": "Piarun Cloud Security maintainer",
     "security_floor": "TLSv1.2",
     "scope": "Classic ELB SSLNegotiationPolicyType only; protocol floor, not cipher or certificate strength",
     "reference_urls": [

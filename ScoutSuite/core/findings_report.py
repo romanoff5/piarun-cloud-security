@@ -35,10 +35,10 @@ def load_results(path):
     if not text.lstrip().startswith('{'):
         first, _, text = text.partition('\n')
         if first.strip() != 'scoutsuite_results =':
-            raise ValueError('Not a Scout RESULTS file')
+            raise ValueError('Not a results file of this scanner')
     payload = validate_results(json.loads(text))
     if not isinstance(payload.get('services'), dict) or not isinstance(payload.get('provider_code'), str):
-        raise ValueError('Not a Scout RESULTS file')
+        raise ValueError('Not a results file of this scanner')
     return payload
 
 
@@ -211,12 +211,12 @@ def to_sarif(rows, results):
             'properties': {key: row[key] for key in (
                 'status', 'account_id', 'region', 'resource_name', 'resource_path', 'confidence', 'verification')}}
         if row['status'] == EXCEPTED:
-            item['suppressions'] = [{'kind': 'external', 'justification': 'Scout Suite exception'}]
+            item['suppressions'] = [{'kind': 'external', 'justification': 'Piarun Cloud Security exception'}]
         results_out.append(item)
     version = str((results.get('last_run') or {}).get('version') or 'unknown')
     return json.dumps({
         '$schema': 'https://json.schemastore.org/sarif-2.1.0.json', 'version': '2.1.0',
-        'runs': [{'tool': {'driver': {'name': 'Scout Suite', 'version': version, 'rules': list(rules.values())}},
+        'runs': [{'tool': {'driver': {'name': 'Piarun Cloud Security', 'version': version, 'rules': list(rules.values())}},
                   'results': results_out}]}, indent=1, ensure_ascii=False) + '\n'
 
 
@@ -247,10 +247,10 @@ def to_ocsf(rows, results):
                 # A missing answer stays Unknown and is never reported as Pass.
                 'status_id': 0 if not confirmed else 3 if row['level'] in ('danger', 'warning') else 2,
                 'control': row['rule_id'],
-                'standards': row['controls'] or ['Scout Suite ruleset ' + (_text(run.get('ruleset_name')) or 'unknown')]},
+                'standards': row['controls'] or ['Piarun Cloud Security ruleset ' + (_text(run.get('ruleset_name')) or 'unknown')]},
             'finding_info': {'uid': _fingerprint(row), 'title': row['title'] or row['rule_id']},
             'metadata': {'version': '1.3.0', 'profiles': ['cloud'], 'product': {
-                'name': 'Scout Suite', 'vendor_name': 'Scout Suite project', 'version': str(run.get('version') or 'unknown')}},
+                'name': 'Piarun Cloud Security', 'vendor_name': 'Piarun', 'version': str(run.get('version') or 'unknown')}},
             'cloud': {'provider': PROVIDER_NAMES.get(row['provider'], row['provider']),
                       **({'account': {'uid': row['account_id']}} if row['account_id'] else {}),
                       **({'region': row['region']} if row['region'] else {})},

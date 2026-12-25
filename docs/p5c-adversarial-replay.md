@@ -10,7 +10,7 @@ RDS **8**, S3 **3**, CloudWatch **2**. The source catalogue is larger:
 field-validated coverage.
 
 This is **read-only offline re-execution of known low-cardinality status
-annotations** by the installed ScoutSuite `recurse/pass_conditions` engine,
+annotations** by the installed `recurse/pass_conditions` engine,
 not collector replay, SDK response emulation, route validation, service
 authorization simulation, a successful exploit or an end-to-end AWS scan.
 Normal RESULTS/HTML continue to show *real* IDs, names and ARNs; the

@@ -219,7 +219,7 @@ def _safe_value(raw, adapter):
 
 def _make_body(results, key):
     if not isinstance(results, dict) or not isinstance(results.get("services"), dict):
-        raise SnapshotError("Invalid Scout RESULTS")
+        raise SnapshotError("Invalid results")
     source_version = results.get("report_schema_version", 0)
     if type(source_version) is not int or source_version not in (0, 1):
         raise SnapshotError("Unsupported RESULTS schema")

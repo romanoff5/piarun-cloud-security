@@ -6,19 +6,13 @@ Piarun Cloud Security is an open source multi-cloud security assessment tool. It
 provider's APIs and writes an offline HTML report of risk areas for manual review. It gives a point-in-time view and does
 not change the account.
 
-It is an independent project based on [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by security
-consultants at NCC Group. NCC Group does not maintain or endorse it. Report problems
-[here](https://github.com/romanoff5/piarun-cloud-security/issues), not to Scout Suite. The Python package, the `scout` command and
-parts of the report still have their Scout Suite names, so existing scripts and reports keep working. The PyPI package and
-Docker Hub images named `scoutsuite` belong to Scout Suite and do not contain this code.
-
 ## What is supported
 
 | Provider | State in this project |
 |---|---|
 | Amazon Web Services | Actively developed |
-| Microsoft Azure, Google Cloud Platform | Kept working as in Scout Suite; SDK and rule updates are deferred |
-| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha, as in Scout Suite |
+| Microsoft Azure, Google Cloud Platform | Kept working; SDK and rule updates are deferred |
+| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha |
 
 Python 3.11 and 3.14 are tested on Windows and Linux.
 
@@ -58,10 +52,15 @@ Only scan accounts that you are authorized to assess. `scout --help` and `scout 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the workflow, and [OFFLINE_VALIDATION.md](docs/modernization/OFFLINE_VALIDATION.md)
 the offline tests. Current work is in [MODERNIZATION_PROGRESS.md](MODERNIZATION_PROGRESS.md) and the
-[improvement plan](docs/modernization/IMPROVEMENT_PLAN_2026-12.md). General usage is documented in the
-[Scout Suite wiki](https://github.com/nccgroup/ScoutSuite/wiki); parts of it do not apply here.
+[improvement plan](docs/modernization/IMPROVEMENT_PLAN_2026-12.md). Report problems in the
+[issue tracker](https://github.com/romanoff5/piarun-cloud-security/issues).
 
-## License
+## Attribution and license
 
-GPL-2.0, see [LICENSE](LICENSE). Copyright of the original work remains with NCC Group and the Scout Suite contributors.
-[NOTICE.md](NOTICE.md) describes the changes and the bundled third-party files.
+Piarun Cloud Security is an independent, modified version of [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by
+security consultants at NCC Group. Copyright of the original work remains with NCC Group and the Scout Suite contributors. NCC Group does
+not maintain or endorse this project.
+
+Both are licensed under GPL-2.0, see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) describes the changes, the bundled third-party files and
+why some technical names, such as the `ScoutSuite` package and the `scout` command, stay. The PyPI package and Docker Hub images named
+`scoutsuite` belong to Scout Suite and do not contain this code.

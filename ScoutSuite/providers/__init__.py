@@ -27,8 +27,8 @@ def get_provider(provider,
     :param organization_id:     The identifier of the organization
     :param report_dir:          Where to save the report
     :param timestamp:           Whether to print or not the timestamp on the report
-    :param services:            Exclusive list of services on which to run Scout Suite
-    :param skipped_services:    List of services not to run Scout Suite on
+    :param services:            Exclusive list of services to assess
+    :param skipped_services:    List of services not to assess
     :param provider:            A string indicating the provider
     :return:                    A child instance of the BaseProvider class or None if no object implemented
     """

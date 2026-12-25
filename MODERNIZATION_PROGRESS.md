@@ -14,6 +14,18 @@ Older documents may still name the former repository, its branch `master`, or co
   symlink test and two parameters of a JSON limit test fail on this computer, and fail the same way without this change. The full CI has not run.
 - Rollback: revert the commits of the branch `feat/design-unification`. Old reports keep the files that they were created with.
 
+## Product name (2026-12-25)
+
+- Before: the command line, exports, cloud API user agents and parts of the documentation said Scout Suite. After: Piarun Cloud Security.
+  [NOTICE.md](NOTICE.md) lists where the original names remain and why; `tests/test_product_identity.py` checks it.
+- **Visible to others:** the user agent in cloud logs is now `Piarun Cloud Security/<version>` with this repository's address. Adjust log
+  filters and detection exceptions that look for `Scout Suite`.
+- **Exports:** the tool name in SARIF, OCSF and the Security Hub export changed. A system that groups results by tool name shows them as a
+  new tool. Finding fingerprints are unchanged.
+- Not changed: package, commands, file names, configuration keys, rule IDs, schema and signature identifiers. Old reports still open.
+- Removed `docker/tag.sh`, which pushed images to Docker Hub accounts of other people.
+- Azure and GCP ruleset descriptions keep the old wording, because their files are frozen until the deferred migration.
+
 ## Independent repository (2026-12-25)
 
 - Before: a fork of `nccgroup/ScoutSuite` with the default branch `master`. After: a standalone repository with the default branch `main` and

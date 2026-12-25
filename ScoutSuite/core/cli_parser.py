@@ -23,11 +23,11 @@ class ScoutSuiteArgumentParser:
 
         self.parser.add_argument('-v', '--version',
                                  action='version',
-                                 version=f'Scout Suite {__version__}')
+                                 version=f'Piarun Cloud Security {__version__}')
 
         self.common_providers_args_parser = argparse.ArgumentParser(add_help=False)
 
-        self.subparsers = self.parser.add_subparsers(title="The provider you want to run scout against",
+        self.subparsers = self.parser.add_subparsers(title="The provider to assess",
                                                      dest="provider")
 
         self._init_common_args_parser()
@@ -43,7 +43,7 @@ class ScoutSuiteArgumentParser:
     def _init_aws_parser(self):
         parser = self.subparsers.add_parser("aws",
                                             parents=[self.common_providers_args_parser],
-                                            help="Run Scout against an Amazon Web Services account")
+                                            help="Assess an Amazon Web Services account")
 
         aws_parser = parser.add_argument_group('Authentication modes')
         aws_auth_params = parser.add_argument_group('Authentication parameters')
@@ -127,7 +127,7 @@ class ScoutSuiteArgumentParser:
     def _init_gcp_parser(self):
         parser = self.subparsers.add_parser("gcp",
                                             parents=[self.common_providers_args_parser],
-                                            help="Run Scout against a Google Cloud Platform account")
+                                            help="Assess a Google Cloud Platform account")
 
         gcp_parser = parser.add_argument_group('Authentication modes')
 
@@ -136,13 +136,13 @@ class ScoutSuiteArgumentParser:
         gcp_auth_modes.add_argument('-u',
                                     '--user-account',
                                     action='store_true',
-                                    help='Run Scout with a Google Account')
+                                    help='Run with a Google Account')
 
         gcp_auth_modes.add_argument('-s',
                                     '--service-account',
                                     action='store',
                                     metavar="KEY_FILE",
-                                    help='Run Scout with a Google Service Account with the specified '
+                                    help='Run with a Google Service Account with the specified '
                                          'Google Service Account Application Credentials file')
 
         gcp_scope = parser.add_argument_group('Additional arguments')
@@ -166,7 +166,7 @@ class ScoutSuiteArgumentParser:
     def _init_azure_parser(self):
         parser = self.subparsers.add_parser("azure",
                                             parents=[self.common_providers_args_parser],
-                                            help="Run Scout against a Microsoft Azure account")
+                                            help="Assess a Microsoft Azure account")
 
         azure_parser = parser.add_argument_group('Authentication modes')
         azure_auth_params = parser.add_argument_group('Authentication parameters')
@@ -177,12 +177,12 @@ class ScoutSuiteArgumentParser:
         azure_auth_modes.add_argument('-c',
                                       '--cli',
                                       action='store_true',
-                                      help='Run Scout using configured azure-cli credentials')
+                                      help='Run using configured azure-cli credentials')
 
         # username/password authentication
         azure_auth_modes.add_argument('--user-account',
                                       action='store_true',
-                                      help='Run Scout with user credentials')
+                                      help='Run with user credentials')
         azure_auth_params.add_argument('-u',
                                        '--username',
                                        action='store',
@@ -199,13 +199,13 @@ class ScoutSuiteArgumentParser:
         # username/password authentication via browser
         azure_auth_modes.add_argument('--user-account-browser',
                                       action='store_true',
-                                      help='Run Scout with user credentials, authenticating through a browser (useful when MFA is enforced)')
+                                      help='Run with user credentials, authenticating through a browser (useful when MFA is enforced)')
 
         # Service Principal authentication
         azure_auth_modes.add_argument('-s',
                                       '--service-principal',
                                       action='store_true',
-                                      help='Run Scout with an Azure Service Principal')
+                                      help='Run with an Azure Service Principal')
         azure_auth_params.add_argument('--client-id',
                                        action='store',
                                        dest='client_id',
@@ -220,13 +220,13 @@ class ScoutSuiteArgumentParser:
                                       type=_open_binary_auth_file,
                                       dest='file_auth',
                                       metavar="FILE",
-                                      help='Run Scout with the specified credential file')
+                                      help='Run with the specified credential file')
 
         # Managed Service Identity (MSI) authentication
         azure_auth_modes.add_argument('-m',
                                       '--msi',
                                       action='store_true',
-                                      help='Run Scout with Managed Service Identity')
+                                      help='Run with Managed Service Identity')
 
         # Additional arguments
         azure_scope = parser.add_argument_group('Additional arguments')
@@ -250,7 +250,7 @@ class ScoutSuiteArgumentParser:
     def _init_aliyun_parser(self):
         parser = self.subparsers.add_parser("aliyun",
                                             parents=[self.common_providers_args_parser],
-                                            help="Run Scout against an Alibaba Cloud account")
+                                            help="Assess an Alibaba Cloud account")
 
         aliyun_parser = parser.add_argument_group('Authentication modes')
         aliyun_auth_params = parser.add_argument_group('Authentication parameters')
@@ -259,7 +259,7 @@ class ScoutSuiteArgumentParser:
 
         aliyun_auth_modes.add_argument('--access-keys',
                                        action='store_true',
-                                       help='Run Scout with user credentials')
+                                       help='Run with user credentials')
 
         aliyun_auth_params.add_argument('-k',
                                         '--access-key-id',
@@ -278,7 +278,7 @@ class ScoutSuiteArgumentParser:
     def _init_oci_parser(self):
         oci_parser = self.subparsers.add_parser("oci",
                                                 parents=[self.common_providers_args_parser],
-                                                help="Run Scout against an Oracle Cloud Infrastructure account")
+                                                help="Assess an Oracle Cloud Infrastructure account")
 
         parser = oci_parser.add_argument_group('Authentication parameters')
 
@@ -291,7 +291,7 @@ class ScoutSuiteArgumentParser:
     def _init_do_parser(self):
         do_parser = self.subparsers.add_parser("do",
                                                 parents=[self.common_providers_args_parser],
-                                                help="Run Scout against an DigitalOcean account")
+                                                help="Assess a DigitalOcean account")
 
         parser = do_parser.add_argument_group('Authentication parameters')
 
@@ -317,7 +317,7 @@ class ScoutSuiteArgumentParser:
     def _init_kubernetes_parser(self):
         kubernetes_parser = self.subparsers.add_parser("kubernetes",
                                                        parents=[self.common_providers_args_parser],
-                                                       help="Run Scout against a Kubernetes cluster")
+                                                       help="Assess a Kubernetes cluster")
 
         kubernetes_scope = kubernetes_parser.add_argument_group('Additional arguments')
 
@@ -326,7 +326,7 @@ class ScoutSuiteArgumentParser:
                                       dest='kubernetes_cluster_provider',
                                       default=None,
                                       choices=['aks', 'eks', 'gke'],
-                                      help='Cluster contexts to scan. If no cloud provider is specified, ScoutSuite will use the default Kubernetes configuration.')
+                                      help='Cluster contexts to scan. If no cloud provider is specified, the scanner will use the default Kubernetes configuration.')
         kubernetes_scope.add_argument('--config-file',
                                       dest='kubernetes_config_file',
                                       default=None,
@@ -347,7 +347,7 @@ class ScoutSuiteArgumentParser:
                                       help='If unspecified, the default subscription will be used.')
 
     def _init_common_args_parser(self):
-        parser = self.common_providers_args_parser.add_argument_group('Scout Arguments')
+        parser = self.common_providers_args_parser.add_argument_group('General arguments')
 
         parser.add_argument('-f',
                             '--force',
@@ -410,15 +410,15 @@ class ScoutSuiteArgumentParser:
                             dest='max_workers',
                             type=int,
                             default=10,
-                            help='Maximum number of threads (workers) used by Scout Suite (default is 10)')
+                            help='Maximum number of threads (workers) used by the scanner (default is 10)')
         parser.add_argument('--report-dir',
                             dest='report_dir',
                             default=None,
-                            help='Path of the Scout report.')
+                            help='Path of the report.')
         parser.add_argument('--report-name',
                             dest='report_name',
                             default=None,
-                            help='Name of the Scout report.')
+                            help='Name of the report.')
         parser.add_argument('--timestamp',
                             dest='timestamp',
                             default=False,

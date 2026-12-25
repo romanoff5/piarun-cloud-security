@@ -1,8 +1,8 @@
 # Tools
 
-This folder holds a number of useful tools for development and advanced usage of Scout Suite.
+This folder holds a number of useful tools for development and advanced usage.
 
-## [aws_security_hub_export.py](https://github.com/nccgroup/ScoutSuite/blob/master/tools/aws_security_hub_export.py)
+## [aws_security_hub_export.py](aws_security_hub_export.py)
 
 Allows exporting results from at report to AWS Security Hub.
 
@@ -40,7 +40,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> run('<profile>', 'scoutsuite-report/scoutsuite-results/scoutsuite_results_aws-<profile>.js')
 ```
 
-## [format_findings.py](https://github.com/nccgroup/ScoutSuite/blob/master/tools/format_findings.py)
+## [format_findings.py](format_findings.py)
 
 Formats all findings to ensure they follow standard format.
 
@@ -59,35 +59,31 @@ optional arguments:
                         provided will format all folders
 
 $ python tools/format_findings.py   
-Formatting findings in /home/xxxxx/Git/ScoutSuite/ScoutSuite/providers/aliyun/rules/findings
+Formatting findings in ScoutSuite/providers/aliyun/rules/findings
 Found 8/10 findings with no rationale
-Formatting findings in /home/xxxxx/Git/ScoutSuite/ScoutSuite/providers/aws/rules/findings
+Formatting findings in ScoutSuite/providers/aws/rules/findings
 Found 66/100 findings with no rationale
-Formatting findings in /home/xxxxx/Git/ScoutSuite/ScoutSuite/providers/azure/rules/findings
+Formatting findings in ScoutSuite/providers/azure/rules/findings
 Found 2/40 findings with no rationale
-Formatting findings in /home/xxxxx/Git/ScoutSuite/ScoutSuite/providers/gcp/rules/findings
+Formatting findings in ScoutSuite/providers/gcp/rules/findings
 Found 10/30 findings with no rationale
-Formatting findings in /home/xxxxx/Git/ScoutSuite/ScoutSuite/providers/oci/rules/findings
+Formatting findings in ScoutSuite/providers/oci/rules/findings
 Found 5/10 findings with no rationale
 ```
 
-Refer to https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule for related information.
-
-## [gen-tests.py](https://github.com/nccgroup/ScoutSuite/blob/master/tools/gen-tests.py)
+## [gen-tests.py](gen-tests.py)
 
 TBD 
 
-## [process_raw_response.py](https://github.com/nccgroup/ScoutSuite/blob/master/tools/process_raw_response.py)
+## [process_raw_response.py](process_raw_response.py)
 
 Helps parse an object returned by the cloud provider's APIs and generate a boilerplate partial.
 
-Refer to https://github.com/nccgroup/ScoutSuite/wiki/Tools & https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources for usage information.
-
-## [sort-ruleset.py](https://github.com/nccgroup/ScoutSuite/blob/master/tools/sort-ruleset.py)
+## [sort-ruleset.py](sort-ruleset.py)
 
 Sorts and prettyfies a ruleset by file name.
 
-## [update-aws-ips.sh](https://github.com/nccgroup/ScoutSuite/blob/master/tools/update-aws-ips.sh)
+## [update-aws-ips.sh](update-aws-ips.sh)
 
 Updates the AWS CIDRs file.
 

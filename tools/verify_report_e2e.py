@@ -222,7 +222,7 @@ def run_browser_checks(report, profile):
         # Settings menu actions survive the sanitizer and work on click.
         gear = 'a.dropdown-toggle:has(i.fa-cog)'
         for item, title in (('Execution Details', 'Execution Details'), ('Resources Details', 'Resources Details'),
-                            ('About Piarun Cloud Security', 'released by NCC Group')):
+                            ('About Piarun Cloud Security', 'copyright NCC Group')):
             page.click(gear)
             page.click('a.dropdown-item:has-text("%s")' % item)
             dialog = '.modal.show:not(#please-wait-modal)'

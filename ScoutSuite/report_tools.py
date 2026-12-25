@@ -16,7 +16,7 @@ from ScoutSuite.core.findings_report import (
 
 
 def _parser():
-    parser = argparse.ArgumentParser(prog='scout-report', description='Export or compare saved Scout reports, offline.')
+    parser = argparse.ArgumentParser(prog='scout-report', description='Export or compare saved Piarun Cloud Security reports, offline.')
     commands = parser.add_subparsers(dest='command', required=True)
     export = commands.add_parser('export', help='Write one row per finding')
     export.add_argument('results', help='scoutsuite_results_*.js or .db file of a report')

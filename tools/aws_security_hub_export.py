@@ -59,7 +59,7 @@ def format_finding_to_securityhub_format(aws_account_id,
                     'Text': finding_value.get('remediation', 'None') if finding_value.get('remediation') else 'None'
                 }
             },
-            'ProductFields': {'Product Name': 'Scout Suite'},
+            'ProductFields': {'Product Name': 'Piarun Cloud Security'},
             'Resources': [  # TODO this lacks affected resources
                 {
                     'Type': 'AwsAccount',

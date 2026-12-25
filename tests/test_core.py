@@ -15,12 +15,12 @@ class TestScoutCore(unittest.TestCase):
 
     def test_argument_parser(self):
         test_arguments = ScoutSuiteArgumentParser()
-        assert (test_arguments.parser._subparsers.title == 'The provider you want to run scout against')
-        assert (test_arguments.subparsers._choices_actions[0].help == 'Run Scout against an Amazon Web Services account')
-        assert (test_arguments.subparsers._choices_actions[1].help == 'Run Scout against a Google Cloud Platform account')
-        assert (test_arguments.subparsers._choices_actions[2].help == 'Run Scout against a Microsoft Azure account')
-        assert (test_arguments.subparsers._choices_actions[3].help == 'Run Scout against an Alibaba Cloud account')
-        assert (test_arguments.subparsers._choices_actions[4].help == 'Run Scout against an Oracle Cloud Infrastructure account')
+        assert (test_arguments.parser._subparsers.title == 'The provider to assess')
+        assert (test_arguments.subparsers._choices_actions[0].help == 'Assess an Amazon Web Services account')
+        assert (test_arguments.subparsers._choices_actions[1].help == 'Assess a Google Cloud Platform account')
+        assert (test_arguments.subparsers._choices_actions[2].help == 'Assess a Microsoft Azure account')
+        assert (test_arguments.subparsers._choices_actions[3].help == 'Assess an Alibaba Cloud account')
+        assert (test_arguments.subparsers._choices_actions[4].help == 'Assess an Oracle Cloud Infrastructure account')
 
     ########################################
     # console.py

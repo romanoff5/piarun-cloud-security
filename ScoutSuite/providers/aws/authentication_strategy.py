@@ -4,6 +4,7 @@ import logging
 from ScoutSuite import __version__
 from ScoutSuite.providers.aws.utils import get_caller_identity
 from ScoutSuite.providers.base.authentication_strategy import AuthenticationStrategy, AuthenticationException
+from ScoutSuite.utils import get_user_agent
 
 
 class AWSCredentials:
@@ -50,8 +51,8 @@ class AWSAuthenticationStrategy(AuthenticationStrategy):
             get_caller_identity(session)
 
             # Set custom user agent
-            session._session.user_agent_name = 'Scout Suite'
-            session._session.user_agent_extra = 'Scout Suite/{} (https://github.com/nccgroup/ScoutSuite)'.format(__version__)
+            session._session.user_agent_name = 'Piarun Cloud Security'
+            session._session.user_agent_extra = get_user_agent()
             session._session.user_agent_version = __version__
 
             return AWSCredentials(session=session)

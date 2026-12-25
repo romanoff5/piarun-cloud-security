@@ -183,7 +183,7 @@
         date: '', completeness: data.collection && data.collection.status || 'incomplete' }
     }
     if (!isObject(data.services) || !['aws', 'azure', 'gcp', 'aliyun', 'oci', 'kubernetes', 'do'].includes(data.provider_code)) {
-      throw new Error('Unsupported Scout RESULTS file')
+      throw new Error('Unsupported results file')
     }
     if (data.report_schema_version !== undefined &&
         data.report_schema_version !== 0 && data.report_schema_version !== 1) {

@@ -138,7 +138,7 @@ async def run_async(provider: str,
     # Configure the debug level
     set_logger_configuration(debug, quiet, log_file)
 
-    print_info('Launching Scout')
+    print_info('Launching Piarun Cloud Security')
     
     # Create RunContext for this execution
     context = RunContext(

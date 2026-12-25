@@ -836,7 +836,7 @@ function showPopup(content) {
 }
 
 /**
- * Get the format of the results that Scout Suite is reading from
+ * Get the format of the results that the report reads
  */
 function getFormat() {
     if (document.getElementById('sqlite_format')) {
@@ -912,7 +912,7 @@ function exportSummary() {
 
 
 /**
- * Show About Scout Suite modal
+ * Show the About dialog
  */
 function showAbout() {
     $('#modal-container').html(sanitizeReportHTML(about_scoutsuite_template()))

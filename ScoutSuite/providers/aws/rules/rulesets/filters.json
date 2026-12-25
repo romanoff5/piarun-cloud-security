@@ -1,5 +1,5 @@
 {
-    "about": "Default set of filters for Scout",
+    "about": "Default set of filters",
     "rules": {
         "ec2-instance-with-open-nacls.json": [
             {

@@ -7,6 +7,19 @@ Scout Suite contributors. Both are licensed under the GNU General Public License
 - Modified since 2026-10-30 by romanoff5. The Git history lists each change with its date.
 - The project is independent. NCC Group does not maintain or endorse it.
 
+## Where the names of the original remain
+
+The product name is Piarun Cloud Security. The names Scout Suite and NCC Group remain only in these places:
+
+| Reason | Where | Rule |
+|---|---|---|
+| Required by the license | This file, LICENSE, the attribution in the README, in the report's footer and About dialog, the authors of the package | Do not remove |
+| Technically necessary | The `ScoutSuite` package, the `scout` and `scout-report` commands, `scoutsuite-*` report folders and files, CSS and JavaScript names, schema and signature identifiers, the former repository in the rollback list of the install scripts | Rename only with a migration: existing imports, scripts, reports and signatures depend on them |
+| Frozen for now | The descriptions of the Azure and GCP rulesets, which say "considered standard by NCC Group" | Change with the deferred Azure and GCP migration; a preservation test guards these files |
+| Historical or a source | Git history, `docs/modernization`, `docs/releases`, links to upstream issues in code comments, NCC Group research cited by rules | Keep as written |
+
+Any other use is obsolete branding. `tests/test_product_identity.py` checks the visible texts.
+
 ## Bundled files of other projects
 
 `ScoutSuite/output/data/includes.zip` contains these files for the offline report. [report_assets.json](tools/report_assets.json)

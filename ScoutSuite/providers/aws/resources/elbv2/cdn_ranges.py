@@ -51,7 +51,7 @@ def active_catalog():
 def https_get(url, timeout, max_bytes):
     if not url.startswith('https://'):
         raise ValueError('Only HTTPS catalog sources are allowed')
-    request = urllib.request.Request(url, headers={'User-Agent': 'ScoutSuite-cdn-range-refresh'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'PiarunCloudSecurity-cdn-range-refresh'})
     with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec: fixed HTTPS catalog URLs
         payload = response.read(max_bytes + 1)
     if len(payload) > max_bytes:

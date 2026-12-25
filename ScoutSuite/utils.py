@@ -116,4 +116,4 @@ def format_service_name(service):
 
 
 def get_user_agent():
-    return 'Scout Suite/{} (https://github.com/nccgroup/ScoutSuite)'.format(__version__)
+    return 'Piarun Cloud Security/{} (https://github.com/romanoff5/piarun-cloud-security)'.format(__version__)

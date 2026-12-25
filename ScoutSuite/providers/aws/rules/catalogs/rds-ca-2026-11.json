@@ -3,7 +3,7 @@
     "catalog_id": "aws-rds-ca",
     "catalog_version": "2026.11.0",
     "review_date": "2026-11-01",
-    "owner": "ScoutSuite fork maintainer",
+    "owner": "Piarun Cloud Security maintainer",
     "reference_urls": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL-certificate-rotation.html",
         "https://aws.amazon.com/blogs/aws/rotate-your-ssl-tls-certificates-now-amazon-rds-and-aurora-expire-in-2024/"
