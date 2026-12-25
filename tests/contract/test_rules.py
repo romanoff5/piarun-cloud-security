@@ -6,6 +6,7 @@ import pytest
 
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
+from tests.contract.canonical import findings_of
 from tests.contract.rule_cases import (
     NO_LONGER_POSSIBLE, RefusingAccount, problems_in_bad_account, problems_in_good_account, problems_without_access)
 
@@ -57,6 +58,14 @@ def test_without_access(report, group, case):
 @pytest.mark.parametrize('group, case', ALL)
 def test_a_wrong_rule_is_noticed(wrong_report, group, case):
     assert problems_in_bad_account(wrong_report(group), case) != []
+
+
+@pytest.mark.parametrize('group', GROUPS)
+def test_evidence_never_calls_insecure_what_no_rule_flags(report, group):
+    """Both look at the same resources. A rule that compares another field than its evidence would look clean."""
+    silent = [rule for _, rule, finding in findings_of(report(group, 'bad')) if not finding['items']
+              and (finding.get('evaluation_summary') or {}).get('counts', {}).get('insecure')]
+    assert silent == []
 
 
 def test_cases_name_their_source():

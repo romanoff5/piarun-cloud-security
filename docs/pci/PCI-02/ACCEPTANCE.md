@@ -23,10 +23,10 @@ The person who wrote the tests also reviewed them.
 |---|---|
 | Contract tests run through an adapter | Only `tests/contract/adapter_current.py` imports the scanner; a test checks it |
 | Insecure, secure, unknown and not-applicable cases for 111 rule files | Yes, 158 rules. A test compares the list with the provenance inventory and the default ruleset |
-| Every new test has a ledger entry | 54 files in 18 entries, checked in CI |
+| Every new test has a ledger entry | 57 files in 19 entries, checked in CI |
 | Existing tests are all still there | No file was deleted. Changed expectations are named in the commits |
 | Expected results are independent | Each case names the page of the provider's documentation. All 82 addresses were opened on 2026-12-25; two had moved and were corrected |
-| Deviations are visible | 17 [disagreements](DISAGREEMENTS.md), none adjusted in a test |
+| Deviations are visible | 17 [disagreements](DISAGREEMENTS.md), none adjusted in a test. Three were repaired afterwards by the owner's decision |
 
 ## What the tests found
 

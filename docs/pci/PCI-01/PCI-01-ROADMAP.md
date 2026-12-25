@@ -126,7 +126,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-02A Assessment correctness and data integrity stabilisation - effort M
 
-- **Status:** done on 2026-12-25 with D-10 to D-17 in addition, [acceptance](../PCI-02A/ACCEPTANCE.md); the owner's review is open.
+- **Status:** done on 2026-12-25 with D-10 to D-20 in addition, [acceptance](../PCI-02A/ACCEPTANCE.md); the owner's review is open.
 - **Objective:** repair confirmed defects now, in today's product, instead of waiting for replacements.
 - **Scope:** [D-01 to D-06 and D-09](PCI-01-CURRENT-ARCHITECTURE.md#data-integrity), one ticket each, in this order of priority: lost failures (D-01), lost gaps
   after `--update` (D-04), damaged results file (D-03), stable order (D-06), missing values (D-02), item identity (D-05), and D-09. D-07 and D-08 are
@@ -273,8 +273,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 and PCI-02A are done; their results are with the owner.** PCI-03 does not start before the owner's decision. To decide first: the [disagreements](../PCI-02/DISAGREEMENTS.md), above
-all X-08, X-10 and X-12, and the [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md).
+**PCI-02 and PCI-02A are done; their results are with the owner.** PCI-03 does not start before the owner's decision. X-08, X-10 and X-12 are repaired. Still to decide: the other
+[disagreements](../PCI-02/DISAGREEMENTS.md) and the [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md).
 
 ## Relation to the improvement plan
 

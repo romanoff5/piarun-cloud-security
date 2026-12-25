@@ -19,11 +19,6 @@
         ],
         [
             "s3.buckets.id.policy.Statement.id.",
-            "withoutKey",
-            "Condition"
-        ],
-        [
-            "s3.buckets.id.policy.Statement.id.",
             "containAction",
             "_ARG_1_"
         ],
@@ -45,13 +40,9 @@
             ]
         ],
         [
-            "_INCLUDE_(conditions/policy-statement-poor-condition.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "s3.buckets.id.policy.Statement.id"
-            ]
+            "s3.buckets.id.policy.Statement.id.",
+            "allowsEveryone",
+            ""
         ]
     ],
     "key": "s3-bucket-world-_ARG_0_-policy",

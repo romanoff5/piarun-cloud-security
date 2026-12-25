@@ -13,13 +13,16 @@ TAGS = [{'Key': 'purpose', 'Value': 'synthetic'}]
 PROTECTED = {'access_logs.s3.enabled': 'true', 'deletion_protection.enabled': 'true',
              'routing.http.drop_invalid_header_fields.enabled': 'true'}
 
-# Classic load balancers. policy: (name, are old protocols allowed)
+# Classic load balancers. policy: (name, are old protocols allowed, or the predefined policy that it refers to)
 GOOD_CLASSIC = {'clb-good': {'listener': ('HTTPS', 443), 'logs': True, 'policy': ('tls-shared', False)},
+                'clb-predefined': {'listener': ('SSL', 443), 'logs': True,
+                                   'policy': ('tls-predefined', 'ELBSecurityPolicy-TLS-1-2-2017-01')},
                 'clb-ssl': {'listener': ('SSL', 8443), 'logs': True}}
 BAD_CLASSIC = {'clb-http': {'listener': ('HTTP', 80), 'logs': True}, 'clb-tcp': {'listener': ('TCP', 8080), 'logs': True},
                'clb-nologs': {'listener': ('HTTPS', 443), 'logs': False},
                'clb-old': {'listener': ('HTTPS', 443), 'logs': True, 'policy': ('tls-old', True)},
-               'clb-samename': {'listener': ('HTTPS', 443), 'logs': True, 'policy': ('tls-shared', True)}}
+               'clb-samename': {'listener': ('HTTPS', 443), 'logs': True, 'policy': ('tls-shared', True)},
+               'clb-default': {'listener': ('HTTPS', 443), 'logs': True, 'policy': ('tls-default', OLD_TLS)}}
 
 # Application and network load balancers. listener: (protocol, port, action, TLS policy)
 GOOD_MODERN = {
@@ -66,15 +69,22 @@ def _classic_answers(balancers):
     def policies(request):
         name, old = balancers[request['LoadBalancerName']]['policy']
         protocols = {'Protocol-TLSv1': old, 'Protocol-TLSv1.1': old, 'Protocol-SSLv3': False, 'Protocol-TLSv1.2': True}
+        if isinstance(old, str):
+            protocols = {'Reference-Security-Policy': old}
         return {'PolicyDescriptions': [{
             'PolicyName': name, 'PolicyTypeName': 'SSLNegotiationPolicyType', 'PolicyAttributeDescriptions': [
-                {'AttributeName': key, 'AttributeValue': str(value).lower()} for key, value in protocols.items()]}]}
+                {'AttributeName': key, 'AttributeValue': value if isinstance(value, str) else str(value).lower()}
+                for key, value in protocols.items()]}]}
 
     return {'elb:DescribeLoadBalancers': listing, 'elb:DescribeLoadBalancerPolicies': policies,
             'elb:DescribeTags': lambda request: {'TagDescriptions': [
                 {'LoadBalancerName': name, 'Tags': TAGS} for name in request['LoadBalancerNames']]},
             'elb:DescribeLoadBalancerAttributes': lambda request: {'LoadBalancerAttributes': {
                 'AccessLog': {'Enabled': balancers[request['LoadBalancerName']]['logs']}}}}
+
+
+def classic_account(balancers):
+    return _classic_answers(balancers)
 
 
 def _modern_answers(balancers):

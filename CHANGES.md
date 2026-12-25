@@ -13,6 +13,7 @@ asks for. It starts from Scout Suite revision `7909f2fc6186063e5c9e7ddef8c4d7d10
 | 2026-11-15 to 2026-11-16 | Attack paths, confidence and evidence cards, comparison of snapshots in the report |
 | 2026-12-24 | New versions of the bundled web libraries and Python packages |
 | 2026-12-25 | Tests, corrections and remediation texts for the AWS rules. Generated least-privilege policy, check of permissions, export and comparison of findings. New AWS services: API Gateway, OpenSearch, Step Functions, EventBridge, Kinesis, MSK, SageMaker, Cognito, DocumentDB. Product name and design of the report |
+| 2026-12-25 | Rules for public S3 bucket policies, for TLS policies of Classic Load Balancers and for secrets in configuration find cases that they missed |
 | 2026-12-25 | Missing data is reported as incomplete and no longer as passed or flagged. Reports are written completely or not at all (exit code 109). Items of lists are named by their content. Large reports open in the browser. The values of environment variables of Google Cloud functions are no longer stored. License texts and notices in every report |
 
 A release with changed files adds a line.

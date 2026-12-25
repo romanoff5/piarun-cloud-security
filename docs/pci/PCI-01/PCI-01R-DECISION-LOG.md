@@ -55,6 +55,7 @@ Further instructions of the same day:
 | E-24 | PCI-03 starts only after the owner has seen the results of PCI-02 and PCI-02A | [Roadmap](PCI-01-ROADMAP.md#next-step) |
 | E-25 | Defects that the tests of PCI-02 find are repaired in PCI-02A if they lose, hide or invent assessment data (A-05). Disagreements about the meaning of a rule are recorded for the owner | [Acceptance](../PCI-02A/ACCEPTANCE.md), [disagreements](../PCI-02/DISAGREEMENTS.md) |
 | E-26 | The limits of AGENTS.md get an automated ratchet, proposed as first ticket of PCI-03. The tickets need the owner's approval | [Proposal](../PCI-02/ARCHITECTURE-RATCHET.md) |
+| E-27 | Owner, 2026-12-25: X-08, X-10 and X-12 are repaired before PCI-03 | [Disagreements](../PCI-02/DISAGREEMENTS.md), tickets [74](../../../.scratch/pci-01r/issues/74-d18-secrets-with-a-prefix.md) to [76](../../../.scratch/pci-01r/issues/76-d20-public-statements-with-a-condition.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

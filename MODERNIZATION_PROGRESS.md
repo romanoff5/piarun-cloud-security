@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-02A addition: three rules of level "danger" (2026-12-25)
+
+- **Repaired by the owner's decision:** D-18 secrets with a prefixed name (`DB_PASSWORD=`), D-19 old TLS policies of Classic Load Balancers, D-20 public S3 bucket policies with a condition that
+  limits nobody. Tickets [74](.scratch/pci-01r/issues/74-d18-secrets-with-a-prefix.md) to [76](.scratch/pci-01r/issues/76-d20-public-statements-with-a-condition.md).
+- D-19 was larger than recorded: predefined AWS policies, the usual case, were never flagged, and a policy name was read in one Region only.
+- **Visible to users:** more findings of level "danger" in AWS reports, without a change in the account. Rule IDs, permissions and flags are unchanged. Results have the new fields
+  `load_balancers` and `reference_policy_name`.
+- Checks: failing on the former code, passing now: 16 of 31 tests and 4 contract cases. All 166 flagged findings of the synthetic accounts were opened in a browser. No size limit is broken or worse. The result of the
+  offline CI is in the Git history of `main`.
+- Rollback: revert the commit. 15 [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) stay open.
+
 ## PCI-02 and PCI-02A: safety net and repaired defects (2026-12-25)
 
 - **Repaired, all providers:** missing, refused or unusable data is "incomplete" and no longer "passed" or flagged; `--update` and `--local` keep the gaps of a saved report; report files are written
@@ -11,7 +22,7 @@ Older documents may still name the former repository, its branch `master`, or co
   [acceptance of PCI-02A](docs/pci/PCI-02A/ACCEPTANCE.md).
 - **New tests** in `tests/contract`: 158 AWS rules against a synthetic account, written from the documentation of AWS; every used API operation refused once; order; old reports; budgets with a
   new CI gate `report_budgets` on Linux. [Acceptance of PCI-02](docs/pci/PCI-02/ACCEPTANCE.md).
-- **Not repaired:** 17 [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) between rules and documentation. The owner decides.
+- **Not repaired:** 17 [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) between rules and documentation. Three were repaired afterwards, see above.
 - **Notices:** license texts and notices in every report, restored BSD notice for `docker/`, [CHANGES.md](CHANGES.md).
 - **Visible to users:** more "incomplete", above all for Azure and Google Cloud. Permissions, rule IDs, flags and results schema 1 are unchanged; some fields were added.
 - **Proposed:** an automated [architecture ratchet](docs/pci/PCI-02/ARCHITECTURE-RATCHET.md), tickets 71 to 73. There is no such gate yet.

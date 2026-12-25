@@ -71,7 +71,7 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
    - `redshift-security-group-whitelists-all` checks `0.0.0.0/0` but not `::/0`.
    - The cross-account check recognises only the `arn:aws:iam` partition, not GovCloud or China.
    - `s3-bucket-world-policy-arg` skips every statement that has a `Condition`, even a weak one such as TLS-only. The
-     separate S3 exposure check uses the public-policy status that AWS reports.
+     separate S3 exposure check uses the public-policy status that AWS reports. Repaired on 2026-12-25, D-20.
    - `route53-domain-transferlock-not-authorized` decides from the domain suffix only.
 2. Test the remaining 44 (the first estimate was 40). **Done 2026-12-25**; six more detection defects fixed. Limits left as is:
    - `vpc-routing-tables-with-peering` could not fire, because route tables were not collected. Fixed in P6-E.

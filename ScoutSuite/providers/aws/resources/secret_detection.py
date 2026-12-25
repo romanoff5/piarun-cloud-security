@@ -9,7 +9,7 @@ import re
 
 from ScoutSuite.providers.utils import secret_patterns
 
-DETECTOR_VERSION = 'rc9-secret-detection-v1'
+DETECTOR_VERSION = 'rc9-secret-detection-v2'
 
 ACCESS_KEY_ID = re.compile(r'(?<![A-Z0-9])((?:AKIA|ASIA)[A-Z0-9]{16})(?![A-Z0-9])')
 # 40-character AWS secret access keys are base64-like; require mixed case or
@@ -17,14 +17,17 @@ ACCESS_KEY_ID = re.compile(r'(?<![A-Z0-9])((?:AKIA|ASIA)[A-Z0-9]{16})(?![A-Z0-9]
 SECRET_ACCESS_KEY = re.compile(r'(?<![0-9a-zA-Z/+])([0-9a-zA-Z/+]{40})(?![0-9a-zA-Z/+=])')
 PRIVATE_KEY = re.compile(r'-----BEGIN ((?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----')
 URL_CREDENTIALS = re.compile(r'([a-zA-Z][a-zA-Z0-9+.-]{1,20})://([^/\s:@]{1,128}):([^@\s/]{1,256})@([^/\s:@]{1,253})')
+# The name may follow a prefix: DB_PASSWORD, db.password, masterPassword. OLDPWD is another name.
 ASSIGNMENT = re.compile(
-    r'(?i)\b(password|passwd|pwd|secret|client_secret|aws_secret_access_key|aws_session_token|api_key|apikey|'
+    r'(?i)(?:(?<![a-z0-9])|(?-i:(?<=[a-z0-9])(?=[A-Z])))'
+    r'(password|passwd|pwd|secret|client_secret|aws_secret_access_key|aws_session_token|api_key|apikey|'
     r'access_token|auth_token|token)\b["\']?\s*[:=]\s*["\']?([^\s"\'$`{(<][^\s"\'`]{3,})')
 SENSITIVE_NAME = re.compile(r'(?i)(pass(word|wd|phrase)?|pwd|secret|token|api_?key|private_?key|access_?key|'
                             r'credential|auth_?key|signing_?key)')
 NON_SECRET_NAME_SUFFIX = re.compile(r'(?i)_(arn|name|id|path|param|parameter|url|endpoint|region|ttl|timeout|'
                                     r'enabled|file|header|length|expiry|expiration|type)$')
 REFERENCE_VALUE = re.compile(r'^(arn:aws[a-zA-Z-]*:(secretsmanager|ssm|kms):|\{\{resolve:|ssm:|secretsmanager:)')
+SWITCH_VALUE = re.compile(r'(?i)(true|false|none|null)[,;}\])]*$')
 PLACEHOLDER_VALUE = re.compile(r'(?i)^(true|false|none|null|changeme|redacted|\*+|x+|-?\d{1,6})$')
 # Catalog entries covered above, or bare words ("password") that match any script.
 SKIPPED_CATALOG = frozenset(('AWS key', 'Generic Password', 'Generic Secret', 'PKCS8 private key', 'RSA private key',
@@ -41,6 +44,11 @@ def _add(found, kind, location, preview):
         found.append(row)
 
 
+def _assignments(text):
+    """(name, value) of literal secrets. A reference to a secret and a switch such as USE_TOKEN=true are none."""
+    return [pair for pair in ASSIGNMENT.findall(text) if not is_reference(pair[1]) and not SWITCH_VALUE.match(pair[1])]
+
+
 def _scan(text, location, found):
     for match in ACCESS_KEY_ID.finditer(text):
         _add(found, 'AWS access key ID', location, match.group(1))
@@ -54,8 +62,8 @@ def _scan(text, location, found):
     for match in URL_CREDENTIALS.finditer(text):
         _add(found, 'Credentials in URL', location, '%s://%s:%s@%s' % (
             match.group(1), match.group(2), _redacted(match.group(3)), match.group(4)))
-    for match in ASSIGNMENT.finditer(text):
-        _add(found, 'Secret assignment (%s)' % match.group(1).lower(), location, _redacted(match.group(2)))
+    for name, value in _assignments(text):
+        _add(found, 'Secret assignment (%s)' % name.lower(), location, _redacted(value))
     for name, pattern in secret_patterns.items():
         if name not in SKIPPED_CATALOG and pattern.search(text):
             _add(found, name, location, '[redacted]')

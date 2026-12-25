@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from ScoutSuite.core.console import print_error, print_exception, print_warning, print_debug
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.services import AWSServicesConfig
+from ScoutSuite.providers.aws.resources.elb.policies import describe_tls_policy
 from ScoutSuite.providers.aws.resources.vpc.base import put_cidr_name
 from ScoutSuite.providers.aws.resources.inspector2.reconciliation import reconcile_inspector_inventory
 from ScoutSuite.providers.aws.resources.coverage_reconciliation import reconcile_m10q_coverage
@@ -961,27 +962,9 @@ class AWSProvider(BaseProvider):
     def parse_elb_policies_callback(self, current_config, path, current_path, region_id, callback_args):
         region_config = get_object_at(self, ['services', 'elb', ] + current_path + [region_id])
         region_config['elb_policies'] = current_config['elb_policies']
-        for policy_id in region_config['elb_policies']:
-            if region_config['elb_policies'][policy_id]['PolicyTypeName'] != 'SSLNegotiationPolicyType':
-                continue
-            # protocols, options, ciphers
-            policy = region_config['elb_policies'][policy_id]
-            protocols = {}
-            options = {}
-            ciphers = {}
-            for attribute in policy['PolicyAttributeDescriptions']:
-                if attribute['AttributeName'] in ['Protocol-SSLv3', 'Protocol-TLSv1', 'Protocol-TLSv1.1',
-                                                  'Protocol-TLSv1.2']:
-                    protocols[attribute['AttributeName']] = attribute['AttributeValue']
-                elif attribute['AttributeName'] in ['Server-Defined-Cipher-Order']:
-                    options[attribute['AttributeName']] = attribute['AttributeValue']
-                elif attribute['AttributeName'] == 'Reference-Security-Policy':
-                    policy['reference_security_policy'] = attribute['AttributeValue']
-                else:
-                    ciphers[attribute['AttributeName']] = attribute['AttributeValue']
-                policy['protocols'] = protocols
-                policy['options'] = options
-                policy['ciphers'] = ciphers
+        for policy in region_config['elb_policies'].values():
+            if policy['PolicyTypeName'] == 'SSLNegotiationPolicyType':
+                describe_tls_policy(policy)
 
     def _update_sg_usage_codebuild(self):
         try:

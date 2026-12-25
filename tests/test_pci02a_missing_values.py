@@ -39,6 +39,7 @@ COMPARISONS = {
     'notContainAction': ('s3:GetObject', {**POLICY, 'Action': 'ec2:RunInstances'}, POLICY, 'x'),
     'containAtLeastOneAction': (['s3:GetObject'], POLICY, {**POLICY, 'Action': 'ec2:RunInstances'}, 'x'),
     'isCrossAccount': (ACCOUNT, OTHER, ROLE, 7), 'isSameAccount': (ACCOUNT, ROLE, OTHER, 7),
+    'allowsEveryone': ('', POLICY, {**POLICY, 'Condition': {'StringEquals': {'aws:SourceVpc': 'vpc-1'}}}, 'x'),
     'isAccountRoot': (ACCOUNT, {'AWS': ACCOUNT}, {'AWS': OTHER}, {'AWS': [7]}),
 }
 # Without a value, "different from" and "contains none of" are met. The item is flagged, as before.
@@ -50,7 +51,8 @@ ABSENCE = {'null': ('', None, 'x', True), 'notNull': ('', 'x', None, False),
 
 def test_every_operator_has_a_case():
     source = (ROOT / 'ScoutSuite/core/conditions.py').read_text(encoding='utf-8')
-    assert set(re.findall(r"test == '(\w+)'", source)) == set(COMPARISONS) | set(ABSENCE)
+    tests = re.findall(r"if test (?:==|in) (.+):\n", source)
+    assert {name for test in tests for name in re.findall(r"'(\w+)'", test)} == set(COMPARISONS) | set(ABSENCE)
 
 
 @pytest.mark.parametrize('operator', COMPARISONS)

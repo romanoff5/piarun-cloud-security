@@ -1,0 +1,43 @@
+{
+  "component": "Regression tests for D-18, D-19 and D-20",
+  "ticket": ".scratch/pci-01r/issues/74-d18-secrets-with-a-prefix.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_classic_policies.py",
+    "tests/test_pci02a_prefixed_secrets.py",
+    "tests/test_pci02a_public_statements.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/facade/elb.py, ScoutSuite/providers/aws/provider.py, ScoutSuite/providers/aws/rules/findings/s3-bucket-world-policy-arg.json",
+      "used_for": "Reproducing and locating the defects"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "X-08, X-10 and X-12: observed defects and required behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html, https://docs.aws.amazon.com/elasticloadbalancing/2012-06-01/APIReference/API_CreateLoadBalancerPolicy.html",
+      "used_for": "Which conditions limit a statement; scope of a policy name"
+    }
+  ],
+  "decisions": [
+    "A wildcard after a fixed account or organization limits the caller",
+    "Equal policies stay one item with its former ID"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

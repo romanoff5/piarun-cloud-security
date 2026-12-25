@@ -15,9 +15,6 @@ from tests.contract.faults import FAULTS, ReversedAccount, looks_better, with_fa
 from tests.contract.verdicts import verdict
 
 
-POLICY = ('item', 'elb', 'elb-older-ssl-policy', 'us-east-1', 'arn:aws:elb:us-east-1::policy/tls-shared',
-          'reference_security_policy')
-KNOWN = [(POLICY, 'old defect', 'X-10')]
 GROUPS = ('iam', 'network', 'edge', 's3', 'databases', 'trails', 'messaging')
 
 
@@ -86,4 +83,4 @@ def test_a_cancelled_scan_leaves_no_report(tmp_path):
 def test_the_order_of_answers_means_nothing(bad_scan, tmp_path, group):
     module, _, before = bad_scan(group)
     after = scan(module, ReversedAccount(module.bad()), tmp_path).results()
-    assert unexplained(compare(before, after), KNOWN) == []
+    assert unexplained(compare(before, after)) == []

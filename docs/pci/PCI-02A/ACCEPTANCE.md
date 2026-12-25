@@ -28,6 +28,14 @@ Found by the new tests of PCI-02 and repaired under A-05:
 | D-16 | Known network ranges were read again for each grant; the repair of D-02 nearly doubled that | 1 of 13 | [69](../../../.scratch/pci-01r/issues/69-d16-network-ranges-read-again.md) |
 | D-17 | A report with more than about 3,400 resources did not open | Seen in Chromium | [70](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md) |
 
+Repaired by the owner's decision after the first acceptance, all at the level "danger":
+
+| ID | Defect | Failed before | Ticket |
+|---|---|---|---|
+| D-18 (X-08) | Secrets such as `DB_PASSWORD=...` were not found | 8 of 23 and the contract case | [74](../../../.scratch/pci-01r/issues/74-d18-secrets-with-a-prefix.md) |
+| D-19 (X-10) | Old TLS policies of Classic Load Balancers were not found: names used twice, a second Region, predefined policies | 8 of 8 and the contract case | [75](../../../.scratch/pci-01r/issues/75-d19-classic-load-balancer-policies.md) |
+| D-20 (X-12) | Public bucket policies with a condition were skipped | 2 contract cases | [76](../../../.scratch/pci-01r/issues/76-d20-public-statements-with-a-condition.md) |
+
 D-07 is closed without a change. **D-15 and half of D-16 were mistakes of this phase**, found by its own tests before the first push.
 
 ## Acceptance criteria
@@ -45,13 +53,14 @@ D-07 is closed without a change. **D-15 and half of D-16 were mistakes of this p
 - "Incomplete" in places that said "passed", above all for Azure and Google Cloud, whose rules have no evidence policy.
 - A saved report without a status is incomplete when it is evaluated again or used with `--update`.
 - Exit code 109 instead of 200 when results cannot be written.
-- Additional fields: `item_keys`, `undetermined_items`, `services_from_earlier_run`, `instance_profiles_inventory_status`, `inline_policy_collection_status`; `resource_key` in
+- More findings of level "danger" for S3, Classic Load Balancers and secrets in configuration.
+- Additional fields: `load_balancers` and `reference_policy_name` of a Classic Load Balancer policy, `item_keys`, `undetermined_items`, `services_from_earlier_run`, `instance_profiles_inventory_status`, `inline_policy_collection_status`; `resource_key` in
   exports and the fingerprint `scoutsuiteFinding/v2` beside v1.
 
 ## Residual risks
 
 - Exceptions without a key still name a position. The report warns, but the user must renew them.
-- Known disagreements between documentation and rules are **not** repaired: [list](../PCI-02/DISAGREEMENTS.md).
+- Known disagreements between documentation and rules are repaired for three only, 15 are open: [list](../PCI-02/DISAGREEMENTS.md).
 - Repairs in inherited files are maintenance. They do not count towards independence.
 
-Checks and limits of the ratchet: [PCI-02 acceptance](../PCI-02/ACCEPTANCE.md#checks). Rollback: revert the commits of a ticket; D-13 to D-17 depend on D-02 to D-04.
+Checks and limits of the ratchet: [PCI-02 acceptance](../PCI-02/ACCEPTANCE.md#checks). Rollback: revert the commits of a ticket; D-13 to D-17 depend on D-02 to D-04, D-18 to D-20 on nothing.

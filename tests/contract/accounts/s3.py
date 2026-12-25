@@ -21,6 +21,8 @@ GOOD = {
     'careful': {},
     'own-account': {'allow': _allow('s3:GetObject', {'AWS': 'arn:aws:iam::111111111111:root'})},
     'from-endpoint': {'allow': _allow('s3:*', Condition=FROM_ENDPOINT)},
+    'get-from-endpoint': {'allow': _allow('s3:GetObject', Condition=FROM_ENDPOINT)},
+    'put-from-office': {'allow': _allow('s3:PutObject', Condition={'IpAddress': {'aws:SourceIp': '192.0.2.0/24'}})},
 }
 BAD = {
     'cleartext': {'tls': False}, 'nologs': {'logs': False}, 'nomfa': {'mfa': False},
@@ -31,6 +33,7 @@ BAD = {
     'world-get': {'allow': _allow('s3:GetObject')}, 'world-list': {'allow': _allow('s3:ListBucket')},
     'world-put': {'allow': _allow(['s3:PutObject'], {'AWS': '*'})}, 'world-delete': {'allow': _allow('s3:DeleteObject')},
     'world-get-tls': {'allow': _allow('s3:GetObject', Condition={'Bool': {'aws:SecureTransport': 'true'}})},
+    'world-put-range': {'allow': _allow('s3:PutObject', Condition={'IpAddress': {'aws:SourceIp': '0.0.0.0/0'}})},
     'world-star': {'allow': _allow('s3:*')}, 'world-anything': {'allow': _allow('*', {'AWS': ['*']})},
 }
 

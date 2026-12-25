@@ -65,7 +65,7 @@ without `.json`, plus an optional suffix. A flagged item is the path to the reso
 **Deduplication**: one path is flagged once for each finding; different rules can report the same cause. **Compliance mappings** are in the
 rules, rulesets and catalogs.
 
-**All rows were repaired or closed in [PCI-02A](../PCI-02A/ACCEPTANCE.md) on 2026-12-25**, together with D-10 to D-17, which were found later. The table keeps the state of the audit.
+**All rows were repaired or closed in [PCI-02A](../PCI-02A/ACCEPTANCE.md) on 2026-12-25**, together with D-10 to D-20, which were found later. The table keeps the state of the audit.
 
 Observed with synthetic inputs under the offline guard. Rows marked "read" were found in the code but not run.
 

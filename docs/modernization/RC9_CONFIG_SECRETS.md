@@ -21,7 +21,7 @@ handled.
 
 All three resources share
 `ScoutSuite/providers/aws/resources/secret_detection.py` (detector version
-`rc9-secret-detection-v1`). It scans in memory and returns rows of
+`rc9-secret-detection-v2`). It scans in memory and returns rows of
 `{type, location, preview}`:
 
 | Detection | Location | Preview |
@@ -30,7 +30,7 @@ All three resources share
 | Possible AWS secret access key (40 chars, mixed case + digit or `/`/`+`) | line / variable | `[redacted: 40 chars]` |
 | Private key (RSA/EC/DSA/OPENSSH/ENCRYPTED/PKCS8 PEM) | first line | PEM header only |
 | Credentials in URL | line / variable | `scheme://user:[redacted: N chars]@host` |
-| Secret assignment (`password=`, `token:`, `api_key=`, ...) | line | `[redacted: N chars]` |
+| Secret assignment (`password=`, `token:`, `api_key=`, ...; since version 2 also with a prefix, `DB_PASSWORD=`) | line | `[redacted: N chars]` |
 | Known token formats (third-party catalog in `providers/utils.py`) | line / variable | `[redacted]` |
 | Sensitive variable name with literal value | variable | `[redacted: N chars]` |
 
@@ -39,7 +39,7 @@ Exclusions that reduce false positives:
 - Assignments whose value starts with `$`, `` ` ``, `{`, `(` or `<` (variable
   or template references).
 - 40-character runs that are SHA-1 hex digests or single-case strings.
-- Variable values that reference Secrets Manager, SSM or KMS (an ARN,
+- Values that reference Secrets Manager, SSM or KMS (an ARN,
   `{{resolve:`, or a `ssm:`/`secretsmanager:` prefix).
 - Variable names ending in `_ARN`, `_NAME`, `_ID`, `_PATH`, `_PARAMETER`,
   `_URL`, `_ENABLED` and similar suffixes.

@@ -6,7 +6,7 @@
         "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-policy-table.html"
     ],
     "dashboard_name": "Load Balancer Listeners Security Policy",
-    "display_path": "elb.regions.id.elb_policies.id.reference_security_policy",
+    "display_path": "elb.regions.id.elb_policies.id",
     "path": "elb.regions.id.elb_policies.id.reference_security_policy",
     "conditions": [
         "and",

@@ -9,6 +9,7 @@ from policyuniverse.expander_minimizer import get_actions_from_statement, _expan
 from ScoutSuite.core.condition_values import resolve_condition
 from ScoutSuite.core.console import print_error, print_exception
 from ScoutSuite.core.network_ranges import is_inside
+from ScoutSuite.core.statement_limits import allows_everyone
 
 
 def pass_conditions(all_info, current_path, conditions, unknown_as_pass_condition=False):
@@ -202,10 +203,8 @@ def pass_condition(b, test, a):
         result = (age < threshold)
 
     # CIDR tests
-    elif test == 'inSubnets':
-        result = is_inside(b, a)
-    elif test == 'notInSubnets':
-        result = (not pass_condition(b, 'inSubnets', a))
+    elif test in ('inSubnets', 'notInSubnets'):
+        result = is_inside(b, a) is (test == 'inSubnets')
     elif test == 'isSubnetRange':
         result = not ipaddress.ip_network(b, strict=False).exploded.endswith("/32")
     elif test == 'isPrivateSubnet':
@@ -289,10 +288,11 @@ def pass_condition(b, test, a):
                 c = c['AWS']
                 if type(c) != list:
                     c = [c]
-                for i in c:
-                    if i == a or re.match(r'arn:aws:iam:.*?:%s:root' % a, i):
-                        result = True
-                        break
+                if any(i == a or re.match(r'arn:aws:iam:.*?:%s:root' % a, i) for i in c):
+                    result = True
+
+    elif test == 'allowsEveryone':
+        result = allows_everyone(b)
 
     # Unknown test case
     else:

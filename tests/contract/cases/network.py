@@ -41,7 +41,7 @@ CASES = [
     Case('ec2-ebs-default-encryption-disabled', 'ec2-ebs-default-encryption-disabled', 'warning', {'eu-west-1'},
          EBS + 'encryption-by-default.html'),
     Case('ec2-instance-with-user-data-secrets', 'ec2-instance-with-user-data-secrets', 'danger',
-         {'i-password', 'i-dbpassword'}, EC2 + 'user-data.html', {'i-dbpassword'}, differs='X-08'),
+         {'i-password', 'i-dbpassword'}, EC2 + 'user-data.html'),
     Case('ec2-security-group-opens-all-ports-to-all', 'ec2-security-group-opens-all-ports-to-all', 'danger',
          {'sg-everything'}, GROUPS),
     Case('ec2-security-group-opens-all-ports-to-self', 'ec2-security-group-opens-all-ports-to-self', 'warning',

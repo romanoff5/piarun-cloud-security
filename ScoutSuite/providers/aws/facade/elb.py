@@ -5,7 +5,6 @@ from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import ec2_classic
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently, map_concurrently
-from ScoutSuite.providers.utils import get_non_provider_id
 
 
 class ELBFacade(AWSBaseFacade):
@@ -14,7 +13,6 @@ class ELBFacade(AWSBaseFacade):
         # Per facade, so that two scans in one process never share an inventory.
         self.regional_load_balancers_cache_locks = {}
         self.load_balancers_cache = {}
-        self.policies_cache = set()
 
     async def get_load_balancers(self, region: str, vpc: str):
         try:
@@ -67,15 +65,6 @@ class ELBFacade(AWSBaseFacade):
     async def get_policies(self, region: str):
         try:
             await self.cache_load_balancers(region)
-            for load_balancer in self.load_balancers_cache[region]:
-                load_balancer['policy_names'] = []
-                for listener_description in load_balancer['ListenerDescriptions']:
-                    for policy_name in listener_description['PolicyNames']:
-                        policy_id = get_non_provider_id(policy_name)
-                        if policy_id not in self.policies_cache:
-                            load_balancer['policy_names'].append(policy_name)
-                            self.policies_cache.add(policy_id)
-
             policies = await map_concurrently(self._get_policies, self.load_balancers_cache[region], region=region)
             # Because _get_policies returns a list, policies has to be flatten:
             return [policy for nested_policy in policies for policy in nested_policy]
@@ -85,16 +74,17 @@ class ELBFacade(AWSBaseFacade):
             return IncompleteList()
 
     async def _get_policies(self, load_balancer: dict, region: str):
-            if len(load_balancer['policy_names']) == 0:
-                return []
+        """The policies that listeners of a load balancer use. A name means something for this load balancer only."""
+        names = sorted({name for listener in load_balancer['ListenerDescriptions'] for name in listener['PolicyNames']})
+        if not names:
+            return []
 
-            elb_client = AWSFacadeUtils.get_client('elb', self.session, region)
-            try:
-                return await run_concurrently(lambda: elb_client.describe_load_balancer_policies(
-                    LoadBalancerName=load_balancer['LoadBalancerName'],
-                    PolicyNames=load_balancer['policy_names'])['PolicyDescriptions']
-                )
-            except Exception as e:
-                AWSFacadeUtils.record_listing_failure('elb', e, 'DescribeLoadBalancerPolicies', region=region)
-                print_exception(f'Failed to retrieve load balancer policies: {e}')
-                return IncompleteList()
+        elb_client = AWSFacadeUtils.get_client('elb', self.session, region)
+        try:
+            policies = await run_concurrently(lambda: elb_client.describe_load_balancer_policies(
+                LoadBalancerName=load_balancer['LoadBalancerName'], PolicyNames=names)['PolicyDescriptions'])
+            return [{**policy, 'load_balancers': [load_balancer['LoadBalancerName']]} for policy in policies]
+        except Exception as e:
+            AWSFacadeUtils.record_listing_failure('elb', e, 'DescribeLoadBalancerPolicies', region=region)
+            print_exception(f'Failed to retrieve load balancer policies: {e}')
+            return IncompleteList()
