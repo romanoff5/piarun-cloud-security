@@ -1,6 +1,6 @@
 # 81 — Contracts between the parts
 
-Status: claimed
+Status: done
 Phase: PCI-03. Size: M. Blocked by: [80](80-typed-model.md).
 Approval: the owner started PCI-03 on 2026-12-25 (E-28). Specification: [PCI-03](../../pci-03/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -36,7 +36,7 @@ Revert the commit; nothing else depends on it.
 
 ## Comments
 
-2026-12-25: Implemented in commit `ddb44e4a4`, not pushed. The status becomes `done` when the full CI has passed.
+2026-12-25: Implemented in commit `ddb44e4a4`. The full CI passed on `3bc13c1c3` (run 51838572759, Linux and Windows, 4,001 tests each).
 
 - The contracts are in `piarun/providers`, `rules`, `engine` and `report`; the suites in `tests/contract/*_suite.py`. An implementation passes when its suite returns an empty list.
 - 17 broken fakes are noticed. Every member of a contract is removed once, and its suite notices that.

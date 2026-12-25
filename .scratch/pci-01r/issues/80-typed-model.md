@@ -1,6 +1,6 @@
 # 80 — Typed internal model
 
-Status: claimed
+Status: done
 Phase: PCI-03. Size: M. Blocked by: nothing; [77](77-import-boundaries.md) and [79](79-decision-records.md) are done.
 Approval: the owner started PCI-03 on 2026-12-25 (E-28). Specification: [PCI-03](../../pci-03/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -41,7 +41,7 @@ Revert the commit; nothing else depends on it.
 
 ## Comments
 
-2026-12-25: Implemented in commit `9bc0384f1`, not pushed. The status becomes `done` when the full CI has passed.
+2026-12-25: Implemented in commit `9bc0384f1`. The full CI passed on `3bc13c1c3` (run 51838572759, Linux and Windows, 4,001 tests each).
 
 - Measured with `python -B -m tests.contract.measure_model`, Python 3.14 on Windows: 100,000 resources and items are built in 2.0 s and keep 115 MiB, with 142 MiB at most. Status and numbers of
   the finding take 0.04 s.

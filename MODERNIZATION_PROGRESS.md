@@ -13,7 +13,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - No change of the product, its permissions or the wheel. Nothing in the product imports `piarun`. New terms in the [glossary](GLOSSARY.md): place, inventory, finding status, item key.
 - Provenance: written by a session that opened no inherited file and no inherited test. It saw log lines of synthetic scans and, by accident, three import lines in a traceback; see `docs/pci/ledger/pci03-*.json`.
 - Checks, Python 3.14 on Windows with the locked dependencies: 341 new tests, and the tests of harness, schema, comparison, history, ledger, boundaries and ratchet; `tools/architecture_ratchet.py` without an
-  exception, `tools/pci_boundaries.py`, `tools/pci_ledger.py`, flake8. **Not run:** the full suite and the CI; nothing is pushed.
+  exception, `tools/pci_boundaries.py`, `tools/pci_ledger.py`, flake8. The full CI passed on `3bc13c1c3` (run 51838572759, Linux and Windows, 4,001 tests each).
 - Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
 - Rollback: revert the commits, the last one first. Nothing depends on them.
 
@@ -26,6 +26,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - 27 of the 38 new tests failed before. One older test expected the wrong result and was corrected.
 - D-22, [ticket 85](.scratch/pci-01r/issues/85-d22-public-policy-with-a-condition.md): the same for an Allow with a condition that limits nobody, such as "only with TLS" or a very wide address range. 10 of 49 tests failed before.
   Conditions on the time or on multi-factor sign-in do not count as a limit, so such a policy is flagged.
+- CI on `3fe91b32c` (run 51838805585): 4,012 tests passed on Linux and on Windows, but the browser check `report_e2e` failed on Linux with "focus is lost when the dialog closes". The report was not at fault:
+  the check looked for the focus before the backdrop had faded out, and focus returns only then. A slower fade reproduces the failure. `tools/verify_report_design.py` now waits for the end of closing, and
+  still fails if focus does not return. No CI has run with this correction yet.
 - Rollback: revert the commits.
 
 ## PCI-03: review of the local modules (2026-12-25)

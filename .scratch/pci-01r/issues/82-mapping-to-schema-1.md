@@ -1,6 +1,6 @@
 # 82 — Mapping between the model and results schema 1
 
-Status: claimed
+Status: done
 Phase: PCI-03. Size: M. Blocked by: [80](80-typed-model.md).
 Approval: the owner started PCI-03 on 2026-12-25 (E-28). Specification: [PCI-03](../../pci-03/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -35,7 +35,7 @@ Revert the commit; nothing else depends on it.
 
 ## Comments
 
-2026-12-25: Implemented in commit `2e8f55f99`, not pushed. The status becomes `done` when the full CI has passed.
+2026-12-25: Implemented in commit `2e8f55f99`. The full CI passed on `3bc13c1c3` (run 51838572759, Linux and Windows, 4,001 tests each).
 
 - 25 reports go there and back in both formats without a difference, also by a comparison of all fields and types: 21 AWS accounts, Azure, Google Cloud, with exceptions, after `--update`.
 - The document is computed from the model, and only the difference to the file is carried. So a test can demand that the model explains the file. This showed two mistakes that the round trip alone had

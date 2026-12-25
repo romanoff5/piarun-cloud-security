@@ -1,7 +1,6 @@
 # PCI-03 — Contracts and full governance
 
-Date: 2026-12-25. Status: started by the owner on 2026-12-25 (E-28). Tickets 71, 72, 77, 79 and 83 are done.
-80, 81 and 82 are implemented and wait for the CI.
+Date: 2026-12-25. Status: started by the owner on 2026-12-25 (E-28). Tickets 71, 72, 77 and 79 to 83 are done.
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-03](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-03-contracts-and-full-governance---effort-m).
 
 ## Problem
