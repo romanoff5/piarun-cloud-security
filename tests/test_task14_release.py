@@ -1,5 +1,6 @@
 """Fork install safety contracts: install from committed local master (or verified origin/master), no release
 candidates, no network or AWS scan."""
+import re
 from pathlib import Path
 
 from ScoutSuite import __version__
@@ -75,7 +76,7 @@ def test_selection_keeps_stable_and_every_rc_environment_for_rollback():
     assert "if ($configuration.mode -eq 'fork') { 'forkrc9' }" in wrapper
     for script in (install, select, wrapper):
         assert "C:\\Users\\Dzmitry" not in script
-        assert "000000000001" not in script and "000000000002" not in script
+        assert not re.search(r'(?<![0-9a-fA-F])[0-9]{12}(?![0-9a-fA-F])', script), 'account ID in a public script'
 
 
 def test_ci_exercises_the_installer_and_fail_closed_selection_on_windows():
