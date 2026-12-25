@@ -76,6 +76,8 @@ Earlier entries of the two lists cannot be changed. A new folder at the top must
 
 A clone needs the audited revision; every full clone has it. In a shallow one, fetch it as `offline.yml` does.
 
+The CI runs it in the Linux job, in less than 15 seconds for up to about 280 modified files ([times](pci/PCI-03/VERIFICATION.md#time)).
+
 **Limit:** a person who changes the check, its tests and the record in one commit can still weaken it. This shows in the diff; the check protects against accidents.
 
 **Evidence.** `tools/pci_negative_checks.py` breaks each rule of all four PCI gates, and `tools/pci_line_scenarios.py` compares the short with the full count for each kind of change. Both work in

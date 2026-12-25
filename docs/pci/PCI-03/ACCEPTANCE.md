@@ -1,7 +1,7 @@
 # PCI-03 Acceptance: contracts and full governance
 
 2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md). Specification: [PCI-03](../../../.scratch/pci-03/spec.md).
-**Result: provisionally accepted by the owner on 2026-12-25 (E-34). Final acceptance waits for the [verification](VERIFICATION.md).** The sessions that did the work also checked it. Nobody else has reviewed it.
+**Result: provisionally accepted by the owner on 2026-12-25 (E-34). The [verification](VERIFICATION.md) is complete; final acceptance is the owner's.** The sessions that did the work also checked it. Nobody else has reviewed it.
 
 ## Results
 

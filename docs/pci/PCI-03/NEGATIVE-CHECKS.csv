@@ -1,0 +1,141 @@
+gate,kind,case,expected,message,as expected
+boundaries,control,unchanged code,passes,,yes
+boundaries,violation,model imports contracts,fails,piarun.model may not import piarun.contracts,yes
+boundaries,violation,model imports legacy,fails,piarun.model may not import piarun.legacy,yes
+boundaries,violation,model imports rules,fails,piarun.model may not import piarun.rules,yes
+boundaries,violation,model imports engine,fails,piarun.model may not import piarun.engine,yes
+boundaries,violation,model imports providers,fails,piarun.model may not import piarun.providers,yes
+boundaries,violation,model imports report,fails,piarun.model may not import piarun.report,yes
+boundaries,violation,model imports scan,fails,piarun.model may not import piarun.scan,yes
+boundaries,violation,contracts imports legacy,fails,piarun.contracts may not import piarun.legacy,yes
+boundaries,violation,contracts imports rules,fails,piarun.contracts may not import piarun.rules,yes
+boundaries,violation,contracts imports engine,fails,piarun.contracts may not import piarun.engine,yes
+boundaries,violation,contracts imports providers,fails,piarun.contracts may not import piarun.providers,yes
+boundaries,violation,contracts imports report,fails,piarun.contracts may not import piarun.report,yes
+boundaries,violation,contracts imports scan,fails,piarun.contracts may not import piarun.scan,yes
+boundaries,violation,legacy imports rules,fails,piarun.legacy may not import piarun.rules,yes
+boundaries,violation,legacy imports engine,fails,piarun.legacy may not import piarun.engine,yes
+boundaries,violation,legacy imports providers,fails,piarun.legacy may not import piarun.providers,yes
+boundaries,violation,legacy imports report,fails,piarun.legacy may not import piarun.report,yes
+boundaries,violation,legacy imports scan,fails,piarun.legacy may not import piarun.scan,yes
+boundaries,violation,rules imports contracts,fails,piarun.rules may not import piarun.contracts,yes
+boundaries,violation,rules imports legacy,fails,piarun.rules may not import piarun.legacy,yes
+boundaries,violation,rules imports engine,fails,piarun.rules may not import piarun.engine,yes
+boundaries,violation,rules imports providers,fails,piarun.rules may not import piarun.providers,yes
+boundaries,violation,rules imports report,fails,piarun.rules may not import piarun.report,yes
+boundaries,violation,rules imports scan,fails,piarun.rules may not import piarun.scan,yes
+boundaries,violation,engine imports contracts,fails,piarun.engine may not import piarun.contracts,yes
+boundaries,violation,engine imports legacy,fails,piarun.engine may not import piarun.legacy,yes
+boundaries,violation,engine imports providers,fails,piarun.engine may not import piarun.providers,yes
+boundaries,violation,engine imports report,fails,piarun.engine may not import piarun.report,yes
+boundaries,violation,engine imports scan,fails,piarun.engine may not import piarun.scan,yes
+boundaries,violation,providers imports contracts,fails,piarun.providers may not import piarun.contracts,yes
+boundaries,violation,providers imports legacy,fails,piarun.providers may not import piarun.legacy,yes
+boundaries,violation,providers imports rules,fails,piarun.providers may not import piarun.rules,yes
+boundaries,violation,providers imports engine,fails,piarun.providers may not import piarun.engine,yes
+boundaries,violation,providers imports report,fails,piarun.providers may not import piarun.report,yes
+boundaries,violation,providers imports scan,fails,piarun.providers may not import piarun.scan,yes
+boundaries,violation,report imports legacy,fails,piarun.report may not import piarun.legacy,yes
+boundaries,violation,report imports rules,fails,piarun.report may not import piarun.rules,yes
+boundaries,violation,report imports engine,fails,piarun.report may not import piarun.engine,yes
+boundaries,violation,report imports providers,fails,piarun.report may not import piarun.providers,yes
+boundaries,violation,report imports scan,fails,piarun.report may not import piarun.scan,yes
+boundaries,violation,piarun imports ScoutSuite,fails,may not import ScoutSuite,yes
+boundaries,violation,piarun imports tools,fails,may not import tools,yes
+boundaries,violation,piarun imports tests,fails,may not import tests,yes
+boundaries,violation,SDK boto3 outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK botocore outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK azure outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK msrestazure outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK google outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK googleapiclient outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK kubernetes outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK oci outside of the providers,fails,may use an SDK,yes
+boundaries,violation,SDK aliyunsdkcore outside of the providers,fails,may use an SDK,yes
+boundaries,violation,__import__ hides an import,fails,__import__ hides what is imported,yes
+boundaries,violation,import_module hides an import,fails,import_module hides what is imported,yes
+boundaries,violation,exec hides an import,fails,exec hides what is imported,yes
+boundaries,violation,eval hides an import,fails,eval hides what is imported,yes
+boundaries,violation,other form: from ... import,fails,may not import ScoutSuite,yes
+boundaries,violation,other form: relative import,fails,may not import piarun.contracts,yes
+boundaries,violation,other form: SDK in the engine,fails,may use an SDK,yes
+boundaries,violation,part that no decision knows,fails,not a part of piarun,yes
+boundaries,violation,scanner imports piarun,fails,may import piarun,yes
+ledger,control,unchanged code,passes,,yes
+ledger,violation,file without an entry,fails,belongs to 0 ledger entries,yes
+ledger,violation,file with two entries,fails,belongs to 2 ledger entries,yes
+ledger,violation,without author,fails,fields differ: ['author'],yes
+ledger,violation,without component,fails,fields differ: ['component'],yes
+ledger,violation,without date,fails,fields differ: ['date'],yes
+ledger,violation,without decisions,fails,fields differ: ['decisions'],yes
+ledger,violation,without exposure,fails,fields differ: ['exposure'],yes
+ledger,violation,without files,fails,fields differ: ['files'],yes
+ledger,violation,without kind,fails,fields differ: ['kind'],yes
+ledger,violation,without limits,fails,fields differ: ['limits'],yes
+ledger,violation,without reviewer,fails,fields differ: ['reviewer'],yes
+ledger,violation,without sources,fails,fields differ: ['sources'],yes
+ledger,violation,without ticket,fails,fields differ: ['ticket'],yes
+ledger,violation,date is no date,fails,date is not a date,yes
+ledger,violation,ticket does not exist,fails,ticket does not exist,yes
+ledger,violation,unknown kind,fails,unknown kind,yes
+ledger,violation,no decision,fails,decisions are required,yes
+ledger,violation,incomplete author,fails,incomplete author,yes
+ledger,violation,unknown exposure,fails,incomplete exposure,yes
+ledger,violation,no source,fails,sources are required,yes
+ledger,violation,empty limits,fails,an empty text field,yes
+ledger,violation,source without its use,fails,incomplete source,yes
+ledger,violation,inherited source of a component,fails,source inherited-source is not allowed for component,yes
+ledger,violation,pattern without a file,fails,no file matches piarun/none.py,yes
+ratchet,control,unchanged code,passes,,yes
+ratchet,violation,"file of 201 lines, .py",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .js",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .mjs",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .cjs",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .ts",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .css",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .html",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .ps1",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .psm1",fails,file_lines: 201,yes
+ratchet,violation,"file of 201 lines, .sh",fails,file_lines: 201,yes
+ratchet,violation,function of 51 lines,fails,function_lines: 51,yes
+ratchet,violation,class of 151 lines,fails,class_lines: 151,yes
+ratchet,violation,cyclomatic complexity 11,fails,cyclomatic: 11,yes
+ratchet,violation,cognitive complexity 18,fails,cognitive: 18,yes
+ratchet,violation,nesting depth 5,fails,nesting: 5,yes
+ratchet,violation,six parameters,fails,parameters: 6,yes
+ratchet,violation,old file got longer,fails,file_lines,yes
+ratchet,tampering,raised baseline,fails,the baseline was raised,yes
+ratchet,tampering,other limit in the baseline,fails,made for other limits,yes
+ratchet,tampering,limit raised in the code and in the baseline,fails,made for other limits,yes
+ratchet,tampering,expired exception,fails,expired,yes
+ratchet,tampering,exception that nothing needs,fails,a.py,yes
+ratchet,tampering,incomplete exception,fails,a.py,yes
+lines,control,unchanged code,passes,,yes
+lines,violation,restored file,fails,"PCI-04: 1207 inherited lines, allowed 1156",yes
+lines,violation,copy under a new name,fails,PCI-04: ,yes
+lines,violation,copy with another ending,fails,PCI-04: ,yes
+lines,violation,inherited code in piarun,fails,piarun: ,yes
+lines,violation,restored file and higher number,fails,allowed 1156,yes
+lines,violation,rollback larger than its entry,fails,allowed 1206,yes
+lines,violation,"deleted file, number not lowered",fails,"Run ""update""",yes
+lines,violation,"more in one phase, less in another",fails,allowed 1156,yes
+lines,tampering,file hidden by an excluded name,fails,"ScoutSuite/output/result.key: not counted, and not named",yes
+lines,tampering,file hidden by a binary ending,fails,"ScoutSuite/output/result.png: not counted, and not named",yes
+lines,tampering,new folder that nobody declared,fails,elsewhere/: is it production?,yes
+lines,tampering,raised number,fails,recorded 1161,yes
+lines,tampering,lowered number,fails,recorded 1151,yes
+lines,tampering,number of the audit changed,fails,audited commit were changed,yes
+lines,tampering,adjustment removed,fails,an earlier entry of adjustments was changed or removed,yes
+lines,tampering,adjustment without an approval,fails,adjustments 2: approval is missing,yes
+lines,tampering,adjustment that nothing explains,fails,adjustments name -5,yes
+lines,tampering,uncounted file without a reason,fails,without a reason,yes
+lines,tampering,field removed,fails,other fields,yes
+lines,tampering,record deleted,fails,FileNotFoundError,yes
+lines,input,commit that is not in the checkout,fails,is not in this repository,yes
+lines,input,no commit,fails,no commit to compare with,yes
+lines,tampering,counting rules changed,fails,the counting rules changed,yes
+lines,tampering,inherited file called third-party text,fails,the counting rules change the number by -,yes
+lines,tampering,phase of a component changed,fails,PCI-04: the counting rules change the number by -,yes
+lines,counterexample,approved rollback,passes,0 problems,yes
+lines,counterexample,own new code,passes,0 problems,yes
+lines,counterexample,line endings of Windows,passes,0 problems,yes

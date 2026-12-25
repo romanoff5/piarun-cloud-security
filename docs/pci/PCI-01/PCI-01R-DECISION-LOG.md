@@ -65,6 +65,7 @@ Further instructions of the same day:
 | E-34 | Owner, 2026-12-25: PCI-03 is provisionally accepted. Final acceptance needs the verification, and the CI on the published commit. The engine waits for this evidence and for the reviewed plan of PCI-04 | [Verification](../PCI-03/VERIFICATION.md), [plan](../../../.scratch/pci-04/spec.md) |
 | E-35 | Owner, 2026-12-25: the audited number, the number after changes of the method and the number now are stated apart. The change for the licence text is no replaced code | [Verification](../PCI-03/VERIFICATION.md#inherited-lines) |
 | E-36 | Owner, 2026-12-25: experiments with history, shallow or broken repositories only in disposable clones; slow checks on GitHub | `AGENTS.md` |
+| E-37 | The gate for inherited lines runs in the Linux job only: same result, a quarter of the time. Proposed to the owner with the verification | [Verification](../PCI-03/VERIFICATION.md#time) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

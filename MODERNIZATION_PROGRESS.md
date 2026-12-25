@@ -7,7 +7,7 @@ Older documents may still name the former repository, its branch `master`, or co
 ## PCI-03: inherited lines only go down, acceptance of the phase (2026-12-25)
 
 - [Ticket 78](.scratch/pci-01r/issues/78-inherited-lines-go-down.md): CI fails when inherited lines come back, and asks to record a lower number. No change of the product.
-- All tickets of PCI-03 are done. [Acceptance](docs/pci/PCI-03/ACCEPTANCE.md): provisionally accepted by the owner. The [verification](docs/pci/PCI-03/VERIFICATION.md) found and repaired three defects of the new check, and corrects what was said here about its numbers.
+- All tickets of PCI-03 are done. [Acceptance](docs/pci/PCI-03/ACCEPTANCE.md): provisionally accepted by the owner. The [verification](docs/pci/PCI-03/VERIFICATION.md) found and repaired defects of the new check and corrects its numbers: 58,107 audited, 57,871 after a change of the method that replaced no code, 57,802 now. Offline CI and targeted checks passed for `4d3166047`. Final acceptance is the owner's.
 - [Plan for PCI-04](.scratch/pci-04/spec.md), tickets 89 to 101, for the owner's review. No implementation has started. Rollback: revert the commits.
 
 ## PCI-03: model, contracts of the parts, mapping to schema 1 (2026-12-25)

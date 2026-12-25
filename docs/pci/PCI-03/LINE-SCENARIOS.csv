@@ -1,0 +1,17 @@
+change,changed files,before,short way,full count,seconds of the short way,equal
+additions,3,57802,58226,58226,0.6,yes
+modifications,3,58226,58218,58218,1.7,yes
+deletions,3,58218,57949,57949,0.7,yes
+renames,4,57949,57945,57945,0.9,yes
+moves,4,57945,57918,57918,1.6,yes
+copies,2,57918,58044,58044,0.8,yes
+extensions,5,58044,58009,58009,1.1,yes
+windows line endings,3,58009,58009,58009,0.8,yes
+unix line endings,2,58009,58009,58009,0.8,yes
+merge,2,58009,58023,58023,1.4,yes
+"merge, against its second parent",1,58023,58023,58023,0.6,yes
+change of 50 files,50,58023,58023,58023,2.8,yes
+change of 125 files,125,58023,58023,58023,7.7,yes
+change of 250 files,250,58023,58024,58024,13.2,yes
+deletion of a provider,214,58024,50217,50217,1.3,yes
+all steps at once,473,57802,50217,50217,13.6,yes
