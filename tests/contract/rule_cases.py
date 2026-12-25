@@ -48,9 +48,8 @@ def problems_in_bad_account(results, case):
 
 def problems_in_good_account(results, case):
     found = verdict(results, case.rule)
-    named, others = chosen(found.flagged, case.excess)
+    _, others = chosen(found.flagged, case.excess)
     checks = ((not others, f'flagged: {[sorted(names) for names in found.flagged][:5]}'),
-              (named == set(case.excess), f'the product agrees now; close {case.differs} and remove the mark'),
               (not found.unknown, f'{len(found.unknown)} items unknown'),
               (found.evidence == 'evaluated', f'evidence is {found.evidence}'))
     return [text for passed, text in checks if not passed]

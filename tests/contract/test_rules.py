@@ -11,7 +11,7 @@ from tests.contract.rule_cases import (
 
 
 GROUPS = {name: importlib.import_module('tests.contract.cases.' + name)
-          for name in ('iam', 'network', 'edge', 's3', 'databases')}
+          for name in ('iam', 'network', 'edge', 's3', 'databases', 'trails', 'messaging')}
 ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
 
 
