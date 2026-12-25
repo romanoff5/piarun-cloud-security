@@ -12,6 +12,7 @@ from ScoutSuite.providers.aws.policy_actions import actions_for
 SCOPE_ALIASES = {
     'lambda': 'awslambda',
     'apigatewayv2': 'apigateway',
+    'kafka': 'msk',
     'events': 'eventbridge',
     'macie2': 'macie',
     'network-firewall': 'networkfirewall',

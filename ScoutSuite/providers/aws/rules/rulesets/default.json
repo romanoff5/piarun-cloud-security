@@ -2356,6 +2356,66 @@
                 "enabled": true,
                 "level": "review"
             }
+        ],
+        "kinesis-stream-not-encrypted.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "kinesis-stream-open-to-everyone.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "kinesis-stream-cross-account-access.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "msk-cluster-publicly-accessible.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "msk-cluster-unauthenticated-access.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "msk-cluster-plaintext-clients.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "msk-cluster-plaintext-between-brokers.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "msk-cluster-without-broker-logs.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "msk-cluster-cross-account-access.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "msk-cluster-policy-open-to-everyone.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
         ]
     }
 }

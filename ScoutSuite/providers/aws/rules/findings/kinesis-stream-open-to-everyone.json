@@ -1,0 +1,31 @@
+{
+    "description": "Kinesis Data Stream Open to Everyone",
+    "rationale": "The policy of the stream gives every AWS account access without limiting it to an organization, account or source.",
+    "remediation": "Name the accounts or roles that need access, or add an aws:PrincipalOrgID condition.",
+    "references": [
+        "https://docs.aws.amazon.com/streams/latest/dev/controlling-access.html"
+    ],
+    "dashboard_name": "Streams",
+    "path": "kinesis.regions.id.streams.id",
+    "conditions": [
+        "and",
+        [
+            "policy_exposure",
+            "equal",
+            "public"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "kinesis.regions.id.streams.id",
+        "fields": {
+            "policy_exposure": [
+                "public",
+                "cross_account",
+                "private",
+                "conditional",
+                "none"
+            ]
+        }
+    }
+}

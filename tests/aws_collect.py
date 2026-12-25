@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import boto3
-from botocore.exceptions import ClientError
+from botocore.exceptions import ClientError, ParamValidationError
 from botocore.validate import validate_parameters
 
 from ScoutSuite.core.run_context import RunContext
@@ -23,14 +23,24 @@ def collect(service, facade, resources, answers):
     exception, or a function of the request parameters. Nothing is sent: requests and responses are checked
     against the SDK model.
     """
+    mistakes = []  # The collectors turn an exception into a gap, which would hide an invalid request or sample.
+
+    def valid(value, shape):
+        try:
+            validate_parameters(value, shape)
+        except ParamValidationError as e:
+            mistakes.append(str(e))
+
     def call(client, operation, parameters):
         model = client.meta.service_model.operation_model(operation)
-        validate_parameters(parameters, model.input_shape)
+        valid(parameters, model.input_shape)
+        if operation not in answers:
+            mistakes.append('No answer for ' + operation)
         answer = answers[operation]
         answer = answer(parameters) if callable(answer) else answer
         if isinstance(answer, Exception):
             raise answer
-        validate_parameters(answer, model.output_shape)
+        valid(answer, model.output_shape)
         return answer
 
     def client(name, *_):
@@ -46,6 +56,7 @@ def collect(service, facade, resources, answers):
                 collected = resource(provider, REGION)
                 context.loop.run_until_complete(collected.fetch_all())
                 found[key] = dict(collected)
+        assert not mistakes, mistakes
         return {service: regional(**found)}, list(context.collection_issues)
     finally:
         context.cleanup()

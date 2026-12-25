@@ -38,6 +38,7 @@ NOT_PROBED = {
     'cloudformation:GetTemplate': 'needs a stack',
     'efs:DescribeMountTargets': 'needs a file system',
     'elbv2:DescribeListeners': 'needs a load balancer',
+    'kinesis:DescribeStreamSummary': 'needs a stream',
     'iam:GenerateCredentialReport': 'starts a new report; the preflight only reads',
     'iam:GetCredentialReport': 'returns the whole credential report',
     'iam:GetLoginProfile': 'without a user it asks about the caller',

@@ -5,6 +5,10 @@
       "Sid": "ScoutSuiteReadOnly2",
       "Effect": "Allow",
       "Action": [
+        "organizations:ListPoliciesForTarget",
+        "organizations:ListRoots",
+        "rds:DescribeDBClusterSnapshotAttributes",
+        "rds:DescribeDBClusterSnapshots",
         "rds:DescribeDBClusters",
         "rds:DescribeDBInstances",
         "rds:DescribeDBParameterGroups",

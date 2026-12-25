@@ -1,0 +1,33 @@
+{
+    "description": "MSK Cluster Accepts Unencrypted Client Traffic",
+    "rationale": "Clients can exchange data with the brokers without TLS.",
+    "remediation": "Set encryption between clients and brokers to TLS only, after moving the clients that use plaintext.",
+    "references": [
+        "https://docs.aws.amazon.com/msk/latest/developerguide/msk-encryption.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "msk.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "client_plaintext",
+            "equal",
+            "allowed"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "msk.regions.id.clusters.id",
+        "fields": {
+            "client_plaintext": [
+                "allowed",
+                "denied"
+            ]
+        },
+        "applies": {
+            "type": [
+                "PROVISIONED"
+            ]
+        }
+    }
+}

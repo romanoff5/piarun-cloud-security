@@ -1,0 +1,25 @@
+<!-- MSK cluster -->
+<script id="services.msk.regions.id.clusters.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Type: {{type}}; state: {{state}}; created: {{created}}</li>
+  <li>Kafka version: {{kafka_version}}; brokers: {{broker_count}} {{instance_type}}</li>
+  <li>Subnets:{{#each subnet_ids}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Security groups:{{#each security_group_ids}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Public access: <samp>{{public_access}}</samp> <samp>{{public_access_type}}</samp></li>
+  <li>Client authentication:{{#each authentication_methods}} <samp>{{this}}</samp>{{/each}}; without authentication: <samp>{{unauthenticated_access}}</samp></li>
+  <li>Traffic from clients: <samp>{{client_encryption}}</samp>; between brokers: encryption <samp>{{broker_encryption}}</samp></li>
+  <li>Key for data at rest: <samp>{{kms_key_id}}</samp></li>
+  <li>Broker logs: <samp>{{broker_logs}}</samp>{{#each broker_log_destinations}} {{@key}} <samp>{{log_group}}{{bucket}}{{delivery_stream}}</samp>{{/each}}</li>
+  <li>Policy: <samp>{{policy_status}}</samp>; access: <samp>{{policy_exposure}}</samp>{{#each policy_external_principals}} <samp>{{this}}</samp>{{/each}}</li>
+  {{#each tags}}<li>Tag {{@key}}: <samp>{{this}}</samp></li>{{/each}}
+</ul></div>
+{{#if policy.Statement}}<div class="list-group-item">{{> accordion_policy name='Cluster policy' document=policy policy_path=(concat 'msk.regions' region 'clusters' id 'policy')}}</div>{{/if}}
+</script>
+<script>Handlebars.registerPartial("services.msk.regions.id.clusters", $("#services\\.msk\\.regions\\.id\\.clusters\\.partial").html());</script>
+<script id="single_msk_cluster-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.msk.regions.id.clusters'}}
+</script>
+<script>var single_msk_cluster_template = Handlebars.compile($("#single_msk_cluster-template").html());</script>

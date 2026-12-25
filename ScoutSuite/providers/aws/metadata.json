@@ -53,6 +53,22 @@
           "path": "services.glue.regions"
         }
       }
+    },
+    "kinesis": {
+      "resources": {
+        "streams": {
+          "cols": 2,
+          "path": "services.kinesis.regions.id.streams"
+        }
+      }
+    },
+    "msk": {
+      "resources": {
+        "clusters": {
+          "cols": 2,
+          "path": "services.msk.regions.id.clusters"
+        }
+      }
     }
   },
   "management": {

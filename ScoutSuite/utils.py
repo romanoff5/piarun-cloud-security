@@ -35,6 +35,8 @@ formatted_service_name = {
     'opensearch': 'OpenSearch',
     'stepfunctions': 'Step Functions',
     'eventbridge': 'EventBridge',
+    'kinesis': 'Kinesis',
+    'msk': 'MSK',
     'redshift': 'RedShift',
     'route53': 'Route53',
     'secretsmanager': 'Secrets Manager',

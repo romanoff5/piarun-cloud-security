@@ -166,6 +166,11 @@
         "inspector2:ListCoverage",
         "inspector2:ListCoverageStatistics",
         "inspector2:ListMembers",
+        "kafka:GetClusterPolicy",
+        "kafka:ListClustersV2",
+        "kinesis:DescribeStreamSummary",
+        "kinesis:GetResourcePolicy",
+        "kinesis:ListStreams",
         "kms:DescribeKey",
         "kms:GetKeyPolicy",
         "kms:GetKeyRotationStatus",
@@ -193,11 +198,7 @@
         "organizations:DescribeOrganization",
         "organizations:DescribePolicy",
         "organizations:ListAccounts",
-        "organizations:ListParents",
-        "organizations:ListPoliciesForTarget",
-        "organizations:ListRoots",
-        "rds:DescribeDBClusterSnapshotAttributes",
-        "rds:DescribeDBClusterSnapshots"
+        "organizations:ListParents"
       ],
       "Resource": "*"
     },

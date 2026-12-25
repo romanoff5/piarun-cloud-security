@@ -1269,6 +1269,8 @@ function makeTitle(title) {
         'opensearch': 'OpenSearch',
         'stepfunctions': 'Step Functions',
         'eventbridge': 'EventBridge',
+        'kinesis': 'Kinesis',
+        'msk': 'MSK',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

@@ -1,0 +1,20 @@
+<!-- Kinesis data stream -->
+<script id="services.kinesis.regions.id.streams.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Configuration read: <samp>{{configuration_status}}</samp></li>
+  <li>Status: {{status}}; created: {{created}}</li>
+  <li>Capacity: {{capacity_mode}}, open shards: {{open_shards}}, consumers: {{consumers}}, retention: {{retention_hours}} hours</li>
+  <li>Encryption: <samp>{{encryption_status}}</samp> <samp>{{kms_key_id}}</samp></li>
+  <li>Policy: <samp>{{policy_status}}</samp>; access: <samp>{{policy_exposure}}</samp></li>
+  <li>Principals of other accounts:{{#each policy_external_principals}} <samp>{{this}}</samp>{{/each}}</li>
+</ul></div>
+{{#if policy.Statement}}<div class="list-group-item">{{> accordion_policy name='Stream policy' document=policy policy_path=(concat 'kinesis.regions' region 'streams' id 'policy')}}</div>{{/if}}
+</script>
+<script>Handlebars.registerPartial("services.kinesis.regions.id.streams", $("#services\\.kinesis\\.regions\\.id\\.streams\\.partial").html());</script>
+<script id="single_kinesis_stream-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.kinesis.regions.id.streams'}}
+</script>
+<script>var single_kinesis_stream_template = Handlebars.compile($("#single_kinesis_stream-template").html());</script>

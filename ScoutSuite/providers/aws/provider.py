@@ -23,6 +23,7 @@ class AWSProvider(BaseProvider):
     COLLECTION_SCOPE_ALIASES = {
         'lambda': 'awslambda',
         'apigatewayv2': 'apigateway',
+        'kafka': 'msk',
         'events': 'eventbridge',
         'macie2': 'macie',
         'network-firewall': 'networkfirewall',

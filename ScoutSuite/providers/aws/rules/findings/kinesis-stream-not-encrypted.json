@@ -1,0 +1,28 @@
+{
+    "description": "Kinesis Data Stream Not Encrypted",
+    "rationale": "Records of the stream are stored without server-side encryption.",
+    "remediation": "Turn on server-side encryption with an AWS KMS key. Producers and consumers need permission to use a customer managed key.",
+    "references": [
+        "https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html"
+    ],
+    "dashboard_name": "Streams",
+    "path": "kinesis.regions.id.streams.id",
+    "conditions": [
+        "and",
+        [
+            "encryption_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "kinesis.regions.id.streams.id",
+        "fields": {
+            "encryption_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

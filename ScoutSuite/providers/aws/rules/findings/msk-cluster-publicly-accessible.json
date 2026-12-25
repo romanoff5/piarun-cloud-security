@@ -1,0 +1,33 @@
+{
+    "description": "MSK Cluster With Public Access",
+    "rationale": "The brokers of the cluster have public IP addresses. Security groups and client authentication are then the only protection.",
+    "remediation": "Turn public access off and connect over the VPC, or limit the security groups to known addresses.",
+    "references": [
+        "https://docs.aws.amazon.com/msk/latest/developerguide/public-access.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "msk.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "public_access",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "msk.regions.id.clusters.id",
+        "fields": {
+            "public_access": [
+                "enabled",
+                "disabled"
+            ]
+        },
+        "applies": {
+            "type": [
+                "PROVISIONED"
+            ]
+        }
+    }
+}

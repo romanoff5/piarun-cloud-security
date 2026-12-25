@@ -1,0 +1,33 @@
+{
+    "description": "MSK Cluster Accepts Unauthenticated Clients",
+    "rationale": "Clients can connect without identifying themselves. Everyone who reaches the brokers can then use the cluster within its Kafka ACLs, which allow everything by default.",
+    "remediation": "Turn on IAM, SASL/SCRAM or mutual TLS authentication, move the clients, and then turn unauthenticated access off.",
+    "references": [
+        "https://docs.aws.amazon.com/msk/latest/developerguide/kafka_apis_iam.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "msk.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "unauthenticated_access",
+            "equal",
+            "allowed"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "msk.regions.id.clusters.id",
+        "fields": {
+            "unauthenticated_access": [
+                "allowed",
+                "denied"
+            ]
+        },
+        "applies": {
+            "type": [
+                "PROVISIONED"
+            ]
+        }
+    }
+}

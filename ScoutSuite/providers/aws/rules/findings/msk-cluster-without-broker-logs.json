@@ -1,0 +1,33 @@
+{
+    "description": "MSK Cluster Without Broker Logs",
+    "rationale": "The brokers deliver no logs, so connection and authorization problems cannot be investigated.",
+    "remediation": "Deliver the broker logs to CloudWatch Logs, Amazon S3 or Data Firehose.",
+    "references": [
+        "https://docs.aws.amazon.com/msk/latest/developerguide/msk-logging.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "msk.regions.id.clusters.id",
+    "conditions": [
+        "and",
+        [
+            "broker_logs",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "msk.regions.id.clusters.id",
+        "fields": {
+            "broker_logs": [
+                "disabled",
+                "enabled"
+            ]
+        },
+        "applies": {
+            "type": [
+                "PROVISIONED"
+            ]
+        }
+    }
+}
