@@ -285,7 +285,8 @@ class EC2Facade(AWSBaseFacade):
             return peering_connections
         except Exception as e:
             print_exception(f'Failed to get peering connections: {e}')
-            return []
+            AWSFacadeUtils.record_listing_failure('vpc', e, 'DescribeVpcPeeringConnections', region=region)
+            return IncompleteList()
 
     async def get_route_tables(self, region):
         try:
@@ -293,7 +294,8 @@ class EC2Facade(AWSBaseFacade):
             return route_tables
         except Exception as e:
             print_exception('Failed to get route tables: {}'.format(e))
-            return []
+            AWSFacadeUtils.record_listing_failure('vpc', e, 'DescribeRouteTables', region=region)
+            return IncompleteList()
 
     async def get_instance_metadata_defaults(self, region):
         """Read-only account-level IMDS defaults; failure must remain UNKNOWN."""

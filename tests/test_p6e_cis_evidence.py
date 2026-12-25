@@ -10,7 +10,8 @@ import pytest
 from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.utils import IncompleteList
+from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.resources.accessanalyzer.analyzers import Analyzers
 from ScoutSuite.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
@@ -19,11 +20,12 @@ from ScoutSuite.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.s3.buckets import Buckets
 from ScoutSuite.providers.aws.resources.vpc.flow_logs import FlowLogs
 from ScoutSuite.providers.aws.resources.vpc.network_acls import NetworkACLs
+from ScoutSuite.providers.aws.resources.vpc.peering_connections import PeeringConnections
 from ScoutSuite.providers.aws.resources.vpc.vpcs import RegionalVpcs
-from tests.test_p6b_danger_rules import ACCOUNT, FACADE, OTHER, REGION, ROOT, in_vpc, regional
+from tests.test_p6b_danger_rules import ACCOUNT, DEFAULT, FACADE, OTHER, REGION, ROOT, in_vpc, regional
 
 PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
-RULES = json.loads(PROFILE.read_text(encoding='utf-8'))['rules']
+RULES = {**DEFAULT, **json.loads(PROFILE.read_text(encoding='utf-8'))['rules']}
 
 
 def assess(rule, services, tmp_path):
@@ -297,6 +299,70 @@ def test_empty_inventory(service, tmp_path):
     assert assess(rules[service], {service: {'regions': {}}}, tmp_path) == ('none', [])
 
 
+# --- Peering routes ---
+
+def peering(*routes, vpc='vpc-1', accepter=True, failed=False, connections=1):
+    peer = {'VpcId': 'vpc-2', 'OwnerId': OTHER, 'CidrBlock': '10.2.0.0/16',
+            'CidrBlockSet': [{'CidrBlock': '10.2.0.0/16'}, {'CidrBlock': '10.3.0.0/24'}],
+            'Ipv6CidrBlockSet': [{'Ipv6CidrBlock': '2001:db8:2::/56'}]} if accepter else {'VpcId': 'vpc-2'}
+    ec2 = SimpleNamespace(
+        get_peering_connections=AsyncMock(return_value=[{
+            'VpcPeeringConnectionId': 'pcx-1', 'RequesterVpcInfo': {'VpcId': 'vpc-1', 'CidrBlock': '10.1.0.0/16'},
+            'AccepterVpcInfo': peer}][:connections]),
+        get_route_tables=AsyncMock(return_value=IncompleteList() if failed else [
+            {'RouteTableId': 'rtb-1', 'VpcId': vpc, 'Routes': [
+                {'DestinationCidrBlock': '10.1.0.0/16', 'GatewayId': 'local'},
+                *[{'VpcPeeringConnectionId': 'pcx-1', 'State': 'active', **route} for route in routes]]}]))
+    resources = PeeringConnections(SimpleNamespace(partition='aws', ec2=ec2), REGION)
+    asyncio.run(resources.fetch_all())
+    assert ec2.get_route_tables.await_count == connections, 'Route tables are only read when they matter'
+    return {'vpc': regional(peering_connections=dict(resources))}
+
+
+def route(cidr):
+    return {'DestinationIpv6CidrBlock' if ':' in cidr else 'DestinationCidrBlock': cidr}
+
+
+@pytest.mark.parametrize('services,expected', [
+    (peering(route('10.2.0.0/16')), 'insecure'),
+    (peering(route('10.0.0.0/8')), 'insecure'),
+    (peering(route('10.3.0.0/24')), 'insecure'),
+    (peering(route('2001:db8:2::/56')), 'insecure'),
+    (peering(route('10.2.1.0/24'), route('10.2.0.0/16')), 'insecure'),
+    (peering(route('10.1.0.0/16'), vpc='vpc-2'), 'insecure'),
+    (peering(route('10.2.1.0/24')), 'secure'),
+    (peering(), 'secure'),
+    (peering({**route('10.2.0.0/16'), 'State': 'blackhole'}), 'secure'),
+    (peering({**route('10.2.0.0/16'), 'VpcPeeringConnectionId': 'pcx-2'}), 'secure'),
+    (peering({'DestinationPrefixListId': 'pl-1'}), 'unknown'),
+    (peering(route('10.2.0.0/16'), accepter=False), 'unknown'),
+    (peering(failed=True), 'unknown'),
+    (peering(connections=0), 'none'),
+])
+def test_peering_routes(services, expected, tmp_path):
+    outcome, items = assess('vpc-routing-tables-with-peering', services, tmp_path)
+    assert (outcome, len(items)) == (expected, expected == 'insecure')
+
+
+def test_peering_routes_name_the_route_table():
+    connection, = peering(route('10.2.0.0/16'))['vpc']['regions'][REGION]['peering_connections'].values()
+    assert connection['peering_routes'] == [
+        {'route_table_id': 'rtb-1', 'vpc_id': 'vpc-1', 'destination': '10.2.0.0/16', 'scope': 'whole_vpc'}]
+
+
+@pytest.mark.parametrize('method', ['get_peering_connections', 'get_route_tables'])
+def test_failed_vpc_listing_is_recorded(method):
+    context = RunContext('aws').setup()
+    try:
+        with patch.object(AWSFacadeUtils, 'get_all_pages', AsyncMock(side_effect=RuntimeError('synthetic'))):
+            result = context.loop.run_until_complete(getattr(EC2Facade(None, ACCOUNT), method)(REGION))
+        assert isinstance(result, IncompleteList)
+        issue, = context.collection_issues
+        assert (issue['scope'], issue['region']) == ('vpc', REGION)
+    finally:
+        context.cleanup()
+
+
 def annotated(services):
     annotate_cis_evidence(services, list(services), ACCOUNT)
     return services
@@ -304,6 +370,7 @@ def annotated(services):
 
 # The rules that the default ruleset enables also go through the evidence contract in test_p6b_rule_evidence.py.
 CASES = {
+    'vpc-routing-tables-with-peering': (peering(route('10.2.0.0/16')), [peering(route('10.2.1.0/24'))], 1),
     'accessanalyzer-no-external-access-analyzer': (
         annotated(analyzers('ACCOUNT_UNUSED_ACCESS')), [annotated(analyzers('ACCOUNT'))], 1),
     'ec2-security-group-opens-cifs-to-all': (

@@ -74,8 +74,7 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
      separate S3 exposure check uses the public-policy status that AWS reports.
    - `route53-domain-transferlock-not-authorized` decides from the domain suffix only.
 2. Test the remaining 44 (the first estimate was 40). **Done 2026-12-25**; six more detection defects fixed. Limits left as is:
-   - `vpc-routing-tables-with-peering` cannot fire, because route tables are not collected. It now reports `unknown` when a
-     peering connection exists. Collecting route tables belongs to P6-E.
+   - `vpc-routing-tables-with-peering` could not fire, because route tables were not collected. Fixed in P6-E.
    - `iam-managed-policy-no-attachments` cannot fire in a scan: only attached policies are collected. Collecting all of them
      would make the other policy rules flag unattached policies.
    - The ICMP rule does not cover ICMPv6, and the CloudFront origin rule accepts TLS 1.1.

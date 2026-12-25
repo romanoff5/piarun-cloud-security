@@ -28,6 +28,13 @@ profile.
   item is now `iam.support_access.support`, and it is a warning in `default` and `detailed`. This closes quality-gate gap A-39.
 - `iam-user-with-policies` for attached policies is now unknown, not clean, if the policy list was denied.
 
+- `vpc-routing-tables-with-peering` could never report anything, because route tables were not collected. They are now read
+  (`ec2:DescribeRouteTables`, already in the policy) in Regions that have a peering connection. The rule reports a connection
+  if a route covers a complete CIDR block of the peer VPC. It is unknown if the route tables could not be read, the route
+  uses a prefix list, or the peer reports no CIDR block. Routes on the peer's side in another account are not visible.
+  Control 6.6 stays a manual review.
+- A failed list of peering connections or route tables is now recorded as a collection gap of the VPC service.
+
 ## Limits
 
 - Remote administration means TCP 22, TCP 3389 and UDP 3389. Port ranges, all-protocol rules and address blocks that add up to

@@ -36,8 +36,8 @@ CASES = {**danger.CASES, **warning.CASES, **cis.CASES}
 # Not flagged by the rule, but because a value could not be read: (rule, position among its secure cases).
 UNREADABLE = {('iam-user-with-multiple-access-keys', 3), ('iam-user-with-password-and-key', 2),
               ('rds-instance-single-az', 1), ('vpc-subnet-with-bad-acls', 1)}
-# Tested below: one spans services, the other depends on data that is not collected.
-SEPARATE = {'m10s-org-cloudtrail-config-gap', 'vpc-routing-tables-with-peering'}
+# Tested below, because it spans services.
+SEPARATE = {'m10s-org-cloudtrail-config-gap'}
 
 
 def denied(operation='Operation'):
