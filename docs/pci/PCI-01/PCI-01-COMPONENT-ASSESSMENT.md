@@ -19,7 +19,7 @@ The [inventory](PCI-01-PROVENANCE-INVENTORY.csv) has both for every file, in `di
 | C02 | Orchestration, run context | 289 of 1,278 | REFACTOR | REPLACE; `run_context.py` RETAIN | PCI-08 | One function of 443 lines with AWS stages and 50 parameters in six places. Replacement gives named stages with one error rule |
 | C03 | Provider base, helpers | 1,317 of 1,582 | REFACTOR | REPLACE | PCI-05 | D-01, D-04, D-06; 61 local modules depend on its helpers. Replacement frees most local AWS code |
 | C04 | Authentication | 379 of 382 | RETAIN | REPLACE | PCI-05 | Small and stable. Sensitive: needs tests for every credential source first |
-| C05 | AWS facades and resources | 5,064 of 20,158 | RETAIN | REPLACE the inherited 25%, RETAIN the rest | PCI-05 | Best tested area. Local modules mostly need a new base class, not a rewrite |
+| C05 | AWS facades and resources | 5,085 of 20,307 | RETAIN | REPLACE the inherited 25%, RETAIN the rest | PCI-05 | Best tested area. Local modules mostly need a new base class, not a rewrite |
 | C06 | AWS preprocessing | 805 of 913 | REFACTOR | REPLACE | PCI-05 | One class joins many services in fixed order. Replace with one enrichment step for each topic |
 | C07 | Azure and GCP adapters | 6,082 of 6,143 | DEFER | REPLACE | PCI-09A, PCI-09B | Old SDKs, only 4 test files for Azure and 3 for GCP, no recorded collection gaps |
 | C08 | Kubernetes, Alibaba, Oracle, DigitalOcean | 3,416 of 3,417 | INVESTIGATE | Decided for each provider after evaluation; nothing is removed without explicit approval | PCI-10A to PCI-10D | No test imports them. Real use is unknown |

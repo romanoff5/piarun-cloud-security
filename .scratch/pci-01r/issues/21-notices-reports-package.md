@@ -1,6 +1,6 @@
 # 21 — Notices in reports and in the package
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: Distribution, Part A. Size: S. Blocked by: nothing.
 Approval: A-08. See the [decision log](../../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

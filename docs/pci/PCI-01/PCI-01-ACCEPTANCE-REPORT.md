@@ -1,6 +1,6 @@
 # PCI-01 Acceptance report
 
-Revision 2, 2026-12-25. **PCI-01: PASS. PCI-01R: PASS**, waiting for the owner's approval of the roadmap.
+Revision 2, 2026-12-25. **PCI-01: PASS. PCI-01R: PASS**, approved by the owner on the same day.
 Specifications: [PCI-01](../../../.scratch/pci-01/spec.md), [PCI-01R](../../../.scratch/pci-01r/spec.md), [charter](../../../.scratch/pci-programme/spec.md).
 PASS means that the analysis and planning are complete. It does not mean that the product is independent; today it is not.
 
@@ -11,7 +11,7 @@ PASS means that the analysis and planning are complete. It does not mean that th
 | Precise baseline | PASS | Commit, tree, branch, remote and drift in the [analysis](PCI-01-PROVENANCE-ANALYSIS.md#baseline). During the work `main` moved to `c29b68dff`, which only adds the charter |
 | Defensible upstream reference | PASS | Direct ancestor `7909f2fc6`, head of upstream `master` when checked |
 | Inventory of material components | PASS | 2,262 of 2,262 tracked files in the [inventory](PCI-01-PROVENANCE-INVENTORY.csv), 20 components |
-| Classifications with evidence | PASS | Rule, measured shares and confidence for each file; 10 files with low or unknown confidence are marked |
+| Classifications with evidence | PASS | Rule, measured shares and confidence for each file; 9 files with low confidence are marked |
 | Reproducible metrics | PASS since revision 2 | [Commands](PCI-01R-RECONCILIATION.md). In revision 1 the counts of rules, imports and tests came from uncommitted scripts, so PASS was only partly right |
 | Architecture and data flows | PASS | [Architecture](PCI-01-CURRENT-ARCHITECTURE.md), traced with synthetic data |
 | Dependency map | PASS | [Map](PCI-01-DEPENDENCY-MAP.md) |
@@ -20,7 +20,7 @@ PASS means that the analysis and planning are complete. It does not mean that th
 | Regression assessment | PASS | [Readiness](PCI-01-REGRESSION-READINESS.md) |
 | Licence inventory | PASS | [Assessment](PCI-01-LICENCE-ASSESSMENT.md). Eleven questions stay open and are named; the specification asks for the inventory, not for answers |
 | Target architecture | PASS | [Architecture and alternatives](PCI-01-TARGET-ARCHITECTURE.md) |
-| Dependency-aware roadmap | PASS | [PCI-02 to PCI-12](PCI-01-ROADMAP.md); waits for the owner's review |
+| Dependency-aware roadmap | PASS | [PCI-02 to PCI-12](PCI-01-ROADMAP.md) |
 | Behaviour and concurrent work preserved | PASS | No change in `ScoutSuite/`, `tests/`, CI, rules or packaging. Both synchronizations were fast-forwards without conflicts |
 | Mandatory gates unchanged | PASS | No gate was edited. Full CI passed on the PCI-01 commit |
 | Public confidentiality | PASS | Synthetic identifiers only; one item is described in general terms (D-09) |
@@ -30,7 +30,7 @@ PASS means that the analysis and planning are complete. It does not mean that th
 | Criterion | Result | Evidence |
 |---|---|---|
 | Charter is part of audit, architecture, strategy, licensing and roadmap | PASS | Links and reconciled texts in each document |
-| Path to replacement for all inherited components | PASS | 1,496 files with 59,871 upstream lines assigned to phases |
+| Path to replacement for all inherited components | PASS | 1,496 files with 59,892 upstream lines assigned to phases |
 | Later specifications refer to the charter | PASS | Rule in the [tracker](../../agents/issue-tracker.md) and in the roadmap; the [PCI-02 proposal](../../../.scratch/pci-02/spec.md) and all 61 tickets link it |
 | Technical independence and licensing autonomy as separate questions | PASS | PCI-12 |
 | Final acceptance of the programme | NOT APPLICABLE | Belongs to PCI-12 |
@@ -51,7 +51,7 @@ The thirteen requirements and where each is met: [specification](../../../.scrat
 | Check | Result |
 |---|---|
 | Offline CI and advisories on the audited commit and on the PCI-01 commit | Passed. Some gates run only in some jobs: [table](PCI-01R-RECONCILIATION.md#ci-evidence) |
-| CI on the PCI-01R commit | Runs after the push; not part of this report |
+| CI on the PCI-01R commit `4631c84d2` | Passed: [run 51803258682](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51803258682) |
 | 137 targeted offline tests on the laptop, PCI-01 | 136 passed, 1 failed: `test_provider_import_and_structural_contract[gcp]`, because the local Python has no `pkg_resources`. It passes in CI |
 | Tests that read documents, tools or product names, PCI-01R | 100 passed. The two long-name JSON limit cases that Windows refuses were not in this selection |
 | `test_characterization.py` on the laptop | Not run, same reason as above; part of the passed CI |
@@ -73,8 +73,8 @@ After the second pass the checks of the first were repeated without a finding.
 ## Limits
 
 - The full suite was not run on the laptop, by the owner's rule.
-- `docker/.env` and one source file named `secrets.py` are excluded by `AGENTS.md`. Early tool runs and a text search over `docker/` had read them; nothing was recorded
-  beyond line counts. The tools now [leave them out](PCI-01R-RECONCILIATION.md#excluded-paths) before Git compares anything.
+- `docker/.env` is excluded by `AGENTS.md`. Early tool runs and a text search over `docker/` had read it and one file named `secrets.py`; nothing was recorded beyond line
+  counts. The tools now [leave excluded paths out](PCI-01R-RECONCILIATION.md#excluded-paths) before Git compares anything. The second file is source code and has a narrow exception.
 - Performance: one computer, synthetic AWS data, seven services. The viewer in the browser was not measured.
 - Laws were read in the original. The conclusions are engineering reading, not legal advice.
 - Effort, risk and priority are judgements.
@@ -87,4 +87,4 @@ After the second pass the checks of the first were repeated without a finding.
 
 ## Blockers
 
-None. The next phases wait for the [approvals](PCI-01R-DECISION-LOG.md#approvals-needed).
+None.

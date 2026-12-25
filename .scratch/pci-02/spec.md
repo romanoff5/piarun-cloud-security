@@ -1,6 +1,6 @@
-# PCI-02 — Regression safety net (proposed)
+# PCI-02 — Regression safety net
 
-Date: 2026-12-25. **Status: proposed. Not approved, not started.**
+Date: 2026-12-25. **Status: approved on 2026-12-25** with [conditions](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-02](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-02-regression-safety-net---effort-l).
 
 ## Problem
@@ -106,4 +106,4 @@ Every ticket only adds tests, tools and documents. Revert its commits.
 
 ## Needed from the owner
 
-Approvals A-01 and A-02 in the [decision log](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
+Nothing before the end of the phase. Then: review of the results before PCI-03.

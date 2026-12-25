@@ -449,8 +449,8 @@
    "rules_inherited": 0
   },
   "secretsmanager": {
-   "code_lines": 108,
-   "code_upstream": 23,
+   "code_lines": 257,
+   "code_upstream": 44,
    "rule_upstream": 0,
    "rules": 4,
    "rules_inherited": 0
@@ -556,8 +556,8 @@
   },
   "C05": {
    "files": 301,
-   "lines": 20158,
-   "upstream_lines": 5064
+   "lines": 20307,
+   "upstream_lines": 5085
   },
   "C06": {
    "files": 1,
@@ -667,14 +667,14 @@
    "upstream_lines": 379
   },
   "C05 INVESTIGATE": {
-   "files": 8,
+   "files": 7,
    "lines": 83,
    "upstream_lines": 20
   },
   "C05 REPLACE": {
-   "files": 158,
-   "lines": 7965,
-   "upstream_lines": 4793
+   "files": 159,
+   "lines": 8114,
+   "upstream_lines": 4814
   },
   "C05 RETAIN": {
    "files": 135,
@@ -824,14 +824,14 @@
    "upstream_lines": 0
   },
   "PCI-05 INVESTIGATE": {
-   "files": 8,
+   "files": 7,
    "lines": 83,
    "upstream_lines": 20
   },
   "PCI-05 REPLACE": {
-   "files": 177,
-   "lines": 10543,
-   "upstream_lines": 6995
+   "files": 178,
+   "lines": 10692,
+   "upstream_lines": 7016
   },
   "PCI-05 RETAIN": {
    "files": 142,
@@ -922,28 +922,28 @@
  "denominators": {
   "all_tracked_files": {
    "files": 2262,
-   "lines": 193763,
-   "upstream_lines": 112482
+   "lines": 193912,
+   "upstream_lines": 112503
   },
   "production": {
    "files": 1827,
-   "lines": 145823,
-   "upstream_lines": 109652
+   "lines": 145972,
+   "upstream_lines": 109673
   },
   "production_without_third_party_and_generated": {
    "files": 1825,
-   "lines": 94257,
-   "upstream_lines": 58086
+   "lines": 94406,
+   "upstream_lines": 58107
   },
   "to_replace_or_resolve": {
    "files": 1496,
-   "lines": 68880,
-   "upstream_lines": 59871
+   "lines": 69029,
+   "upstream_lines": 59892
   },
   "to_replace_or_resolve_production": {
    "files": 1383,
-   "lines": 65794,
-   "upstream_lines": 57496
+   "lines": 65943,
+   "upstream_lines": 57517
   },
   "to_replace_or_resolve_tests_docs_tools": {
    "files": 113,
@@ -1046,11 +1046,11 @@
    "ScoutSuite/providers/aws/resources/wafv2/__init__.py",
    "ScoutSuite/report_tools.py"
   ],
-  "modules": 660,
+  "modules": 661,
   "modules_most_used": [
    [
     "ScoutSuite/providers/utils.py",
-    201
+    202
    ],
    [
     "ScoutSuite/core/console.py",
@@ -1058,11 +1058,11 @@
    ],
    [
     "ScoutSuite/providers/aws/resources/base.py",
-    97
+    98
    ],
    [
     "ScoutSuite/providers/aws/facade/base.py",
-    91
+    92
    ],
    [
     "ScoutSuite/core/run_context.py",
@@ -1074,7 +1074,7 @@
    ]
   ],
   "pairs_only_in_functions": 28,
-  "top_level_pairs": 1646
+  "top_level_pairs": 1652
  },
  "production_by_provider": {
   "core": {
@@ -1089,8 +1089,8 @@
   },
   "provider aws": {
    "files": 676,
-   "lines": 41774,
-   "upstream_lines": 15582
+   "lines": 41923,
+   "upstream_lines": 15603
   },
   "provider azure": {
    "files": 193,
@@ -1211,9 +1211,9 @@
      "upstream_lines": 34292
     },
     "P2": {
-     "files": 262,
-     "loc": 30314,
-     "upstream_lines": 22882
+     "files": 263,
+     "loc": 30463,
+     "upstream_lines": 22903
     },
     "P3": {
      "files": 12,
@@ -1231,7 +1231,7 @@
      "upstream_lines": 51566
     },
     "P7": {
-     "files": 9,
+     "files": 8,
      "loc": 122,
      "upstream_lines": 36
     }
@@ -1265,10 +1265,9 @@
    }
   },
   "confidence": {
-   "high": 2127,
+   "high": 2128,
    "low": 9,
-   "medium": 125,
-   "unknown": 1
+   "medium": 125
   },
   "files": 2262,
   "files_without_third_party_and_generated": 2236,
@@ -1309,9 +1308,9 @@
      "upstream_lines": 2923
     },
     "P2": {
-     "files": 177,
-     "loc": 17033,
-     "upstream_lines": 11844
+     "files": 178,
+     "loc": 17182,
+     "upstream_lines": 11865
     },
     "P3": {
      "files": 9,
@@ -1324,7 +1323,7 @@
      "upstream_lines": 565
     },
     "P7": {
-     "files": 9,
+     "files": 8,
      "loc": 122,
      "upstream_lines": 36
     }
@@ -1543,9 +1542,9 @@
      "upstream_lines": 9731
     },
     "P2": {
-     "files": 93,
-     "loc": 11304,
-     "upstream_lines": 7440
+     "files": 94,
+     "loc": 11453,
+     "upstream_lines": 7461
     },
     "P3": {
      "files": 7,
@@ -1558,7 +1557,7 @@
      "upstream_lines": 256
     },
     "P7": {
-     "files": 8,
+     "files": 7,
      "loc": 83,
      "upstream_lines": 20
     }
@@ -1734,9 +1733,9 @@
      "upstream_lines": 6040
     },
     "P2": {
-     "files": 42,
-     "loc": 2089,
-     "upstream_lines": 1371
+     "files": 43,
+     "loc": 2238,
+     "upstream_lines": 1392
     },
     "P3": {
      "files": 1,
@@ -1749,7 +1748,7 @@
      "upstream_lines": 166
     },
     "P7": {
-     "files": 8,
+     "files": 7,
      "loc": 83,
      "upstream_lines": 20
     }
@@ -1852,20 +1851,20 @@
    },
    "production": {
     "modified": {
-     "functions": 184,
-     "lines": 3904
+     "functions": 186,
+     "lines": 3949
     },
     "new": {
-     "functions": 885,
-     "lines": 18966
+     "functions": 891,
+     "lines": 19050
     },
     "rewritten": {
      "functions": 38,
      "lines": 1054
     },
     "unchanged": {
-     "functions": 1157,
-     "lines": 12031
+     "functions": 1158,
+     "lines": 12034
     }
    },
    "tests": {
@@ -1900,8 +1899,8 @@
    },
    "PCI-05": {
     "files": 185,
-    "loc": 10626,
-    "upstream_lines": 7015
+    "loc": 10775,
+    "upstream_lines": 7036
    },
    "PCI-06": {
     "files": 167,

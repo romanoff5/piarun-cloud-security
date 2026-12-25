@@ -1,6 +1,6 @@
 # PCI-01R — Independent roadmap review and reconciliation
 
-Date: 2026-12-25. Status: done; the results wait for the owner's approval.
+Date: 2026-12-25. Status: done; approved by the owner on 2026-12-25 with [conditions](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../pci-programme/spec.md). It is authoritative where this document differs.
 
 ## Objective
@@ -32,7 +32,8 @@ Decisions, approvals and open questions: [decision log](../../docs/pci/PCI-01/PC
 
 They apply to each ticket below and are not repeated there.
 
-- The phase has been approved, and approvals named in the ticket were given. `needs-triage` means: proposed, not started.
+- The phase has been approved, and approvals named in the ticket were given. `ready-for-agent` means: approved and not blocked. `needs-triage` means: not
+  approved yet, or approved and still blocked by another ticket.
 - `AGENTS.md` and the [rules for every phase](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#rules-for-every-phase) apply: offline, synthetic data, no weaker gate, notices stay.
 - New independent code and tests meet the [independence standard](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#independence-standard) and have a ledger entry.
 - Existing tests stay and pass. A changed expectation is named in the commit.
@@ -61,6 +62,7 @@ results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluation
 | 59 | PCI-10B | [Alibaba Cloud: evaluation](issues/59-aliyun-evaluation.md) |
 | 60 | PCI-10C | [Oracle Cloud: evaluation](issues/60-oci-evaluation.md) |
 | 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
+| 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 
 ## Review
 

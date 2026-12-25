@@ -42,7 +42,7 @@ separate requirement files and locks exist for AWS only.
 
 ## Coupling
 
-660 modules read, with 1,646 distinct imports of each other and 28 more that exist only inside functions ([counting](PCI-01R-RECONCILIATION.md#imports)).
+661 modules read, with 1,652 distinct imports of each other and 28 more that exist only inside functions ([counting](PCI-01R-RECONCILIATION.md#imports)).
 
 | Finding | Evidence | Effect |
 |---|---|---|

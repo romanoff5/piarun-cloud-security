@@ -1,6 +1,7 @@
 # PCI roadmap to an independent implementation
 
-Revision 2, 2026-12-25 ([PCI-01R](../../../.scratch/pci-01r/spec.md)). Status: **waits for the owner's approval.** No phase starts before it.
+Revision 2, 2026-12-25 ([PCI-01R](../../../.scratch/pci-01r/spec.md)). Status: **approved by the owner on 2026-12-25**, with
+[conditions](PCI-01R-DECISION-LOG.md#approvals-needed). PCI-02 and PCI-02A may run; PCI-03 waits for the owner's review of their results.
 
 The [programme charter](../../../.scratch/pci-programme/spec.md) sets the direction. The owner supports the incremental strategy and a separate
 `piarun` package in this repository. Every PCI specification, ticket, architecture decision and acceptance report links the charter and names the
@@ -42,7 +43,7 @@ of the owner.**
 ## Size
 
 Files that contain upstream-derived content or have uncertain origin, from the [metrics](PCI-01-METRICS.json). These are lines in *all* scopes that must
-be replaced or resolved; the 58,086 lines in the [analysis](PCI-01-PROVENANCE-ANALYSIS.md#result) are production only.
+be replaced or resolved; the 58,107 lines in the [analysis](PCI-01-PROVENANCE-ANALYSIS.md#result) are production only.
 
 | Phase | Files | Upstream lines | Share | Effort | Risk |
 |---|---:|---:|---:|---|---|
@@ -50,11 +51,11 @@ be replaced or resolved; the 58,086 lines in the [analysis](PCI-01-PROVENANCE-AN
 | PCI-02A stabilisation | - | - | - | M | Medium |
 | PCI-03 contracts and governance | - | - | - | M | Low |
 | PCI-04 engine | 10 | 1,210 | 2.0% | L | High |
-| PCI-05 provider runtime, AWS adapter | 185 | 7,015 | 11.7% | XL | High |
+| PCI-05 provider runtime, AWS adapter | 185 | 7,036 | 11.7% | XL | High |
 | PCI-06 AWS rules | 167 | 9,355 | 15.6% | XL | Medium |
 | PCI-07 reporting | 127 | 6,056 | 10.1% | XL | Medium |
 | PCI-08 application, packaging | 31 | 1,100 | 1.8% | L | Medium |
-| **Up to the AWS gate** | **603** | **26,659** | **44.5%** | | |
+| **Up to the AWS gate** | **603** | **26,680** | **44.5%** | | |
 | PCI-09A Azure | 228 | 8,650 | 14.4% | XL | High |
 | PCI-09B Google Cloud | 247 | 9,136 | 15.3% | XL | High |
 | PCI-10A Kubernetes | 223 | 10,575 | 17.7% | L | Medium |
@@ -63,7 +64,7 @@ be replaced or resolved; the 58,086 lines in the [analysis](PCI-01-PROVENANCE-AN
 | PCI-10D DigitalOcean | 71 | 1,770 | 3.0% | M | Medium |
 | PCI-11 retirement, last documents | 2 | 46 | 0.1% | M | Medium |
 | PCI-12 final gate | - | - | - | M | Low |
-| **Total** | **1,496** | **59,871** | **100%** | | |
+| **Total** | **1,496** | **59,892** | **100%** | | |
 
 The 83 files of PCI-02 are assigned to the phase that writes the contract tests. Each file is removed later, together with the component it tests and after the proof of
 equal coverage; those of AWS and shared code before the AWS gate.
@@ -201,8 +202,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 ### PCI-08 Application and packaging - effort L
 
 - **Objective:** replace C01, C02 and C19.
-- **Scope:** stages, command line, own names for package and commands, containers, install scripts, and **two distributions**: `piarun` with AWS, and a
-  compatibility distribution that keeps the inherited adapters of the other providers working.
+- **Scope:** stages, command line, own names for package and commands, containers, install scripts, and **two distribution profiles of one codebase**: `piarun` with
+  AWS, and a multi-provider profile that adds the inherited adapters of the other providers. Both are built from the same commit, version, engine, viewer and tests.
 - **Exclusions:** hosted service; removal of a provider or of the `scout` commands. **Prerequisites:** PCI-05, PCI-06, PCI-07.
 - **Tests:** flags, exit codes, cancellation, installation, rollback, both distributions together and alone.
 - **Acceptance:** an AWS scan runs with only `piarun` installed; Azure and Google Cloud scans still work with the compatibility distribution.
@@ -269,7 +270,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-After approval: **PCI-02 ticket 01 (minimum governance), then PCI-02 and PCI-02A side by side.** Neither needs a legal answer.
+**PCI-02 ticket 01 (minimum governance), then PCI-02 and PCI-02A side by side.** After both, the results go to the owner. PCI-03 does not start before that.
 
 ## Relation to the improvement plan
 

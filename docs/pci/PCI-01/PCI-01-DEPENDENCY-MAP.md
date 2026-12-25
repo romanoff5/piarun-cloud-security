@@ -6,7 +6,7 @@ Revision 2, 2026-12-25, under the [programme charter](../../../.scratch/pci-prog
 
 | Kind | Present? | Where | End state |
 |---|---|---|---|
-| Inherited source | Yes, 58,086 production lines | [Inventory](PCI-01-PROVENANCE-INVENTORY.csv), mainly P1-P3 | Replaced, phases PCI-04 to PCI-10D |
+| Inherited source | Yes, 58,107 production lines | [Inventory](PCI-01-PROVENANCE-INVENTORY.csv), mainly P1-P3 | Replaced, phases PCI-04 to PCI-10D |
 | Runtime: does the program call or download upstream? | No | - | - |
 | Build: does packaging use upstream? | No | - | - |
 | Tests | 1,611 inherited lines; 152 test files import `ScoutSuite` modules and 89 patch objects | `tests/` | Contract tests first (PCI-02); old tests go after proof of equal coverage |
@@ -18,10 +18,10 @@ Revision 2, 2026-12-25, under the [programme charter](../../../.scratch/pci-prog
 
 | Module | Used by | Why it matters |
 |---|---:|---|
-| `providers/utils.py` | 201 modules | Name hashing, throttling and thread helpers. 61 local modules need it |
+| `providers/utils.py` | 202 modules | Name hashing, throttling and thread helpers. 61 local modules need it |
 | `core/console.py` | 108 | Logging and error list |
-| `aws/resources/base.py` | 97 | Base class of AWS resources |
-| `aws/facade/base.py` | 91 | Creates every AWS facade |
+| `aws/resources/base.py` | 98 | Base class of AWS resources |
+| `aws/facade/base.py` | 92 | Creates every AWS facade |
 | `core/run_context.py` (local) | 71 | Limits, errors, collection gaps |
 
 **Consequence:** a small independent runtime (helpers, facade base, resource base, region handling) must come first. It lets most local AWS code

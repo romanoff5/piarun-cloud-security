@@ -5,6 +5,7 @@
 - Context & Search: Use targeted `rg` searches and read specific line ranges (`offset`/`limit`) instead of reading whole files. Batch independent reads in parallel.
 - Terminal Caps: Pipe noisy shell/test outputs through `head`/`tail` or filter flags; never dump raw logs into context. Stop and ask after 2 failed fix attempts.
 - Exclusions: Never read or scan `.env*`, `*.pem`, `*.key`, `id_rsa*`, `secrets.*`, `*.pcap*`, `*.har`, `*.log`, `*.sqlite*`, `*.db`, `wordlists/`, `node_modules/`, `.git/`, `dist/`, or `build/` unless explicitly instructed.
+- Exception to the exclusions (owner, 2026-12-25): PCI provenance tools may read a Git-tracked source file named `secrets.py`, if its full path is listed in `READABLE_SOURCE` of `tools/pci_provenance.py` after a check that it is source code. Today that is `ScoutSuite/providers/aws/resources/secretsmanager/secrets.py` only. Actual secrets, credentials, environment files, private configuration and customer data stay excluded without exception.
 - Security Exception: For security audits, vulnerabilities, exploits, network configs, or risky code changes, briefly explain the threat vector, impact, and remediation without being asked.
 
 # Repository development rules

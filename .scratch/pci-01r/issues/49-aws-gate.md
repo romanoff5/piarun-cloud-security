@@ -15,6 +15,7 @@ A decision, with evidence, whether the delivered AWS artefacts contain inherited
 - A list of every file, also inside archives, each with its ledger entry or third-party notice.
 - Comparison with the upstream reference as support; review of every hit and of a sample without hits.
 - Licenses, advisories and notices.
+- Boundaries of dependencies: declared, resolved and imported packages; no import, entry point, plugin or data file leads from `piarun` to an inherited or other-provider part.
 
 ## Tests
 

@@ -30,27 +30,43 @@ a line that was removed and later added again unchanged now counts as upstream.
 
 No function counts changed. The conclusion of PCI-01 did not change.
 
+### Revision 3
+
+On 2026-12-25 the owner allowed the tools to read one source file whose name looks like a secret, `resources/secretsmanager/secrets.py`. It had been counted without lines.
+
+| Figure | Revision 2 | Revision 3 |
+|---|---:|---:|
+| That file | P7, 0 lines, unknown | P2, 149 lines, 21 from upstream, high |
+| Production without third-party data | 94,257 lines, 58,086 from upstream | 94,406 lines, 58,107 from upstream |
+| To replace or resolve | 1,496 files, 59,871 upstream lines | 1,496 files, 59,892 upstream lines |
+| PCI-05 | 7,015 upstream lines | 7,036 upstream lines |
+| Up to the AWS gate | 26,659 | 26,680 |
+| Modules read, imports | 660, 1,646 | 661, 1,652 |
+| Confidence unknown | 1 file | None |
+
+Nothing else changed. **The documents and the metrics file use revision 3**; the shares, rounded to whole percent, are the same as before.
+
 ## Denominators
 
 Different figures in the documents are right for different questions:
 
 | Figure | Counts | Use |
 |---|---|---|
-| 193,763 lines in 2,262 files | All tracked files | Completeness |
-| 145,823 lines in 1,827 files | Production, `ScoutSuite/` and `scout.py` | - |
-| 94,257 lines in 1,825 files | Production without third-party data and generated files | **Denominator of "62% inherited"** |
-| 58,086 upstream lines | Lines from upstream in those 1,825 files, in every category | **Numerator of "62% inherited"** |
-| 57,496 upstream lines in 1,383 files | Only production files that must be replaced or resolved (P1, P2, P3, P7) | Production part of the roadmap |
-| 590 upstream lines | Upstream lines inside local production files (P4) | Explains 58,086 - 57,496. Checked in the review of local code |
+| 193,912 lines in 2,262 files | All tracked files | Completeness |
+| 145,972 lines in 1,827 files | Production, `ScoutSuite/` and `scout.py` | - |
+| 94,406 lines in 1,825 files | Production without third-party data and generated files | **Denominator of "62% inherited"** |
+| 58,107 upstream lines | Lines from upstream in those 1,825 files, in every category | **Numerator of "62% inherited"** |
+| 57,517 upstream lines in 1,383 files | Only production files that must be replaced or resolved (P1, P2, P3, P7) | Production part of the roadmap |
+| 590 upstream lines | Upstream lines inside local production files (P4) | Explains 58,107 - 57,517. Checked in the review of local code |
 | 2,375 upstream lines in 113 files | Tests, tools, packaging, documents that must be replaced | Rest of the roadmap |
-| **59,871 upstream lines in 1,496 files** | 57,496 + 2,375 | **Size table of the roadmap** |
+| **59,892 upstream lines in 1,496 files** | 57,517 + 2,375 | **Size table of the roadmap** |
 | 56,024 lines | Upstream lines by last author, over the whole history, without copy detection and local files. From `tools/pci_provenance.py --authors`, not in the metrics file | Number of possible right holders only |
 | 56,110 lines | Second method for production, sequence matching, revision 1 | Cross-check: 3% below |
 
-Revision 1 also said that 145,745 lines were production. That was wrong: it is the sum of 94,257 and 51,566, which is 145,823.
+Revision 1 also said that 145,745 lines were production. That was wrong: it is the sum of 94,257 and 51,566, which is 145,823 (145,972 in revision 3).
 
-"58% of inherited lines belong to other providers" used the first numerator. In revision 2: 33,166 of 58,086 are 57% of the inherited production lines, and 55% of the
-59,871 lines of the roadmap. Both are now named with their denominator.
+"58% of inherited lines belong to other providers" used the first numerator. Now: 33,166 of 58,107 are 57% of the inherited production lines, and 55% of the
+59,892 lines of the roadmap. Both are now named with their denominator.
 
 ### Rules
 
@@ -82,8 +98,8 @@ Revision 1 also said that 145,745 lines were production. That was wrong: it is t
 
 ### Imports
 
-Revision 1 used an uncommitted script with a looser definition: 661 modules, 1,641 imports, 36 inside functions. The committed tool counts distinct pairs of modules without the
-one excluded file: 660 modules, 1,646 pairs at module level, 28 more only inside functions. Use counts of single modules are lower by one for the same reason. The figures for local
+Revision 1 used an uncommitted script with a looser definition: 661 modules, 1,641 imports, 36 inside functions. The committed tool counts distinct pairs of modules:
+661 modules, 1,652 pairs at module level, 28 more only inside functions. The figures for local
 code did not change: 139 modules, 89 with inherited imports, 50 without.
 
 ## Contradictions found and settled
@@ -133,7 +149,10 @@ and no warnings. [Advisories](https://github.com/romanoff5/piarun-cloud-security
 ## Excluded paths
 
 - Excluded: names such as `.env*`, `*.key`, `secrets.*`, and folders such as `build`. Two tracked files match: `docker/.env` and
-  `ScoutSuite/providers/aws/resources/secretsmanager/secrets.py`. The second is ordinary source code with an unlucky name.
+  `ScoutSuite/providers/aws/resources/secretsmanager/secrets.py`.
+- **Exception, approved by the owner (A-09):** the second file is source code. It was checked and is named with its full path in `READABLE_SOURCE` of `tools/pci_provenance.py`.
+  The exception covers no pattern and no other file. A new file of that name stays excluded until a person has checked and listed it. Actual secrets, credentials, environment
+  files, private configuration and customer data are never read.
 - Before revision 2 the rule was broken: early tool runs and one text search over `docker/` read them. Nothing except line counts was kept.
-- Now the tools leave them out before Git compares anything, and refuse to read them. They appear in the inventory without lines; the changed one is P7 with unknown confidence.
+- Now the tools leave them out before Git compares anything, and refuse to read them. `docker/.env` appears in the inventory without lines.
 - **Rule for every later tool:** use `unread()` from `tools/pci_provenance.py`, and never run a search that cannot be limited in this way.

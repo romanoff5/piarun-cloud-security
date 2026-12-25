@@ -1,6 +1,6 @@
 # PCI-01 Executive summary
 
-Revision 2, 2026-12-25, after the [reconciliation PCI-01R](PCI-01R-RECONCILIATION.md).
+Revision 3, 2026-12-25, after the [reconciliation PCI-01R](PCI-01R-RECONCILIATION.md).
 
 Audit of Piarun Cloud Security at `f8b62485e` against Scout Suite `7909f2fc6` (5.14.0), its direct ancestor. The analysis is complete
 ([criteria](PCI-01-ACCEPTANCE-REPORT.md)). No scanner code was changed. The [programme charter](../../../.scratch/pci-programme/spec.md) sets the direction: complete
@@ -11,8 +11,8 @@ these belong to providers other than AWS.
 
 ## Answers
 
-**How much inherited implementation remains?** 58,086 of 94,257 production lines (62%), without third-party data. In Python functions, 12,031 lines are unchanged, 3,904
-modified, 1,054 rewritten and 18,966 new. Tests: 5%. Every main step of a scan except the run context and the evidence policies passes through inherited code.
+**How much inherited implementation remains?** 58,107 of 94,406 production lines (62%), without third-party data. In Python functions, 12,034 lines are unchanged, 3,949
+modified, 1,054 rewritten and 19,050 new. Tests: 5%. Every main step of a scan except the run context and the evidence policies passes through inherited code.
 [Details](PCI-01-PROVENANCE-ANALYSIS.md#result)
 
 **Which parts are significant?**
@@ -55,6 +55,6 @@ A new `piarun` package grows beside the old one, never imports it, and takes ove
 
 [Roadmap](PCI-01-ROADMAP.md), [risks](PCI-01-RISK-REGISTER.md), [decisions and open questions](PCI-01R-DECISION-LOG.md).
 
-## Needed from the owner
+## Approval
 
-The [list of approvals](PCI-01R-DECISION-LOG.md#approvals-needed). First: approval of the roadmap, then of PCI-02 and PCI-02A.
+The owner approved the roadmap, PCI-02 and PCI-02A on 2026-12-25 with [conditions](PCI-01R-DECISION-LOG.md#approvals-needed). PCI-03 starts after the review of their results.

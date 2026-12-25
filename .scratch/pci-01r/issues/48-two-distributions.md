@@ -11,7 +11,7 @@ AWS can be delivered without inherited files, and no provider is lost.
 
 ## Scope
 
-- `piarun` with AWS; a compatibility distribution with the inherited adapters and pages of the other providers.
+- Two profiles of one codebase, built from one commit with one version, engine, viewer and test suite: `piarun` with AWS; a compatibility distribution with the inherited adapters and pages of the other providers.
 - The source distribution of `piarun` contains only its own tests, tools and documents. Inherited ones stay in the repository until PCI-11.
 - Dependencies for each. Install and selection scripts for both.
 

@@ -57,7 +57,8 @@ flowchart LR
 - Each part goes through the same steps: written contract, contract tests, implementation, both versions side by side on synthetic data, switch
   with a way back, one release of observation, deletion of the old part and of tests that are proven to be replaced.
 - The provenance tool counts inherited lines for each phase. After PCI-03 CI lets the number only go down. This shows progress, not independence.
-- From PCI-08 there are **two distributions**: `piarun` with AWS, and a compatibility distribution with the inherited adapters of the other providers. Without this
+- From PCI-08 there are **two distribution profiles of one codebase**, built from the same commit: `piarun` with AWS, and a multi-provider profile (compatibility
+  distribution) that adds the inherited adapters of the other providers. They share engine, viewer, version and tests; they are not two products. Without this
   split no artefact could pass the [AWS gate](PCI-01-ROADMAP.md#aws-independence-gate---effort-m), and no provider would have to be removed for it.
 
 ### Alternatives

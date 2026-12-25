@@ -2,7 +2,8 @@
 
 Date: 2026-12-25. [Specification](../../../.scratch/pci-01r/spec.md), [charter](../../../.scratch/pci-programme/spec.md).
 
-"Owner" marks a decision given in the owner's instructions. "Proposed" waits for approval with the roadmap.
+"Owner" marks a decision given in the owner's instructions. "Proposed" was the state at the review. **On 2026-12-25 the owner approved all of them with the
+roadmap**, under the conditions in [Approvals](#approvals-needed).
 
 ## Decisions
 
@@ -30,25 +31,37 @@ Date: 2026-12-25. [Specification](../../../.scratch/pci-01r/spec.md), [charter](
 
 ## Approvals needed
 
-| ID | Question | Recommendation | If there is no decision |
-|---|---|---|---|
-| A-01 | Approve the revised roadmap? | Yes | Nothing starts |
-| A-02 | Start PCI-02, beginning with governance? | Yes | - |
-| A-03 | Start PCI-02A right after the governance ticket, beside the rest of PCI-02? | Yes | Defects stay |
-| A-04 | D-03: should a scan whose results cannot be written end with exit code 109 instead of 200? | Yes. 109 already means "report failed" | Scripts keep reading 200 as "finished with errors" |
-| A-05 | D-02: may providers without evidence policies show "incomplete" where a compared value is missing? | Yes, for comparisons that need a value | Clean results of six providers stay unproven |
-| A-06 | D-02 and D-09 touch results of Azure or Google Cloud, whose files are frozen. Is this an accepted exception? D-09 needs an edit of a frozen file and of its preservation record | Yes for D-09, because of its sensitivity. D-02 is repaired in shared code only | Both wait for PCI-09A, PCI-09B |
-| A-07 | Restore the BSD-3-Clause notice for `docker/` (L-02) and name the copied parts (L-10)? | Yes | The gap in the public repository stays |
-| A-08 | Add license text and asset notices to generated reports, and a change list to the package (L-03, L-05, L-09)? | Yes | Delivered reports keep the gap |
-| A-09 | May audit tools read `secrets.py` files that are source code, by an exception in `AGENTS.md`? | Yes, for tracked `*.py` files | One file with 149 lines stays P7 |
-| A-10 | Which questions of Part B should a lawyer see now? | None is urgent. L-03 and L-04 before reports or images go to customers on a larger scale | - |
+**All were given on 2026-12-25**, with these conditions:
+
+| ID | Approved | Conditions of the owner |
+|---|---|---|
+| A-01 | Revised roadmap; separate `piarun` package in this repository | Existing regression coverage and mandatory gates stay. Parallel work only where dependencies, baseline and separation of changes are kept |
+| A-02 | PCI-02, beginning with minimum governance | Provenance figures stay reproducible; expected behaviour is specified independently |
+| A-03 | PCI-02A after the governance ticket | Each repair has a test that shows the original defect and the corrected behaviour |
+| A-04 | Exit code 109 when results cannot be written | No conflict with present codes; documented and tested as external contract |
+| A-05 | "Incomplete" when assessment data is missing | Missing data never silently becomes a successful assessment |
+| A-06 | One narrow repair in a frozen provider (D-09) | No modernisation of that provider |
+| A-07, A-08 | Legally required notices in repository, reports and packages | No unnecessary upstream branding; attribution and product identity are kept apart |
+| A-09 | Provenance tools read named, Git-tracked source files called `secrets.py` | Source code only; the exception is documented and all other exclusions stay |
+
+Further instructions of the same day:
+
+| ID | Instruction | Where it is kept |
+|---|---|---|
+| E-20 | The two distributions (E-11) are approved in principle as **profiles of one codebase** with one architecture. There are no two separately maintained products | [Architecture](PCI-01-TARGET-ARCHITECTURE.md#migration), [ticket 48](../../../.scratch/pci-01r/issues/48-two-distributions.md) |
+| E-21 | The AWS gate checks the delivered artefacts **and** the boundaries of dependencies | [Ticket 49](../../../.scratch/pci-01r/issues/49-aws-gate.md) |
+| E-22 | The `azure-identity` exception ends on 2027-03-31 and is not extended automatically | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md) |
+| E-23 | No container image is published while L-02 or L-04 is open | [Licence assessment](PCI-01-LICENCE-ASSESSMENT.md#open-questions) |
+| E-24 | PCI-03 starts only after the owner has seen the results of PCI-02 and PCI-02A | [Roadmap](PCI-01-ROADMAP.md#next-step) |
+
+Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
 ## Open questions
 
 | ID | Question | Needed for | How to answer |
 |---|---|---|---|
 | Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; note in a release |
-| Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | Owner: update only that package, make Azure optional, or extend the exception |
+| Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md); the owner decides before that date |
 | Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | Measure in PCI-02 with synthetic data; the owner names a typical account size |
 | Q-04 | Are the 36 inherited AWS rules that are not enabled by default still wanted? | PCI-06 | Owner, with the list in the ticket |
 | Q-05 | How much evidence of independent work is enough for a single maintainer with AI tools? | PCI-12 | Practice in PCI-02 and PCI-03; legal review where doubt remains |

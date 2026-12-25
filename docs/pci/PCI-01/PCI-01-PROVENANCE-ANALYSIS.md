@@ -1,6 +1,6 @@
 # PCI-01 Provenance analysis
 
-Revision 2, 2026-12-25; all numbers follow the [reconciliation](PCI-01R-RECONCILIATION.md) under the [programme charter](../../../.scratch/pci-programme/spec.md).
+Revision 3, 2026-12-25; all numbers follow the [reconciliation](PCI-01R-RECONCILIATION.md) under the [programme charter](../../../.scratch/pci-programme/spec.md).
 Data: [PCI-01-PROVENANCE-INVENTORY.csv](PCI-01-PROVENANCE-INVENTORY.csv), one row for each of the 2,262 tracked files, and the
 [metrics](PCI-01-METRICS.json) made from it. The numbers show how text and structure correspond to Scout Suite. They are not proof of authorship, ownership or independence.
 
@@ -47,42 +47,42 @@ Both need a full clone, read Git objects only and take about two minutes. Lines 
 | P7 uncertain | A new file with 20-50% copied lines, or 60% similar to an upstream file, or a file that could not be read | Low or unknown |
 
 Limits: blame credits the last change of a line, so a rewritten line that repeats an upstream idea counts as local. Short lines prescribed by a
-framework or by the rule format look alike. Two files, `docker/.env` and `resources/secretsmanager/secrets.py`, match the repository's
-do-not-read list. They were compared by blob ID only; the second one changed and is P7 with unknown confidence.
+framework or by the rule format look alike. One file, `docker/.env`, matches the repository's
+do-not-read list. It was compared by blob ID only. `resources/secretsmanager/secrets.py` is source code and is read under a [narrow exception](PCI-01R-RECONCILIATION.md#excluded-paths).
 
 ## Result
 
-Production is `ScoutSuite/` and `scout.py`. Of 145,823 production lines, 51,566 are third-party data (almost all of it the AWS IP range
-list). **Of the other 94,257 lines, 58,086 (62%) come from upstream.**
+Production is `ScoutSuite/` and `scout.py`. Of 145,972 production lines, 51,566 are third-party data (almost all of it the AWS IP range
+list). **Of the other 94,406 lines, 58,107 (62%) come from upstream.**
 
 | Category | Production files | Lines | From upstream | Test files | Lines | From upstream |
 |---|---:|---:|---:|---:|---:|---:|
 | P1 original | 1,100 | 34,292 | 34,292 | 58 | 806 | 806 |
-| P2 modified | 262 | 30,314 | 22,882 | 6 | 598 | 568 |
+| P2 modified | 263 | 30,463 | 22,903 | 6 | 598 | 568 |
 | P3 redesigned | 12 | 1,066 | 286 | 5 | 564 | 23 |
 | P4 local | 442 | 28,463 | 590 | 177 | 30,319 | 214 |
-| P7 uncertain | 9 | 122 | 36 | 0 | 0 | 0 |
-| Counted | 1,825 | 94,257 | 58,086 (62%) | 246 | 32,287 | 1,611 (5%) |
+| P7 uncertain | 8 | 122 | 36 | 0 | 0 | 0 |
+| Counted | 1,825 | 94,406 | 58,107 (62%) | 246 | 32,287 | 1,611 (5%) |
 | P5 third-party | 2 | 51,566 | - | 0 | 0 | - |
 | P6 generated | 0 | 0 | - | 3 | 1,960 | - |
 
 Documentation, tools, CI and packaging: 186 files, 13,693 lines, of which 1,219 come from upstream (236 of them are the license text).
-Confidence over all files: 2,127 high, 125 medium, 9 low, 1 unknown.
+Confidence over all files: 2,128 high, 125 medium, 9 low.
 
 Python functions in production:
 
 | State | Functions | Lines |
 |---|---:|---:|
-| Unchanged upstream | 1,157 | 12,031 |
-| Modified, at least half of the upstream body left | 184 | 3,904 |
+| Unchanged upstream | 1,158 | 12,034 |
+| Modified, at least half of the upstream body left | 186 | 3,949 |
 | Rewritten under the same name | 38 | 1,054 |
-| New | 885 | 18,966 |
+| New | 891 | 19,050 |
 
 ### Where the inherited code is
 
 | Component | Lines | From upstream |
 |---|---:|---:|
-| AWS provider with its rules | 41,774 | 37% |
+| AWS provider with its rules | 41,923 | 37% |
 | Core: command line, orchestration, rule engine, evidence | 7,632 | 36% |
 | Shared provider base | 700 | 90% |
 | Report: shared part and AWS pages | 10,874 | 55% |
