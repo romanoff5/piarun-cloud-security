@@ -136,14 +136,17 @@ def test_the_licence_text_is_still_in_the_repository_and_in_the_reports():
     assert texts[0] == texts[1] and 'GNU GENERAL PUBLIC LICENSE' in texts[0]
 
 
-def test_the_ci_runs_the_gate(monkeypatch, tmp_path):
+@pytest.mark.parametrize('system, counts', [('Linux', True), ('Windows', False)])
+def test_the_ci_runs_the_gate_once(monkeypatch, tmp_path, system, counts):
     commands = []
     pipeline = ci.Pipeline(tmp_path, 'lint')
     monkeypatch.setattr(pipeline, 'run', lambda command, **_: None)
     monkeypatch.setattr(pipeline, '_run_tool', lambda *arguments: commands.append(arguments))
+    monkeypatch.setattr(ci.platform, 'system', lambda: system)
     monkeypatch.setenv('RATCHET_BASE', 'abc')
     pipeline.lint()
-    assert ('tools/pci_inherited_lines.py', 'check', '--base', 'abc') in commands
+    expected = ['tools/architecture_ratchet.py', *['tools/pci_inherited_lines.py'] * counts]
+    assert commands == [(script, 'check', '--base', 'abc') for script in expected]
 
 
 def test_the_ci_fetches_the_audited_revision():

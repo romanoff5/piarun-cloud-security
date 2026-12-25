@@ -174,8 +174,7 @@ class Pipeline:
     def wheelhouse_valid(self):
         directory = self.root / 'wheelhouse'
         try:
-            manifest = json.loads((self.root / 'wheelhouse-manifest.json').read_text(
-                encoding='utf-8'))
+            manifest = json.loads((self.root / 'wheelhouse-manifest.json').read_text(encoding='utf-8'))
             wheel_hashes = manifest['wheels']
             if (manifest['format'] != WHEELHOUSE_FORMAT
                     or manifest['inputs'] != wheelhouse_inputs()
@@ -351,8 +350,9 @@ class Pipeline:
 
     def lint(self):
         self.run([python_at(self.root, 'test'), '-m', 'flake8', '.'], cwd=SOURCE)
-        for script in ('tools/architecture_ratchet.py', 'tools/pci_inherited_lines.py'):
-            self._run_tool(script, 'check', '--base', os.environ.get('RATCHET_BASE', ''))
+        # The count reads Git objects only and is the same on each system, but takes four times as long on Windows.
+        for script in ('architecture_ratchet', *['pci_inherited_lines'] * (platform.system() == 'Linux')):
+            self._run_tool(f'tools/{script}.py', 'check', '--base', os.environ.get('RATCHET_BASE', ''))
 
     def tests(self):
         self.run([python_at(self.root, 'test'), '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
