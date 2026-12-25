@@ -10,6 +10,9 @@ credentials out. Describe an unfixed vulnerability of this product only in gener
 from before this tracker. When you pick up an open item from them, write its spec here and name the item's ID (for example P6-G). Finished
 work is still recorded in `MODERNIZATION_PROGRESS.md`.
 
+**PCI work** follows the [programme charter](../../.scratch/pci-programme/spec.md). Every PCI spec, ticket, architecture decision and acceptance
+report links it and names the charter requirements it implements. A phase starts only after the owner has reviewed the roadmap and asked for it.
+
 ## Conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`

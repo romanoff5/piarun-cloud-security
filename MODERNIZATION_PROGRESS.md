@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-01: provenance and architecture audit (2026-12-25)
+
+- Analysis only: no scanner code, rule, test or gate changed. Audited commit `f8b62485e`, reference Scout Suite `7909f2fc6`.
+- 61% of the production lines still come from Scout Suite; more than half of these belong to providers other than AWS.
+- Synthetic tests confirmed five ways to lose or misjudge results in inherited code. They are recorded, not fixed.
+- The roadmap PCI-02 to PCI-12 follows the [programme charter](.scratch/pci-programme/spec.md). It waits for the owner's review.
+- Start with the [summary](docs/pci/PCI-01/PCI-01-EXECUTIVE-SUMMARY.md); checks and limits are in the
+  [acceptance report](docs/pci/PCI-01/PCI-01-ACCEPTANCE-REPORT.md). `tools/pci_provenance.py` repeats the measurement.
+- Rollback: revert the commit.
+
 ## Design of the HTML report (2026-12-25)
 
 - Before: Scout Suite's layout with a top menu. After: the design language of Piarun Security Report, with a sidebar, dashboard cards, status

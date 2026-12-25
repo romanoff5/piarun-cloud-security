@@ -4,6 +4,10 @@ Programme: Piarun Core Independence (PCI)
 Product: Piarun Cloud Security
 Repository: romanoff5/piarun-cloud-security
 
+Charter: [PCI programme charter](../pci-programme/spec.md), added on 2026-12-25. It is authoritative where this spec differs. In particular, all
+upstream-derived implementation is to be replaced over the programme, so "do not target zero upstream references" and "never replace solely
+because of upstream origin" below describe only the limits of PCI-01 itself.
+
 ## Objective and boundaries
 Establish evidence-based engineering independence, maintainability, correctness and extensibility. Commercial use does not require abandoning GPL. Do not target zero upstream references or an arbitrary replacement percentage. Retain sound components. This phase is analytical: no production rewrite, new scanning capabilities, rule changes, UI redesign, PDF/DOCX generation, deployment or relicensing. Follow AGENTS.md, tracker, domain glossary and existing modernization roadmap; those repository safety constraints govern execution. Preserve concurrent UX work. Documentation and narrowly scoped offline characterisation tests only where permitted by repository rules.
 
