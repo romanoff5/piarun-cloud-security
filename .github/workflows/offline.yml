@@ -44,6 +44,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Fetch the commit whose architecture baseline must not be loosened
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then  # Started by hand, or a new branch.
+            git fetch --quiet --depth=2 origin "$GITHUB_SHA"
+            BASE=$(git rev-parse 'HEAD^')
+          else
+            git fetch --quiet --depth=1 origin "$BASE"
+          fi
+          echo "RATCHET_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Select verified interpreter
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

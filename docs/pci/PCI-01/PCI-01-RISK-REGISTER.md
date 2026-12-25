@@ -31,7 +31,7 @@ Impact and likelihood are judgements: High, Medium, Low.
 | R-22 | Reporting | The new report looks or behaves differently, or loses fields | Medium | High | Reference images, field lists, budgets, old reports in CI | PCI-07 | Medium |
 | R-23 | Audit tools | A tool reads excluded paths | Medium | Low | Excluded paths are not in the compared trees; reading them raises an error | - | Low |
 | R-24 | AWS rules | Known gaps between rules and documentation give false clean results. The three of level "danger" are repaired, 15 are open ([list](../PCI-02/DISAGREEMENTS.md)) | High | Medium | Owner decides which are repaired before PCI-06; until then the list is the warning | Owner | Medium |
-| R-25 | Architecture | Limits for new code are checked by hand only | Medium | Medium | [Ratchet](../PCI-02/ARCHITECTURE-RATCHET.md) as first ticket of PCI-03 | Owner's approval | Low |
+| R-25 | Architecture | Limits for JavaScript functions and the direction of dependencies are checked by hand only | Medium | Medium | [Ratchet](../PCI-02/ARCHITECTURE-RATCHET.md) for size and Python; ticket 73 for the rest | Owner's approval of ticket 73 | Low |
 
 **State after PCI-02 and PCI-02A (2026-12-25):** the mitigations of R-01 to R-05, R-10 (notice), R-11 (texts in the report), R-18 and R-19 (method) are in place. R-10 stays open for images
 and R-11 for the legal answer. R-06 is lower for AWS rules.

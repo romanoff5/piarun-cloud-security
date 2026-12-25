@@ -1,0 +1,2659 @@
+{
+ "limits": {
+  "class_lines": 150,
+  "cognitive": 15,
+  "cyclomatic": 10,
+  "file_lines": 200,
+  "function_lines": 50,
+  "nesting": 4,
+  "parameters": 5
+ },
+ "violations": {
+  "ScoutSuite/__main__.py": {
+   "": {
+    "file_lines": 918
+   },
+   "_extract_run_args": {
+    "function_lines": 68
+   },
+   "_run_impl": {
+    "cognitive": 120,
+    "cyclomatic": 63,
+    "function_lines": 407,
+    "parameters": 63
+   },
+   "_run_sync": {
+    "function_lines": 144,
+    "parameters": 64
+   },
+   "run": {
+    "function_lines": 71,
+    "parameters": 63
+   },
+   "run_async": {
+    "function_lines": 157,
+    "parameters": 64
+   }
+  },
+  "ScoutSuite/core/cli_parser.py": {
+   "": {
+    "file_lines": 521
+   },
+   "ScoutSuiteArgumentParser": {
+    "class_lines": 509
+   },
+   "ScoutSuiteArgumentParser._init_aws_parser": {
+    "function_lines": 83
+   },
+   "ScoutSuiteArgumentParser._init_azure_parser": {
+    "function_lines": 83
+   },
+   "ScoutSuiteArgumentParser._init_common_args_parser": {
+    "function_lines": 121
+   },
+   "ScoutSuiteArgumentParser.parse_args": {
+    "cognitive": 39,
+    "cyclomatic": 17,
+    "function_lines": 51
+   }
+  },
+  "ScoutSuite/core/conditions.py": {
+   "": {
+    "file_lines": 321
+   },
+   "pass_condition": {
+    "cognitive": 204,
+    "cyclomatic": 100,
+    "function_lines": 254,
+    "nesting": 5
+   },
+   "pass_conditions": {
+    "cognitive": 18
+   }
+  },
+  "ScoutSuite/core/console.py": {
+   "": {
+    "file_lines": 269
+   },
+   "prompt_value": {
+    "cognitive": 69,
+    "cyclomatic": 21,
+    "function_lines": 90,
+    "nesting": 6,
+    "parameters": 14
+   }
+  },
+  "ScoutSuite/core/evidence_snapshot.py": {
+   "": {
+    "file_lines": 434
+   },
+   "_finding_projection": {
+    "cognitive": 25,
+    "cyclomatic": 13,
+    "function_lines": 54
+   },
+   "_identity": {
+    "parameters": 6
+   },
+   "export_evidence_snapshot": {
+    "cognitive": 26,
+    "cyclomatic": 11,
+    "function_lines": 57
+   },
+   "verify_evidence_snapshot": {
+    "cognitive": 127,
+    "cyclomatic": 46,
+    "function_lines": 133
+   }
+  },
+  "ScoutSuite/core/finding_cards.py": {
+   "": {
+    "file_lines": 477
+   },
+   "_ec2_direct_checks": {
+    "cognitive": 84,
+    "cyclomatic": 16,
+    "function_lines": 76,
+    "nesting": 6
+   },
+   "_ec2_sg_evidence": {
+    "cognitive": 32
+   },
+   "_p5d_checks": {
+    "cognitive": 40,
+    "function_lines": 64
+   },
+   "_p5d_edge_belongs_to_resource": {
+    "cognitive": 33,
+    "cyclomatic": 14
+   },
+   "build_observation_checks": {
+    "cognitive": 37,
+    "cyclomatic": 11,
+    "function_lines": 67
+   },
+   "build_resource_cards": {
+    "cognitive": 73,
+    "cyclomatic": 20,
+    "function_lines": 95
+   }
+  },
+  "ScoutSuite/core/finding_confidence.py": {
+   "build_finding_confidence": {
+    "cognitive": 52,
+    "cyclomatic": 20,
+    "function_lines": 104
+   }
+  },
+  "ScoutSuite/core/findings_report.py": {
+   "": {
+    "file_lines": 366
+   },
+   "_finding_rows": {
+    "cognitive": 34
+   },
+   "_identity": {
+    "cognitive": 18
+   },
+   "compare_results": {
+    "cognitive": 30
+   },
+   "to_ocsf": {
+    "cognitive": 26
+   },
+   "to_sarif": {
+    "cognitive": 20
+   }
+  },
+  "ScoutSuite/core/fs.py": {
+   "read_ip_ranges": {
+    "cognitive": 21
+   }
+  },
+  "ScoutSuite/core/policy_profiles.py": {
+   "validate_compliance_thresholds": {
+    "cognitive": 23,
+    "cyclomatic": 12
+   }
+  },
+  "ScoutSuite/core/processingengine.py": {
+   "ProcessingEngine": {
+    "class_lines": 156
+   },
+   "ProcessingEngine.run": {
+    "cognitive": 89,
+    "cyclomatic": 20,
+    "function_lines": 118,
+    "nesting": 7
+   }
+  },
+  "ScoutSuite/core/rule.py": {
+   "Rule.set_definition": {
+    "cognitive": 55,
+    "cyclomatic": 23,
+    "function_lines": 94,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/core/rule_definition.py": {
+   "RuleDefinition.load": {
+    "cognitive": 27,
+    "cyclomatic": 15
+   }
+  },
+  "ScoutSuite/core/rule_evidence.py": {
+   "": {
+    "file_lines": 1797
+   },
+   "_classify_scoped_review": {
+    "cognitive": 27,
+    "cyclomatic": 12
+   },
+   "classify_classic_elb_policy": {
+    "cyclomatic": 11
+   },
+   "evaluate_rule_evidence": {
+    "cognitive": 53,
+    "cyclomatic": 24,
+    "function_lines": 113
+   }
+  },
+  "ScoutSuite/core/ruleset.py": {
+   "": {
+    "file_lines": 291
+   },
+   "Ruleset": {
+    "class_lines": 202
+   },
+   "Ruleset.__init__": {
+    "parameters": 9
+   },
+   "Ruleset.load": {
+    "cognitive": 16,
+    "nesting": 5
+   },
+   "Ruleset.load_rule_definitions": {
+    "cognitive": 16
+   },
+   "_check_profile": {
+    "cognitive": 35,
+    "cyclomatic": 19
+   }
+  },
+  "ScoutSuite/core/run_context.py": {
+   "": {
+    "file_lines": 436
+   },
+   "RunContext": {
+    "class_lines": 296
+   }
+  },
+  "ScoutSuite/core/semantic_replay.py": {
+   "": {
+    "file_lines": 448
+   },
+   "_make_body": {
+    "cognitive": 28,
+    "cyclomatic": 11,
+    "function_lines": 54
+   },
+   "_validated_body": {
+    "cognitive": 47,
+    "cyclomatic": 20,
+    "function_lines": 60
+   },
+   "_walk": {
+    "cognitive": 20
+   },
+   "replay_semantic_facts": {
+    "cognitive": 16,
+    "function_lines": 58
+   }
+  },
+  "ScoutSuite/core/server.py": {
+   "": {
+    "file_lines": 285
+   },
+   "Server": {
+    "class_lines": 265
+   },
+   "Server.get_item": {
+    "cognitive": 22
+   }
+  },
+  "ScoutSuite/core/utils.py": {
+   "recurse": {
+    "function_lines": 63,
+    "parameters": 6
+   }
+  },
+  "ScoutSuite/output/data/html/partials/dashboard.html": {
+   "": {
+    "file_lines": 201
+   }
+  },
+  "ScoutSuite/output/data/html/report.html": {
+   "": {
+    "file_lines": 229
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/css/components.css": {
+   "": {
+    "file_lines": 210
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/helpers.js": {
+   "": {
+    "file_lines": 581
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/scan_history.js": {
+   "": {
+    "file_lines": 486
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/scoutsuite.js": {
+   "": {
+    "file_lines": 1582
+   }
+  },
+  "ScoutSuite/output/html.py": {
+   "ScoutReport.__init__": {
+    "parameters": 6
+   },
+   "safe_extract_report_assets": {
+    "cognitive": 25,
+    "cyclomatic": 13
+   }
+  },
+  "ScoutSuite/output/safe_sqlite.py": {
+   "decode_sqlite_value": {
+    "cognitive": 21,
+    "cyclomatic": 13
+   }
+  },
+  "ScoutSuite/output/utils.py": {
+   "get_filename": {
+    "cognitive": 34
+   }
+  },
+  "ScoutSuite/providers/__init__.py": {
+   "get_provider": {
+    "parameters": 9
+   }
+  },
+  "ScoutSuite/providers/aliyun/facade/ram.py": {
+   "": {
+    "file_lines": 223
+   },
+   "RAMFacade": {
+    "class_lines": 208
+   }
+  },
+  "ScoutSuite/providers/aliyun/resources/ecs/instances.py": {
+   "Instances._parse_instance": {
+    "function_lines": 53
+   }
+  },
+  "ScoutSuite/providers/aliyun/resources/ram/base.py": {
+   "RAM._match_policies_and_entities": {
+    "cognitive": 27,
+    "cyclomatic": 13
+   }
+  },
+  "ScoutSuite/providers/aliyun/resources/ram/policies.py": {
+   "Policies._parse_policy": {
+    "cognitive": 17
+   }
+  },
+  "ScoutSuite/providers/aws/coverage_matrix.py": {
+   "": {
+    "file_lines": 263
+   },
+   "_collector_gaps": {
+    "cognitive": 25,
+    "cyclomatic": 11
+   },
+   "build_aws_coverage_matrix": {
+    "cognitive": 95,
+    "cyclomatic": 22,
+    "function_lines": 145,
+    "parameters": 8
+   }
+  },
+  "ScoutSuite/providers/aws/facade/accessanalyzer.py": {
+   "AccessAnalyzerFacade.get_analyzers": {
+    "cognitive": 45,
+    "cyclomatic": 15,
+    "function_lines": 61
+   }
+  },
+  "ScoutSuite/providers/aws/facade/athena_audit.py": {
+   "AthenaAuditFacade.inventory_workgroups": {
+    "cognitive": 78,
+    "cyclomatic": 23,
+    "function_lines": 87
+   },
+   "AthenaAuditFacade.inventory_workgroups.collect": {
+    "cognitive": 56,
+    "cyclomatic": 18,
+    "function_lines": 71,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/facade/backup.py": {
+   "": {
+    "file_lines": 458
+   },
+   "BackupPublicFacade": {
+    "class_lines": 421
+   },
+   "BackupPublicFacade._paginate": {
+    "cognitive": 17
+   },
+   "BackupPublicFacade.get_plans": {
+    "cognitive": 27,
+    "cyclomatic": 13,
+    "function_lines": 78
+   },
+   "BackupPublicFacade.get_resource_tags": {
+    "cognitive": 24,
+    "cyclomatic": 12,
+    "function_lines": 56
+   },
+   "BackupPublicFacade.get_tagged_resource_candidates": {
+    "cognitive": 50,
+    "cyclomatic": 17,
+    "function_lines": 76,
+    "nesting": 5
+   },
+   "BackupPublicFacade.get_vaults": {
+    "cognitive": 25,
+    "cyclomatic": 13,
+    "function_lines": 69
+   }
+  },
+  "ScoutSuite/providers/aws/facade/base.py": {
+   "": {
+    "file_lines": 253
+   },
+   "AWSFacade": {
+    "class_lines": 165
+   },
+   "AWSFacade._instantiate_facades": {
+    "cyclomatic": 13,
+    "function_lines": 80
+   },
+   "AWSFacade.build_region_list": {
+    "cognitive": 24,
+    "cyclomatic": 16,
+    "function_lines": 76
+   }
+  },
+  "ScoutSuite/providers/aws/facade/bedrock.py": {
+   "": {
+    "file_lines": 342
+   },
+   "BedrockFacade": {
+    "class_lines": 291
+   },
+   "BedrockFacade.inventory": {
+    "cognitive": 102,
+    "cyclomatic": 32,
+    "function_lines": 226
+   },
+   "BedrockFacade.pages": {
+    "cognitive": 21
+   }
+  },
+  "ScoutSuite/providers/aws/facade/cloudtrail.py": {
+   "CloudTrailFacade": {
+    "class_lines": 168
+   },
+   "CloudTrailFacade.get_recent_root_write_events": {
+    "cognitive": 52,
+    "cyclomatic": 17,
+    "function_lines": 80
+   }
+  },
+  "ScoutSuite/providers/aws/facade/config.py": {
+   "ConfigFacade.get_recorders": {
+    "cognitive": 19,
+    "cyclomatic": 14,
+    "function_lines": 53
+   }
+  },
+  "ScoutSuite/providers/aws/facade/ec2.py": {
+   "": {
+    "file_lines": 349
+   },
+   "EC2Facade": {
+    "class_lines": 337
+   },
+   "EC2Facade.get_default_vpc_usage": {
+    "cognitive": 29,
+    "cyclomatic": 12
+   },
+   "EC2Facade.get_default_vpc_usage.collect": {
+    "cognitive": 18
+   }
+  },
+  "ScoutSuite/providers/aws/facade/ecr_public.py": {
+   "ECRPublicFacade.get_repositories": {
+    "cognitive": 57,
+    "cyclomatic": 18,
+    "function_lines": 74
+   }
+  },
+  "ScoutSuite/providers/aws/facade/ecs_public.py": {
+   "ECSPublicFacade": {
+    "class_lines": 168
+   },
+   "ECSPublicFacade._describe": {
+    "cognitive": 23
+   },
+   "ECSPublicFacade.get_clusters": {
+    "cognitive": 38,
+    "cyclomatic": 15,
+    "function_lines": 53
+   },
+   "ECSPublicFacade.get_task_definitions": {
+    "cognitive": 42,
+    "cyclomatic": 17,
+    "function_lines": 63
+   }
+  },
+  "ScoutSuite/providers/aws/facade/eks_public.py": {
+   "": {
+    "file_lines": 348
+   },
+   "EKSPublicFacade": {
+    "class_lines": 330
+   },
+   "EKSPublicFacade.get_access_entries": {
+    "cognitive": 66,
+    "cyclomatic": 25,
+    "function_lines": 106
+   },
+   "EKSPublicFacade.get_clusters": {
+    "cognitive": 49,
+    "cyclomatic": 20,
+    "function_lines": 72
+   },
+   "EKSPublicFacade.get_pod_identity_associations": {
+    "cognitive": 57,
+    "cyclomatic": 20,
+    "function_lines": 129
+   }
+  },
+  "ScoutSuite/providers/aws/facade/elbv2.py": {
+   "": {
+    "file_lines": 217
+   },
+   "ELBv2Facade": {
+    "class_lines": 208
+   },
+   "ELBv2Facade.get_listener_certificate_inventory": {
+    "cognitive": 36,
+    "cyclomatic": 13
+   },
+   "ELBv2Facade.get_listener_certificate_inventory.collect": {
+    "cognitive": 24
+   },
+   "ELBv2Facade.get_target_group_inventory": {
+    "cognitive": 47,
+    "cyclomatic": 17,
+    "function_lines": 71
+   },
+   "ELBv2Facade.get_target_group_inventory.collect": {
+    "cognitive": 31,
+    "cyclomatic": 13,
+    "function_lines": 59
+   }
+  },
+  "ScoutSuite/providers/aws/facade/glue_audit.py": {
+   "GlueAuditFacade.inventory_catalog": {
+    "cognitive": 35,
+    "cyclomatic": 23,
+    "function_lines": 73
+   },
+   "GlueAuditFacade.inventory_catalog.collect": {
+    "cognitive": 20,
+    "cyclomatic": 18,
+    "function_lines": 57
+   }
+  },
+  "ScoutSuite/providers/aws/facade/guardduty.py": {
+   "GuardDutyPublicFacade.get_detectors": {
+    "cognitive": 64,
+    "cyclomatic": 21,
+    "function_lines": 97
+   }
+  },
+  "ScoutSuite/providers/aws/facade/iam.py": {
+   "": {
+    "file_lines": 558
+   },
+   "IAMFacade": {
+    "class_lines": 545
+   },
+   "IAMFacade._get_and_set_inline_policies": {
+    "cognitive": 28,
+    "cyclomatic": 13,
+    "function_lines": 52
+   },
+   "IAMFacade._get_and_set_p4b2_managed_attachments": {
+    "cognitive": 31,
+    "cyclomatic": 12
+   },
+   "IAMFacade._get_and_set_p4b2_managed_attachments.collect": {
+    "cognitive": 19
+   },
+   "IAMFacade._get_and_set_p4b2_user_groups": {
+    "cognitive": 29,
+    "cyclomatic": 11
+   },
+   "IAMFacade._get_and_set_p4b2_user_groups.collect": {
+    "cognitive": 19
+   },
+   "IAMFacade._get_and_set_p4b_attached_policies": {
+    "cognitive": 33,
+    "cyclomatic": 12
+   },
+   "IAMFacade._get_and_set_p4b_attached_policies.fetch": {
+    "cognitive": 22
+   },
+   "IAMFacade.get_credential_reports": {
+    "cyclomatic": 11
+   },
+   "IAMFacade.validate_p4b2_role_trusts": {
+    "cognitive": 34,
+    "cyclomatic": 13,
+    "function_lines": 66
+   }
+  },
+  "ScoutSuite/providers/aws/facade/identitycenter.py": {
+   "": {
+    "file_lines": 339
+   },
+   "IdentityCenterFacade": {
+    "class_lines": 301
+   },
+   "IdentityCenterFacade._identities": {
+    "cognitive": 59,
+    "cyclomatic": 14,
+    "function_lines": 80,
+    "nesting": 5
+   },
+   "IdentityCenterFacade._pages": {
+    "cognitive": 28,
+    "cyclomatic": 11
+   },
+   "IdentityCenterFacade.get_region": {
+    "cognitive": 71,
+    "cyclomatic": 20,
+    "function_lines": 130,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/aws/facade/inspector2.py": {
+   "": {
+    "file_lines": 284
+   },
+   "Inspector2Facade": {
+    "class_lines": 247
+   },
+   "Inspector2Facade.get_accounts": {
+    "cognitive": 28,
+    "cyclomatic": 15,
+    "function_lines": 56
+   },
+   "Inspector2Facade.get_coverage": {
+    "cognitive": 48,
+    "cyclomatic": 18,
+    "function_lines": 80
+   },
+   "Inspector2Facade.get_coverage_statistics": {
+    "cognitive": 33,
+    "cyclomatic": 14,
+    "function_lines": 61
+   }
+  },
+  "ScoutSuite/providers/aws/facade/inspector2_organization.py": {
+   "": {
+    "file_lines": 246
+   },
+   "Inspector2OrganizationMixin": {
+    "class_lines": 215
+   },
+   "Inspector2OrganizationMixin._collect_member_states": {
+    "cognitive": 56,
+    "cyclomatic": 16,
+    "function_lines": 69,
+    "nesting": 5
+   },
+   "Inspector2OrganizationMixin._collect_members": {
+    "cognitive": 32,
+    "cyclomatic": 13,
+    "function_lines": 52
+   },
+   "Inspector2OrganizationMixin.get_organization_context": {
+    "cognitive": 16,
+    "cyclomatic": 13,
+    "function_lines": 61
+   }
+  },
+  "ScoutSuite/providers/aws/facade/kms.py": {
+   "KMSFacade.get_grants_with_status": {
+    "cognitive": 28,
+    "cyclomatic": 11
+   }
+  },
+  "ScoutSuite/providers/aws/facade/listing.py": {
+   "ListingFacade._pages": {
+    "cognitive": 20
+   }
+  },
+  "ScoutSuite/providers/aws/facade/macie.py": {
+   "": {
+    "file_lines": 352
+   },
+   "MacieFacade": {
+    "class_lines": 242
+   },
+   "MacieFacade._pages": {
+    "cognitive": 18
+   },
+   "MacieFacade.get_region": {
+    "cognitive": 73,
+    "cyclomatic": 25,
+    "function_lines": 168
+   }
+  },
+  "ScoutSuite/providers/aws/facade/networkfirewall.py": {
+   "": {
+    "file_lines": 303
+   },
+   "NetworkFirewallFacade": {
+    "class_lines": 240
+   },
+   "NetworkFirewallFacade.indexed": {
+    "parameters": 6
+   },
+   "NetworkFirewallFacade.inventory": {
+    "cognitive": 72,
+    "cyclomatic": 14,
+    "function_lines": 116
+   },
+   "NetworkFirewallFacade.pages": {
+    "cognitive": 17
+   },
+   "NetworkFirewallFacade.routing": {
+    "cognitive": 22
+   },
+   "broad_pass": {
+    "cognitive": 31
+   }
+  },
+  "ScoutSuite/providers/aws/facade/operational_evidence.py": {
+   "": {
+    "file_lines": 332
+   },
+   "collect_backup_rpo": {
+    "cognitive": 63,
+    "cyclomatic": 24,
+    "function_lines": 101
+   },
+   "collect_ecr_images": {
+    "cognitive": 64,
+    "cyclomatic": 22,
+    "function_lines": 107,
+    "nesting": 5
+   },
+   "collect_waf_traffic": {
+    "cognitive": 22,
+    "cyclomatic": 11,
+    "function_lines": 65
+   }
+  },
+  "ScoutSuite/providers/aws/facade/organizations.py": {
+   "": {
+    "file_lines": 399
+   },
+   "OrganizationsFacade": {
+    "class_lines": 366
+   },
+   "OrganizationsFacade._list": {
+    "cognitive": 35,
+    "cyclomatic": 14,
+    "function_lines": 61
+   },
+   "OrganizationsFacade.get_account_region_inventory": {
+    "cognitive": 45,
+    "cyclomatic": 20,
+    "function_lines": 93
+   },
+   "OrganizationsFacade.get_account_region_inventory.one": {
+    "cognitive": 26,
+    "cyclomatic": 13,
+    "function_lines": 57
+   },
+   "OrganizationsFacade.get_scp_context": {
+    "cognitive": 94,
+    "cyclomatic": 36,
+    "function_lines": 144,
+    "nesting": 5
+   },
+   "OrganizationsFacade.get_scp_context.policies": {
+    "cognitive": 26
+   }
+  },
+  "ScoutSuite/providers/aws/facade/pagination.py": {
+   "collect_token_pages": {
+    "cognitive": 45,
+    "cyclomatic": 16,
+    "function_lines": 53,
+    "parameters": 9
+   }
+  },
+  "ScoutSuite/providers/aws/facade/rds.py": {
+   "": {
+    "file_lines": 328
+   },
+   "RDSFacade": {
+    "class_lines": 316
+   },
+   "RDSFacade.get_db_proxies": {
+    "cognitive": 16
+   },
+   "RDSFacade.get_db_proxy_targets": {
+    "cognitive": 18
+   },
+   "RDSFacade.get_event_subscriptions": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/facade/s3.py": {
+   "": {
+    "file_lines": 594
+   },
+   "S3Facade": {
+    "class_lines": 581
+   },
+   "S3Facade._get_and_set_s3_acls": {
+    "cognitive": 17
+   },
+   "S3Facade._get_and_set_s3_bucket_object_lock": {
+    "cognitive": 20,
+    "cyclomatic": 14,
+    "function_lines": 56
+   },
+   "S3Facade._policy_enforces_secure_transport": {
+    "cognitive": 37,
+    "cyclomatic": 18,
+    "function_lines": 59
+   },
+   "S3Facade.get_buckets": {
+    "function_lines": 67
+   }
+  },
+  "ScoutSuite/providers/aws/facade/s3_advanced.py": {
+   "": {
+    "file_lines": 389
+   },
+   "S3AdvancedFacade": {
+    "class_lines": 350
+   },
+   "S3AdvancedFacade._access_point": {
+    "cognitive": 18
+   },
+   "S3AdvancedFacade._mrap": {
+    "cognitive": 23
+   },
+   "S3AdvancedFacade._pages": {
+    "cognitive": 16,
+    "parameters": 7
+   },
+   "S3AdvancedFacade._scan_region": {
+    "cognitive": 53,
+    "cyclomatic": 18,
+    "function_lines": 111
+   }
+  },
+  "ScoutSuite/providers/aws/facade/secretsmanager.py": {
+   "SecretsManagerFacade.get_secrets": {
+    "cognitive": 33,
+    "cyclomatic": 12
+   }
+  },
+  "ScoutSuite/providers/aws/facade/securityhub.py": {
+   "SecurityHubPublicFacade.get_hub": {
+    "cognitive": 60,
+    "cyclomatic": 26,
+    "function_lines": 119
+   }
+  },
+  "ScoutSuite/providers/aws/facade/ssm_public.py": {
+   "": {
+    "file_lines": 576
+   },
+   "SSMPublicFacade": {
+    "class_lines": 452
+   },
+   "SSMPublicFacade.get_document_shares": {
+    "cognitive": 76,
+    "cyclomatic": 26,
+    "function_lines": 88
+   },
+   "SSMPublicFacade.get_document_shares.collect": {
+    "cognitive": 52,
+    "cyclomatic": 21,
+    "function_lines": 72
+   },
+   "SSMPublicFacade.inventory": {
+    "cognitive": 70,
+    "cyclomatic": 24,
+    "function_lines": 175
+   },
+   "SSMPublicFacade.pages": {
+    "parameters": 6
+   },
+   "SSMPublicFacade.successful_scan_commands": {
+    "cognitive": 38,
+    "cyclomatic": 13,
+    "function_lines": 61
+   },
+   "assessment": {
+    "cognitive": 37,
+    "cyclomatic": 11,
+    "function_lines": 74
+   }
+  },
+  "ScoutSuite/providers/aws/facade/utils.py": {
+   "": {
+    "file_lines": 211
+   },
+   "AWSFacadeUtils": {
+    "class_lines": 193
+   },
+   "AWSFacadeUtils.get_client": {
+    "cognitive": 49,
+    "cyclomatic": 19,
+    "function_lines": 78
+   },
+   "AWSFacadeUtils.get_client.create": {
+    "cognitive": 37,
+    "cyclomatic": 14,
+    "function_lines": 55
+   },
+   "AWSFacadeUtils.get_multiple_entities_from_all_pages": {
+    "cognitive": 20,
+    "cyclomatic": 13,
+    "function_lines": 52
+   }
+  },
+  "ScoutSuite/providers/aws/facade/wafv2.py": {
+   "WAFv2PublicFacade": {
+    "class_lines": 167
+   },
+   "WAFv2PublicFacade.get_web_acls": {
+    "cognitive": 89,
+    "cyclomatic": 27,
+    "function_lines": 130
+   }
+  },
+  "ScoutSuite/providers/aws/facade/wafv2_associations.py": {
+   "_cloudfront": {
+    "cognitive": 31,
+    "cyclomatic": 13,
+    "function_lines": 65
+   },
+   "_regional": {
+    "cognitive": 19
+   }
+  },
+  "ScoutSuite/providers/aws/preflight.py": {
+   "build_probes": {
+    "cognitive": 29
+   }
+  },
+  "ScoutSuite/providers/aws/provider.py": {
+   "": {
+    "file_lines": 981
+   },
+   "AWSProvider": {
+    "class_lines": 963
+   },
+   "AWSProvider.__init__": {
+    "parameters": 6
+   },
+   "AWSProvider._add_security_group_data_to_elbv2": {
+    "cognitive": 35,
+    "cyclomatic": 13,
+    "nesting": 6
+   },
+   "AWSProvider._get_ec2_instances_details": {
+    "cognitive": 25,
+    "nesting": 5
+   },
+   "AWSProvider._match_iam_policies_and_buckets": {
+    "cognitive": 72,
+    "cyclomatic": 13,
+    "nesting": 10
+   },
+   "AWSProvider._match_instances_and_roles": {
+    "cognitive": 37,
+    "nesting": 6
+   },
+   "AWSProvider._match_lambdas_and_roles": {
+    "cognitive": 17
+   },
+   "AWSProvider._security_group_to_attack_surface": {
+    "cognitive": 67,
+    "cyclomatic": 18,
+    "function_lines": 59,
+    "nesting": 9
+   },
+   "AWSProvider._update_bucket_permissions": {
+    "cognitive": 17,
+    "parameters": 8
+   },
+   "AWSProvider._update_iam_permissions": {
+    "cognitive": 19
+   },
+   "AWSProvider._update_sg_usage_codebuild": {
+    "nesting": 5
+   },
+   "AWSProvider.match_security_groups_and_resources_callback": {
+    "cognitive": 48,
+    "cyclomatic": 18,
+    "function_lines": 78,
+    "nesting": 5
+   },
+   "AWSProvider.preprocessing": {
+    "cognitive": 28,
+    "cyclomatic": 21,
+    "function_lines": 105
+   },
+   "AWSProvider.set_emr_vpc_ids_callback": {
+    "cognitive": 32,
+    "cyclomatic": 13,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/resources/accessanalyzer/base.py": {
+   "AccessAnalyzer.fetch_all": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/resources/backup/base.py": {
+   "": {
+    "file_lines": 373
+   },
+   "BackupPublic": {
+    "class_lines": 249
+   },
+   "BackupPublic._enrich_region": {
+    "cognitive": 116,
+    "cyclomatic": 33,
+    "function_lines": 233,
+    "nesting": 6
+   },
+   "_selection_decision": {
+    "cognitive": 63,
+    "cyclomatic": 29,
+    "function_lines": 79
+   }
+  },
+  "ScoutSuite/providers/aws/resources/backup/restore_assurance.py": {
+   "assess_restore_testing_plan": {
+    "cognitive": 31,
+    "cyclomatic": 14,
+    "function_lines": 57
+   }
+  },
+  "ScoutSuite/providers/aws/resources/backup/vaults.py": {
+   "Vaults.fetch_all": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/resources/bedrock/base.py": {
+   "BedrockPublic.fetch_all": {
+    "cognitive": 74,
+    "cyclomatic": 19,
+    "function_lines": 135,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cis_evidence.py": {
+   "": {
+    "file_lines": 262
+   },
+   "_advanced_selector": {
+    "cognitive": 28,
+    "cyclomatic": 11
+   },
+   "_security_group_ports": {
+    "cognitive": 37,
+    "cyclomatic": 11,
+    "nesting": 6
+   },
+   "annotate_cis_evidence": {
+    "cognitive": 39,
+    "cyclomatic": 16
+   },
+   "bucket_object_logging": {
+    "cognitive": 24
+   },
+   "network_acl_exposure": {
+    "cognitive": 36,
+    "cyclomatic": 12,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cloudtrail/trails.py": {
+   "Trails._parse_trail": {
+    "function_lines": 53
+   },
+   "Trails.data_logging_status": {
+    "cognitive": 29,
+    "cyclomatic": 12
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cloudwatch/base.py": {
+   "CloudWatch.finalize": {
+    "cognitive": 51,
+    "cyclomatic": 18,
+    "function_lines": 78
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cloudwatch/log_groups.py": {
+   "LogGroups.fetch_all": {
+    "cognitive": 21
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cloudwatch/security_alerting.py": {
+   "assess_security_metric_alerting": {
+    "cognitive": 34,
+    "cyclomatic": 19
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cognito/identity_pools.py": {
+   "IdentityPools._parse_identity_pool": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/resources/cognito/user_pools.py": {
+   "UserPools._parse_user_pool": {
+    "cognitive": 34
+   }
+  },
+  "ScoutSuite/providers/aws/resources/coverage_reconciliation.py": {
+   "": {
+    "file_lines": 436
+   },
+   "_ec2": {
+    "cognitive": 34
+   },
+   "_ecr": {
+    "cognitive": 68,
+    "cyclomatic": 12,
+    "function_lines": 57,
+    "nesting": 6
+   },
+   "_enhanced_rules_match": {
+    "cognitive": 20
+   },
+   "_inspector_evidence": {
+    "cognitive": 23,
+    "cyclomatic": 14,
+    "function_lines": 58
+   },
+   "_s3": {
+    "cognitive": 48,
+    "cyclomatic": 12,
+    "function_lines": 87
+   },
+   "_target_inventory": {
+    "cognitive": 32,
+    "nesting": 5
+   },
+   "_waf": {
+    "cognitive": 45,
+    "cyclomatic": 12,
+    "function_lines": 52
+   }
+  },
+  "ScoutSuite/providers/aws/resources/coverage_reconciliation_deep.py": {
+   "": {
+    "file_lines": 529
+   },
+   "_link_reference": {
+    "cognitive": 25,
+    "parameters": 8
+   },
+   "_selection_for": {
+    "cognitive": 20
+   },
+   "enrich_backup_relationships": {
+    "cognitive": 62,
+    "cyclomatic": 25,
+    "function_lines": 81
+   },
+   "enrich_backup_workload_coverage": {
+    "cognitive": 78,
+    "cyclomatic": 21,
+    "function_lines": 85
+   },
+   "enrich_backup_workload_coverage.inspect": {
+    "cognitive": 25,
+    "cyclomatic": 11
+   },
+   "enrich_inspector_and_waf": {
+    "cognitive": 129,
+    "cyclomatic": 27,
+    "function_lines": 87,
+    "nesting": 6
+   },
+   "reconcile_s3_advanced": {
+    "cognitive": 114,
+    "cyclomatic": 33,
+    "function_lines": 151,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ec2/direct_https.py": {
+   "_ingress_world_https": {
+    "cognitive": 35,
+    "cyclomatic": 15
+   },
+   "classify_direct_public_https": {
+    "cognitive": 36,
+    "cyclomatic": 15
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ec2/instances.py": {
+   "EC2Instances._user_data_evidence": {
+    "cognitive": 23
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ec2/p2_checks.py": {
+   "_unrestricted_egress": {
+    "cyclomatic": 11
+   },
+   "annotate_egress": {
+    "cognitive": 64,
+    "cyclomatic": 12,
+    "nesting": 5
+   },
+   "annotate_ssh_key_reuse": {
+    "cognitive": 21
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ec2/securitygroups.py": {
+   "SecurityGroups._parse_security_group_rules": {
+    "cognitive": 19,
+    "function_lines": 55
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ecr_public/repositories.py": {
+   "Repositories.fetch_all": {
+    "cognitive": 20
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
+   "TaskDefinitions.fetch_all": {
+    "cognitive": 61,
+    "function_lines": 112
+   }
+  },
+  "ScoutSuite/providers/aws/resources/eks_public/clusters.py": {
+   "Clusters": {
+    "class_lines": 163
+   },
+   "Clusters._enrich_access": {
+    "cognitive": 22
+   },
+   "Clusters._enrich_pod_identities": {
+    "cognitive": 33
+   },
+   "Clusters._enrich_pod_identities.enrich": {
+    "cognitive": 22
+   },
+   "Clusters._parse_cluster": {
+    "cognitive": 21,
+    "function_lines": 51
+   }
+  },
+  "ScoutSuite/providers/aws/resources/elbv2/dns_front_door.py": {
+   "check_domains": {
+    "cognitive": 39,
+    "cyclomatic": 16,
+    "function_lines": 68
+   },
+   "collect_domains": {
+    "cognitive": 17
+   }
+  },
+  "ScoutSuite/providers/aws/resources/elbv2/load_balancers.py": {
+   "LoadBalancers.fetch_all": {
+    "cognitive": 19
+   }
+  },
+  "ScoutSuite/providers/aws/resources/elbv2/p3b_correlation.py": {
+   "": {
+    "file_lines": 282
+   },
+   "_backend_bypass": {
+    "cognitive": 39,
+    "cyclomatic": 19,
+    "function_lines": 52
+   },
+   "_certificate_host_coverage": {
+    "cognitive": 28,
+    "cyclomatic": 15
+   },
+   "_instance_target_exposure": {
+    "cognitive": 78,
+    "cyclomatic": 20,
+    "function_lines": 54,
+    "nesting": 6
+   },
+   "_route53_alias_hosts": {
+    "cognitive": 50,
+    "cyclomatic": 15,
+    "nesting": 5
+   },
+   "correlate_p3b": {
+    "cognitive": 23
+   }
+  },
+  "ScoutSuite/providers/aws/resources/elbv2/p3d_health.py": {
+   "annotate_alb_health": {
+    "cognitive": 109,
+    "cyclomatic": 22,
+    "function_lines": 80,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/aws/resources/elbv2/waf_exposure.py": {
+   "classify_load_balancer": {
+    "cyclomatic": 11
+   },
+   "origin_exposure": {
+    "cognitive": 52,
+    "cyclomatic": 16,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/resources/guardduty/base.py": {
+   "GuardDutyPublic.fetch_all": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py": {
+   "": {
+    "file_lines": 939
+   },
+   "_eks_routes": {
+    "cognitive": 123,
+    "cyclomatic": 28,
+    "function_lines": 102,
+    "nesting": 6
+   },
+   "_external_principals": {
+    "cognitive": 20
+   },
+   "_kms_inventory_scope": {
+    "cognitive": 16
+   },
+   "_resource_routes": {
+    "cognitive": 167,
+    "cyclomatic": 41,
+    "function_lines": 137,
+    "nesting": 5
+   },
+   "_s3_inventory_scope": {
+    "cognitive": 32,
+    "cyclomatic": 14
+   },
+   "_s3_object_witnesses": {
+    "cognitive": 27,
+    "cyclomatic": 12
+   },
+   "_sources": {
+    "cognitive": 36,
+    "cyclomatic": 11,
+    "nesting": 6
+   },
+   "_trust_blocked": {
+    "cognitive": 17
+   },
+   "_workload_routes": {
+    "cognitive": 169,
+    "cyclomatic": 42,
+    "function_lines": 151,
+    "nesting": 7
+   },
+   "annotate_p5d_attack_paths": {
+    "cognitive": 104,
+    "cyclomatic": 30,
+    "function_lines": 165
+   },
+   "annotate_p5d_attack_paths.emit": {
+    "cognitive": 19,
+    "parameters": 8
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/base.py": {
+   "": {
+    "file_lines": 215
+   },
+   "IAM": {
+    "class_lines": 200
+   },
+   "IAM._parse_action": {
+    "parameters": 10
+   },
+   "IAM._parse_actions": {
+    "parameters": 10
+   },
+   "IAM._parse_resource": {
+    "parameters": 10
+   },
+   "IAM.finalize": {
+    "cognitive": 67,
+    "cyclomatic": 28,
+    "function_lines": 92,
+    "nesting": 7
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/credentialreports.py": {
+   "CredentialReports._user_has_hardware_mfa_devices": {
+    "cognitive": 23,
+    "cyclomatic": 11,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/data_paths_p6d.py": {
+   "_access": {
+    "cognitive": 17
+   },
+   "annotate_p6d_data_paths": {
+    "cognitive": 44,
+    "cyclomatic": 15,
+    "function_lines": 71
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py": {
+   "_inspect_policy": {
+    "cognitive": 31,
+    "cyclomatic": 14
+   },
+   "annotate_instance_s3_grants": {
+    "cognitive": 54,
+    "cyclomatic": 15,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/policy_accuracy.py": {
+   "": {
+    "file_lines": 219
+   },
+   "_suffixes": {
+    "cognitive": 37,
+    "nesting": 6
+   },
+   "creation_permission": {
+    "cognitive": 27
+   },
+   "identity_permission": {
+    "cognitive": 23
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/relationship_graph.py": {
+   "": {
+    "file_lines": 431
+   },
+   "_oidc_scope": {
+    "cognitive": 34,
+    "cyclomatic": 15
+   },
+   "_oidc_trust": {
+    "cognitive": 28,
+    "cyclomatic": 15
+   },
+   "_role_documents": {
+    "cognitive": 30
+   },
+   "_service_trust": {
+    "cognitive": 31,
+    "cyclomatic": 11
+   },
+   "build_relationship_graph": {
+    "cognitive": 79,
+    "cyclomatic": 28,
+    "function_lines": 123
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/relationship_graph_b2.py": {
+   "": {
+    "file_lines": 323
+   },
+   "_candidate_actions": {
+    "parameters": 6
+   },
+   "_oidc_audience_and_subject": {
+    "cognitive": 66,
+    "cyclomatic": 22,
+    "function_lines": 69,
+    "nesting": 6
+   },
+   "_trust_principal": {
+    "cognitive": 33,
+    "cyclomatic": 12
+   },
+   "extend_relationship_graph_b2": {
+    "cognitive": 108,
+    "cyclomatic": 39,
+    "function_lines": 141,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/aws/resources/iam/trust_review.py": {
+   "_source_binding": {
+    "cognitive": 38,
+    "cyclomatic": 12
+   },
+   "review_trust": {
+    "cognitive": 49,
+    "cyclomatic": 20
+   }
+  },
+  "ScoutSuite/providers/aws/resources/identitycenter/base.py": {
+   "": {
+    "file_lines": 247
+   },
+   "IdentityCenter.fetch_all": {
+    "cognitive": 85,
+    "cyclomatic": 22,
+    "function_lines": 122,
+    "nesting": 5
+   },
+   "Instances.fetch_all": {
+    "cognitive": 31,
+    "nesting": 5
+   },
+   "_risk": {
+    "cognitive": 35,
+    "cyclomatic": 16,
+    "function_lines": 52
+   }
+  },
+  "ScoutSuite/providers/aws/resources/inspector2/base.py": {
+   "Inspector2.fetch_all": {
+    "cognitive": 30,
+    "function_lines": 65
+   }
+  },
+  "ScoutSuite/providers/aws/resources/inspector2/reconciliation.py": {
+   "reconcile_inspector_inventory": {
+    "cognitive": 36,
+    "cyclomatic": 13,
+    "function_lines": 74
+   }
+  },
+  "ScoutSuite/providers/aws/resources/kms/keys.py": {
+   "Keys._parse_key": {
+    "cognitive": 29,
+    "function_lines": 72
+   }
+  },
+  "ScoutSuite/providers/aws/resources/macie/base.py": {
+   "MaciePublic.fetch_all": {
+    "cognitive": 57,
+    "cyclomatic": 11,
+    "function_lines": 116
+   }
+  },
+  "ScoutSuite/providers/aws/resources/msk/clusters.py": {
+   "Clusters._parse_provisioned": {
+    "cognitive": 22
+   }
+  },
+  "ScoutSuite/providers/aws/resources/networkfirewall/base.py": {
+   "NetworkFirewallPublic.fetch_all": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/aws/resources/opensearch/domains.py": {
+   "Domains._parse_domain": {
+    "cognitive": 17
+   }
+  },
+  "ScoutSuite/providers/aws/resources/organization_cloudtrail_coverage.py": {
+   "": {
+    "file_lines": 263
+   },
+   "_management_events_complete": {
+    "cognitive": 17
+   },
+   "_trail_inventory": {
+    "cognitive": 26
+   },
+   "reconcile_cloudtrail_organization_coverage": {
+    "cognitive": 56,
+    "cyclomatic": 20,
+    "function_lines": 123
+   }
+  },
+  "ScoutSuite/providers/aws/resources/rds/clusters.py": {
+   "RDSClusters.fetch_all": {
+    "cognitive": 17
+   }
+  },
+  "ScoutSuite/providers/aws/resources/rds/p3d_monitoring.py": {
+   "_alarm_status": {
+    "cognitive": 18
+   },
+   "_event_status": {
+    "cognitive": 30,
+    "cyclomatic": 13
+   },
+   "correlate_rds_monitoring": {
+    "cognitive": 44,
+    "cyclomatic": 11,
+    "function_lines": 51
+   }
+  },
+  "ScoutSuite/providers/aws/resources/rds/p4a_controls.py": {
+   "classify_rds_instance_controls": {
+    "cognitive": 31
+   }
+  },
+  "ScoutSuite/providers/aws/resources/rds/proxies.py": {
+   "RDSProxies.fetch_all": {
+    "cognitive": 25
+   }
+  },
+  "ScoutSuite/providers/aws/resources/rds/proxy_health.py": {
+   "classify_proxy_targets": {
+    "cognitive": 19,
+    "cyclomatic": 11
+   }
+  },
+  "ScoutSuite/providers/aws/resources/s3/exposure.py": {
+   "classify_bucket_exposure": {
+    "cognitive": 19,
+    "cyclomatic": 14
+   }
+  },
+  "ScoutSuite/providers/aws/resources/secretsmanager/secrets.py": {
+   "analyze_policy": {
+    "cognitive": 36,
+    "cyclomatic": 17
+   }
+  },
+  "ScoutSuite/providers/aws/resources/ssm/base.py": {
+   "SSMPublic.fetch_all": {
+    "cognitive": 41,
+    "cyclomatic": 14,
+    "function_lines": 74
+   }
+  },
+  "ScoutSuite/providers/aws/resources/vpc/network_acls.py": {
+   "NetworkACLs._parse_network_acl_entries": {
+    "cognitive": 25
+   }
+  },
+  "ScoutSuite/providers/aws/resources/vpc/peering_connections.py": {
+   "PeeringConnections._peering_routes": {
+    "cognitive": 25
+   }
+  },
+  "ScoutSuite/providers/aws/resources/wafv2/web_acls.py": {
+   "WebACLs": {
+    "class_lines": 158
+   },
+   "WebACLs._normalize": {
+    "cognitive": 71,
+    "cyclomatic": 18,
+    "function_lines": 105
+   }
+  },
+  "ScoutSuite/providers/aws/services.py": {
+   "AWSServicesConfig.__init__": {
+    "cyclomatic": 13,
+    "function_lines": 85
+   }
+  },
+  "ScoutSuite/providers/aws/utils.py": {
+   "format_arn": {
+    "parameters": 6
+   },
+   "snake_keys": {
+    "cognitive": 18,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/azure/authentication_strategy.py": {
+   "AzureAuthenticationStrategy.authenticate": {
+    "cognitive": 43,
+    "cyclomatic": 18,
+    "function_lines": 102,
+    "parameters": 13
+   }
+  },
+  "ScoutSuite/providers/azure/facade/base.py": {
+   "AzureFacade._set_subscriptions": {
+    "cognitive": 23,
+    "cyclomatic": 12,
+    "function_lines": 57
+   }
+  },
+  "ScoutSuite/providers/azure/facade/securitycenter.py": {
+   "SecurityCenterFacade.get_regulatory_compliance_results": {
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/azure/provider.py": {
+   "AzureProvider.__init__": {
+    "parameters": 7
+   },
+   "AzureProvider._match_rbac_roles_and_principals": {
+    "cognitive": 35,
+    "cyclomatic": 12,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/azure/resources/appservice/web_apps.py": {
+   "WebApplication._parse_web_app": {
+    "cyclomatic": 11,
+    "function_lines": 98
+   }
+  },
+  "ScoutSuite/providers/azure/resources/loggingmonitoring/activity_log_alerts.py": {
+   "ActivityLogAlerts.ensure_alert_exist": {
+    "cognitive": 17,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/azure/resources/network/base.py": {
+   "Networks._match_subnets_and_network_interfaces": {
+    "cognitive": 20,
+    "nesting": 5
+   },
+   "Networks._match_subnets_and_security_groups": {
+    "cognitive": 21,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/azure/resources/network/network_interfaces.py": {
+   "NetworkInterfaces._parse_network_interface": {
+    "function_lines": 66
+   }
+  },
+  "ScoutSuite/providers/azure/resources/network/virtual_networks.py": {
+   "VirtualNetworks._parse_virtual_network": {
+    "function_lines": 53
+   }
+  },
+  "ScoutSuite/providers/azure/resources/rbac/roles.py": {
+   "Roles._no_custom_subscription_owner_role_allowed": {
+    "cognitive": 22,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/azure/resources/virtualmachines/instances.py": {
+   "Instances._parse_instance": {
+    "cognitive": 33,
+    "cyclomatic": 19,
+    "function_lines": 105
+   }
+  },
+  "ScoutSuite/providers/base/configs/browser.py": {
+   "get_value_at": {
+    "cognitive": 42,
+    "cyclomatic": 20,
+    "function_lines": 68,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/base/provider.py": {
+   "": {
+    "file_lines": 457
+   },
+   "BaseProvider": {
+    "class_lines": 448
+   },
+   "BaseProvider._go_to_and_do": {
+    "cognitive": 31,
+    "cyclomatic": 14,
+    "nesting": 5
+   },
+   "BaseProvider._new_go_to_and_do": {
+    "cognitive": 52,
+    "cyclomatic": 17,
+    "function_lines": 62,
+    "nesting": 7
+   },
+   "BaseProvider._process_metadata_callbacks": {
+    "cognitive": 121,
+    "cyclomatic": 29,
+    "function_lines": 84,
+    "nesting": 9
+   },
+   "BaseProvider._update_last_run": {
+    "cognitive": 35,
+    "cyclomatic": 12,
+    "function_lines": 56,
+    "nesting": 5
+   },
+   "BaseProvider._update_metadata": {
+    "cognitive": 24
+   }
+  },
+  "ScoutSuite/providers/base/services.py": {
+   "BaseServicesConfig._fetch": {
+    "cognitive": 16
+   }
+  },
+  "ScoutSuite/providers/do/facade/spaces.py": {
+   "": {
+    "file_lines": 211
+   },
+   "SpacesFacade": {
+    "class_lines": 203
+   },
+   "SpacesFacade._get_and_set_s3_acls": {
+    "cognitive": 17
+   }
+  },
+  "ScoutSuite/providers/do/resources/database/databases.py": {
+   "Databases._parse_cluster": {
+    "cognitive": 25,
+    "cyclomatic": 11,
+    "function_lines": 51
+   }
+  },
+  "ScoutSuite/providers/do/resources/droplet/droplets.py": {
+   "Droplets._parse_droplet": {
+    "cognitive": 27,
+    "function_lines": 72,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/gcp/facade/base.py": {
+   "": {
+    "file_lines": 251
+   },
+   "GCPFacade": {
+    "class_lines": 229
+   },
+   "GCPFacade._get_projects_recursively": {
+    "cognitive": 21,
+    "cyclomatic": 14,
+    "function_lines": 64
+   },
+   "GCPFacade.get_enabled_services": {
+    "cognitive": 21
+   },
+   "GCPFacade.is_api_enabled": {
+    "cognitive": 19,
+    "cyclomatic": 18,
+    "function_lines": 56
+   }
+  },
+  "ScoutSuite/providers/gcp/provider.py": {
+   "GCPProvider": {
+    "class_lines": 181
+   },
+   "GCPProvider.__init__": {
+    "parameters": 9
+   },
+   "GCPProvider._match_instances_and_snapshots": {
+    "cognitive": 36,
+    "nesting": 8
+   },
+   "GCPProvider._match_networks_and_firewalls": {
+    "cognitive": 16,
+    "nesting": 6
+   },
+   "GCPProvider._match_networks_and_instances": {
+    "cognitive": 34,
+    "cyclomatic": 11,
+    "nesting": 8
+   },
+   "GCPProvider._match_subnetworks_and_instances": {
+    "cognitive": 43,
+    "cyclomatic": 12,
+    "nesting": 9
+   }
+  },
+  "ScoutSuite/providers/gcp/resources/cloudsql/database_instances.py": {
+   "DatabaseInstances": {
+    "class_lines": 158
+   },
+   "DatabaseInstances._parse_instance": {
+    "function_lines": 62
+   }
+  },
+  "ScoutSuite/providers/gcp/resources/gce/firewalls.py": {
+   "Firewalls._parse_firewall_rules": {
+    "cognitive": 24,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/gcp/resources/iam/domains.py": {
+   "Domains._parse_binding": {
+    "cognitive": 16,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/gcp/resources/iam/groups.py": {
+   "Groups._parse_binding": {
+    "cognitive": 16,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/gcp/resources/iam/users.py": {
+   "Users._parse_binding": {
+    "cognitive": 16,
+    "nesting": 5
+   }
+  },
+  "ScoutSuite/providers/gcp/services.py": {
+   "GCPServicesConfig.__init__": {
+    "parameters": 6
+   }
+  },
+  "ScoutSuite/providers/kubernetes/facade/base.py": {
+   "KubernetesBaseFacade.parse_data": {
+    "cognitive": 49,
+    "cyclomatic": 13,
+    "function_lines": 86,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/kubernetes/facade/core.py": {
+   "CoreFacade.get_resources": {
+    "cognitive": 41,
+    "cyclomatic": 14,
+    "nesting": 6
+   }
+  },
+  "ScoutSuite/providers/kubernetes/facade/extra.py": {
+   "ExtraFacade.get_resources": {
+    "cognitive": 18
+   }
+  },
+  "ScoutSuite/providers/kubernetes/provider.py": {
+   "": {
+    "file_lines": 208
+   },
+   "KubernetesProvider": {
+    "class_lines": 198
+   },
+   "KubernetesProvider._postprocess_regular_resources": {
+    "cognitive": 34,
+    "cyclomatic": 13
+   },
+   "KubernetesProvider.preprocessing": {
+    "cognitive": 28,
+    "cyclomatic": 15
+   }
+  },
+  "ScoutSuite/providers/kubernetes/resources/rbac.py": {
+   "RBAC.finalize": {
+    "cognitive": 109,
+    "cyclomatic": 22,
+    "function_lines": 78,
+    "nesting": 7
+   }
+  },
+  "ScoutSuite/providers/kubernetes/resources/workload.py": {
+   "Workload.finalize": {
+    "cognitive": 22
+   }
+  },
+  "ScoutSuite/providers/utils.py": {
+   "": {
+    "file_lines": 380
+   },
+   "_bounded_workers": {
+    "cyclomatic": 11
+   },
+   "run_concurrently": {
+    "cognitive": 18,
+    "cyclomatic": 11,
+    "nesting": 5
+   }
+  },
+  "tests/fixtures.py": {
+   "fixture_inventory": {
+    "cognitive": 24,
+    "cyclomatic": 11
+   },
+   "load_fixture": {
+    "cognitive": 19,
+    "cyclomatic": 11
+   }
+  },
+  "tests/offline.py": {
+   "": {
+    "file_lines": 212
+   },
+   "OfflineGuard": {
+    "class_lines": 173
+   },
+   "OfflineGuard._install_sdk_guards": {
+    "cognitive": 20,
+    "cyclomatic": 11
+   },
+   "OfflineGuard.install": {
+    "cyclomatic": 13,
+    "function_lines": 58
+   }
+  },
+  "tests/test_aws_coverage_matrix.py": {
+   "": {
+    "file_lines": 236
+   }
+  },
+  "tests/test_aws_provider.py": {
+   "TestAWSProviderClass.test_authenticate": {
+    "function_lines": 66
+   }
+  },
+  "tests/test_ci.py": {
+   "": {
+    "file_lines": 248
+   }
+  },
+  "tests/test_cis71_rc4_additions.py": {
+   "": {
+    "file_lines": 216
+   },
+   "test_s3_effective_bpa_and_securityhub_state_fail_closed": {
+    "function_lines": 63
+   }
+  },
+  "tests/test_findings_report.py": {
+   "": {
+    "file_lines": 238
+   }
+  },
+  "tests/test_m08_evidence_semantics.py": {
+   "test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence": {
+    "function_lines": 51
+   }
+  },
+  "tests/test_m08d_s3_exposure.py": {
+   "": {
+    "file_lines": 203
+   },
+   "TestM08DS3Exposure": {
+    "class_lines": 152
+   },
+   "TestM08DS3Exposure.test_rule_engine_preserves_ids_and_marks_unknown_evidence": {
+    "function_lines": 59
+   },
+   "TestM08DS3Exposure.test_rule_engine_preserves_ids_and_marks_unknown_evidence.scenario": {
+    "function_lines": 57
+   }
+  },
+  "tests/test_m09b_http_wsgi.py": {
+   "test_paginated_sqlite_http_preserves_scalars_and_bounds_nested_data": {
+    "function_lines": 73
+   }
+  },
+  "tests/test_m09b_xss_audit.py": {
+   "": {
+    "file_lines": 301
+   },
+   "check_compiled_markup_blocks_dom_xss_in_real_chromium_when_available": {
+    "function_lines": 61
+   },
+   "check_legacy_js_action_parser_rejects_code_injection_and_malicious_urls": {
+    "function_lines": 55
+   },
+   "test_all_legacy_handlebars_templates_are_scanned_for_unsafe_contexts": {
+    "cognitive": 19
+   }
+  },
+  "tests/test_m10_access_analyzer.py": {
+   "": {
+    "file_lines": 238
+   }
+  },
+  "tests/test_m10_backup.py": {
+   "test_stubber_vaults_plans_and_normalized_resource_evidence": {
+    "function_lines": 67
+   },
+   "test_stubber_vaults_plans_and_normalized_resource_evidence.scenario": {
+    "function_lines": 65
+   }
+  },
+  "tests/test_m10_backup_depth.py": {
+   "": {
+    "file_lines": 270
+   },
+   "test_stubber_selection_details_and_vault_policy": {
+    "function_lines": 52
+   }
+  },
+  "tests/test_m10_cloudtrail_org_coverage.py": {
+   "": {
+    "file_lines": 308
+   }
+  },
+  "tests/test_m10_cross_service_coverage.py": {
+   "": {
+    "file_lines": 293
+   },
+   "fixture": {
+    "function_lines": 55
+   }
+  },
+  "tests/test_m10_ecr.py": {
+   "": {
+    "file_lines": 275
+   }
+  },
+  "tests/test_m10_ecs.py": {
+   "": {
+    "file_lines": 218
+   }
+  },
+  "tests/test_m10_eks.py": {
+   "": {
+    "file_lines": 244
+   }
+  },
+  "tests/test_m10_evidence_depth.py": {
+   "": {
+    "file_lines": 203
+   }
+  },
+  "tests/test_m10_guardduty.py": {
+   "": {
+    "file_lines": 214
+   }
+  },
+  "tests/test_m10_h.py": {
+   "": {
+    "file_lines": 242
+   }
+  },
+  "tests/test_m10_identitycenter.py": {
+   "": {
+    "file_lines": 373
+   },
+   "test_full_inventory_with_group_emails_and_cross_account_admin": {
+    "function_lines": 66
+   },
+   "test_full_inventory_with_group_emails_and_cross_account_admin.run": {
+    "function_lines": 64
+   }
+  },
+  "tests/test_m10_inspector2.py": {
+   "": {
+    "file_lines": 263
+   }
+  },
+  "tests/test_m10_inspector2_coverage_org.py": {
+   "": {
+    "file_lines": 307
+   }
+  },
+  "tests/test_m10_inspector2_scan_types.py": {
+   "": {
+    "file_lines": 223
+   }
+  },
+  "tests/test_m10_macie.py": {
+   "": {
+    "file_lines": 275
+   },
+   "test_stubber_full_read_only_flow_and_pagination": {
+    "function_lines": 52
+   }
+  },
+  "tests/test_m10_networkfirewall.py": {
+   "": {
+    "file_lines": 243
+   },
+   "test_full_stubber_inventory_unknown_vs_referenced_routing": {
+    "function_lines": 97
+   },
+   "test_full_stubber_inventory_unknown_vs_referenced_routing.scenario": {
+    "function_lines": 94
+   }
+  },
+  "tests/test_m10_organizations.py": {
+   "": {
+    "file_lines": 340
+   }
+  },
+  "tests/test_m10_q_deep_coverage.py": {
+   "": {
+    "file_lines": 265
+   },
+   "fixture": {
+    "function_lines": 52
+   }
+  },
+  "tests/test_m10_q_operational_evidence.py": {
+   "": {
+    "file_lines": 230
+   }
+  },
+  "tests/test_m10_report_evidence_completeness.py": {
+   "": {
+    "file_lines": 235
+   }
+  },
+  "tests/test_m10_securityhub.py": {
+   "": {
+    "file_lines": 237
+   }
+  },
+  "tests/test_m10_sparse_service_inventory.py": {
+   "": {
+    "file_lines": 210
+   }
+  },
+  "tests/test_m10_ssm.py": {
+   "": {
+    "file_lines": 324
+   }
+  },
+  "tests/test_m10_wafv2.py": {
+   "": {
+    "file_lines": 323
+   },
+   "detail": {
+    "parameters": 6
+   },
+   "test_both_scopes_and_normalized_resources_with_stubbed_sdk": {
+    "function_lines": 84
+   },
+   "test_both_scopes_and_normalized_resources_with_stubbed_sdk.scenario": {
+    "function_lines": 82
+   },
+   "test_safe_rule_summary_and_waf_action_evidence": {
+    "function_lines": 62
+   }
+  },
+  "tests/test_m10_wafv2_associations.py": {
+   "": {
+    "file_lines": 312
+   },
+   "test_denied_api_gateway_is_unknown_but_known_alb_is_preserved": {
+    "cognitive": 19
+   },
+   "test_denied_api_gateway_is_unknown_but_known_alb_is_preserved.scenario": {
+    "nesting": 5
+   }
+  },
+  "tests/test_main.py": {
+   "": {
+    "file_lines": 510
+   },
+   "TestAsyncAPI.test_async_api_from_existing_loop.run_in_existing_loop": {
+    "nesting": 6
+   },
+   "TestAsyncAPI.test_run_async_creates_its_own_loop.call_run_async": {
+    "nesting": 6
+   },
+   "TestCancellationHandling.test_keyboard_interrupt_returns_130": {
+    "nesting": 5
+   },
+   "TestFreshProcessNoImplicitLoop.test_cli_works_without_existing_loop.run_test": {
+    "nesting": 5
+   },
+   "TestUnexpectedChildExceptions.test_child_exception_returns_error_code": {
+    "nesting": 5
+   }
+  },
+  "tests/test_metamorphic_adversarial.py": {
+   "": {
+    "file_lines": 380
+   }
+  },
+  "tests/test_p3b_cross_resource.py": {
+   "": {
+    "file_lines": 267
+   }
+  },
+  "tests/test_p3d_security_gap_closure.py": {
+   "": {
+    "file_lines": 325
+   }
+  },
+  "tests/test_p4a_five_coverage_gaps.py": {
+   "": {
+    "file_lines": 255
+   }
+  },
+  "tests/test_p4b2_iam_paths.py": {
+   "": {
+    "file_lines": 278
+   }
+  },
+  "tests/test_p4b_iam_evidence_completeness.py": {
+   "role": {
+    "parameters": 8
+   }
+  },
+  "tests/test_p4b_iam_relationship_graph.py": {
+   "": {
+    "file_lines": 235
+   }
+  },
+  "tests/test_p4f2_semantic_replay.py": {
+   "": {
+    "file_lines": 271
+   },
+   "report": {
+    "function_lines": 61
+   }
+  },
+  "tests/test_p4f_evidence_snapshots.py": {
+   "": {
+    "file_lines": 246
+   }
+  },
+  "tests/test_p5_hardening_findings_replay.py": {
+   "": {
+    "file_lines": 237
+   },
+   "test_full_p5d_source_never_leaks_into_p5c_semantic_snapshot": {
+    "function_lines": 55
+   }
+  },
+  "tests/test_p5_phase1_synthetic_aws.py": {
+   "": {
+    "file_lines": 207
+   },
+   "_apply_patch": {
+    "cognitive": 20
+   }
+  },
+  "tests/test_p5_phase3_lab_cases.py": {
+   "": {
+    "file_lines": 314
+   }
+  },
+  "tests/test_p5a_iam_accuracy.py": {
+   "": {
+    "file_lines": 321
+   }
+  },
+  "tests/test_p5b2_finding_cards.py": {
+   "assess": {
+    "parameters": 6
+   }
+  },
+  "tests/test_p5b_finding_confidence.py": {
+   "assessed": {
+    "parameters": 8
+   }
+  },
+  "tests/test_p5c_adversarial_replay.py": {
+   "": {
+    "file_lines": 289
+   }
+  },
+  "tests/test_p5d2_report_podidentity.py": {
+   "": {
+    "file_lines": 363
+   },
+   "test_p5d2_graph_witness_rejects_cross_resource_reassignment_and_bad_hash": {
+    "function_lines": 52
+   }
+  },
+  "tests/test_p5d_attack_paths.py": {
+   "": {
+    "file_lines": 402
+   },
+   "role": {
+    "parameters": 6
+   },
+   "scan": {
+    "parameters": 6
+   }
+  },
+  "tests/test_p6b_danger_rules.py": {
+   "": {
+    "file_lines": 466
+   }
+  },
+  "tests/test_p6b_rule_evidence.py": {
+   "": {
+    "file_lines": 301
+   },
+   "test_each_declared_field_is_needed_for_a_verdict": {
+    "cognitive": 16,
+    "nesting": 5
+   }
+  },
+  "tests/test_p6b_warning_rules.py": {
+   "": {
+    "file_lines": 471
+   },
+   "network": {
+    "parameters": 6
+   },
+   "security_group": {
+    "parameters": 6
+   }
+  },
+  "tests/test_p6e_cis_evidence.py": {
+   "": {
+    "file_lines": 379
+   }
+  },
+  "tests/test_p6e_cognito_docdb.py": {
+   "": {
+    "file_lines": 205
+   }
+  },
+  "tests/test_p6e_streaming.py": {
+   "cluster": {
+    "parameters": 6
+   }
+  },
+  "tests/test_p6h_collection_gaps.py": {
+   "": {
+    "file_lines": 277
+   }
+  },
+  "tests/test_rc8_disabled_service_evidence.py": {
+   "": {
+    "file_lines": 357
+   }
+  },
+  "tests/test_rc8_security_service_enablement.py": {
+   "": {
+    "file_lines": 228
+   }
+  },
+  "tests/test_rc9_alb_waf.py": {
+   "": {
+    "file_lines": 273
+   },
+   "permission": {
+    "parameters": 6
+   }
+  },
+  "tests/test_rc9_config_secrets.py": {
+   "": {
+    "file_lines": 253
+   }
+  },
+  "tests/test_rc9_secretsmanager.py": {
+   "": {
+    "file_lines": 232
+   }
+  },
+  "tests/test_rc9_status_and_paths.py": {
+   "": {
+    "file_lines": 204
+   }
+  },
+  "tests/test_rule_status_propagation.py": {
+   "run_engine": {
+    "parameters": 6
+   }
+  },
+  "tests/test_utils_conditions.py": {
+   "": {
+    "file_lines": 226
+   },
+   "TestOpinelConditionClass": {
+    "class_lines": 219
+   },
+   "TestOpinelConditionClass.test_pass_condition": {
+    "function_lines": 209
+   }
+  },
+  "tools/audit_scan_evidence.py": {
+   "analyze": {
+    "cognitive": 33,
+    "cyclomatic": 11,
+    "function_lines": 58
+   }
+  },
+  "tools/aws_minimal_policy.py": {
+   "": {
+    "file_lines": 233
+   },
+   "scan_file": {
+    "cognitive": 43,
+    "cyclomatic": 17
+   }
+  },
+  "tools/aws_security_hub_export.py": {
+   "format_finding_to_securityhub_format": {
+    "function_lines": 54
+   }
+  },
+  "tools/capture_report_screens.py": {
+   "capture": {
+    "nesting": 5,
+    "parameters": 6
+   }
+  },
+  "tools/check_advisories.py": {
+   "find_advisories": {
+    "cognitive": 24,
+    "cyclomatic": 11
+   }
+  },
+  "tools/ci.py": {
+   "": {
+    "file_lines": 466
+   },
+   "Pipeline": {
+    "class_lines": 336
+   }
+  },
+  "tools/format_findings.py": {
+   "format_folder": {
+    "cognitive": 17,
+    "cyclomatic": 11,
+    "nesting": 6
+   }
+  },
+  "tools/p3c_quality.py": {
+   "": {
+    "file_lines": 347
+   },
+   "validate_triads": {
+    "cognitive": 55,
+    "cyclomatic": 20,
+    "function_lines": 91,
+    "nesting": 5
+   }
+  },
+  "tools/p4f_evidence.py": {
+   "main": {
+    "function_lines": 77
+   }
+  },
+  "tools/p5_coverage_matrix.py": {
+   "": {
+    "file_lines": 246
+   },
+   "discover_edge_kinds": {
+    "cognitive": 32,
+    "cyclomatic": 13,
+    "function_lines": 71
+   },
+   "validate": {
+    "cognitive": 65,
+    "function_lines": 96
+   }
+  },
+  "tools/p5_finding_goldens.py": {
+   "assert_rule_finding": {
+    "function_lines": 54
+   },
+   "validate_manifest": {
+    "cognitive": 22
+   }
+  },
+  "tools/pci_metrics.py": {
+   "imports": {
+    "cognitive": 33
+   }
+  },
+  "tools/pci_provenance.py": {
+   "": {
+    "file_lines": 532
+   },
+   "classify": {
+    "cognitive": 23,
+    "cyclomatic": 11
+   },
+   "measure": {
+    "cognitive": 43,
+    "cyclomatic": 14,
+    "function_lines": 62
+   },
+   "units": {
+    "cognitive": 25
+   }
+  },
+  "tools/utils.py": {
+   "get_capitalized_title": {
+    "cognitive": 44,
+    "cyclomatic": 13,
+    "nesting": 6
+   }
+  },
+  "tools/verify_distribution.py": {
+   "main": {
+    "cognitive": 36,
+    "cyclomatic": 18,
+    "function_lines": 120,
+    "nesting": 5
+   }
+  },
+  "tools/verify_p5_phase2_pipeline.py": {
+   "": {
+    "file_lines": 491
+   },
+   "_assert_assembled": {
+    "cognitive": 44,
+    "cyclomatic": 13,
+    "function_lines": 100,
+    "nesting": 5
+   },
+   "_browser_check": {
+    "cyclomatic": 11,
+    "function_lines": 56
+   },
+   "_path_for_arn": {
+    "cognitive": 58,
+    "cyclomatic": 26
+   },
+   "_request": {
+    "parameters": 6
+   },
+   "run": {
+    "function_lines": 91,
+    "nesting": 6
+   }
+  },
+  "tools/verify_report_design.py": {
+   "": {
+    "file_lines": 221
+   },
+   "design_problems": {
+    "cognitive": 25,
+    "cyclomatic": 12,
+    "function_lines": 107,
+    "nesting": 5
+   }
+  },
+  "tools/verify_report_e2e.py": {
+   "": {
+    "file_lines": 518
+   },
+   "_synthetic_services": {
+    "function_lines": 73
+   },
+   "run_browser_checks": {
+    "cognitive": 17,
+    "function_lines": 314
+   }
+  },
+  "tools/verify_sqlite_http.py": {
+   "run_http_checks": {
+    "function_lines": 105
+   }
+  }
+ }
+}

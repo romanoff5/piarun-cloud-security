@@ -1,8 +1,8 @@
 # 71 — Architecture ratchet: checker and baseline
 
-Status: needs-triage
-Phase: PCI-03, first ticket. Size: M. Blocked by: approval of the proposal.
-Approval: open. See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
+Status: ready-for-agent
+Phase: PCI-03, first ticket. Size: M. Blocked by: nothing.
+Approval: the owner, 2026-12-25 (E-28). See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -34,3 +34,9 @@ New code keeps the limits of AGENTS.md, and old code does not get worse. A comma
 ## Rollback
 
 Revert the commit; nothing else depends on it.
+
+## Comments
+
+2026-12-25: The baseline has no hashes. A hash of the syntax tree differs between Python 3.11 and 3.14, and a stored hash would have to change with every edit of old code. Moved code is
+recognized by its text in the earlier commit instead. Renamed files are followed with Git. Numbers against the inventory: cyclomatic complexity 205 instead of 463, because `mccabe` does not
+count `assert`, `and`, `or` and comprehensions; nesting 86 instead of 83, because `match` and `try` with `except*` count. All others are equal.

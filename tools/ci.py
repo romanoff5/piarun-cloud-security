@@ -154,8 +154,7 @@ class Pipeline:
                 except Exception as error:
                     errors.append((name, error))
         if errors:
-            names = ', '.join(name for name, _ in errors)
-            raise RuntimeError('Parallel CI gates failed: ' + names) from errors[0][1]
+            raise RuntimeError('Parallel CI gates failed: ' + ', '.join(name for name, _ in errors)) from errors[0][1]
 
     @staticmethod
     def constraint(name, extension='txt'):
@@ -358,6 +357,7 @@ class Pipeline:
 
     def lint(self):
         self.run([python_at(self.root, 'test'), '-m', 'flake8', '.'], cwd=SOURCE)
+        self._run_tool('tools/architecture_ratchet.py', 'check', '--base', os.environ.get('RATCHET_BASE', ''))
 
     def tests(self):
         self.run([python_at(self.root, 'test'), '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',

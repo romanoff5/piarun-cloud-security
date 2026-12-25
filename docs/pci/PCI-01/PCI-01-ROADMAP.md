@@ -145,7 +145,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Objective:** define what the new product exchanges, before the first replacement.
 - **Scope:** typed internal model; provider, engine, rule and report contracts; mapping of the model to results schema 1; decision records in `docs/adr/`;
   CI checks for imports, ledger completeness and falling line counts; review of the 50 local modules without inherited imports. First ticket: the
-  [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md) (tickets 71 and 72, not approved yet), so that new code of this phase is already checked by it.
+  [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md) (tickets 71 and 72), so that new code of this phase is already checked by it.
 - **Exclusions:** engine, collectors, a new external schema.
 - **Prerequisites:** PCI-02; PCI-02A, or a list of its open defects.
 - **Tests:** round trip from model to schema 1; a deliberate violation fails each new check.

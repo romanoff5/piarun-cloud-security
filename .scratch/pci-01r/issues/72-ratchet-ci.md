@@ -1,8 +1,8 @@
 # 72 — Architecture ratchet: CI gate
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-03. Size: S. Blocked by: [71](71-ratchet-checker.md).
-Approval: open. See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
+Approval: the owner, 2026-12-25 (E-28). See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
