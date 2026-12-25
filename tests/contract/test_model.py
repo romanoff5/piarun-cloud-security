@@ -1,6 +1,5 @@
 """The internal model cannot say "secure" without evidence, and nobody can change what it says."""
 import dataclasses
-import datetime
 import itertools
 import pickle
 
@@ -9,7 +8,7 @@ import pytest
 from piarun.model import (
     GLOBAL, CheckedItem, Evidence, FindingStatus, FrozenMap, Inventory, Level, Marker, Outcome, Place, Resource, ResourceRef,
     Results, Run, Secret, SecretError, Unlisted, freeze)
-from tests.contract.model_samples import ACCOUNT, bucket, finding, gap, item, place, ref
+from tests.contract.model_samples import ACCOUNT, NOW, bucket, finding, gap, item, place, ref
 
 
 S, I, U, N = Outcome.SECURE, Outcome.INSECURE, Outcome.UNKNOWN, Outcome.NOT_APPLICABLE
@@ -97,6 +96,8 @@ def test_a_gap_in_one_region_concerns_its_service_only():
     assert results(inventory, other, named).findings[0].status is FindingStatus.INCOMPLETE
     with pytest.raises(ValueError, match='another service'):
         finding(S, gaps=inventory.gaps)
+    with pytest.raises(ValueError, match='item of another service'):
+        finding(excepted=(item(service='ec2'),))
 
 
 def test_a_gap_of_the_account_concerns_every_service():
@@ -174,9 +175,6 @@ def test_a_secret_is_stored_as_present_only():
         'password': Marker.PRESENT, 'key': Marker.ABSENT}
     with pytest.raises(SecretError):
         Evidence({'password': password}, 'ec2:DescribeInstanceAttribute')
-
-
-NOW = datetime.datetime(2026, 12, 25, tzinfo=datetime.timezone.utc)
 
 
 def test_values_keep_what_the_provider_said():

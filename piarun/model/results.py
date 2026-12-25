@@ -21,6 +21,7 @@ class Run:
 class Results:
     """An account, the services that were assessed, what was collected and what was found.
 
+    limited: the scan left out services of the account, or a saved report calls itself incomplete without a reason.
     A finding with nothing flagged is incomplete if its service has gaps. Otherwise it would claim more than was read.
     """
 
@@ -29,6 +30,7 @@ class Results:
     services: tuple[str, ...] = ()
     inventory: Inventory = Inventory()
     findings: tuple[Finding, ...] = ()
+    limited: bool = False
 
     def __post_init__(self) -> None:
         if self.account.service is not None:
@@ -46,5 +48,5 @@ class Results:
 
     @property
     def is_complete(self) -> bool:
-        """No gap, and no finding that lacks data."""
-        return self.inventory.is_complete and not any(finding.lacks_data for finding in self.findings)
+        """The whole account was read: nothing left out, no gap, and no finding that lacks data."""
+        return not self.limited and self.inventory.is_complete and not any(finding.lacks_data for finding in self.findings)

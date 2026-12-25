@@ -64,6 +64,10 @@ class CheckedItem:
         if self.outcome is Outcome.SECURE and not (self.evidence and self.evidence.values):
             raise ValueError('Nothing is secure without an observed value')
 
+    @property
+    def service(self) -> str | None:
+        return self.resource.service if isinstance(self.resource, Place) else self.resource.place.service
+
     def sort_key(self) -> tuple[object, ...]:
         """The key at the end, because two elements can be at one position in two reports, but not in one."""
         ref = self.resource
@@ -125,6 +129,8 @@ class Finding:
             raise ValueError(f'{self.rule_id}: only an insecure item can be excepted')
         if not all(gap.place.covers(self.service) for gap in self.gaps):
             raise ValueError(f'{self.rule_id}: a gap of another service')
+        if any(item.service != self.service for item in self.items + self.excepted):
+            raise ValueError(f'{self.rule_id}: an item of another service')
 
     def with_outcome(self, outcome: Outcome) -> tuple[CheckedItem, ...]:
         return tuple(item for item in self.items if item.outcome is outcome)

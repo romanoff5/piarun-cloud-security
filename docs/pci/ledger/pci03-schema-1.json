@@ -1,0 +1,26 @@
+{
+  "component": "Mapping between the model and results schema 1",
+  "ticket": ".scratch/pci-01r/issues/82-mapping-to-schema-1.md",
+  "date": "2026-12-25",
+  "kind": "component",
+  "files": ["piarun/contracts/*"],
+  "sources": [
+    {"type": "requirement", "reference": "docs/pci/EXTERNAL-CONTRACTS.md", "used_for": "Files, fields, identifiers and their meaning"},
+    {"type": "requirement", "reference": "docs/adr/0002-internal-model-and-external-formats.md", "used_for": "One place that knows field names; nothing is lost"},
+    {"type": "requirement", "reference": "tests/contract/schema.py", "used_for": "Required fields and types"},
+    {"type": "observed-output", "reference": "28 results files of synthetic scans of three providers, JavaScript and SQLite, with exceptions, after --update and of an earlier report", "used_for": "Tree of the inventory, observations, table of the database, order of names"},
+    {"type": "standard", "reference": "RFC 8259, https://www.rfc-editor.org/rfc/rfc8259", "used_for": "What is no JSON: NaN, infinity, unclear duplicates of names"},
+    {"type": "standard", "reference": "https://www.sqlite.org/security.html", "used_for": "Reading a database from somebody else"}
+  ],
+  "decisions": [
+    "The document is computed from the model, and only the difference to the file is carried. A contradiction is therefore visible and can be tested",
+    "The words of a file are written back only while the model computes the same as when it was read",
+    "What the file claims never makes the model more optimistic: a gap of the service or an undetermined item prevents a pass",
+    "Carried fields are refused for another inventory, because counts and graphs in them would be wrong",
+    "A file above a limit is refused as a whole and never cut"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "reviewer": "pending",
+  "limits": "The format itself is that of today's product. The description that was used was written by a session that had read inherited code"
+}

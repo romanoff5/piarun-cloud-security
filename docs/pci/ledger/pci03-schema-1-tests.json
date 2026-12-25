@@ -1,0 +1,28 @@
+{
+  "component": "Tests of the mapping to results schema 1",
+  "ticket": ".scratch/pci-01r/issues/82-mapping-to-schema-1.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/mapping.py",
+    "tests/contract/test_mapping_accounts.py",
+    "tests/contract/test_mapping_fields.py",
+    "tests/contract/test_mapping_changes.py",
+    "tests/contract/test_hostile_files.py",
+    "tests/contract/test_results_files.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/82-mapping-to-schema-1.md", "used_for": "List of tests"},
+    {"type": "requirement", "reference": "docs/pci/EXTERNAL-CONTRACTS.md", "used_for": "Fields, and what they have to mean in the model"},
+    {"type": "observed-output", "reference": "Results of synthetic scans", "used_for": "Input of the tests, and the known contradictions in is_expected()"}
+  ],
+  "decisions": [
+    "Besides the canonical comparison, text with types is compared, because the canonical one leaves out unknown fields",
+    "Carried fields could hide a mistake of the mapping. So contradictions have to be known ones, and the model is also written without carried fields",
+    "Today's reader has to read what piarun writes"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "reviewer": "pending",
+  "limits": "Azure and Google Cloud are covered by one service each, as in tests/contract"
+}
