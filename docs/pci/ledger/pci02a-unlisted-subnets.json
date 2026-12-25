@@ -1,0 +1,35 @@
+{
+  "component": "Regression test for D-12",
+  "ticket": ".scratch/pci-01r/issues/65-d12-unlisted-subnet-loses-the-report.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_unlisted_subnets.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/provider.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/65-d12-unlisted-subnet-loses-the-report.md",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "An instance whose subnet is not in the report stays in the report. The refused list is already a gap"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

@@ -511,12 +511,12 @@ class AWSProvider(BaseProvider):
             subnet['network_acl'] = acl_id
 
     def _match_instances_and_subnets(self):
-        ec2_instances = self._get_ec2_instances_details(['id', 'vpc', 'region', 'SubnetId'])  # fetch all EC2 instances with only required fields
-        for instance in ec2_instances.values():
-            subnet = self.services['vpc']['regions'][instance['region']]['vpcs'][instance['vpc']]['subnets'][instance['SubnetId']]  # find the subnet reference
-            manage_dictionary(subnet, 'instances', [])  # initialize instances list for the subnet (if not already set)
-            if instance['id'] not in subnet['instances']:  # if instance is not already mapped to the subnet
-                subnet['instances'].append(instance['id'])  # append EC2 instance ID to instance list in subnet
+        regions = self.services['vpc']['regions']
+        for instance in self._get_ec2_instances_details(['id', 'vpc', 'region', 'SubnetId']).values():
+            vpc = regions[instance['region']]['vpcs'].get(instance['vpc'], {})
+            subnet = vpc.get('subnets', {}).get(instance['SubnetId'])  # Without the list of subnets, which is a recorded gap.
+            if subnet is not None and instance['id'] not in subnet.setdefault('instances', []):
+                subnet['instances'].append(instance['id'])
 
     def _get_ec2_instances_details(self, details=None):
         """
