@@ -1,7 +1,7 @@
 # PCI-03 Acceptance: contracts and full governance
 
 2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md). Specification: [PCI-03](../../../.scratch/pci-03/spec.md).
-**Result: provisionally accepted by the owner on 2026-12-25 (E-34). The [verification](VERIFICATION.md) is complete; final acceptance is the owner's.** The sessions that did the work also checked it. Nobody else has reviewed it.
+**Result: accepted by the owner on 2026-12-26 (E-38), after the [verification](VERIFICATION.md).** The sessions that did the work also checked it. Nobody else has reviewed it.
 
 ## Results
 
@@ -22,7 +22,7 @@
 | A deliberate violation of each boundary, limit and ledger rule fails | Met, see below |
 | A reviewer traces one component from its sources to the commit | Met, see below |
 | Contract tests, golden files and scan results are unchanged by this phase | Met: no commit of tickets 71 to 83 changes a file in `ScoutSuite/`. The repairs D-18 to D-25 changed scan results on the same days. They belong to PCI-02A |
-| The owner has seen the results before PCI-04 starts | **Open** |
+| The owner has seen the results before PCI-04 starts | Met on 2026-12-26 |
 
 ## Deliberate violations
 

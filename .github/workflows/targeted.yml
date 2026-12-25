@@ -8,10 +8,18 @@ on:
       check:
         description: What to run
         type: choice
-        options: [violations, line-counts, shallow, tests, all]
+        options: [violations, line-counts, shallow, tests, strength, all]
         default: violations
       tests:
-        description: Test files for "tests", separated by a space
+        description: Test files for "tests", or the new tests for "strength", separated by a space
+        type: string
+        default: ''
+      module:
+        description: Module for "strength", for example ScoutSuite.core.conditions
+        type: string
+        default: ''
+      old:
+        description: Old tests for "strength"
         type: string
         default: ''
 
@@ -89,11 +97,14 @@ jobs:
           done
   tests:
     name: Selected tests
-    if: inputs.check == 'tests'
+    if: inputs.check == 'tests' || inputs.check == 'strength'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       SCOUT_CI_ENFORCE_OS_ISOLATION: '1'
+      CHECK: ${{ inputs.check }}
+      MODULE: ${{ inputs.module }}
+      OLD: ${{ inputs.old }}
       SOURCE_DATE_EPOCH: '1793404800'
       TESTS: ${{ inputs.tests }}
     steps:
@@ -104,11 +115,20 @@ jobs:
         with:
           python-version: '3.14.10'
       - name: Accept only paths of tests
-        run: '[[ "$TESTS" =~ ^tests/[A-Za-z0-9_/]+\.py( tests/[A-Za-z0-9_/]+\.py)*$ ]]'
+        run: |
+          paths='^tests/[A-Za-z0-9_/]+\.py( tests/[A-Za-z0-9_/]+\.py)*$'
+          [[ "$TESTS" =~ $paths ]]
+          [[ "$CHECK" == tests || ( "$OLD" =~ $paths && "$MODULE" =~ ^(ScoutSuite|piarun)[A-Za-z0-9_.]*$ ) ]]
       - name: Prepare the environment of the CI and run the tests
         run: |
           export SCOUT_CI_ROOT="$RUNNER_TEMP/scoutsuite-ci"
           python -B tools/ci.py acquire
           python -B tools/ci.py build
           read -ra paths <<< "$TESTS"
-          "$SCOUT_CI_ROOT/test/bin/python" -B -m pytest -q -p no:cacheprovider "${paths[@]}"
+          python="$SCOUT_CI_ROOT/test/bin/python"
+          if [[ "$CHECK" == tests ]]; then
+            "$python" -B -m pytest -q -p no:cacheprovider "${paths[@]}"
+          else
+            read -ra old <<< "$OLD"
+            "$python" -B tools/compare_test_strength.py "$MODULE" --old "${old[@]}" --new "${paths[@]}"
+          fi

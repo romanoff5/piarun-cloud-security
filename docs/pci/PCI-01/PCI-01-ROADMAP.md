@@ -161,7 +161,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Tests:** canonical comparison of both engines over all rules of all providers; order and missing values; time budget.
 - **Acceptance:** every difference is approved or repaired; an error never becomes a clean result; the old engine can be selected.
 - **Risk:** hidden meaning in old conditions. **Benefit:** unknown becomes a real outcome for every rule.
-- **Plan:** [specification](../../../.scratch/pci-04/spec.md) with tickets 89 to 101, for the owner's review.
+- **Plan:** [specification](../../../.scratch/pci-04/spec.md) with tickets 89 to 101. Started on 2026-12-26.
 
 ### PCI-05 Provider runtime and AWS adapter - effort XL
 
@@ -275,7 +275,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 and PCI-02A are done. PCI-03 is provisionally accepted ([results](../PCI-03/ACCEPTANCE.md), [verification](../PCI-03/VERIFICATION.md)). The [plan for PCI-04](../../../.scratch/pci-04/spec.md) waits for the owner; no implementation has started.** X-08, X-10, X-12 and X-19 to X-23 are repaired. Still to decide: the other
+**PCI-02 and PCI-02A are done. PCI-03 is accepted ([results](../PCI-03/ACCEPTANCE.md), [verification](../PCI-03/VERIFICATION.md)). The [plan for PCI-04](../../../.scratch/pci-04/spec.md) is approved, and the phase has started.** X-08, X-10, X-12 and X-19 to X-23 are repaired. Still to decide: the other
 [disagreements](../PCI-02/DISAGREEMENTS.md).
 
 ## Relation to the improvement plan

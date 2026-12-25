@@ -1,6 +1,6 @@
 # PCI-03 — Contracts and full governance
 
-Date: 2026-12-25. Status: started by the owner on 2026-12-25 (E-28). Tickets 71, 72 and 77 to 83 are done. [Acceptance](../../docs/pci/PCI-03/ACCEPTANCE.md); the owner's review is open.
+Date: 2026-12-25. Status: started by the owner on 2026-12-25 (E-28). Tickets 71, 72 and 77 to 83 are done. [Acceptance](../../docs/pci/PCI-03/ACCEPTANCE.md); accepted by the owner on 2026-12-26 (E-38).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-03](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-03-contracts-and-full-governance---effort-m).
 
 ## Problem
@@ -51,4 +51,4 @@ ordinary development for the rest; one session for 80 to 82 gives the better evi
 - [x] A deliberate violation of each boundary, limit and ledger rule fails CI checks.
 - [x] A reviewer traces one component from its sources over the ledger to the commit.
 - [x] Contract tests, golden files and scan results of today's product are unchanged.
-- [ ] The owner has seen the results before PCI-04 starts.
+- [x] The owner has seen the results before PCI-04 starts.

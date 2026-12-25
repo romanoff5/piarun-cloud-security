@@ -1,6 +1,6 @@
 # PCI-04 — Assessment engine
 
-Date: 2026-12-25. Status: **plan for the owner's review. No implementation has started.** It starts after the owner has accepted PCI-03 and this plan.
+Date: 2026-12-25. Status: **started by the owner on 2026-12-26 (E-38).** The three recommendations below are accepted (E-39 to E-41).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-04](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-04-assessment-engine---effort-l).
 
 ## Problem
@@ -64,9 +64,9 @@ Measured with `tools/pci_inherited_lines.py`. An indicator of the migration, no 
 
 The number stands still for five stages. Those stages are measured by what works instead: operators with cases, rules that both engines judge alike, services with moved evidence.
 
-## Decisions for the owner
+## Decisions of the owner
 
-| ID | Question | Recommendation |
+| ID | Question | Accepted on 2026-12-26 |
 |---|---|---|
 | A | Four files counted for PCI-04 are no engine: text output, reading files, helpers, exception types. 96 provider files use `console.py`. Where do they go? | To PCI-08 with the application. The record then moves 390 lines from PCI-04 to PCI-08 as a named adjustment; the total stays |
 | B | How is an engine selected? | A new option `--engine inherited\|piarun`. It adds to the [contract](../../docs/pci/EXTERNAL-CONTRACTS.md#command-line) and changes nothing that exists. It goes with ticket 100 |

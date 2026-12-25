@@ -1,6 +1,6 @@
 # PCI-03 Verification
 
-2026-12-25, asked for by the owner (E-34). **State: complete; submitted for the owner's final acceptance.**
+2026-12-25, asked for by the owner (E-34). **State: complete; accepted by the owner on 2026-12-26 (E-38).**
 
 **Revision:** everything below was run on GitHub for the published commit `4d3166047`: [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51861324459),
 [targeted checks](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51861324996) and [advisories](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51861324565). All passed.

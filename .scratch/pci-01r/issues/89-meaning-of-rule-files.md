@@ -1,8 +1,8 @@
 # 89 — Meaning of rule files
 
-Status: needs-triage
-Phase: PCI-04. Size: M. Blocked by: the owner's start of PCI-04. Session: any; it records what it has read.
-Approval: open; the owner reviews the [plan](../../pci-04/spec.md) first.
+Status: ready-for-agent
+Phase: PCI-04. Size: M. Blocked by: -. Session: any; it records what it has read.
+Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal

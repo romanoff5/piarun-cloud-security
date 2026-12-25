@@ -1,0 +1,44 @@
+{
+  "component": "Cases for rule files",
+  "ticket": ".scratch/pci-01r/issues/89-meaning-of-rule-files.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/operator_cases.py",
+    "tests/contract/rule_file_cases.py",
+    "tests/contract/rule_format.py",
+    "tests/contract/test_rule_format.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/RULE-FORMAT.md",
+      "used_for": "Expected outcomes and the words that are allowed"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 4632, RFC 4291, IANA special-purpose address registry, ISO 8601",
+      "used_for": "Ranges, private addresses, dates"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html",
+      "used_for": "Actions, principals, resources and wildcards"
+    }
+  ],
+  "decisions": [
+    "Data without an engine, so that both engines run the same cases",
+    "A case that today answers differently names today and its disagreement. It fails when either changes"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, PCI-04 plan, ticket 89, rule files and rulesets, answers of the running engine"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited engine in earlier tickets. The meaning was taken from the files, the decisions of the owner and public documentation"
+  },
+  "reviewer": "pending",
+  "limits": "Cases for what the files use and for the boundaries that were thought of. The comparison of both engines in ticket 95 adds data for every rule"
+}

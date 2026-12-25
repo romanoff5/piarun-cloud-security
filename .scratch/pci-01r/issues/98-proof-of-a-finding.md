@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Phase: PCI-04. Size: M. Blocked by: [93](93-engine.md). Session: **new, without inherited code**.
-Approval: open; the owner reviews the [plan](../../pci-04/spec.md) first.
+Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal

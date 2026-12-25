@@ -65,7 +65,11 @@ Further instructions of the same day:
 | E-34 | Owner, 2026-12-25: PCI-03 is provisionally accepted. Final acceptance needs the verification, and the CI on the published commit. The engine waits for this evidence and for the reviewed plan of PCI-04 | [Verification](../PCI-03/VERIFICATION.md), [plan](../../../.scratch/pci-04/spec.md) |
 | E-35 | Owner, 2026-12-25: the audited number, the number after changes of the method and the number now are stated apart. The change for the licence text is no replaced code | [Verification](../PCI-03/VERIFICATION.md#inherited-lines) |
 | E-36 | Owner, 2026-12-25: experiments with history, shallow or broken repositories only in disposable clones; slow checks on GitHub | `AGENTS.md` |
-| E-37 | The gate for inherited lines runs in the Linux job only: same result, a quarter of the time. Proposed to the owner with the verification | [Verification](../PCI-03/VERIFICATION.md#time) |
+| E-37 | The gate for inherited lines runs in the Linux job only: same result, a quarter of the time. Accepted by the owner with the verification | [Verification](../PCI-03/VERIFICATION.md#time) |
+| E-38 | Owner, 2026-12-26: PCI-03 is finally accepted, and PCI-04 starts as planned | [Plan](../../../.scratch/pci-04/spec.md) |
+| E-39 | Owner, 2026-12-26: console, file, helper and exception modules move from PCI-04 to PCI-08. A named adjustment of 390 lines between phases; the total stays | [Ticket 101](../../../.scratch/pci-01r/issues/101-remove-the-old-rule-loading.md) |
+| E-40 | Owner, 2026-12-26: a new option `--engine` selects the engine during the transition | [Ticket 94](../../../.scratch/pci-01r/issues/94-bridge-and-package.md) |
+| E-41 | Owner, 2026-12-26: the inherited engine is deleted only after the owner has used the new one and confirms | [Ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

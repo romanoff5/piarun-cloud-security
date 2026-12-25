@@ -13,6 +13,8 @@ from ScoutSuite.__main__ import run_async
 from ScoutSuite.core import utils as engine_utils
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.core.processingengine import ProcessingEngine
+from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.core.undetermined import decide
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract.aws_account import REGION
@@ -20,6 +22,7 @@ from tests.contract.aws_transport import connected
 
 
 NAME = 'synthetic'
+ACCOUNT = '111111111111'
 
 
 class Run:
@@ -160,3 +163,21 @@ def inverted_conditions():
     """Fault: every rule decides the opposite. A useful rule case has to notice it."""
     original = engine_utils.pass_conditions
     return patch.object(engine_utils, 'pass_conditions', lambda *args, **kwargs: not original(*args, **kwargs))
+
+
+def answer(operator, expected, value):
+    """True, False, or None if the engine cannot tell."""
+    return decide(copy.deepcopy(value), operator, copy.deepcopy(expected))
+
+
+def judge(folder, rule, entries, services):
+    """Findings by rule ID for one rule file, its entries in a ruleset, and collected data."""
+    (folder / 'findings').mkdir()
+    (folder / 'findings/example.json').write_text(json.dumps(rule), encoding='utf-8')
+    ruleset = folder / 'ruleset.json'
+    ruleset.write_text(json.dumps({'about': 'Synthetic', 'rules': {'example.json': entries}}), encoding='utf-8')
+    services = copy.deepcopy(services)
+    ProcessingEngine(Ruleset(cloud_provider='aws', environment_name='synthetic', filename=str(ruleset),
+                             rules_dir=[str(folder / 'findings')], account_id=ACCOUNT)).run(
+        SimpleNamespace(services=services, service_list=list(services), provider_code='aws', account_id=ACCOUNT))
+    return {rule_id: finding for service in services.values() for rule_id, finding in (service.get('findings') or {}).items()}

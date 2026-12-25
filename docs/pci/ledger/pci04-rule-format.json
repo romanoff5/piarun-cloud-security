@@ -1,0 +1,47 @@
+{
+  "component": "Description of rule files",
+  "ticket": ".scratch/pci-01r/issues/89-meaning-of-rule-files.md",
+  "date": "2026-12-26",
+  "kind": "description",
+  "files": [
+    "docs/pci/RULE-FORMAT.md"
+  ],
+  "sources": [
+    {
+      "type": "observed-output",
+      "reference": "769 rule files, 13 condition files, 5 filters and 28 rulesets of seven providers",
+      "used_for": "Fields, operators, macros and forms that exist"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md and tickets 16 and 17",
+      "used_for": "Outcome without a value, and identity of items"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 4632, RFC 4291, IANA special-purpose address registry, ISO 8601",
+      "used_for": "Ranges, private addresses, dates"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html",
+      "used_for": "Actions, principals, resources and wildcards"
+    }
+  ],
+  "decisions": [
+    "One rule for a missing value and one for a wrong type, instead of one for each operator",
+    "Where today and the rule differ, the document gives the rule and the list of disagreements gives today",
+    "Operators that say \"not\" are met without a value, as decided with D-02, so that nothing looks clean"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, PCI-04 plan, ticket 89, rule files and rulesets, answers of the running engine"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited engine in earlier tickets. The meaning was taken from the files, the decisions of the owner and public documentation"
+  },
+  "reviewer": "pending",
+  "limits": "Written by a session that knew the inherited engine. No reader without that knowledge has tried it yet"
+}
