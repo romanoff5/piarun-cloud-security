@@ -1,0 +1,37 @@
+{
+  "component": "Regression tests for D-03 and D-08",
+  "ticket": ".scratch/pci-01r/issues/14-d03-atomic-results.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_writing.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/output/result_encoder.py, ScoutSuite/output/html.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-01/PCI-01-CURRENT-ARCHITECTURE.md#data-integrity",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "A failed write reaches the caller, which ends with exit code 109",
+    "An answer 'no' to the overwrite question is a decision of the user, not a failed write",
+    "Files are UTF-8 on every system"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

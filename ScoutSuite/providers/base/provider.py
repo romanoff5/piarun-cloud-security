@@ -104,7 +104,7 @@ class BaseProvider:
         :return: None
         """
         # Load metadata
-        with open(self.metadata_path) as f:
+        with open(self.metadata_path, encoding='utf-8') as f:
             self.metadata = json.load(f)
 
     @staticmethod

@@ -14,6 +14,7 @@ from ScoutSuite import ERRORS_LIST
 from ScoutSuite.core.console import print_info, print_exception
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
+from ScoutSuite.output.atomic_file import write_text
 from ScoutSuite.output.utils import get_filename, prompt_for_overwrite
 
 
@@ -106,7 +107,7 @@ class HTMLReport:
                           os.path.isfile(os.path.join(template_dir, f))]
         for filename in template_files:
             try:
-                with open('%s' % filename) as f:
+                with open('%s' % filename, encoding='utf-8') as f:
                     contents = contents + f.read()
             except Exception as e:
                 print_exception(f'Error reading filename {filename}: {e}')
@@ -117,7 +118,7 @@ class HTMLReport:
         template_dir = os.path.join(self.html_data_path, 'conditionals')
         filename = template_dir + filename
         try:
-            with open('%s' % filename) as f:
+            with open('%s' % filename, encoding='utf-8') as f:
                 contents = contents + f.read()
         except Exception as e:
             print_exception(f'Error reading filename {filename}: {e}')
@@ -177,24 +178,16 @@ class ScoutReport(HTMLReport):
         new_file, first_line = get_filename('REPORT', self.report_name, self.report_dir)
         print_info('Creating %s' % new_file)
         if prompt_for_overwrite(new_file, force_write):
-            if os.path.exists(new_file):
-                os.remove(new_file)
-            with open(os.path.join(self.html_data_path, 'report.html')) as f:
-                with open(new_file, 'wt') as nf:
-                    for line in f:
-                        newline = line
-                        newline = newline.replace('<!-- CONTENTS PLACEHOLDER -->', contents)
-                        newline = newline.replace('<!-- RESULTS PLACEHOLDER -->',
-                                                  get_filename('RESULTS',
-                                                               self.report_name,
-                                                               self.report_dir,
-                                                               relative_path=True)[0])
-                        newline = newline.replace('<!-- EXCEPTIONS PLACEHOLDER -->',
-                                                  get_filename('EXCEPTIONS',
-                                                               self.report_name,
-                                                               self.report_dir,
-                                                               relative_path=True)[0])
-                        newline = newline.replace('<!-- SQLITE JS PLACEHOLDER -->',
-                                                  f'{DEFAULT_INCLUDES_DIRECTORY}/sqlite.js')
-                        nf.write(newline)
+            with open(os.path.join(self.html_data_path, 'report.html'), encoding='utf-8') as template:
+                page = template.read()
+            for placeholder, text in (
+                    ('CONTENTS', contents),
+                    ('RESULTS', self._relative_name('RESULTS')),
+                    ('EXCEPTIONS', self._relative_name('EXCEPTIONS')),
+                    ('SQLITE JS', f'{DEFAULT_INCLUDES_DIRECTORY}/sqlite.js')):
+                page = page.replace(f'<!-- {placeholder} PLACEHOLDER -->', text)
+            write_text(new_file, page)
         return new_file
+
+    def _relative_name(self, file_type):
+        return get_filename(file_type, self.report_name, self.report_dir, relative_path=True)[0]

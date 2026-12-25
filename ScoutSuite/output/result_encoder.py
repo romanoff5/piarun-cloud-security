@@ -1,12 +1,15 @@
 import datetime
 import json
 import os
+import sqlite3
+from contextlib import closing
 
 from dateutil import tz
 from sqlitedict import SqliteDict
 
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY
-from ScoutSuite.core.console import print_exception, print_info
+from ScoutSuite.core.console import print_info, print_warning
+from ScoutSuite.output.atomic_file import replacing, write_text
 from ScoutSuite.output.utils import get_filename, prompt_for_overwrite
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value, encode_sqlite_value
 
@@ -65,6 +68,8 @@ class ScoutJsonEncoder(json.JSONEncoder):
 
 
 class ScoutResultEncoder:
+    extension = None  # None: the usual extension of the file type.
+
     def __init__(self, report_name=None, report_dir=None, timestamp=None):
         self.report_name = report_name
         if self.report_name:
@@ -78,8 +83,24 @@ class ScoutResultEncoder:
         return json.loads(json.dumps(config, separators=(',', ': '), sort_keys=True,
                                      allow_nan=False, cls=ScoutJsonEncoder))
 
+    def save_to_file(self, content, file_type, force_write, debug):
+        """Replace a file of the report completely, or leave it as it was and raise the error.
+
+        Returns False if the user keeps an existing file.
+        """
+        path, first_line = get_filename(file_type, self.report_name, self.report_dir, file_extension=self.extension)
+        print_info('Saving data to %s' % path)
+        payload = prepare_results(content) if file_type == 'RESULTS' else self.to_dict(content)
+        if not prompt_for_overwrite(path, force_write):
+            print_warning('Kept the existing file %s' % path)
+            return False
+        self._write(path, payload, first_line, debug)
+        return True
+
 
 class SqlLiteEncoder(ScoutResultEncoder):
+    extension = 'db'
+
     def load_from_file(self, config_type, config_path=None):
         if not config_path:
             config_path, _ = get_filename(config_type, self.report_name, self.report_dir,
@@ -90,40 +111,18 @@ class SqlLiteEncoder(ScoutResultEncoder):
             payload = dict(database)
         return validate_results(payload) if config_type == 'RESULTS' else payload
 
-    def save_to_file(self, config, config_type, force_write, _debug):
-        config_path, first_line = get_filename(config_type, self.report_name, self.report_dir, file_extension="db")
-        print_info('Saving data to %s' % config_path)
-        try:
-            with self.__open_file(config_path, force_write) as database:
-                result_dict = (prepare_results(config) if config_type == 'RESULTS'
-                               else self.to_dict(config))
-                for k, v in result_dict.items():
-                    database[k] = v
-                database.commit()
-        except Exception as e:
-            print_exception(e)
-
     @staticmethod
-    def __open_file(config_filename, force_write):
-        """
-
-        :param config_filename:
-        :param force_write:
-        :param quiet:
-        :return:
-        """
-        if prompt_for_overwrite(config_filename, force_write):
-            try:
-                config_dirname = os.path.dirname(config_filename)
-                if not os.path.isdir(config_dirname):
-                    os.makedirs(config_dirname)
-                if os.path.exists(config_filename):
-                    os.remove(config_filename)
-                return SqliteDict(config_filename, encode=encode_sqlite_value, decode=decode_sqlite_value)
-            except Exception as e:
-                print_exception(e)
-        else:
-            return None
+    def _write(path, payload, first_line, debug):
+        with replacing(path) as temporary:
+            with closing(SqliteDict(temporary, encode=encode_sqlite_value, decode=decode_sqlite_value)) as database:
+                for key, value in payload.items():
+                    database[key] = value
+                database.commit()
+            # Not with SqliteDict, whose reader keeps the file open on Windows.
+            with closing(sqlite3.connect(temporary)) as connection:
+                keys = {key for key, in connection.execute('SELECT key FROM unnamed')}
+                if keys != set(payload) or connection.execute('PRAGMA quick_check').fetchall() != [('ok',)]:
+                    raise OSError(f'{path} was not written completely')
 
 
 class JavaScriptEncoder(ScoutResultEncoder):
@@ -134,7 +133,7 @@ class JavaScriptEncoder(ScoutResultEncoder):
     def load_from_file(self, file_type, file_path=None, first_line=None):
         if not file_path:
             file_path, first_line = get_filename(file_type, self.report_name, self.report_dir)
-        with open(file_path) as f:
+        with open(file_path, encoding='utf-8') as f:
             json_payload = f.readlines()
             if first_line:
                 json_payload.pop(0)
@@ -142,40 +141,7 @@ class JavaScriptEncoder(ScoutResultEncoder):
         payload = json.loads(json_payload)
         return validate_results(payload) if file_type == 'RESULTS' else payload
 
-    def save_to_file(self, content, file_type, force_write, debug):
-        config_path, first_line = get_filename(file_type, self.report_name, self.report_dir)
-        print_info('Saving data to %s' % config_path)
-        try:
-            with self.__open_file(config_path, force_write) as f:
-                if first_line:
-                    print('%s' % first_line, file=f)
-                payload = (prepare_results(content) if file_type == 'RESULTS'
-                           else self.to_dict(content))
-                print('%s' % json.dumps(payload, indent=4 if debug else None,
-                                        separators=(',', ': '), sort_keys=True,
-                                        allow_nan=False), file=f)
-        except AttributeError as e:
-            # __open_file returned None
-            pass
-        except Exception as e:
-            print_exception(e)
-
     @staticmethod
-    def __open_file(config_filename, force_write):
-        """
-
-        :param config_filename:
-        :param force_write:
-        :param quiet:
-        :return:
-        """
-        if prompt_for_overwrite(config_filename, force_write):
-            try:
-                config_dirname = os.path.dirname(config_filename)
-                if not os.path.isdir(config_dirname):
-                    os.makedirs(config_dirname)
-                return open(config_filename, 'wt')
-            except Exception as e:
-                print_exception(e)
-        else:
-            return None
+    def _write(path, payload, first_line, debug):
+        text = json.dumps(payload, indent=4 if debug else None, separators=(',', ': '), sort_keys=True, allow_nan=False)
+        write_text(path, (first_line + '\n' if first_line else '') + text + '\n')

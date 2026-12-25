@@ -125,7 +125,7 @@ class Ruleset:
         """
         if self.filename and os.path.exists(self.filename):
             try:
-                with open(self.filename) as f:
+                with open(self.filename, encoding='utf-8') as f:
                     ruleset = json.load(f)
                     _check_profile(ruleset)
                     self.about = ruleset['about'] if 'about' in ruleset else ''

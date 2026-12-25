@@ -36,7 +36,7 @@ def load_data(data_file, key_name=None, local_file=False):
     else:
         src_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), '../data')
         src_file = os.path.join(src_dir, data_file)
-    with open(src_file) as f:
+    with open(src_file, encoding='utf-8') as f:
         data = json.load(f)
     if key_name:
         data = data[key_name]
@@ -97,7 +97,7 @@ def save_blob_as_json(filename, blob, force_write):
     """
     try:
         if prompt_overwrite(filename, force_write):
-            with open(filename, 'wt') as f:
+            with open(filename, 'wt', encoding='utf-8') as f:
                 print_info('%s' % json.dumps(blob, indent=4, separators=(',', ': '), sort_keys=True,
                                              cls=CustomJSONEncoder))
     except Exception as e:

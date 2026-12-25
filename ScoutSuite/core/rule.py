@@ -72,7 +72,7 @@ class Rule:
                     include = re.findall(r'_INCLUDE_\((.*?)\)', condition[0])[0]
                     # new_conditions = load_data(include, key_name = 'conditions')
                     rules_path = f'{self.data_path}/{include}'
-                    with open(rules_path) as f:
+                    with open(rules_path, encoding='utf-8') as f:
                         new_conditions = f.read()
                         for (i, value) in enumerate(condition[1]):
                             new_conditions = re.sub(condition[1][i], condition[2][i], new_conditions)

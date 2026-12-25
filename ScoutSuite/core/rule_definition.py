@@ -72,7 +72,7 @@ class RuleDefinition:
             print_error('Error: could not find %s' % self.file_name)
         else:
             try:
-                with open(self.file_path) as f:
+                with open(self.file_path, encoding='utf-8') as f:
                     self.string_definition = f.read()
                     self.load_from_string_definition()
             except Exception as e:
