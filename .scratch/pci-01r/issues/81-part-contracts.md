@@ -1,6 +1,6 @@
 # 81 — Contracts between the parts
 
-Status: ready-for-agent
+Status: claimed
 Phase: PCI-03. Size: M. Blocked by: [80](80-typed-model.md).
 Approval: the owner started PCI-03 on 2026-12-25 (E-28). Specification: [PCI-03](../../pci-03/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -33,3 +33,11 @@ Provider, engine, rules and reports can be written and tested apart from each ot
 ## Rollback
 
 Revert the commit; nothing else depends on it.
+
+## Comments
+
+2026-12-25: Implemented in commit `ddb44e4a4`, not pushed. The status becomes `done` when the full CI has passed.
+
+- The contracts are in `piarun/providers`, `rules`, `engine` and `report`; the suites in `tests/contract/*_suite.py`. An implementation passes when its suite returns an empty list.
+- 17 broken fakes are noticed. Every member of a contract is removed once, and its suite notices that.
+- A rule decides about one resource at a time, or once about the service if it names no kind of resource. An error in a rule is an unknown item for this subject.

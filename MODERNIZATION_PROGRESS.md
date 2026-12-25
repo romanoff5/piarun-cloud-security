@@ -4,6 +4,19 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-03: model, contracts of the parts, mapping to schema 1 (2026-12-25)
+
+- **Before:** `piarun` had rules but no code. **After:** a typed model in which nothing is secure without evidence (ticket 80, `9bc0384f1`), contracts of provider, rule, engine and report with reusable
+  test suites (ticket 81, `ddb44e4a4`), and results schema 1 to the model and back (ticket 82, `2e8f55f99`).
+- 25 synthetic reports of AWS, Azure and Google Cloud, with exceptions and after `--update`, go there and back without a difference in both formats. Today's reader reads what `piarun` writes.
+- Files are untrusted: limits for size (1 GiB) and depth (100 levels), wrong types name the field, no code, view or computed column of a file is run. A file above a limit is refused and never cut.
+- No change of the product, its permissions or the wheel. Nothing in the product imports `piarun`. New terms in the [glossary](GLOSSARY.md): place, inventory, finding status, item key.
+- Provenance: written by a session that opened no inherited file and no inherited test. It saw log lines of synthetic scans and, by accident, three import lines in a traceback; see `docs/pci/ledger/pci03-*.json`.
+- Checks, Python 3.14 on Windows with the locked dependencies: 341 new tests, and the tests of harness, schema, comparison, history, ledger, boundaries and ratchet; `tools/architecture_ratchet.py` without an
+  exception, `tools/pci_boundaries.py`, `tools/pci_ledger.py`, flake8. **Not run:** the full suite and the CI; nothing is pushed.
+- Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
+- Rollback: revert the commits, the last one first. Nothing depends on them.
+
 ## PCI-03: review of the local modules (2026-12-25)
 
 - Ticket 83: 50 local modules without inherited imports have a [result with a reason](docs/pci/PCI-03/LOCAL-MODULES.md): 4 keep, 30 keep after changes, 3 write anew, 13 retire (package files).
