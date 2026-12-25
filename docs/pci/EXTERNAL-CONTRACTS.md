@@ -43,6 +43,9 @@ A finding, `services.SERVICE.findings.RULE`:
 | `checked_items` | Number of evaluated objects |
 | `assessment_status` | Absent when evaluated. `incomplete`: data was missing, so no flagged item does **not** mean secure. `not_applicable`: nothing to evaluate. `review`: a person decides |
 | `excepted_items` | Items that an exception removed from `items` |
+| `item_keys` | Only if an item is an element of a list: one key for each item, or an empty string |
+| `undetermined_items` | Items for which a value was missing. The finding is then `incomplete` |
+| `uncertain_exceptions` | Excepted items whose exception names a position without a key |
 | `evaluation_summary` | For rules with an evidence policy: counts of `secure`, `insecure`, `unknown`, `not_applicable`, and the observations |
 
 Example: `"s3-bucket-no-versioning": {"level": "warning", "items": ["s3.buckets.ID"], "flagged_items": 1, "checked_items": 2, ...}`
@@ -54,12 +57,14 @@ Example: `"s3-bucket-no-versioning": {"level": "warning", "items": ["s3.buckets.
 | Rule ID | Rule file name without `.json`, for example `s3-bucket-no-versioning`. Rules with arguments may form it from them: `s3-bucket-AllUsers-read` |
 | Item path | Names joined by `.`, from the service to the object or its setting: `ec2.regions.eu-west-1.volumes.vol-1.encrypted`. In a list the name is the position, which changes when the order changes |
 | Resource ID | The provider's ID or ARN; objects without one get `scoutid-` and a hash of the name |
-| Exception | `{"SERVICE": {"RULE": ["ITEM PATH", ...]}}` |
+| Item key | `k1:` and 32 hexadecimal digits, made from the content of a list element. It stays when the order changes |
+| Exception | `{"SERVICE": {"RULE": ["ITEM PATH", "ITEM PATH KEY", ...]}}`. With a key, the key decides. A path without a key works as before |
 
 ## Exports
 
 `scout-report export --format csv|jsonl|sarif|ocsf` and `scout-report compare`; fields in [report-tools.md](../report-tools.md). Names of formats, columns and the fingerprint
-`scoutsuiteFinding/v1` stay. A better fingerprint gets another version name beside it.
+`scoutsuiteFinding/v1` stay. `scoutsuiteFinding/v2` stands beside it and
+follows the content of list elements. Rows in JSONL have the additional field `resource_key`.
 
 ## Command line
 

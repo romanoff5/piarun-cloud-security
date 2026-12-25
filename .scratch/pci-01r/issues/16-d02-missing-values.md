@@ -30,7 +30,7 @@ The table is checked by `tests/test_pci02a_missing_values.py`.
 
 ## Result
 
-Every default rule ran on the former and the new code over the same 434 synthetic verdicts (25 inputs for AWS, Azure and Google Cloud): 6 changed, all from
+Every default rule ran on the former and the new code over the same 434 synthetic verdicts (16 inputs for AWS, Azure and Google Cloud): 6 changed, all from
 "passed" to "incomplete" and all for inputs with a removed setting. No AWS verdict and no flagged item changed.
 
 ## Tests

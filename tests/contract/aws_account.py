@@ -1,13 +1,15 @@
 """A synthetic AWS account: answers to API requests, checked against the service models of the AWS SDK.
 
 It knows AWS and nothing about the scanner. An operation answers with a mapping, an exception, or a function of the
-request parameters. A listing without an answer is empty, as in a new account.
+request parameters. Without an answer, a setting has its default and a listing is empty, as in a new account.
 """
 import collections
 import datetime
 
-from botocore.exceptions import ClientError, ParamValidationError
+from botocore.exceptions import ParamValidationError
 from botocore.validate import validate_parameters
+
+from tests.contract.aws_defaults import DEFAULTS
 
 
 ACCOUNT, OTHER_ACCOUNT = '111111111111', '222222222222'
@@ -17,15 +19,6 @@ NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
 def days_ago(days):
     return NOW - datetime.timedelta(days=days)
-
-
-def error(code, status=400):
-    return ClientError({'Error': {'Code': code, 'Message': 'synthetic'}, 'ResponseMetadata': {'HTTPStatusCode': status}},
-                       'Operation')
-
-
-def denied():
-    return error('AccessDenied', 403)
 
 
 def empty_answer(shape):
@@ -46,7 +39,7 @@ def empty_answer(shape):
 
 class SyntheticAccount:
     def __init__(self, answers=None):
-        self.answers = {'sts:GetCallerIdentity': {
+        self.answers = {**DEFAULTS, 'sts:GetCallerIdentity': {
             'Arn': f'arn:aws:iam::{ACCOUNT}:user/audit', 'Account': ACCOUNT, 'UserId': 'AIDASYNTHETIC'}, **(answers or {})}
         self.mistakes = []  # A scanner may turn an exception into a gap, which would hide a wrong request or sample.
         self.requests = collections.Counter()

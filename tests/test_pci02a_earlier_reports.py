@@ -4,7 +4,8 @@ import json
 import pytest
 
 from tests.contract import adapter_current as scanner
-from tests.contract.aws_account import SyntheticAccount, denied
+from tests.contract.aws_account import SyntheticAccount
+from tests.contract.aws_errors import denied
 from tests.contract.other_accounts import azure_storage_account
 from tests.contract.schema import schema_problems
 

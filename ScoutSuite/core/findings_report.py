@@ -3,6 +3,7 @@
 Works on saved RESULTS only: no provider, credentials or network. Rows keep real identifiers, so
 exports are as confidential as the report itself.
 """
+import collections
 import csv
 import datetime
 import hashlib
@@ -10,6 +11,7 @@ import io
 import json
 from pathlib import Path
 
+from ScoutSuite.core.item_identity import counterpart, item_key, steps
 from ScoutSuite.core.processingengine import RULE_EVALUATION_REASON_CODES
 from ScoutSuite.output.result_encoder import SqlLiteEncoder, validate_results
 
@@ -42,31 +44,10 @@ def load_results(path):
     return payload
 
 
-def _walk(services, path):
-    """Yield the objects along a finding path. Keys may contain dots, so the longest match is tried last."""
-    parts, node, start = path.split('.'), services, 0
-    while start < len(parts):
-        if isinstance(node, list):
-            if not parts[start].isdecimal() or int(parts[start]) >= len(node):
-                return
-            node, start = node[int(parts[start])], start + 1
-        elif isinstance(node, dict):
-            for end in range(start + 1, len(parts) + 1):
-                key = '.'.join(parts[start:end])
-                if key in node:
-                    node, start = node[key], end
-                    break
-            else:
-                return
-        else:
-            return
-        yield '.'.join(parts[:start]), node
-
-
 def _identity(services, path):
     """Name, id and ARN of the closest object on the path that has them."""
     result = {'resource_name': '', 'resource_id': '', 'resource_arn': ''}
-    for prefix, node in _walk(services, path):
+    for prefix, node, _ in steps(services, path):
         if not isinstance(node, dict) or prefix.count('.') < 2:
             continue
         name, arn = node.get('name'), node.get('arn')
@@ -119,6 +100,7 @@ def _finding_rows(results, service, rule, finding):
             'status': status, 'level': _text(finding.get('level')), 'provider': results['provider_code'],
             'account_id': str(results.get('account_id') or ''), 'service': service, 'region': region_of(path),
             'rule_id': rule, 'title': _text(finding.get('description')), **identity, 'resource_path': path,
+            'resource_key': item_key(results['services'], path),
             'confidence': _text(card.get('confidence') or overall.get('confidence')),
             'verification': _text(card.get('verification_status') or overall.get('verification_status')),
             'evidence': _text(observations.get(source, {}).get('outcome')),
@@ -175,8 +157,8 @@ def to_csv(rows, results):
     return output.getvalue()
 
 
-def _fingerprint(row):
-    value = '|'.join((row['provider'], row['account_id'], row['service'], row['rule_id'], row['resource_path']))
+def _fingerprint(row, item=None):
+    value = '|'.join((row['provider'], row['account_id'], row['service'], row['rule_id'], item or row['resource_path']))
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
 
 
@@ -207,7 +189,8 @@ def to_sarif(rows, results):
             'level': rules[rule]['defaultConfiguration']['level'] if kind == 'fail' else 'none',
             'message': {'text': _message(row)},
             'locations': [{'logicalLocations': [{'fullyQualifiedName': name, 'kind': 'resource'}]}],
-            'partialFingerprints': {'scoutsuiteFinding/v1': _fingerprint(row)},
+            'partialFingerprints': {
+                'scoutsuiteFinding/v1': _fingerprint(row), 'scoutsuiteFinding/v2': _fingerprint(row, row['resource_key'])},
             'properties': {key: row[key] for key in (
                 'status', 'account_id', 'region', 'resource_name', 'resource_path', 'confidence', 'verification')}}
         if row['status'] == EXCEPTED:
@@ -326,6 +309,17 @@ class _Coverage:
         return ''
 
 
+def _by_item(results, status):
+    """Rows by service, rule and item. Equal elements of a list are counted, because nothing else tells them apart."""
+    rows, seen = {}, collections.Counter()
+    for row in finding_rows(results):
+        if row['status'] == status:
+            item = (row['service'], row['rule_id'], row['resource_key'] or row['resource_path'])
+            rows[(*item, seen[item])] = row
+            seen[item] += 1
+    return rows
+
+
 def compare_results(before, after):
     """Classify every flagged item of two reports of the same account.
 
@@ -335,30 +329,30 @@ def compare_results(before, after):
     for key in ('provider_code', 'account_id'):
         if not before.get(key) or before.get(key) != after.get(key):
             raise ValueError(f'The reports have a different or missing {key}')
-    old, new = ({(row['service'], row['rule_id'], row['resource_path']): row
-                 for row in finding_rows(results) if row['status'] == FLAGGED} for results in (before, after))
-    excepted = {(row['service'], row['rule_id'], row['resource_path'])
-                for row in finding_rows(after) if row['status'] == EXCEPTED}
+    old, new, excepted = _by_item(before, FLAGGED), _by_item(after, FLAGGED), _by_item(after, EXCEPTED)
     looked_before, looked_after = _Coverage(before), _Coverage(after)
     rows = []
-    for key in sorted(set(old) | set(new)):
-        service, rule, path = key
+    latest = {**old, **new}
+    for key in sorted(latest, key=lambda key: (*key[:2], latest[key]['resource_path'], key[3])):
+        service, rule = key[:2]
         first, second, reason, changes = old.get(key), new.get(key), '', {}
         if first and second:
             changes = {name: [first[name], second[name]] for name in ('level', 'confidence', 'verification')
                        if first[name] != second[name]}
             change = CHANGED if changes else UNCHANGED
         elif second:
+            path = counterpart(after['services'], before['services'], second['resource_path'])
             reason = looked_before.missing(service, rule, path)
             change = FIRST_ASSESSED if reason else NEW
         elif key in excepted:
             change = NOW_EXCEPTED
         else:
+            path = counterpart(before['services'], after['services'], first['resource_path'])
             reason = looked_after.missing(service, rule, path)
             change = NOT_ASSESSABLE if reason else RESOLVED
             if change == RESOLVED:
-                there = [max((len(prefix) for prefix, _ in _walk(results['services'], path)), default=0)
-                         for results in (before, after)]
+                there = [sum(1 for _ in steps(results['services'], place))
+                         for results, place in ((before, first['resource_path']), (after, path))]
                 reason = 'no_longer_matches' if there[1] >= there[0] else 'resource_or_setting_removed'
         rows.append({'change': change, 'reason': reason, 'changes': changes, **(second or first)})
     runs = [results.get('last_run') or {} for results in (before, after)]

@@ -1,6 +1,6 @@
 # 17 — D-05: identity of items in lists
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02A. Size: M. Blocked by: [01](01-provenance-governance.md), [15](15-d06-stable-order.md).
 Approval: A-03. See the [decision log](../../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

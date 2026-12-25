@@ -3,22 +3,60 @@
   "ticket": ".scratch/pci-01r/issues/02-contract-test-harness.md",
   "date": "2026-12-25",
   "kind": "contract-test",
-  "files": ["tests/contract/aws_account.py", "tests/contract/other_accounts.py", "tests/contract/canonical.py", "tests/contract/comparison.py",
-            "tests/contract/verdicts.py", "tests/contract/schema.py", "tests/contract/test_harness.py", "tests/contract/test_comparison.py",
-            "tests/contract/test_schema.py"],
+  "files": [
+    "tests/contract/aws_account.py",
+    "tests/contract/aws_defaults.py",
+    "tests/contract/aws_errors.py",
+    "tests/contract/other_accounts.py",
+    "tests/contract/canonical.py",
+    "tests/contract/comparison.py",
+    "tests/contract/verdicts.py",
+    "tests/contract/schema.py",
+    "tests/contract/test_harness.py",
+    "tests/contract/test_comparison.py",
+    "tests/contract/test_schema.py"
+  ],
   "sources": [
-    {"type": "sdk-model", "reference": "Service models of botocore; model classes of azure-mgmt-storage and google-cloud-storage", "used_for": "Shape of requests and answers"},
-    {"type": "requirement", "reference": "docs/pci/PCI-01/PCI-01-REGRESSION-READINESS.md#canonical-comparison", "used_for": "Records and classes of difference"},
-    {"type": "observed-output", "reference": "Results, exceptions and error files of synthetic scans of three providers", "used_for": "Fields and types of schema 1"},
-    {"type": "local-code", "reference": "tests/aws_collect.py", "used_for": "Idea of checking synthetic answers against the SDK model"}
+    {
+      "type": "sdk-model",
+      "reference": "Service models of botocore; model classes of azure-mgmt-storage and google-cloud-storage",
+      "used_for": "Shape of requests and answers"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "AWS API references, https://docs.aws.amazon.com/index.html",
+      "used_for": "Default settings and error codes of a new account"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-01/PCI-01-REGRESSION-READINESS.md#canonical-comparison",
+      "used_for": "Records and classes of difference"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Results, exceptions and error files of synthetic scans of three providers",
+      "used_for": "Fields and types of schema 1"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/aws_collect.py",
+      "used_for": "Idea of checking synthetic answers against the SDK model"
+    }
   ],
   "decisions": [
     "Input is what the provider's API answers, output is the saved report. Nothing in between is visible to a test",
     "A listing without an answer is empty, so that a test names only what matters; wrong requests and samples fail",
     "List elements are named by their content, because a position is not an identity"
   ],
-  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "Charter, tickets 02 to 04, generated reports"},
-  "exposure": {"level": "inherited-source", "detail": "The session had read the inherited encoder, engine and collectors. Field names were taken from generated files and checked there"},
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, tickets 02 to 04, generated reports"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited encoder, engine and collectors. Field names were taken from generated files and checked there"
+  },
   "reviewer": "pending",
   "limits": "The formats are those of today's product; the entry does not say that their design is independent"
 }

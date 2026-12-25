@@ -422,16 +422,14 @@ function showFindings(path, resourcePath) {
         $('[id="' + items[item] + '"]').attr('data-finding-service', findingService)
         $('[id="' + items[item] + '"]').attr('data-finding-key', findingKey)
         $('[id="' + items[item] + '"]').click(function (e) {
-            let findingId = getId(e.target);
-            if (!(findingService in exceptions)) {
-                exceptions[findingService] = {}
-            }
-            if (!(findingKey in exceptions[findingService])) {
-                exceptions[findingService][findingKey] = []
-            }
-            let isException = confirm('Mark this item as an exception ?')
-            if (isException && (exceptions[findingService][findingKey].indexOf(findingId) == -1)) {
-                exceptions[findingService][findingKey].push(findingId)
+            if (!confirm('Mark this item as an exception ?')) return
+            const findingId = getId(e.target)
+            const key = (getValueAt(path.replace('items', 'item_keys')) || [])[Object.values(items).indexOf(findingId)]
+            exceptions[findingService] = exceptions[findingService] || {}
+            const entries = exceptions[findingService][findingKey] = exceptions[findingService][findingKey] || []
+            // An element of a list is also named by its content, because its position can change.
+            for (const entry of key ? [findingId, findingId + ' ' + key] : [findingId]) {
+                if (!entries.includes(entry)) entries.push(entry)
             }
         })
     }

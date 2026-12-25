@@ -1,5 +1,6 @@
 from ScoutSuite.core.console import print_debug, print_exception
 from ScoutSuite.core.run_context import get_current_run_context
+from ScoutSuite.core.item_identity import add_item_keys
 from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 from ScoutSuite.core.finding_cards import build_resource_cards
@@ -86,6 +87,7 @@ class ProcessingEngine:
                         finding = cloud_provider.services[service][self.ruleset.rule_type][rule.key]
                         apply_evidence(rule, finding, evaluate_rule_evidence(
                             rule, cloud_provider.services, finding['items']))
+                        add_item_keys(finding, cloud_provider.services)
                         requirement = policy_requirement_for(rule)
                         if requirement:
                             policy_values = getattr(self.ruleset, 'policy_thresholds', {}) or {}
