@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding(PositionalBinding = $false)]
 param(
-    [string]$ToolkitRoot = (Join-Path $HOME 'Documents\Security Tools\aws-audit-newclient-starter'),
+    [string]$ToolkitRoot = (Join-Path $HOME 'Documents\SecurityTools\aws-audit-newclient-starter'),
     [Parameter(ValueFromRemainingArguments)][string[]]$ScoutArgs
 )
 Set-StrictMode -Version Latest

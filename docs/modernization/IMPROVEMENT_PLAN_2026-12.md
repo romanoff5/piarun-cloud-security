@@ -135,8 +135,8 @@ The SARIF output was not validated against the official JSON schema.
 - CI runs twice for the same commit when a branch has a PR. This is intentional (see [M02_B_CI.md](M02_B_CI.md)); no change.
 - Split `core/rule_evidence.py` (1,725 lines) by service, with no behaviour change.
 - 58 remote branches are not ancestors of `master`. Check each one for unique work, then delete with owner approval.
-- Bug: the three `scripts/*.ps1` default to `Documents\Security Tools\...`, which does not exist here; the folder is `SecurityTools`.
-- `README.md` still shows upstream badges, contact and install links. Describe this fork's install and support scope.
+- **Done 2026-12-25:** the default toolkit path of the three `scripts/*.ps1`, a README for this fork, and the Kubernetes
+  `SyntaxWarning`.
 - Fold `MODERNIZATION_PROGRESS.md` (1,205 lines) into a short current-status page plus an archive.
 
 ## Decisions for the owner

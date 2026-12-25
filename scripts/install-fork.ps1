@@ -8,7 +8,7 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'Wheel')][ValidatePattern('^[0-9a-fA-F]{40}$')][string]$CommitSha,
     [Parameter(Mandatory, ParameterSetName = 'Wheel')][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedSha256,
     [string]$RepoPath = (Split-Path -Parent $PSScriptRoot),
-    [string]$ToolkitRoot = (Join-Path $HOME 'Documents\Security Tools\aws-audit-newclient-starter'),
+    [string]$ToolkitRoot = (Join-Path $HOME 'Documents\SecurityTools\aws-audit-newclient-starter'),
     [string]$WheelhousePath,
     [string]$PythonCommand = 'py',
     [switch]$NoSelect
