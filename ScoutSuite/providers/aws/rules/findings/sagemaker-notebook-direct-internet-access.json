@@ -1,0 +1,28 @@
+{
+    "description": "SageMaker Notebook Instance With Direct Internet Access",
+    "rationale": "The notebook instance reaches the internet through a network that your VPC does not control, so data can leave without passing your security groups, endpoints or flow logs.",
+    "remediation": "Attach the notebook instance to a VPC and turn direct internet access off. This needs a new notebook instance.",
+    "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/appendix-notebook-and-internet-access.html"
+    ],
+    "dashboard_name": "Notebook instances",
+    "path": "sagemaker.regions.id.notebooks.id",
+    "conditions": [
+        "and",
+        [
+            "direct_internet_access",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sagemaker.regions.id.notebooks.id",
+        "fields": {
+            "direct_internet_access": [
+                "enabled",
+                "disabled"
+            ]
+        }
+    }
+}

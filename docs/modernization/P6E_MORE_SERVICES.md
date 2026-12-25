@@ -64,3 +64,24 @@ The first five rules apply to provisioned clusters. A serverless cluster is priv
 | `msk-cluster-without-broker-logs` | review | No log destination is on |
 | `msk-cluster-policy-open-to-everyone` | danger | As for Kinesis |
 | `msk-cluster-cross-account-access` | review | As for Kinesis |
+
+## SageMaker AI (`sagemaker`)
+
+Calls: `ListNotebookInstances`, `ListDomains`, `ListModels` and the matching `Describe` call for each result. Stored: names, ARNs,
+status, roles, network settings, keys, root access, metadata service version, authentication mode, container images, model
+locations, and the **names** of environment variables. **Not stored:** values of environment variables (only the kind of match and
+a masked preview), user names, passwords and tokens in repository URLs, the text of lifecycle scripts. Endpoints, training jobs,
+pipelines, user profiles and Unified Studio are not collected. One call per model can take a while in accounts with thousands of
+models.
+
+| Rule | Level | Flagged when |
+|---|---|---|
+| `sagemaker-notebook-direct-internet-access` | warning | Direct internet access is on |
+| `sagemaker-notebook-root-access` | review | Root access is on |
+| `sagemaker-notebook-imds-v1` | warning | The metadata service accepts version 1 |
+| `sagemaker-domain-direct-internet-access` | review | Network access is `PublicInternetOnly` |
+| `sagemaker-model-environment-secrets` | danger | An environment variable holds a value that looks like a credential |
+| `sagemaker-model-without-network-control` | review | Neither a VPC nor network isolation |
+
+The access levels of the SageMaker actions were read from a summary of the AWS Service Authorization Reference, not from the page
+itself. The other services were checked on the page.

@@ -37,6 +37,7 @@ formatted_service_name = {
     'eventbridge': 'EventBridge',
     'kinesis': 'Kinesis',
     'msk': 'MSK',
+    'sagemaker': 'SageMaker',
     'redshift': 'RedShift',
     'route53': 'Route53',
     'secretsmanager': 'Secrets Manager',

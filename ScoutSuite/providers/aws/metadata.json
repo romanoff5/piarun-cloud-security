@@ -69,6 +69,22 @@
           "path": "services.msk.regions.id.clusters"
         }
       }
+    },
+    "sagemaker": {
+      "resources": {
+        "notebooks": {
+          "cols": 2,
+          "path": "services.sagemaker.regions.id.notebooks"
+        },
+        "domains": {
+          "cols": 2,
+          "path": "services.sagemaker.regions.id.domains"
+        },
+        "models": {
+          "cols": 2,
+          "path": "services.sagemaker.regions.id.models"
+        }
+      }
     }
   },
   "management": {

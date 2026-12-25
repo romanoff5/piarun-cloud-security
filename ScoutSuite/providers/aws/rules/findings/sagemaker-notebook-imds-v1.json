@@ -1,0 +1,28 @@
+{
+    "description": "SageMaker Notebook Instance Accepts IMDSv1",
+    "rationale": "The metadata service of the instance answers requests without a session token. A request forgery in a notebook or extension can then read the credentials of the execution role.",
+    "remediation": "Set the minimum version of the instance metadata service to 2.",
+    "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_InstanceMetadataServiceConfiguration.html"
+    ],
+    "dashboard_name": "Notebook instances",
+    "path": "sagemaker.regions.id.notebooks.id",
+    "conditions": [
+        "and",
+        [
+            "imds_v1",
+            "equal",
+            "allowed"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sagemaker.regions.id.notebooks.id",
+        "fields": {
+            "imds_v1": [
+                "allowed",
+                "denied"
+            ]
+        }
+    }
+}

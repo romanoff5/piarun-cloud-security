@@ -1271,6 +1271,7 @@ function makeTitle(title) {
         'eventbridge': 'EventBridge',
         'kinesis': 'Kinesis',
         'msk': 'MSK',
+        'sagemaker': 'SageMaker',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

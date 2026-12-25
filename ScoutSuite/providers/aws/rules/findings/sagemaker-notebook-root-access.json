@@ -1,0 +1,28 @@
+{
+    "description": "SageMaker Notebook Instance With Root Access",
+    "rationale": "Users of the notebook have administrator rights on the instance. They can change its software and read everything on it.",
+    "remediation": "Turn root access off, unless users have to install system packages.",
+    "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/nbi-root-access.html"
+    ],
+    "dashboard_name": "Notebook instances",
+    "path": "sagemaker.regions.id.notebooks.id",
+    "conditions": [
+        "and",
+        [
+            "root_access",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sagemaker.regions.id.notebooks.id",
+        "fields": {
+            "root_access": [
+                "enabled",
+                "disabled"
+            ]
+        }
+    }
+}

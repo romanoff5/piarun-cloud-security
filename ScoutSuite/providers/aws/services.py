@@ -49,6 +49,7 @@ from ScoutSuite.providers.aws.resources.stepfunctions.base import StepFunctions
 from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis
 from ScoutSuite.providers.aws.resources.msk.base import MSK
+from ScoutSuite.providers.aws.resources.sagemaker.base import SageMaker
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 # Try to import proprietary services
@@ -144,6 +145,7 @@ class AWSServicesConfig(BaseServicesConfig):
         self.eventbridge = EventBridge(facade)
         self.kinesis = Kinesis(facade)
         self.msk = MSK(facade)
+        self.sagemaker = SageMaker(facade)
         self.guardduty = GuardDutyPublic(facade)
         self.ecr = ECRPublic(facade)
         self.ecs = ECSPublic(facade)

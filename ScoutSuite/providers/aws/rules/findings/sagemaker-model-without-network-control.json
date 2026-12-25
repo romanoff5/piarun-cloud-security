@@ -1,0 +1,29 @@
+{
+    "description": "SageMaker Model Without VPC or Network Isolation",
+    "rationale": "Containers of the model have unrestricted internet access. A compromised image or model file could send data out.",
+    "remediation": "Turn on network isolation, or attach the model to a VPC. This needs a new model.",
+    "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/mkt-algo-model-internet-free.html"
+    ],
+    "dashboard_name": "Models",
+    "path": "sagemaker.regions.id.models.id",
+    "conditions": [
+        "and",
+        [
+            "network_status",
+            "equal",
+            "open"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sagemaker.regions.id.models.id",
+        "fields": {
+            "network_status": [
+                "open",
+                "isolated",
+                "vpc"
+            ]
+        }
+    }
+}

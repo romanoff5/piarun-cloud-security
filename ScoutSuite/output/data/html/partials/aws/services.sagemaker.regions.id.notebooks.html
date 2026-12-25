@@ -1,0 +1,23 @@
+<!-- SageMaker notebook instance -->
+<script id="services.sagemaker.regions.id.notebooks.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Configuration read: <samp>{{configuration_status}}</samp></li>
+  <li>Status: {{status}}; created: {{created}}; type: {{instance_type}}; platform: {{platform}}</li>
+  <li>Role: <samp>{{role_arn}}</samp></li>
+  <li>Direct internet access: <samp>{{direct_internet_access}}</samp></li>
+  <li>Root access: <samp>{{root_access}}</samp></li>
+  <li>IMDSv1: <samp>{{imds_v1}}</samp> (minimum version {{minimum_imds_version}})</li>
+  <li>Subnet: <samp>{{subnet_id}}</samp>; security groups:{{#each security_group_ids}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Customer managed key: <samp>{{kms_key_id}}</samp></li>
+  <li>Lifecycle configuration: <samp>{{lifecycle_configuration}}</samp></li>
+  <li>Code repositories:{{#each code_repositories}} <samp>{{this}}</samp>{{/each}}</li>
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.sagemaker.regions.id.notebooks", $("#services\\.sagemaker\\.regions\\.id\\.notebooks\\.partial").html());</script>
+<script id="single_sagemaker_notebook-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.sagemaker.regions.id.notebooks'}}
+</script>
+<script>var single_sagemaker_notebook_template = Handlebars.compile($("#single_sagemaker_notebook-template").html());</script>

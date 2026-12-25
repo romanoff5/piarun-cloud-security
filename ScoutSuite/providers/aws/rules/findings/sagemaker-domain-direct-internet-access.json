@@ -1,0 +1,28 @@
+{
+    "description": "SageMaker Studio Domain With Direct Internet Access",
+    "rationale": "Applications of the domain reach the internet through a network that your VPC does not control, so data can leave without passing your security groups, endpoints or flow logs.",
+    "remediation": "Set the network access of the domain to \"VPC only\" and add the VPC endpoints that it needs.",
+    "references": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-notebooks-and-internet-access.html"
+    ],
+    "dashboard_name": "Studio domains",
+    "path": "sagemaker.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "internet_access",
+            "equal",
+            "direct"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sagemaker.regions.id.domains.id",
+        "fields": {
+            "internet_access": [
+                "direct",
+                "vpc_only"
+            ]
+        }
+    }
+}

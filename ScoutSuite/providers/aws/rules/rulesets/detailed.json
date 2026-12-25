@@ -2409,6 +2409,42 @@
                 "enabled": true,
                 "level": "danger"
             }
+        ],
+        "sagemaker-notebook-direct-internet-access.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "sagemaker-notebook-root-access.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "sagemaker-notebook-imds-v1.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "sagemaker-domain-direct-internet-access.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "sagemaker-model-environment-secrets.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "sagemaker-model-without-network-control.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
         ]
     }
 }

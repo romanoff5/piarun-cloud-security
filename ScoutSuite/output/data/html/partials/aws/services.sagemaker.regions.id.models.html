@@ -1,0 +1,29 @@
+<!-- SageMaker model -->
+<script id="services.sagemaker.regions.id.models.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item"><ul>
+  <li>ARN: <samp>{{arn}}</samp></li>
+  <li>Region: {{region}}</li>
+  <li>Configuration read: <samp>{{configuration_status}}</samp></li>
+  <li>Created: {{created}}</li>
+  <li>Execution role: <samp>{{execution_role_arn}}</samp></li>
+  <li>Network: <samp>{{network_status}}</samp>; subnets:{{#each subnet_ids}} <samp>{{this}}</samp>{{/each}}; security groups:{{#each security_group_ids}} <samp>{{this}}</samp>{{/each}}</li>
+  <li>Potential secrets in environment variables: <samp>{{environment_secret_status}}</samp></li>
+</ul></div>
+{{#each containers}}
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Container</h4>
+  <ul>
+    <li>Image: <samp>{{image}}</samp></li>
+    <li>Model data: <samp>{{model_data_url}}</samp> <samp>{{model_package}}</samp></li>
+    <li>Environment variables (names only):{{#each variable_names}} <samp>{{this}}</samp>{{/each}}</li>
+    {{#each secret_detections}}<li>{{type}}: <samp>{{location}}</samp> <samp>{{preview}}</samp></li>{{/each}}
+  </ul>
+</div>
+{{/each}}
+</script>
+<script>Handlebars.registerPartial("services.sagemaker.regions.id.models", $("#services\\.sagemaker\\.regions\\.id\\.models\\.partial").html());</script>
+<script id="single_sagemaker_model-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.sagemaker.regions.id.models'}}
+</script>
+<script>var single_sagemaker_model_template = Handlebars.compile($("#single_sagemaker_model-template").html());</script>
