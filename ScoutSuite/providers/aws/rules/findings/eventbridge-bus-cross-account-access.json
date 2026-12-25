@@ -1,0 +1,31 @@
+{
+    "description": "EventBridge Event Bus Accessible to Other Accounts",
+    "rationale": "The policy of the event bus names principals of other AWS accounts. This may be intended, but rules on the bus act on events from those accounts.",
+    "remediation": "Check that each listed principal is expected. Rules should also match the \"account\" field of the events they accept.",
+    "references": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+    ],
+    "dashboard_name": "Event buses",
+    "path": "eventbridge.regions.id.buses.id",
+    "conditions": [
+        "and",
+        [
+            "policy_exposure",
+            "equal",
+            "cross_account"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "eventbridge.regions.id.buses.id",
+        "fields": {
+            "policy_exposure": [
+                "cross_account",
+                "public",
+                "private",
+                "conditional",
+                "none"
+            ]
+        }
+    }
+}

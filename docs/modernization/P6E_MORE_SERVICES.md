@@ -21,3 +21,16 @@ an encrypted one would need `kms:Decrypt`.
 |---|---|---|
 | `stepfunctions-state-machine-logging-disabled` | warning | The log level is OFF |
 | `stepfunctions-state-machine-logs-execution-data` | review | The log includes the input and output of each step |
+
+## EventBridge (`eventbridge`)
+
+Calls: `ListEventBuses`, `ListRules` for each bus, `ListTargetsByRule` for each rule. Stored: bus name, ARN, policy and the
+principals of other accounts; rule state, pattern, schedule and role; target ARN, role, dead-letter queue and retry limit. **Not
+stored:** constant inputs, input templates, HTTP headers and query strings of targets, because they can hold secrets. Archives,
+API destinations, schedules of EventBridge Scheduler and pipes are not collected.
+
+| Rule | Level | Flagged when |
+|---|---|---|
+| `eventbridge-bus-open-to-everyone` | danger | The policy allows everyone and no condition names an organization, account or source |
+| `eventbridge-bus-cross-account-access` | review | The policy names principals of other accounts |
+| `eventbridge-rule-sends-to-another-account` | review | An enabled rule has a target in another account |

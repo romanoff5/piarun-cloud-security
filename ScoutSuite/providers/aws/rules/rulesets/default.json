@@ -2338,6 +2338,24 @@
                 "enabled": true,
                 "level": "review"
             }
+        ],
+        "eventbridge-bus-open-to-everyone.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "eventbridge-bus-cross-account-access.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "eventbridge-rule-sends-to-another-account.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
         ]
     }
 }

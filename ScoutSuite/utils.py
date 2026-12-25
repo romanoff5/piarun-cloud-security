@@ -34,6 +34,7 @@ formatted_service_name = {
     'apigateway': 'API Gateway',
     'opensearch': 'OpenSearch',
     'stepfunctions': 'Step Functions',
+    'eventbridge': 'EventBridge',
     'redshift': 'RedShift',
     'route53': 'Route53',
     'secretsmanager': 'Secrets Manager',

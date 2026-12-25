@@ -1,0 +1,31 @@
+{
+    "description": "EventBridge Event Bus Open to Everyone",
+    "rationale": "The policy of the event bus gives every AWS account access without limiting it to an organization, account or source. Anyone can then send events, and a rule on the bus may start actions with forged content.",
+    "remediation": "Name the accounts that need access, or add an aws:PrincipalOrgID condition.",
+    "references": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus-perms.html"
+    ],
+    "dashboard_name": "Event buses",
+    "path": "eventbridge.regions.id.buses.id",
+    "conditions": [
+        "and",
+        [
+            "policy_exposure",
+            "equal",
+            "public"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "eventbridge.regions.id.buses.id",
+        "fields": {
+            "policy_exposure": [
+                "public",
+                "cross_account",
+                "private",
+                "conditional",
+                "none"
+            ]
+        }
+    }
+}

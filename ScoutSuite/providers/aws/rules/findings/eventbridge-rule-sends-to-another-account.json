@@ -1,0 +1,30 @@
+{
+    "description": "EventBridge Rule Sends Events to Another Account",
+    "rationale": "An enabled rule forwards events to a target in another AWS account. Events can describe resources, users and data of this account.",
+    "remediation": "Check that the receiving account is expected, and limit the event pattern to the events it needs.",
+    "references": [
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "eventbridge.regions.id.buses.id",
+    "path": "eventbridge.regions.id.buses.id.rules.id",
+    "conditions": [
+        "and",
+        [
+            "external_target_status",
+            "equal",
+            "external"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "eventbridge.regions.id.buses.id.rules.id",
+        "fields": {
+            "external_target_status": [
+                "external",
+                "none",
+                "disabled"
+            ]
+        }
+    }
+}

@@ -1268,6 +1268,7 @@ function makeTitle(title) {
         'apigateway': 'API Gateway',
         'opensearch': 'OpenSearch',
         'stepfunctions': 'Step Functions',
+        'eventbridge': 'EventBridge',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

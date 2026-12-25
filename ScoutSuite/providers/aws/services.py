@@ -46,6 +46,7 @@ from ScoutSuite.providers.aws.resources.secretsmanager.base import SecretsManage
 from ScoutSuite.providers.aws.resources.apigateway.base import APIGateway
 from ScoutSuite.providers.aws.resources.opensearch.base import OpenSearch
 from ScoutSuite.providers.aws.resources.stepfunctions.base import StepFunctions
+from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 # Try to import proprietary services
@@ -138,6 +139,7 @@ class AWSServicesConfig(BaseServicesConfig):
         self.apigateway = APIGateway(facade)
         self.opensearch = OpenSearch(facade)
         self.stepfunctions = StepFunctions(facade)
+        self.eventbridge = EventBridge(facade)
         self.guardduty = GuardDutyPublic(facade)
         self.ecr = ECRPublic(facade)
         self.ecs = ECSPublic(facade)

@@ -121,6 +121,9 @@
         "elasticmapreduce:ListClusters",
         "es:DescribeDomains",
         "es:ListDomainNames",
+        "events:ListEventBuses",
+        "events:ListRules",
+        "events:ListTargetsByRule",
         "glue:GetConnections",
         "glue:GetDataCatalogEncryptionSettings",
         "glue:GetDatabases",
@@ -194,10 +197,7 @@
         "organizations:ListPoliciesForTarget",
         "organizations:ListRoots",
         "rds:DescribeDBClusterSnapshotAttributes",
-        "rds:DescribeDBClusterSnapshots",
-        "rds:DescribeDBClusters",
-        "rds:DescribeDBInstances",
-        "rds:DescribeDBParameterGroups"
+        "rds:DescribeDBClusterSnapshots"
       ],
       "Resource": "*"
     },

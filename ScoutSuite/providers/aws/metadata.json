@@ -185,6 +185,14 @@
           "path": "services.sqs.regions.id.queues"
         }
       }
+    },
+    "eventbridge": {
+      "resources": {
+        "buses": {
+          "cols": 2,
+          "path": "services.eventbridge.regions.id.buses"
+        }
+      }
     }
   },
   "network": {

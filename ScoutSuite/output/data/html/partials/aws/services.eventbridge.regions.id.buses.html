@@ -1,0 +1,37 @@
+<!-- EventBridge event bus with its rules -->
+<script id="services.eventbridge.regions.id.buses.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Information</h4>
+  <ul>
+    <li>ARN: <samp>{{arn}}</samp></li>
+    <li>Region: {{region}}</li>
+    <li>Description: {{description}}</li>
+    <li>Created: {{created}}; managed by: {{managed_by}}</li>
+    <li>Policy: <samp>{{policy_status}}</samp>; access: <samp>{{policy_exposure}}</samp></li>
+    <li>Principals of other accounts:{{#each policy_external_principals}} <samp>{{this}}</samp>{{/each}}</li>
+    <li>Rules: {{rules_count}}; rule list: <samp>{{rules_status}}</samp></li>
+  </ul>
+</div>
+{{#each rules}}
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Rule {{name}}</h4>
+  <ul>
+    <li>ARN: <samp>{{arn}}</samp></li>
+    <li>State: {{state}}; managed by: {{managed_by}}</li>
+    <li>Description: {{description}}</li>
+    <li>Schedule: <samp>{{schedule}}</samp></li>
+    <li>Event pattern: <samp>{{event_pattern}}</samp></li>
+    <li>Target list: <samp>{{targets_status}}</samp></li>
+    {{#each targets}}<li>Target <samp>{{arn}}</samp>{{#if external_account}} (another account){{/if}}; role: <samp>{{role_arn}}</samp>; dead-letter queue: <samp>{{dead_letter_queue_arn}}</samp></li>{{/each}}
+  </ul>
+</div>
+{{/each}}
+{{#if policy.Statement}}<div class="list-group-item">{{> accordion_policy name='Event bus policy' document=policy policy_path=(concat 'eventbridge.regions' region 'buses' id 'policy')}}</div>{{/if}}
+</script>
+<script>Handlebars.registerPartial("services.eventbridge.regions.id.buses", $("#services\\.eventbridge\\.regions\\.id\\.buses\\.partial").html());</script>
+<!-- "buse": the report makes a resource type singular by cutting its last letter. -->
+<script id="single_eventbridge_buse-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.eventbridge.regions.id.buses'}}
+</script>
+<script>var single_eventbridge_buse_template = Handlebars.compile($("#single_eventbridge_buse-template").html());</script>
