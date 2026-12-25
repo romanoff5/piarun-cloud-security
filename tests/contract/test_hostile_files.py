@@ -92,7 +92,8 @@ HEAD = 'scoutsuite_results =\n'
     (HEAD + '{"a": NaN}', 'not JSON'), (HEAD + '{"a": 1e999}', 'too large'),
     (HEAD + '{"a": ' + '9' * 5000 + '}', 'digits'),
     (HEAD + '{"a": 1, "a": 2}', 'twice'), (HEAD + '[' * 200_000, 'levels'),
-    (HEAD + '{"a":' * 101 + '1' + '}' * 101, 'levels')])
+    (HEAD + '{"a":' * 101 + '1' + '}' * 101, 'levels')],
+    ids=lambda value: str(value)[:40])  # Pytest puts the name into an environment variable, which Windows limits.
 def test_a_file_that_is_no_results_file(tmp_path, content, problem):
     path = tmp_path / 'results.js'
     path.write_bytes(content.encode() if isinstance(content, str) else content)
