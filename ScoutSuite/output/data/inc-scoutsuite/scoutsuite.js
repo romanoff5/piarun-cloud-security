@@ -264,7 +264,7 @@ function hideAll() {
 
     $("[id*='.details']").hide()
     var element = document.getElementById('scout_display_account_id_on_all_pages')
-    if ((element !== undefined) && (element.checked === true)) {
+    if (element && element.checked) {
         showRow('account_id')
     }
     currentResourcePath = ''
@@ -389,6 +389,7 @@ function hideFilters() {
     $('.finding_items').filter(function () {
         $(this).show()
     })
+    if (typeof setActiveFindingFilter === 'function') setActiveFindingFilter('finding-title')
 }
 
 /**
@@ -497,6 +498,7 @@ function updateNavbar(path) {
     }
 
     $('[id*="navbar"]').show()
+    syncNavigation(path)
 }
 
 /**
@@ -975,7 +977,7 @@ function showMainDashboard() {
     $('#paging_buttons').hide()
     showRowWithItems('account_id')
     showRowWithItems('last_run')
-    $('#section_title-h2').text('')
+    updateTitle('Dashboard')
     $('#section_paging-h2').text('')
     // Remove URL hash
     history.pushState('', document.title, window.location.pathname + window.location.search)

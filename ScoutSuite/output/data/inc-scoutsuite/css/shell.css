@@ -1,0 +1,173 @@
+/* Application shell: sidebar, navigation tree, page header and footer. */
+.app-shell { display: flex; min-height: 100vh; }
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 1200;
+  padding: 8px 12px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-control);
+  background: var(--primary-bg);
+  color: var(--primary-text);
+  font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+
+/* .navbar stays on the element: Bootstrap positions menus inside a navbar without Popper. */
+.sidebar.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  flex: 0 0 var(--sidebar-width);
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 16px 12px;
+  border-right: 1px solid var(--sidebar-line);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; color: #fff; }
+.brand strong { display: block; font-size: 20px; font-weight: 700; line-height: 1; }
+.brand small {
+  display: block;
+  margin-top: 3px;
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nav-scroll { flex: 1 1 auto; min-height: 0; margin: 0 -6px; padding: 0 6px; overflow-y: auto; }
+.nav-tree, .nav-tree ul, .nav-tools { margin: 0; padding: 0; list-style: none; }
+.nav-tools { flex: 0 0 auto; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--sidebar-hover); }
+
+.sidebar .nav-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sidebar-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar .nav-entry:hover, .nav-tree a:hover { background: var(--sidebar-hover); color: #fff; text-decoration: none; }
+.sidebar .nav-entry > span:not(.ui-icon) { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sidebar .nav-entry::after { display: none; } /* Bootstrap's caret; the chevron replaces it */
+.sidebar .nav-entry:focus-visible, .sidebar .nav-tree a:focus-visible { outline-color: var(--lime); outline-offset: -2px; }
+.sidebar .active > .nav-entry, .sidebar .nav-entry.active {
+  background: var(--sidebar-active-bg);
+  box-shadow: inset 3px 0 0 var(--lime);
+  color: var(--lime);
+}
+.nav-chevron { width: 12px; height: 12px; flex-basis: 12px; transition: transform .15s ease; }
+[aria-expanded="true"] > .nav-chevron { transform: rotate(90deg); }
+
+/* Disclosure: a toggle shows the list that follows it. */
+.nav-toggle[aria-expanded="false"] + ul { display: none; }
+.nav-tree .nav-services { margin: 2px 0 6px 20px; padding-left: 8px; border-left: 1px solid var(--sidebar-hover); }
+.nav-tree .nav-services .nav-entry { min-height: 30px; padding: 6px 8px; font-weight: 600; }
+.nav-tree .nav-links { margin: 0 0 6px 8px; }
+.nav-tree a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--sidebar-text);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.nav-tree a.nav-current { color: var(--lime); font-weight: 700; box-shadow: inset 2px 0 0 var(--lime); }
+.nav-tree .nav-empty { display: block; padding: 5px 8px; color: #929ba3; font-size: 12px; }
+.nav-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.nav-label {
+  display: block;
+  padding: 8px 8px 3px;
+  color: var(--sidebar-text);
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.nav-tools .dropdown-menu { top: auto; bottom: 0; left: calc(100% + 14px); margin: 0; }
+#filters\.list:not(:has(> li:not([style*="display: none"])))::before {
+  content: "No filters for this page";
+  display: block;
+  padding: 6px 8px;
+  color: var(--muted);
+}
+#nav-menu-toggle { display: none; }
+
+.workspace { flex: 1; min-width: 0; padding: 22px 30px 44px; }
+.topbar, .report-body, .scout-history, #section_paging-div, #report-footer { max-width: var(--content-max); }
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.topbar-title { min-width: 0; }
+.eyebrow { margin: 0 0 4px; color: var(--blue); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.eyebrow a { color: inherit; }
+.eyebrow a:hover { text-decoration: underline; }
+.eyebrow span[aria-hidden] { padding: 0 6px; color: var(--muted); }
+.topbar h1 { font-size: 22px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.topbar h1:focus { outline: none; }
+.session { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; }
+#findings_download_button { display: flex; gap: 10px; }
+
+#section_paging-div { margin-top: 14px; }
+#paging_buttons { display: flex; justify-content: center; gap: 8px; }
+#report-footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+#report-footer p { margin: 0; }
+
+@media (max-width: 1100px) {
+  .topbar { flex-wrap: wrap; gap: 10px; }
+}
+
+@media (max-width: 900px) {
+  .app-shell { display: block; }
+  .sidebar.navbar {
+    position: relative;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    padding: 6px 8px;
+    border-right: 0;
+  }
+  .brand { flex: 1 1 auto; margin: 0; }
+  #nav-menu-toggle { display: flex; order: 3; width: auto; }
+  .nav-tools { display: flex; order: 2; margin: 0; padding: 0; border: 0; }
+  .nav-tools .nav-entry { width: auto; }
+  .nav-tools .nav-entry > span:not(.ui-icon), #nav-menu-toggle > span:not(.ui-icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .nav-tools > li { position: static; }
+  .nav-tools .dropdown-menu { top: 100%; right: 8px; bottom: auto; left: auto; max-width: calc(100vw - 16px); }
+  .nav-scroll { display: none; order: 4; flex: 1 1 100%; max-height: 70vh; margin: 6px 0 0; }
+  #nav-menu-toggle[aria-expanded="true"] ~ .nav-scroll { display: block; }
+  .workspace { padding: 16px; }
+}
+
+@media (max-width: 430px) {
+  .workspace { padding-left: 12px; padding-right: 12px; }
+}

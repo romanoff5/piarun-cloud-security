@@ -210,7 +210,7 @@ def run_browser_checks(report, profile):
         check(page.is_checked('#theme_checkbox'), 'theme switch does not show dark')
 
         # Every service row carries an explicit status that matches its evidence.
-        rows = page.eval_on_selector_all('#last_run .card', '''els => els.map(e => ({
+        rows = page.eval_on_selector_all('#last_run tbody tr', '''els => els.map(e => ({
             text: e.innerText.replace(/\\s+/g, ' ').trim(),
             badge: (e.querySelector('.finding-badge') || {className: ''}).className}))''')
         for title, (label, badge) in EXPECTED_STATUS.items():
@@ -222,7 +222,7 @@ def run_browser_checks(report, profile):
         # Settings menu actions survive the sanitizer and work on click.
         gear = 'a.dropdown-toggle:has(i.fa-cog)'
         for item, title in (('Execution Details', 'Execution Details'), ('Resources Details', 'Resources Details'),
-                            ('About Scout', 'About Scout')):
+                            ('About Piarun Cloud Security', 'released by NCC Group')):
             page.click(gear)
             page.click('a.dropdown-item:has-text("%s")' % item)
             dialog = '.modal.show:not(#please-wait-modal)'
@@ -487,6 +487,8 @@ def run_browser_checks(report, profile):
         check(page.locator('#scout-history-before option').count() == 1,
               'History clearing does not remove imported data')
 
+        from tools.verify_report_design import design_problems
+        problems.extend(design_problems(context, url))
         context.close()
     check(not external, 'external requests: %s' % external)
     check(not console, 'console/page errors: %s' % console)

@@ -7,9 +7,8 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>Scout Report</title>
+    <title>Piarun Cloud Security report</title>
 
-    <!-- NCC favicon --> 
     <link href="inc-scoutsuite/favicon.ico" rel="icon" type="image/x-icon">
 
     <!-- Bootstrap core CSS -->
@@ -34,47 +33,46 @@
     <script src="inc-scoutsuite/provider.js"></script>
     <script src="inc-scoutsuite/helpers.js"></script>
     <script src="inc-scoutsuite/scan_history.js"></script>
+    <script src="inc-scoutsuite/navigation.js"></script>
     <link href="inc-scoutsuite/css/scoutsuite.css" rel="stylesheet">
     <link id="scout-theme" href="inc-scoutsuite/css/scoutsuite-dark.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <!------------------>
-    <!-- Fixed navbar -->
-    <!------------------>
+    <a class="skip-link" id="skip-to-content" href="#">Skip to content</a>
+    <div class="app-shell">
 
-    <div class="navbar fixed-top navbar-expand-md bg-primary" role="navigation" id="metadata.list"></div>
+    <!-- Sidebar: filled from the metadata template -->
+    <div class="sidebar navbar" role="navigation" aria-label="Report" id="metadata.list"></div>
 
-    <!--------------->
-    <!-- Container -->
-    <!--------------->
+    <main class="workspace" id="container-user">
 
-    <div class="container theme-showcase mt-5 pt-5" id="container-user">
-
-        <!-- AWS account ID -->
-        <div class="row justify-content-center" id="account_id.details">
-            <h4>
-                <div class="list-group-item-text std-size" onclick="toggle_element('scout_display_account_id_on_all_pages_form')" >
-                    <span id="account_id"></span>
+        <header class="topbar">
+            <div class="topbar-title">
+                <nav class="eyebrow" id="report-breadcrumb" aria-label="Breadcrumb" hidden></nav>
+                <div class="eyebrow" id="account_id.details"><span id="account_id"></span></div>
+                <h1 id="section_title-h2" tabindex="-1"></h1>
+            </div>
+            <div class="session">
+                <div id="findings_download_button" style="display:none">
+                    <button id="findings_download_csv_button" type="button" class="btn btn-secondary"><i class="ui-icon ui-icon-download" aria-hidden="true"></i>CSV</button>
+                    <button id="findings_download_json_button" type="button" class="btn btn-secondary"><i class="ui-icon ui-icon-download" aria-hidden="true"></i>JSON</button>
                 </div>
-                <div id="scout_display_account_id_on_all_pages_form" class="list-group-item-text center std-size" style="text-align: center; display: none">
-                    <label><input id="scout_display_account_id_on_all_pages" type="checkbox" value="">Display account ID on all pages</label>
-                </div>
-            </h4>
-        </div>
+                <button type="button" class="btn btn-secondary" id="scout-history-toggle"
+                        aria-controls="scout-history-panel" aria-expanded="false">
+                    <i class="ui-icon ui-icon-history" aria-hidden="true"></i>Scans &amp; Snapshots
+                </button>
+            </div>
+        </header>
 
         <!-- P4-F2: local, keyless scan history. Never upload reports. -->
         <section class="scout-history" aria-label="Local scan and snapshot history">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-                <button type="button" class="btn btn-outline-secondary" id="scout-history-toggle"
-                        aria-controls="scout-history-panel" aria-expanded="false">
-                    <i class="fa fa-history" aria-hidden="true"></i> Scans &amp; Snapshots
-                </button>
-                <span class="text-muted small">Local browser view · No keys or cloud API calls</span>
-            </div>
             <div id="scout-history-panel" hidden class="card p-3 mb-3">
-                <h3 class="h5">Scan history &amp; P4-F2 semantic facts</h3>
+                <div class="history-heading">
+                    <h2 class="h5">Scan history &amp; P4-F2 semantic facts</h2>
+                    <span class="text-muted small">Local browser view · No keys or cloud API calls</span>
+                </div>
                 <p class="small mb-2">Load previous Scout <code>RESULTS.js</code>/<code>RESULTS.json</code>
                     files or exported P4-F/P4-F2 snapshots. The current report is already included.
                     Real resource IDs and names stay visible for regular RESULTS; signed snapshot identities
@@ -99,7 +97,7 @@
                         <select class="form-control" id="scout-history-after"></select>
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
-                        <button type="button" class="btn btn-outline-secondary btn-block"
+                        <button type="button" class="btn btn-secondary btn-block"
                                 id="scout-history-reset">Clear imports</button>
                     </div>
                 </div>
@@ -113,7 +111,7 @@
                         <tbody id="scout-history-rows"></tbody>
                     </table>
                 </div>
-                <h4 class="h6 mt-3">P4-F2 semantic replay preview (five allowlisted AWS checks)</h4>
+                <h3 class="h6 mt-2">P4-F2 semantic replay preview (five allowlisted AWS checks)</h3>
                 <p class="small" id="scout-history-replay-note"></p>
                 <div class="table-responsive scout-history-table">
                     <table class="table table-sm table-striped" aria-label="Semantic AWS rule checks">
@@ -130,40 +128,36 @@
             </div>
         </section>
 
-        <!-- Title section -->
-        <!--<div id="section_title-div">-->
-        <div id="section_title-div" style="display:flex;flex-direction:column;position:relative;">
-            <h2 id="section_title-h2"></h2>
-            <div id="findings_download_button" style="display:none;position:relative;margin-left:auto">
-                <button id="findings_download_csv_button" type="button" class="btn btn-secondary"><i class="fa fa-download"></i>CSV</button>
-                <button id="findings_download_json_button" type="button" class="btn btn-secondary"><i class="fa fa-download"></i>JSON</button>
-            </div>
-        </div>
+        <div class="report-body">
+            <!-- One column container -->
+            <div id="single-column"></div>
 
-        <!-- One column container -->
-        <div class="row">
-            <div class="col-sm-12 w-100" id="single-column">
+            <!-- Two columns container: resource list and resource details -->
+            <div class="resource-layout">
+                <div id="double-column-left"></div>
+                <div id="double-column-right"></div>
             </div>
 
-            <!-- Two columns container -->
-            <div class="row w-100">
-                <div class="col-sm-3 w-100 text-overflow" id="double-column-left"></div>
-                <div class="col-sm-9 w-100 pr-0" id="double-column-right"></div>
+            <!-- Paging section -->
+            <div id="section_paging-div">
+                <h2 id="section_paging-h2"></h2>
+                <div id="paging_buttons">
+                    <button id="page_backward" type="button" class="btn btn-secondary" disabled><i class="ui-icon ui-icon-back" aria-hidden="true"></i>Back</button>
+                    <button id="page_forward" type="button" class="btn btn-secondary">Next<i class="ui-icon ui-icon-forward" aria-hidden="true"></i></button>
+                </div>
             </div>
 
             <!-- CONTENTS PLACEHOLDER -->
 
             <div class="modal-backdrop fade show" id="please-wait-backdrop"></div>
-            <div class="modal fade show" tabindex="-1" role="dialog" id="please-wait-modal" style="padding-right: 17px; display: block;" aria-modal="true">
+            <div class="modal fade show" tabindex="-1" role="dialog" id="please-wait-modal" style="display: block;" aria-modal="true" aria-labelledby="please-wait-title">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title">Please wait</h5>
+                            <h2 class="modal-title" id="please-wait-title">Please wait</h2>
                         </div>
                         <div class="modal-body">
-                            <div class="row list-group-item">
-                                <p>Loading data, this may take a while...</p>
-                            </div>
+                            <p class="mb-0" role="status">Loading data, this may take a while...</p>
                         </div>
                     </div>
                 </div>
@@ -171,77 +165,65 @@
 
             <!-- About-run dashboard -->
             <script id="last_run.details.template" type="text/x-handlebars-template">
-                <h4>
-                    <div class="row std-size" id="last_run.details">
-                        <div class="list-group-item active ml-3">
-                            <div class="list-group-item-heading">Dashboard</div>
+                <div id="last_run.details">
+                    <dl class="metric-grid" aria-label="Scan totals">
+                        {{#each (summary_totals items.summary)}}
+                        <div class="metric">
+                            <dt><span class="icon-title"><i class="ui-icon ui-icon-{{icon}}" aria-hidden="true"></i><span>{{label}}</span></span></dt>
+                            <dd>{{value}}</dd>
                         </div>
-                        <div class="accordion" id="last_run">
-                            <a class="card">
-                                <div class="card-header card-header-dark">Service
-                                    <div class="col-sm-2 float-right" style="text-align: center">Status</div>
-                                    <div class="col-sm-2 float-right" style="text-align: center">Checks</div>
-                                    <div class="col-sm-2 float-right" style="text-align: center">Findings</div>
-                                    <div class="col-sm-2 float-right" style="text-align: center">Rules</div>
-                                    <div class="col-sm-2 float-right" style="text-align: center">Resources</div>
-                                </div>
-                            </a>
+                        {{/each}}
+                    </dl>
+                    <div class="table-panel" id="last_run">
+                        <table class="report-table" aria-label="Results by service">
+                            <thead><tr>
+                                <th scope="col"><span class="icon-title"><i class="ui-icon" aria-hidden="true"></i>Service</span></th>
+                                <th scope="col" class="num"><span class="icon-title"><i class="ui-icon ui-icon-compute" aria-hidden="true"></i>Resources</span></th>
+                                <th scope="col" class="num"><span class="icon-title"><i class="ui-icon ui-icon-rules" aria-hidden="true"></i>Rules</span></th>
+                                <th scope="col" class="num"><span class="icon-title"><i class="ui-icon ui-icon-finding" aria-hidden="true"></i>Findings</span></th>
+                                <th scope="col" class="num"><span class="icon-title"><i class="ui-icon ui-icon-check" aria-hidden="true"></i>Checks</span></th>
+                                <th scope="col"><span class="icon-title"><i class="ui-icon ui-icon-security" aria-hidden="true"></i>Status</span></th>
+                            </tr></thead>
+                            <tbody>
                             {{#each items.summary}}
-                            <div class="card finding-title finding-title-{{dashboard_color level rules_count rules_count}} plain-link">
-                                <a href="#services.{{@key}}.findings">
-                                    <div class="finding-title card-header">
-                                        <i class="fa finding-badge finding-badge-{{service_badge this}}"></i>
-                                        {{makeTitle @key}}
-                                        <div class="col-sm-2 float-right service-status service-status-{{service_badge this}}" style="text-align: center">{{service_status_label this}}</div>
-                                        <div class="col-sm-2 float-right" style="text-align: center">{{checked_items}}</div>
-                                        <div class="col-sm-2 float-right" style="text-align: center">{{flagged_items}}</div>
-                                        <div class="col-sm-2 float-right" style="text-align: center">{{rules_count}}</div>
-                                        <div class="col-sm-2 float-right" style="text-align: center">{{resources_count}}</div>
-                                    </div>
-                                </a>
-                            </div>
+                                <tr class="service-row">
+                                    <th scope="row"><i class="fa finding-badge finding-badge-{{service_badge this}}" aria-hidden="true"></i><a href="#services.{{@key}}.findings">{{makeTitle @key}}</a></th>
+                                    <td class="num">{{resources_count}}</td>
+                                    <td class="num">{{rules_count}}</td>
+                                    <td class="num">{{flagged_items}}</td>
+                                    <td class="num">{{checked_items}}</td>
+                                    <td><span class="badge service-status status-{{service_badge this}}">{{service_status_label this}}</span></td>
+                                </tr>
                             {{/each}}
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
-                </h4>
+                </div>
             </script>
 
             <!-- Service-specific dashboards -->
-            <div class="row">
-                <div class="col-sm-12" id="services.id.findings.details">
+            <div id="services.id.findings.details">
                     <script id="services.id.findings.details.template" type="text/x-handlebars-template">
                         {{#each items}}
                         {{> dashboard service_name = @key}}
                         {{/each}}
                     </script>
-                </div>
             </div>
-
-        </div> <!-- /container -->
+        </div>
 
         <!-- Bootstrap core JavaScript, placed at the end of the document so the pages load faster -->
         <script src="inc-bootstrap/js/bootstrap.min.js"></script>
 
-        <!-- Display dashbord -->
+        <!-- Display dashboard -->
         <script>
             loadMetadata();
         </script>
 
-        <!-- Paging section -->
-        <div id="section_paging-div" style="display:flex;flex-direction:column">
-            <h2 id="section_paging-h2"></h2>
-            <div id="paging_buttons" style="margin:auto">
-                <button id="page_backward" type="button" class="btn btn-secondary" disabled><i class="fa fa-arrow-circle-left"></i> Back</button>
-                <button id="page_forward" type="button" class="btn btn-secondary">Next <i class="fa fa-arrow-circle-right"></i></button>                
-            </div>
-        </div>
-
         <!-- Used by showPopup -->
-        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog"></div>
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-modal="true"></div>
 
+    </main>
     </div>
 
 </body>
-
-
 </html>

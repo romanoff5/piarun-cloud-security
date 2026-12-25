@@ -257,6 +257,39 @@ function dashboardColor (level, checked, flagged, assessment) {
 
 Handlebars.registerHelper('dashboard_color', dashboardColor)
 
+// The same classification as a word, so that a finding never depends on colour alone.
+const FINDING_STATUS = {
+    danger: 'Danger', warning: 'Warning', good: 'Good', review: 'Review',
+    incomplete: 'Incomplete', unknown: 'Not checked'
+}
+
+function findingStatus (level, checked, flagged, assessment) {
+    return String(dashboardColor(level, checked, flagged, assessment)).split(' ')[0]
+}
+
+Handlebars.registerHelper('finding_status', findingStatus)
+Handlebars.registerHelper('finding_status_label', function (level, checked, flagged, assessment) {
+    const status = findingStatus(level, checked, flagged, assessment)
+    return FINDING_STATUS[status] || status
+})
+
+Handlebars.registerHelper('icon_name', function (key) {
+    return String(key).toLowerCase().replace(/[^a-z0-9-]/g, '')
+})
+
+// Dashboard cards: sums of the columns of the table below them, and nothing else.
+Handlebars.registerHelper('summary_totals', function (summary) {
+    const services = Object.values(summary || {})
+    const sum = field => services.reduce((total, service) => total + (Number(service[field]) || 0), 0)
+    return [
+        {label: 'Services', icon: 'cloud', value: services.length},
+        {label: 'Resources', icon: 'compute', value: sum('resources_count')},
+        {label: 'Rules', icon: 'rules', value: sum('rules_count')},
+        {label: 'Findings', icon: 'finding', value: sum('flagged_items')},
+        {label: 'Checks', icon: 'check', value: sum('checked_items')}
+    ]
+})
+
 // Service status computed by the provider summary (RC8). Older reports have no
 // status and fall back to the colour derived from the counters.
 const SERVICE_STATUS = {

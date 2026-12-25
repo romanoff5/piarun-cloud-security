@@ -20,7 +20,7 @@
                         <a href="javascript:showNamespacedResources(`services.{{ ../service_name }}.{{ ../resource_type }}`, `{{ @key }}`)">{{ this }}</a>
                         <span class="float-right">
                             <a href="javascript:hideList(`services.{{ ../service_name }}.{{ ../resource_type }}.--{{ @key }}--.list`)">
-                                <i class="fa fa-times-circle"></i>
+                                <i class="fa fa-times-circle" aria-hidden="true"></i><span class="sr-only">Hide group</span>
                             </a>
                         </span>
                     </div>

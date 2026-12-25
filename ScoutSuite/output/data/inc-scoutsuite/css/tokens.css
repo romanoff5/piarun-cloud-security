@@ -1,0 +1,78 @@
+/* Design tokens of the Piarun Security product family.
+ *
+ * Names and values follow Piarun Security Report (static/security_reports/css/00_variables_base.css
+ * and 13_appearance.css). docs/design/DESIGN_SYSTEM.md records the source commit and each deviation.
+ * Every colour has its light and dark value here; scoutsuite-light.css and scoutsuite-dark.css only
+ * select the scheme. Use these variables in component styles instead of literal colours.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --bg: light-dark(#f4f6f3, #171c20);
+  --panel: light-dark(#ffffff, #22282e);
+  --line: light-dark(#dde4da, #414d56);
+  --row-line: light-dark(#edf1f4, #414d56);
+  --text: light-dark(#343A40, #e4e9ed);
+  --muted: light-dark(#59656f, #aebac4);
+  --slate: light-dark(#495057, #b9c5cf);
+  --table-head: light-dark(#edf1ec, #2b333b);
+  --row-hover: light-dark(#fbfcfd, #293138);
+  --code-bg: light-dark(#f4f6f8, #1b2228);
+  --selected-bg: light-dark(#e9f2da, #303f30);
+
+  /* Brand and accents. Lime is decorative; --blue is the reference's name for the accessible accent. */
+  --lime: #94D82D;
+  --blue: light-dark(#487513, #94d82d);
+  --green: light-dark(#396b20, #a8db73);
+  --amber: light-dark(#805600, #f0c66f);
+  --orange: light-dark(#a04418, #ffb38b);
+  --red: light-dark(#a52e32, #ffaaa7);
+
+  /* Controls */
+  --control-border: light-dark(#6b7783, #768898);
+  --control-hover: light-dark(#f2f6ec, #293138);
+  --focus-ring: var(--blue);
+  --primary-bg: light-dark(#f5f8f2, #1a2417);
+  --primary-hover: light-dark(#e8f1df, #25371b);
+  --primary-text: light-dark(#365b20, #8ce619);
+  --primary-border: light-dark(#487513, #8ce619);
+  --selection-accent: #94d82d;
+  --disabled-bg: light-dark(#e9ece8, #30383f);
+  --disabled-text: light-dark(#626b70, #a0aab3);
+
+  /* Severity and status: background, border; the text uses the accent of the same row */
+  --severity-critical-bg: light-dark(#fdecec, #3b2529);
+  --severity-critical-line: light-dark(#f4c7c7, #734449);
+  --severity-medium-bg: light-dark(#fff6df, #3c3524);
+  --severity-medium-line: light-dark(#ecd187, #75603b);
+  --severity-low-bg: light-dark(#ebf7ee, #26372a);
+  --severity-low-line: light-dark(#b9dfc1, #4c6347);
+  --severity-info-bg: light-dark(#edf3f7, #29343e);
+  --severity-info-line: light-dark(#cfdce4, #435d72);
+  --status-bg: light-dark(#f3f6f8, #293138);
+  --status-line: light-dark(#dce5eb, #435d72);
+
+  /* The sidebar is dark in both themes */
+  --sidebar-bg: #20252a;
+  --sidebar-hover: #2b3137;
+  --sidebar-line: #171b1f;
+  --sidebar-text: #a8b0b7;
+  --sidebar-active-bg: rgba(148, 216, 45, .14);
+  --sidebar-width: 220px;
+
+  /* Type, shape and density */
+  --font: Inter, "Segoe UI", Arial, sans-serif;
+  --font-mono: Consolas, ui-monospace, monospace;
+  --content-max: clamp(2400px, 85vw, 3400px);
+  --radius: 7px;
+  --radius-control: 5px;
+  --radius-badge: 4px;
+  --control-height: 32px;
+  --control-height-sm: 28px;
+  --control-font: 13px;
+  --table-font: 13px;
+  --shadow-panel: 0 1px 2px rgba(20, 35, 50, .04);
+  --shadow-menu: 0 8px 24px rgba(20, 35, 50, .12);
+  --shadow-dialog: 0 22px 60px rgba(20, 35, 50, .25);
+}

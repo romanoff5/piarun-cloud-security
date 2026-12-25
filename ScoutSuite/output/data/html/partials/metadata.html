@@ -1,99 +1,102 @@
-<!-- Per Service Type navigation bar -->
+<!-- Sidebar: product mark, one group per service family, view filters and report settings -->
 <script id="metadata.list.template" type="text/x-handlebars-template">
-      <div class="container">
-        <div class="navbar-header">
-          <span class="navbar-brand"><a id="scoutsuite_navbar" class="text-white" href="javascript:showMainDashboard()">Scout</a></span>
-        </div>
-        <div class="navbar-collapse collapse">
-            <ul class="nav navbar-nav">
-                {{#each items}}
-                <li id="{{@key}}_navbar" class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" role="button" data-toggle="dropdown">{{makeTitle @key}}</a>
-                    <ul class="dropdown-menu" role="button">
-                        {{#if summaries}}
-                            <li class="dropdown-submenu">
-                                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">Summaries</a>
-                                <ul class="dropdown-menu">
-                                    {{#each summaries}}
-                                    <li><a class="dropdown-item nav-link" href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}}</a></li>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>Piarun</strong><small>Cloud Security</small></span>
+      </div>
+      <button type="button" class="nav-entry" id="nav-menu-toggle" aria-expanded="false" aria-controls="nav-scroll">
+        <i class="ui-icon ui-icon-menu" aria-hidden="true"></i><span>Services</span>
+      </button>
+      <div class="nav-scroll" id="nav-scroll">
+        <ul class="nav-tree">
+            <li><a class="nav-entry" id="scoutsuite_navbar" href="javascript:showMainDashboard()">
+                <i class="ui-icon ui-icon-dashboard" aria-hidden="true"></i><span>Dashboard</span></a></li>
+            {{#each items}}
+            <li id="{{@key}}_navbar">
+                <button type="button" class="nav-entry nav-toggle" aria-expanded="false">
+                    <i class="ui-icon ui-icon-{{icon_name @key}}" aria-hidden="true"></i><span>{{makeTitle @key}}</span><i class="ui-icon ui-icon-chevron nav-chevron" aria-hidden="true"></i>
+                </button>
+                <ul class="nav-services">
+                    {{#if summaries}}
+                    <li>
+                        <button type="button" class="nav-entry nav-toggle" aria-expanded="false"><span>Summaries</span><i class="ui-icon ui-icon-chevron nav-chevron" aria-hidden="true"></i></button>
+                        <ul class="nav-links">
+                            {{#each summaries}}
+                            <li><a href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}}</a></li>
+                            {{/each}}
+                        </ul>
+                    </li>
+                    {{/if}}
+                    {{#each this}} {{#unlessEqual @key 'summaries'}} {{#unless hidden}}
+                    <li>
+                        <button type="button" class="nav-entry nav-toggle" aria-expanded="false"><span>{{makeTitle @key}}</span><i class="ui-icon ui-icon-chevron nav-chevron" aria-hidden="true"></i></button>
+                        <ul class="nav-links">
+                            <li><a href="#services.{{@key}}.findings" id="{{@key}}_subnavbar">Dashboard</a></li>
+                            {{#each summaries}}
+                            <li><a href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}}</a>
+                                {{#if risks}}
+                                <span class="nav-label">Security risks</span>
+                                <ul class="nav-links">
+                                    {{#each risks}}
+                                    <li><a href="#services.{{@../../key}}.findings.{{this}}.items" id="{{@key}}_subnavbar">{{getValueAt 'services' @../../key 'findings' this 'description'}}</a></li>
                                     {{/each}}
                                 </ul>
-                                <div class="dropdown-divider"></div>
+                                {{/if}}
                             </li>
-                        {{/if}} 
-
-                        {{#each this}} {{#unlessEqual @key 'summaries'}} {{#unless hidden}}
-                            <li class="dropdown-submenu">
-                                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">{{ makeTitle @key }}</a>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-header">Summaries</li>
-                                    <li><a class="dropdown-item" href="#services.{{@key}}.findings" id="{{@key}}_subnavbar">Dashboard</a></li>
-                                    {{#each summaries}} {{#if risks}}
-                                        <li class="dropdown-submenu"><a href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}}</a>
-                                            <ul class="dropdown-menu">
-                                                <li class="dropdown-header">Security risks</li>
-                                                {{#each risks}}
-                                                <li><a class="dropdown-item" href="#services.{{@../../key}}.findings.{{this}}.items" id="{{@key}}_subnavbar">
-                                                    {{getValueAt 'services' @../../key 'findings' this 'description'}}
-                                                </a></li>
-                                                {{/each}}
-                                            </ul>
-                                        </li>
-                                    {{else}}
-                                        <li><a class="dropdown-item" href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}}</a></li>
-                                    {{/if}} {{/each}}
-
-                                    <li class="dropdown-divider"></li>
-                                    <li class="dropdown-header">{{makeTitle @key}} config</li>
-                                    {{#each resources}} {{#unless hidden}} {{#if risks}}
-                                        <li class="dropdown-submenu"><a href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}} ({{count}})</a>
-                                            <ul class="dropdown-menu">
-                                                <li class="dropdown-header">Security risks</li>
-                                                {{#each risks}}
-                                                <li><a class="dropdown-item" href="#services.{{@../../key}}.findings.{{this}}.items" id="{{@key}}_subnavbar">
-                                                    {{getValueAt 'services' @../../key 'findings' this 'description'}}
-                                                </a></li>
-                                                {{/each}}
-                                            </ul>
-                                        </li>
-                                    {{else}} {{#if count}}
-                                        <li><a class="dropdown-item" href="#{{path}}" id="{{@key}}_subnavbar">{{makeTitle @key}} ({{count}})</a></li>
-                                    {{else}}
-                                        <li class="disabled"><a class="dropdown-item disabled" href="">{{makeTitle @key}}</a></li>
-                                    {{/if}} {{/if}} {{/unless}} {{/each}}
+                            {{/each}}
+                            <li><span class="nav-label">{{makeTitle @key}} config</span></li>
+                            {{#each resources}} {{#unless hidden}} {{#if risks}}
+                            <li><a href="#{{path}}" id="{{@key}}_subnavbar"><span>{{makeTitle @key}}</span><span class="nav-count">({{count}})</span></a>
+                                <span class="nav-label">Security risks</span>
+                                <ul class="nav-links">
+                                    {{#each risks}}
+                                    <li><a href="#services.{{@../../key}}.findings.{{this}}.items" id="{{@key}}_subnavbar">{{getValueAt 'services' @../../key 'findings' this 'description'}}</a></li>
+                                    {{/each}}
                                 </ul>
                             </li>
-                        {{/unless}} {{/unlessEqual}} {{/each}}
-                    </ul>
-                </li>
-                {{/each}}
-            </ul>
-
-            <ul class="nav navbar-nav ml-auto">
-              <li class="nav-item dropdown">
-                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Filters</a>
-                <ul class="dropdown-menu" id="filters.list">
+                            {{else}} {{#if count}}
+                            <li><a href="#{{path}}" id="{{@key}}_subnavbar"><span>{{makeTitle @key}}</span><span class="nav-count">({{count}})</span></a></li>
+                            {{else}}
+                            <li><span class="nav-empty" title="No resources in this report">{{makeTitle @key}} (0)</span></li>
+                            {{/if}} {{/if}} {{/unless}} {{/each}}
+                        </ul>
+                    </li>
+                    {{/unless}} {{/unlessEqual}} {{/each}}
                 </ul>
-              </li>
-              <li class="nav-item dropdown">
-                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown"><i class="fa fa-cog"></i></a>
-                <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="javascript:showLastRunDetails()">Execution Details</a></li>
-                  <li><a class="dropdown-item" href="javascript:showResourcesDetails()">Resources Details</a></li>
-                  <li><a class="dropdown-item" href="javascript:downloadExceptions()">Export Exceptions</a><a id="downloadAnchorElem" style="display:none"></a></li>
-                  <li><a class="dropdown-item" href="javascript:exportSummary()">Export Summary</a></li>
-                    <li><a class="dropdown-item" href="javascript:showAbout()">About Scout</a></li>
-                  <li><span>Dark theme</span>
-                    <label class="switch">
-                      <input type="checkbox" id="theme_checkbox">
-                      <span class="slider round"></span>
-                    </label></a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
+            </li>
+            {{/each}}
+        </ul>
       </div>
+      <ul class="nav-tools">
+        <li class="dropdown">
+          <a href="#" class="nav-entry dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ui-icon ui-icon-filter" aria-hidden="true"></i><span>Filters</span></a>
+          <ul class="dropdown-menu" id="filters.list">
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="nav-entry dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ui-icon ui-icon-settings fa-cog" aria-hidden="true"></i><span>Settings</span></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="javascript:showLastRunDetails()">Execution Details</a></li>
+            <li><a class="dropdown-item" href="javascript:showResourcesDetails()">Resources Details</a></li>
+            <li><a class="dropdown-item" href="javascript:downloadExceptions()">Export Exceptions</a><a id="downloadAnchorElem" style="display:none"></a></li>
+            <li><a class="dropdown-item" href="javascript:exportSummary()">Export Summary</a></li>
+            <li><a class="dropdown-item" href="javascript:showAbout()">About Piarun Cloud Security</a></li>
+            <li class="dropdown-divider"></li>
+            <li class="menu-setting"><span id="theme-label">Dark theme</span>
+              <label class="switch">
+                <input type="checkbox" id="theme_checkbox" aria-labelledby="theme-label">
+                <span class="slider round"></span>
+              </label>
+            </li>
+            <li class="menu-setting"><span id="account-label">Account ID on all pages</span>
+              <span class="switch">
+                <input type="checkbox" id="scout_display_account_id_on_all_pages" aria-labelledby="account-label">
+                <span class="slider round"></span>
+              </span>
+            </li>
+          </ul>
+        </li>
+      </ul>
   </script>
 
 <script src="inc-scoutsuite/theme.js"></script>

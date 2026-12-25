@@ -10,7 +10,7 @@
   <div class="list-group" id="services.{{../service_name}}.projects.{{@key}}.regions.id.{{../resource_type}}.list">
     <div class="list-group-item active">
       <a href="javascript:showRowWithItems('services.{{../service_name}}.projects.{{@key}}.regions.id.{{../resource_type}}')">{{@key}}</a>
-      <span class="float-right"><a href="javascript:hideList('services.{{../service_name}}.projects.{{@key}}.regions.id.{{../resource_type}}.list')"><i class="fa fa-times-circle"></i></a></span>
+      <span class="float-right"><a href="javascript:hideList('services.{{../service_name}}.projects.{{@key}}.regions.id.{{../resource_type}}.list')"><i class="fa fa-times-circle" aria-hidden="true"></i><span class="sr-only">Hide group</span></a></span>
     </div>
     <div>
       {{#each (lookup . "regions")}}
@@ -21,7 +21,7 @@
         {{else}}
         <a href="#services.{{../../service_name}}.projects.{{@../key}}.regions.{{@key}}.{{../../resource_type}}">{{@key}}</a>
         {{/if}}
-        <span class="float-right"><a href="javascript:hideList('services.{{../../service_name}}.projects.{{@../key}}.regions.{{@key}}.{{../../resource_type}}.list')"><i class="fa fa-times-circle"></i></a></span>
+        <span class="float-right"><a href="javascript:hideList('services.{{../../service_name}}.projects.{{@../key}}.regions.{{@key}}.{{../../resource_type}}.list')"><i class="fa fa-times-circle" aria-hidden="true"></i><span class="sr-only">Hide group</span></a></span>
         {{#each (lookup . ../../resource_type)}}
         <div class="list-group-item-text list-sub-element">
             <a href="#services.{{../../../service_name}}.projects.{{@../../key}}.regions.{{@../key}}.{{../../../resource_type}}.{{@key}}.view">{{name}}</a>

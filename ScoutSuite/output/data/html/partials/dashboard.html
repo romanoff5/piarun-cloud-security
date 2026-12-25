@@ -1,70 +1,62 @@
 <!-- Dashboard partial -->
 <script id="services.id.findings.partial" type="text/x-handlebars-template">
-<div class="row" id="services.{{service_name}}.findings.row">
-    <div class="col-sm-12" id="services.{{service_name}}.findings.list">
-        <div class="form-group container row">
-        <div class="col-sm-2">
+<div id="services.{{service_name}}.findings.row">
+    <div id="services.{{service_name}}.findings.list">
+        <div class="finding-toolbar">
+        <label class="list-search">
+            <span class="icon-title"><i class="ui-icon ui-icon-search" aria-hidden="true"></i>Search</span>
             <input class="form-control dashboard-filter" type="text" id="dashboardFilter" placeholder="Filter findings">
+        </label>
+        <div class="tabs" role="group" aria-label="Filter findings by status">
+            <button type="button" class="btn tab active-filter" id="finding-title" aria-pressed="true">Show All</button>
+            <button type="button" class="btn tab" id="finding-title-good" aria-pressed="false"><i class="fa finding-badge finding-badge-good" aria-hidden="true"></i>Good</button>
+            <button type="button" class="btn tab" id="finding-title-warning" aria-pressed="false"><i class="fa finding-badge finding-badge-warning" aria-hidden="true"></i>Warning</button>
+            <button type="button" class="btn tab" id="finding-title-review" aria-pressed="false"><i class="fa finding-badge finding-badge-review" aria-hidden="true"></i>Review</button>
+            <button type="button" class="btn tab" id="finding-title-danger" aria-pressed="false"><i class="fa finding-badge finding-badge-danger" aria-hidden="true"></i>Danger</button>
         </div>
-        <div class="col-sm-2">
-            <button class="form-control btn btn-light" id="finding-title">Show All</button>
-        </div>
-        <div class="col-sm-2">
-            <button class="form-control btn btn-success" id="finding-title-good">Good</button>
-        </div>
-        <div class="col-sm-2">
-            <button class="form-control btn btn-warning" id="finding-title-warning">Warning</button>
-        </div>
-        <div class="col-sm-2">
-            <button class="form-control btn btn-outline-secondary" id="finding-title-review">Review</button>
-        </div>
-        <div class="col-sm-2">
-            <button class="form-control btn btn-danger" id="finding-title-danger">Danger</button>
-        </div>
+        <p class="finding-count" role="status"></p>
         </div>
 
-        <ul class="list-group accordion">
+        <div class="finding-list">
             {{#each_dict_as_sorted_list findings}}
                 <div id="list-{{key}}" class="card finding_items">
-                <div class="card-header row finding-title finding-title-{{dashboard_color level checked_items flagged_items assessment_status}} plain-link">
-                    <div class="col-sm-11">
-                        <i class="fa finding-badge finding-badge-{{dashboard_color level checked_items flagged_items assessment_status}}"></i>
-                        <a href="#services.{{../service_name}}.findings.{{key}}.items">{{description}}</a>
-                        {{#ifEqual assessment_status "incomplete"}}
-                        <span class="badge badge-secondary" title="The evidence is incomplete; this is not a verified configuration finding">INCOMPLETE · UNVERIFIED</span>
-                        {{/ifEqual}}
-                        {{#if finding_disposition}}
-                        <span class="badge badge-secondary">{{finding_disposition}}</span>
-                        {{/if}}
-                    </div>
-                    <div class="col-sm-1">
-                        <button class="finding btn fa collapsed" style="background-color:transparent" data-toggle="collapse" data-target="#item-{{key}}" aria-expanded="false" aria-controls="item-{{key}}"></button>
-                    </div>
+                <div class="card-header finding-title finding-title-{{dashboard_color level checked_items flagged_items assessment_status}} plain-link">
+                    <i class="fa finding-badge finding-badge-{{dashboard_color level checked_items flagged_items assessment_status}}" aria-hidden="true"></i>
+                    <a class="finding-name" href="#services.{{../service_name}}.findings.{{key}}.items">{{description}}</a>
+                    {{#ifEqual assessment_status "incomplete"}}
+                    <span class="badge badge-secondary status-incomplete" title="The evidence is incomplete; this is not a verified configuration finding">INCOMPLETE · UNVERIFIED</span>
+                    {{else}}
+                    <span class="badge status-{{finding_status level checked_items flagged_items assessment_status}}">{{finding_status_label level checked_items flagged_items assessment_status}}</span>
+                    {{/ifEqual}}
+                    {{#if finding_disposition}}
+                    <span class="badge badge-secondary">{{finding_disposition}}</span>
+                    {{/if}}
+                    <span class="finding-ratio">{{flagged_items}} of {{checked_items}} flagged</span>
+                    <button type="button" class="finding btn collapsed" data-toggle="collapse" data-target="#item-{{key}}" aria-expanded="false" aria-controls="item-{{key}}" aria-label="Details: {{description}}"></button>
                 </div>
-                <div class="collapse" id="item-{{key}}" aria-labelledby="item-{{key}}" data-parent="#list-{{key}}">
-                    <div class="card-body row">
-                        <div class="col-sm-9">
-                            <b>Description</b><br>
+                <div class="collapse" id="item-{{key}}" data-parent="#list-{{key}}">
+                    <div class="finding-details">
+                        <div>
+                            <h3>Description</h3>
                             {{#if rationale}}
                                 <p class="scout-finding-text">{{rationale}}</p>
                             {{else}}
                                 <p>No description available.</p>
                             {{/if}}
                             {{#if remediation}}
-                                <b>Remediation</b><br>
+                                <h3>Remediation</h3>
                                 <p class="scout-finding-text">{{remediation}}</p>
                             {{/if}}
                             {{#if compliance}}
-                            <b>Compliance</b><br>
+                            <h3>Compliance</h3>
                             <ul>
                                 {{#each compliance}}
                                 <li>{{this.name}} version {{this.version}}, reference {{this.reference}}</li>
                                 {{/each}}
                             </ul>
-                            <br>
                             {{/if}}
                             {{#if references}}
-                                <b>References</b><br>
+                                <h3>References</h3>
                                 <ul>
                                     {{#each references}}
                                     <li><a href="{{safe_report_href this}}" rel="noopener noreferrer" target="_blank">{{this}}</a></li>
@@ -72,7 +64,7 @@
                                 </ul>
                             {{/if}}
                         </div>
-                        <div class="col-sm-3">
+                        <div class="finding-facts">
                             <ul>
                                 <li>{{dashboard_name}} checked: {{checked_items}}</li>
                                 <li>{{dashboard_name}} flagged: {{flagged_items}}</li>
@@ -104,14 +96,16 @@
                             </ul>
                         </div>
                         {{#if finding_cards}}
-                        <div class="col-sm-12 scout-evidence-cards">
-                            <h4>Per-resource evidence and confidence</h4>
+                        <div class="scout-evidence-cards">
+                            <h3>Per-resource evidence and confidence</h3>
                             {{#each finding_cards}}
-                            <div class="card scout-evidence-card" style="margin-bottom: 12px">
+                            <div class="card scout-evidence-card">
                                 <div class="card-header">
-                                    <strong>Severity: {{severity}}</strong>
-                                    <span class="badge badge-secondary">Confidence: {{confidence}}</span>
-                                    <span class="badge badge-light">Evidence: {{evidence_quality}}</span>
+                                    <div class="evidence-badges">
+                                        <strong>Severity: {{severity}}</strong>
+                                        <span class="badge badge-secondary">Confidence: {{confidence}}</span>
+                                        <span class="badge badge-light">Evidence: {{evidence_quality}}</span>
+                                    </div>
                                     <div><strong>Resource:</strong> {{resource_name}} ({{resource_id}})</div>
                                     {{#if resource_arn}}<div><strong>ARN:</strong> <samp>{{resource_arn}}</samp></div>{{/if}}
                                     {{#if account_id}}<div><strong>Account:</strong> <samp>{{account_id}}</samp></div>{{/if}}
@@ -119,11 +113,11 @@
                                     <small>Resource path: <samp>{{resource_path}}</samp></small>
                                 </div>
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-sm-3"><strong>Severity</strong><div>{{severity}}</div></div>
-                                        <div class="col-sm-3"><strong>Confidence</strong><div>{{confidence}}</div></div>
-                                        <div class="col-sm-3"><strong>Collection</strong><div>{{collection}}</div></div>
-                                        <div class="col-sm-3"><strong>Reachability</strong><div>{{reachability}}</div></div>
+                                    <div class="evidence-facts">
+                                        <div><strong>Severity</strong><div>{{severity}}</div></div>
+                                        <div><strong>Confidence</strong><div>{{confidence}}</div></div>
+                                        <div><strong>Collection</strong><div>{{collection}}</div></div>
+                                        <div><strong>Reachability</strong><div>{{reachability}}</div></div>
                                     </div>
                                     <p><strong>Claim:</strong> {{claim_type}};
                                         <strong>Verification:</strong> {{verification_status}};
@@ -160,7 +154,8 @@
                 </div>
             </div>
             {{/each_dict_as_sorted_list}}
-        </ul>
+            <p class="finding-empty" hidden>No findings match the filter.</p>
+        </div>
 
     </div>
 </div>
@@ -169,7 +164,19 @@
 Handlebars.registerPartial("dashboard", $("#services\\.id\\.findings\\.partial").html());
 </script>
 <script>
-    // Dashboard filtering
+    // Dashboard filtering. The toolbar repeats per service, so its state is kept in step everywhere.
+    function setActiveFindingFilter(id) {
+        $('.finding-toolbar .tab').each(function () {
+            $(this).toggleClass('active-filter', this.id === id).attr('aria-pressed', String(this.id === id))
+        })
+        $('.finding-list').each(function () {
+            const items = $(this).children('.finding_items')
+            const shown = items.filter(function () { return this.style.display !== 'none' }).length
+            $(this).children('.finding-empty').prop('hidden', shown > 0)
+            $(this).prev('.finding-toolbar').children('.finding-count').text(shown + ' of ' + items.length + ' shown')
+        })
+    }
+
     $(document).ready(function(){
         // Filter by text search
         $(".dashboard-filter").on("keyup", function() {
@@ -177,18 +184,18 @@ Handlebars.registerPartial("dashboard", $("#services\\.id\\.findings\\.partial")
             $(".finding_items").filter(function() {
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
             })
+            setActiveFindingFilter('finding-title')
         })
 
         // Filter by button
-        $('.btn').click(function() {
+        $('.finding-toolbar .tab').click(function() {
             var value = $(this).attr('id')
-            // Expand/collapse buttons have no id; only the filter buttons do.
-            if (typeof value === 'string' && value.indexOf('finding-title') > -1){
-                $(".finding_items").filter(function() {
-                    $(this).toggle($(this).find(">:first-child").attr("class").indexOf(value) > -1)
-                });
-            }
+            $(".finding_items").filter(function() {
+                $(this).toggle($(this).find(">:first-child").attr("class").indexOf(value) > -1)
+            });
             $(".dashboard-filter").val("")
+            setActiveFindingFilter(value)
         })
+        setActiveFindingFilter('finding-title')
     })
 </script>
