@@ -43,7 +43,7 @@ They apply to each ticket below and are not repeated there.
 
 ## Tickets
 
-Sizes: S, M, L are relative. Phases without a table row have no tickets yet: PCI-03 (M) and PCI-04 (L) get them with their own specification, which depends on
+Sizes: S, M, L are relative. Phases without a table row have no tickets yet: PCI-04 (L) gets them with their own specification, which depends on
 results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluations of PCI-10. When a phase starts, its specification links its tickets here.
 
 | Tickets | Phase | Content |
@@ -64,6 +64,7 @@ results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluation
 | 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
 | 63-70 | PCI-02A, found on the way | [D-10: a logged error leaves no gap](issues/63-d10-logged-errors-leave-a-gap.md); [D-11: status of role policies is lost](issues/64-d11-role-policy-status-is-lost.md); [D-12: an unlisted subnet loses the report](issues/65-d12-unlisted-subnet-loses-the-report.md); [D-13: refused details look empty](issues/66-d13-refused-details-look-empty.md); [D-14: a replay loses gaps](issues/67-d14-replay-loses-gaps.md); [D-15: SQLite replay on Windows](issues/68-d15-sqlite-replay-on-windows.md); [D-16: network ranges are read again](issues/69-d16-network-ranges-read-again.md); [D-17: a large report does not open](issues/70-d17-large-report-does-not-open.md) |
 | 74-76 | PCI-02A, owner's decision | [D-18: secrets with a prefix](issues/74-d18-secrets-with-a-prefix.md); [D-19: Classic Load Balancer policies](issues/75-d19-classic-load-balancer-policies.md); [D-20: public statements with a condition](issues/76-d20-public-statements-with-a-condition.md) |
+| 77-83 | PCI-03 | [Specification](../pci-03/spec.md) with the list of tickets |
 | 71-73 | PCI-03, PCI-07 | Architecture ratchet: [checker](issues/71-ratchet-checker.md), [CI gate](issues/72-ratchet-ci.md), [JavaScript and dependency direction](issues/73-ratchet-javascript.md) |
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 

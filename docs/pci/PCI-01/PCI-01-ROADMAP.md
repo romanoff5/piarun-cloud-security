@@ -1,7 +1,7 @@
 # PCI roadmap to an independent implementation
 
 Revision 2, 2026-12-25 ([PCI-01R](../../../.scratch/pci-01r/spec.md)). Status: **approved by the owner on 2026-12-25**, with
-[conditions](PCI-01R-DECISION-LOG.md#approvals-needed). PCI-02 and PCI-02A may run; PCI-03 waits for the owner's review of their results.
+[conditions](PCI-01R-DECISION-LOG.md#approvals-needed). PCI-02 and PCI-02A are done; PCI-03 started on 2026-12-25.
 
 The [programme charter](../../../.scratch/pci-programme/spec.md) sets the direction. The owner supports the incremental strategy and a separate
 `piarun` package in this repository. Every PCI specification, ticket, architecture decision and acceptance report links the charter and names the
@@ -142,6 +142,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-03 Contracts and full governance - effort M
 
+- **Status:** started on 2026-12-25, [specification](../../../.scratch/pci-03/spec.md).
 - **Objective:** define what the new product exchanges, before the first replacement.
 - **Scope:** typed internal model; provider, engine, rule and report contracts; mapping of the model to results schema 1; decision records in `docs/adr/`;
   CI checks for imports, ledger completeness and falling line counts; review of the 50 local modules without inherited imports. First ticket: the
@@ -273,8 +274,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 and PCI-02A are done; their results are with the owner.** PCI-03 does not start before the owner's decision. X-08, X-10 and X-12 are repaired. Still to decide: the other
-[disagreements](../PCI-02/DISAGREEMENTS.md) and the [architecture ratchet](../PCI-02/ARCHITECTURE-RATCHET.md).
+**PCI-02 and PCI-02A are done; PCI-03 has started.** Next are tickets 80 to 82 in a session that has not read inherited code. X-08, X-10 and X-12 are repaired. Still to decide: the other
+[disagreements](../PCI-02/DISAGREEMENTS.md).
 
 ## Relation to the improvement plan
 

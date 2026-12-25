@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-03 started: ratchet, boundaries, specification (2026-12-25)
+
+- **Architecture ratchet** (tickets 71 and 72, commit `5940ff684`): new code keeps the limits of `AGENTS.md`, old code does not get worse. Part of the lint gate in all four CI jobs, which
+  also compares the baseline with the one of the previous commit. [Description](docs/architecture-ratchet.md). First baseline: 1,002 values above a limit in 1,275 files. No exception.
+- **Import boundaries** (ticket 77): the coming package `piarun` cannot import inherited code; `tools/pci_boundaries.py`, checked by the tests.
+- **Decision records** in [docs/adr](docs/adr/0001-separate-package-with-a-bridge.md) and the [specification of PCI-03](.scratch/pci-03/spec.md) with tickets 77 to 83.
+- No change of the product: scans, reports and the wheel are as before. `piarun` has no code yet. Tickets 78 and 80 to 83 are open.
+- Tried by hand with real Git in a copy: renamed file, grown file, changed limits, checkout without the earlier commit. Each failed or passed as it should.
+- Rollback: revert the commits. Nothing depends on them.
+
 ## PCI-02A addition: three rules of level "danger" (2026-12-25)
 
 - **Repaired by the owner's decision:** D-18 secrets with a prefixed name (`DB_PASSWORD=`), D-19 old TLS policies of Classic Load Balancers, D-20 public S3 bucket policies with a condition that

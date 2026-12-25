@@ -1,6 +1,6 @@
 # 71 — Architecture ratchet: checker and baseline
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-03, first ticket. Size: M. Blocked by: nothing.
 Approval: the owner, 2026-12-25 (E-28). See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
