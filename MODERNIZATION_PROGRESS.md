@@ -23,7 +23,7 @@ Older documents may still name the former repository, its branch `master`, or co
   policy had a Deny with a condition, such as the usual one for calls without TLS.
 - **Scan results change:** `opensearch-domain-open-to-everyone` (danger) and `apigateway-api-without-authorization` (warning) can report more. A Deny that cannot be judged now gives "unknown".
   Saved reports keep their old status; only a new scan shows the difference. No new permission.
-- 27 of the 37 new tests failed before. One older test expected the wrong result and was corrected.
+- 27 of the 38 new tests failed before. One older test expected the wrong result and was corrected.
 - Open: X-22, the same gap for a condition of an Allow. Rollback: revert the commit.
 
 ## PCI-03: review of the local modules (2026-12-25)

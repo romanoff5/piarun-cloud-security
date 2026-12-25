@@ -86,6 +86,13 @@ def test_one_open_statement_is_enough_and_each_deny_counts():
     assert allows_everyone({'Statement': [deny(NOT_ENCRYPTED)]}) is False
 
 
+def test_only_a_conditional_deny_and_an_allow_without_condition_are_judged():
+    absolute = {key: value for key, value in deny(None).items() if key != 'Condition'}
+    limited = {**ALLOW, 'Condition': OTHER_NETWORK}
+    assert allows_everyone({'Statement': [limited]}) is False and allows_everyone({'Statement': [absolute]}) is False
+    assert allows_everyone({'Statement': [ALLOW, limited]}) is True and allows_everyone({'Statement': [ALLOW, absolute]}) is True
+
+
 def test_everyone_beside_a_named_principal_is_everyone():
     assert allows_everyone({'Statement': [{**ALLOW, 'Principal': {'AWS': ['111111111111', '*']}}]}) is True
     assert allows_everyone({'Statement': [{**ALLOW, 'Principal': {'AWS': ['111111111111', '222222222222']}}]}) is False
