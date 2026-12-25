@@ -32,7 +32,7 @@ the source uses an AWS managed policy.
 | CloudGoat lambda_privesc | AssumeRole manager -> PassRole -> Lambda create/invoke -> debug role | **POTENTIAL**, never verified execution. The chain starts at the manager role in P5-D; the preceding Chris AssumeRole hop is separate. Synthetic broad-allow policy stands in for debug's managed AdministratorAccess, with production admin inference. |
 | CloudGoat iam_privesc_by_attachment | PassRole, RunInstances, *observed occupied* meek profile, RemoveRoleFromInstanceProfile and AddRoleToInstanceProfile -> mighty EC2 role | **POTENTIAL** `iam_ec2_profile_mutation`. Nine single-condition adversarial mutations must suppress this candidate. This distinct route was absent in the prior P5-D graph. |
 | CloudGoat ecs_privesc_evade_protection | PassRole -> ECS taskRole -> RunTask | Separate synthetic **admin-like ECS analogue** verifies detector wiring. Moving target to ECS executionRole must produce **REVIEW only**, never a container escalation candidate. |
-| CloudGoat ECS *actual* s3-critical | AmazonS3FullAccess, not AdministratorAccess | **Known P5-D target-classification gap**: current graph targets only `admin_policy_candidate`, so this real data-access path is **not covered by positive P5-D escalation detection**. The regression explicitly asserts incomplete/unknown inventory when the managed policy document is missing; it does not invent admin privilege. |
+| CloudGoat ECS *actual* s3-critical | AmazonS3FullAccess, not AdministratorAccess | **Known P5-D target-classification gap**: current graph targets only `admin_policy_candidate`, so this real data-access path is **not covered by positive P5-D escalation detection**. The regression explicitly asserts incomplete/unknown inventory when the managed policy document is missing; it does not invent admin privilege. Since 2026-12-25 [P6-D](P6D_DATA_PATHS.md) reports this path when the policy document was collected. |
 | CloudFoxable Trust me | GitHub OIDC provider, `repo:owner/repo:*` subject and audience | P4-B relationship graph marks `review_wildcard`; changing only the subject to an exact branch produces `scoped_subject`. This GitHub OIDC path is **not EKS IRSA**, and does not prove a runnable GitHub workflow can assume the role. |
 | Supplemental S3 (independent of above labs) | Explicit external GetObject under prefix | Positive/explicit Deny/condition/API denied assertions. No inferred remote IAM grant or object existence. |
 | Supplemental KMS (independent of above labs) | Explicit cross-account customer-managed key policy | Positive/explicit Deny/encryption-context/API denied assertions. Newly enforced: no policy candidate if GetKeyPolicy was not completely collected, and no grant candidate if ListGrants incomplete. |
@@ -68,8 +68,8 @@ Suggested sequence and priority:
    occupancy and mutator permissions separately from a successful launch.
 3. **CloudGoat `ecs_privesc_evade_protection`**: more expensive/complex;
    requires Docker/ECR and running compute; defer until cheaper scenarios pass.
-   Record the non-admin `AmazonS3FullAccess` target gap as a known FN
-   against a data-access-oriented oracle.
+   P5-D does not report the non-admin `AmazonS3FullAccess` target; expect
+   the P6-D rule `iam-p6d-role-data-path` to report it.
 4. **CloudFoxable `Trust me`**: intentionally scoped GitHub OIDC trust;
    enable only that challenge and inspect exact audience/subject and trust
    precedence. A real private repo and separate setup are required.

@@ -155,6 +155,13 @@ class AWSProvider(BaseProvider):
                 self.services['iam']['attack_paths_p5d'] = {
                     'schema': 'aws-attack-paths-p5d-v1', 'status': 'unknown',
                     'nodes': {}, 'edges': {}, 'nodes_count': 0, 'edges_count': 0}
+            from ScoutSuite.providers.aws.resources.iam.data_paths_p6d import SCHEMA, annotate_p6d_data_paths
+            try:
+                annotate_p6d_data_paths(self.services, self.service_list, self.account_id)
+            except Exception as exc:
+                print_exception(f'P6-D graph correlation incomplete: {type(exc).__name__}')
+                self.services['iam']['data_paths_p6d'] = {
+                    'schema': SCHEMA, 'status': 'unknown', 'edges': {}, 'edges_count': 0}
 
         if 'elb' in self.services:
             self._parse_elb_policies()

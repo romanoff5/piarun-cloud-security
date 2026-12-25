@@ -395,6 +395,8 @@
       "iam-p5d-eks-role-identity.json",
       "iam-p5d-role-workload-delegation.json",
       "iam-p5d-user-workload-delegation.json",
+      "iam-p6d-role-data-path.json",
+      "iam-p6d-user-data-path.json",
       "iam-role-service-trust-missing-source-scope.json",
       "iam-role-with-inline-policies.json",
       "iam-root-account-no-hardware-mfa.json",

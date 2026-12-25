@@ -1,0 +1,14 @@
+<script id="services.iam.data_paths_p6d.details.template" type="text/x-handlebars-template">
+  <div class="list-group">
+    <div class="list-group-item active"><h4>IAM P6-D paths to roles with broad data access</h4></div>
+    <div class="list-group-item">
+      <p>Analysis status: <samp id="iam-data-paths-status">{{items.status}}</samp></p>
+      {{#unlessEqual items.status "complete"}}
+      <p class="alert alert-warning">Data-path analysis is incomplete. Zero observed paths does not establish that no paths exist.</p>
+      {{/unlessEqual}}
+      <p>Data roles: {{items.targets_count}}; observed paths: {{items.edges_count}}</p>
+      <p>Collection limitations:</p>
+      <ul>{{#each items.limitations}}<li><samp>{{this}}</samp></li>{{/each}}</ul>
+    </div>
+  </div>
+</script>

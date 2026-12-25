@@ -1471,6 +1471,10 @@ def classify_p5d_delegation(resource):
     return _p5d_state(resource, 'p5d_service_delegation_status')
 
 
+def classify_p6d_data_path(resource):
+    return _p5d_state(resource, 'p6d_data_path_status')
+
+
 def classify_p5d_eks_role(resource):
     return _p5d_state(resource, 'p5d_eks_identity_status')
 
@@ -1489,6 +1493,7 @@ def classify_p5d_external_invoke(resource):
 
 CLASSIFIERS = {
     'p5d-iam-delegation-v1': classify_p5d_delegation,
+    'p6d-iam-data-path-v1': classify_p6d_data_path,
     'p5d-eks-role-v1': classify_p5d_eks_role,
     'p5d-eks-cluster-v1': classify_p5d_eks_cluster,
     'p5d-cross-account-v1': classify_p5d_cross_account,
@@ -1643,7 +1648,8 @@ P5B_EVIDENCE_FIELDS = {
             'p4b2_group_passrole_status', 'p4b2_oidc_audience_status',
             'p4b2_oidc_subject_status', 'p4b2_access_analyzer_status',
             'p5d_service_delegation_status', 'p5d_service_delegation_edges',
-            'p5d_ecs_execution_review_status', 'p5d_eks_identity_status'),
+            'p5d_ecs_execution_review_status', 'p5d_eks_identity_status',
+            'p6d_data_path_status', 'p6d_data_access_status', 'p6d_data_access_classes'),
     's3': ('name', 'arn', 'p5d_cross_account_status', 'p5d_cross_account_edges'),
     'kms': ('arn', 'p5d_cross_account_status', 'key_enabled',
             'policy_collection_status', 'grants_collection_status'),

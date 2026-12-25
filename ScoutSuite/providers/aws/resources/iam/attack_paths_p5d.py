@@ -160,7 +160,8 @@ def _s3_object_witnesses(policy, bucket_name, principal, action, partition='aws'
     return list(dict.fromkeys(candidates))[:24]
 
 
-def _sources(iam):
+def _sources(iam, reset=True):
+    """Identities with their policy statements; ``reset`` clears the P5-D result fields."""
     policies = iam.get('policies')
     roles = iam.get('roles')
     users = iam.get('users')
@@ -199,10 +200,11 @@ def _sources(iam):
                         inherited, incomplete = _entity_documents(group, lookup, 'group')
                         docs.extend(inherited)
                         missing |= incomplete
-            obj['p5d_service_delegation_status'] = 'unknown'
-            obj['p5d_service_delegation_edges'] = []
-            obj['p5d_ecs_execution_review_status'] = 'unknown'
-            obj['p5d_attack_path_details'] = []
+            if reset:
+                obj['p5d_service_delegation_status'] = 'unknown'
+                obj['p5d_service_delegation_edges'] = []
+                obj['p5d_ecs_execution_review_status'] = 'unknown'
+                obj['p5d_attack_path_details'] = []
             result.append((arn, kind, obj, docs, missing))
             complete &= not missing
     result.sort(key=lambda row: row[0])

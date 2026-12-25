@@ -152,11 +152,13 @@ function loadConfig(scriptId, cols, force) {
     // on the dashboard. Fetch only bounded status metadata for their views.
     if (getFormat() === resultFormats.sqlite &&
             (scriptId === 'services.iam.relationship_graph' ||
-             scriptId === 'services.iam.attack_paths_p5d')) {
+             scriptId === 'services.iam.attack_paths_p5d' ||
+             scriptId === 'services.iam.data_paths_p6d')) {
         const graphName = scriptId.split('.')[2]
         if (!runResults.services.iam[graphName]) {
             const graph = {}
-            const fields = ['status', 'nodes_count', 'edges_count', 'limitations']
+            const fields = ['status', 'edges_count', 'limitations']
+            fields.push(graphName === 'data_paths_p6d' ? 'targets_count' : 'nodes_count')
             if (graphName === 'attack_paths_p5d') fields.push('collection')
             for (const field of fields) {
                 graph[field] = requestDb(createQuery('services', 'iam', graphName, field), null)

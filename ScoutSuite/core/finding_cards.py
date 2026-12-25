@@ -13,6 +13,7 @@ from ipaddress import ip_address
 # has the classifier's vulnerable state. No inferred policy simulator results.
 POLICY_FIELDS = {
     'p5d-iam-delegation-v1': ('p5d_service_delegation_status', ('candidate',)),
+    'p6d-iam-data-path-v1': ('p6d_data_path_status', ('candidate',)),
     'p5d-eks-role-v1': ('p5d_eks_identity_status', ('candidate',)),
     'p5d-eks-cluster-v1': ('p5d_workload_identity_status', ('candidate',)),
     'p5d-cross-account-v1': ('p5d_cross_account_status', ('candidate',)),
@@ -171,6 +172,9 @@ P5D_EDGE_TYPES = {
     'p5d-iam-delegation-v1': frozenset((
         'iam_lambda_create', 'iam_lambda_update', 'iam_ec2_create',
         'iam_ec2_profile_mutation', 'iam_ecs_run_task', 'iam_ecs_register_run')),
+    'p6d-iam-data-path-v1': frozenset((
+        'data_lambda_create', 'data_lambda_update', 'data_ec2_create', 'data_ec2_profile_mutation',
+        'data_ecs_run_task', 'data_ecs_register_run', 'data_assume_role')),
     'p5d-eks-role-v1': frozenset(('eks_irsa_role', 'eks_pod_identity')),
     'p5d-eks-cluster-v1': frozenset(('eks_irsa_role', 'eks_pod_identity')),
     'p5d-cross-account-v1': frozenset((
@@ -190,7 +194,7 @@ def _p5d_edge_belongs_to_resource(policy, resource, edge):
     if (not isinstance(resource, dict) or
             any(not isinstance(x, str) or not x for x in (source, target, kind))):
         return False
-    if policy == 'p5d-iam-delegation-v1':
+    if policy in ('p5d-iam-delegation-v1', 'p6d-iam-data-path-v1'):
         return source == resource.get('arn')
     if policy == 'p5d-eks-role-v1':
         return target == resource.get('arn')
@@ -228,19 +232,21 @@ def _p5d_edge_belongs_to_resource(policy, resource, edge):
 
 
 def _p5d_checks(policy, resource, services, path):
-    """Bind a P5-D finding to exact serializable graph edge witnesses."""
+    """Bind a P5-D or P6-D finding to exact serializable graph edge witnesses."""
+    name, prefix, label = (('data_paths_p6d', 'p6d_data', 'P6-D') if policy.startswith('p6d-')
+                           else ('attack_paths_p5d', 'p5d_attack', 'P5-D'))
     field, expected = POLICY_FIELDS[policy]
     state = resource.get(field)
     known = isinstance(state, str) and state not in ('unknown', 'partial', 'unavailable')
     verdict = ('UNKNOWN' if not known else
                'CONFIRMED' if state in expected else 'CONTRADICTED')
-    checks = [_check('P5-D resource verdict', verdict,
+    checks = [_check(label + ' resource verdict', verdict,
                      '{}={}'.format(field, state) if known
                      else 'Classifier state not collected or unsupported',
                      path + '.' + field)]
-    graph = (services.get('iam') or {}).get('attack_paths_p5d') or {}
+    graph = (services.get('iam') or {}).get(name) or {}
     edges = graph.get('edges') if isinstance(graph, dict) else None
-    details = resource.get('p5d_attack_path_details')
+    details = resource.get(prefix + '_path_details')
     valid = []
     if isinstance(details, list) and isinstance(edges, dict):
         for item in details[:80]:
@@ -279,15 +285,15 @@ def _p5d_checks(policy, resource, services, path):
             example['action'], (example.get('evidence') or {}).get('basis', '')))
         checks.append(_check(
             'Cross-service graph witness', 'CONFIRMED', detail,
-            'iam.attack_paths_p5d.edges.' + example['id']))
+            f'iam.{name}.edges.' + example['id']))
     else:
         checks.append(_check('Cross-service graph witness', 'UNKNOWN',
                              'Missing or inconsistent graph edge; source and target unverified',
-                             'iam.attack_paths_p5d.edges'))
+                             f'iam.{name}.edges'))
     checks.append(_unverified(
         'Effective permission and workload execution',
         'NOT_VERIFIED: remote IAM, SCP/RCP, session policies, API execution and live Pods not simulated',
-        'iam.attack_paths_p5d.limitations'))
+        f'iam.{name}.limitations'))
     return checks
 
 

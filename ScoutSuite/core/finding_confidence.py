@@ -11,6 +11,7 @@ ATTACK_PATH_POLICIES = frozenset((
     'p5d-eks-role-v1',
     'p5d-eks-cluster-v1',
     'p5d-cross-account-v1',
+    'p6d-iam-data-path-v1',
     'iam-p4b-passrole-v1',
     'iam-p4b-privileged-oidc-v1',
     'iam-p4b2-user-passrole-v1',

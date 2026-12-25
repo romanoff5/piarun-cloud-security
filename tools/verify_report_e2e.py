@@ -313,6 +313,32 @@ def run_browser_checks(report, profile):
               'P5-D2 hostile data injected HTML')
         page.locator('#scout-p5d2-e2e').evaluate('(el) => el.remove()')
 
+        # P6-D: data paths on the role page and the graph summary, with hostile names kept as text.
+        rendered = page.evaluate("""(hostile) => {
+            const role = {
+                name: hostile, id: 'AROA1', assume_role_policy: {PolicyDocument: {Statement: []}},
+                p5d_service_delegation_status: 'unknown', p6d_data_access_status: 'none_observed',
+                p6d_data_access_classes: [], p6d_data_path_status: 'candidate',
+                p6d_data_path_details: [{
+                    id: 'synthetic-edge', type: 'data_ecs_run_task', verification: 'POTENTIAL', confidence: 'MEDIUM',
+                    source: hostile, target: 'arn:aws:iam::000000000000:role/Reader', action: 'ecs:RunTask',
+                    data_classes: ['s3_objects'], basis: hostile
+                }]
+            };
+            const graph = {status: 'partial', targets_count: 3, edges_count: 7, limitations: [hostile]};
+            const node = document.createElement('div');
+            node.id = 'scout-p6d-e2e';
+            node.innerHTML = Handlebars.compile('{{> services.iam.roles}}')(role) + Handlebars.compile(
+                document.getElementById('services.iam.data_paths_p6d.details.template').innerHTML)({items: graph});
+            document.body.appendChild(node);
+            return node.innerText;
+        }""", HOSTILE)
+        for text in ('data_ecs_run_task', 's3_objects', 'role/Reader', 'Data roles: 3; observed paths: 7', 'analysis is incomplete'):
+            check(text in rendered, 'P6-D report misses: ' + text)
+        check(page.evaluate('window.__scoutXss') is None, 'P6-D hostile value executed')
+        check(page.locator('#scout-p6d-e2e img[src="x"]').count() == 0, 'P6-D hostile value injected markup')
+        page.locator('#scout-p6d-e2e').evaluate('(el) => el.remove()')
+
         # The EC2 instance page once shipped with an unbalanced block and could not render.
         rendered = page.evaluate("""(hostile) => {
             const instance = {

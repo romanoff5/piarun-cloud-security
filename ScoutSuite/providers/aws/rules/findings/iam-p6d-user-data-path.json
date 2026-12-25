@@ -1,0 +1,21 @@
+{
+    "description": "Potential User Path to a Role with Broad Data Access",
+    "rationale": "The identity can start a workload with, or assume, a role that can read S3 objects, Secrets Manager secrets or SSM parameters, or share RDS snapshots, across the whole account, and it does not have that access itself. This is a correlation of identity policies and role trust: a potential path, not proof of effective authorization or of sensitive content. A role whose policies could not be read completely is reported as unknown.",
+    "remediation": "Limit the target role to the named buckets, secrets, parameters or snapshots its workload needs. Restrict iam:PassRole and sts:AssumeRole of the source to the roles it must use, with an iam:PassedToService condition for PassRole. Confirm the result with IAM Access Analyzer or the policy simulator, and check organization guardrails separately.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+    ],
+    "dashboard_name": "Users",
+    "path": "iam.users.id",
+    "conditions": [
+        "and",
+        [
+            "p6d_data_path_status",
+            "equal",
+            "candidate"
+        ]
+    ],
+    "id_suffix": "P6DUserDataPath",
+    "evidence_policy": "p6d-iam-data-path-v1"
+}

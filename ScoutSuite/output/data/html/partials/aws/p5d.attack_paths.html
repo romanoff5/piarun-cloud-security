@@ -45,6 +45,27 @@
     {{#if p5d_attack_path_details_truncated}}
       <p><strong>Partial detail display:</strong> further graph edges exist in JSON results.</p>
     {{/if}}
+    {{#if p6d_data_access_status}}
+      <h4>P6-D — Paths to roles with broad data access</h4>
+      <div>Own access to all data of a kind: <samp>{{p6d_data_access_status}}</samp>
+        {{#each p6d_data_access_classes}}<samp>{{this}}</samp> {{/each}}</div>
+      <div>Path to a data role: <samp>{{p6d_data_path_status}}</samp></div>
+      <ul class="scout-p6d-edge-list">
+        {{#each p6d_data_path_details}}
+          <li class="scout-p6d-edge">
+            <strong>{{type}}</strong> — {{verification}} (confidence {{confidence}})
+            <div>Target: <samp>{{target}}</samp></div>
+            <div>Data: {{#each data_classes}}<samp>{{this}}</samp> {{/each}}</div>
+            <div>Action: <samp>{{action}}</samp></div>
+            <div>Evidence: {{basis}}</div>
+            <div><small>Edge: <samp>{{id}}</samp></small></div>
+          </li>
+        {{/each}}
+      </ul>
+      {{#if p6d_data_path_details_truncated}}
+        <p><strong>Partial detail display:</strong> further graph edges exist in JSON results.</p>
+      {{/if}}
+    {{/if}}
   </div>
 </script>
 <script>

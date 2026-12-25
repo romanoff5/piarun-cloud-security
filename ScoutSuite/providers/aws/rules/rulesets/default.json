@@ -2153,6 +2153,18 @@
                 "level": "review"
             }
         ],
+        "iam-p6d-role-data-path.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
+        "iam-p6d-user-data-path.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
+        ],
         "iam-p5d-role-workload-delegation.json": [
             {
                 "enabled": true,
