@@ -66,6 +66,7 @@ results of PCI-02; so do PCI-11, PCI-12 and any work that follows the evaluation
 | 74-76 | PCI-02A, owner's decision | [D-18: secrets with a prefix](issues/74-d18-secrets-with-a-prefix.md); [D-19: Classic Load Balancer policies](issues/75-d19-classic-load-balancer-policies.md); [D-20: public statements with a condition](issues/76-d20-public-statements-with-a-condition.md) |
 | 77-83 | PCI-03 | [Specification](../pci-03/spec.md) with the list of tickets |
 | 84-85 | PCI-02A, owner's decision | [D-21: public policy with a conditional Deny](issues/84-d21-public-policy-with-a-conditional-deny.md); [D-22: public policy with a condition](issues/85-d22-public-policy-with-a-condition.md) |
+| 86-87 | PCI-02A, owner's decision | [D-23: broad reads of S3](issues/86-d23-broad-reads-of-s3.md); [D-24: split address ranges](issues/87-d24-split-address-ranges.md) |
 | 71-73 | PCI-03, PCI-07 | Architecture ratchet: [checker](issues/71-ratchet-checker.md), [CI gate](issues/72-ratchet-ci.md), [JavaScript and dependency direction](issues/73-ratchet-javascript.md) |
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 

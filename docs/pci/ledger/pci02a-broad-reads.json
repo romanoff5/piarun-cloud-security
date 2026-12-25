@@ -1,0 +1,41 @@
+{
+  "component": "Regression tests for D-23",
+  "ticket": ".scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_broad_reads.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py",
+      "used_for": "Locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "X-20: observed defect and required behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html",
+      "used_for": "Wildcards in actions; which actions read or list objects"
+    }
+  ],
+  "decisions": [
+    "Listing the objects of a bucket counts as reading, as the rule said before",
+    "A name with a wildcard at its beginning still counts as any bucket"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code before"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product"
+}

@@ -5,6 +5,11 @@ permissions: explicit Deny, permission boundaries, SCPs, resource policies and
 session conditions may restrict it. No IAM policy simulation or AWS calls.
 """
 import json
+import re
+
+OBJECT_READS = ('s3:getobject', 's3:getobjectversion', 's3:listbucket', 's3:listbucketversions')
+ANY_BUCKET = ('arn:aws:s3:::*', 'arn:aws-us-gov:s3:::*', 'arn:aws-cn:s3:::*')
+UNKNOWN_NAMES = ('any-bucket', 'any-bucket/any-key')  # Only a pattern for every name matches these.
 
 
 def _as_policy(document):
@@ -16,19 +21,22 @@ def _as_policy(document):
     return document if isinstance(document, dict) else None
 
 
+def _matches(pattern, text):
+    """IAM patterns: "*" is any text and "?" is one character. Everything else is literal."""
+    parts = ({'*': '.*', '?': '.'}.get(char) or re.escape(char) for char in pattern)
+    return re.fullmatch(''.join(parts), text, re.DOTALL) is not None
+
+
 def _broad_action(action):
-    if not isinstance(action, str):
-        return False
-    a = action.casefold()
-    # ListAllMyBuckets is account-wide by design and insufficient alone.
-    return a == '*' or a == 's3:*' or a.startswith('s3:get') or a.startswith('s3:list') and a != 's3:listallmybuckets'
+    """Whether the action allows to read objects or to list them, however the pattern is written."""
+    return isinstance(action, str) and any(_matches(action.casefold(), read) for read in OBJECT_READS)
 
 
 def _broad_resource(value):
     if not isinstance(value, str):
         return False
     x = value.casefold()
-    return x == '*' or x.startswith(('arn:aws:s3:::*', 'arn:aws-us-gov:s3:::*', 'arn:aws-cn:s3:::*'))
+    return x.startswith(ANY_BUCKET) or any(_matches(x, prefix[:-1] + name) for prefix in ANY_BUCKET for name in UNKNOWN_NAMES)
 
 
 def _inspect_policy(document, name, source):

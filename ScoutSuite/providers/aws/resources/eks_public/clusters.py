@@ -1,4 +1,5 @@
 """Normalize Kubernetes API endpoint exposure without guessing CIDRs."""
+from ScoutSuite.core.address_ranges import whole_internet
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.resources.base import AWSResources
 from ScoutSuite.providers.utils import get_non_provider_id
@@ -87,8 +88,7 @@ class Clusters(AWSResources):
         cidrs = vpc.get('publicAccessCidrs')
         cidrs = cidrs if isinstance(cidrs, list) and all(
             isinstance(value, str) for value in cidrs) else None
-        unrestricted = public is True and cidrs is not None and any(
-            value in ('0.0.0.0/0', '::/0') for value in cidrs)
+        unrestricted = public is True and cidrs is not None and bool(whole_internet(cidrs))
         created = raw.get('createdAt')
         if hasattr(created, 'isoformat'):
             created = created.isoformat()

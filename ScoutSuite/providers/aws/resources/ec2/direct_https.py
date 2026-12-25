@@ -5,6 +5,8 @@ listener state and application behavior are outside this inventory-based signal.
 """
 from ipaddress import IPv6Address, AddressValueError
 
+from ScoutSuite.core.address_ranges import whole_internet
+
 
 def _port_covers_443(key):
     if key in ('443', '1-65535', '0-65535'):
@@ -34,36 +36,33 @@ def _public_ipv6(eni):
     return False
 
 
-def _ingress_world_https(group, ipv4, ipv6):
-    if not isinstance(group, dict):
-        return None
+def https_sources(group):
+    """([(protocol, port, CIDR)] of the ingress rules for TCP/443, whether all of them could be read)."""
     try:
         protocols = group['rules']['ingress']['protocols']
-    except (KeyError, TypeError):
-        return None
-    if not isinstance(protocols, dict):
-        return None
-    for proto in ('TCP', 'ALL'):
-        if proto not in protocols:
+        ports = [(name, key, port) for name in ('TCP', 'ALL') if name in protocols
+                 for key, port in protocols[name]['ports'].items() if _port_covers_443(key)]
+    except (AttributeError, KeyError, TypeError):
+        return [], False
+    rows, complete = [], True
+    for name, key, port in ports:
+        cidrs = port.get('cidrs', []) if isinstance(port, dict) else None
+        if not isinstance(cidrs, list) or not all(isinstance(entry, dict) for entry in cidrs):
+            complete = False
             continue
-        ports = protocols[proto].get('ports') if isinstance(protocols[proto], dict) else None
-        if not isinstance(ports, dict):
-            return None
-        for key, port in ports.items():
-            if not _port_covers_443(key):
-                continue
-            if not isinstance(port, dict):
-                return None
-            cidrs = port.get('cidrs', [])
-            if not isinstance(cidrs, list):
-                return None
-            for entry in cidrs:
-                if not isinstance(entry, dict):
-                    return None
-                cidr = entry.get('CIDR')
-                if (ipv4 and cidr == '0.0.0.0/0') or (ipv6 and cidr == '::/0'):
-                    return True
-    return False
+        rows += [(name, key, entry.get('CIDR')) for entry in cidrs]
+    return rows, complete
+
+
+def world_ranges(rows, ipv4, ipv6):
+    """The CIDRs of the rows that together open the port to every address of a family that the interface has."""
+    versions = [version for version, public in ((4, ipv4), (6, ipv6)) if public]
+    return whole_internet([cidr for *_, cidr in rows], versions)
+
+
+def _ingress_world_https(group, ipv4, ipv6):
+    rows, complete = https_sources(group)
+    return True if world_ranges(rows, ipv4, ipv6) else False if complete else None
 
 
 def classify_direct_public_https(instance, security_groups):
@@ -99,14 +98,15 @@ def classify_direct_public_https(instance, security_groups):
         if not isinstance(groups, list) or not groups:
             unknown = True
             continue
+        rows = []  # The groups of an interface add up.
         for ref in groups:
             group_id = ref.get('GroupId') if isinstance(ref, dict) else None
             if not group_id or group_id not in security_groups:
                 unknown = True
                 continue
-            match = _ingress_world_https(security_groups[group_id], ipv4, ipv6 is True)
-            if match is True:
-                return 'exposed'
-            if match is None:
-                unknown = True
+            found, complete = https_sources(security_groups[group_id])
+            rows += found
+            unknown = unknown or not complete
+        if world_ranges(rows, ipv4, ipv6 is True):
+            return 'exposed'
     return 'unknown' if unknown else 'not_exposed'

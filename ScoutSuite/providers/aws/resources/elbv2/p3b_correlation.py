@@ -5,6 +5,7 @@ handshake success: routing, NACLs, host firewall, SNI traffic and DNS outside
 the visible account need independent testing. Missing data is UNKNOWN.
 """
 from ipaddress import ip_address
+from ScoutSuite.core.address_ranges import sources_of_everyone
 
 
 def _dns(value):
@@ -168,7 +169,7 @@ def _instance_target_exposure(instance, groups, port):
             continue
         if not families:
             continue
-        references = eni.get('Groups')
+        references, opened = eni.get('Groups'), {}
         if not isinstance(references, list) or not references:
             unknown = True
             continue
@@ -194,13 +195,12 @@ def _instance_target_exposure(instance, groups, port):
                         unknown = True
                         continue
                     cidrs = detail.get('cidrs', [])
-                    if not isinstance(cidrs, list):
+                    if isinstance(cidrs, list):
+                        opened.setdefault(sg_id, []).extend(cidr.get('CIDR') for cidr in cidrs if isinstance(cidr, dict))
+                    else:
                         unknown = True
-                        continue
-                    for cidr in cidrs:
-                        value = cidr.get('CIDR') if isinstance(cidr, dict) else None
-                        if value == '0.0.0.0/0' and 4 in families or value == '::/0' and 6 in families:
-                            return 'exposed', sg_id
+        if exposing := sources_of_everyone(opened, families):
+            return 'exposed', ', '.join(exposing)
     return ('unknown' if unknown else 'not_detected'), None
 
 

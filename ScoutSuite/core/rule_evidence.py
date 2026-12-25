@@ -9,6 +9,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
+from ScoutSuite.core.address_ranges import whole_internet
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.core.finding_cards import build_observation_checks, resource_identity
 
@@ -354,7 +355,7 @@ def classify_ecs_environment_secrets(task):
 
 
 def classify_alb_waf_protection(lb):
-    """Internet-facing ALB reachable from 0.0.0.0/0 or ::/0 with no AWS WAF web ACL."""
+    """Internet-facing ALB reachable from the whole internet with no AWS WAF web ACL."""
     if not isinstance(lb, dict):
         return 'unknown'
     return {'open_without_waf': 'insecure', 'aws_waf': 'secure', 'external_waf_likely': 'secure',
@@ -728,9 +729,7 @@ def classify_eks_api_endpoint(cluster):
     if not isinstance(cidrs, list) or not cidrs or any(
             not isinstance(value, str) for value in cidrs):
         return 'unknown'
-    if any(value in ('0.0.0.0/0', '::/0') for value in cidrs):
-        return 'insecure'
-    return 'secure'
+    return 'insecure' if whole_internet(cidrs) else 'secure'
 
 
 def classify_ecs_container_insights(cluster):

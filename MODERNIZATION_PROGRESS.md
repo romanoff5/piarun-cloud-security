@@ -17,6 +17,14 @@ Older documents may still name the former repository, its branch `master`, or co
 - Limits: settings of a service or Region without a resource, such as the password policy, are carried and not yet in the inventory. The contracts were tried with fakes only.
 - Rollback: revert the commits, the last one first. Nothing depends on them.
 
+## Repair: broad reads of S3 and split address ranges (2026-12-25)
+
+- D-23, [ticket 86](.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md): the rule for roles with broad S3 reading rights compares patterns as IAM does. `s3:G*` is flagged, `s3:GetBucketLocation` is not. 17 of 50 tests failed before.
+- D-24, [ticket 87](.scratch/pci-01r/issues/87-d24-split-address-ranges.md): `0.0.0.0/1` and `128.0.0.0/1` together are the whole internet, also across security groups. Five rules: direct HTTPS, load balancers without a WAF,
+  ways around a WAF, unlimited egress, public EKS API. 25 of 54 tests failed before.
+- **Scan results change** for these six rules; only a new scan shows it. No new permission. The baseline of the ratchet only went down.
+- Checks: 2,335 targeted tests on Windows with Python 3.14. **Not run:** the full CI. Open: X-23, the same gap in inherited rules. Rollback: revert the commit.
+
 ## Repair: public policies with a condition (2026-12-25)
 
 - D-21, [ticket 84](.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md), by the owner's decision. An OpenSearch domain or an API that lets everyone in counted as restricted as soon as its

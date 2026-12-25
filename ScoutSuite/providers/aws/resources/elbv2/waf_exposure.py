@@ -4,7 +4,7 @@ waf_protection_status:
   aws_waf              an AWS WAF web ACL is associated (GetWebACLForResource)
   external_waf_likely  no AWS WAF; listener ports only accept CloudFront's origin-facing
                        prefix list or catalogued CDN/WAF proxy ranges
-  restricted_origin    no AWS WAF; listener ports are not open to 0.0.0.0/0 or ::/0
+  restricted_origin    no AWS WAF; no listener port is open to the whole internet
   open_without_waf     no AWS WAF and a listener port is open to the whole internet, so
                        any external WAF can be bypassed by connecting to the ALB directly
   not_internet_facing  internal scheme
@@ -13,9 +13,9 @@ waf_protection_status:
 """
 import ipaddress
 
-from .cdn_ranges import active_catalog
+from ScoutSuite.core.address_ranges import whole_internet
 
-WORLD = ('0.0.0.0/0', '::/0')
+from .cdn_ranges import active_catalog
 
 
 def cdn_catalog():
@@ -55,7 +55,7 @@ def origin_exposure(lb, ports):
         return 'unknown', []  # ALBs always have security groups; none observed is missing evidence.
     prefix_names = lb.get('cdn_prefix_lists')
     catalog_prefixes = cdn_catalog()[2]
-    sources, world, cdn, other = [], False, set(), False
+    sources, cdn, other = [], set(), False
     for group in groups:
         rules = group.get('rules', {}).get('ingress', {}).get('protocols') if isinstance(group, dict) else None
         if not isinstance(rules, dict):
@@ -69,9 +69,7 @@ def origin_exposure(lb, ports):
                     provider = _cdn_provider_for(cidr)
                     sources.append({'group_id': group.get('id'), 'ports': port_value, 'source': cidr,
                                     'cdn_provider': provider})
-                    if cidr in WORLD:
-                        world = True
-                    elif provider:
+                    if provider:
                         cdn.add(provider)
                     else:
                         other = True
@@ -90,7 +88,7 @@ def origin_exposure(lb, ports):
                     sources.append({'group_id': group.get('id'), 'ports': port_value,
                                     'source': grant.get('GroupId'), 'cdn_provider': None})
                     other = True
-    if world:
+    if any(whole_internet([row['source'] for row in sources if _covers(row['ports'], [port])]) for port in ports):
         return 'open_to_internet', sources
     if cdn and not other:
         return 'cdn_restricted', sources

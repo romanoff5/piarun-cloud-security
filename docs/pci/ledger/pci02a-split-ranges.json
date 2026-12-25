@@ -1,0 +1,41 @@
+{
+  "component": "Regression tests for D-24",
+  "ticket": ".scratch/pci-01r/issues/87-d24-split-address-ranges.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_split_ranges.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/resources/cis_evidence.py, ScoutSuite/providers/aws/resources/ec2/direct_https.py, ScoutSuite/providers/aws/resources/ec2/p2_checks.py, ScoutSuite/providers/aws/resources/elbv2/waf_exposure.py, ScoutSuite/providers/aws/resources/elbv2/p3b_correlation.py, ScoutSuite/providers/aws/resources/eks_public/clusters.py, ScoutSuite/core/finding_cards.py, ScoutSuite/core/rule_evidence.py",
+      "used_for": "Locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "X-21: observed defect and required behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "used_for": "Rules of several security groups add up"
+    }
+  ],
+  "decisions": [
+    "Only ranges without a gap are the whole internet, as in the CIS rules",
+    "Groups of one interface add up, ports do not"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code before"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product"
+}

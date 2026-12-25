@@ -33,7 +33,7 @@ Three things exist several times. They are written once, before the modules that
 
 | Common part | Today | Best starting point |
 |---|---|---|
-| Networks: does a rule cover this port, and the whole internet? | Five versions: `cis_evidence`, `direct_https`, `p2_checks`, `p3b_correlation`, `waf_exposure`. Only the first one is right for split ranges (F-3) | `cis_evidence.py` |
+| Networks: does a rule cover this port, and the whole internet? | Five versions: `cis_evidence`, `direct_https`, `p2_checks`, `p3b_correlation`, `waf_exposure`. Since ticket 87 all use `core/address_ranges.py` for split ranges (F-3) | `core/address_ranges.py`, `cis_evidence.py` |
 | IAM policies: read statements, match actions and resources, order of Deny | Five versions: `policy_accuracy`, `relationship_graph`, `p3d_s3_grants`, `trust_review`, `public_policy`. One helper is there four times, word for word | `policy_accuracy.py` |
 | Time: read a date in any form of the API | Two versions: `restore_assurance`, `coverage_reconciliation` | Either |
 
@@ -44,8 +44,8 @@ Each one was confirmed with a synthetic call. None was repaired in the review it
 | ID | Defect | List |
 |---|---|---|
 | F-1 | A resource policy that lets everyone in counts as restricted as soon as it has any Deny with a condition, for example the usual one for connections without TLS. The rule for open OpenSearch domains (level "danger") and the one for API Gateway miss it. **Repaired the same day** | X-19, [ticket 84](../../../.scratch/pci-01r/issues/84-d21-public-policy-with-a-conditional-deny.md) |
-| F-2 | Broad reading rights for S3: `s3:GetBucketLocation` counts as broad reading, `s3:G*` does not | X-20 |
-| F-3 | Two rules for `0.0.0.0/1` and `128.0.0.0/1` open a port to the whole internet, but four modules look for `0.0.0.0/0` only | X-21 |
+| F-2 | Broad reading rights for S3: `s3:GetBucketLocation` counts as broad reading, `s3:G*` does not. **Repaired the same day** | X-20, [ticket 86](../../../.scratch/pci-01r/issues/86-d23-broad-reads-of-s3.md) |
+| F-3 | Two rules for `0.0.0.0/1` and `128.0.0.0/1` open a port to the whole internet, but four modules look for `0.0.0.0/0` only. **Repaired the same day** | X-21, [ticket 87](../../../.scratch/pci-01r/issues/87-d24-split-address-ranges.md) |
 | F-4 | Evidence is cut without a note: 50 targets behind a load balancer, 64 gaps of a Region. `AGENTS.md` asks for an explicit note. The result itself stays right | PCI-05, PCI-06 |
 
 ## Modules

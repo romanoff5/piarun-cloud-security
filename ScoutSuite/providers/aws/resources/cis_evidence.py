@@ -5,9 +5,10 @@ status is "unknown" whenever the stored data cannot settle the question.
 """
 import ipaddress
 
+from ScoutSuite.core.address_ranges import ANYWHERE, covers_everything
+
 REMOTE_ADMIN_PORTS = {'TCP': (22, 3389), 'UDP': (3389,)}
 CIFS_PORTS = {'TCP': (445,)}
-ANYWHERE = {4: '0.0.0.0/0', 6: '::/0'}
 S3_OBJECT = 'AWS::S3::Object'
 
 
@@ -51,12 +52,6 @@ def _values(resources):
 
 
 # --- Network exposure ---
-
-def _covers_everything(networks, version):
-    """True if the networks together are the whole address space, such as two /1 halves."""
-    collapsed = list(ipaddress.collapse_addresses(networks))
-    return collapsed == [ipaddress.ip_network(ANYWHERE[version])]
-
 
 def _port_range(text):
     first, _, last = str(text).partition('-')
@@ -102,7 +97,7 @@ def _security_group_ports(group, wanted, version):
                     networks += [source for source in sources if source.version == version]
                     # The addresses behind a managed prefix list are not collected.
                     unresolved = unresolved or bool(grants.get('prefix_lists'))
-            if networks and _covers_everything(networks, version):
+            if networks and covers_everything(networks, version):
                 open_ports.append(f'{transport} {number}')
     return ('open' if open_ports else 'unknown' if unresolved else 'closed'), open_ports
 
@@ -134,7 +129,7 @@ def network_acl_exposure(acl):
                             break
                         continue
                     allowed.append(network)
-                    if _covers_everything(allowed, version):
+                    if covers_everything(allowed, version):
                         open_ports.append(f'{transport} {number} from {ANYWHERE[version]}')
                         break
     return {'remote_admin_ingress_status': 'open' if open_ports else 'closed', 'remote_admin_open_ports': open_ports}

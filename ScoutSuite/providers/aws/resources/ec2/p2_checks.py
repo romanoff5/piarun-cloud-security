@@ -1,4 +1,5 @@
 """P2 account-level EC2 policy and conservative shared-resource review signals."""
+from ScoutSuite.core.address_ranges import whole_internet
 
 
 def assess_account_imds_defaults(response):
@@ -60,18 +61,16 @@ def _unrestricted_egress(group):
     ports = protocols['ALL'].get('ports') if isinstance(protocols['ALL'], dict) else None
     if not isinstance(ports, dict):
         return None
+    ranges, unknown = [], False
     for port, record in ports.items():
         if port not in ('1-65535', '0-65535'):
             continue
-        if not isinstance(record, dict):
-            return None
-        cidrs = record.get('cidrs', [])
+        cidrs = record.get('cidrs', []) if isinstance(record, dict) else None
         if not isinstance(cidrs, list):
-            return None
-        if any(isinstance(cidr, dict) and cidr.get('CIDR') in ('0.0.0.0/0', '::/0')
-               for cidr in cidrs):
-            return True
-    return False
+            unknown = True
+            continue
+        ranges += [cidr.get('CIDR') for cidr in cidrs if isinstance(cidr, dict)]
+    return True if whole_internet(ranges) else None if unknown else False
 
 
 def annotate_egress(vpcs):

@@ -64,35 +64,16 @@ def _unverified(label, detail, source):
     return _check(label, 'NOT_VERIFIED', detail, source, required=False)
 
 
-def _ec2_sg_evidence(sg, public_v4, public_v6):
-    """Return only the exact public 443 rule witnesses, never a generic SG claim."""
-    from ScoutSuite.providers.aws.resources.ec2.direct_https import _port_covers_443
-    protocols = (((sg.get('rules') or {}).get('ingress') or {}).get('protocols') or {})
-    if not isinstance(protocols, dict):
-        return []
-    matches = []
-    for protocol in ('TCP', 'ALL'):
-        value = protocols.get(protocol)
-        ports = value.get('ports', {}) if isinstance(value, dict) else {}
-        if not isinstance(ports, dict):
-            continue
-        for port, rule in ports.items():
-            if not _port_covers_443(port) or not isinstance(rule, dict):
-                continue
-            cidrs = rule.get('cidrs')
-            if not isinstance(cidrs, list):
-                continue
-            for item in cidrs:
-                cidr = item.get('CIDR') if isinstance(item, dict) else None
-                if ((public_v4 and cidr == '0.0.0.0/0')
-                        or (public_v6 and cidr == '::/0')):
-                    matches.append('{} port {} from {}'.format(protocol, port, cidr))
-    return matches
+def _ec2_sg_evidence(eni_id, rows, public_v4, public_v6):
+    """Return only the exact public 443 rule witnesses, never a generic SG claim. Groups of an interface add up."""
+    from ScoutSuite.providers.aws.resources.ec2.direct_https import world_ranges
+    ranges = world_ranges(rows, public_v4, public_v6)
+    return ['{} via {}: {} port {} from {}'.format(eni_id, *row) for row in rows if row[-1] in ranges]
 
 
 def _ec2_direct_checks(instance, services, path):
     """Witness: running EC2 + public ENI + world ingress TCP/443 on that ENI."""
-    from ScoutSuite.providers.aws.resources.ec2.direct_https import _public_ipv6
+    from ScoutSuite.providers.aws.resources.ec2.direct_https import _public_ipv6, https_sources
 
     parts = path.split('.')
     vpc = None
@@ -137,7 +118,7 @@ def _ec2_direct_checks(instance, services, path):
                 continue
             ip_witnesses.extend('{} IPv4 {}'.format(eni_id, public_v4) for _ in [0] if public_v4)
             ip_witnesses.extend('{} IPv6 {}'.format(eni_id, value) for value in ipv6_values)
-            references = eni.get('Groups')
+            references, rows = eni.get('Groups'), []
             if not isinstance(references, list) or not references:
                 sg_unknown = True
                 continue
@@ -147,8 +128,8 @@ def _ec2_direct_checks(instance, services, path):
                 if not isinstance(sg, dict):
                     sg_unknown = True
                     continue
-                for match in _ec2_sg_evidence(sg, bool(public_v4), bool(ipv6_values)):
-                    sg_witnesses.append('{} via {}: {}'.format(eni_id, sg_id, match))
+                rows += [(sg_id, *row) for row in https_sources(sg)[0]]
+            sg_witnesses += _ec2_sg_evidence(eni_id, rows, bool(public_v4), bool(ipv6_values))
 
     checks.append(_check(
         'Public network interface',
