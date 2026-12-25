@@ -1,0 +1,36 @@
+{
+  "component": "Regression tests for D-01 and D-06",
+  "ticket": ".scratch/pci-01r/issues/12-d01-lost-child-failure.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_collection.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/base/resources/base.py, ScoutSuite/providers/utils.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-01/PCI-01-CURRENT-ARCHITECTURE.md#data-integrity",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "A child that cannot be created counts as an empty child with a gap, like a child that fails while running",
+    "Results keep the order of the input"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

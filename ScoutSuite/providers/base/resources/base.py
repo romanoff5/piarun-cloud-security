@@ -13,20 +13,30 @@ from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import current_service, get_current_run_context, safe_collection_issue_code
 
 
+def record_failure(child_name, region, message):
+    """Log an error and a collection gap: missing resources must not look like an empty inventory."""
+    context, service = get_current_run_context(), current_service.get()
+    if context is not None and service is not None:
+        context.record_collection_issue(
+            'failed', service, safe_collection_issue_code(f'ResourceFetchFailed.{child_name}'),
+            region=region if isinstance(region, str) and re.fullmatch(r'[A-Za-z0-9-]{1,64}', region) else None)
+    print_exception(message)
+
+
 async def call(child_name, child):
     """Calls the child class and implements async error handling."""
     try:
-        task = asyncio.ensure_future(child())
-        await task
+        await child()
     except Exception as e:
-        # The resources of this type are now missing, which must not look like an empty inventory.
-        context, service = get_current_run_context(), current_service.get()
-        if context is not None and service is not None:
-            region = getattr(getattr(child, '__self__', None), 'region', None)
-            context.record_collection_issue(
-                'failed', service, safe_collection_issue_code(f'ResourceFetchFailed.{child_name}'),
-                region=region if isinstance(region, str) and re.fullmatch(r'[A-Za-z0-9-]{1,64}', region) else None)
-        print_exception(f'Failed to call {child.__name__}() for resource {child_name}: {e}')
+        record_failure(child_name, getattr(getattr(child, '__self__', None), 'region', None),
+                       f'Failed to call {child.__name__}() for resource {child_name}: {e}')
+
+
+async def run_all(coroutines):
+    """Run coroutines concurrently until all have ended, then raise the first error. Cancellation reaches all of them."""
+    for result in await asyncio.gather(*coroutines, return_exceptions=True):
+        if isinstance(result, BaseException):
+            raise result
 
 
 class Resources(dict, metaclass=abc.ABCMeta):
@@ -75,13 +85,9 @@ class CompositeResources(Resources, metaclass=abc.ABCMeta):
         if len(resources) == 0:
             return
 
-        tasks = {
-            asyncio.ensure_future(
-                self._fetch_children(
-                    resource_parent=resource_parent, scope=scopes[resource_parent_key])
-            ) for (resource_parent_key, resource_parent) in resources.items()
-        }
-        await asyncio.wait(tasks)
+        await run_all([
+            self._fetch_children(resource_parent=resource_parent, scope=scopes[resource_parent_key])
+            for resource_parent_key, resource_parent in resources.items()])
 
     async def _fetch_children(self, resource_parent: object, scope: dict = {}):
         """This method fetches all children of a given resource (the so called 'resource_parent') by calling fetch_all
@@ -91,24 +97,31 @@ class CompositeResources(Resources, metaclass=abc.ABCMeta):
         :param resource_parent: The resource in which the children will be stored.
         :param scope: The scope passed to the children constructors.
         """
-        children = [(child_class(self.facade, **scope), child_name)
-                    for (child_class, child_name) in self._children]
+        region = scope.get('region')
+        children = []
+        for child_class, child_name in self._children:
+            try:
+                children.append((child_class(self.facade, **scope), child_name))
+            except Exception as e:
+                record_failure(child_name, region, f'Failed to create {child_class.__name__} for resource {child_name}: {e}')
+                self._store_child(resource_parent, {}, child_name)  # Later stages read the key and its count.
 
-        tasks = []
-        for (child, child_name) in children:
-            task = asyncio.create_task(call(child_name, child.fetch_all))
-            tasks.append(task)
-            
-        await asyncio.wait(tasks)
+        await run_all([call(child_name, child.fetch_all) for child, child_name in children])
 
-        # Update parent content:
         for child, child_name in children:
-            if child_name is None:
-                resource_parent.update(child)
-            else:
-                if resource_parent.get(child_name) is None:
-                    resource_parent[child_name] = {}
-                    resource_parent[child_name + '_count'] = 0
+            try:
+                self._store_child(resource_parent, child, child_name)
+            except Exception as e:
+                record_failure(child_name, region, f'Failed to store resource {child_name}: {e}')
 
-                resource_parent[child_name].update(child)
-                resource_parent[child_name + '_count'] += len(child)
+    @staticmethod
+    def _store_child(resource_parent, child, child_name):
+        if child_name is None:
+            resource_parent.update(child)
+            return
+        if resource_parent.get(child_name) is None:
+            resource_parent[child_name] = {}
+            resource_parent[child_name + '_count'] = 0
+
+        resource_parent[child_name].update(child)
+        resource_parent[child_name + '_count'] += len(child)

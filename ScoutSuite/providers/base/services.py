@@ -1,8 +1,7 @@
-import asyncio
-
 from ScoutSuite.core.console import print_exception, print_debug, print_info
 from ScoutSuite.core.run_context import current_service
 from ScoutSuite.providers.aws.utils import get_partition_name
+from ScoutSuite.providers.base.resources.base import run_all
 from ScoutSuite.utils import format_service_name
 
 
@@ -30,12 +29,7 @@ class BaseServicesConfig:
 
             # Then, fetch concurrently all services:
             if services:
-                tasks = {
-                    asyncio.ensure_future(
-                        self._fetch(service, regions, excluded_regions)
-                    ) for service in services
-                }
-                await asyncio.wait(tasks)
+                await run_all([self._fetch(service, regions, excluded_regions) for service in services])
 
     async def _fetch(self, service, regions=None, excluded_regions=None):
         current_service.set(service)

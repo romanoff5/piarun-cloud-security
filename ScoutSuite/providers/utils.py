@@ -102,14 +102,14 @@ def _record_child_failure():
 
 
 async def _bounded_workers(jobs, worker, limit):
-    """Consume lazy jobs using at most `limit` live asyncio tasks."""
-    iterator = iter(jobs)
-    results = []
+    """Consume lazy jobs using at most `limit` live tasks; return successful results in the order of the jobs."""
+    iterator = enumerate(jobs)
+    results = {}
 
     async def consume():
         while True:
             try:
-                job = next(iterator)
+                position, job = next(iterator)
             except StopIteration:
                 return
             try:
@@ -119,7 +119,7 @@ async def _bounded_workers(jobs, worker, limit):
             except Exception:
                 _record_child_failure()
             else:
-                results.append(result)
+                results[position] = result
 
     count = min(max(1, limit), len(jobs))
     tasks = [_create_tracked_task(consume()) for _ in range(count)]
@@ -130,7 +130,7 @@ async def _bounded_workers(jobs, worker, limit):
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
         raise
-    return results
+    return [results[position] for position in sorted(results)]
 
 
 async def get_and_set_concurrently(get_and_set_funcs: [], entities: [], **kwargs):
@@ -156,7 +156,7 @@ async def get_and_set_concurrently(get_and_set_funcs: [], entities: [], **kwargs
 
 
 async def map_concurrently(coroutine, entities, **kwargs):
-    """Map with bounded tasks, preserving completion-order successful results."""
+    """Map with bounded tasks, returning successful results in the order of the entities."""
     if not entities:
         return []
     context = get_current_run_context()
