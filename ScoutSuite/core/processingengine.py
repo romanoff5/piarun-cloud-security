@@ -6,6 +6,7 @@ from ScoutSuite.core.finding_cards import build_resource_cards
 from ScoutSuite.core.policy_profiles import COMPLIANCE_PROFILE_ID, policy_requirement_for
 from ScoutSuite.utils import manage_dictionary
 
+from ScoutSuite.core.undetermined import apply_evidence
 from ScoutSuite.core.utils import recurse
 
 
@@ -60,7 +61,8 @@ class ProcessingEngine:
                     if hasattr(rule, attr):
                         cloud_provider.services[service][self.ruleset.rule_type][rule.key][attr] = getattr(rule, attr)
                 try:
-                    setattr(rule, 'checked_items', 0)
+                    rule.checked_items = 0
+                    rule.undetermined_items = [] if self.ruleset.rule_type == 'findings' else None
                     cloud_provider.services[service][self.ruleset.rule_type][rule.key]['items'] = recurse(
                         cloud_provider.services, cloud_provider.services, path, [], rule, True)
                     if skip_dashboard:
@@ -82,14 +84,8 @@ class ProcessingEngine:
                         rule.references if hasattr(rule, 'references') else None
                     if self.ruleset.rule_type == 'findings':
                         finding = cloud_provider.services[service][self.ruleset.rule_type][rule.key]
-                        evidence = evaluate_rule_evidence(
-                            rule, cloud_provider.services, finding['items'])
-                        if evidence is not None:
-                            finding['evaluation_summary'] = evidence
-                            if evidence['assessment_status'] == 'incomplete':
-                                finding['assessment_status'] = 'incomplete'
-                            elif evidence['assessment_status'] == 'not_applicable':
-                                finding['assessment_status'] = 'not_applicable'
+                        apply_evidence(rule, finding, evaluate_rule_evidence(
+                            rule, cloud_provider.services, finding['items']))
                         requirement = policy_requirement_for(rule)
                         if requirement:
                             policy_values = getattr(self.ruleset, 'policy_thresholds', {}) or {}

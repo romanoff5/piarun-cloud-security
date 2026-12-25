@@ -5,7 +5,22 @@ Single-service rule processing functions
 import copy
 
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.core.conditions import pass_conditions, fix_path_string
+from ScoutSuite.core.condition_values import fix_path_string
+from ScoutSuite.core.conditions import pass_conditions
+from ScoutSuite.core.undetermined import note_undetermined
+
+
+def evaluate_item(all_info, current_path, config, add_suffix):
+    """Evaluate a rule for one item. Returns its path in a list if the rule flags it."""
+    config.checked_items += 1
+    if not pass_conditions(all_info, current_path, copy.deepcopy(config.conditions)):
+        note_undetermined(config, all_info, current_path)
+        return []
+    for suffix in ('id_suffix', 'class_suffix'):
+        if add_suffix and hasattr(config, suffix):
+            current_path.append(fix_path_string(all_info, current_path, getattr(config, suffix)))
+    # Collectors may key resources by number, e.g. load balancer listeners by port.
+    return ['.'.join(str(part) for part in current_path)]
 
 
 def recurse(all_info, current_info, target_path, current_path, config, add_suffix=False):
@@ -32,22 +47,7 @@ def recurse(all_info, current_info, target_path, current_path, config, add_suffi
     """
     results = []
     if len(target_path) == 0:
-        # Dashboard: count the number of processed resources here
-        setattr(config, 'checked_items', getattr(config, 'checked_items') + 1)
-        # Test for conditions...
-        if pass_conditions(all_info, current_path, copy.deepcopy(config.conditions)):
-            # id_suffix
-            if add_suffix and hasattr(config, 'id_suffix'):
-                suffix = fix_path_string(all_info, current_path, config.id_suffix)
-                current_path.append(suffix)
-            # class_suffix
-            if add_suffix and hasattr(config, 'class_suffix'):
-                suffix = fix_path_string(all_info, current_path, config.class_suffix)
-                current_path.append(suffix)
-            # Collectors may key resources by number, e.g. load balancer listeners by port.
-            results.append('.'.join(str(part) for part in current_path))
-        # Return the flagged items...
-        return results
+        return evaluate_item(all_info, current_path, config, add_suffix)
     target_path = copy.deepcopy(target_path)
     dbg_target_path = copy.deepcopy(target_path)
     current_path = copy.deepcopy(current_path)

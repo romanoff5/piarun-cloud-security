@@ -7,10 +7,8 @@ import ipaddress
 
 from policyuniverse.expander_minimizer import get_actions_from_statement, _expand_wildcard_action
 
+from ScoutSuite.core.condition_values import resolve_condition
 from ScoutSuite.core.console import print_error, print_exception
-
-re_get_value_at = re.compile(r'_GET_VALUE_AT_\((.*?)\)')
-re_nested_get_value_at = re.compile(r'_GET_VALUE_AT_\(.*')
 
 
 def pass_conditions(all_info, current_path, conditions, unknown_as_pass_condition=False):
@@ -24,9 +22,6 @@ def pass_conditions(all_info, current_path, conditions, unknown_as_pass_conditio
     :return:
     """
 
-    # Fixes circular dependency
-    from ScoutSuite.providers.base.configs.browser import get_value_at
-
     if len(conditions) == 0:
         return True
     condition_operator = conditions.pop(0)
@@ -34,14 +29,7 @@ def pass_conditions(all_info, current_path, conditions, unknown_as_pass_conditio
         if condition[0] in ['and', 'or']:
             res = pass_conditions(all_info, current_path, condition, unknown_as_pass_condition)
         else:
-            # Conditions are formed as "path to value", "type of test", "value(s) for test"
-            path_to_value, test_name, test_values = condition
-            path_to_value = fix_path_string(all_info, current_path, path_to_value)
-            target_obj = get_value_at(all_info, current_path, path_to_value)
-            if type(test_values) != list and type(test_values) != dict:
-                dynamic_value = re_get_value_at.match(test_values)
-                if dynamic_value:
-                    test_values = get_value_at(all_info, current_path, dynamic_value.groups()[0], True)
+            target_obj, test_name, test_values = resolve_condition(all_info, current_path, condition)
             try:
                 res = pass_condition(target_obj, test_name, test_values)
             except Exception as e:
@@ -320,27 +308,6 @@ def pass_condition(b, test, a):
         raise Exception
 
     return result
-
-
-def fix_path_string(all_info, current_path, path_to_value):
-    # Fixes circular dependency
-    from ScoutSuite.providers.base.configs.browser import get_value_at
-    # handle nested _GET_VALUE_AT_...
-    while True:
-        dynamic_path = re_get_value_at.findall(path_to_value)
-        if len(dynamic_path) == 0:
-            break
-        for dp in dynamic_path:
-            tmp = dp
-            while True:
-                nested = re_nested_get_value_at.findall(tmp)
-                if len(nested) == 0:
-                    break
-                tmp = nested[0].replace('_GET_VALUE_AT_(', '', 1)
-            dv = get_value_at(all_info, current_path, tmp)
-            # Numbers are legitimate path parts; a missing value must still fail instead of matching.
-            path_to_value = path_to_value.replace('_GET_VALUE_AT_(%s)' % tmp, str(dv) if type(dv) is int else dv)
-    return path_to_value
 
 
 def __prepare_age_test(a, b):
