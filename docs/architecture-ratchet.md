@@ -8,7 +8,7 @@ python tools/architecture_ratchet.py update   # after an improvement: write the 
 python tools/architecture_ratchet.py list     # violations, exceptions, files that are not measured
 ```
 
-It needs Git and `mccabe`, which comes with flake8. The lint gate of the offline CI runs the check in all four jobs, together with a comparison of the baseline with the one of the
+It needs Git and `mccabe`, which comes with flake8. The lint gate of the offline CI runs the check in every job, together with a comparison of the baseline with the one of the
 previous commit on `main` (for a pull request: of its target).
 
 ## What is measured

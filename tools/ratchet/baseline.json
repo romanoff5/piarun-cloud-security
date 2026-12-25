@@ -2027,7 +2027,7 @@
   },
   "tests/test_ci.py": {
    "": {
-    "file_lines": 248
+    "file_lines": 237
    }
   },
   "tests/test_cis71_rc4_additions.py": {
@@ -2513,10 +2513,10 @@
   },
   "tools/ci.py": {
    "": {
-    "file_lines": 466
+    "file_lines": 461
    },
    "Pipeline": {
-    "class_lines": 336
+    "class_lines": 331
    }
   },
   "tools/format_findings.py": {

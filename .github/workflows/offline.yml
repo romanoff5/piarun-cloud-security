@@ -24,10 +24,6 @@ jobs:
       matrix:
         include:
           - os: ubuntu-24.04
-            python: '3.11.18'
-          - os: windows-2022
-            python: '3.11.9'
-          - os: ubuntu-24.04
             python: '3.14.10'
           - os: windows-2022
             python: '3.14.10'
@@ -94,9 +90,7 @@ jobs:
         if: "!cancelled() && steps.build.outcome == 'success'"
         # All original dependencies/lint/pytest/P3-C/SQLite/XSS/E2E/packaging
         # gates are preserved and isolated per child process; statuses are
-        # recorded independently. Existing RC8 Windows/3.11 browser E2E
-        # exception remains narrow; all other jobs enforce the browser gate.
-        # Windows/3.11 real-wheel installation also runs as an independent gate.
+        # recorded independently. The Windows job also installs the real wheel.
         run: python -B tools/ci.py verify
       - name: Validate main install PowerShell scripts and fail-closed selection
         if: "!cancelled() && steps.build.outcome == 'success' && runner.os == 'Windows'"

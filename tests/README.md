@@ -1,6 +1,6 @@
 # Offline test instructions (M01)
 
-Use Python **3.11**. The measured environments are Windows 3.11.9 and Ubuntu 24.04 under WSL2, Python 3.11.18. Production SDK requirements and CI remain unchanged. `dev-requirements.txt` still has invalid `pytest>=5.*` syntax, which is an M02 blocker; the separate test requirements below do not change it.
+Use Python **3.14**, which the CI uses on Windows and Ubuntu. The measured environments of M01 were Windows 3.11.9 and Ubuntu 24.04 under WSL2, Python 3.11.18. Production SDK requirements and CI remain unchanged. `dev-requirements.txt` still has invalid `pytest>=5.*` syntax, which is an M02 blocker; the separate test requirements below do not change it.
 
 ## Install in a private environment
 
@@ -10,7 +10,7 @@ Windows PowerShell:
 
 ```powershell
 $testEnv = Join-Path $env:TEMP ('scoutsuite-tests-' + [guid]::NewGuid().ToString('N'))
-py -3.11 -m venv $testEnv
+py -3.14 -m venv $testEnv
 & "$testEnv\Scripts\python.exe" -m pip --isolated install -r tests/requirements-offline.txt
 & "$testEnv\Scripts\python.exe" -m pip check
 & "$testEnv\Scripts\python.exe" -B -m pytest -q -p no:cacheprovider
@@ -20,7 +20,7 @@ Linux:
 
 ```sh
 test_env="$(mktemp -d -t scoutsuite-tests-XXXXXXXX)/venv"
-python3.11 -m venv "$test_env"
+python3.14 -m venv "$test_env"
 "$test_env/bin/python" -m pip --isolated install -r tests/requirements-offline.txt
 "$test_env/bin/python" -m pip check
 "$test_env/bin/python" -B -m pytest -q -p no:cacheprovider

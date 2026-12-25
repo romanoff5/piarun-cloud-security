@@ -4,12 +4,23 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## CI and installer use Python 3.14 only (2026-12-25)
+
+- Owner's decision: no tests with Python 3.11. The offline CI has two jobs instead of four: Ubuntu and Windows, both with 3.14.
+- No gate is lost. The installation of the real wheel ran in the Windows 3.11 job only and now runs with 3.14. The browser check of the report has no exception for Windows any more.
+- `scripts/install-fork.ps1` installs with Python 3.14, so that the installed scanner has the tested runtime. Existing installs stay as they are.
+- `requires-python` is still `>=3.11`, but 3.11 to 3.13 are untested. **Open:** the Docker files still use `python:3.11` with `constraints/combined-py311.txt`; images are not built or
+  published. The other `py311` files in `constraints/` have no user any more and stay until Docker is decided.
+- Rollback: revert the commit.
+
 ## PCI-03 started: ratchet, boundaries, specification (2026-12-25)
 
-- **Architecture ratchet** (tickets 71 and 72, commit `5940ff684`): new code keeps the limits of `AGENTS.md`, old code does not get worse. Part of the lint gate in all four CI jobs, which
+- **Architecture ratchet** (tickets 71 and 72, commit `5940ff684`): new code keeps the limits of `AGENTS.md`, old code does not get worse. Part of the lint gate in every CI job, which
   also compares the baseline with the one of the previous commit. [Description](docs/architecture-ratchet.md). First baseline: 1,002 values above a limit in 1,275 files. No exception.
 - **Import boundaries** (ticket 77): the coming package `piarun` cannot import inherited code; `tools/pci_boundaries.py`, checked by the tests.
 - **Decision records** in [docs/adr](docs/adr/0001-separate-package-with-a-bridge.md) and the [specification of PCI-03](.scratch/pci-03/spec.md) with tickets 77 to 83.
+- [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51826797310) passed for `7666e0636`: 3,620 tests in each of four jobs; the same baseline with Python 3.11 and
+  3.14 on both systems.
 - No change of the product: scans, reports and the wheel are as before. `piarun` has no code yet. Tickets 78 and 80 to 83 are open.
 - Tried by hand with real Git in a copy: renamed file, grown file, changed limits, checkout without the earlier commit. Each failed or passed as it should.
 - Rollback: revert the commits. Nothing depends on them.

@@ -22,7 +22,7 @@ if (-not (Test-Path -LiteralPath $ToolkitRoot -PathType Container)) {
 }
 
 function New-Venv([string]$Path) {
-    if ($PythonCommand -eq 'py') { & py -3.11 -m venv $Path } else { & $PythonCommand -m venv $Path }
+    if ($PythonCommand -eq 'py') { & py -3.14 -m venv $Path } else { & $PythonCommand -m venv $Path }
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $Path 'Scripts\python.exe') -PathType Leaf)) {
         throw "Failed to create isolated environment: $Path"
     }
@@ -86,7 +86,7 @@ try {
         $builder = Join-Path $temp 'build-venv'
         New-Venv $builder
         $builderPython = Join-Path $builder 'Scripts\python.exe'
-        & $builderPython -m pip install --disable-pip-version-check -r (Join-Path $source 'constraints\build-py311.txt')
+        & $builderPython -m pip install --disable-pip-version-check -r (Join-Path $source 'constraints\build-py314.txt')
         if ($LASTEXITCODE -ne 0) { throw 'Pinned build frontend installation failed' }
         & $builderPython -m build --no-isolation --wheel --outdir (Join-Path $temp 'dist') $source
         if ($LASTEXITCODE -ne 0) { throw 'Wheel build failed' }
@@ -94,11 +94,11 @@ try {
         if ($wheels.Count -ne 1) { throw 'Expected exactly one built wheel' }
         $WheelPath = $wheels[0].FullName
         $ExpectedSha256 = (Get-FileHash -LiteralPath $WheelPath -Algorithm SHA256).Hash
-        $constraintsPath = Join-Path $source 'constraints\combined-py311.txt'
+        $constraintsPath = Join-Path $source 'constraints\combined-py314.txt'
         $origin = if ($FromOrigin) { "https://github.com/$repo/commit/$CommitSha" } else { "local:refs/heads/main@$CommitSha" }
     } else {
         $WheelPath = (Resolve-Path -LiteralPath $WheelPath -ErrorAction Stop).Path
-        $constraintsPath = Join-Path $RepoPath 'constraints\combined-py311.txt'
+        $constraintsPath = Join-Path $RepoPath 'constraints\combined-py314.txt'
         $origin = 'local-wheel'
         $channel = 'wheel'
     }

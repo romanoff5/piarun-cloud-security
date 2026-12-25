@@ -167,27 +167,16 @@ def test_pip_disables_eager_bytecode_compilation_only_for_installs(tmp_path):
 
 
 def test_ci_independent_gates_preserve_cross_platform_matrix():
-    assert set(Pipeline.independent_gates('Linux', (3, 11))) == {
-        'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'sqlite_http',
-        'xss_browser', 'report_e2e', 'report_budgets', 'packaging',
-    }
-    assert set(Pipeline.independent_gates('Linux', (3, 14))) == set(
-        Pipeline.independent_gates('Linux', (3, 11)))
-    assert set(Pipeline.independent_gates('Windows', (3, 14))) == {
-        'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser',
-        'report_e2e', 'packaging',
-    }
-    # Historical RC8 exception stays specific to Windows Python 3.11 E2E.
-    assert set(Pipeline.independent_gates('Windows', (3, 11))) == {
-        'windows_install', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'packaging',
-    }
+    everywhere = {'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging'}
+    assert set(Pipeline.independent_gates('Linux')) == everywhere | {'sqlite_http', 'report_budgets'}
+    assert set(Pipeline.independent_gates('Windows')) == everywhere | {'windows_install'}
 
 
 def test_ci_parallel_verify_waits_for_all_and_fails_closed(monkeypatch, tmp_path):
     pipeline = Pipeline(tmp_path, 'verify')
     completed = []
 
-    def fake_independent_gates(system, python_version):
+    def fake_independent_gates(system):
         return ('lint', 'tests', 'p3c')
 
     def fake_gate(self, phase):
@@ -241,8 +230,8 @@ def test_ci_windows_real_installer_remains_full_and_non_networked():
     assert '-FromRelease' not in script
 
 
-def test_ci_windows_installer_not_executed_on_other_runtimes(monkeypatch, tmp_path):
+def test_ci_windows_installer_not_executed_on_other_systems(monkeypatch, tmp_path):
     pipeline = Pipeline(tmp_path, 'windows_install')
     monkeypatch.setattr('tools.ci.platform.system', lambda: 'Linux')
-    with pytest.raises(RuntimeError, match='Windows Python 3.11 only'):
+    with pytest.raises(RuntimeError, match='Windows only'):
         pipeline.windows_install()

@@ -14,7 +14,7 @@ not change the account.
 | Microsoft Azure, Google Cloud Platform | Kept working; SDK and rule updates are deferred |
 | Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha |
 
-Python 3.11 and 3.14 are tested on Windows and Linux.
+Python 3.14 is tested on Windows and Linux. Python 3.11 to 3.13 are accepted, but not tested any more.
 
 ## Install
 

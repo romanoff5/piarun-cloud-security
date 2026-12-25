@@ -48,8 +48,9 @@ def test_installer_builds_only_a_committed_main_commit():
     assert "ls-remote origin refs/heads/main" in install
     assert "origin/main moved during install" in install
     assert "archive --format=zip" in install  # Tracked files of that commit, never the working tree.
-    assert "constraints\\build-py311.txt" in install and "build --no-isolation --wheel" in install
-    assert "constraints\\combined-py311.txt" in install
+    assert "constraints\\build-py314.txt" in install and "build --no-isolation --wheel" in install
+    assert "constraints\\combined-py314.txt" in install
+    assert "py -3.14 -m venv" in install and "3.11" not in install and "py311" not in install  # The Python that CI tests.
     assert "Invoke-WebRequest" not in install
     assert "pip check" in install and "aws --help" in install
     assert "'.venv-scout-fork-main-' + $CommitSha.Substring(0, 12)" in install

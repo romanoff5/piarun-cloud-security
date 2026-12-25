@@ -160,7 +160,7 @@ class Pipeline:
     def constraint(name, extension='txt'):
         """Select the independently pinned dependency closure for this runtime."""
         runtime = (sys.version_info.major, sys.version_info.minor)
-        if runtime not in ((3, 11), (3, 14)):
+        if runtime != (3, 14):
             raise RuntimeError('Offline CI dependency closure not validated for Python %s.%s' % runtime)
         return SOURCE / 'constraints' / ('%s-py%d%d.%s' % (name, *runtime, extension))
 
@@ -251,18 +251,13 @@ class Pipeline:
             (self.root / binary).chmod(0o755)
 
     @staticmethod
-    def independent_gates(system, python_version):
-        """Keep every required gate; preserve the existing RC8 Win/3.11 E2E exception."""
-        # On Windows/3.11 the full real wheel installer is the expensive
-        # independent gate. Start it first to overlap with the existing suite.
-        phases = ['windows_install'] if system == 'Windows' and python_version == (3, 11) else []
-        phases += ['dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'packaging']
+    def independent_gates(system):
+        """Every required gate of one operating system."""
+        # The full real wheel installer is expensive: start it first to overlap with the test suite.
+        phases = ['windows_install'] if system == 'Windows' else []
+        phases += ['dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
         if system == 'Linux':
             phases += ['sqlite_http', 'report_budgets']
-        # The Windows 3.11 browser E2E exception is narrowly documented in
-        # MODERNIZATION_PROGRESS.md; XSS parser/browser checks still execute.
-        if system != 'Windows' or python_version != (3, 11):
-            phases.append('report_e2e')
         return tuple(phases)
 
     def _verify_one(self, phase):
@@ -293,7 +288,7 @@ class Pipeline:
         per-gate JSON status for the final GitHub Actions summary.
         """
         system = platform.system()
-        gates = self.independent_gates(system, sys.version_info[:2])
+        gates = self.independent_gates(system)
         # Avoid oversubscribing Windows runners during browser and packaging
         # checks; Linux runners can overlap pytest, browser, and smoke gates.
         workers = 2 if system == 'Windows' else 3
@@ -307,8 +302,8 @@ class Pipeline:
         entire verify step, and the copied PowerShell smoke script uses
         --no-index with the validated wheelhouse, never a live package index.
         """
-        if platform.system() != 'Windows' or sys.version_info[:2] != (3, 11):
-            raise RuntimeError('Real wheel install gate is Windows Python 3.11 only')
+        if platform.system() != 'Windows':
+            raise RuntimeError('Real wheel install gate is Windows only')
         self.run(['pwsh', '-NoProfile', '-File', SOURCE / 'tools/ci_verify_install.ps1'], cwd=SOURCE)
 
     def workflows(self):

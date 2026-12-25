@@ -51,7 +51,7 @@ This repository (`romanoff5/piarun-cloud-security`, product name Piarun Cloud Se
 - Preserve CLI flags, exit codes, service selection, report paths/keys, rule identifiers, exception identifiers, stable resource IDs, and programmatic entry points unless a separately documented migration changes them.
 - Add schema fields compatibly. Version intentional schema or rule-behavior changes, document old-report handling, and provide explicit migration/rollback behavior. Preserve old reports as immutable fixtures.
 - Never turn access denied, unsupported region/service, throttling, malformed data, or a failed collector into a passing security result. Preserve the distinction between empty inventory and incomplete assessment.
-- Target Python 3.11 as the minimum modernization runtime. Declare additional supported versions only after their provider and report gates pass; a classifier or Docker base image is not proof of support. See the roadmap for the staged matrix.
+- Python 3.14 is the tested runtime (owner, 2026-12-25: no tests with Python 3.11). Keep the code free of syntax that needs more than Python 3.11 until the owner raises `requires-python`. Declare additional supported versions only after their provider and report gates pass; a classifier or Docker base image is not proof of support. See the roadmap for the staged matrix.
 - Prefer standard, explicit async lifecycle management and bounded work. Do not introduce event-loop monkeypatches, shared credential-insensitive client caches, implicit global state, or unbounded retry/task creation.
 
 ## Development practice
