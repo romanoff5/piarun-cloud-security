@@ -1,0 +1,37 @@
+{
+    "description": "Security Group Opens CIFS/SMB to the Internet",
+    "rationale": "Ingress rules of this group together accept TCP 445 (CIFS/SMB) from every IPv4 or IPv6 address. SMB has a long history of remotely exploitable flaws. Port ranges, all-protocol rules and address blocks that add up to the whole internet count.",
+    "remediation": "Remove the rule or limit it to trusted networks. Reach file shares over a VPN or a private connection.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+    ],
+    "dashboard_name": "Security Groups",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "conditions": [
+        "or",
+        [
+            "cifs_ipv4_status",
+            "equal",
+            "open"
+        ],
+        [
+            "cifs_ipv6_status",
+            "equal",
+            "open"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "cifs_ipv4_status": [
+                "open",
+                "closed"
+            ],
+            "cifs_ipv6_status": [
+                "open",
+                "closed"
+            ]
+        }
+    }
+}

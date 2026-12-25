@@ -17,7 +17,7 @@ def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
     assert profile['benchmark']['version'] == '7.1.0'
     assert profile['benchmark']['coverage'] == 'partial'
     assert profile['profile_id'] == 'cis-aws-foundations-partial'
-    assert len(profile['control_mappings']) == len(profile['rules']) == 33
+    assert len(profile['control_mappings']) == len(profile['rules']) == 44
     assert profile['control_mappings']['ec2-instance-imdsv1-enabled.json'][0]['control_id'] == '6.7'
     assert profile['control_mappings']['iam-password-policy-minimum-length.json'][0]['control_id'] == '2.8'
     assert (ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json').exists()
@@ -36,7 +36,7 @@ def test_partial_profile_emits_candidate_control_without_claiming_compliance():
     finding = provider.services['ec2']['findings']['ec2-instance-imdsv1-enabled']
     assert finding['flagged_items'] == 1
     assert finding['policy_profile'] == {
-        'id': 'cis-aws-foundations-partial', 'version': '2026.11.1'
+        'id': 'cis-aws-foundations-partial', 'version': '2026.12.1'
     }
     assert finding['standard_mappings'] == [{
         'benchmark_id': 'cis-aws-foundations',
@@ -79,13 +79,24 @@ def test_rc4_profile_adds_observed_auto_controls_without_replacing_legacy():
         'securityhub-region-not-subscribed.json': '5.16',
         'ec2-ebs-default-encryption-disabled.json': '6.1.1',
         'bedrock-invocation-logging-review.json': '7.4.2',
+        'iam-user-with-policies.json': '2.13',
+        'iam-no-support-role.json': '2.15',
+        'accessanalyzer-no-external-access-analyzer.json': '2.18',
+        'accessanalyzer-not-configured.json': '2.18',
+        'vpc-without-active-flow-log.json': '4.7',
+        's3-bucket-object-write-logging-disabled.json': '4.8',
+        's3-bucket-object-read-logging-disabled.json': '4.9',
+        'ec2-security-group-opens-cifs-to-all.json': '6.1.2',
+        'vpc-network-acl-opens-remote-admin-ports.json': '6.2',
+        'ec2-security-group-opens-remote-admin-ipv4.json': '6.3',
+        'ec2-security-group-opens-remote-admin-ipv6.json': '6.4',
     }.items():
         assert profile['control_mappings'][name] == [{
             'control_id': control_id, 'coverage': 'candidate'}]
         assert profile['rules'][name][0]['enabled'] is True
     assert profile['rules']['iam-unused-credentials-not-disabled.json'][0]['args'] == ['45']
     assert profile['rules']['iam-user-no-key-rotation.json'][0]['args'] == ['Active', '90']
-    assert len({v[0]['control_id'] for v in profile['control_mappings'].values()}) == 30
+    assert len({v[0]['control_id'] for v in profile['control_mappings'].values()}) == 40
     assert all(v[0]['coverage'] == 'candidate' for v in profile['control_mappings'].values())
     assert profile['benchmark']['coverage'] == 'partial'
     assert not profile['benchmark'].get('compliance_verified', False)

@@ -155,9 +155,12 @@
     {
       "id": "2.13",
       "section": "2",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "iam-user-with-policies.json"
+      ]
     },
     {
       "id": "2.14",
@@ -172,9 +175,12 @@
     {
       "id": "2.15",
       "section": "2",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "iam-no-support-role.json"
+      ]
     },
     {
       "id": "2.16",
@@ -193,9 +199,13 @@
     {
       "id": "2.18",
       "section": "2",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "accessanalyzer-no-external-access-analyzer.json",
+        "accessanalyzer-not-configured.json"
+      ]
     },
     {
       "id": "2.19",
@@ -386,23 +396,32 @@
     {
       "id": "4.7",
       "section": "4",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "vpc-without-active-flow-log.json"
+      ]
     },
     {
       "id": "4.8",
       "section": "4",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "s3-bucket-object-write-logging-disabled.json"
+      ]
     },
     {
       "id": "4.9",
       "section": "4",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "s3-bucket-object-read-logging-disabled.json"
+      ]
     },
     {
       "id": "4.10",
@@ -544,30 +563,42 @@
     {
       "id": "6.1.2",
       "section": "6",
-      "status": "not_implemented",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "ec2-security-group-opens-cifs-to-all.json"
+      ]
     },
     {
       "id": "6.2",
       "section": "6",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "vpc-network-acl-opens-remote-admin-ports.json"
+      ]
     },
     {
       "id": "6.3",
       "section": "6",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "ec2-security-group-opens-remote-admin-ipv4.json"
+      ]
     },
     {
       "id": "6.4",
       "section": "6",
-      "status": "partial_existing_unmapped",
+      "status": "candidate",
       "evidence_verified": false,
-      "compliance_verified": false
+      "compliance_verified": false,
+      "candidate_rules": [
+        "ec2-security-group-opens-remote-admin-ipv6.json"
+      ]
     },
     {
       "id": "6.5",

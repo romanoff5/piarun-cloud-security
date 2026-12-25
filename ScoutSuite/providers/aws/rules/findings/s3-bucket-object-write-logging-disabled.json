@@ -1,0 +1,35 @@
+{
+    "description": "S3 Bucket Without Full CloudTrail Object-Level Write Logging",
+    "rationale": "No running CloudTrail trail records every object-level write event, such as PutObject and DeleteObject, for this bucket. A selector limited to some prefixes, event names or identities does not count as full coverage. CloudTrail Lake event data stores and S3 server access logs are not considered.",
+    "remediation": "Add a CloudTrail data event selector for write events that covers this bucket, or all buckets. Data events are charged per event, so check the volume first.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-cloudtrail-logging-for-s3.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+    ],
+    "dashboard_name": "Buckets",
+    "path": "s3.buckets.id",
+    "conditions": [
+        "or",
+        [
+            "object_write_logging_status",
+            "equal",
+            "not_logged"
+        ],
+        [
+            "object_write_logging_status",
+            "equal",
+            "partial"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "object_write_logging_status": [
+                "not_logged",
+                "partial",
+                "logged"
+            ]
+        }
+    }
+}

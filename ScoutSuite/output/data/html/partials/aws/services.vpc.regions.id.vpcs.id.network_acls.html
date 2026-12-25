@@ -9,6 +9,7 @@
             <div class="list-group-item-text item-margin">ID: <samp>{{id}}</samp></div>
             <div class="list-group-item-text item-margin">ARN: <samp>{{arn}}</samp></div>
             <div class="list-group-item-text item-margin">Default: <samp>{{IsDefault}}</samp></div>
+            <div class="list-group-item-text item-margin">SSH/RDP from any address: <samp>{{remote_admin_ingress_status}}</samp>{{#each remote_admin_open_ports}} <samp>{{this}}</samp>{{/each}}</div>
         </div>
         {{#each rules}}
             <div class="list-group-item">

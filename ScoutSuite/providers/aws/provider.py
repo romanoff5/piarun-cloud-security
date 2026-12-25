@@ -144,6 +144,9 @@ class AWSProvider(BaseProvider):
         if 's3' in self.service_list and 'iam' in self.service_list:
             self._match_iam_policies_and_buckets()
 
+        from ScoutSuite.providers.aws.resources.cis_evidence import annotate_cis_evidence
+        annotate_cis_evidence(self.services, self.service_list, self.account_id)
+
         # TODO - this should be moved to the `finalize` method of the base resource, as it's not cross-service
         # P5-D cross-service, read-only attack path correlation.
         if 'iam' in self.service_list:

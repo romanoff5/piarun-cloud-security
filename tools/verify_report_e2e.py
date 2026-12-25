@@ -339,6 +339,35 @@ def run_browser_checks(report, profile):
         check(page.locator('#scout-p6d-e2e img[src="x"]').count() == 0, 'P6-D hostile value injected markup')
         page.locator('#scout-p6d-e2e').evaluate('(el) => el.remove()')
 
+        # P6-E: the evidence behind the CIS checks is visible on each resource page.
+        rendered = page.evaluate("""(hostile) => {
+            const pages = {
+                'services.ec2.regions.id.vpcs.id.security_groups': {
+                    remote_admin_ipv4_status: 'open', remote_admin_ipv4_open_ports: ['TCP 22', hostile], cifs_ipv6_status: 'closed'},
+                'services.vpc.regions.id.vpcs.id.network_acls': {
+                    remote_admin_ingress_status: 'open', remote_admin_open_ports: ['UDP 3389 from ::/0', hostile]},
+                'services.vpc.regions.id.vpcs': {flow_log_status: 'delivery_failed', owner_id: hostile},
+                'services.s3.buckets': {
+                    object_write_logging_status: 'partial', object_write_logging_trails: ['arn:synthetic-trail', hostile]},
+                'services.accessanalyzer.regions': {external_access_analyzer_status: 'missing'},
+                'services.iam.support_access': {
+                    support_access_status: 'attached', attached_to: {roles: ['synthetic-responders', hostile]}}
+            };
+            const node = document.createElement('div');
+            node.id = 'scout-p6e-e2e';
+            node.innerHTML = Object.entries(pages).map(([name, data]) =>
+                Handlebars.compile('{{> ' + name + '}}')({name: hostile, id: 'synthetic', ...data})).join('');
+            document.body.appendChild(node);
+            return node.textContent;
+        }""", HOSTILE)
+        for text in ('SSH/RDP from all IPv4: open TCP 22', 'UDP 3389 from ::/0', 'delivery_failed',
+                     'object-level write logging: partial arn:synthetic-trail', 'External access analyzer: missing',
+                     'Attached to roles: synthetic-responders'):
+            check(text in rendered, 'P6-E report misses: ' + text)
+        check(page.evaluate('window.__scoutXss') is None, 'P6-E hostile value executed')
+        check(page.locator('#scout-p6e-e2e img[src="x"]').count() == 0, 'P6-E hostile value injected markup')
+        page.locator('#scout-p6e-e2e').evaluate('(el) => el.remove()')
+
         # The EC2 instance page once shipped with an unbalanced block and could not render.
         rendered = page.evaluate("""(hostile) => {
             const instance = {

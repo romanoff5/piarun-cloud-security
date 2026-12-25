@@ -1,3 +1,4 @@
+from ScoutSuite.providers.aws.facade.utils import IncompleteList
 from ScoutSuite.providers.aws.resources.vpcs import Vpcs
 
 from .network_acls import NetworkACLs
@@ -13,7 +14,9 @@ class RegionalVpcs(Vpcs):
 
     async def fetch_all(self):
         await super().fetch_all()
+        flow_logs = await self.facade.ec2.get_flow_logs(self.region)
         for vpc in self.values():
+            vpc['flow_logs_inventory_status'] = 'failed' if isinstance(flow_logs, IncompleteList) else 'complete'
             if vpc.get('default') is True:
                 evidence = await self.facade.ec2.get_default_vpc_usage(
                     self.region, vpc['id'])

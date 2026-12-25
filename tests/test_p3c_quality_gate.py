@@ -26,9 +26,9 @@ def test_p3c_report_census_and_quality_thresholds():
     census = result['report_cases']
     assert census['total'] == 66 and census['in_scope'] == 63
     assert census['coverage'] == {
-        'direct': 36, 'partial': 26, 'gap': 1, 'out_of_scope': 3}
+        'direct': 37, 'partial': 26, 'out_of_scope': 3}
     assert census['by_group']['A'] == {
-        'direct': 18, 'partial': 20, 'gap': 1}
+        'direct': 19, 'partial': 20}
     assert census['by_group']['B'] == {
         'direct': 18, 'partial': 6, 'out_of_scope': 3}
     metrics = result['synthetic_detection']
@@ -59,8 +59,8 @@ def test_coverage_contract_rejects_gap_mapping_and_sensitive_report_identifier()
     data = loaded('p3c_assessment_coverage.json')
     unexpected = copy.deepcopy(data)
     row = next(x for x in unexpected['cases'] if x['id'] == 'A-39')
-    assert row['coverage'] == 'gap'
-    row['rule_ids'] = ['elbv2-no-access-logs.json']
+    assert row['coverage'] == 'direct' and row['rule_ids'], 'A-39 was closed by P6-E'
+    row['coverage'] = 'gap'
     errors, _ = quality.validate_coverage(unexpected, active_rules())
     assert any('Gap / outside-scope' in error for error in errors)
 
@@ -103,13 +103,18 @@ def test_unknown_is_never_a_verified_pass_even_when_rule_does_not_fire():
     assert errors
 
 
-def test_report_format_is_explicit_about_limits(tmp_path):
+def test_report_format_is_explicit_about_limits(tmp_path, monkeypatch):
     report = quality.analyze()
     output = quality.markdown(report)
     assert 'Not a live-assessment accuracy claim' in output
     assert 'Synthetic TN / FP' in output
     assert '## Gap control IDs' in output
-    assert 'A-39: aws_support_role_absent' in output
+    assert 'aws_support_role_absent' not in output
+    reopened = loaded('p3c_assessment_coverage.json')
+    next(x for x in reopened['cases'] if x['id'] == 'A-39')['coverage'] = 'gap'
+    with monkeypatch.context() as patched:
+        patched.setattr(quality, '_load', lambda path: reopened)
+        assert 'A-39: aws_support_role_absent' in quality.markdown(report)
     j = tmp_path / 'p3c.json'
     m = tmp_path / 'p3c.md'
     j.write_text(json.dumps(report), encoding='utf-8')

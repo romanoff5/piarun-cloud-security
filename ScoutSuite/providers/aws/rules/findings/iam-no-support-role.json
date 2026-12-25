@@ -1,7 +1,7 @@
 {
     "description": "No Authorized User to Manage Incidents with AWS Support",
-    "rationale": "The <samp>arn:aws:iam::aws:policy/AWSSupportAccess</samp> AWS Managed Policy was not found to be attached to any principal. There should be at least one user authorized to manage incidents with AWS Support.",
-    "remediation": "Attach the AWSSupportAccess to a role or group",
+    "rationale": "The AWS managed policy <samp>AWSSupportAccess</samp> is not attached to any user, group or role. At least one identity should be able to manage incidents with AWS Support. Access through another policy, such as AdministratorAccess, is not considered.",
+    "remediation": "Attach AWSSupportAccess to a role that the incident responders can assume.",
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -14,20 +14,28 @@
             "reference": "1.20"
         }
     ],
-    "dashboard_name": "Policies",
-    "display_path": "iam.policies.id",
-    "path": "iam.policies.id",
+    "dashboard_name": "Support access",
+    "display_path": "iam.support_access.id",
+    "path": "iam.support_access.id",
     "conditions": [
         "and",
         [
-            "iam.policies.id.arn",
+            "support_access_status",
             "equal",
-            "arn:aws:iam::aws:policy/AWSSupportAccess"
-        ],
-        [
-            "iam.policies.id.attached_to",
-            "empty",
-            ""
+            "not_attached"
         ]
-    ]
+    ],
+    "references": [
+        "https://docs.aws.amazon.com/awssupport/latest/user/security-support-access.html"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.support_access.id",
+        "fields": {
+            "support_access_status": [
+                "attached",
+                "not_attached"
+            ]
+        }
+    }
 }

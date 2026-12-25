@@ -1,0 +1,34 @@
+{
+    "description": "No External Access Analyzer Among the Active Analyzers of the Region",
+    "rationale": "The Region has analyzers, but none of them is an active external access analyzer (type ACCOUNT or ORGANIZATION). Analyzers for unused or internal access do not report external access. A Region without any analyzer is reported by accessanalyzer-not-configured. An organization analyzer owned by another account is not visible here.",
+    "remediation": "Create an external access analyzer in this Region, or confirm that the organization has one in its delegated administrator account.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html"
+    ],
+    "dashboard_name": "Regions",
+    "path": "accessanalyzer.regions.id",
+    "conditions": [
+        "and",
+        [
+            "external_access_analyzer_status",
+            "equal",
+            "missing"
+        ]
+    ],
+    "id_suffix": "NoExternalAnalyzer",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "accessanalyzer.regions.id",
+        "fields": {
+            "external_access_analyzer_status": [
+                "missing",
+                "active"
+            ]
+        },
+        "applies": {
+            "analyzer_not_configured": [
+                false
+            ]
+        }
+    }
+}

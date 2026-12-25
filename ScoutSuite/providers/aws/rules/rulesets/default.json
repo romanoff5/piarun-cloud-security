@@ -716,8 +716,8 @@
         ],
         "iam-no-support-role.json": [
             {
-                "enabled": false,
-                "level": "danger"
+                "enabled": true,
+                "level": "warning"
             }
         ],
         "iam-password-policy-expiration-threshold.json": [
@@ -2205,6 +2205,54 @@
             {
                 "enabled": true,
                 "level": "review"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv4.json": [
+            {
+                "enabled": false,
+                "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv6.json": [
+            {
+                "enabled": false,
+                "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-cifs-to-all.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "vpc-network-acl-opens-remote-admin-ports.json": [
+            {
+                "enabled": false,
+                "level": "warning"
+            }
+        ],
+        "vpc-without-active-flow-log.json": [
+            {
+                "enabled": false,
+                "level": "warning"
+            }
+        ],
+        "s3-bucket-object-write-logging-disabled.json": [
+            {
+                "enabled": false,
+                "level": "warning"
+            }
+        ],
+        "s3-bucket-object-read-logging-disabled.json": [
+            {
+                "enabled": false,
+                "level": "warning"
+            }
+        ],
+        "accessanalyzer-no-external-access-analyzer.json": [
+            {
+                "enabled": true,
+                "level": "warning"
             }
         ]
     }

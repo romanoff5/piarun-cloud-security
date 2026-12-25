@@ -423,9 +423,11 @@
       "id": "A-39",
       "domain": "identity",
       "control": "aws_support_role_absent",
-      "coverage": "gap",
-      "rule_ids": [],
-      "limitation": "Support-access rule exists but is disabled in the default ruleset; the default scanner does not detect this condition."
+      "coverage": "direct",
+      "rule_ids": [
+        "iam-no-support-role.json"
+      ],
+      "limitation": "Checks the AWS managed AWSSupportAccess policy only; support access through another policy is not considered."
     },
     {
       "id": "B-01",

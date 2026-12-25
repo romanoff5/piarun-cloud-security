@@ -24,9 +24,9 @@ def test_complete_94_control_inventory_and_no_false_certification():
                      for status in ('candidate', 'manual_review',
                                     'partial_existing_unmapped', 'not_implemented')}
     assert status_counts == {
-        'candidate': 30, 'manual_review': 43,
-        'partial_existing_unmapped': 13, 'not_implemented': 8}
-    assert len(profile['rules']) == len(profile['control_mappings']) == 33
+        'candidate': 40, 'manual_review': 43,
+        'partial_existing_unmapped': 4, 'not_implemented': 7}
+    assert len(profile['rules']) == len(profile['control_mappings']) == 44
     mapped = {}
     for rule_filename, entries in profile['control_mappings'].items():
         assert rule_filename in profile['rules']
@@ -34,7 +34,7 @@ def test_complete_94_control_inventory_and_no_false_certification():
         for entry in entries:
             assert entry['coverage'] == 'candidate'
             mapped.setdefault(entry['control_id'], []).append(rule_filename)
-    assert len(mapped) == 30
+    assert len(mapped) == 40
     for item in controls:
         if item['status'] == 'candidate':
             assert sorted(item['candidate_rules']) == sorted(mapped[item['id']])

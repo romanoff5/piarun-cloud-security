@@ -1,0 +1,28 @@
+{
+    "description": "Network ACL Accepts Remote Administration Ports from Any Address",
+    "rationale": "Evaluated in rule order, this network ACL accepts SSH (TCP 22) or RDP (TCP or UDP 3389) from 0.0.0.0/0 or ::/0. The default ACL accepts all traffic, so it is reported too. Security groups still filter this traffic; the ACL is the second layer.",
+    "remediation": "Add deny rules for these ports with a lower rule number, or allow them only from known administration networks. Check that no workload in the associated subnets depends on the access.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    ],
+    "dashboard_name": "Network ACLs",
+    "path": "vpc.regions.id.vpcs.id.network_acls.id",
+    "conditions": [
+        "and",
+        [
+            "remote_admin_ingress_status",
+            "equal",
+            "open"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.network_acls.id",
+        "fields": {
+            "remote_admin_ingress_status": [
+                "open",
+                "closed"
+            ]
+        }
+    }
+}

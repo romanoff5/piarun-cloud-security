@@ -1,0 +1,16 @@
+<script id="services.iam.support_access.partial" type="text/x-handlebars-template">
+  <div class="list-group-item active"><h4>AWS Support access</h4></div>
+  <div class="list-group-item">
+    <p>AWSSupportAccess policy: <samp>{{support_access_status}}</samp></p>
+    {{#each attached_to}}<p>Attached to {{@key}}: <samp>{{#each this}}{{this}} {{/each}}</samp></p>{{/each}}
+  </div>
+</script>
+<script>
+  Handlebars.registerPartial("services.iam.support_access", $("#services\\.iam\\.support_access\\.partial").html());
+</script>
+<script id="single_iam_support_access-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.iam.support_access'}}
+</script>
+<script>
+  var single_iam_support_access_template = Handlebars.compile($("#single_iam_support_access-template").html());
+</script>

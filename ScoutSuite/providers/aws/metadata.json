@@ -559,6 +559,10 @@
         "security_contacts": {
           "cols": 2,
           "path": "services.iam.security_contacts"
+        },
+        "support_access": {
+          "cols": 2,
+          "path": "services.iam.support_access"
         }
       },
       "summaries": {

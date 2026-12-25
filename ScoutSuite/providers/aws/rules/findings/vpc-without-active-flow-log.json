@@ -1,0 +1,34 @@
+{
+    "description": "VPC Without a Working Flow Log for Rejected Traffic",
+    "rationale": "No active flow log records rejected traffic for this whole VPC, or the only one fails to deliver its records. Logs that capture accepted traffic only do not count. A VPC in which every subnet has a working log is not reported.",
+    "remediation": "Create a flow log on the VPC with traffic type Reject or All, and check that its delivery status is not FAILED.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+    ],
+    "dashboard_name": "VPCs",
+    "path": "vpc.regions.id.vpcs.id",
+    "conditions": [
+        "or",
+        [
+            "flow_log_status",
+            "equal",
+            "missing"
+        ],
+        [
+            "flow_log_status",
+            "equal",
+            "delivery_failed"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id",
+        "fields": {
+            "flow_log_status": [
+                "missing",
+                "delivery_failed",
+                "active"
+            ]
+        }
+    }
+}

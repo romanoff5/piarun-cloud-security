@@ -4,6 +4,9 @@
 Reference: owner-provided CIS AWS Foundations v7.1.0 PDF, dated 2026-10-02.
 Do not commit, redistribute, or reproduce the licensed source document.
 
+> **Update 2026-12-25:** ten more controls have candidate rules; see [P6E_CIS_EVIDENCE.md](P6E_CIS_EVIDENCE.md).
+> The counts below are the RC4 state.
+
 ## Control inventory — not a compliance score
 
 The canonical reference index lists **94** recommendations. The machine-readable

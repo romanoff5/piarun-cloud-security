@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "profile_id": "cis-aws-foundations-partial",
-    "profile_version": "2026.11.1",
+    "profile_version": "2026.12.1",
     "about": "Opt-in PARTIAL evidence crosswalk to CIS AWS Foundations v7.1.0. Mapping identifiers do not prove the full benchmark control or actual compliance; manual and unsupported controls are explicitly unassessed. Excludes the customer scan archive and retains the historical CIS 1.2.0 ruleset.",
     "benchmark": {
         "id": "cis-aws-foundations",
@@ -207,6 +207,72 @@
         "rds-cluster-deletion-protection-disabled.json": [
             {
                 "control_id": "3.2.5",
+                "coverage": "candidate"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv4.json": [
+            {
+                "control_id": "6.3",
+                "coverage": "candidate"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv6.json": [
+            {
+                "control_id": "6.4",
+                "coverage": "candidate"
+            }
+        ],
+        "ec2-security-group-opens-cifs-to-all.json": [
+            {
+                "control_id": "6.1.2",
+                "coverage": "candidate"
+            }
+        ],
+        "vpc-network-acl-opens-remote-admin-ports.json": [
+            {
+                "control_id": "6.2",
+                "coverage": "candidate"
+            }
+        ],
+        "vpc-without-active-flow-log.json": [
+            {
+                "control_id": "4.7",
+                "coverage": "candidate"
+            }
+        ],
+        "s3-bucket-object-write-logging-disabled.json": [
+            {
+                "control_id": "4.8",
+                "coverage": "candidate"
+            }
+        ],
+        "s3-bucket-object-read-logging-disabled.json": [
+            {
+                "control_id": "4.9",
+                "coverage": "candidate"
+            }
+        ],
+        "accessanalyzer-no-external-access-analyzer.json": [
+            {
+                "control_id": "2.18",
+                "coverage": "candidate"
+            }
+        ],
+        "iam-no-support-role.json": [
+            {
+                "control_id": "2.15",
+                "coverage": "candidate"
+            }
+        ],
+        "iam-user-with-policies.json": [
+            {
+                "control_id": "2.13",
+                "coverage": "candidate"
+            }
+        ],
+        "accessanalyzer-not-configured.json": [
+            {
+                "control_id": "2.18",
                 "coverage": "candidate"
             }
         ]
@@ -415,6 +481,84 @@
             }
         ],
         "rds-cluster-deletion-protection-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv4.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-remote-admin-ipv6.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-cifs-to-all.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "vpc-network-acl-opens-remote-admin-ports.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "vpc-without-active-flow-log.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-bucket-object-write-logging-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-bucket-object-read-logging-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "accessanalyzer-no-external-access-analyzer.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "iam-no-support-role.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "iam-user-with-policies.json": [
+            {
+                "args": [
+                    "inline",
+                    "inline_policies"
+                ],
+                "enabled": true,
+                "level": "warning"
+            },
+            {
+                "args": [
+                    "managed",
+                    "policies"
+                ],
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "accessanalyzer-not-configured.json": [
             {
                 "enabled": true,
                 "level": "warning"

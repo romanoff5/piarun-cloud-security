@@ -11,6 +11,10 @@
         <div class="list-group-item-text">Region: <samp>{{region}}</samp></div>
         <div class="list-group-item-text">VPC: {{getValueAt 'services.vpc.regions' region 'vpcs' vpc 'name'}} ({{vpc}})</div>
         <div class="list-group-item-text">Description: <samp>{{description}}</samp></div>
+        <div class="list-group-item-text">SSH/RDP from all IPv4: <samp>{{remote_admin_ipv4_status}}</samp>{{#each remote_admin_ipv4_open_ports}} <samp>{{this}}</samp>{{/each}}</div>
+        <div class="list-group-item-text">SSH/RDP from all IPv6: <samp>{{remote_admin_ipv6_status}}</samp>{{#each remote_admin_ipv6_open_ports}} <samp>{{this}}</samp>{{/each}}</div>
+        <div class="list-group-item-text">CIFS from all IPv4: <samp>{{cifs_ipv4_status}}</samp>{{#each cifs_ipv4_open_ports}} <samp>{{this}}</samp>{{/each}}</div>
+        <div class="list-group-item-text">CIFS from all IPv6: <samp>{{cifs_ipv6_status}}</samp>{{#each cifs_ipv6_open_ports}} <samp>{{this}}</samp>{{/each}}</div>
     </div>
 
     {{#each rules}}
