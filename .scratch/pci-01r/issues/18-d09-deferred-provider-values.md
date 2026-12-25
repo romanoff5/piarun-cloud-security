@@ -1,6 +1,6 @@
 # 18 — D-09: diagnostic values of a deferred provider
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-02A. Size: S. Blocked by: [01](01-provenance-governance.md).
 Approval: A-03, A-06. See the [decision log](../../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#approvals-needed).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

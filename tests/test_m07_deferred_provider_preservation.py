@@ -42,7 +42,16 @@ PY314_COMPAT_BLOBS = {
         'facade/gce.py': '1dc0c02a9d41b2c2f768a815803ac8bedbcd6513',
     },
 }
-
+# PCI-02A (approved by the owner on 2026-12-25): one collector keeps no values. Exactly these files, exactly this content.
+PCI02A_BLOBS = {
+    'azure': {},
+    'gcp': {
+        'resources/functions/functions_v1.py': '2a8ad950d62aadafd529594700687f75b8806e10',
+        'resources/functions/functions_v2.py': '59ba3192eaf74b38062587512312b9f1c9b8878a',
+        'resources/functions/utils.py': 'd30dd4a936edc792b9cb824ef50ff2a9926358d1',
+    },
+}
+REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider]} for provider in PY314_COMPAT_BLOBS}
 
 M11_DEPENDENCIES = {
     'google-cloud-kms==1.3.0': 'google-cloud-kms==3.17.0',
@@ -83,17 +92,17 @@ def test_deferred_provider_source_rules_and_assets_are_unchanged(provider):
     assert not missing, f'{provider} files removed: {missing[:12]}'
     assert not unexpected, f'{provider} files added: {unexpected[:12]}'
 
-    # New Python 3.14 changes must match exactly the four reviewed blobs.
+    # Later changes must match exactly the reviewed blobs.
     # All other Azure/GCP sources remain protected by the original M07 hashes.
-    for name, approved_hash in PY314_COMPAT_BLOBS[provider].items():
+    for name, approved_hash in REVIEWED_BLOBS[provider].items():
         assert name in expected, f'Unrecognized compatibility exception: {name}'
         assert _blob_sha(actual_paths[name]) == approved_hash, (
-            f'Unreviewed Python 3.14 compatibility source change: {provider}/{name}'
+            f'Unreviewed source change: {provider}/{name}'
         )
     changed = sorted(
         name for name, path in actual_paths.items()
         if name not in M11_ALLOWED[provider]
-        and name not in PY314_COMPAT_BLOBS[provider]
+        and name not in REVIEWED_BLOBS[provider]
         and _blob_sha(path) != expected[name]
     )
     assert not changed, (

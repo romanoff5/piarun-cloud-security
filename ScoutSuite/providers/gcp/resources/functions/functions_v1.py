@@ -1,7 +1,7 @@
 from ScoutSuite.providers.base.resources.base import Resources
 from ScoutSuite.providers.gcp.facade.base import GCPFacade
 from ScoutSuite.providers.utils import get_non_provider_id
-from ScoutSuite.providers.gcp.resources.functions.utils import get_environment_secrets
+from ScoutSuite.providers.gcp.resources.functions.utils import get_environment_secrets, without_values
 
 
 class FunctionsV1(Resources):
@@ -36,8 +36,9 @@ class FunctionsV1(Resources):
 
         function_dict['bindings'] = raw_function['bindings']
 
-        function_dict['environment_variables'] = raw_function.get('environmentVariables', {})
-        function_dict['environment_variables_secrets'] = get_environment_secrets(function_dict['environment_variables'])
+        environment_variables = raw_function.get('environmentVariables', {})
+        function_dict['environment_variables'] = without_values(environment_variables)
+        function_dict['environment_variables_secrets'] = get_environment_secrets(environment_variables)
 
         function_dict['labels'] = raw_function['labels']
 

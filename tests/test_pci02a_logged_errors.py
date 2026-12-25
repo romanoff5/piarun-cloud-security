@@ -19,7 +19,8 @@ def test_a_refused_listing_is_not_an_empty_inventory(tmp_path, monkeypatch, scan
         monkeypatch.setattr('ScoutSuite.providers.gcp.facade.cloudstorage.run_concurrently', refused)
     results = scan(refused, tmp_path).results()
     assert results['last_run']['summary'][service]['status'] == 'incomplete'
-    assert {'status': 'partial', 'scope': service, 'reason_code': 'UnclassifiedError'} in results['collection_status']['issues']
+    gap = {'status': 'partial', 'scope': service, 'reason_code': 'UnclassifiedError'}
+    assert gap in results['collection_status']['issues']
     findings = results['services'][service]['findings'].values()
     assert findings and all(finding['assessment_status'] == 'incomplete' for finding in findings)
 

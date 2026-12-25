@@ -1,10 +1,17 @@
 from ScoutSuite.providers.utils import is_secret
 
 
+def without_values(environment_variables):
+    """Names of the variables. Their values may be secrets and are not kept."""
+    return {name: '[redacted]' for name in environment_variables}
+
+
 def get_environment_secrets(environment_variables):
-    secrets = []
-    for k, v in environment_variables.items():
-        secrets.append(is_secret(k))
-        secrets.append(is_secret(v))
-    # return None values
-    return [secret for secret in secrets if secret]
+    """Kind of secret and name of the variable for each match, without the matched text."""
+    found = []
+    for name, value in environment_variables.items():
+        for text in (name, value):
+            match = is_secret(text)
+            if match:
+                found.append(f'{match.partition(": ")[0]} in {name}')
+    return found

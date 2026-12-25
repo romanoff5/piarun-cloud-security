@@ -1,0 +1,36 @@
+{
+  "component": "Regression tests for D-09",
+  "ticket": ".scratch/pci-01r/issues/18-d09-deferred-provider-values.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_deferred_provider_values.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/gcp/resources/functions/",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": "AGENTS.md, Security assessment evidence and report completeness",
+      "used_for": "Which diagnostic values a report may hold"
+    }
+  ],
+  "decisions": [
+    "Names of variables and the kind of a match are evidence; values are not",
+    "The preservation record names exactly the three changed files and their content"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}
