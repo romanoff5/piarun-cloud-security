@@ -45,6 +45,7 @@
       "sns",
       "sqs",
       "ssm",
+      "stepfunctions",
       "vpc",
       "wafv2"
     ],
@@ -98,6 +99,7 @@
       "sns",
       "sqs",
       "ssm",
+      "stepfunctions",
       "summaries",
       "vpc",
       "wafv2"
@@ -392,6 +394,8 @@
       "ssm-managed-node-scan-unverified.json",
       "ssm-managed-node-security-noncompliant.json",
       "ssm-running-ec2-unmanaged.json",
+      "stepfunctions-state-machine-logging-disabled.json",
+      "stepfunctions-state-machine-logs-execution-data.json",
       "vpc-custom-network-acls-allow-all.json",
       "vpc-default-network-acls-allow-all.json",
       "vpc-default-with-igw-and-no-network-interfaces-review.json",
@@ -535,6 +539,7 @@
       "partials/aws/services.ssm.regions.id.patch_baselines.html",
       "partials/aws/services.ssm.regions.id.patch_groups.html",
       "partials/aws/services.stackdriverlogging.sinks.html",
+      "partials/aws/services.stepfunctions.regions.id.state_machines.html",
       "partials/aws/services.vpc.regions.id.flow_logs.html",
       "partials/aws/services.vpc.regions.id.peering_connections.html",
       "partials/aws/services.vpc.regions.id.vpcs.html",

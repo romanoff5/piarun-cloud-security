@@ -1,0 +1,28 @@
+{
+    "description": "Step Functions State Machine Without Logging",
+    "rationale": "The state machine writes no execution log. Step Functions keeps the history of a Standard workflow for a limited time only, and none for an Express workflow, so an execution cannot be investigated later.",
+    "remediation": "Set the log level of the state machine to ERROR or ALL and select a CloudWatch Logs log group.",
+    "references": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/cw-logs.html"
+    ],
+    "dashboard_name": "State machines",
+    "path": "stepfunctions.regions.id.state_machines.id",
+    "conditions": [
+        "and",
+        [
+            "logging_status",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "stepfunctions.regions.id.state_machines.id",
+        "fields": {
+            "logging_status": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

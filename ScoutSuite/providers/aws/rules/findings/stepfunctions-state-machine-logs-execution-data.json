@@ -1,0 +1,28 @@
+{
+    "description": "Step Functions State Machine Logs Execution Data",
+    "rationale": "The execution log includes the input and output of every step. They can contain personal data or credentials, which are then readable by everyone with access to the log group.",
+    "remediation": "Turn off \"Include execution data\", or confirm that the data is harmless and that access to the log group is limited.",
+    "references": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/cw-logs.html"
+    ],
+    "dashboard_name": "State machines",
+    "path": "stepfunctions.regions.id.state_machines.id",
+    "conditions": [
+        "and",
+        [
+            "execution_data_logging",
+            "equal",
+            "enabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "stepfunctions.regions.id.state_machines.id",
+        "fields": {
+            "execution_data_logging": [
+                "enabled",
+                "disabled"
+            ]
+        }
+    }
+}

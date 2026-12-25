@@ -151,6 +151,14 @@
           "path": "services.organizations.accounts"
         }
       }
+    },
+    "stepfunctions": {
+      "resources": {
+        "state_machines": {
+          "cols": 2,
+          "path": "services.stepfunctions.regions.id.state_machines"
+        }
+      }
     }
   },
   "messaging": {

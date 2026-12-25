@@ -1267,6 +1267,7 @@ function makeTitle(title) {
         'awslambda': 'Lambda',
         'apigateway': 'API Gateway',
         'opensearch': 'OpenSearch',
+        'stepfunctions': 'Step Functions',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

@@ -89,6 +89,8 @@
         "sso:ListInstances",
         "sso:ListManagedPoliciesInPermissionSet",
         "sso:ListPermissionSets",
+        "states:DescribeStateMachine",
+        "states:ListStateMachines",
         "sts:GetCallerIdentity",
         "tag:GetResources",
         "wafv2:GetLoggingConfiguration",

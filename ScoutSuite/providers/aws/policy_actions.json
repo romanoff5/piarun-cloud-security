@@ -296,6 +296,8 @@
     "sso-admin:ListInstances": {"sso:ListInstances": "List"},
     "sso-admin:ListManagedPoliciesInPermissionSet": {"sso:ListManagedPoliciesInPermissionSet": "List"},
     "sso-admin:ListPermissionSets": {"sso:ListPermissionSets": "List"},
+    "stepfunctions:DescribeStateMachine": {"states:DescribeStateMachine": "Read"},
+    "stepfunctions:ListStateMachines": {"states:ListStateMachines": "List"},
     "sts:GetCallerIdentity": {"sts:GetCallerIdentity": "Read"},
     "wafv2:GetLoggingConfiguration": {"wafv2:GetLoggingConfiguration": "Read"},
     "wafv2:GetWebACL": {"wafv2:GetWebACL": "Read"},

@@ -1,0 +1,24 @@
+<!-- Step Functions state machine -->
+<script id="services.stepfunctions.regions.id.state_machines.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4 class="list-group-item-heading">{{name}}</h4></div>
+<div class="list-group-item">
+  <h4 class="list-group-item-heading">Information</h4>
+  <ul>
+    <li>ARN: <samp>{{arn}}</samp></li>
+    <li>Region: {{region}}</li>
+    <li>Type: {{type}}; status: {{status}}; created: {{created}}</li>
+    <li>Description: {{description}}</li>
+    <li>Configuration read: <samp>{{configuration_status}}</samp></li>
+    <li>Role: <samp>{{role_arn}}</samp></li>
+    <li>Logging: <samp>{{logging_status}}</samp>, level <samp>{{log_level}}</samp>{{#each log_destinations}} <samp>{{this}}</samp>{{/each}}</li>
+    <li>Input and output of executions in the logs: <samp>{{execution_data_logging}}</samp></li>
+    <li>X-Ray tracing: {{convert_bool_to_enabled xray_tracing}}</li>
+    <li>Encryption: <samp>{{encryption_type}}</samp> <samp>{{kms_key_id}}</samp></li>
+  </ul>
+</div>
+</script>
+<script>Handlebars.registerPartial("services.stepfunctions.regions.id.state_machines", $("#services\\.stepfunctions\\.regions\\.id\\.state_machines\\.partial").html());</script>
+<script id="single_stepfunctions_state_machine-template" type="text/x-handlebars-template">
+  {{> modal-template template='services.stepfunctions.regions.id.state_machines'}}
+</script>
+<script>var single_stepfunctions_state_machine_template = Handlebars.compile($("#single_stepfunctions_state_machine-template").html());</script>

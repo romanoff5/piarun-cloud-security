@@ -2326,6 +2326,18 @@
                 "enabled": true,
                 "level": "review"
             }
+        ],
+        "stepfunctions-state-machine-logging-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "stepfunctions-state-machine-logs-execution-data.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
         ]
     }
 }

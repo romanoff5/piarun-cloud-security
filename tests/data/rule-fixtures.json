@@ -547,6 +547,8 @@
       "ssm-managed-node-scan-unverified.json",
       "ssm-managed-node-security-noncompliant.json",
       "ssm-running-ec2-unmanaged.json",
+      "stepfunctions-state-machine-logging-disabled.json",
+      "stepfunctions-state-machine-logs-execution-data.json",
       "vpc-custom-network-acls-allow-all.json",
       "vpc-default-network-acls-allow-all.json",
       "vpc-default-with-igw-and-no-network-interfaces-review.json",
