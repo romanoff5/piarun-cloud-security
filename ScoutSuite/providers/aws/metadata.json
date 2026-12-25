@@ -899,6 +899,14 @@
           "path": "services.redshift.external_attack_surface"
         }
       }
+    },
+    "opensearch": {
+      "resources": {
+        "domains": {
+          "cols": 2,
+          "path": "services.opensearch.regions.id.domains"
+        }
+      }
     }
   },
   "storage": {

@@ -5,6 +5,7 @@
       "Sid": "ScoutSuiteReadOnly2",
       "Effect": "Allow",
       "Action": [
+        "rds:DescribeDBParameters",
         "rds:DescribeDBProxies",
         "rds:DescribeDBProxyTargets",
         "rds:DescribeDBSecurityGroups",

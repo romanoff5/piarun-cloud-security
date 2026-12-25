@@ -1266,6 +1266,7 @@ function makeTitle(title) {
         'cloudfront': 'CloudFront',
         'awslambda': 'Lambda',
         'apigateway': 'API Gateway',
+        'opensearch': 'OpenSearch',
         'docdb': 'DocumentDB',
         'dynamodb': 'DynamoDB',
         'guardduty': 'GuardDuty',

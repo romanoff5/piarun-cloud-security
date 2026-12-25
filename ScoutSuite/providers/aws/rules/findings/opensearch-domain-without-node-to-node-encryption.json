@@ -1,0 +1,28 @@
+{
+    "description": "OpenSearch Domain Without Node-to-Node Encryption",
+    "rationale": "Traffic between the nodes of the domain is not encrypted, even when clients connect over HTTPS.",
+    "remediation": "Turn on node-to-node encryption. It cannot be turned off again.",
+    "references": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ntn.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "opensearch.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "node_to_node_encryption",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "opensearch.regions.id.domains.id",
+        "fields": {
+            "node_to_node_encryption": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

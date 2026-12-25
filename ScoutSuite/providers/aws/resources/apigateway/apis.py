@@ -3,6 +3,7 @@ import json
 
 from ScoutSuite.providers.aws.facade.utils import IncompleteList
 from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.providers.aws.resources.public_policy import allows_everyone
 from ScoutSuite.providers.utils import get_non_provider_id
 
 
@@ -19,23 +20,6 @@ def parse_policy(text):
         if isinstance(policy, dict):
             return policy, 'present'
     return {}, 'unknown'
-
-
-def policy_restricts(policy, status):
-    """Whether the resource policy limits who can call the API. None if that cannot be read.
-
-    An unconditional Allow for everyone restricts nothing, unless a conditional Deny takes most of it back.
-    """
-    if status == 'none':
-        return False
-    statements = policy.get('Statement')
-    statements = [statements] if isinstance(statements, dict) else statements
-    if status != 'present' or not isinstance(statements, list) or not all(isinstance(row, dict) for row in statements):
-        return None
-    if any(row.get('Effect') == 'Deny' and row.get('Condition') for row in statements):
-        return True
-    return not any(row.get('Effect') == 'Allow' and not row.get('Condition') and (
-        'NotPrincipal' in row or row.get('Principal') in ('*', {'AWS': '*'}, {'AWS': ['*']})) for row in statements)
 
 
 def open_routes(api):
@@ -62,8 +46,9 @@ def authorization_status(api):
         return 'private'
     if api['stages_status'] == 'complete' and not api['stages']:
         return 'not_deployed'
-    restricted = policy_restricts(api['policy'], api['policy_status'])
-    return 'unknown' if restricted is None else 'policy_restricted' if restricted else 'open'
+    # An API without a resource policy accepts every caller.
+    everyone = api['policy_status'] == 'none' or allows_everyone(api['policy'])
+    return 'unknown' if everyone is None else 'open' if everyone else 'policy_restricted'
 
 
 class Apis(AWSResources):

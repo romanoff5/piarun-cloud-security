@@ -1,0 +1,28 @@
+{
+    "description": "OpenSearch Domain Accepts Unencrypted HTTP",
+    "rationale": "The domain does not require HTTPS, so clients can send credentials and data in clear text.",
+    "remediation": "Turn on \"Require HTTPS for all traffic to the domain\", after checking that no client uses HTTP.",
+    "references": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/infrastructure-security.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "opensearch.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "https_required",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "opensearch.regions.id.domains.id",
+        "fields": {
+            "https_required": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

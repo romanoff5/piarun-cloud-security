@@ -202,6 +202,8 @@
     "network-firewall:ListFirewallPolicies": {"network-firewall:ListFirewallPolicies": "List"},
     "network-firewall:ListFirewalls": {"network-firewall:ListFirewalls": "List"},
     "network-firewall:ListRuleGroups": {"network-firewall:ListRuleGroups": "List"},
+    "opensearch:DescribeDomains": {"es:DescribeDomains": "List"},
+    "opensearch:ListDomainNames": {"es:ListDomainNames": "List"},
     "organizations:DescribeOrganization": {"organizations:DescribeOrganization": "Read"},
     "organizations:DescribePolicy": {"organizations:DescribePolicy": "Read"},
     "organizations:ListAccounts": {"organizations:ListAccounts": "List"},

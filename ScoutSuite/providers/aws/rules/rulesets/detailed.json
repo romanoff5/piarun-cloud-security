@@ -2283,6 +2283,42 @@
                 "enabled": true,
                 "level": "warning"
             }
+        ],
+        "opensearch-domain-open-to-everyone.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "opensearch-domain-not-encrypted-at-rest.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "opensearch-domain-without-node-to-node-encryption.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "opensearch-domain-https-not-required.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "opensearch-domain-weak-tls.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "opensearch-domain-without-audit-logs.json": [
+            {
+                "enabled": true,
+                "level": "review"
+            }
         ]
     }
 }

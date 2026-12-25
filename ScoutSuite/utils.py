@@ -32,6 +32,7 @@ formatted_service_name = {
     'lambda': 'Lambda',
     'awslambda': 'Lambda',
     'apigateway': 'API Gateway',
+    'opensearch': 'OpenSearch',
     'redshift': 'RedShift',
     'route53': 'Route53',
     'secretsmanager': 'Secrets Manager',

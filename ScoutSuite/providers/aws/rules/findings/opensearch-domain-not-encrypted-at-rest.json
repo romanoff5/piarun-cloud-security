@@ -1,0 +1,28 @@
+{
+    "description": "OpenSearch Domain Not Encrypted at Rest",
+    "rationale": "Indices, automated snapshots, logs and swap files of the domain are stored without encryption.",
+    "remediation": "Turn on encryption of data at rest with an AWS KMS key. It cannot be turned off again.",
+    "references": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/encryption-at-rest.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "opensearch.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "encryption_at_rest",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "opensearch.regions.id.domains.id",
+        "fields": {
+            "encryption_at_rest": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "description": "OpenSearch Domain Accepts TLS 1.0",
+    "rationale": "The TLS policy of the domain endpoint accepts TLS 1.0 and 1.1.",
+    "remediation": "Select a TLS policy with a minimum of TLS 1.2, after checking that no client depends on an older version.",
+    "references": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/infrastructure-security.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "opensearch.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "tls_status",
+            "equal",
+            "weak"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "opensearch.regions.id.domains.id",
+        "fields": {
+            "tls_status": [
+                "weak",
+                "strong"
+            ]
+        }
+    }
+}

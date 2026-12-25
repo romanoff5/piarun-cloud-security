@@ -1,0 +1,28 @@
+{
+    "description": "OpenSearch Domain Without Audit Logs",
+    "rationale": "The domain publishes no audit logs, so failed logins and access to data cannot be investigated. Audit logs need fine-grained access control.",
+    "remediation": "Turn on fine-grained access control, publish audit logs to CloudWatch Logs, and enable auditing in OpenSearch Dashboards.",
+    "references": [
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/audit-logs.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "opensearch.regions.id.domains.id",
+    "conditions": [
+        "and",
+        [
+            "audit_logs",
+            "equal",
+            "disabled"
+        ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "opensearch.regions.id.domains.id",
+        "fields": {
+            "audit_logs": [
+                "disabled",
+                "enabled"
+            ]
+        }
+    }
+}

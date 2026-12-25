@@ -119,6 +119,8 @@
         "elasticloadbalancing:DescribeTargetHealth",
         "elasticmapreduce:DescribeCluster",
         "elasticmapreduce:ListClusters",
+        "es:DescribeDomains",
+        "es:ListDomainNames",
         "glue:GetConnections",
         "glue:GetDataCatalogEncryptionSettings",
         "glue:GetDatabases",
@@ -195,8 +197,7 @@
         "rds:DescribeDBClusterSnapshots",
         "rds:DescribeDBClusters",
         "rds:DescribeDBInstances",
-        "rds:DescribeDBParameterGroups",
-        "rds:DescribeDBParameters"
+        "rds:DescribeDBParameterGroups"
       ],
       "Resource": "*"
     },
