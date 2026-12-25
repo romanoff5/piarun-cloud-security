@@ -3,6 +3,7 @@
 Security groups add up: traffic is allowed if any rule of any group of the interface allows it.
 https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
 """
+import json
 from copy import deepcopy
 
 import pytest
@@ -11,6 +12,7 @@ from ScoutSuite.core.finding_cards import build_observation_checks
 from ScoutSuite.core.rule_evidence import classify_eks_api_endpoint
 from ScoutSuite.providers.aws.resources.ec2.p2_checks import annotate_egress
 from tests import test_m10_eks as eks, test_metamorphic_adversarial as samples, test_rc9_alb_waf as balancer
+from tests.fixtures import ROOT
 from tests.test_p3b_cross_resource import correlate_p3b, inventory
 from tests.test_p6b_danger_rules import evaluate
 
@@ -165,3 +167,11 @@ def test_public_kubernetes_api(cidrs, everyone, tmp_path):
     assert classify_eks_api_endpoint(cluster) == ('insecure' if everyone else 'secure' if cidrs else 'unknown')
     services = {'eks': {'regions': {eks.REGION: {'clusters': {'app': cluster}}}}}
     assert evaluate('eks-public-api-unrestricted', services, tmp_path)['eks-public-api-unrestricted']['flagged_items'] == int(everyone)
+
+
+@pytest.mark.parametrize('rule', ['ec2-public-instance-https-open-to-world', 'ec2-security-group-all-egress-to-world',
+                                  'elbv2-internet-facing-alb-without-waf', 'eks-public-api-unrestricted'])
+def test_the_explanation_fits_split_ranges(rule):
+    path = ROOT / f'ScoutSuite/providers/aws/rules/findings/{rule}.json'
+    rationale = json.loads(path.read_text(encoding='utf-8'))['rationale']
+    assert all(cidr in rationale for cidr in ['0.0.0.0/0', '::/0', *HALVES])

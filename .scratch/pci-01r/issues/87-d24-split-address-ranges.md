@@ -24,6 +24,7 @@ Ranges that together are every IPv4 or IPv6 address, such as `0.0.0.0/1` and `12
 ## Acceptance
 
 - X-21 is marked as repaired.
+- Afterwards, on the owner's request: the rationale texts of four rules (direct HTTPS, unlimited egress, load balancers without a WAF, public EKS API) name split ranges too.
 - Limit: ranges that leave out a part, for example all public addresses without the private ones, or `2000::/3`, are not the whole internet, as in the CIS rules.
 
 ## Rollback

@@ -1,6 +1,6 @@
 {
     "description": "Running EC2 Security Group Allows Unrestricted Internet Egress",
-    "rationale": "A security group attached to at least one running EC2 instance allows all protocols and ports to 0.0.0.0/0 or ::/0. This is a least-privilege review, not evidence of internet routing, attack, or exfiltration.",
+    "rationale": "A security group attached to at least one running EC2 instance allows all protocols and ports to the whole internet (0.0.0.0/0, ::/0, or parts that together cover it, such as 0.0.0.0/1 and 128.0.0.0/1). This is a least-privilege review, not evidence of internet routing, attack, or exfiltration.",
     "remediation": "If policy requires restricted egress, scope outbound protocols and destinations; consider VPC endpoints, proxies and approved egress gateways.",
     "references": [
         "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
