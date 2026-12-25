@@ -28,6 +28,10 @@ _Avoid_: Module, product
 One object in the account that the scan collected, with its identifiers and observed configuration.
 _Avoid_: Asset, entity
 
+**Place**:
+Where a resource or a collection gap is: provider, partition, account, service, and a Region or "global".
+_Avoid_: Location, scope
+
 **Collection**:
 Reading resources from the provider's API. It is finished before any rule is evaluated.
 _Avoid_: Fetching, crawling, discovery
@@ -36,6 +40,11 @@ _Avoid_: Fetching, crawling, discovery
 Something that a scan should have read and did not, with a reason: denied, unsupported, failed or partial. An empty answer from the provider
 is not a gap.
 _Avoid_: Error, missing data, empty result
+
+**Inventory**:
+The resources and collection gaps that one collection brought. An empty inventory without gaps means that there is nothing; with gaps it
+means that nobody knows.
+_Avoid_: Assets, data
 
 **Completeness**:
 Whether a scan has no collection gaps and no rules that failed to evaluate.
@@ -104,6 +113,15 @@ _Avoid_: Result, state
 **Unknown**:
 The outcome of an item whose evidence could not be read. It is never a pass.
 _Avoid_: Pass, clean, skipped
+
+**Finding status**:
+What a finding says as a whole: flagged, incomplete, review, excepted, secure or not applicable. It is computed from the outcomes of its
+items and the collection gaps of its data, and nobody can set it. "Excepted" means that every insecure item is an exception.
+_Avoid_: State, result
+
+**Item key**:
+A name for a checked item that is an element of a list, made from its content, because its position can change.
+_Avoid_: Index, hash
 
 **Incomplete**:
 The status of a finding or service with collection gaps or unknown items. Items that are already flagged stay valid.

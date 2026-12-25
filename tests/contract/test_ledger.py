@@ -29,3 +29,10 @@ def test_an_incomplete_or_forbidden_entry_is_found(change, expected):
     entry = copy.deepcopy(read_ledger()['pci02-governance.json'])
     change(entry)
     assert any(expected in problem for problem in ledger_problems({'x.json': entry}, []))
+
+
+def test_product_code_cannot_name_an_inherited_source():
+    entry = {**copy.deepcopy(read_ledger()['pci02-governance.json']), 'kind': 'component'}
+    assert ledger_problems({'x.json': entry}, []) == []
+    entry['sources'].append({'type': 'inherited-source', 'reference': 'any', 'used_for': 'behaviour'})
+    assert any('is not allowed for component' in problem for problem in ledger_problems({'x.json': entry}, []))

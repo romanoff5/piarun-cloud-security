@@ -1,0 +1,32 @@
+{
+  "component": "Typed internal model",
+  "ticket": ".scratch/pci-01r/issues/80-typed-model.md",
+  "date": "2026-12-25",
+  "kind": "component",
+  "files": ["piarun/__init__.py", "piarun/model/*"],
+  "sources": [
+    {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Outcomes, and the status that follows from them"},
+    {"type": "requirement", "reference": "docs/adr/0002-internal-model-and-external-formats.md", "used_for": "Immutable objects, standard library only"},
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/80-typed-model.md", "used_for": "Objects, their parts and tests"},
+    {"type": "requirement", "reference": "GLOSSARY.md", "used_for": "Names and meaning of every object"},
+    {"type": "observed-output", "reference": "Results of synthetic scans of three providers", "used_for": "Resources inside of others, settings of a Region, items that are only counted"}
+  ],
+  "decisions": [
+    "A finding with accepted insecure items and nothing else open is excepted, not secure, because an exception repairs nothing",
+    "A finding without a flagged item cannot be created in results whose service has a gap, unless it is incomplete",
+    "Items without a record of their own exist only as Unlisted, for saved reports; insecure and unknown items are always listed",
+    "A Region or account can be the subject of an item, because some settings belong to no resource",
+    "A secret value is refused when an object is created; the marker of a collector forgets the value at once"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, specification of PCI-03, tickets 80 to 82, ADR 1 to 3, glossary, external contracts, tests/contract, files of synthetic scans"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited file and no inherited test. It saw names of inherited modules in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files, and by accident a traceback with one import line each of the Google Cloud facade files base.py and kms.py. None of it was used"
+  },
+  "reviewer": "pending",
+  "limits": "The specification and the contract tests were written by sessions that had read inherited code"
+}

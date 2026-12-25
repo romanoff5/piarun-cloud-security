@@ -11,7 +11,7 @@ LEDGER = 'docs/pci/ledger'
 GOVERNED = ('tests/contract/*', 'tests/test_pci02a_*.py', 'piarun/*')
 FIELDS = {'component', 'ticket', 'date', 'kind', 'files', 'sources', 'decisions', 'author', 'exposure', 'reviewer', 'limits'}
 OPEN_SOURCES = {'provider-documentation', 'sdk-model', 'standard', 'law', 'requirement', 'observed-output', 'local-code'}
-KINDS = {'contract-test': OPEN_SOURCES, 'description': OPEN_SOURCES,
+KINDS = {'component': OPEN_SOURCES, 'contract-test': OPEN_SOURCES, 'description': OPEN_SOURCES,
          **{kind: OPEN_SOURCES | {'inherited-source'} for kind in ('adapter', 'regression-test', 'tool')}}
 EXPOSURE = {'none', 'observed-output', 'inherited-source'}
 

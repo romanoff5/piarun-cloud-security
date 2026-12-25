@@ -12,7 +12,7 @@ Each new independent component has one file in [`ledger/`](ledger/). It is writt
 | Field | Content |
 |---|---|
 | `component`, `ticket`, `date` | Short name, ticket file, date of the last change |
-| `kind` | `contract-test`: knows no scanner module. `adapter`: connects such tests with one implementation. `regression-test`: tests a repair of today's product and may know its modules. `description`, `tool` |
+| `kind` | `component`: product code in `piarun/`. `contract-test`: knows no scanner module. `adapter`: connects such tests with one implementation. `regression-test`: tests a repair of today's product and may know its modules. `description`, `tool` |
 | `files` | Paths or patterns. Each governed file belongs to exactly one entry |
 | `sources` | List of `type`, `reference` and `used_for`; types below |
 | `decisions` | Why it is built this way |
@@ -34,7 +34,7 @@ places.
 | `requirement` | Everything: this repository's specifications, tickets, `AGENTS.md`, `GLOSSARY.md`, a rule ID with the behaviour that users expect |
 | `observed-output` | Description of formats: generated reports, command output, exit codes |
 | `local-code` | Code of category P4 in the [inventory](PCI-01/PCI-01-PROVENANCE-INVENTORY.csv) |
-| `inherited-source` | Only `adapter`, `regression-test` and `tool`, which have to connect to the inherited code or to repair it. **Never** for a contract test, a description or new product code |
+| `inherited-source` | Only `adapter`, `regression-test` and `tool`, which have to connect to the inherited code or to repair it. **Never** for a component, a contract test or a description |
 
 - An existing format is described from observed files, not from the code that writes it ([reason](PCI-01/PCI-01-LICENCE-ASSESSMENT.md#limits-of-the-case-for-this-project)).
 - An expected result comes from documentation or a requirement. Output of the product may be compared with it, but is never copied as the expectation.

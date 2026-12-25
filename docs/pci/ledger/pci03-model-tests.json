@@ -1,0 +1,19 @@
+{
+  "component": "Tests of the internal model",
+  "ticket": ".scratch/pci-01r/issues/80-typed-model.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": ["tests/contract/model_samples.py", "tests/contract/test_model.py", "tests/contract/measure_model.py"],
+  "sources": [
+    {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Expected status of every combination of outcomes"},
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/80-typed-model.md", "used_for": "List of tests"}
+  ],
+  "decisions": [
+    "Expected results are written out from the decision record and not computed with the model",
+    "Time and memory are measured by a command and are no gate, as the ticket asks"
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "reviewer": "pending",
+  "limits": "Written by the author of the model"
+}
