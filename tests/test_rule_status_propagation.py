@@ -48,9 +48,9 @@ def run_engine(tmp_path, provider_code, rule_names, provider, order, evidence=No
     seen = []
     evaluate = evidence or processingengine.evaluate_rule_evidence
 
-    def record(rule, services):
+    def record(rule, services, items):
         seen.append(rule.key)
-        return evaluate(rule, services)
+        return evaluate(rule, services, items)
 
     with patch.object(processingengine, 'evaluate_rule_evidence', side_effect=record):
         engine.run(provider)
@@ -94,10 +94,10 @@ def test_rule_evaluation_failure_stays_with_failing_rule(tmp_path, provider_code
     service, (failing, healthy), services = CASES[provider_code]
     real = processingengine.evaluate_rule_evidence
 
-    def evidence(rule, services):
+    def evidence(rule, services, items):
         if rule.key == failing:
             raise ValueError('synthetic evaluation failure')
-        return real(rule, services)
+        return real(rule, services, items)
 
     provider = SimpleNamespace(services=services(), service_list=[service])
     context = RunContext(provider_code).setup()

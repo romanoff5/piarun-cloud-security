@@ -43,5 +43,12 @@
     "key": "sqs-queue-world-_ARG_0_-policy",
     "arg_names": [
         "SQS action"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sqs.regions.id.queues.id",
+        "fields": {
+            "Policy.Statement": "list"
+        }
+    }
 }

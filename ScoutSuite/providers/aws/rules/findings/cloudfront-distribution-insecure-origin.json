@@ -18,5 +18,12 @@
             ]
         ]
     ],
-    "id_suffix": "minimum_ssl_version"
+    "id_suffix": "minimum_ssl_version",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudfront.distributions.id",
+        "fields": {
+            "viewer_certificate.MinimumProtocolVersion": "string"
+        }
+    }
 }

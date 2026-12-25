@@ -15,5 +15,18 @@
             ""
         ]
     ],
-    "id_suffix": "public_policy_review"
+    "id_suffix": "public_policy_review",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.advanced.regions.id.directory_access_points.id",
+        "fields": {
+            "policy_public": "boolean"
+        },
+        "applies": {
+            "policy_status": [
+                "verified",
+                "unknown"
+            ]
+        }
+    }
 }

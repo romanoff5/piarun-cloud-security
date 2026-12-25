@@ -30,7 +30,27 @@
             "recorders_count",
             "equal",
             "0"
+        ],
+        [
+            "recorders_inventory_status",
+            "containNoneOf",
+            [
+                "denied",
+                "failed",
+                "unknown"
+            ]
         ]
     ],
-    "id_suffix": "NotConfigured"
+    "id_suffix": "NotConfigured",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "config.regions.id",
+        "fields": {
+            "recorders_count": "number",
+            "recorders_inventory_status": [
+                "complete",
+                "partial"
+            ]
+        }
+    }
 }

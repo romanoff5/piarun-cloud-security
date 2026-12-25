@@ -70,5 +70,14 @@
         "IAM entity type",
         "Service",
         "Action"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam._ARG_0_s.id",
+        "fields": {
+            "inline_policy_collection_status": [
+                "complete"
+            ]
+        }
+    }
 }

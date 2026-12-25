@@ -54,5 +54,15 @@
             ]
         ]
     ],
-    "id_suffix": "cloudtrail-kms-key-unused"
+    "id_suffix": "cloudtrail-kms-key-unused",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "KmsKeyId": "recorded"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    }
 }

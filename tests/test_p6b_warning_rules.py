@@ -22,11 +22,16 @@ from ScoutSuite.providers.aws.resources.cloudtrail.base import CloudTrail
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
 from ScoutSuite.providers.aws.resources.ec2.networkinterfaces import NetworkInterfaces
+from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
+from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
+from ScoutSuite.providers.aws.resources.ec2.volumes import Volumes
 from ScoutSuite.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from ScoutSuite.providers.aws.resources.iam.groups import Groups
+from ScoutSuite.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
 from ScoutSuite.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.iam.users import Users
+from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from ScoutSuite.providers.aws.resources.redshift.cluster_parameter_groups import ClusterParameterGroups
 from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import ClusterParameters
 from ScoutSuite.providers.aws.resources.redshift.clusters import Clusters
@@ -37,12 +42,15 @@ from ScoutSuite.providers.aws.resources.vpc.network_acls import NetworkACLs
 from ScoutSuite.providers.aws.resources.vpc.peering_connections import PeeringConnections
 from ScoutSuite.providers.aws.resources.vpc.subnets import Subnets
 from tests.test_p6b_danger_rules import (
-    ACCOUNT, FACADE, REGION, assume, aws_call, evaluate, flagged, in_vpc, load_balancer, regional, role)
+    ACCOUNT, FACADE, REGION, assume, aws_call, evaluate, flagged, in_vpc, load_balancer, regional, role, root_account)
+
+
+NOW = datetime.now(timezone.utc)
 
 
 def certificate(preference):
     _, item = Certificates(FACADE, REGION)._parse_certificate(
-        {'CertificateArn': 'arn:cert', 'DomainName': 'example.com',
+        {'CertificateArn': 'arn:cert', 'DomainName': 'example.com', 'Type': 'AMAZON_ISSUED',
          'Options': {'CertificateTransparencyLoggingPreference': preference}})
     return {'acm': regional(certificates={'demo': item})}
 
@@ -130,10 +138,11 @@ def managed_policy(attached_to):
     return {'iam': {'policies': {'P1': item}}}
 
 
-def user(keys, password=False):
-    raw = {'UserId': 'U1', 'UserName': 'demo', 'Arn': 'arn:u', 'tags': {'Tags': []}}
+def user(keys, password=False, created=None, mfa=()):
+    raw = {'UserId': 'U1', 'UserName': 'demo', 'Arn': 'arn:u', 'tags': {'Tags': []}, 'MFADevices': list(mfa),
+           'login_profile_collection_status': 'complete'}
     if keys is not None:
-        raw['AccessKeys'] = [{'AccessKeyId': f'k{index}', 'Status': status} for index, status in enumerate(keys)]
+        raw['AccessKeys'] = [{'AccessKeyId': f'k{index}', 'Status': status, 'CreateDate': created or NOW} for index, status in enumerate(keys)]
     if password:
         raw['LoginProfile'] = {'UserName': 'demo'}
     _, item = Users(FACADE)._parse_user(raw)
@@ -185,7 +194,8 @@ def network(allow=(100,), is_default=False, associated=True, flow_log=False, kno
         {'NetworkAclId': 'acl-1', 'IsDefault': is_default, 'Entries': entries[::-1] if reverse else entries,
          'Associations': [{'SubnetId': 'subnet-1'}] if associated else []})
     subnet_id, subnet = Subnets(FACADE, REGION, 'vpc-1')._parse_subnet(
-        {'SubnetId': 'subnet-1', 'SubnetArn': 'arn:subnet', 'Ipv6CidrBlockAssociationSet': []})
+        {'SubnetId': 'subnet-1', 'SubnetArn': 'arn:subnet', 'Ipv6CidrBlockAssociationSet': [],
+         'flow_logs_inventory_status': 'complete'})
     vpc = {'network_acls': {acl_id: acl} if known_acl else {}, 'subnets': {subnet_id: subnet}}
     services = {'vpc': regional(vpcs={'vpc-1': vpc})}
     provider = SimpleNamespace(
@@ -207,7 +217,76 @@ def peering():
     return {'vpc': regional(peering_connections={name: item})}
 
 
+def security_group(name='demo', cidr='192.0.2.0/24', to_self=False, protocol='tcp', ports=(443, 443), used=False):
+    raw = raw_group(name, protocol, None, cidr)
+    raw['IpPermissions'][0].update({'FromPort': ports[0], 'ToPort': ports[1]})
+    if to_self:
+        raw['IpPermissions'][0].update({'IpRanges': [], 'UserIdGroupPairs': [{'GroupId': 'sg-1', 'UserId': ACCOUNT}]})
+    raw['IpPermissionsEgress'] = [{'IpProtocol': '-1', 'UserIdGroupPairs': [], 'IpRanges': [{'CidrIp': '0.0.0.0/0'}],
+                                   'Ipv6Ranges': []}]
+    _, item = SecurityGroups(FACADE, REGION, 'vpc-1')._parse_security_group(raw)
+    if used:
+        item['used_by'] = {'ec2': {'resource_type': {'network_interfaces': ['eni-1']}}}
+    return {'ec2': in_vpc(security_groups={'sg-1': item})}
+
+
+def volume(encrypted):
+    _, item = Volumes(FACADE, REGION)._parse_volume({'VolumeId': 'vol-1', 'Encrypted': encrypted})
+    return {'ec2': regional(volumes={'vol-1': item})}
+
+
+def ebs_snapshot(encrypted):
+    _, item = Snapshots(FACADE, REGION)._parse_snapshot(
+        {'SnapshotId': 'snap-1', 'Encrypted': encrypted, 'CreateVolumePermissions': []})
+    return {'ec2': regional(snapshots={'snap-1': item})}
+
+
+def regional_settings(enabled):
+    facade = SimpleNamespace(partition='aws', ec2=SimpleNamespace(
+        get_ebs_encryption=AsyncMock(return_value={'EbsEncryptionByDefault': enabled}),
+        get_ebs_default_encryption_key=AsyncMock(return_value={'KmsKeyId': 'alias/aws/ebs'}),
+        get_instance_metadata_defaults=AsyncMock(return_value=None)))
+    settings = RegionalSettings(facade, REGION)
+    asyncio.run(settings.fetch_all())
+    return {'ec2': regional(regional_settings=dict(settings))}
+
+
+def access_logs(value):
+    return load_balancer(attributes=[{'Key': 'access_logs.s3.enabled', 'Value': value}])
+
+
+def ec2_role(instances):
+    services = role(assume({'Service': 'ec2.amazonaws.com'}))
+    services['iam']['roles']['AROA1']['instances_count'] = instances
+    return services
+
+
+def password_policy(response):
+    """Fetch the policy through the facade; an exception stands for the SDK error."""
+    client = Mock()
+    client.get_account_password_policy = Mock(
+        **({'side_effect': response} if isinstance(response, Exception) else {'return_value': {'PasswordPolicy': response}}))
+    resource = PasswordPolicy(SimpleNamespace(iam=IAMFacade(Mock())))
+    aws_call(resource.fetch_all, client)
+    return {'iam': {'password_policy': dict(resource)}}
+
+
+def rds_instance(**changes):
+    _, item = RDSInstances(FACADE, REGION, 'vpc-1')._parse_instance(dict(
+        {'DBInstanceIdentifier': 'demo', 'Engine': 'mysql', 'BackupRetentionPeriod': 30, 'AutoMinorVersionUpgrade': True,
+         'PubliclyAccessible': False, 'StorageEncrypted': True}, **changes))
+    return {'rds': in_vpc(instances={'demo': item})}
+
+
+def trail_inventory(count, status='complete'):
+    return {'cloudtrail': regional(trails={}, trails_count=count, trails_inventory_status=status)}
+
+
 def advanced(kind, regional_scope=True, **fields):
+    if 'public_policy_review' in fields:
+        fields.update(policy_public=fields['public_policy_review'], policy_status='verified')
+    else:
+        fields.update(Permission='READWRITE', GrantScope='s3://' if fields['broad_write_review'] else 's3://demo/')
     items = {kind: {'demo': fields}}
     return {'s3': {'advanced': {'regions': {REGION: items}} if regional_scope else items}}
 
@@ -217,8 +296,8 @@ def status(service, kind, regional_scope=True, **fields):
     return {service: regional(**items) if regional_scope else items}
 
 
-NOW = datetime.now(timezone.utc)
 SSE = {'KmsMasterKeyId': 'alias/demo'}
+OLD = NOW - timedelta(days=400)
 STORED = {'LoggingEnabled': {'TargetBucket': 'logs', 'TargetPrefix': ''}}
 
 # rule: (vulnerable resources, secure resources, number of the rule's configurations the vulnerable one must flag)
@@ -234,8 +313,9 @@ CASES = {
     'cloudtrail-no-cloudwatch-integration': (trails(), [trails(delivered=NOW - timedelta(hours=1))], 1),
     'cloudwatch-alarm-without-actions': (alarm([]), [alarm(['arn:topic'])], 1),
     'config-recorder-not-configured': (
-        {'config': regional(recorders={}, recorders_count=0)},
-        [{'config': regional(recorders={'r': {}}, recorders_count=1)}], 1),
+        {'config': regional(recorders={}, recorders_count=0, recorders_inventory_status='complete')},
+        [{'config': regional(recorders={'r': {}}, recorders_count=1, recorders_inventory_status=status)}
+         for status in ('complete', 'partial')], 1),
     'ec2-security-group-opens-icmp-to-all': (
         group(protocol='icmp', port=-1, cidr='0.0.0.0/0'),
         [group(protocol='icmp', port=-1), group(cidr='0.0.0.0/0')], 1),
@@ -296,6 +376,46 @@ CASES = {
     'awslambda-p5d-external-privileged-invoke-review': (
         status('awslambda', 'functions', p5d_resource_policy_review='review'),
         [status('awslambda', 'functions', p5d_resource_policy_review='not_applicable')], 1),
+    'cloudtrail-not-configured': (trail_inventory(0), [trail_inventory(1)], 1),
+    'ec2-default-security-group-in-use': (
+        security_group('default', to_self=True, protocol='-1', used=True),
+        [security_group('default', to_self=True, protocol='-1'), security_group(used=True)], 1),
+    'ec2-default-security-group-with-rules': (
+        security_group('default', to_self=True, protocol='-1'), [security_group(to_self=True, protocol='-1')], 1),
+    'ec2-ebs-default-encryption-disabled': (regional_settings(False), [regional_settings(True)], 1),
+    'ec2-ebs-snapshot-not-encrypted': (ebs_snapshot(False), [ebs_snapshot(True)], 1),
+    'ec2-ebs-volume-not-encrypted': (volume(False), [volume(True)], 1),
+    'ec2-security-group-opens-all-ports': (security_group(protocol='-1'), [security_group()], 1),
+    'ec2-security-group-opens-all-ports-to-all': (
+        security_group(protocol='-1', cidr='0.0.0.0/0'), [security_group(protocol='-1'), security_group(cidr='0.0.0.0/0')], 1),
+    'ec2-security-group-opens-all-ports-to-self': (
+        security_group(protocol='-1', to_self=True), [security_group(to_self=True)], 1),
+    'ec2-security-group-opens-known-port-to-all': (
+        security_group(cidr='0.0.0.0/0', ports=(22, 22)), [security_group(ports=(22, 22)), security_group(cidr='0.0.0.0/0')], 1),
+    'ec2-security-group-opens-port-range': (security_group(ports=(10, 900)), [security_group()], 1),
+    'ec2-security-group-opens-port-to-all': (
+        security_group(cidr='0.0.0.0/0', ports=(8080, 8080)), [security_group(ports=(8080, 8080))], 1),
+    'ec2-security-group-whitelists-aws': (security_group(cidr='3.5.140.0/22'), [security_group()], 1),
+    'elbv2-no-access-logs': (access_logs('false'), [access_logs('true')], 1),
+    'iam-ec2-role-without-instances': (ec2_role(0), [ec2_role(2), role(assume({'Service': 'ec2.amazonaws.com'}))], 1),
+    'iam-password-policy-expiration-threshold': (
+        password_policy({'MaxPasswordAge': 365}), [password_policy({'MaxPasswordAge': 90})], 1),
+    'iam-password-policy-minimum-length': (
+        password_policy({'MinimumPasswordLength': 8}), [password_policy({'MinimumPasswordLength': 14})], 1),
+    'iam-password-policy-no-expiration': (
+        password_policy({'ExpirePasswords': False}), [password_policy({'MaxPasswordAge': 90})], 1),
+    'iam-password-policy-reuse-enabled': (password_policy({}), [password_policy({'PasswordReusePrevention': 24})], 1),
+    'iam-root-account-no-mfa': (root_account(mfa_active='false'), [root_account()], 1),
+    'iam-unused-credentials-not-disabled': (
+        root_account(user='demo', mfa_active='false', password_enabled='true', password_last_used=OLD.isoformat()),
+        [root_account(user='demo', mfa_active='false', password_enabled='true', password_last_used=NOW.isoformat())], 1),
+    'iam-user-no-key-rotation': (user(['Active', 'Inactive'], created=OLD), [user(['Active', 'Inactive'])], 2),
+    'iam-user-without-mfa': (user([], password=True), [user([], password=True, mfa=[{'SerialNumber': 'x'}]), user([])], 1),
+    'rds-instance-backup-disabled': (rds_instance(BackupRetentionPeriod=0), [rds_instance()], 1),
+    'rds-instance-no-minor-upgrade': (rds_instance(AutoMinorVersionUpgrade=False), [rds_instance()], 1),
+    'rds-instance-publicly-accessible': (rds_instance(PubliclyAccessible=True), [rds_instance()], 1),
+    'rds-instance-short-backup-retention-period': (rds_instance(BackupRetentionPeriod=7), [rds_instance()], 1),
+    'rds-instance-storage-not-encrypted': (rds_instance(StorageEncrypted=False), [rds_instance()], 1),
 }
 
 

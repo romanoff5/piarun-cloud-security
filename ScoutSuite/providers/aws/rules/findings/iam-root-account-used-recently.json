@@ -50,5 +50,17 @@
             "<root_account>"
         ]
     ],
-    "id_suffix": "password_last_used"
+    "id_suffix": "password_last_used",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "password_last_used": "recorded"
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
 }

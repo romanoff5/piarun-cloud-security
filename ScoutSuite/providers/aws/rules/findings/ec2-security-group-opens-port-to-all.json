@@ -41,5 +41,13 @@
     "key": "ec2-security-group-opens-_ARG_0_-port-to-all",
     "arg_names": [
         "Network transport protocol"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    }
 }

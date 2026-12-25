@@ -5,7 +5,7 @@ import zlib
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import get_and_set_concurrently
 from ScoutSuite.providers.utils import run_concurrently
 
@@ -194,7 +194,7 @@ class EC2Facade(AWSBaseFacade):
                 volume['KeyManager'] = await run_concurrently(
                     lambda: kms_client.describe_key(KeyId=key_id)['KeyMetadata']['KeyManager'])
             except Exception as e:
-                if 'NotFoundException' in e:
+                if 'NotFoundException' in str(e):
                     print_warning(f'Failed to describe KMS key: {e}')
                 else:
                     print_exception(f'Failed to describe KMS key: {e}')
@@ -222,7 +222,8 @@ class EC2Facade(AWSBaseFacade):
                 Attribute='createVolumePermission',
                 SnapshotId=snapshot['SnapshotId'])['CreateVolumePermissions'])
         except Exception as e:
-            if 'NotFound' in e:
+            AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeSnapshotAttribute', region=region)
+            if 'NotFound' in str(e):
                 print_warning(f'Failed to describe EC2 snapshot attributes: {e}')
             else:
                 print_exception(f'Failed to describe EC2 snapshot attributes: {e}')
@@ -249,8 +250,14 @@ class EC2Facade(AWSBaseFacade):
             if region in self.flow_logs_cache:
                 return
 
-            self.flow_logs_cache[region] = \
-                await AWSFacadeUtils.get_all_pages('ec2', region, self.session, 'describe_flow_logs', 'FlowLogs')
+            try:
+                flow_logs = await AWSFacadeUtils.get_all_pages(
+                    'ec2', region, self.session, 'describe_flow_logs', 'FlowLogs')
+            except Exception as e:
+                print_exception(f'Failed to get EC2 flow logs: {e}')
+                AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeFlowLogs', region=region)
+                flow_logs = IncompleteList()
+            self.flow_logs_cache[region] = flow_logs
 
     async def get_subnets(self, region: str, vpc: str):
         ec2_client = AWSFacadeUtils.get_client('ec2', self.session, region)
@@ -269,6 +276,8 @@ class EC2Facade(AWSBaseFacade):
         subnet['flow_logs'] = \
             [flow_log for flow_log in self.flow_logs_cache[region]
              if flow_log['ResourceId'] == subnet['SubnetId'] or flow_log['ResourceId'] == subnet['VpcId']]
+        subnet['flow_logs_inventory_status'] = (
+            'failed' if isinstance(self.flow_logs_cache[region], IncompleteList) else 'complete')
 
     async def get_peering_connections(self, region):
         try:

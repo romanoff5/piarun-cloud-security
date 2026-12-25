@@ -42,5 +42,13 @@
             ""
         ]
     ],
-    "id_suffix": "default_in_use"
+    "id_suffix": "default_in_use",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "name": "string",
+            "is_default_configuration": "boolean"
+        }
+    }
 }

@@ -41,5 +41,20 @@
     "keys": [
         "this"
     ],
-    "id_suffix": "mfa_active"
+    "id_suffix": "mfa_active",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "mfa_active": [
+                "true",
+                "false"
+            ]
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
 }

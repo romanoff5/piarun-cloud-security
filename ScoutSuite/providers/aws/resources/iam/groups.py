@@ -15,5 +15,5 @@ class Groups(AWSResources):
         raw_group['id'] = raw_group.pop('GroupId')
         raw_group['name'] = raw_group.pop('GroupName')
         raw_group['arn'] = raw_group.pop('Arn')
-        raw_group['users'] = raw_group.pop('Users')
+        raw_group['users'] = raw_group.pop('Users', None)
         return raw_group['id'], raw_group

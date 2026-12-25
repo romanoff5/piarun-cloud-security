@@ -32,5 +32,12 @@
             "Disabled"
         ]
     ],
-    "id_suffix": "logging"
+    "id_suffix": "logging",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "logging": "string"
+        }
+    }
 }

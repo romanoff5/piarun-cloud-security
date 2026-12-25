@@ -39,5 +39,14 @@
         "Type of policy",
         "Path to policies"
     ],
-    "id_suffix": "_ARG_1_"
+    "id_suffix": "_ARG_1_",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.users.id",
+        "fields": {
+            "inline_policy_collection_status": [
+                "complete"
+            ]
+        }
+    }
 }

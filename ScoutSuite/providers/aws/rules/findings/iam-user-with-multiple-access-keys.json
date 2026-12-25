@@ -33,5 +33,12 @@
         "iam.users.id.name",
         "iam.users.id.AccessKeys"
     ],
-    "id_suffix": "multiple_api_keys"
+    "id_suffix": "multiple_api_keys",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.users.id",
+        "fields": {
+            "AccessKeys": "list"
+        }
+    }
 }

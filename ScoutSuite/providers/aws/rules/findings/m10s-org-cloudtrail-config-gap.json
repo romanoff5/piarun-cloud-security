@@ -16,5 +16,16 @@
             ""
         ]
     ],
-    "id_suffix": "M10SOrgCloudTrailConfiguration"
+    "id_suffix": "M10SOrgCloudTrailConfiguration",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "organizations.accounts.id",
+        "fields": {
+            "m10s_cloudtrail_coverage.state": [
+                "gap",
+                "configured",
+                "not_applicable"
+            ]
+        }
+    }
 }

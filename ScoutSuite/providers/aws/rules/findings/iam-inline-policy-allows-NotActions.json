@@ -25,5 +25,14 @@
     "key": "iam-inline-_ARG_0_-policy-allows-NotActions",
     "arg_names": [
         "IAM entity type"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam._ARG_0_s.id",
+        "fields": {
+            "inline_policy_collection_status": [
+                "complete"
+            ]
+        }
+    }
 }

@@ -213,6 +213,7 @@ class RDSFacade(AWSBaseFacade):
                     DBSnapshotIdentifier=snapshot['DBSnapshotIdentifier'])['DBSnapshotAttributesResult'])
             snapshot['Attributes'] =\
                 attributes['DBSnapshotAttributes'] if 'DBSnapshotAttributes' in attributes else {}
+            snapshot['attributes_collection_status'] = 'complete'
         except Exception as e:
             if 'DBSnapshotNotFound' in str(e):
                 print_warning(f'Failed to describe RDS snapshot attributes: {e}')
@@ -220,6 +221,7 @@ class RDSFacade(AWSBaseFacade):
                 print_exception(f'Failed to describe RDS snapshot attributes: {e}')
             self._record_incomplete('DescribeSnapshotAttributesIncomplete')
             snapshot['Attributes'] = {}
+            snapshot['attributes_collection_status'] = 'failed'
 
     async def _get_and_set_cluster_snapshot_attributes(self, snapshot: {}, region: str):
         client = AWSFacadeUtils.get_client('rds', self.session, region)
@@ -229,10 +231,12 @@ class RDSFacade(AWSBaseFacade):
                     DBClusterSnapshotIdentifier=snapshot['DBClusterSnapshotIdentifier'])['DBClusterSnapshotAttributesResult'])
             snapshot['Attributes'] =\
                 attributes['DBClusterSnapshotAttributes'] if 'DBClusterSnapshotAttributes' in attributes else {}
+            snapshot['attributes_collection_status'] = 'complete'
         except Exception as e:
             self._record_incomplete('DescribeClusterSnapshotAttributesIncomplete')
             print_exception(f'Failed to describe RDS cluster snapshot attributes: {e}')
             snapshot['Attributes'] = {}
+            snapshot['attributes_collection_status'] = 'failed'
 
     async def get_subnet_groups(self, region: str, vpc: str):
         try:

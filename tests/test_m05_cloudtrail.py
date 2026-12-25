@@ -143,7 +143,10 @@ def test_trail_absence_rationale_does_not_claim_all_api_logs_are_absent():
         'ScoutSuite/providers/aws/rules/findings/cloudtrail-not-configured.json')
     definition = json.loads(path.read_text(encoding='utf-8'))
     assert definition['path'] == 'cloudtrail.regions.id'
-    assert definition['conditions'] == ['and', ['trails_count', 'equal', '0']]
+    # A denied, failed or unknown inventory is not evidence that no trail exists.
+    assert definition['conditions'] == [
+        'and', ['trails_count', 'equal', '0'],
+        ['trails_inventory_status', 'containNoneOf', ['denied', 'failed', 'unknown']]]
     assert 'Event History' in definition['rationale']
     assert 'organization' in definition['rationale'].lower()
     assert 'verify' in definition['remediation'].lower()

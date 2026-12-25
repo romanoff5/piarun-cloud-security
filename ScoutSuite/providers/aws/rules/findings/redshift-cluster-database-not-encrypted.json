@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "Encrypted"
+    "id_suffix": "Encrypted",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "redshift.regions.id.vpcs.id.clusters.id",
+        "fields": {
+            "Encrypted": "boolean"
+        }
+    }
 }

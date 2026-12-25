@@ -4,11 +4,74 @@ Does not rewrite legacy findings or infer compliance from missing resources.
 Every supported policy has a narrow named contract and remains read-only.
 """
 import json
+from bisect import bisect_left
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.core.finding_cards import build_observation_checks, resource_identity
+
+
+OBSERVED_FIELDS_POLICY = 'aws-observed-fields-v1'
+# Text that collectors store in place of a value they could not read.
+UNREAD_VALUES = frozenset(('unknown', 'failed', 'denied', 'partial', 'unavailable', 'n/a'))
+OBSERVED_TYPES = {
+    'boolean': lambda value: isinstance(value, bool) or (
+        isinstance(value, str) and value.lower() in ('true', 'false')),
+    'number': lambda value: type(value) in (int, float) or (isinstance(value, str) and value.isdecimal()),
+    'string': lambda value: isinstance(value, str) and bool(value) and value.lower() not in UNREAD_VALUES,
+    'list': lambda value: isinstance(value, list),
+    'object': lambda value: isinstance(value, dict),
+}
+_MISSING = object()
+
+
+def _field_value(resource, name):
+    for part in name.split('.'):
+        if not isinstance(resource, dict) or part not in resource:
+            return _MISSING
+        resource = resource[part]
+    return resource
+
+
+def _field_matches(resource, name, expected):
+    """Whether one collected field satisfies a type name, 'recorded', 'absent' or a list of values."""
+    value = _field_value(resource, name)
+    if expected == 'absent':
+        return value is _MISSING
+    if value is _MISSING:
+        return False
+    if expected == 'recorded':
+        return True
+    if isinstance(expected, list):
+        return value in expected
+    return OBSERVED_TYPES[expected](value)
+
+
+def _observed_fields_outcomes(rule, items):
+    """Classifier for rules that declare which collected fields their verdict depends on.
+
+    The rule's own conditions decide whether a resource is insecure; this only decides whether
+    the rule had the data to decide. It returns (outcome, number of flagged items).
+    """
+    evidence = rule.evidence
+    if rule.path != evidence['resource'] and not rule.path.startswith(evidence['resource'] + '.'):
+        raise ValueError('Unexpected rule evidence path')
+    items = sorted(items)
+    exact = Counter(items)
+
+    def classify(resource, path):
+        # '/' follows '.' in sort order, so this counts the items below the resource without a full scan.
+        flagged = exact[path] + bisect_left(items, path + '/') - bisect_left(items, path + '.')
+        if not flagged and any(not _field_matches(resource, name, expected)
+                               for name, expected in evidence.get('applies', {}).items()):
+            return 'not_applicable', 1
+        if any(not _field_matches(resource, name, expected) for name, expected in evidence['fields'].items()):
+            return 'unknown', 1
+        return ('insecure', flagged) if flagged else ('secure', 1)
+
+    return classify
 
 
 def _walk_resources(current, parts, prefix=()):
@@ -1613,7 +1676,7 @@ def _p5b_facts(resource, service):
             result[field] = value
     return result
 
-def evaluate_rule_evidence(rule, services):
+def evaluate_rule_evidence(rule, services, items=()):
     """Evaluate optional status metadata without changing flagged item IDs."""
     policy = getattr(rule, 'evidence_policy', None)
     if policy is None:
@@ -1647,6 +1710,9 @@ def evaluate_rule_evidence(rule, services):
 
         def classifier(resource):
             return _classify_scoped_review(resource, field)
+    elif policy == OBSERVED_FIELDS_POLICY:
+        classifier = None
+        outcome_of = _observed_fields_outcomes(rule, items)
     elif policy in CLASSIFIERS:
         classifier = CLASSIFIERS[policy]
     else:
@@ -1655,7 +1721,7 @@ def evaluate_rule_evidence(rule, services):
     counts = {key: 0 for key in ('secure', 'insecure', 'unknown', 'not_applicable')}
     unknown_paths = []
     observations = []
-    parts = rule.path.split('.')
+    parts = (rule.path if classifier else rule.evidence['resource']).split('.')
     # SSL policy is a scalar; classification needs the parent listener
     # Protocol to distinguish HTTP/not-applicable from HTTPS/unknown.
     if policy in ('alb-listener-tls-v1', 'ec2-imds-v2-v1',
@@ -1670,8 +1736,8 @@ def evaluate_rule_evidence(rule, services):
             raise ValueError('Unexpected rule evidence path')
         parts = parts[:-1]
     for path, resource in _walk_resources(services, parts):
-        status = classifier(resource)
-        counts[status] += 1
+        status, number = (classifier(resource), 1) if classifier else outcome_of(resource, path)
+        counts[status] += number
         context = get_current_run_context()
         if context is not None and context.provider == 'aws':
             # Region comes from the *evaluated* resource path. This is more

@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "AllowVersionUpgrade"
+    "id_suffix": "AllowVersionUpgrade",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "redshift.regions.id.vpcs.id.clusters.id",
+        "fields": {
+            "AllowVersionUpgrade": "boolean"
+        }
+    }
 }

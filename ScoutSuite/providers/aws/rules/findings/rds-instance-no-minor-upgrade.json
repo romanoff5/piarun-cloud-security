@@ -20,5 +20,12 @@
             "sqlserver-se"
         ]
     ],
-    "id_suffix": "AutoMinorVersionUpgrade"
+    "id_suffix": "AutoMinorVersionUpgrade",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "AutoMinorVersionUpgrade": "boolean"
+        }
+    }
 }

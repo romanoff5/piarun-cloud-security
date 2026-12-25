@@ -37,5 +37,15 @@
             ""
         ]
     ],
-    "class_suffix": "IsLogging"
+    "class_suffix": "IsLogging",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IsLogging": "boolean"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    }
 }

@@ -11,5 +11,13 @@
             "inSubnets",
             "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    }
 }

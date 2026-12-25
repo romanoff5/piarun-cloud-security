@@ -82,7 +82,8 @@ class ProcessingEngine:
                         rule.references if hasattr(rule, 'references') else None
                     if self.ruleset.rule_type == 'findings':
                         finding = cloud_provider.services[service][self.ruleset.rule_type][rule.key]
-                        evidence = evaluate_rule_evidence(rule, cloud_provider.services)
+                        evidence = evaluate_rule_evidence(
+                            rule, cloud_provider.services, finding['items'])
                         if evidence is not None:
                             finding['evaluation_summary'] = evidence
                             if evidence['assessment_status'] == 'incomplete':

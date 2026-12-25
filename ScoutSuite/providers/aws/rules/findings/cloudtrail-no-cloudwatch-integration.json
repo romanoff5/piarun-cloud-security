@@ -46,5 +46,16 @@
             ]
         ]
     ],
-    "id_suffix": "TrailCloudwatchNoIntegration"
+    "id_suffix": "TrailCloudwatchNoIntegration",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IsLogging": "boolean",
+            "LatestCloudWatchLogsDeliveryTime": "recorded"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    }
 }

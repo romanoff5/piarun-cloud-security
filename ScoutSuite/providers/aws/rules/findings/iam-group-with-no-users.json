@@ -13,5 +13,12 @@
             "empty",
             ""
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.groups.id",
+        "fields": {
+            "users": "list"
+        }
+    }
 }

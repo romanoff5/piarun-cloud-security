@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "mfa_delete"
+    "id_suffix": "mfa_delete",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "version_mfa_delete_enabled": "boolean"
+        }
+    }
 }

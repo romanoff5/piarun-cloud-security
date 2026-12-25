@@ -8,8 +8,12 @@ class PasswordPolicy(AWSResources):
         self.update(password_policy)
 
     def _parse_password_policy(self, raw_password_policy):
+        if raw_password_policy is not None and raw_password_policy.get('collection_status') == 'failed':
+            # A denied read is not an account without a policy: report no settings at all.
+            return raw_password_policy
         if raw_password_policy is None:
             return {
+                    'collection_status': 'absent',
                     'MinimumPasswordLength': '1',
                     'RequireUppercaseCharacters': False,
                     'RequireLowercaseCharacters': False, 
@@ -27,5 +31,6 @@ class PasswordPolicy(AWSResources):
         # There is a bug in the API: ExpirePasswords always returns false
         if 'MaxPasswordAge' in raw_password_policy:
             raw_password_policy['ExpirePasswords'] = True
+        raw_password_policy['collection_status'] = 'success'
 
         return raw_password_policy

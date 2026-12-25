@@ -37,4 +37,7 @@ class Snapshots(AWSResources):
 
     @staticmethod
     def _is_public(snapshot):
-        return any([permission.get('Group') == 'all' for permission in snapshot['CreateVolumePermissions']])
+        permissions = snapshot.get('CreateVolumePermissions')
+        if permissions is None:
+            return None  # The attribute could not be read; neither public nor private.
+        return any(permission.get('Group') == 'all' for permission in permissions)

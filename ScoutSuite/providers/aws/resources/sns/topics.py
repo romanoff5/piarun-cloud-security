@@ -37,7 +37,8 @@ class Topics(AWSCompositeResources):
         raw_topic['arn'] = raw_topic.pop('TopicArn')
         raw_topic['name'] = raw_topic['arn'].split(':')[-1]
 
-        attributes = raw_topic.pop('attributes')
+        # Absent when the attributes could not be read; Policy then stays None, which is not an empty policy.
+        attributes = raw_topic.pop('attributes', {})
         for k in ['Owner', 'DisplayName']:
             raw_topic[k] = attributes[k] if k in attributes else None
         for k in ['Policy', 'DeliveryPolicy', 'EffectiveDeliveryPolicy']:

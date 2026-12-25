@@ -17,5 +17,12 @@
             ]
         ]
     ],
-    "class_suffix": "config_policy"
+    "class_suffix": "config_policy",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudfront.distributions.id",
+        "fields": {
+            "origin_protocol_policies": "list"
+        }
+    }
 }

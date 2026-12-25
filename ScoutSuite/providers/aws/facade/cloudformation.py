@@ -25,6 +25,7 @@ class CloudFormation(AWSBaseFacade):
 
     async def _get_and_set_description(self, stack: {}, region: str):
         client = AWSFacadeUtils.get_client('cloudformation', self.session, region)
+        stack['description_collection_status'] = 'failed'
         try:
             stack_description = await run_concurrently(
                 lambda: client.describe_stacks(StackName=stack['StackName'])['Stacks'][0])
@@ -32,9 +33,11 @@ class CloudFormation(AWSBaseFacade):
             if 'does not exist' in str(e):
                 print_warning(f'Failed to describe CloudFormation stack: {e}')
             else:
+                AWSFacadeUtils.record_listing_failure('cloudformation', e, 'DescribeStacks', region=region)
                 print_exception(f'Failed to describe CloudFormation stack: {e}')
         else:
             stack.update(stack_description)
+            stack['description_collection_status'] = 'complete'
 
     async def _get_and_set_template(self, stack: {}, region: str):
         client = AWSFacadeUtils.get_client('cloudformation', self.session, region)

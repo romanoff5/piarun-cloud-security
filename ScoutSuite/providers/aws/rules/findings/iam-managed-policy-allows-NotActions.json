@@ -25,5 +25,12 @@
             "withKey",
             "NotAction"
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.policies.id",
+        "fields": {
+            "PolicyDocument": "object"
+        }
+    }
 }

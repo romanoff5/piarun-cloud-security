@@ -19,5 +19,15 @@
             "IncludeGlobalServiceEvents"
         ]
     ],
-    "id_suffix": "IncludeGlobalServiceEvents"
+    "id_suffix": "IncludeGlobalServiceEvents",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IncludeGlobalServiceEvents": "boolean"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    }
 }

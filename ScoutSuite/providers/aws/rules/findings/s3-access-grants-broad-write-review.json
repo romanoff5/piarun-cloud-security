@@ -15,5 +15,13 @@
             ""
         ]
     ],
-    "id_suffix": "broad_write_review"
+    "id_suffix": "broad_write_review",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.advanced.regions.id.access_grants.id",
+        "fields": {
+            "Permission": "string",
+            "GrantScope": "string"
+        }
+    }
 }

@@ -14,5 +14,17 @@
             "DISABLED"
         ]
     ],
-    "id_suffix": "CertificateTransparencyLoggingPreference"
+    "id_suffix": "CertificateTransparencyLoggingPreference",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "acm.regions.id.certificates.id",
+        "fields": {
+            "Options.CertificateTransparencyLoggingPreference": "string"
+        },
+        "applies": {
+            "Type": [
+                "AMAZON_ISSUED"
+            ]
+        }
+    }
 }

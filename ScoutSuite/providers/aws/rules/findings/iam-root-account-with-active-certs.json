@@ -27,5 +27,24 @@
                 ""
             ]
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "cert_1_active": [
+                "true",
+                "false"
+            ],
+            "cert_2_active": [
+                "true",
+                "false"
+            ]
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
 }

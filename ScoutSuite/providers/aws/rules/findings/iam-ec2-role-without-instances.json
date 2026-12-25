@@ -29,5 +29,15 @@
         "iam.roles.id.name",
         "this"
     ],
-    "id_suffix": "instances"
+    "id_suffix": "instances",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "assume_role_policy.PolicyDocument": "object"
+        },
+        "applies": {
+            "instances_count": "number"
+        }
+    }
 }

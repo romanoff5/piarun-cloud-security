@@ -54,6 +54,9 @@ class CredentialReports(AWSResources):
         try:
             if username == '<root_account>':
                 devices = await self.facade.iam.get_virtual_mfa_devices()
+                if devices is None:
+                    # Without the inventory a virtual device cannot be ruled out.
+                    return None
                 for device in devices:
                     # If no EnableDate the device has been disabled
                     if device.get('EnableDate') and device['User']['Arn'][-5:] == ':root':
@@ -61,6 +64,8 @@ class CredentialReports(AWSResources):
                 return True
             else:
                 devices = await self.facade.iam.get_user_mfa_devices(username)
+                if devices is None:
+                    return None
                 if devices:
                     for device in devices:
                         if device['SerialNumber'][0:4] == 'arn:':

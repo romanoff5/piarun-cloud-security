@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "PubliclyAccessible"
+    "id_suffix": "PubliclyAccessible",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "PubliclyAccessible": "boolean"
+        }
+    }
 }

@@ -21,5 +21,12 @@
         "Direction of traffic (ingress or egress)",
         "Corresponding target (source or destination)"
     ],
-    "id_suffix": "_ARG_0_._GET_VALUE_AT_(vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic)"
+    "id_suffix": "_ARG_0_._GET_VALUE_AT_(vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic)",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.network_acls.id",
+        "fields": {
+            "allow_all__ARG_0__traffic": "number"
+        }
+    }
 }

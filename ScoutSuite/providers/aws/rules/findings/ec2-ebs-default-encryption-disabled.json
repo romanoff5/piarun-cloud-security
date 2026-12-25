@@ -15,5 +15,12 @@
             ""
         ]
     ],
-    "id_suffix": "NoDefaultEBSEncryption"
+    "id_suffix": "NoDefaultEBSEncryption",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.regional_settings.id",
+        "fields": {
+            "ebs_encryption_default": "boolean"
+        }
+    }
 }

@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "transfer_lock"
+    "id_suffix": "transfer_lock",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "route53.regions.id.domains.id",
+        "fields": {
+            "transfer_lock": "boolean"
+        }
+    }
 }

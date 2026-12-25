@@ -20,5 +20,13 @@
             ""
         ]
     ],
-    "id_suffix": "server-side-encryption-disabled"
+    "id_suffix": "server-side-encryption-disabled",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sqs.regions.id.queues.id",
+        "fields": {
+            "kms_master_key_id": "recorded",
+            "sqs_managed_sse_enabled": "boolean"
+        }
+    }
 }

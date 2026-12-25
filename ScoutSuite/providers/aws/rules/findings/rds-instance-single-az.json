@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "MultiAZ"
+    "id_suffix": "MultiAZ",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "MultiAZ": "boolean"
+        }
+    }
 }

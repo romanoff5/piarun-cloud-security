@@ -45,5 +45,12 @@
     "arg_names": [
         "Key status",
         "Rotation period"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.users.id",
+        "fields": {
+            "AccessKeys": "list"
+        }
+    }
 }

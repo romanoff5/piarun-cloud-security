@@ -38,5 +38,15 @@
             ""
         ]
     ],
-    "id_suffix": "LogFileValidationDisabled"
+    "id_suffix": "LogFileValidationDisabled",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "LogFileValidationEnabled": "boolean"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    }
 }

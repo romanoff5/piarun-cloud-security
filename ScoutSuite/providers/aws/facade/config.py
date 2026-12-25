@@ -23,10 +23,13 @@ class ConfigFacade(AWSBaseFacade):
             return []
 
     async def get_recorders(self, region: str):
+        statuses = self.__dict__.setdefault('recorder_inventory_status', {})
+        statuses[region] = 'failed'
         client = AWSFacadeUtils.get_client('config', self.session, region)
         if client is None:
             self._issue('RecorderClient')
             return []
+        complete = True
         try:
             summaries = await collect_token_pages(
                 client.list_configuration_recorders,
@@ -36,6 +39,7 @@ class ConfigFacade(AWSBaseFacade):
             )
         except PaginationError as error:
             summaries = error.items
+            complete = False
             if not summaries:
                 # Preserve older customer-managed scans, but flag
                 # service-linked coverage as unverified.
@@ -47,6 +51,8 @@ class ConfigFacade(AWSBaseFacade):
                     print_exception('Unable to describe Config recorders')
                     return []
                 self._issue('RecorderInventoryPartial')
+                if recorders:
+                    statuses[region] = 'partial'
                 return await self._attach_statuses(client, recorders)
 
         recorders = []
@@ -54,6 +60,7 @@ class ConfigFacade(AWSBaseFacade):
             arn = summary.get('arn') if isinstance(summary, dict) else None
             if not arn:
                 self._issue('RecorderSummaryMalformed')
+                complete = False
                 continue
             try:
                 result = await run_concurrently(
@@ -61,7 +68,12 @@ class ConfigFacade(AWSBaseFacade):
                 recorders.extend(result.get('ConfigurationRecorders', []))
             except Exception:
                 self._issue('RecorderDescribe')
+                complete = False
                 print_exception('Unable to describe Config recorder')
+        if complete:
+            statuses[region] = 'complete'
+        elif recorders:
+            statuses[region] = 'partial'
         return await self._attach_statuses(client, recorders)
 
     async def _attach_statuses(self, client, recorders):

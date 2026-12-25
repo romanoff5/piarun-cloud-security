@@ -16,5 +16,13 @@
             ""
         ]
     ],
-    "id_suffix": "unused"
+    "id_suffix": "unused",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.network_acls.id",
+        "fields": {
+            "IsDefault": "boolean",
+            "Associations": "list"
+        }
+    }
 }

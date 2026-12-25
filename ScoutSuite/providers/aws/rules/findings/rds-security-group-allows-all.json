@@ -14,5 +14,12 @@
                 "::/0"
             ]
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.security_groups.id",
+        "fields": {
+            "IPRanges": "list"
+        }
+    }
 }

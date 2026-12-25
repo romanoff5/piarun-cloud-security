@@ -19,5 +19,17 @@
             ""
         ]
     ],
-    "id_suffix": "enable_user_activity_logging"
+    "id_suffix": "enable_user_activity_logging",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "redshift.regions.id.parameter_groups.id",
+        "fields": {
+            "parameters.enable_user_activity_logging.value": "string"
+        },
+        "applies": {
+            "is_default": [
+                false
+            ]
+        }
+    }
 }

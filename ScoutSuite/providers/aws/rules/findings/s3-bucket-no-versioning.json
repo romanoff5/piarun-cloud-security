@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "versioning"
+    "id_suffix": "versioning",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "versioning_status_enabled": "boolean"
+        }
+    }
 }

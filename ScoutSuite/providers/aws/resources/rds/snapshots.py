@@ -31,6 +31,7 @@ class Snapshots(AWSResources):
             'name': snapshot_id,
             'vpc_id': raw_snapshot.get('VpcId', 'EC2-Classic'),
             'attributes': raw_snapshot.get('Attributes') or {},
+            'attributes_collection_status': raw_snapshot.get('attributes_collection_status', 'unknown'),
             'is_cluster': is_cluster
         }
 

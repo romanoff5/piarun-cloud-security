@@ -5,7 +5,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id, run_concurrently, get_and_set_concurrently
 
@@ -80,7 +80,7 @@ class IAMFacade(AWSBaseFacade):
 
             return credential_reports
         except Exception as e:
-            if 'ReportNotPresent' in e:
+            if 'ReportNotPresent' in str(e):
                 print_warning(f'Failed to download credential report: {e}')
             else:
                 print_exception(f'Failed to download credential report: {e}')
@@ -304,6 +304,7 @@ class IAMFacade(AWSBaseFacade):
 
     async def _get_and_set_user_login_profile(self, user: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
+        user['login_profile_collection_status'] = 'complete'
         try:
             user['LoginProfile'] = await run_concurrently(
                 lambda: client.get_login_profile(UserName=user['UserName'])['LoginProfile'])
@@ -312,8 +313,12 @@ class IAMFacade(AWSBaseFacade):
                 #  If the user has not been assigned a password, the operation returns a 404 (NoSuchEntity ) error.
                 pass
             else:
+                user['login_profile_collection_status'] = 'failed'
+                AWSFacadeUtils.record_listing_failure('iam', e, 'GetLoginProfile')
                 print_exception(f'Failed to get login profile: {e}')
         except Exception as e:
+            user['login_profile_collection_status'] = 'failed'
+            AWSFacadeUtils.record_listing_failure('iam', e, 'GetLoginProfile')
             print_exception(f'Failed to get login profile: {e}')
 
     async def _get_and_set_user_groups(self, user: {}):
@@ -424,13 +429,16 @@ class IAMFacade(AWSBaseFacade):
                 'name', profile['InstanceProfileName'])
 
     async def get_password_policy(self):
+        """The policy, None when the account has none, or an unreadable marker when the call failed."""
         client = AWSFacadeUtils.get_client('iam', self.session)
         try:
             return (await run_concurrently(client.get_account_password_policy))['PasswordPolicy']
-        except ClientError as e:
-            if e.response['Error']['Code'] != 'NoSuchEntity':
-                print_exception(f'Failed to get account password policy: {e}')
-            return None
+        except Exception as e:
+            if isinstance(e, ClientError) and e.response['Error']['Code'] == 'NoSuchEntity':
+                return None
+            AWSFacadeUtils.record_listing_failure('iam', e, 'GetAccountPasswordPolicy')
+            print_exception(f'Failed to get account password policy: {e}')
+            return {'collection_status': 'failed'}
 
     async def _get_and_set_user_access_keys(self, user: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
@@ -438,6 +446,7 @@ class IAMFacade(AWSBaseFacade):
             user['AccessKeys'] = await run_concurrently(
                 lambda: client.list_access_keys(UserName=user['UserName'])['AccessKeyMetadata'])
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'ListAccessKeys')
             print_exception(f'Failed to list access keys: {e}')
 
     async def _get_and_set_user_mfa_devices(self, user: {}):
@@ -449,16 +458,19 @@ class IAMFacade(AWSBaseFacade):
             return await run_concurrently(
                 lambda: client.list_mfa_devices(UserName=username)['MFADevices'])
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'ListMFADevices')
             print_exception(f'Failed to list MFA devices for user: {e}')
 
     async def get_virtual_mfa_devices(self):
-        client = AWSFacadeUtils.get_client('iam', self.session)
+        """Every virtual MFA device, or None when the inventory could not be read completely."""
         try:
-            return await run_concurrently(
-                lambda: client.list_virtual_mfa_devices().get('VirtualMFADevices', []))
+            devices = await AWSFacadeUtils.get_all_pages(
+                'iam', None, self.session, 'list_virtual_mfa_devices', 'VirtualMFADevices')
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'ListVirtualMFADevices')
             print_exception(f'Failed to list virtual MFA devices: {e}')
-            return []
+            return None
+        return None if isinstance(devices, IncompleteList) else devices
 
     async def _get_and_set_group_users(self, group: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
@@ -466,6 +478,7 @@ class IAMFacade(AWSBaseFacade):
             users = await run_concurrently(lambda: client.get_group(GroupName=group['GroupName'])['Users'])
             group['Users'] = [user['UserId'] for user in users]
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'GetGroup')
             print_exception('Failed to get IAM group {}: {}'.format(group['GroupName'], e))
 
     async def _get_and_set_inline_policies(self, resource, iam_resource_type):

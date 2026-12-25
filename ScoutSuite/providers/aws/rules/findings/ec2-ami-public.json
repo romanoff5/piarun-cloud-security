@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "image_is_public"
+    "id_suffix": "image_is_public",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.images.id",
+        "fields": {
+            "Public": "boolean"
+        }
+    }
 }

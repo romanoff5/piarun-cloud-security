@@ -16,5 +16,13 @@
             "equal",
             "_GET_VALUE_AT_(ec2.regions.id.vpcs.id.security_groups.id)"
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    }
 }

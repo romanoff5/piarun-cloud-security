@@ -12,8 +12,27 @@
             "trails_count",
             "equal",
             "0"
+        ],
+        [
+            "trails_inventory_status",
+            "containNoneOf",
+            [
+                "denied",
+                "failed",
+                "unknown"
+            ]
         ]
     ],
     "id_suffix": "NotConfigured",
-    "remediation": "Verify organization-wide multi-Region trails, CloudTrail Lake event data stores, enabled Regions and IAM collection permissions. Where centralized and durable management/data-event delivery is required and absent, implement or restore the appropriate organization trail and verify actual event delivery, encryption and retention."
+    "remediation": "Verify organization-wide multi-Region trails, CloudTrail Lake event data stores, enabled Regions and IAM collection permissions. Where centralized and durable management/data-event delivery is required and absent, implement or restore the appropriate organization trail and verify actual event delivery, encryption and retention.",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id",
+        "fields": {
+            "trails_count": "number",
+            "trails_inventory_status": [
+                "complete"
+            ]
+        }
+    }
 }

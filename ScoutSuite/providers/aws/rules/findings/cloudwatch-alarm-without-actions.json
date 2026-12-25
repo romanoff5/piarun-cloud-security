@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "NoActions"
+    "id_suffix": "NoActions",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.regions.id.alarms.id",
+        "fields": {
+            "AlarmActions": "list"
+        }
+    }
 }

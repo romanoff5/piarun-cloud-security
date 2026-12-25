@@ -12,6 +12,10 @@ DENIED_CODES = ('AccessDenied', 'AccessDeniedException', 'UnauthorizedOperation'
 UNSUPPORTED_CODES = ('UnsupportedOperation', 'UnknownOperationException', 'InvalidAction')
 
 
+class IncompleteList(list):
+    """The listing failed: these items, usually none, are not a complete inventory."""
+
+
 class AWSFacadeUtils:
     # No process-global client cache: credentials are isolated by RunContext.
 
@@ -70,7 +74,7 @@ class AWSFacadeUtils:
         """
 
         # Creation failures must not be confused with an empty successful page.
-        empty = {key: [] for key in entities}
+        empty = {key: IncompleteList() for key in entities}
         context = get_current_run_context()
         client = AWSFacadeUtils.get_client(service, session, region)
         if client is None:

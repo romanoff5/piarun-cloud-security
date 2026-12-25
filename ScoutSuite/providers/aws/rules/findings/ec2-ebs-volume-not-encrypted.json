@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "encrypted"
+    "id_suffix": "encrypted",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.volumes.id",
+        "fields": {
+            "Encrypted": "boolean"
+        }
+    }
 }

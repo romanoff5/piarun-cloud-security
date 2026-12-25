@@ -13,5 +13,12 @@
             "false",
             ""
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "elb.regions.id.vpcs.id.elbs.id",
+        "fields": {
+            "attributes.AccessLog.Enabled": "boolean"
+        }
+    }
 }

@@ -29,5 +29,14 @@
         "Description",
         "Level"
     ],
-    "id_suffix": "_ARG_1_"
+    "id_suffix": "_ARG_1_",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "acl_collection_status": [
+                "success"
+            ]
+        }
+    }
 }

@@ -14,5 +14,12 @@
             ""
         ]
     ],
-    "id_suffix": "auto_renew"
+    "id_suffix": "auto_renew",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "route53.regions.id.domains.id",
+        "fields": {
+            "auto_renew": "boolean"
+        }
+    }
 }

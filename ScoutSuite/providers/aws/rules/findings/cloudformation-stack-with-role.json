@@ -18,5 +18,14 @@
             "notEmpty",
             ""
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudformation.regions.id.stacks.id",
+        "fields": {
+            "description_collection_status": [
+                "complete"
+            ]
+        }
+    }
 }

@@ -62,5 +62,15 @@
     "arg_names": [
         "Action shortname",
         "Service:Action"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "policy_collection_status": [
+                "success",
+                "absent"
+            ]
+        }
+    }
 }

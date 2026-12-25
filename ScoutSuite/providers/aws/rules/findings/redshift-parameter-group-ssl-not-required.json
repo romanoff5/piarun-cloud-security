@@ -19,5 +19,17 @@
             ""
         ]
     ],
-    "id_suffix": "require_ssl"
+    "id_suffix": "require_ssl",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "redshift.regions.id.parameter_groups.id",
+        "fields": {
+            "parameters.require_ssl.value": "string"
+        },
+        "applies": {
+            "is_default": [
+                false
+            ]
+        }
+    }
 }

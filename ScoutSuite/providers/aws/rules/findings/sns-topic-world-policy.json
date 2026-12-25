@@ -43,5 +43,12 @@
     "key": "sns-topic-world-_ARG_0_-policy",
     "arg_names": [
         "SNS action"
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sns.regions.id.topics.id",
+        "fields": {
+            "Policy": "object"
+        }
+    }
 }

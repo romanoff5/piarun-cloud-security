@@ -17,7 +17,7 @@ import pytest
 from ScoutSuite import ERRORS_LIST
 from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.ruleset import Ruleset
-from ScoutSuite.core.run_context import RunContext
+from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -87,13 +87,17 @@ def in_vpc(**resources):
 
 def aws_call(function, client, *args):
     with patch.object(AWSFacadeUtils, 'get_client', return_value=client):
-        return asyncio.run(function(*args))
+        context = get_current_run_context()
+        # SDK calls made inside a run context must use that context's loop.
+        run = asyncio.run if context is None else context.loop.run_until_complete
+        return run(function(*args))
 
 
 # --- Resources, built by the collectors from synthetic SDK responses ---
 
 def stack(role):
-    raw = {'StackId': 'stack/1', 'StackName': 'demo', 'DriftInformation': {'StackDriftStatus': 'IN_SYNC'}, 'template': None}
+    raw = {'StackId': 'stack/1', 'StackName': 'demo', 'DriftInformation': {'StackDriftStatus': 'IN_SYNC'}, 'template': None,
+           'description_collection_status': 'complete'}
     if role:
         raw['RoleARN'] = 'arn:aws:iam::%s:role/deploy' % ACCOUNT
     name, item = Stacks(FACADE, REGION)._parse_stack(raw)
@@ -184,7 +188,8 @@ def managed(statement, arn='arn:aws:iam::%s:policy/demo' % ACCOUNT):
 def inline(statement):
     """The same inline policy on a group, a role and a user, matching the rule's three entity types."""
     document = {'PolicyDocument': IAMFacade(Mock())._normalize_statements({'Statement': [statement]}), 'name': 'demo'}
-    return {'iam': {kind: {'ID1': {'name': 'demo', 'inline_policies': {'p1': copy.deepcopy(document)}}}
+    return {'iam': {kind: {'ID1': {'name': 'demo', 'inline_policy_collection_status': 'complete',
+                                   'inline_policies': {'p1': copy.deepcopy(document)}}}
                     for kind in ('groups', 'roles', 'users')}}
 
 
@@ -218,7 +223,8 @@ def rds_instance(multi_az):
 def rds_snapshot(cluster, accounts):
     kind = 'DBClusterSnapshot' if cluster else 'DBSnapshot'
     _, item = RDSSnapshots(FACADE, REGION, 'vpc-1')._parse_snapshot(
-        {kind + 'Identifier': 'demo', 'Attributes': [{'AttributeName': 'restore', 'AttributeValues': accounts}]})
+        {kind + 'Identifier': 'demo', 'attributes_collection_status': 'complete',
+         'Attributes': [{'AttributeName': 'restore', 'AttributeValues': accounts}]})
     return {'rds': in_vpc(snapshots={'demo': item})}
 
 
@@ -450,11 +456,11 @@ def test_unused_ec2_role_rule_reads_the_collected_trust_policy(tmp_path):
         assert len(flagged(evaluate('iam-ec2-role-without-instances', services, tmp_path))) == expected
 
 
-def test_every_enabled_danger_rule_is_named_in_a_test():
-    """A new danger-level rule needs a behavioural test before it can ship enabled."""
+def test_every_enabled_rule_is_named_in_a_test():
+    """A new rule needs a behavioural test before it can ship enabled."""
     sources = ''.join(path.read_text(encoding='utf-8') for path in sorted((ROOT / 'tests').glob('test_*.py')))
     manifest = json.loads((ROOT / 'tests/data/rule-fixtures.json').read_text(encoding='utf-8'))
     sources += json.dumps(manifest['cases'])
     untested = [name for name, entries in DEFAULT.items()
-                if any(entry['enabled'] and entry['level'] == 'danger' for entry in entries) and name[:-5] not in sources]
+                if any(entry['enabled'] for entry in entries) and name[:-5] not in sources]
     assert untested == []

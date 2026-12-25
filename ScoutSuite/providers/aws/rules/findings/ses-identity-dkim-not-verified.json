@@ -18,5 +18,13 @@
             "notEqual",
             "Success"
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ses.regions.id.identities.id",
+        "fields": {
+            "DkimEnabled": "boolean",
+            "DkimVerificationStatus": "string"
+        }
+    }
 }

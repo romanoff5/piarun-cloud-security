@@ -43,5 +43,18 @@
                 ]
             ]
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "elbv2.regions.id.vpcs.id.lbs.id",
+        "fields": {
+            "attributes": "list"
+        },
+        "applies": {
+            "Type": [
+                "application",
+                "network"
+            ]
+        }
+    }
 }

@@ -19,5 +19,14 @@
             "containAtLeastOneOf",
             "all"
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.snapshots.id",
+        "fields": {
+            "attributes_collection_status": [
+                "complete"
+            ]
+        }
+    }
 }

@@ -25,17 +25,34 @@
     "dashboard_name": "Subnets",
     "path": "vpc.regions.id.vpcs.id.subnets.id",
     "conditions": [
-        "or",
+        "and",
         [
-            "this",
-            "withoutKey",
-            "flow_logs"
+            "flow_logs_inventory_status",
+            "notEqual",
+            "failed"
         ],
         [
-            "flow_logs",
-            "empty",
-            ""
+            "or",
+            [
+                "this",
+                "withoutKey",
+                "flow_logs"
+            ],
+            [
+                "flow_logs",
+                "empty",
+                ""
+            ]
         ]
     ],
-    "id_suffix": "no_flowlog"
+    "id_suffix": "no_flowlog",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.subnets.id",
+        "fields": {
+            "flow_logs_inventory_status": [
+                "complete"
+            ]
+        }
+    }
 }

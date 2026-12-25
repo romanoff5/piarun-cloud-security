@@ -37,5 +37,12 @@
                 "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id"
             ]
         ]
-    ]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "assume_role_policy.PolicyDocument": "object"
+        }
+    }
 }
