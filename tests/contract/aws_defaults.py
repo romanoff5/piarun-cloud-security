@@ -2,10 +2,15 @@
 
 Sources: the API references of the services, https://docs.aws.amazon.com/index.html, one page for each operation.
 """
+from botocore.session import Session
+
 from tests.contract.aws_errors import error
 
 
 EC2 = {
+    'ec2:DescribeRegions': {'Regions': [  # The account uses one Region, which keeps a scan of all Regions short.
+        {'RegionName': name, 'OptInStatus': 'not-opted-in'} for name in Session().get_available_regions('ec2')
+        if name != 'eu-west-1']},
     'ec2:GetEbsEncryptionByDefault': {'EbsEncryptionByDefault': False},
     'ec2:GetEbsDefaultKmsKeyId': {'KmsKeyId': 'alias/aws/ebs'},
     'ec2:GetInstanceMetadataDefaults': {'AccountLevel': {}},
@@ -35,6 +40,7 @@ IAM = {
     'iam:GetAccountPasswordPolicy': error('NoSuchEntity', 404),
     'iam:GenerateCredentialReport': {'State': 'COMPLETE'},
     'iam:GetLoginProfile': error('NoSuchEntity', 404),
+    'accessanalyzer:ValidatePolicy': {'findings': []},
     'account:GetAlternateContact': error('ResourceNotFoundException', 404),
 }
 DEFAULTS = {**EC2, **S3, **IAM}

@@ -4,7 +4,7 @@ import collections
 from tests.contract.canonical import findings_of, label, status_of, step
 
 
-Verdict = collections.namedtuple('Verdict', 'status level flagged unknown')
+Verdict = collections.namedtuple('Verdict', 'status level flagged unknown evidence')
 
 
 def names_on(services, path):
@@ -20,12 +20,16 @@ def names_on(services, path):
 
 
 def verdict(results, rule_key):
-    """The verdict of one rule: its status, and one set of names for each flagged and each unknown item."""
+    """The verdict of one rule: its status, and one set of names for each flagged and each unknown item.
+
+    `evidence` is the rule's own status. The status can be "incomplete" only because another rule of the service lacks data.
+    """
     service, finding = next((service, finding) for service, key, finding in findings_of(results) if key == rule_key)
-    observations = (finding.get('evaluation_summary') or {}).get('observations') or []
+    summary = finding.get('evaluation_summary') or {}
+    observations = summary.get('observations') or []
     unknown = [row['resource_path'] for row in observations if row['outcome'] == 'unknown']
     named = [[names_on(results['services'], path) for path in paths] for paths in (finding.get('items') or [], unknown)]
-    return Verdict(status_of(finding), finding.get('level'), *named)
+    return Verdict(status_of(finding), finding.get('level'), *named, summary.get('assessment_status'))
 
 
 def chosen(items, expected):

@@ -4,6 +4,7 @@ It knows AWS and nothing about the scanner. An operation answers with a mapping,
 request parameters. Without an answer, a setting has its default and a listing is empty, as in a new account.
 """
 import collections
+import copy
 import datetime
 
 from botocore.exceptions import ParamValidationError
@@ -21,8 +22,11 @@ def days_ago(days):
     return NOW - datetime.timedelta(days=days)
 
 
+LAST_PAGE = ('Truncated', 'IsTruncated')
+
+
 def empty_answer(shape):
-    """The answer of an account without resources: empty lists, and zero, false or a plain word where a value is required."""
+    """The answer of an account without resources: empty lists, and a zero, false or plain word where required."""
     def value(member, required):
         if member.type_name == 'list':
             return []
@@ -33,7 +37,8 @@ def empty_answer(shape):
         plain = {'string': 'none', 'boolean': False, 'timestamp': NOW, 'blob': b''}
         return plain.get(member.type_name, 0) if required else None
 
-    members = {name: value(member, name in shape.required_members) for name, member in shape.members.items()}
+    needed = {*shape.required_members, *LAST_PAGE}
+    members = {name: value(member, name in needed) for name, member in shape.members.items()}
     return {name: item for name, item in members.items() if item is not None}
 
 
@@ -67,4 +72,4 @@ class SyntheticAccount:
                 self.mistakes.append('No answer for ' + name)
             result = empty_answer(shapes.output_shape) if shapes.output_shape else {}
         self._check(result, shapes.output_shape, 'Answer ' + name)
-        return result
+        return copy.deepcopy(result)

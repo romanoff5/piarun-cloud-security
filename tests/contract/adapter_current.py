@@ -6,14 +6,13 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-import botocore.client
-
 import ScoutSuite
 from ScoutSuite.__main__ import run_async
 from ScoutSuite.core import utils as engine_utils
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract.aws_account import REGION
+from tests.contract.aws_transport import connected
 
 
 NAME = 'synthetic'
@@ -45,10 +44,7 @@ def _run(provider, folder, **options):
 
 def scan_aws(account, services, folder, **options):
     """Scan a synthetic account through the public Python entry point. Wrong requests and samples fail the test."""
-    def call(client, operation, parameters):
-        return copy.deepcopy(account.answer(client.meta.service_model, operation, parameters))
-
-    with patch.object(botocore.client.BaseClient, '_make_api_call', call):
+    with connected(account):
         run = _run('aws', folder, **{'aws_access_key_id': 'synthetic', 'aws_secret_access_key': 'synthetic',
                                      'services': list(services), 'regions': [REGION], **options})
     assert not account.mistakes, account.mistakes

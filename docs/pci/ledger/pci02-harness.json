@@ -7,6 +7,7 @@
     "tests/contract/aws_account.py",
     "tests/contract/aws_defaults.py",
     "tests/contract/aws_errors.py",
+    "tests/contract/aws_transport.py",
     "tests/contract/other_accounts.py",
     "tests/contract/canonical.py",
     "tests/contract/comparison.py",

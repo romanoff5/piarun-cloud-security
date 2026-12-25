@@ -1,0 +1,53 @@
+{
+  "component": "Independent cases for the inherited default AWS rules",
+  "ticket": ".scratch/pci-01r/issues/05-rule-cases-iam-kms.md",
+  "date": "2026-12-25",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/rule_cases.py",
+    "tests/contract/test_rules.py",
+    "tests/contract/accounts/__init__.py",
+    "tests/contract/accounts/iam.py",
+    "tests/contract/accounts/iam_api.py",
+    "tests/contract/cases/__init__.py",
+    "tests/contract/cases/iam.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "The page that each case names in its field source, https://docs.aws.amazon.com/",
+      "used_for": "Which synthetic resource breaks the requirement"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "Service models of botocore",
+      "used_for": "Shape of the synthetic answers"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-01/PCI-01-REGRESSION-READINESS.md",
+      "used_for": "Rules that need a case, and the kinds of cases"
+    },
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/providers/aws/rules/findings/, ScoutSuite/providers/aws/rules/rulesets/default.json",
+      "used_for": "Rule identifiers, today's levels and the written requirement of each rule"
+    }
+  ],
+  "decisions": [
+    "One careful account, one with a resource for each mistake, and one that refuses access",
+    "A case names every resource that must be flagged. Any other flagged item fails it",
+    "A disagreement with the product is recorded and marked. The expectation is not adjusted"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Charter, tickets 05 to 08, rule descriptions, AWS documentation"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited rules and collectors, and saw the product's verdicts while it built the accounts. A second person has not derived the expectations"
+  },
+  "reviewer": "pending",
+  "limits": "The cases show what the rules decide. They do not make the rule texts or conditions independent"
+}
