@@ -56,7 +56,7 @@ class IAM(AWSCompositeResources):
 
             for policy in policies:
                 policy_id = policy['id']
-                if 'attached_to' in policy and len(policy['attached_to']) > 0:
+                if policy.get('attached_to'):
                     for entity_type in policy['attached_to']:
                         for entity in policy['attached_to'][entity_type]:
                             try:

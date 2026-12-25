@@ -112,24 +112,18 @@ class IAMFacade(AWSBaseFacade):
         except Exception as e:
             print_exception(f'Failed to get policy version: {e}')
         else:
-            policy['attached_to'] = {}
+            policy['attached_to'] = None  # Unknown until every list was read.
             attached_entities = await AWSFacadeUtils.get_multiple_entities_from_all_pages(
                 'iam', None, self.session, 'list_entities_for_policy', ['PolicyGroups', 'PolicyRoles', 'PolicyUsers'],
                 PolicyArn=policy['Arn'])
-
-            for entity_type in attached_entities:
-                resource_type = entity_type.replace('Policy', '').lower()
-                if len(attached_entities[entity_type]):
-                    policy['attached_to'][resource_type] = []
-
-                for entity in attached_entities[entity_type]:
-                    name_field = entity_type.replace('Policy', '')[
-                                 :-1] + 'Name'
-                    resource_name = entity[name_field]
-                    id_field = entity_type.replace('Policy', '')[:-1] + 'Id'
-                    resource_id = entity[id_field]
-                    policy['attached_to'][resource_type].append(
-                        {'name': resource_name, 'id': resource_id})
+            if any(isinstance(entities, IncompleteList) for entities in attached_entities.values()):
+                return
+            policy['attached_to'] = {}
+            for entity_type, entities in attached_entities.items():
+                kind = entity_type.removeprefix('Policy').removesuffix('s')
+                if entities:
+                    policy['attached_to'][kind.lower() + 's'] = [
+                        {'name': entity[kind + 'Name'], 'id': entity[kind + 'Id']} for entity in entities]
 
     async def get_users(self):
         users = await AWSFacadeUtils.get_all_pages('iam', None, self.session, 'list_users', 'Users')
@@ -418,17 +412,19 @@ class IAMFacade(AWSBaseFacade):
         role['tags'] = client.list_role_tags(RoleName=role['RoleName'])
 
     async def _get_and_set_role_profiles(self, role: {}):
-        profiles = await AWSFacadeUtils.get_all_pages(
-            'iam', None, self.session, 'list_instance_profiles_for_role', 'InstanceProfiles',
-            RoleName=role['RoleName'])
-        role.setdefault('instance_profiles', {})
+        role['instance_profiles'], role['instance_profiles_inventory_status'] = {}, 'failed'
+        try:
+            profiles = await AWSFacadeUtils.get_all_pages(
+                'iam', None, self.session, 'list_instance_profiles_for_role', 'InstanceProfiles', RoleName=role['RoleName'])
+        except Exception as e:
+            AWSFacadeUtils.record_listing_failure('iam', e, 'ListInstanceProfilesForRole')
+            print_exception(f'Failed to list instance profiles: {e}')
+            return
+        if not isinstance(profiles, IncompleteList):
+            role['instance_profiles_inventory_status'] = 'complete'
         for profile in profiles:
-            profile_id = profile['InstanceProfileId']
-            role['instance_profiles'].setdefault(profile_id, {})
-            role['instance_profiles'][profile_id].setdefault(
-                'arn', profile['Arn'])
-            role['instance_profiles'][profile_id].setdefault(
-                'name', profile['InstanceProfileName'])
+            role['instance_profiles'][profile['InstanceProfileId']] = {
+                'arn': profile['Arn'], 'name': profile['InstanceProfileName']}
 
     async def get_password_policy(self):
         """The policy, None when the account has none, or an unreadable marker when the call failed."""

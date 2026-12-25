@@ -1,0 +1,35 @@
+{
+  "component": "Regression test for D-13",
+  "ticket": ".scratch/pci-01r/issues/66-d13-refused-details-look-empty.md",
+  "date": "2026-12-25",
+  "kind": "regression-test",
+  "files": [
+    "tests/test_pci02a_refused_details.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/aws/facade/iam.py, ScoutSuite/providers/aws/provider.py, ScoutSuite/providers/aws/resources/cloudtrail/trails.py",
+      "used_for": "Reproducing and locating the defect"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/66-d13-refused-details-look-empty.md",
+      "used_for": "Observed defect and required behaviour"
+    }
+  ],
+  "decisions": [
+    "A detail that AWS refused is unknown. Rules that need it are incomplete, and the report is written"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Maintenance of inherited files needs reading them"
+  },
+  "reviewer": "pending",
+  "limits": "Protects today's product. The repair does not make the repaired file independent"
+}

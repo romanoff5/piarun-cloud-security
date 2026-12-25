@@ -19,6 +19,7 @@ class Roles(AWSResources):
         role_dict['create_date'] = raw_role.get('CreateDate')
         role_dict['max_session_duration'] = raw_role.get('MaxSessionDuration')
         role_dict['instance_profiles'] = raw_role.get('instance_profiles')
+        role_dict['instance_profiles_inventory_status'] = raw_role.get('instance_profiles_inventory_status')
         role_dict['instances_count'] = raw_role.get('instances_count')
         role_dict['inline_policies'] = raw_role.get('inline_policies')
         role_dict['inline_policies_count'] = raw_role.get('inline_policies_count')

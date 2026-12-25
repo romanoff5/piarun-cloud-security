@@ -3,12 +3,17 @@
 Everything above the network is the real SDK: checks of the request, event handlers, decoding, and classes of errors.
 """
 import contextlib
+import functools
 import threading
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from botocore.client import BaseClient
 from botocore.exceptions import ClientError
+from botocore.loaders import create_loader
+
+
+shared_loader = functools.cache(create_loader)  # Reading the service models takes most of the time of a scan.
 
 
 @contextlib.contextmanager
@@ -29,5 +34,6 @@ def connected(account):
         reply = SimpleNamespace(status_code=metadata['HTTPStatusCode'], raw=None, headers={})
         return reply, {**answer, 'ResponseMetadata': metadata}
 
-    with patch.object(BaseClient, '_make_api_call', remember), patch.object(BaseClient, '_make_request', respond):
+    with patch.object(BaseClient, '_make_api_call', remember), patch.object(BaseClient, '_make_request', respond), \
+            patch('botocore.session.create_loader', shared_loader):
         yield

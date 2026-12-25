@@ -561,20 +561,20 @@ class AWSProvider(BaseProvider):
                             instance_profile = ec2_config['regions'][r]['vpcs'][v]['instances'][i]['IamInstanceProfile']
                             instance_profile_id = instance_profile['Id'] if instance_profile else None
                             if instance_profile_id:
-                                manage_dictionary(
-                                    role_instances, instance_profile_id, [])
-                                role_instances[instance_profile_id].append(i)
+                                role_instances.setdefault(instance_profile_id, []).append(i)
             inventory = self._instance_inventory_status(ec2_config)
-            for role_id in iam_config['roles']:
+            for role in iam_config['roles'].values():
+                AWSProvider._add_instances_to_role(role, role_instances)
                 if inventory is not None:
-                    iam_config['roles'][role_id]['instances_inventory_status'] = inventory
-                iam_config['roles'][role_id]['instances_count'] = 0
-                for instance_profile_id in iam_config['roles'][role_id]['instance_profiles']:
-                    if instance_profile_id in role_instances:
-                        iam_config['roles'][role_id]['instance_profiles'][instance_profile_id]['instances'] = \
-                            role_instances[instance_profile_id]
-                        iam_config['roles'][role_id]['instances_count'] += len(
-                            role_instances[instance_profile_id])
+                    unlisted = role.get('instance_profiles_inventory_status') == 'failed'
+                    role['instances_inventory_status'] = 'failed' if unlisted else inventory
+
+    @staticmethod
+    def _add_instances_to_role(role, role_instances):
+        used = {key: profile for key, profile in role['instance_profiles'].items() if key in role_instances}
+        for key, profile in used.items():
+            profile['instances'] = role_instances[key]
+        role['instances_count'] = sum(len(profile['instances']) for profile in used.values())
 
     def _instance_inventory_status(self, ec2_config):
         """Whether every instance of the account was listed. None for a saved report, which has its own answer."""

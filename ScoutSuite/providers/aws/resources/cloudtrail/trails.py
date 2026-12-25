@@ -39,10 +39,7 @@ class Trails(AWSResources):
             if key not in trail:
                 trail[key] = False
 
-        for key in ['KmsKeyId', 'IsLogging', 'LatestDeliveryTime', 'LatestDeliveryError', 'StartLoggingTime',
-                    'StopLoggingTime', 'LatestNotificationTime', 'LatestNotificationError',
-                    'LatestCloudWatchLogsDeliveryError', 'LatestCloudWatchLogsDeliveryTime']:
-            trail[key] = trail[key] if key in trail else None
+        self._add_missing_status(trail)
 
         # Selector collection failure is not the same as no events configured.
         if trail.get('selector_collection_status') == 'failed':
@@ -70,8 +67,18 @@ class Trails(AWSResources):
 
         trail['DataEventsEnabled'] = data_enabled
         trail['ManagementEventsEnabled'] = management_enabled
-        trail['wildcard_data_logging'] = self.data_logging_status(trail)
+        trail['wildcard_data_logging'] = None if trail['IsLogging'] is None else self.data_logging_status(trail)
         return trail_id, trail
+
+    @staticmethod
+    def _add_missing_status(trail):
+        """AWS leaves out what never happened. That means nothing if the status itself was refused."""
+        for key in ('KmsKeyId', 'IsLogging', 'LatestDeliveryTime', 'LatestDeliveryError', 'StartLoggingTime',
+                    'StopLoggingTime', 'LatestNotificationTime', 'LatestNotificationError',
+                    'LatestCloudWatchLogsDeliveryError'):
+            trail.setdefault(key, None)
+        if trail['IsLogging'] is not None:
+            trail.setdefault('LatestCloudWatchLogsDeliveryTime', None)
 
     @staticmethod
     def _selector_values(selector, field, operator):

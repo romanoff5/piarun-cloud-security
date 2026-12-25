@@ -33,11 +33,19 @@ class Run:
         return SqlLiteEncoder(NAME, str(self.folder)).load_from_file('RESULTS')
 
 
+def _defaults(folder):
+    return {'report_name': NAME, 'report_dir': str(folder), 'no_browser': True, 'force_write': True, 'quiet': True,
+            'programmatic_execution': True, 'cdn_ranges_update': False}
+
+
+def _aws_options(services):
+    return {'aws_access_key_id': 'synthetic', 'aws_secret_access_key': 'synthetic', 'services': list(services),
+            'regions': [REGION]}
+
+
 def _run(provider, folder, **options):
     ScoutSuite.ERRORS_LIST.clear()
-    options = {'report_name': NAME, 'no_browser': True, 'force_write': True, 'quiet': True, 'programmatic_execution': True,
-               'cdn_ranges_update': False, **options}
-    code = asyncio.run(run_async(provider, report_dir=str(folder), **options))
+    code = asyncio.run(run_async(provider, **{**_defaults(folder), **options}))
     ScoutSuite.ERRORS_LIST.clear()
     return Run(code, folder)
 
@@ -45,10 +53,22 @@ def _run(provider, folder, **options):
 def scan_aws(account, services, folder, **options):
     """Scan a synthetic account through the public Python entry point. Wrong requests and samples fail the test."""
     with connected(account):
-        run = _run('aws', folder, **{'aws_access_key_id': 'synthetic', 'aws_secret_access_key': 'synthetic',
-                                     'services': list(services), 'regions': [REGION], **options})
+        run = _run('aws', folder, **{**_aws_options(services), **options})
     assert not account.mistakes, account.mistakes
     return run
+
+
+def cancel_scan(account, services, folder):
+    """Stop a scan while it waits for the first answers. Returns what the caller of the entry point sees."""
+    async def stopped():
+        scan = asyncio.create_task(run_async('aws', **_aws_options(services), **_defaults(folder)))
+        while not account.requests:
+            await asyncio.sleep(0.01)
+        scan.cancel()
+        return (await asyncio.gather(scan, return_exceptions=True))[0]
+
+    with connected(account):
+        return asyncio.run(stopped())
 
 
 def scan_azure_storage(accounts, folder, **options):
@@ -93,8 +113,15 @@ def replay(folder, provider='aws', **options):
     return _run(provider, folder, fetch_local=True, **options)
 
 
-def reader(result_format='json'):
-    return SqlLiteEncoder if result_format == 'sqlite' else JavaScriptEncoder
+def read_results(path, result_format='json'):
+    if result_format == 'sqlite':
+        return SqlLiteEncoder().load_from_file('RESULTS', config_path=str(path))
+    return JavaScriptEncoder().load_from_file('RESULTS', file_path=str(path), first_line='scoutsuite_results =')
+
+
+def write_sqlite(path, results):
+    """An SQLite file as the scanner writes it, but without its checks, so that a test can write an older schema."""
+    SqlLiteEncoder._write(str(path), results, None, False)
 
 
 def export_rows(results):
