@@ -37,7 +37,7 @@ from tests.test_p5_phase1_synthetic_aws import (
     CASES, CATALOG, _p5_fixture, assert_p5_graph_goldens,
 )
 from tools.p5_finding_goldens import (
-    load as load_finding_goldens, validate_manifest, assert_rule_finding,
+    load as load_finding_goldens, validate_manifest, assert_rule_finding, status_of_nothing,
 )
 FINDING_GOLDENS = validate_manifest(load_finding_goldens(), CATALOG)
 
@@ -200,7 +200,7 @@ def _assert_assembled(case, provider, graph, expected):
         # verified safe. Flagged or UNKNOWN P5-D scopes must not claim HIGH.
         if sum(summary['counts'].values()) == 0:
             assert not expected_paths
-            assert confidence['verification_status'] == 'NOT_APPLICABLE'
+            assert confidence['verification_status'] == status_of_nothing(provider, finding['path'])
         elif expected_paths or summary['counts']['unknown'] or graph['status'] == 'partial':
             assert confidence['confidence'] != 'HIGH', (
                 case['id'], key, confidence)
@@ -297,7 +297,7 @@ def _processed_case(case, ruleset):
             services[service][collection + '_count'] = sum(
                 len(region.get(collection, {})) for region in regions.values())
     provider = _aws_provider(services)
-    evaluate(provider, RunContext('aws'), ruleset, [], [])
+    evaluate(provider, RunContext('aws'), ruleset)
     _assert_assembled(case, provider, graph, expected)
     provider.postprocessing(datetime(2026, 11, 15, tzinfo=timezone.utc),
                             ruleset, {'services': provider.service_list,

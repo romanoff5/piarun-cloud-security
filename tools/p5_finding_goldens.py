@@ -93,6 +93,16 @@ def _entries(finding, expected, case_id, rule):
     assert len(items) == len(paths), (case_id, rule, "duplicate findings")
 
 
+def status_of_nothing(provider, path):
+    """The status if a rule found no resource: what nobody collected is not empty but unknown (DIFF-14)."""
+    place = provider.services
+    for name in path.split('.id')[0].split('.'):
+        if name not in place:
+            return 'UNKNOWN'
+        place = place[name]
+    return 'NOT_APPLICABLE'
+
+
 def assert_rule_finding(case_id, rule, finding, golden):
     """Same exact checks on in-memory rules and SQLite/HTTP-restored findings."""
     expected = [item for item in golden["flagged"] if item["rule"] == rule]

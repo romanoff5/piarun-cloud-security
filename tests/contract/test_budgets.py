@@ -10,13 +10,13 @@ from tests.contract.budgets import BUDGETS, SIZES, measure, over_budget
 
 def slowed(seconds):
     """Every rule evaluation starts with a pause."""
-    evaluate = scanner.bridge.evaluate
+    evaluate = scanner.scan.evaluate
 
     def slow(*args, **options):
         time.sleep(seconds)
         return evaluate(*args, **options)
 
-    return patch.object(scanner.bridge, 'evaluate', slow)
+    return patch.object(scanner.scan, 'evaluate', slow)
 
 
 def test_a_small_report_is_within_its_budget(tmp_path):

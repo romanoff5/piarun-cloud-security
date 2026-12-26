@@ -11,8 +11,8 @@ from unittest.mock import Mock, patch
 from piarun.rules import declared
 from piarun.rules.answers import turned
 import ScoutSuite
+from ScoutSuite import __main__ as scan
 from ScoutSuite.__main__ import run_async
-from ScoutSuite.bridge import run as bridge
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
@@ -134,7 +134,7 @@ def stopwatch():
 
         return call
 
-    with patch.object(bridge, 'evaluate', timed(bridge.evaluate, 'evaluate')), \
+    with patch.object(scan, 'evaluate', timed(scan.evaluate, 'evaluate')), \
             patch.object(ScoutReport, 'save', timed(ScoutReport.save, 'write')):
         yield seconds
 
