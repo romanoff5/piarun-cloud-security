@@ -30,6 +30,8 @@ def sample(tmp_path, monkeypatch):
     for name, text in (('sample_ports', MODULE), ('test_strong', STRONG), ('test_weak', WEAK)):
         (tmp_path / f'{name}.py').write_text(text, encoding='utf-8')
         monkeypatch.delitem(sys.modules, name, raising=False)
+    # Or the second pytest starts at a folder far above and walks through the shared Temp, where other tests delete theirs.
+    (tmp_path / 'pytest.ini').touch()
     monkeypatch.syspath_prepend(tmp_path)
     return tmp_path
 
