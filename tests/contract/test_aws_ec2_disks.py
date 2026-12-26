@@ -87,17 +87,17 @@ def test_every_page_is_read(name):
 
 @pytest.mark.parametrize('name', LISTS)
 def test_a_later_page_that_fails(name):
-    """Today only `get_all_pages` keeps the pages before a refusal, and nothing keeps those before another failure."""
+    """The pages before it stay. Lists that EC2 needs whole name their operation also in the gap of a refusal."""
     operation, key, (first, second) = LISTS[name]
     pages = paged(key, TOKEN, [first], [second])
     region, gaps, account = collect_region(**{operation: broken_later(pages, 'NextToken', denied())})
     if name == 'images':
-        assert region[name] == {} and gaps == [('denied', 'ec2', operation + 'AccessDenied', REGION)]
+        assert gaps == [('denied', 'ec2', operation + 'AccessDenied', REGION)]
     else:
-        assert len(region[name]) == 1 and gaps == [('denied', 'ec2', 'AccessDenied', REGION)]
-    assert account.messages == 1
+        assert gaps == [('denied', 'ec2', 'AccessDenied', REGION)]
+    assert len(region[name]) == 1 and account.messages == 1
     region, gaps, account = collect_region(**{operation: broken_later(pages, 'NextToken', THROTTLED)})
-    assert region[name] == {} and gaps == [('failed', 'ec2', operation + 'Throttling', REGION)] and account.messages == 1
+    assert len(region[name]) == 1 and gaps == [('failed', 'ec2', operation + 'Throttling', REGION)] and account.messages == 1
 
 
 def test_settings_of_a_region():
@@ -110,13 +110,15 @@ def test_settings_of_a_region():
         'account_imds_default_status': 'not_required'}}
 
 
-@pytest.mark.parametrize('operation, left', [
-    ('GetEbsEncryptionByDefault', {}), ('GetEbsDefaultKmsKeyId', {'ebs_encryption_default': False})])
-def test_a_refused_setting_loses_those_after_it(operation, left):
-    """Today; the same kind of loss as X-45."""
-    region, gaps, account = collect_region(**{operation: denied()})
-    assert region['regional_settings'] == {0: left} and account.messages == 2
-    assert gaps == [('failed', 'ec2', 'ResourceFetchFailed.regional_settings', REGION)]
+@pytest.mark.parametrize('problem, status', [(denied(), 'denied'), (THROTTLED, 'failed')])
+@pytest.mark.parametrize('operation, lost', [
+    ('GetEbsEncryptionByDefault', 'ebs_encryption_default'), ('GetEbsDefaultKmsKeyId', 'ebs_default_encryption_key_id')])
+def test_a_setting_that_cannot_be_read_costs_only_itself(operation, lost, problem, status):
+    """X-55: unknown, so no rule may pass because of it."""
+    region, gaps, account = collect_region(**{operation: problem})
+    whole, _, _ = collect_region()
+    assert region['regional_settings'] == {0: {**whole['regional_settings'][0], lost: None}} and account.messages == 1
+    assert gaps == [(status, 'ec2', operation + problem.response['Error']['Code'], REGION)]
 
 
 def test_refused_metadata_defaults_are_unknown():

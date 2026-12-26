@@ -139,15 +139,14 @@ def test_a_refused_list_of_keys_is_a_gap():
     assert keys == {} and [gap[:2] for gap in gaps] == [('denied', 'kms')]
 
 
-@pytest.mark.parametrize('problem, left, status', [
-    (denied(), ['k1'], 'denied'), (error('ThrottlingException'), [], 'failed')])
-def test_a_failed_second_page_of_keys_is_a_gap(problem, left, status):
+@pytest.mark.parametrize('problem, status', [(denied(), 'denied'), (error('ThrottlingException'), 'failed')])
+def test_a_failed_second_page_of_keys_is_a_gap(problem, status):
     def answer(request):
         if request.get('Marker'):
             raise problem
         return {'Keys': listed('k1'), 'Truncated': True, 'NextMarker': '1'}
     keys, gaps, _ = collect(ListKeys=answer)
-    assert list(keys) == left and [gap[:2] for gap in gaps] == [(status, 'kms')]
+    assert list(keys) == ['k1'] and [gap[:2] for gap in gaps] == [(status, 'kms')]
 
 
 @pytest.mark.parametrize('text, status', [('[]', 'partial'), ('{', 'failed')])

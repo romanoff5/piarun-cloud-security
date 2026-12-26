@@ -6,8 +6,8 @@
     <div class="list-group-item">
         <h4 class="list-group-item-heading">Regional settings</h4>
         <ul>
-            <li class="list-group-item-text">Encryption enabled for EBS Volumes by default: <span id="ec2.regions.{{region}}.regional_settings.{{@key}}.NoDefaultEBSEncryption"><samp>{{ebs_encryption_default}}</samp></span></li>
-            <li class="list-group-item-text">Default encryption key: <span id="ec2.regions.{{region}}.regional_settings.{{@key}}.ebs_default_encryption_key"><samp>{{ebs_default_encryption_key_id}}</samp></span></li>
+            <li class="list-group-item-text">Encryption enabled for EBS Volumes by default: <span id="ec2.regions.{{region}}.regional_settings.{{@key}}.NoDefaultEBSEncryption"><samp>{{#ifEqual ebs_encryption_default null}}unknown, AWS did not return it{{else}}{{ebs_encryption_default}}{{/ifEqual}}</samp></span></li>
+            <li class="list-group-item-text">Default encryption key: <span id="ec2.regions.{{region}}.regional_settings.{{@key}}.ebs_default_encryption_key"><samp>{{#ifEqual ebs_default_encryption_key_id null}}unknown, AWS did not return it{{else}}{{ebs_default_encryption_key_id}}{{/ifEqual}}</samp></span></li>
         </ul>
     </div>
 </script>

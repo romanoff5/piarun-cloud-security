@@ -85,7 +85,7 @@
             <ul>
                 {{#each listeners}}
                     <li class="list-group-item-text">
-                        <span id="elbv2.regions.{{../region}}.vpcs.{{../vpc}}.lbs.{{@../key}}.listeners.{{@key}}">{{@key}} ({{Protocol}}{{#if SslPolicy}}, {{SslPolicy}}{{/if}})</span>
+                        <span id="elbv2.regions.{{../region}}.vpcs.{{../vpc}}.lbs.{{@../key}}.listeners.{{@key}}">{{@key}}{{#if Protocol}} ({{Protocol}}{{#if SslPolicy}}, {{SslPolicy}}{{/if}}){{/if}}</span>
                     </li>
                 {{/each}}
             </ul>

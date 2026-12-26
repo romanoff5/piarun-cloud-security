@@ -17,5 +17,5 @@ class Listeners(ListedInRegion):
 
     def _parse_listener(self, raw_listener):
         listener = dict(raw_listener)
-        del listener['ListenerArn'], listener['LoadBalancerArn']
-        return listener.pop('Port'), listener
+        arn, _ = listener.pop('ListenerArn'), listener.pop('LoadBalancerArn')
+        return listener.pop('Port', arn), listener  # The listener of a gateway load balancer has no port.

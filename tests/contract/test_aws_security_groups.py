@@ -70,10 +70,11 @@ def test_the_configuration_that_aws_gives_a_default_group(incoming, outgoing, de
 
 
 def test_a_type_of_icmp_without_a_name():
-    """Today the groups from this one on are lost, with a gap (X-50)."""
+    """The report has its number (X-50)."""
     found, gaps = groups_of(security_group('sg-1', []), security_group('sg-2', [permission('icmp', 255, -1)]),
                             security_group('sg-3', []))
-    assert list(found) == ['sg-1'] and gaps == [('failed', 'ec2', 'ResourceFetchFailed.security_groups', REGION)]
+    assert gaps == [] and list(found) == ['sg-1', 'sg-2', 'sg-3']
+    assert list(found['sg-2']['rules']['ingress']['protocols']['ICMP']['ports']) == ['255']
 
 
 def test_every_page_is_read():

@@ -9,12 +9,12 @@ def _prefix_lists(permission):
 
 
 def _ports(protocol, permission):
-    """The ports as text. For ICMP the first number is the type of the message, and the report has its name."""
+    """The ports as text. For ICMP the first number is the type of the message, and its name is shown if it has one."""
     first, last = permission.get('FromPort'), permission.get('ToPort')
     if first is None or last is None:
         return '1-65535'
     if protocol == 'ICMP':
-        return ICMP_TYPES[str(first)]
+        return ICMP_TYPES.get(str(first), str(first))
     return str(first) if first == last else f'{first}-{last}'
 
 

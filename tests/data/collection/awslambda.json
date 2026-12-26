@@ -1291,9 +1291,9 @@
     "lambda",
     "failed",
     "ListFunctionsThrottlingException",
-    null
+    "eu-west-1"
    ]
   ],
-  "resources": "b55d07284dcf3e62"
+  "resources": "891feaf6003744c4"
  }
 }

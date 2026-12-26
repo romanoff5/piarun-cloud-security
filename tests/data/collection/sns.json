@@ -524,10 +524,16 @@
    [
     "sns",
     "failed",
+    "ListSubscriptionsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "sns",
+    "failed",
     "ListTopicsThrottlingException",
     "eu-west-1"
    ]
   ],
-  "resources": "8d755ceeeacebde4"
+  "resources": "7c1aee29dccfb727"
  }
 }

@@ -15,7 +15,7 @@ def _rules(entries, egress):
     """The rules of one direction by their number."""
     return {entry['RuleNumber']: {
         'RuleAction': entry['RuleAction'], 'CidrBlock': entry.get('CidrBlock') or entry.get('Ipv6CidrBlock'),
-        'protocol': PROTOCOLS[entry['Protocol']], 'port_range': _port_range(entry)}
+        'protocol': PROTOCOLS.get(entry['Protocol'], entry['Protocol']), 'port_range': _port_range(entry)}
         for entry in entries if entry['Egress'] == egress}
 
 

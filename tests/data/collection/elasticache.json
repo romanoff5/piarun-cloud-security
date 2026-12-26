@@ -103,7 +103,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "d71a45c14f31b379"
+   "resources": "06355851e6a3ba06"
   },
   "elasticache:DescribeCacheClusters": {
    "exit_code": 200,
@@ -920,7 +920,19 @@
    [
     "ec2",
     "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
     "DescribeVpcsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elasticache",
+    "failed",
+    "DescribeCacheClustersThrottlingException",
     "eu-west-1"
    ],
    [
@@ -937,11 +949,17 @@
    ],
    [
     "elasticache",
+    "failed",
+    "DescribeCacheSubnetGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elasticache",
     "partial",
     "DescribeVpcsIncomplete",
     "eu-west-1"
    ]
   ],
-  "resources": "d5ccec49344409b9"
+  "resources": "66dc668f70d41705"
  }
 }

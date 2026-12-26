@@ -58,10 +58,11 @@ def test_protocols(number, name):
 
 
 def test_a_protocol_without_a_name():
-    """Today the ACLs from this one on are lost, with a gap (X-50)."""
+    """The report has its number (X-50)."""
     odd = {**network_acl('acl-2', []), 'Entries': [{**acl_entry(False, 100, 'allow'), 'Protocol': '253'}]}
     found, gaps = acls_of(network_acl('acl-1', []), odd, network_acl('acl-3', []))
-    assert list(found) == ['acl-1'] and gaps == [('failed', 'vpc', 'ResourceFetchFailed.network_acls', REGION)]
+    assert gaps == [] and list(found) == ['acl-1', 'acl-2', 'acl-3']
+    assert found['acl-2']['rules']['ingress'][100]['protocol'] == '253'
 
 
 @pytest.mark.parametrize('module, name, number, digest', [

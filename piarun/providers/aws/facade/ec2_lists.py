@@ -1,7 +1,7 @@
 """Lists of EC2 that need no further request, and how the facade of EC2 reads any list."""
 from piarun.providers.aws import AWSFacadeUtils, IncompleteList, get_and_set_concurrently, report_failure
 from piarun.providers.aws.facade.ec2_user_data import EC2UserDataFacade
-from piarun.providers.aws.facade.listings import every_page
+from piarun.providers.aws.facade.listings import add_every_page
 
 
 def only(name: str, value: str) -> list:
@@ -9,15 +9,18 @@ def only(name: str, value: str) -> list:
     return [{'Name': name, 'Values': [value]}]
 
 
-async def list_or_gap(reading, region: str, method: str, service: str = 'ec2') -> list:
-    """The list that is being read. If that raises: a gap of the service, a message and an empty IncompleteList."""
+async def list_or_gap(reading, region: str, method: str, service: str = 'ec2', found: list = ()) -> list:
+    """The list that is being read. If that raises: a gap of the service, a message and an IncompleteList.
+
+    found: where the reading puts what it has before it raises.
+    """
     try:
         return await reading
     except Exception as error:
         operation = method.title().replace('_', '')
         AWSFacadeUtils.record_listing_failure(service, error, operation, region)
         report_failure(f'{operation} failed in {region}: {type(error).__name__}: {error}')
-        return IncompleteList()
+        return IncompleteList(found)
 
 
 async def detailed(reading, add_detail, region: str) -> list:
@@ -58,7 +61,15 @@ class EC2ListsFacade(EC2UserDataFacade):
         return await self._in_vpc(region, vpc, 'describe_network_acls', 'NetworkAcls')
 
     async def get_vpcs(self, region: str) -> list:
-        return await self._every(region, 'describe_vpcs', 'Vpcs')
+        """The VPCs. One that is missing because the list is incomplete has nothing but its `VpcId`."""
+        vpcs = await self._every(region, 'describe_vpcs', 'Vpcs')
+        if isinstance(vpcs, IncompleteList):
+            # Every VPC has a security group that nobody can delete, so the groups name all VPCs.
+            groups = await self._listed(region, 'describe_security_groups', 'SecurityGroups')
+            named = dict.fromkeys(group['VpcId'] for group in groups if group.get('VpcId'))
+            known = {vpc.get('VpcId') for vpc in vpcs}
+            vpcs.extend({'VpcId': vpc_id} for vpc_id in named if vpc_id not in known)
+        return vpcs
 
     async def get_peering_connections(self, region: str) -> list:
         return await self._listed(region, 'describe_vpc_peering_connections', 'VpcPeeringConnections', service='vpc')
@@ -70,16 +81,17 @@ class EC2ListsFacade(EC2UserDataFacade):
         return await self._listed(region, method, key, Filters=only('vpc-id', vpc))
 
     async def _listed(self, region, method, key, service='ec2', **parameters):
-        """A list that keeps the pages before a refusal. service: the one that has the gap of another failure."""
+        """A list that keeps the pages before a failure. service: the one with the gap if the first page fails."""
         reading = AWSFacadeUtils.get_all_pages('ec2', region, self.session, method, key, **parameters)
         return await list_or_gap(reading, region, method, service)
 
     async def _every(self, region, method, key, **parameters):
-        """A list that is empty after any failure."""
+        """The same, but the gap names the operation also after a refusal."""
         client = self._client(region)
         if client is None:
             return IncompleteList()
-        return await list_or_gap(every_page(client, method, key, **parameters), region, method)
+        found = []
+        return await list_or_gap(add_every_page(found, client, method, key, **parameters), region, method, found=found)
 
     def _remember_failure(self, found, region, vpc, name):
         if isinstance(found, IncompleteList):

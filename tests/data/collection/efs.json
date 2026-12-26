@@ -896,8 +896,14 @@
     "failed",
     "DescribeFileSystemsThrottlingException",
     "eu-west-1"
+   ],
+   [
+    "efs",
+    "failed",
+    "DescribeMountTargetsThrottlingException",
+    "eu-west-1"
    ]
   ],
-  "resources": "ac2faa202238fe17"
+  "resources": "8d3d5cbf023eda10"
  }
 }

@@ -23,6 +23,7 @@ def _format(text):
 
 
 def user_data_evidence(status, user_data, detector):
+    """Text that is `undecodable` is searched too. Without a finding nothing is known about its secrets."""
     evidence = {'user_data_status': status, 'user_data_secrets': [],
                 'user_data_size_bytes': None, 'user_data_line_count': None, 'user_data_format': None,
                 'secret_detector_version': detector.version}
@@ -30,9 +31,10 @@ def user_data_evidence(status, user_data, detector):
         evidence['user_data_size_bytes'] = len(user_data.encode('utf-8'))
         evidence['user_data_line_count'] = len(user_data.splitlines())
         evidence['user_data_format'] = _format(user_data)
-        evidence['user_data_secrets'] = detector.find(user_data)
     elif status == 'present':
         status = evidence['user_data_status'] = 'undecodable'
+    if isinstance(user_data, str):
+        evidence['user_data_secrets'] = detector.find(user_data)
     evidence['user_data_secret_status'] = (
         'detected' if evidence['user_data_secrets'] else WITHOUT_FINDINGS.get(status, 'unknown'))
     return evidence

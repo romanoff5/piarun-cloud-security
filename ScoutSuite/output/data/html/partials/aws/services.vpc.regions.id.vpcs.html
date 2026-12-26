@@ -10,9 +10,9 @@
             <div class="list-group-item-text">ARN: <samp>{{arn}}</samp></div>
             <div class="list-group-item-text">Region: <samp>{{region}}</samp></div>
             <div class="list-group-item-text">Owner account: <samp>{{owner_id}}</samp></div>
-            <div class="list-group-item-text">State: <samp>{{state}}</samp></div>
-            <div class="list-group-item-text">CIDR Block: <samp>{{cidr_block}}</samp></div>
-            <div class="list-group-item-text">Default: <samp>{{default}}</samp></div>
+            <div class="list-group-item-text">State: <samp>{{#ifEqual state null}}unknown, AWS did not return it{{else}}{{state}}{{/ifEqual}}</samp></div>
+            <div class="list-group-item-text">CIDR Block: <samp>{{#ifEqual cidr_block null}}unknown, AWS did not return it{{else}}{{cidr_block}}{{/ifEqual}}</samp></div>
+            <div class="list-group-item-text">Default: <samp>{{#ifEqual default null}}unknown, AWS did not return it{{else}}{{default}}{{/ifEqual}}</samp></div>
             <div class="list-group-item-text">Flow log for rejected traffic: <samp>{{flow_log_status}}</samp></div>
             <div class="list-group-item-text">P4-A default VPC gateway usage: <samp>{{default_vpc_gateway_status}}</samp></div>
             <div class="list-group-item-text">IGW count: <samp>{{default_vpc_igw_count}}</samp></div>

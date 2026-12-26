@@ -849,6 +849,8 @@ class AWSProvider(BaseProvider):
             # TODO :: Get Redis endpoint information
 
     def get_lb_attack_surface(self, current_config, path, current_path, elb_id, callback_args):
+        if current_config.get('Type') == 'gateway' and not current_config.keys() >= {'DNSName', 'Scheme'}:
+            return  # Traffic comes through its endpoints only, so it may have neither.
         try:
             public_dns = current_config['DNSName']
             elb_config = self.services[current_path[1]]
@@ -870,9 +872,7 @@ class AWSProvider(BaseProvider):
                     'protocols': {}}
                 security_groups = [g['GroupId']
                                    for g in current_config['security_groups']]
-                listeners = []
-                for listener in current_config['listeners']:
-                    listeners.append(listener)
+                listeners = list(current_config['listeners'])
                 self._security_group_to_attack_surface(elb_config['external_attack_surface'], public_dns,
                                                        current_path, security_groups, listeners)
             elif current_config['Scheme'] == 'internet-facing':

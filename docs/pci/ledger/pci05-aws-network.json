@@ -78,6 +78,7 @@
     "Requests, resources, gaps and findings are as recorded for every service",
     "Load balancers of both services share one facade class, and resources one small base for lists",
     "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and chose clearer names",
+    "Eight faults are repaired as the owner decided (E-57), section 7 of the requirement",
     "Names of protocols and ICMP types come from IANA. The few that IANA has changed since stay as reports have had them; the requirement lists them"
   ],
   "author": {

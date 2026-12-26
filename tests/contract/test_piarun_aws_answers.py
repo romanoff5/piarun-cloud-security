@@ -101,9 +101,16 @@ def test_the_pages_before_a_failure_stay_and_a_bad_page_adds_nothing(second, rea
     assert [gap[1:] for gap in gaps] == [('ec2', reason, 'r')] and len(messages) == 1
 
 
-def test_a_later_error_that_is_for_the_caller_is_still_raised():
+def test_any_failure_after_the_first_page_keeps_the_pages_before_it():
+    """X-54: a page that AWS throttles costs only itself. The gap names the operation, as a caller would."""
+    lists, gaps, messages = read_with(paged({'A': [1], 'B': [2]}, client_error('ThrottlingException'), {'A': [3], 'B': [4]}))
+    assert lists == {'A': [1], 'B': [2]} and all(isinstance(found, aws.IncompleteList) for found in lists.values())
+    assert gaps == [('failed', 'ec2', 'DescribeThingsThrottlingException', 'r')] and len(messages) == 1
+
+
+def test_a_failure_of_the_first_page_that_is_for_the_caller_is_raised():
     with pytest.raises(ClientError, match='ThrottlingException'):
-        read_with(paged({'A': [1], 'B': [2]}, client_error('ThrottlingException')))
+        read_with(paged(client_error('ThrottlingException'), {'A': [1], 'B': [2]}))
 
 
 def test_a_cancelled_call_gives_no_list():

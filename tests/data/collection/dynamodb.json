@@ -243,9 +243,9 @@
     "dynamodb",
     "failed",
     "ListTablesThrottlingException",
-    null
+    "eu-west-1"
    ]
   ],
-  "resources": "51e5cdc8a4c2df26"
+  "resources": "09f2b3b66a00bbd0"
  }
 }

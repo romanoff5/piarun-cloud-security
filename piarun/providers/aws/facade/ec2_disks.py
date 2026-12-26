@@ -62,6 +62,7 @@ class EC2DisksFacade(EC2ListsFacade):
         try:
             return await self._ask(region, method)
         except Exception as error:
+            AWSFacadeUtils.record_listing_failure('ec2', error, method.title().replace('_', ''), region)
             report_failure(f'{method} failed in {region}: {type(error).__name__}: {error}')
             return None
 

@@ -110,7 +110,7 @@ def test_a_later_page_that_fails():
     found, gaps, account = collect_balancers(DescribeLoadBalancers=broken_later(pages, 'Marker', denied()))
     assert names(found) == ['one'] and gaps == [('denied', 'elbv2', 'AccessDenied', REGION)] and account.messages == 1
     found, gaps, account = collect_balancers(DescribeLoadBalancers=broken_later(pages, 'Marker', THROTTLED))
-    assert found == {'vpc-1': {}} and account.messages == 1
+    assert names(found) == ['one'] and account.messages == 1
     assert gaps == [('failed', 'elbv2', 'DescribeLoadBalancersThrottling', REGION)]
 
 
@@ -167,9 +167,11 @@ def test_web_acls_of_balancers_that_face_the_internet():
     assert (item['waf_web_acl_status'], item['cdn_prefix_lists']) == ('unknown', None) and len(gaps) == 2
 
 
-def test_a_listener_without_a_port_loses_the_listeners_after_it():
-    """AWS describes the listener of a gateway load balancer without port and protocol. Today that is an error (X-52)."""
+def test_a_listener_without_a_port_has_its_arn_as_its_id():
+    """AWS describes the listener of a gateway load balancer without port and protocol (X-52)."""
     raw = {'ListenerArn': arn('listener', 'g'), 'LoadBalancerArn': arn('loadbalancer', 'g'), 'DefaultActions': []}
     found, gaps, _ = collect_balancers(balancer('g', Type='gateway'), DescribeListeners={'Listeners': [raw]})
     item, = found['vpc-1'].values()
-    assert item['listeners'] == {} and gaps == [('failed', 'elbv2', 'ResourceFetchFailed.listeners', REGION)]
+    assert gaps == [] and item['listener_protocols'] == [None]
+    assert item['listeners'] == {arn('listener', 'g'): {
+        'DefaultActions': [], 'certificate_arns': [], 'certificate_inventory_status': 'not_applicable'}}

@@ -85,6 +85,7 @@ Further instructions of the same day:
 | E-54 | Owner, 2026-12-26: X-45 is repaired for IAM in ticket 25. Users, roles and policies stay in the report if AWS refuses their tags or content | [Ticket 25](../../../.scratch/pci-01r/issues/25-aws-collectors-iam-kms.md) |
 | E-55 | Owner, 2026-12-26: the count of inherited lines ignores plain import lines and the signature of `fetch_all`. Applied to `piarun` only, where 0 is allowed, so that no number of the old packages gets smaller by it | [Ticket 24](../../../.scratch/pci-01r/issues/24-move-local-aws-modules.md) |
 | E-56 | Owner, 2026-12-26: Azure and Google Cloud are no longer frozen. SDKs, collectors and security rules may be updated, and those of other providers where needed. `azure-identity` is updated now | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md), tickets 50 to 57 |
+| E-57 | Owner, 2026-12-26: the eight faults that ticket 26 found or met are repaired as recommended: X-45 for `ec2:DescribeVpcs`, X-50 to X-52 and X-54 to X-57 | [Ticket 26](../../../.scratch/pci-01r/issues/26-aws-collectors-network.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

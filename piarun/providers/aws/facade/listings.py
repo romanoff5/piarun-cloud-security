@@ -10,3 +10,12 @@ def read_pages(client, operation: str, key: str, **parameters) -> list:
 async def every_page(client, operation: str, key: str, **parameters) -> list:
     """The same without blocking, within the limits of the run."""
     return await run_concurrently(lambda: read_pages(client, operation, key, **parameters))
+
+
+async def add_every_page(found: list, client, operation: str, key: str, **parameters) -> list:
+    """Add every item to `found` and return it. After an error, which is raised, it holds the pages before it."""
+    def read():
+        for page in client.get_paginator(operation).paginate(**parameters):
+            found.extend(page[key])
+    await run_concurrently(read)
+    return found

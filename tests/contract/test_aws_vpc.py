@@ -96,8 +96,11 @@ def test_pages_of_subnets():
     pages = paged('Subnets', TOKEN, [subnet('subnet-1')], [subnet('subnet-2')])
     region, gaps, _ = collect_region(DescribeSubnets=pages)
     assert gaps == [] and list(region['vpcs']['vpc-1']['subnets']) == ['subnet-1', 'subnet-2']
-    region, gaps, _ = collect_region(DescribeSubnets=broken_later(pages, 'NextToken', denied()))
-    assert region['vpcs']['vpc-1']['subnets'] == {}  # Today: a refusal loses the pages before it.
+    for problem, status in REFUSED:
+        region, gaps, account = collect_region(DescribeSubnets=broken_later(pages, 'NextToken', problem))
+        assert list(region['vpcs']['vpc-1']['subnets']) == ['subnet-1'] and account.messages == 1
+        assert gaps == [(status, 'ec2', 'DescribeSubnets' + problem.response['Error']['Code'], REGION),
+                        ('partial', 'vpc', 'DescribeSubnetsIncomplete', REGION)]
 
 
 def test_a_peering_connection():

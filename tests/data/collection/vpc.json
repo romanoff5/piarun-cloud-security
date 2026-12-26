@@ -287,7 +287,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "d2b29082870656fc"
+   "resources": "6bd51159c125bbf3"
   }
  },
  "requests": {
@@ -2398,19 +2398,61 @@
    [
     "ec2",
     "failed",
-    "DescribeVpcsThrottlingException",
+    "DescribeNetworkAclsThrottlingException",
     "eu-west-1"
    ],
    [
-    "vpc",
+    "ec2",
+    "failed",
+    "DescribeRouteTablesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeSubnetsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
     "failed",
     "DescribeVpcPeeringConnectionsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeVpcsThrottlingException",
     "eu-west-1"
    ],
    [
     "vpc",
     "partial",
     "DescribeFlowLogsIncomplete",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeNetworkAclsIncomplete",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeRouteTablesIncomplete",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeSubnetsIncomplete",
     "eu-west-1"
    ],
    [
@@ -2426,6 +2468,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "7cf15ea84d0b5e74"
+  "resources": "f6213a62700e70fa"
  }
 }

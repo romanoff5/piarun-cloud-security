@@ -1013,22 +1013,22 @@
    [
     "route53",
     "failed",
-    "ListDomainsThrottlingException",
-    "us-east-1"
-   ],
-   [
-    "route53",
-    "failed",
     "ListHostedZonesThrottlingException",
     null
    ],
    [
     "route53",
     "failed",
-    "ResourceFetchFailed.hosted_zones",
+    "ListResourceRecordSetsThrottlingException",
+    null
+   ],
+   [
+    "route53domains",
+    "failed",
+    "ListDomainsThrottlingException",
     "us-east-1"
    ]
   ],
-  "resources": "6c4e13f8d4d4fbcd"
+  "resources": "ed8e2b970d7ef25c"
  }
 }

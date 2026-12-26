@@ -679,9 +679,9 @@
     "emr",
     "failed",
     "ListClustersThrottlingException",
-    null
+    "eu-west-1"
    ]
   ],
-  "resources": "977ce8f4c9bd5435"
+  "resources": "c692f2215d4e4591"
  }
 }

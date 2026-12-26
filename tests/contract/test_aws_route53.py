@@ -102,15 +102,13 @@ def test_every_page_of_route_53_is_read():
     ('ListDomains', ['a.example'], 'route53domains', DOMAINS), ('ListHostedZones', ['Z1'], 'route53', None),
     ('ListResourceRecordSets', ['a.'], 'route53', None)])
 def test_a_later_page_of_route_53_that_fails(operation, first, scope, region):
-    """A refusal keeps the pages before it. After another failure they are lost today."""
+    """Any failure keeps the pages before it."""
     answer, token = TWO_PAGES[operation]
     found, gaps, account = collect_names(**{operation: broken_later(answer, token, denied())})
     assert in_short(found)[operation] == first and account.messages == 1
     assert gaps == [('denied', scope, 'AccessDenied', region)]
     found, gaps, account = collect_names(**{operation: broken_later(answer, token, error('ThrottlingException'))})
-    assert in_short(found)[operation] == (None if operation == 'ListResourceRecordSets' else [])
-    second = [('failed', 'route53', 'ResourceFetchFailed.hosted_zones', DOMAINS)] if operation == 'ListHostedZones' else []
-    assert gaps == [('failed', 'route53', operation + 'ThrottlingException', region), *second]
-    assert account.messages == len(gaps)
+    assert in_short(found)[operation] == first and account.messages == 1
+    assert gaps == [('failed', scope, operation + 'ThrottlingException', region)]
     others = {*TWO_PAGES} - {operation, 'ListResourceRecordSets'}
     assert all(in_short(found)[name] for name in others)

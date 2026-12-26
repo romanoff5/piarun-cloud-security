@@ -443,9 +443,9 @@
   "gaps": [
    [
     "config",
-    "partial",
-    "ConfigRules",
-    null
+    "failed",
+    "DescribeConfigRulesThrottlingException",
+    "eu-west-1"
    ],
    [
     "config",
@@ -454,6 +454,6 @@
     null
    ]
   ],
-  "resources": "118b606eb014f555"
+  "resources": "ba30a871e372f42d"
  }
 }

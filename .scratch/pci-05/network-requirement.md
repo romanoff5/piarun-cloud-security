@@ -216,3 +216,28 @@ All gaps have the service `ec2` and the Region, except where this page says othe
   `add_to(port)` replaces `cidrs` of an entry of `ports` by `[{'CIDR': …, 'CIDRName': …}]`; a member can be text or an entry with `CIDR`; an entry without `cidrs` stays as it is. The list of AWS has thousands of ranges and an account many repeated networks, so remember answers, in the object only.
 - **`ScoutSuite/data/aws/ip-ranges/aws-in-ec2.json` and `aws-in-us.json`** are lists that choose from another one: an object with `source`, here `aws/ip-ranges/aws.json`, and `conditions`, `"and"` followed by each `[field, operator, value]` that an entry must meet.
   The first chooses the ranges whose `service` is (`equal`) `EC2`, the second those whose `region` matches (`match`, with a list of patterns) `us-.*`. Rules and users name these paths, so they stay. `aws.json` is what AWS publishes and stays as it is.
+
+## 7. Repairs
+
+Approved by the owner on 2026-12-26 for X-45 and X-50 to X-57 in [DISAGREEMENTS](../../docs/pci/PCI-02/DISAGREEMENTS.md), apart from X-53, which is repaired. This section comes before the sections above where they say otherwise. The tests name the ID. Nothing that is unknown may look clean, and every failure still has its gap.
+
+- **X-54, `pages.py`, for every service:** if any error comes after at least one page was read, the lists are `IncompleteList`s of the pages before it, with a gap and a message. A refusal, a timeout and a malformed page keep their reasons. For another error the reason is the operation as AWS writes it and the code, as `record_listing_failure` makes it:
+  `DescribeVolumesThrottling`; the service is the one that was asked. The name of the operation comes from `client.meta.method_to_api_mapping`, or from the name of the method if that has no entry (`describe_things`: `DescribeThings`). If the first page fails with another error, that is raised, as now.
+- **X-54, lists of `every_page` in EC2** (VPCs, subnets, images): the same, but the gap has the operation also after a refusal, as now: `DescribeSubnetsAccessDenied`. `every_page` itself stays as it is, because its other callers need a whole list or none.
+- **X-45, `get_vpcs(region)`:** if the list is incomplete, the VPCs that are missing in it are added by their ID, as `{'VpcId': …}`. Every VPC has a security group that nobody can delete, so the IDs are the `VpcId`s of `DescribeSecurityGroups` without a filter, in the order in which they first appear. The result stays an `IncompleteList`.
+  If that request fails too, it has its own gap and message (operation `DescribeSecurityGroups`, as for the list of one VPC). It is not sent if the list of VPCs is complete. `Vpcs` reads such an entry: `cidr_block`, `default`, `state` and `owner_id` are `None`, the name is the ID.
+- **X-50:** a protocol or ICMP type without a name has its number, as text.
+- **X-51, `get_connections(region)`:** every page. The SDK has no paginator for it; `nextToken` is the name in request and answer. After a failure the connections before it stay, in an `IncompleteList`, with the gap as now. A token that comes twice in a row is such a failure (`DescribeConnectionsError`).
+- **X-52:** a listener without `Port` has its `ListenerArn` as its ID.
+- **X-55:** `get_ebs_encryption` and `get_ebs_default_encryption_key` leave a gap with the operation (`GetEbsEncryptionByDefault`, `GetEbsDefaultKmsKeyId`) and the Region besides the message. A setting without an answer, or whose answer lacks the field, is `None`, and the others are still read.
+- **X-57:** the name of a network interface comes from its `TagSet`. All fields stay as they are; there is no new field `Tags`.
+- **X-56, user data** (`user_data_text.py`, and changes in `ec2_user_data.py` and `resources/ec2/user_data.py`):
+  1. The content is what the Base64 of AWS holds, as in section 4.
+  2. Content that begins with the mark of gzip is decompressed, wherever it appears: before or after the second decoding. Every stream that follows directly counts, not only the first. Bytes after the streams are ignored. A first stream that is broken is an error; the bytes of a later one stay in the text, which makes it unreadable.
+     Content that unpacks to more than 16 MiB is an error, and more than about 100 streams are unreadable, because whoever may start an instance chooses it.
+  3. A second Base64 counts only if it is strictly Base64 apart from line breaks, and if its content is compressed, or readable UTF-8, or readable Latin-1 with white space in it. Otherwise the text stays as it is: `password` and `echo` are Base64 by chance.
+  4. Text is UTF-8, or else Latin-1. It is readable if it has no control characters other than tab, line feed, form feed, carriage return and escape. Control characters are U+0000 to U+001F and U+007F to U+009F.
+  5. Text that is not readable has the status `undecodable`, without a message, but it is still searched: `get_instance_user_data_evidence` returns it with the status, and `user_data_evidence` reports what the detector finds in it. With a finding `user_data_secret_status` is `detected`, otherwise `unknown`, never `none`.
+     Format, size and number of lines stay `None`, as for every text that is not `present`.
+- **What follows from a VPC that is known only by its ID:** `default_vpc_gateway_inventory_status` is `unknown`, and so is `flow_log_status` if the VPC has no working log, because it can be a shared one whose logs only its owner sees.
+- **A Gateway Load Balancer** without `DNSName` or `Scheme` is no part of the attack surface (`provider.py`).

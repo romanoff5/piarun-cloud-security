@@ -10,7 +10,7 @@ async def add_usage(facade, region, vpcs):
         if vpc.get('default') is True:
             evidence = await facade.get_default_vpc_usage(region, vpc['id'])
         else:
-            evidence = {'status': 'not_applicable'}
+            evidence = {'status': 'not_applicable' if vpc.get('default') is False else 'unknown'}
         vpc['default_vpc_gateway_status'] = classify_default_vpc_gateway(vpc.get('default'), evidence)
         vpc['default_vpc_gateway_inventory_status'] = evidence.get('status', 'unknown')
         vpc['default_vpc_igw_count'] = evidence.get('igw_count')

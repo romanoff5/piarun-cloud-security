@@ -386,31 +386,31 @@
      "eu-west-1"
     ]
    ],
-   "resources": "25abac1bbd2c8df7"
+   "resources": "98ee0735115d1397"
   },
   "ec2:GetEbsDefaultKmsKeyId": {
    "exit_code": 200,
    "gaps": [
     [
      "ec2",
-     "failed",
-     "ResourceFetchFailed.regional_settings",
+     "denied",
+     "GetEbsDefaultKmsKeyIdAccessDenied",
      "eu-west-1"
     ]
    ],
-   "resources": "3fe35fba787eabb8"
+   "resources": "51c5aee6806b7301"
   },
   "ec2:GetEbsEncryptionByDefault": {
    "exit_code": 200,
    "gaps": [
     [
      "ec2",
-     "failed",
-     "ResourceFetchFailed.regional_settings",
+     "denied",
+     "GetEbsEncryptionByDefaultAccessDenied",
      "eu-west-1"
     ]
    ],
-   "resources": "1d3b3dff5363e6b6"
+   "resources": "442c17aa2232eb79"
   },
   "ec2:GetInstanceMetadataDefaults": {
    "exit_code": 200,
@@ -6927,6 +6927,24 @@
    [
     "ec2",
     "failed",
+    "DescribeInstancesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeNetworkInterfacesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
     "DescribeSnapshotsThrottlingException",
     "eu-west-1"
    ],
@@ -6949,6 +6967,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "6fc53a06f41f240b"
+  "resources": "989a5293e0361898"
  }
 }

@@ -7765,6 +7765,42 @@
    [
     "iam",
     "failed",
+    "GetGroupThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "IAMInlinePolicyInventoryThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "ListAccessKeysThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "ListEntitiesForPolicyThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "ListGroupsThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "ListInstanceProfilesForRoleThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
     "ListMFADevicesThrottlingException",
     null
    ],
@@ -7777,22 +7813,46 @@
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.groups",
+    "ListRoleTagsThrottlingException",
     null
    ],
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.roles",
+    "ListRolesThrottlingException",
     null
    ],
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.users",
+    "ListUserTagsThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "ListUsersThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "P4B2ListAttachedPoliciesThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "P4B2ListGroupsForUserThrottlingException",
+    null
+   ],
+   [
+    "iam",
+    "failed",
+    "P4BListAttachedRolePoliciesThrottlingException",
     null
    ]
   ],
-  "resources": "b9ad553ac401c807"
+  "resources": "cf0d0b9eea33fa6c"
  }
 }

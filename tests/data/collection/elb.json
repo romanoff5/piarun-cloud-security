@@ -62,7 +62,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "2324450bd3770ac0"
+   "resources": "e39df336900bd064"
   },
   "elb:DescribeLoadBalancerAttributes": {
    "exit_code": 200,
@@ -543,6 +543,12 @@
    [
     "ec2",
     "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
     "DescribeVpcsThrottlingException",
     "eu-west-1"
    ],
@@ -559,6 +565,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "0910b2697b12fdfd"
+  "resources": "19382f4734bfd9f0"
  }
 }

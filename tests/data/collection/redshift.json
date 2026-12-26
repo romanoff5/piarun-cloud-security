@@ -78,7 +78,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "70bb5e5d4e3dfbc1"
+   "resources": "06e8acb9e8d785e1"
   },
   "redshift:DescribeClusterParameterGroups": {
    "exit_code": 200,
@@ -1318,6 +1318,12 @@
    [
     "ec2",
     "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
     "DescribeVpcsThrottlingException",
     "eu-west-1"
    ],
@@ -1330,7 +1336,19 @@
    [
     "redshift",
     "failed",
+    "DescribeClusterParametersThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "redshift",
+    "failed",
     "DescribeClusterSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "redshift",
+    "failed",
+    "DescribeClustersThrottlingException",
     "eu-west-1"
    ],
    [
@@ -1340,6 +1358,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "e97ec8649715eed4"
+  "resources": "790a9cd6251156c2"
  }
 }

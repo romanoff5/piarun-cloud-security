@@ -153,8 +153,8 @@ def vpc_flow_log_status(vpc, flow_logs, account_id=None):
     # Logs on every existing subnet record the same traffic as one on the VPC.
     if any(logs.get(vpc.get('id'), ())) or subnets and all(any(logs.get(subnet, ())) for subnet in subnets):
         return 'active'
-    if account_id and vpc.get('owner_id') not in (None, account_id):
-        return 'unknown'  # A shared VPC: its owner's flow logs are not visible to this account.
+    if account_id and vpc.get('owner_id', account_id) != account_id:
+        return 'unknown'  # Shared, or perhaps so if AWS did not list the VPC: its owner's flow logs are not visible here.
     return 'delivery_failed' if vpc.get('id') in logs else 'missing'
 
 

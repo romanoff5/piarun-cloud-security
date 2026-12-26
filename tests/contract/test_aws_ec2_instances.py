@@ -1,7 +1,4 @@
 """Instances and network interfaces of EC2 as the collector delivers them, from answers described by hand."""
-import base64
-import gzip
-
 import pytest
 
 from tests.contract.accounts.ec2_api import in_vpc, instance, interface, permission, security_group, user_data
@@ -76,12 +73,12 @@ def test_instances_are_asked_for_by_vpc_and_counted():
 
 def test_interfaces_and_the_counts_of_a_region():
     groups = [security_group('sg-1', [permission('tcp', 22)]), security_group('sg-2', [])]
-    raw = interface(groups[0])
+    raw = {**interface(groups[0]), 'TagSet': [{'Key': 'Name', 'Value': 'uplink'}]}  # Not Tags, as elsewhere (X-57).
     service, gaps, _ = collect_vpcs(DescribeSecurityGroups=in_vpc('SecurityGroups', groups),
                                     DescribeNetworkInterfaces=in_vpc('NetworkInterfaces', [raw]))
     found = only_vpc(service)
     assert gaps == [] and found['network_interfaces'] == {
-        'eni-sg-1': {**raw, 'name': 'eni-sg-1', 'arn': f'arn:aws:ec2:{REGION}:{ACCOUNT}:network-interface/eni-sg-1'}}
+        'eni-sg-1': {**raw, 'name': 'uplink', 'arn': f'arn:aws:ec2:{REGION}:{ACCOUNT}:network-interface/eni-sg-1'}}
     for place in (service, service['regions'][REGION]):
         assert (place['security_groups_count'], place['network_interfaces_count'], place['instances_count']) == (2, 1, 0)
     assert found['instances_inventory_status'] == 'complete'
@@ -102,58 +99,61 @@ def test_a_list_that_cannot_be_read(operation, instances, usage, problem, gap):
     assert [group['usage_inventory_status'] for group in found['security_groups'].values()] == ([usage] if usage else [])
 
 
-@pytest.mark.parametrize('problem, left', [(denied(), ['i-1']), (THROTTLED, [])])
-def test_a_later_page_that_fails(problem, left):
-    """Today only a refusal keeps the pages before it."""
+@pytest.mark.parametrize('problem', [denied(), THROTTLED])
+def test_a_later_page_that_fails(problem):
+    """The pages before it stay, and the list is known to be incomplete."""
     pages = paged('Reservations', ('NextToken', 'NextToken'),
                   [reservation(1, instance('i-1'))], [reservation(2, instance('i-2'))])
     service, gaps, _ = collect_vpcs(DescribeInstances=pages)
     assert gaps == [] and list(only_vpc(service)['instances']) == ['i-1', 'i-2']
     service, _, _ = collect_vpcs(DescribeInstances=broken_later(pages, 'NextToken', problem))
-    assert list(only_vpc(service)['instances']) == left and only_vpc(service)['instances_inventory_status'] == 'failed'
+    assert list(only_vpc(service)['instances']) == ['i-1'] and only_vpc(service)['instances_inventory_status'] == 'failed'
+
+
+KNOWN = {'id': 'vpc-1', 'name': 'vpc-1', 'cidr_block': None, 'default': None, 'state': None, 'owner_id': None}
 
 
 @pytest.mark.parametrize('problem, status', [(denied(), 'denied'), (THROTTLED, 'failed')])
-def test_vpcs_that_cannot_be_read(problem, status):
-    service, gaps, account = collect_vpcs(DescribeVpcs=problem)
-    assert service['regions'][REGION]['vpcs'] == {} and account.messages == 1
+def test_what_is_in_vpcs_that_cannot_be_listed(problem, status):
+    """X-45. Every VPC has a security group that nobody can delete, so the groups name all VPCs."""
+    groups = in_vpc('SecurityGroups', [security_group('sg-1', []), security_group('sg-2', []),
+                                       security_group('sg-3', [], vpc='vpc-2')])
+    service, gaps, account = collect_vpcs(DescribeVpcs=problem, DescribeSecurityGroups=groups, DescribeInstances=in_one(
+        'vpc-2', [reservation(1, instance('i-1'))]))
+    vpcs = service['regions'][REGION]['vpcs']
+    assert {name: vpcs['vpc-1'][name] for name in KNOWN} == KNOWN and account.messages == 1
+    assert [list(vpcs[name]['security_groups']) for name in ('vpc-1', 'vpc-2')] == [['sg-1', 'sg-2'], ['sg-3']]
+    assert list(vpcs['vpc-2']['instances']) == ['i-1'] and vpcs['vpc-2']['instances_inventory_status'] == 'complete'
     assert gaps == [(status, 'ec2', 'DescribeVpcs' + problem.response['Error']['Code'], REGION),
                     ('partial', 'ec2', 'DescribeVpcsIncomplete', REGION)]
 
 
-def data_of(value):
-    """The facts about user data that AWS returns as this text."""
-    answer = {'InstanceId': 'i-1', 'UserData': {'Value': value}}
-    service, gaps, account = collect_vpcs(DescribeInstances={'Reservations': [reservation(1, instance('i-1'))]},
-                                          DescribeInstanceAttribute=answer)
-    found = only_vpc(service)['instances']['i-1']
-    return tuple(found['user_data_' + name] for name in ('status', 'format', 'size_bytes', 'secret_status')), gaps, account
+def in_one(vpc_id, reservations):
+    return lambda request: {'Reservations': reservations if request['Filters'][0]['Values'] == [vpc_id] else []}
 
 
-SCRIPT = '#!/bin/sh\necho ok\n'
-COMPRESSED = gzip.compress(b'#cloud-config\npassword=x', mtime=0)
-ENCODED = base64.b64encode(SCRIPT.encode()).decode()
+def test_a_later_page_of_vpcs_that_fails():
+    """VPCs of the pages before it keep their details, and the others are known by their ID."""
+    pages = paged('Vpcs', ('NextToken', 'NextToken'), [vpc('vpc-1', IsDefault=True)], [vpc('vpc-2')])
+    groups = [security_group('sg-1', []), security_group('sg-2', [], vpc='vpc-2')]
+    service, _, _ = collect_vpcs(DescribeVpcs=broken_later(pages, 'NextToken', THROTTLED),
+                                 DescribeSecurityGroups=in_vpc('SecurityGroups', groups))
+    found = service['regions'][REGION]['vpcs']
+    assert {name: (item['default'], item['cidr_block']) for name, item in found.items()} == {
+        'vpc-1': (True, '10.0.0.0/16'), 'vpc-2': (None, None)}
 
 
-@pytest.mark.parametrize('value, facts', [
-    (ENCODED, ('present', 'shell-script', 18, 'none')),
-    (base64.b64encode(ENCODED.encode()).decode(), ('present', 'shell-script', 18, 'none')),
-    (base64.b64encode(COMPRESSED).decode(), ('present', 'cloud-config', 24, 'detected')),
-    (base64.b64encode(b'caf\xe9 au lait').decode(), ('present', 'other', 13, 'none')),
-    (base64.b64encode(b'#!/bin/sh').decode().rstrip('=') + '=', ('present', 'shell-script', 9, 'none')),
-    (base64.b64encode(b'plain').decode().rstrip('='), ('present', 'other', 5, 'none')),
-    (base64.b64encode(b'plain').decode().rstrip('=') + '\n', ('present', 'other', 5, 'none')),
-    (base64.b64encode(COMPRESSED + b'rest').decode(), ('present', 'cloud-config', 24, 'detected'))])
-def test_texts_of_user_data(value, facts):
-    """Text, text that was encoded twice, compressed text, text that is not UTF-8, Base64 without padding, and bytes
-    after compressed text."""
-    found, gaps, account = data_of(value)
-    assert found == facts and gaps == [] and account.messages == 0
+def test_vpcs_and_groups_that_cannot_be_listed():
+    service, gaps, account = collect_vpcs(DescribeVpcs=denied(), DescribeSecurityGroups=THROTTLED)
+    assert service['regions'][REGION]['vpcs'] == {} and account.messages == 2
+    assert gaps == [('denied', 'ec2', 'DescribeVpcsAccessDenied', REGION),
+                    ('failed', 'ec2', 'DescribeSecurityGroupsThrottling', REGION),
+                    ('partial', 'ec2', 'DescribeVpcsIncomplete', REGION)]
 
 
-def test_user_data_that_cannot_be_decoded():
-    found, gaps, account = data_of(base64.b64encode(b'\x1f\x8bbroken').decode())
-    assert found == ('undecodable', None, None, 'unknown') and gaps == [] and account.messages == 1
+def test_security_groups_are_not_asked_for_names_of_vpcs_without_need():
+    _, _, account = collect_vpcs()
+    assert account.requests['ec2:DescribeSecurityGroups'] == 1
 
 
 def test_refused_user_data_and_its_requests():

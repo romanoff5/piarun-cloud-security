@@ -1253,8 +1253,14 @@
     "failed",
     "ListKeysThrottlingException",
     "eu-west-1"
+   ],
+   [
+    "kms",
+    "partial",
+    "ListGrantsThrottlingException",
+    "eu-west-1"
    ]
   ],
-  "resources": "a6689d45cd565477"
+  "resources": "7b9232593e0b21f5"
  }
 }

@@ -90,7 +90,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "78baaca19cbda326"
+   "resources": "86e1c3b79785c678"
   },
   "elbv2:DescribeListenerCertificates": {
    "exit_code": 200,
@@ -2647,8 +2647,32 @@
    [
     "ec2",
     "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
     "DescribeVpcsThrottlingException",
     "eu-west-1"
+   ],
+   [
+    "elbv2",
+    "failed",
+    "DescribeListenersThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elbv2",
+    "failed",
+    "DescribeLoadBalancersThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elbv2",
+    "failed",
+    "DescribeTargetGroupsOrHealthThrottlingException",
+    null
    ],
    [
     "elbv2",
@@ -2657,6 +2681,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "78baaca19cbda326"
+  "resources": "8eac46cb303108a8"
  }
 }

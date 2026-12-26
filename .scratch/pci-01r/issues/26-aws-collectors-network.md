@@ -58,4 +58,17 @@ EC2 and VPC are one commit, because they share the facade. A test that names the
 - Messages of failed requests in the log have a new wording. The reason codes of gaps are the same.
 - User data with `=` in the middle of its Base64, which AWS does not return, is `undecodable`. It was decoded to nonsense.
 
-**Open, for the owner,** each with a recommendation in [DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md): X-45 for `ec2:DescribeVpcs`, X-50, X-51, X-52, X-54, X-55, X-56 and X-57. Today's behaviour stays until then. Each one leaves a gap, except X-51, X-56 and X-57.
+**Eight faults were repaired afterwards** by decision of the owner (E-57), in the commit "Ticket 26: eight collection faults are repaired". Accounts that AWS answers completely have the same results, apart from the cases in the last five rows.
+
+| ID | Before | After |
+|---|---|---|
+| X-45 | A refused `ec2:DescribeVpcs` lost everything in VPCs, for seven services | The security groups name the VPCs, and what is in them is read and judged. On the synthetic account 45 findings of EC2, VPC and ELBv2 are reported again |
+| X-54 | A throttled later page lost the pages before it, for the lists of every AWS service | They stay, with the gap |
+| X-55 | A refused EBS setting lost the settings after it | It is unknown, and the others are read |
+| X-50 | A protocol or ICMP type without a name lost the ACL or group and all after it | The report shows the number |
+| X-51 | One page of Direct Connect connections, without a gap | Every page |
+| X-52 | No listeners of Gateway Load Balancers, and always a gap | They are there, with their ARN as ID |
+| X-56 | Secrets in user data that is compressed and encoded twice were missed without a word | They are found. Unreadable data is `undecodable` and never free of secrets |
+| X-57 | Network interfaces had their ID as name | The tag `Name` |
+
+**Accounts can have more findings.** No rule passes because of something that is unknown: checked with all 267 rules of the set `detailed` in 27 services with throttled pages. X-45 stays open for the services of tickets 27 to 29.

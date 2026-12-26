@@ -3,6 +3,14 @@ from piarun.providers.aws import AWSCompositeResources, AWSFacadeUtils
 from piarun.providers.aws.resources.listed import ListedInRegion
 
 
+DETAILS = ('CidrBlock', 'IsDefault', 'State')
+
+
+def _with_details(raw_vpc):
+    """An entry with nothing but its ID comes from an incomplete list. Its details are unknown, not wrong."""
+    return {**dict.fromkeys(DETAILS), **raw_vpc} if raw_vpc.keys() == {'VpcId'} else raw_vpc
+
+
 class Vpcs(ListedInRegion, AWSCompositeResources):
     """Subclasses set `_children`. A child class gets `region` and `vpc`, the ID of the VPC."""
 
@@ -15,6 +23,7 @@ class Vpcs(ListedInRegion, AWSCompositeResources):
             resources=self, scopes={vpc: {'region': self.region, 'vpc': vpc} for vpc in self})
 
     def _parse_vpc(self, raw_vpc):
+        raw_vpc = _with_details(raw_vpc)
         key, owner = raw_vpc['VpcId'], raw_vpc.get('OwnerId')
         names = [tag.get('Value') for tag in raw_vpc.get('Tags') or [] if tag.get('Key') == 'Name']
         return key, {

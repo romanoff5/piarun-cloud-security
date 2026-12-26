@@ -35,7 +35,7 @@ class IAMReportFacade(IAMPrincipalsFacade):
         report_failure(f'IAM {operation}{place} failed: {type(error).__name__}: {error}')
 
     async def _pages(self, method, key, **parameters):
-        """A list of the account. What the base does not record itself is for the caller, which loses the whole list."""
+        """A list of the account. What the base does not record itself is for the caller, if the first page fails."""
         return await AWSFacadeUtils.get_all_pages('iam', None, self.session, method, key, **parameters)
 
     async def _listed(self, operation, method, key, **parameters):

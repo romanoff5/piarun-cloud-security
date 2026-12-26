@@ -70,7 +70,7 @@ def test_the_vpc_that_a_load_balancer_is_in():
     assert region['vpcs']['vpc-2']['name'] == 'vpc-2'
 
 
-def test_every_page_is_read_and_a_refused_one_keeps_those_before():
+def test_every_page_is_read_and_a_failed_one_keeps_those_before():
     pages = paged('LoadBalancerDescriptions', ('Marker', 'NextMarker'), [balancer('one')], [balancer('two')])
     found, _, gaps, _ = collect_balancers(DescribeLoadBalancers=pages)
     assert gaps == [] and [item['name'] for item in found['vpc-1'].values()] == ['one', 'two']
@@ -78,8 +78,8 @@ def test_every_page_is_read_and_a_refused_one_keeps_those_before():
     assert [item['name'] for item in found['vpc-1'].values()] == ['one'] and account.messages == 1
     assert gaps == [('denied', 'elb', 'AccessDenied', REGION)]
     found, _, gaps, account = collect_balancers(DescribeLoadBalancers=broken_later(pages, 'Marker', THROTTLED))
-    assert found == {'vpc-1': {}} and account.messages == 2  # The load balancers of the VPC, and the policies.
-    assert set(gaps) == {('failed', 'elb', 'DescribeLoadBalancersThrottling', REGION)}
+    assert [item['name'] for item in found['vpc-1'].values()] == ['one'] and account.messages == 1
+    assert gaps == [('failed', 'elb', 'DescribeLoadBalancersThrottling', REGION)]
 
 
 @pytest.mark.parametrize('operation, lost', [('DescribeLoadBalancerAttributes', 'attributes'), ('DescribeTags', 'tags')])
