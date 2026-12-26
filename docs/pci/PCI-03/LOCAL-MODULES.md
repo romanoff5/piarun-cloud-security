@@ -8,11 +8,12 @@ The phases PCI-04 to PCI-08 take the modules of their row from this table.
 | Result | Modules | Lines |
 |---|---:|---:|
 | Keep: moves without a change of the code | 4 | 76 |
-| Keep after changes | 30 | 7,984 |
-| Write anew | 3 | 686 |
+| Keep after changes | 33 | 8,670 |
 | Retire: package files with one sentence | 13 | 13 |
 
-Most of this code is worth keeping. The reason for changes is its form: 30 of the 37 modules with code are above a limit of the [ratchet](../../architecture-ratchet.md), and new code has no
+**Changed on 2026-12-26 (E-47):** three modules had the result "write anew". The owner decided that own code is not written a second time, so they are kept after changes too.
+
+This code is worth keeping. The reason for changes is its form: 30 of the 37 modules with code are above a limit of the [ratchet](../../architecture-ratchet.md), and new code has no
 allowance. Nearly all of them read and write the untyped tree of results, so they change when they get the [typed model](../../adr/0002-internal-model-and-external-formats.md).
 
 ## The five points of the independence standard
@@ -56,12 +57,12 @@ Each one was confirmed with a synthetic call. None was repaired in the review it
 <!-- table -->
 | Module | Lines | Above a limit | Tests | Executed | Result | Part of `piarun` | Phase | Reason |
 |---|---:|---:|---:|---:|---|---|---|---|
-| `ScoutSuite/core/finding_cards.py` | 477 | 16 | 4 | 53% | **write anew** | engine | PCI-04 | One table in the core knows the fields of 21 evidence policies and imports the EC2 check. The proof of a finding belongs to the rule that made it. The behaviour is the requirement: a check is confirmed, contradicted or unknown |
+| `ScoutSuite/core/finding_cards.py` | 477 | 16 | 4 | 53% | **keep after changes** | engine | PCI-06 | Works with both engines. One table in the core knows the fields of 21 evidence policies and imports the EC2 check: split by service when it moves with the evidence |
 | `ScoutSuite/core/finding_confidence.py` | 160 | 3 | 4 | 92% | **keep after changes** | engine | PCI-04 | Pure and well tested. The lists of policy names become a property of each rule; the long function is split by kind of claim |
 | `ScoutSuite/core/policy_profiles.py` | 56 | 2 | 0 | 24% | **keep after changes** | rules | PCI-06 | Pure. The table of rule names becomes data of the rules. No test calls it directly |
 | `ScoutSuite/core/rule_evidence.py` | 1797 | 7 | 59 | 47% | **keep after changes** | rules, engine | PCI-06, PCI-04 | About 120 small, pure classifiers move with the rules of their service. The function that walks through the resources and counts is written with the engine, on the typed model |
 | `ScoutSuite/core/run_context.py` | 436 | 2 | 67 | 73% | **keep after changes** | scan, providers | PCI-05 | Four tasks in one class: life cycle, record of gaps, count of calls, clients. Split by task; parts get it passed in instead of reading a global variable. `CollectionStatus` is used by tests only and goes |
-| `ScoutSuite/output/safe_sqlite.py` | 59 | 2 | 4 | 76% | **write anew** | contracts, legacy | PCI-03, PCI-07 | A data format: the independence standard asks for a session that has not read this code. Ticket 82 does it for schema 1, PCI-07 for older reports. Its limits (size, depth, count, no code) are the requirement |
+| `ScoutSuite/output/safe_sqlite.py` | 59 | 2 | 4 | 76% | **keep after changes** | contracts, legacy | PCI-07 | Ticket 82 has a reader for schema 1 in `piarun`. This one reads older reports and moves for them, with its limits (size, depth, count, no code) |
 | `ScoutSuite/providers/aws/coverage_matrix.py` | 263 | 7 | 3 | 91% | **keep after changes** | scan | PCI-05 | Good separation of "observed" and "assessed". Takes typed gaps instead of field names that end with `_status`; F-4 |
 | `ScoutSuite/providers/aws/policy_actions.py` | 17 | 0 | 2 | 100% | **keep** | providers | PCI-05 | Reads one data file. Small, pure, tested |
 | `ScoutSuite/providers/aws/resources/backup/restore_assurance.py` | 81 | 3 | 1 | 7% | **keep after changes** | rules | PCI-06 | Pure, takes answers of the API. One function above the limits; shares the reading of times with `coverage_reconciliation.py` |
@@ -79,7 +80,7 @@ Each one was confirmed with a synthetic call. None was repaired in the review it
 | `ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py` | 939 | 28 | 9 | 35% | **keep after changes** | rules | PCI-06 | Valuable and tested most. 939 lines with three subjects (workloads, EKS, resource policies); uses private functions of three modules. Split after the common IAM part exists |
 | `ScoutSuite/providers/aws/resources/iam/collection_completeness.py` | 94 | 0 | 1 | 98% | **keep after changes** | providers | PCI-05 | Within all limits. Reads the count of calls from the global run context; it is passed in |
 | `ScoutSuite/providers/aws/resources/iam/data_paths_p6d.py` | 139 | 4 | 1 | 80% | **keep after changes** | rules | PCI-06 | Clear structure. Uses private functions of three modules; follows `attack_paths_p5d.py` |
-| `ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py` | 150 | 5 | 1 | 40% | **write anew** | rules | PCI-06 | Compares action names as text and is wrong in both directions; F-2. `policy_accuracy.py` answers the same question correctly, so little of it remains |
+| `ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py` | 150 | 5 | 1 | 40% | **keep after changes** | rules | PCI-06 | Its comparison of action names was wrong and is repaired; F-2. `policy_accuracy.py` answers the same question: use that one, and keep the rest |
 | `ScoutSuite/providers/aws/resources/iam/policy_accuracy.py` | 219 | 5 | 1 | 46% | **keep after changes** | rules | PCI-06 | The basis of the common IAM part: statements, "Not" elements, order of Deny. Split into reading, matching and scenarios |
 | `ScoutSuite/providers/aws/resources/iam/relationship_graph.py` | 431 | 11 | 6 | 49% | **keep after changes** | rules | PCI-06 | Has a second, weaker matcher beside `policy_accuracy.py`. One matcher; the graph separate from the trust review |
 | `ScoutSuite/providers/aws/resources/iam/relationship_graph_b2.py` | 323 | 12 | 2 | 58% | **keep after changes** | rules | PCI-06 | Extends the graph of the previous module in place. Both become one |

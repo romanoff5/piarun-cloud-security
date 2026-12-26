@@ -12,6 +12,7 @@ The inherited evaluation is gone.
 ## Scope
 
 - Delete `conditions.py`, `condition_values.py`, `processingengine.py`, `undetermined.py`, the option and the comparison gate.
+- `finding_cards.py`, `finding_confidence.py`, `rule_evidence.py` and `core/evidence/` are own code and stay (E-47). Only the walk for the inherited engine goes.
 - Four other modules import from the engine: base and helpers of the AWS facades, the Kubernetes provider, `public_policy.py`. They get what they need from `piarun.rules` over the bridge.
 - Retire inherited tests with a proof of equal strength for each.
 

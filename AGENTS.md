@@ -58,6 +58,7 @@ This repository (`romanoff5/piarun-cloud-security`, product name Piarun Cloud Se
 
 ## Development practice
 
+- Replace only what is left of the original Scout Suite; never write the owner's own code a second time (owner, 2026-12-26, E-47). Before you plan or start a rewrite, look where the file comes from: `git log --diff-filter=A` and the comparison with the upstream revision in `CHANGES.md`. Own code, own rules and what was already replaced are moved, split or repaired where a ticket needs it, and keep their tests.
 - Read relevant code, tests, and the baseline before changing a subsystem. Use small, reviewable changes tied to a roadmap item and a concrete behavior contract.
 - Keep collection, normalization, rule semantics, dependency upgrades, and frontend changes in separate increments where practical. Do not combine a large formatting sweep with behavior changes.
 - Use an isolated environment; never modify global packages to accommodate the repository. Preserve the existing style and 127-character line convention for touched Python code. Add focused typing where it clarifies an interface; do not require a repository-wide typing rewrite.

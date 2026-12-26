@@ -21,7 +21,7 @@ still have inherited content. PCI-05, PCI-06, PCI-09 and PCI-10 replace those.
 | Charter | Here |
 |---|---|
 | Specified from requirements, public documentation and contracts | Ticket 89 writes down what a rule file means before anybody implements it |
-| Not a transformation of inherited code | Tickets 90 to 93 and 98 are done in a session that has not read it |
+| Not a transformation of inherited code | Tickets 90 to 93 are done in a session that has not read it |
 | Clear component boundaries | Only existing parts and directions of [decision record 1](../../docs/adr/0001-separate-package-with-a-bridge.md); the inherited side uses `piarun` in `ScoutSuite/bridge/` only |
 | Preserve or improve correctness | Both engines judge the same data; each difference is repaired or approved by the owner |
 | Incremental and reversible | The inherited engine stays the default until ticket 99, and selectable until ticket 100 |
@@ -34,7 +34,7 @@ still have inherited content. PCI-05, PCI-06, PCI-09 and PCI-10 replace those.
 | A. Meaning | [89](../pci-01r/issues/89-meaning-of-rule-files.md) | Every operator and key of the 769 rule files is described and has cases | Revert; documents and cases only |
 | B. New engine, unused | [90](../pci-01r/issues/90-service-settings-in-the-model.md), [91](../pci-01r/issues/91-operators.md), [92](../pci-01r/issues/92-declared-rules.md), [93](../pci-01r/issues/93-engine.md) | Contract suites and cases of stage A; the scanner does not import it | Revert one ticket |
 | C. Side by side | [94](../pci-01r/issues/94-bridge-and-package.md), [95](../pci-01r/issues/95-compare-both-engines.md) | Same data, both engines, all rules of all providers; default output unchanged | Leave out the option |
-| D. Evidence | [96](../pci-01r/issues/96-evidence-walk.md), [97](../pci-01r/issues/97-evidence-by-service.md), [98](../pci-01r/issues/98-proof-of-a-finding.md) | Reports equal, one service at a time | Revert one service |
+| D. Evidence | [96](../pci-01r/issues/96-evidence-walk.md), [97](../pci-01r/issues/97-evidence-by-service.md) (98 is not done, E-47) | Reports equal, one service at a time | Revert one service |
 | E. Switch | [99](../pci-01r/issues/99-new-engine-is-the-default.md) | Full CI and budgets with the new default | Select the inherited engine |
 | F. Removal | [100](../pci-01r/issues/100-remove-the-old-evaluation.md), [101](../pci-01r/issues/101-remove-the-old-rule-loading.md) | Inherited lines go down; test strength is compared | Revert, with an approved entry in `rollbacks` |
 
@@ -43,10 +43,8 @@ flowchart LR
     T89[89 meaning] --> T91[91 operators] --> T92[92 declared rules] --> T93[93 engine] --> T94[94 bridge] --> T95[95 comparison]
     T90[90 settings] --> T92
     T94 --> T96[96 evidence walk] --> T97[97 by service]
-    T93 --> T98[98 proof of a finding]
     T95 --> T99[99 default]
     T97 --> T99
-    T98 --> T99
     T99 -->|owner confirms| T100[100 remove evaluation] --> T101[101 remove loading]
 ```
 
@@ -74,8 +72,19 @@ The number stands still for five stages. Those stages are measured by what works
 
 ## Rules for this phase
 
-- **Session:** tickets 90 to 93 and 98 need a session that has not read files in `ScoutSuite/`. It reads this specification, ticket 89 with its result, the decision records, `piarun/`, the
+- **Session:** tickets 90 to 93 need a session that has not read files in `ScoutSuite/`. It reads this specification, ticket 89 with its result, the decision records, `piarun/`, the
   ledger rules and `tests/contract/`. The planning session has read inherited code and does not implement them.
+- **Own code:** is not written a second time (E-47). Only inherited code is replaced. Own code is moved, split or repaired where a ticket needs it, and its tests go with it.
+  What is left of the original, counted on 2026-12-26 at `4c898fede` (lines that also stand in the upstream revision; an indicator, no proof):
+
+  | Provider | Rule files: as the original, changed, new | Lines of rule files from the original | Lines of Python from the original |
+  |---|---|---|---|
+  | AWS | 36, 111 (86 with the original condition), 193 | 43% | 23% |
+  | Azure | 81, 0, 0 | 100% | 98% |
+  | Google Cloud | 114, 5, 0 | 99% | 98% |
+  | Kubernetes | 173, 1, 0 | 99% | 99% |
+  | Aliyun, OCI, DigitalOcean | 57, 0, 0 | 100% | 100% |
+
 - **Bridge:** belongs to the old side. It has no judgement of its own and may be written by any session.
 - **Differences:** a judgement of the new engine that differs is repaired, or it goes on a list with reason and source, and the owner approves it. Fewer insecure items without approval stop
   the phase.

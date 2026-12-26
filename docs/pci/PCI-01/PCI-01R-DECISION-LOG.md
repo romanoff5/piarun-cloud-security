@@ -75,6 +75,7 @@ Further instructions of the same day:
 | E-44 | Owner, 2026-12-26: eleven reasons why the new engine differs are approved: DIFF-03 to DIFF-07, DIFF-09, DIFF-10, DIFF-14 to DIFF-17 | [Differences](../PCI-04/ENGINE-DIFFERENCES.md) |
 | E-45 | Owner, 2026-12-26: the rule files and rulesets of DIFF-01, 02, 08, 11 and 13 are repaired for both engines. This allows changes to five firewall rules of Google Cloud and to the ruleset `cis-1.2.0` of Azure, and nothing else in these frozen providers. DIFF-12 was approved on a wrong description; E-46 replaces that | [Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md) |
 | E-46 | Owner, 2026-12-26: the two names in the Google Cloud ruleset `cis-1.1.0` get the missing `.json` and are not taken out (DIFF-12). Nothing else in this frozen file changes | [Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md) |
+| E-47 | Owner, 2026-12-26: own code is not written a second time; only what is left of the original is replaced. Ticket 98 is not done, and no module of the [review](../PCI-03/LOCAL-MODULES.md) is written anew. The rule is in `AGENTS.md` | [Ticket 98](../../../.scratch/pci-01r/issues/98-proof-of-a-finding.md), [charter](../../../.scratch/pci-programme/spec.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

@@ -1,7 +1,7 @@
 # 99 — The new engine is the default
 
 Status: needs-triage
-Phase: PCI-04. Size: S. Blocked by: [95](95-compare-both-engines.md), [97](97-evidence-by-service.md), [98](98-proof-of-a-finding.md), approval of all differences. Session: any.
+Phase: PCI-04. Size: S. Blocked by: [95](95-compare-both-engines.md), [97](97-evidence-by-service.md), approval of all differences. Session: any.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
