@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_keys, get_name
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import get_name, get_keys, format_arn
 
 from ScoutSuite.core.rule_evidence import classify_imds_v2
 from ScoutSuite.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
@@ -26,7 +25,8 @@ class EC2Instances(AWSResources):
         instance = {}
         id = raw_instance['InstanceId']
         instance['id'] = id
-        instance['arn'] = format_arn(self.partition, self.service, self.region, raw_instance['OwnerId'], raw_instance['InstanceId'], self.resource_type)
+        instance['arn'] = format_arn(self.partition, self.service, self.region, raw_instance['OwnerId'],
+                                     f"{self.resource_type}/{raw_instance['InstanceId']}")
         instance['reservation_id'] = raw_instance['ReservationId']
         instance['availability_zone'] = raw_instance.get('Placement', {}).get('AvailabilityZone')
         instance['detailed_monitoring_status'] = classify_detailed_monitoring(raw_instance)

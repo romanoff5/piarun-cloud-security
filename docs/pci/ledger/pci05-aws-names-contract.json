@@ -1,0 +1,30 @@
+{
+  "component": "Contract of names, ARNs and the identity of a session",
+  "ticket": ".scratch/pci-01r/issues/22-provider-runtime.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_names.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/sign-in-requirement.md",
+      "used_for": "Names and results"
+    }
+  ],
+  "decisions": [
+    "Only what AWS modules use is part of the contract"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Uses of the helpers in the AWS modules, and the plan of PCI-05"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that wrote the requirement has read inherited files. It did not write the code that these tests check, apart from policies.py"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

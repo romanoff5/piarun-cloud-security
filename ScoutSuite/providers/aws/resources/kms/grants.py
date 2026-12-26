@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 
 
 class Grants(AWSResources):
@@ -56,7 +55,7 @@ class Grants(AWSResources):
             'operations': raw_grant.get('Operations'),
             'constraints': raw_grant.get('Constraints'),
             'arn': (format_arn(self.partition, self.service, self.region,
-                               account, raw_grant.get('GrantId'), self.resource_type)
+                               account, f"{self.resource_type}/{raw_grant.get('GrantId')}")
                     if account is not None else None)
         }
         return grant_dict['grant_id'], grant_dict

@@ -1,0 +1,55 @@
+{
+  "component": "Signing in to AWS, identity of a session, and names of resources",
+  "ticket": ".scratch/pci-01r/issues/23-aws-authentication.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/identity.py",
+    "piarun/providers/aws/names.py",
+    "piarun/providers/aws/sign_in.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/sign-in-requirement.md",
+      "used_for": "Names, sources of credentials, order and rules for secrets"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_names.py and tests/test_aws_sign_in.py",
+      "used_for": "Expected behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html",
+      "used_for": "The answer and its ARN, and the headers of a signed request"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.html",
+      "used_for": "Errors that quote parts of a signed request"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "Installed source of boto3 1.43.123 (session.py) and botocore 1.43.123 (session.py), and http/client.py of Python 3.14",
+      "used_for": "Attributes of the user agent, and the error of an invalid header"
+    }
+  ],
+  "decisions": [
+    "The error of the step that failed is passed on unchanged, unless its text quotes credentials. Then a new error without them takes its place",
+    "The function is called signed_in_session, because a function sign_in would hide the module of this name",
+    "One function chooses the source of the credentials, so X-44 is decided in one place",
+    "The adapter ScoutSuite/providers/aws/authentication_strategy.py and the table of services ScoutSuite/providers/aws/facade/base.py were written by the same session"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Tickets 22 and 23, sign-in-requirement.md, the message of the session that wrote it, test_aws_names.py, test_aws_facade.py, test_aws_sign_in.py, test_m06_regions.py, parts of test_aws_provider.py"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "A new session. The author has not read the inherited files that the two requirements name, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "X-44 is open: half of a key counts as none. Credentials that the SDK finds itself are recognised in an error only by the place where they are quoted"
+}

@@ -3,8 +3,7 @@ from asyncio import Lock
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently
-from ScoutSuite.providers.aws.utils import ec2_classic
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList, ec2_classic, get_and_set_concurrently
 
 
 class ElastiCacheFacade(AWSBaseFacade):

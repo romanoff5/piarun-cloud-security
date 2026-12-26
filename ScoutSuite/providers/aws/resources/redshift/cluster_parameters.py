@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 
 
 class ClusterParameters(AWSResources):
@@ -22,5 +21,6 @@ class ClusterParameters(AWSResources):
     def _parse_parameter(self, raw_parameter):
         parameter = {'value': raw_parameter['ParameterValue'],
                      'source': raw_parameter['Source']}
-        raw_parameter['arn'] = format_arn(self.partition, self.service, self.region, '', raw_parameter.get('ParameterName'), self.resource_type)
+        raw_parameter['arn'] = format_arn(self.partition, self.service, self.region,
+                                          '', f"{self.resource_type}/{raw_parameter.get('ParameterName')}")
         return raw_parameter['ParameterName'], parameter

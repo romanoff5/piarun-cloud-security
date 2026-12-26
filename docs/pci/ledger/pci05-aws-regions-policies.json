@@ -1,0 +1,37 @@
+{
+  "component": "Regions of a scan, and policies as AWS sends them",
+  "ticket": ".scratch/pci-01r/issues/23-aws-authentication.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/region_list.py",
+    "piarun/providers/aws/policies.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Own lines of ScoutSuite/providers/aws/facade/base.py (build_region_list) and ScoutSuite/providers/aws/utils.py (normalize_policy_statements)",
+      "used_for": "Own code, moved with ticket 23"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/sign-in-requirement.md",
+      "used_for": "The function selected, which is new"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "selected is new. The session of pci05-aws-sign-in.json wrote it and has not read inherited files"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Tickets 22 and 23"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The moving session has read inherited code"
+  },
+  "reviewer": "pending",
+  "limits": "The tests are tests/test_m06_regions.py, tests/contract/test_aws_names.py and tests/contract/test_piarun_aws_sign_in.py"
+}

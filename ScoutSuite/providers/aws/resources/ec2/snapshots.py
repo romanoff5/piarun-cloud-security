@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_name
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import get_name, format_arn
 
 
 class Snapshots(AWSResources):
@@ -32,7 +31,9 @@ class Snapshots(AWSResources):
         snapshot_dict['volume_id'] = raw_snapshot.get('VolumeId')
         snapshot_dict['volume_size'] = raw_snapshot.get('VolumeSize')
         snapshot_dict['create_volume_permissions'] = raw_snapshot.get('CreateVolumePermissions')
-        snapshot_dict['arn'] = format_arn(self.partition, self.service, self.region, raw_snapshot.get('OwnerId'), raw_snapshot.get('SnapshotId'), self.resource_type)
+        snapshot_dict['arn'] = format_arn(self.partition, self.service, self.region,
+                                          raw_snapshot.get('OwnerId'),
+                                          f"{self.resource_type}/{raw_snapshot.get('SnapshotId')}")
         return snapshot_dict['id'], snapshot_dict
 
     @staticmethod

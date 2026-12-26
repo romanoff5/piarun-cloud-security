@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources
-from ScoutSuite.providers.aws.utils import get_name, format_arn
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, format_arn, get_name
 from ScoutSuite.core.fs import load_data
 
 protocols_dict = load_data('protocols.json', 'protocols')
@@ -30,7 +29,9 @@ class NetworkACLs(AWSResources):
         raw_network_acl['rules']['ingress'] = self._parse_network_acl_entries(raw_network_acl['Entries'], False)
         raw_network_acl['rules']['egress'] = self._parse_network_acl_entries(raw_network_acl['Entries'], True)
         raw_network_acl.pop('Entries')
-        raw_network_acl['arn'] = format_arn(self.partition, self.service, self.region, raw_network_acl.get('OwnerId'), raw_network_acl.get('id'), self.resource_type)
+        raw_network_acl['arn'] = format_arn(self.partition, self.service, self.region,
+                                            raw_network_acl.get('OwnerId'),
+                                            f"{self.resource_type}/{raw_network_acl.get('id')}")
         return raw_network_acl['id'], raw_network_acl
 
     @staticmethod

@@ -1,6 +1,6 @@
 # 22 — Provider runtime
 
-Status: in progress
+Status: done
 Phase: PCI-05. Size: L. Blocked by: none.
 Requirement: [what the new AWS base has to do](../../pci-05/base-requirement.md). The code is written in a session that has not read the inherited base.
 Approval: with the phase.
@@ -53,7 +53,8 @@ Switch back to the inherited implementation through the bridge; it stays for one
 - A timeout gives the same differences. More requests are needed because the details of the known resources are read now.
 - Throttling on a later page is still raised to the collector, which loses the pages before it. To change that is a decision of its own.
 
-**Not finished:** `aws/utils.py` and `facade/base.py` also belong to this ticket and still hold inherited lines. They follow with ticket 23.
+**The rest of the ticket** came with [ticket 23](23-aws-authentication.md): names, ARNs and the account are in `piarun/providers/aws`, and `facade/base.py` is a new table of 53 services. `aws/utils.py` keeps only `is_throttled`,
+which the frozen providers use through `providers/utils.py`. This was missing when the ticket was first reported as done.
 
 **Open:** `s3control:GetPublicAccessBlock` without a configuration is counted as a failed request and not as absent, as before. The adjustment for the shared files comes with ticket 31.
 

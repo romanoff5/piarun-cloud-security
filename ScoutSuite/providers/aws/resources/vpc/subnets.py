@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources
-from ScoutSuite.providers.aws.utils import get_name
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, get_name
 
 
 class Subnets(AWSResources):

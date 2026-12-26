@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from ScoutSuite.providers.aws.utils import get_caller_identity
+from ScoutSuite.bridge.aws_base import get_caller_identity
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
 from tools.utils import results_file_to_dict
 

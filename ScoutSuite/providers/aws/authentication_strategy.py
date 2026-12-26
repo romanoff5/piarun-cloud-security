@@ -1,61 +1,25 @@
-import boto3
-import logging
-
+"""Signing in to AWS for the scanner. How it is done is in piarun/providers/aws/sign_in.py."""
 from ScoutSuite import __version__
-from ScoutSuite.providers.aws.utils import get_caller_identity
-from ScoutSuite.providers.base.authentication_strategy import AuthenticationStrategy, AuthenticationException
+from ScoutSuite.bridge.aws_base import Product, signed_in_session
+from ScoutSuite.providers.base.authentication_strategy import AuthenticationException, AuthenticationStrategy
 from ScoutSuite.utils import get_user_agent
 
 
 class AWSCredentials:
+    """The session of an account that AWS has accepted."""
 
     def __init__(self, session):
         self.session = session
 
 
 class AWSAuthenticationStrategy(AuthenticationStrategy):
-    """
-    Implements authentication for the AWS provider
-    """
+    """Uses a profile, access keys, or what the SDK finds, in this order."""
 
-    def authenticate(self,
-                     profile=None,
-                     aws_access_key_id=None, aws_secret_access_key=None, aws_session_token=None,
-                     **kwargs):
-
+    def authenticate(self, profile=None, aws_access_key_id=None, aws_secret_access_key=None, aws_session_token=None, **kwargs):
+        """Options of other providers are in kwargs and are ignored."""
+        product = Product('Piarun Cloud Security', __version__, get_user_agent())
         try:
-
-            # Set logging level to error for libraries as otherwise generates a lot of warnings
-            logging.getLogger('botocore').setLevel(logging.ERROR)
-            logging.getLogger('botocore.auth').setLevel(logging.ERROR)
-            logging.getLogger('urllib3').setLevel(logging.ERROR)
-
-            if profile:
-                session = boto3.Session(profile_name=profile)
-            elif aws_access_key_id and aws_secret_access_key:
-                if aws_session_token:
-                    session = boto3.Session(
-                        aws_access_key_id=aws_access_key_id,
-                        aws_secret_access_key=aws_secret_access_key,
-                        aws_session_token=aws_session_token,
-                    )
-                else:
-                    session = boto3.Session(
-                        aws_access_key_id=aws_access_key_id,
-                        aws_secret_access_key=aws_secret_access_key,
-                    )
-            else:
-                session = boto3.Session()
-
-            # Test querying for current user
-            get_caller_identity(session)
-
-            # Set custom user agent
-            session._session.user_agent_name = 'Piarun Cloud Security'
-            session._session.user_agent_extra = get_user_agent()
-            session._session.user_agent_version = __version__
-
-            return AWSCredentials(session=session)
-
-        except Exception as e:
-            raise AuthenticationException(e)
+            session = signed_in_session(product, profile, aws_access_key_id, aws_secret_access_key, aws_session_token)
+        except Exception as error:
+            raise AuthenticationException(error) from error
+        return AWSCredentials(session)

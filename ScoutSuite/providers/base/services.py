@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception, print_debug, print_info
 from ScoutSuite.core.run_context import current_service
-from ScoutSuite.providers.aws.utils import get_partition_name
+from ScoutSuite.bridge.aws_base import get_partition_name
 from ScoutSuite.providers.base.resources.base import run_all
 from ScoutSuite.utils import format_service_name
 

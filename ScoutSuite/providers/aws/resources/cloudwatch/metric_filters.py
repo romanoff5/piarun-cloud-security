@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_non_provider_id
 
 
 class MetricFilters(AWSResources):
@@ -25,7 +24,8 @@ class MetricFilters(AWSResources):
         metric_filter_dict['pattern'] = raw_metric_filter.get('filterPattern')
         metric_filter_dict['metric_transformations'] = raw_metric_filter.get('metricTransformations')
         metric_filter_dict['log_group_name'] = raw_metric_filter.get('logGroupName')
-        metric_filter_dict['arn'] = format_arn(self.partition, self.service, self.region, '', raw_metric_filter.get('filterName'), self.resource_type)
+        metric_filter_dict['arn'] = format_arn(self.partition, self.service, self.region, '',
+                                               f"{self.resource_type}/{raw_metric_filter.get('filterName')}")
         return metric_filter_dict['id'], metric_filter_dict
 
 

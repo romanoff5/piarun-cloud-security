@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSCompositeResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSCompositeResources, format_arn, get_non_provider_id
 
 from .identity_policies import IdentityPolicies
 
@@ -35,5 +34,6 @@ class Identities(AWSCompositeResources):
         identity['name'] = identity_name
         identity['DkimEnabled'] = dkim_attributes['DkimEnabled']
         identity['DkimVerificationStatus'] = dkim_attributes['DkimVerificationStatus']
-        identity['arn'] = format_arn(self.partition, self.service, self.region, self.facade.owner_id, identity_name, self.resource_type)
+        identity['arn'] = format_arn(self.partition, self.service, self.region,
+                                     self.facade.owner_id, f'{self.resource_type}/{identity_name}')
         return get_non_provider_id(identity_name), identity

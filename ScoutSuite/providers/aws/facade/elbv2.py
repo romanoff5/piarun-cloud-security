@@ -2,8 +2,7 @@ import asyncio
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.bridge.aws_base import (
-    AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, run_concurrently)
-from ScoutSuite.providers.aws.utils import ec2_classic
+    AWSBaseFacade, AWSFacadeUtils, IncompleteList, ec2_classic, get_and_set_concurrently, run_concurrently)
 
 
 class ELBv2Facade(AWSBaseFacade):

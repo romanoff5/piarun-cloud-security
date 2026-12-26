@@ -1,0 +1,35 @@
+{
+  "component": "Tests of signing in to AWS and of the choice of Regions",
+  "ticket": ".scratch/pci-01r/issues/23-aws-authentication.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_piarun_aws_sign_in.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/sign-in-requirement.md",
+      "used_for": "Secrets, half of a key, and the choice of Regions"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.html",
+      "used_for": "Errors that quote parts of a signed request"
+    }
+  ],
+  "decisions": [
+    "Half of a key has a test, so that a decision of X-44 is visible"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Tickets 22 and 23, sign-in-requirement.md, the message of the session that wrote it, test_aws_names.py, test_aws_facade.py, test_aws_sign_in.py, test_m06_regions.py, parts of test_aws_provider.py"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "A new session. The author has not read the inherited files that the two requirements name, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic. The texts of errors are examples"
+}

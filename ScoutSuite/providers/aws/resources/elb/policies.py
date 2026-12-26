@@ -1,9 +1,8 @@
 import collections
 import json
 
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_non_provider_id
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import format_arn
 from ScoutSuite.core.rule_evidence import classify_classic_elb_policy
 
 
@@ -61,5 +60,6 @@ class Policies(AWSResources):
         raw_policy['reference_security_policy'] = policy_verdict(raw_policy)
         raw_policy['name'] = raw_policy.pop('PolicyName')
         policy_id = get_non_provider_id(raw_policy['name'])
-        raw_policy['arn'] = format_arn(self.partition, self.service, self.region, '', raw_policy['name'], self.resource_type)
+        raw_policy['arn'] = format_arn(self.partition, self.service, self.region,
+                                       '', f"{self.resource_type}/{raw_policy['name']}")
         return policy_id, raw_policy

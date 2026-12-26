@@ -1,5 +1,4 @@
-from ScoutSuite.bridge.aws_base import AWSCompositeResources, AWSFacadeUtils
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSCompositeResources, AWSFacadeUtils, format_arn
 
 class Vpcs(AWSCompositeResources):
     """
@@ -37,7 +36,8 @@ class Vpcs(AWSCompositeResources):
         vpc['default'] = raw_vpc['IsDefault']
         vpc['state'] = raw_vpc['State']
         vpc['owner_id'] = raw_vpc.get('OwnerId')
-        vpc['arn'] = format_arn(self.partition, self.service, self.region, raw_vpc.get('OwnerId'), raw_vpc.get('VpcId'), self.resource_type)
+        vpc['arn'] = format_arn(self.partition, self.service, self.region,
+                                raw_vpc.get('OwnerId'), f"{self.resource_type}/{raw_vpc.get('VpcId')}")
         
         # Pull the name from tags
         name_tag = next((d for i, d in enumerate(raw_vpc.get('Tags', [])) if d.get('Key') == 'Name'), None)

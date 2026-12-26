@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import get_keys, format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_keys, get_non_provider_id
 
 
 class LoadBalancers(AWSResources):
@@ -24,7 +23,9 @@ class LoadBalancers(AWSResources):
                  ['DNSName', 'CreatedTime', 'AvailabilityZones', 'Subnets', 'Scheme', 'attributes'])
 
         load_balancer['security_groups'] = []
-        load_balancer['arn'] = format_arn(self.partition, self.service, self.region, self.facade.owner_id, raw_load_balancer.get('LoadBalancerName'), self.resource_type)
+        load_balancer['arn'] = format_arn(self.partition, self.service, self.region,
+                                          self.facade.owner_id,
+                                          f"{self.resource_type}/{raw_load_balancer.get('LoadBalancerName')}")
         
         for sg in raw_load_balancer['SecurityGroups']:
             load_balancer['security_groups'].append({'GroupId': sg})

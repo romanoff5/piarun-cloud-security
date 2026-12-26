@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_name
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import get_name, format_arn
 
 
 class Volumes(AWSResources):
@@ -20,5 +19,6 @@ class Volumes(AWSResources):
     def _parse_volume(self, raw_volume):
         raw_volume['id'] = raw_volume.pop('VolumeId')
         raw_volume['name'] = get_name(raw_volume, raw_volume, 'id')
-        raw_volume['arn'] = format_arn(self.partition, self.service, self.region, self.facade.owner_id, raw_volume.get('id'), self.resource_type)
+        raw_volume['arn'] = format_arn(self.partition, self.service, self.region,
+                                       self.facade.owner_id, f"{self.resource_type}/{raw_volume.get('id')}")
         return raw_volume['id'], raw_volume

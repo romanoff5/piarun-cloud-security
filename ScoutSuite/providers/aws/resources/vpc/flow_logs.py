@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources
-from ScoutSuite.providers.aws.utils import get_name, format_arn
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, format_arn, get_name
 
 
 class FlowLogs(AWSResources):
@@ -34,6 +33,7 @@ class FlowLogs(AWSResources):
         flow_log_dict['log_format'] = raw_flow_log.get('LogFormat')
         flow_log_dict['tags'] = raw_flow_log.get('Tags')
         flow_log_dict['max_aggregation_interval'] = raw_flow_log.get('MaxAggregationInterval')
-        flow_log_dict['arn'] = format_arn(self.partition, self.service, self.region, '', raw_flow_log.get('FlowLogId'), self.resource_type)
+        flow_log_dict['arn'] = format_arn(self.partition, self.service, self.region,
+                                          '', f"{self.resource_type}/{raw_flow_log.get('FlowLogId')}")
         return flow_log_dict['id'], flow_log_dict
 

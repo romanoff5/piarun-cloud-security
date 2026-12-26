@@ -1,5 +1,4 @@
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import format_arn, get_partition_name
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_non_provider_id, get_partition_name
 
 
 class Buckets(AWSResources):
@@ -31,5 +30,5 @@ class Buckets(AWSResources):
 
         raw_bucket['id'] = get_non_provider_id(raw_bucket['name'])
         # Passing empty strings for 'region' and 'account-id' since S3 bucket ARNs omit them
-        raw_bucket['arn'] = format_arn(self.partition, self.service, '', '', '*', raw_bucket['name'])
+        raw_bucket['arn'] = format_arn(self.partition, self.service, '', '', f"{raw_bucket['name']}/*")
         return raw_bucket['id'], raw_bucket

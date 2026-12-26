@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import format_arn
 
 
 class AmazonMachineImages(AWSResources):
@@ -20,5 +19,6 @@ class AmazonMachineImages(AWSResources):
     def _parse_image(self, raw_image):
         raw_image['id'] = raw_image.get('ImageId')
         raw_image['name'] = raw_image.get('Name')
-        raw_image['arn'] = format_arn(self.partition, self.service, self.region, raw_image.get('OwnerId'), raw_image.get('ImageId'), self.resource_type)
+        raw_image['arn'] = format_arn(self.partition, self.service, self.region, raw_image.get('OwnerId'),
+                                      f"{self.resource_type}/{raw_image.get('ImageId')}")
         return raw_image['id'], raw_image

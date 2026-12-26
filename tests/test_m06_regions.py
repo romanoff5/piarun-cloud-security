@@ -22,7 +22,7 @@ class TestRegionPartitions(TestCase):
             sdk.get_available_regions.return_value = expected[2]
             facade = AWSFacade.__new__(AWSFacade)
             facade.session = session
-            with patch('ScoutSuite.providers.aws.facade.base.Session',
+            with patch('piarun.providers.aws.region_list.Session',
                        return_value=sdk) as constructor:
                 regions = await facade.build_region_list(
                     'ec2', partition_name=partition)
@@ -56,7 +56,7 @@ class TestRegionPartitions(TestCase):
             sdk.get_available_regions.return_value = [
                 'eu-central-1', 'eu-west-1', 'us-east-1']
             try:
-                with patch('ScoutSuite.providers.aws.facade.base.Session',
+                with patch('piarun.providers.aws.region_list.Session',
                            return_value=sdk):
                     output = await facade.build_region_list(
                         'ec2', chosen_regions=['eu-central-1', 'eu-west-1'],
@@ -77,7 +77,7 @@ class TestRegionPartitions(TestCase):
             sdk.get_available_services.return_value = ['eks']
             sdk.get_available_regions.return_value = []
             try:
-                with patch('ScoutSuite.providers.aws.facade.base.Session',
+                with patch('piarun.providers.aws.region_list.Session',
                            return_value=sdk):
                     output = await facade.build_region_list(
                         'eks', partition_name='aws-cn')

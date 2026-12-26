@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import format_arn
 
 
 class NetworkInterfaces(AWSResources):
@@ -20,5 +19,7 @@ class NetworkInterfaces(AWSResources):
 
     def _parse_network_interface(self, raw_network_interface):
         raw_network_interface['name'] = raw_network_interface['NetworkInterfaceId']
-        raw_network_interface['arn'] = format_arn(self.partition, self.service, self.region, raw_network_interface.get('OwnerId'), raw_network_interface.get('NetworkInterfaceId'), self.resource_type)
+        raw_network_interface['arn'] = format_arn(self.partition, self.service, self.region,
+                                                  raw_network_interface.get('OwnerId'),
+                                                  f"{self.resource_type}/{raw_network_interface.get('NetworkInterfaceId')}")
         return raw_network_interface['NetworkInterfaceId'], raw_network_interface

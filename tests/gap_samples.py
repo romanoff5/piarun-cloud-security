@@ -70,7 +70,7 @@ def _second_page_refused(request):
 
 def _not_recorded(scan):
     """A refused request whose collector neither records a gap nor logs an error. Only the counter of requests knows."""
-    silent = _broken('piarun.providers.aws.pages.report_failure', scan, lambda *_: None)
+    silent = _broken('piarun.providers.aws.gaps.report_failure', scan, lambda *_: None)
     return _broken('core.run_context.RunContext.record_collection_issue', silent, lambda *_, **__: None)
 
 

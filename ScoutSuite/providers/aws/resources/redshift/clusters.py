@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 
 
 class Clusters(AWSResources):
@@ -21,5 +20,6 @@ class Clusters(AWSResources):
     def _parse_cluster(self, raw_cluster):
         name = raw_cluster.pop('ClusterIdentifier')
         raw_cluster['name'] = name
-        raw_cluster['arn'] = format_arn(self.partition, self.service, self.region, self.facade.owner_id, name, self.resource_type)
+        raw_cluster['arn'] = format_arn(self.partition, self.service, self.region,
+                                        self.facade.owner_id, f'{self.resource_type}/{name}')
         return name, raw_cluster

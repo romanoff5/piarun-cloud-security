@@ -22,6 +22,11 @@ def test_published_policy_matches_the_collectors():
     assert policy.check(CATALOGUE) == []
 
 
+def test_requests_of_the_shared_base_are_part_of_the_policy():
+    operations, _ = policy.scan()
+    assert 'identity.py' in operations['sts:GetCallerIdentity'] and 'region_list.py' in operations['ec2:DescribeRegions']
+
+
 def test_policy_files_fit_the_iam_limit_and_grant_only_catalogued_reads():
     granted = set()
     for name, text in policy.expected_files(CATALOGUE).items():

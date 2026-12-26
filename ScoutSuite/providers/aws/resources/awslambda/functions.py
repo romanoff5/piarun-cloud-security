@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import normalize_policy_statements
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id, normalize_policy_statements
 from ScoutSuite.core.rule_evidence import classify_lambda_runtime
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.resources.secret_detection import DETECTOR_VERSION, detect_in_variables, summarize_variable

@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 
 
 class Connections(AWSResources):
@@ -20,5 +19,6 @@ class Connections(AWSResources):
     def _parse_connection(self, raw_connection):
         raw_connection['id'] = raw_connection.pop('connectionId')
         raw_connection['name'] = raw_connection.pop('connectionName')
-        raw_connection['arn'] = format_arn(self.partition, self.service, self.region, raw_connection.get('ownerAccount'), raw_connection.get('id'), self.resource_type)
+        raw_connection['arn'] = format_arn(self.partition, self.service, self.region, raw_connection.get('ownerAccount'),
+                                           f"{self.resource_type}/{raw_connection.get('id')}")
         return raw_connection['id'], raw_connection

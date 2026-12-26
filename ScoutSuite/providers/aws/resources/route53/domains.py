@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_non_provider_id
 
 
 class Domains(AWSResources):
@@ -24,5 +23,6 @@ class Domains(AWSResources):
         domain_dict['auto_renew'] = raw_domain.get('AutoRenew')
         domain_dict['transfer_lock'] = raw_domain.get('TransferLock')
         domain_dict['expiry'] = raw_domain.get('Expiry')
-        domain_dict['arn'] = format_arn(self.partition, self.service, self.region, self.facade.owner_id, domain_dict.get('id'), self.resource_type)
+        domain_dict['arn'] = format_arn(self.partition, self.service, self.region,
+                                        self.facade.owner_id, f"{self.resource_type}/{domain_dict.get('id')}")
         return domain_dict['id'], domain_dict

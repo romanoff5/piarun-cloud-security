@@ -336,23 +336,6 @@
     "function_lines": 69
    }
   },
-  "ScoutSuite/providers/aws/facade/base.py": {
-   "": {
-    "file_lines": 251
-   },
-   "AWSFacade": {
-    "class_lines": 165
-   },
-   "AWSFacade._instantiate_facades": {
-    "cyclomatic": 13,
-    "function_lines": 80
-   },
-   "AWSFacade.build_region_list": {
-    "cognitive": 24,
-    "cyclomatic": 16,
-    "function_lines": 76
-   }
-  },
   "ScoutSuite/providers/aws/facade/bedrock.py": {
    "": {
     "file_lines": 340
@@ -451,7 +434,7 @@
   },
   "ScoutSuite/providers/aws/facade/elbv2.py": {
    "": {
-    "file_lines": 216
+    "file_lines": 215
    },
    "ELBv2Facade": {
     "class_lines": 208
@@ -721,7 +704,7 @@
   },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
-    "file_lines": 326
+    "file_lines": 325
    },
    "RDSFacade": {
     "class_lines": 316
@@ -738,7 +721,7 @@
   },
   "ScoutSuite/providers/aws/facade/s3.py": {
    "": {
-    "file_lines": 593
+    "file_lines": 592
    },
    "S3Facade": {
     "class_lines": 581
@@ -1580,15 +1563,6 @@
    "AWSServicesConfig.__init__": {
     "cyclomatic": 13,
     "function_lines": 85
-   }
-  },
-  "ScoutSuite/providers/aws/utils.py": {
-   "format_arn": {
-    "parameters": 6
-   },
-   "snake_keys": {
-    "cognitive": 18,
-    "nesting": 5
    }
   },
   "ScoutSuite/providers/azure/authentication_strategy.py": {

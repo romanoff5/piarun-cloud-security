@@ -1,8 +1,7 @@
 import json
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.providers.aws.utils import format_arn, normalize_policy_statements
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn, normalize_policy_statements
 
 
 class IdentityPolicies(AWSResources):
@@ -19,4 +18,5 @@ class IdentityPolicies(AWSResources):
         raw_policies = await self.facade.ses.get_identity_policies(self.region, self.identity_name)
         for policy_name, raw_policy in raw_policies.items():
             self[policy_name] = normalize_policy_statements(json.loads(raw_policy))
-            self[policy_name]['arn'] = format_arn(self.partition, self.service, self.region, '', policy_name, self.resource_type)
+            self[policy_name]['arn'] = format_arn(self.partition, self.service, self.region,
+                                                  '', f'{self.resource_type}/{policy_name}')

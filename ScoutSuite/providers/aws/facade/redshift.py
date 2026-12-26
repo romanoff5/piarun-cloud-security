@@ -3,8 +3,7 @@ from asyncio import Lock
 from botocore.utils import ClientError
 
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList
-from ScoutSuite.providers.aws.utils import ec2_classic
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList, ec2_classic
 
 
 class RedshiftFacade(AWSBaseFacade):

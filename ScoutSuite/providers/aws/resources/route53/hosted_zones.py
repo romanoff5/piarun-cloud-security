@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.utils import format_arn
 
 
 class HostedZones(AWSResources):
@@ -25,5 +24,6 @@ class HostedZones(AWSResources):
         hosted_zone_dict['config'] = raw_hosted_zone.get('Config')
         hosted_zone_dict['resource_record_sets'] = await self.facade.route53.get_resource_records(hosted_zone_dict['id'])
         hosted_zone_dict['resource_record_set_count'] = raw_hosted_zone.get('ResourceRecordSetCount')
-        hosted_zone_dict['arn'] = format_arn(self.partition,  self.service, self.region, '', raw_hosted_zone.get('Id'), self.resource_type)
+        hosted_zone_dict['arn'] = format_arn(self.partition,  self.service, self.region,
+                                             '', f"{self.resource_type}/{raw_hosted_zone.get('Id')}")
         return hosted_zone_dict['id'], hosted_zone_dict

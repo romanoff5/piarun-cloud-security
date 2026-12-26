@@ -20,7 +20,7 @@ import botocore.session
 from botocore import xform_name
 
 ROOT = Path(__file__).resolve().parents[1]
-PROVIDER = ROOT / 'ScoutSuite/providers/aws'
+PROVIDER, SHARED = ROOT / 'ScoutSuite/providers/aws', ROOT / 'piarun/providers/aws'  # The collectors, and what they share.
 ACTIONS = PROVIDER / 'policy_actions.json'
 POLICY_DIR = ROOT / 'docs/aws-policy'
 POLICY_NAME = 'scoutsuite-read-only-{}.json'
@@ -34,8 +34,8 @@ FILE_SERVICES = {
     'facade/secretsmanager.py': ('secretsmanager',),
     'facade/wafv2_associations.py': ('cloudfront', 'wafv2'),
 }
-# Generic callers: utils.py gets the operation from the collectors, preflight.py from the catalogue itself.
-PLUMBING = {'facade/utils.py', 'preflight.py'}
+# Generic callers: these get the operation from the collectors, preflight.py from the catalogue itself.
+PLUMBING = {'facade/utils.py', 'clients.py', 'pages.py', 'preflight.py'}
 # Operations whose method name is assembled at run time.
 DYNAMIC = {
     'facade/iam.py': tuple('iam:' + name for name in (
@@ -131,11 +131,11 @@ def scan_file(path, relative):
     return operations, problems
 
 
-def scan(provider=PROVIDER):
+def scan(*folders):
     """operation -> sorted files that name it, plus every unresolved call."""
     operations, problems = {}, []
-    for path in sorted(provider.rglob('*.py')):
-        relative = path.relative_to(provider).as_posix()
+    for folder, path in ((folder, path) for folder in folders or (PROVIDER, SHARED) for path in sorted(folder.rglob('*.py'))):
+        relative = path.relative_to(folder).as_posix()
         found, issues = scan_file(path, relative)
         problems += issues
         for operation in found:

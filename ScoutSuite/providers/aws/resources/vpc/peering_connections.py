@@ -1,8 +1,7 @@
 import ipaddress
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, IncompleteList
-from ScoutSuite.providers.aws.utils import format_arn
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, IncompleteList, format_arn
 
 
 class PeeringConnections(AWSResources):
@@ -31,7 +30,9 @@ class PeeringConnections(AWSResources):
 
     def _parse_peering_connections(self, raw_peering_connection):
         raw_peering_connection['id'] = raw_peering_connection['name'] = raw_peering_connection['VpcPeeringConnectionId']
-        raw_peering_connection['arn'] = format_arn(self.partition, self.service, self.region, '', raw_peering_connection['VpcPeeringConnectionId'], self.resource_type)
+        raw_peering_connection['arn'] = format_arn(self.partition, self.service, self.region,
+                                                   '',
+                                                   f"{self.resource_type}/{raw_peering_connection['VpcPeeringConnectionId']}")
         return raw_peering_connection['id'], raw_peering_connection
 
     @staticmethod

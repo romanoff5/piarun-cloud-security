@@ -1,7 +1,7 @@
 from ScoutSuite.core.console import print_exception, print_warning
-from ScoutSuite.providers.aws.facade.base import AWSBaseFacade
 from ScoutSuite.providers.aws.facade.listings import every_page
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, get_and_set_concurrently, map_concurrently, run_concurrently
+from ScoutSuite.bridge.aws_base import (
+    AWSBaseFacade, AWSFacadeUtils, get_and_set_concurrently, map_concurrently, run_concurrently)
 
 
 class DynamoDBFacade(AWSBaseFacade):

@@ -15,8 +15,8 @@ class Object(object):
 
 # Test methods for AWS Provider
 class TestAWSProviderClass(unittest.TestCase):
-    @mock.patch("ScoutSuite.providers.aws.authentication_strategy.boto3")
-    @mock.patch("ScoutSuite.providers.aws.authentication_strategy.get_caller_identity")
+    @mock.patch("piarun.providers.aws.sign_in.boto3")
+    @mock.patch("piarun.providers.aws.sign_in.get_caller_identity")
     def test_authenticate(self, mock_get_caller_identity, mock_boto3):
 
         aws_authentication_strategy = get_authentication_strategy("aws")
