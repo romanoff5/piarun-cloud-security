@@ -14,7 +14,7 @@ from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from piarun.providers.aws.resources.iam.p3d_s3_grants import (
     _inspect_policy, annotate_instance_s3_grants)
-from ScoutSuite.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
+from piarun.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
 
 REGION = 'eu-central-1'
 RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'

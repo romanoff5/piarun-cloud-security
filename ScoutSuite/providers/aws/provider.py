@@ -144,7 +144,7 @@ class AWSProvider(BaseProvider):
             from ScoutSuite.bridge.aws_collectors import annotate_instance_s3_grants
             annotate_instance_s3_grants(self.services, self.service_list)
         if 'rds' in self.service_list:
-            from ScoutSuite.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
+            from ScoutSuite.bridge.aws_collectors import correlate_rds_monitoring
             correlate_rds_monitoring(self.services, self.service_list)
 
         if 's3' in self.service_list and 'iam' in self.service_list:

@@ -3,15 +3,11 @@
 Read-only DescribeDBClusters inventory. Customer identifiers remain in the
 private report for remediation; CI uses only synthetic identifiers.
 """
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSFacadeUtils, get_non_provider_id, RegionResources
 
 
-class RDSClusters(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class RDSClusters(RegionResources):
     async def fetch_all(self):
         try:
             clusters = await AWSFacadeUtils.get_all_pages(

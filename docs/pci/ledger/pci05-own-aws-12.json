@@ -1,0 +1,42 @@
+{
+  "component": "Own AWS modules, batch 12",
+  "ticket": ".scratch/pci-01r/issues/24-move-local-aws-modules.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/resources/apigateway/__init__.py",
+    "piarun/providers/aws/resources/apigateway/apis.py",
+    "piarun/providers/aws/resources/apigateway/base.py",
+    "piarun/providers/aws/resources/apigateway/domains.py",
+    "piarun/providers/aws/resources/opensearch/__init__.py",
+    "piarun/providers/aws/resources/opensearch/base.py",
+    "piarun/providers/aws/resources/opensearch/domains.py",
+    "piarun/providers/aws/resources/rds/__init__.py",
+    "piarun/providers/aws/resources/rds/clusters.py",
+    "piarun/providers/aws/resources/rds/p3d_monitoring.py",
+    "piarun/providers/aws/resources/rds/p4a_controls.py",
+    "piarun/providers/aws/resources/rds/proxies.py",
+    "piarun/providers/aws/resources/rds/proxy_health.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "The same paths below ScoutSuite/providers/aws, which do not exist in the audited upstream revision",
+      "used_for": "Own code, moved with ticket 24"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47). Only imports, paths and the constructor that RegionResources has now differ"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code",
+    "input": "The tickets of the features, named in MODERNIZATION_PROGRESS.md"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The sessions that wrote these features worked in the inherited program"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0. The tests are those that the modules had before"
+}

@@ -8,7 +8,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.rds.clusters import RDSClusters
+from piarun.providers.aws.resources.rds.clusters import RDSClusters
 
 
 def test_rds_clusters_readonly_inventory_deduplicates_members_and_preserves_evidence():

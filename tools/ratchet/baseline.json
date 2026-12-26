@@ -700,46 +700,6 @@
     "cognitive": 22
    }
   },
-  "ScoutSuite/providers/aws/resources/opensearch/domains.py": {
-   "Domains._parse_domain": {
-    "cognitive": 17
-   }
-  },
-  "ScoutSuite/providers/aws/resources/rds/clusters.py": {
-   "RDSClusters.fetch_all": {
-    "cognitive": 17
-   }
-  },
-  "ScoutSuite/providers/aws/resources/rds/p3d_monitoring.py": {
-   "_alarm_status": {
-    "cognitive": 18
-   },
-   "_event_status": {
-    "cognitive": 30,
-    "cyclomatic": 13
-   },
-   "correlate_rds_monitoring": {
-    "cognitive": 44,
-    "cyclomatic": 11,
-    "function_lines": 51
-   }
-  },
-  "ScoutSuite/providers/aws/resources/rds/p4a_controls.py": {
-   "classify_rds_instance_controls": {
-    "cognitive": 31
-   }
-  },
-  "ScoutSuite/providers/aws/resources/rds/proxies.py": {
-   "RDSProxies.fetch_all": {
-    "cognitive": 25
-   }
-  },
-  "ScoutSuite/providers/aws/resources/rds/proxy_health.py": {
-   "classify_proxy_targets": {
-    "cognitive": 19,
-    "cyclomatic": 11
-   }
-  },
   "ScoutSuite/providers/aws/resources/secretsmanager/secrets.py": {
    "analyze_policy": {
     "cognitive": 36,
@@ -1836,6 +1796,11 @@
     "cognitive": 16
    }
   },
+  "piarun/providers/aws/resources/opensearch/domains.py": {
+   "Domains._parse_domain": {
+    "cognitive": 17
+   }
+  },
   "piarun/providers/aws/resources/organization_cloudtrail_coverage.py": {
    "": {
     "file_lines": 263
@@ -1850,6 +1815,41 @@
     "cognitive": 56,
     "cyclomatic": 20,
     "function_lines": 123
+   }
+  },
+  "piarun/providers/aws/resources/rds/clusters.py": {
+   "RDSClusters.fetch_all": {
+    "cognitive": 17
+   }
+  },
+  "piarun/providers/aws/resources/rds/p3d_monitoring.py": {
+   "_alarm_status": {
+    "cognitive": 18
+   },
+   "_event_status": {
+    "cognitive": 30,
+    "cyclomatic": 13
+   },
+   "correlate_rds_monitoring": {
+    "cognitive": 44,
+    "cyclomatic": 11,
+    "function_lines": 51
+   }
+  },
+  "piarun/providers/aws/resources/rds/p4a_controls.py": {
+   "classify_rds_instance_controls": {
+    "cognitive": 31
+   }
+  },
+  "piarun/providers/aws/resources/rds/proxies.py": {
+   "RDSProxies.fetch_all": {
+    "cognitive": 25
+   }
+  },
+  "piarun/providers/aws/resources/rds/proxy_health.py": {
+   "classify_proxy_targets": {
+    "cognitive": 19,
+    "cyclomatic": 11
    }
   },
   "piarun/providers/aws/resources/s3/exposure.py": {

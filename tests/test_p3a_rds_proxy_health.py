@@ -22,8 +22,8 @@ def rule_result(filename, services):
     return hits, evidence_of(rule, services)
 
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
-from ScoutSuite.providers.aws.resources.rds.proxy_health import classify_proxy_targets
-from ScoutSuite.providers.aws.resources.rds.proxies import RDSProxies
+from piarun.providers.aws.resources.rds.proxy_health import classify_proxy_targets
+from piarun.providers.aws.resources.rds.proxies import RDSProxies
 
 
 def target(state, reason=None):

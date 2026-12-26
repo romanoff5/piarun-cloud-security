@@ -1,6 +1,7 @@
 """REST, HTTP and WebSocket APIs in one shape, with the statuses that the rules read."""
-from ScoutSuite.bridge.aws_collectors import allows_everyone, load_policy, status_of
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws.resources.public_policy import allows_everyone, load_policy
+from piarun.providers.aws.facade.listing import status_of
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
 def open_routes(api):
@@ -32,11 +33,7 @@ def authorization_status(api):
     return 'unknown' if everyone is None else 'open' if everyone else 'policy_restricted'
 
 
-class Apis(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Apis(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.apigateway.get_rest_apis(self.region):
             self._add(self._parse_rest_api(raw))

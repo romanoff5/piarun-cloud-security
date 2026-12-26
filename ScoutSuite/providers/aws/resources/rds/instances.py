@@ -1,6 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.resources.rds.p4a_controls import classify_rds_instance_controls
+from ScoutSuite.bridge.aws_collectors import classify_rds_instance_controls
 
 
 class RDSInstances(AWSResources):

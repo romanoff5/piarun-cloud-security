@@ -1,5 +1,5 @@
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.bridge.aws_collectors import allows_everyone, load_policy
+from piarun.providers.aws import RegionResources
+from piarun.providers.aws.resources.public_policy import allows_everyone, load_policy
 
 
 def enabled_status(options, key='Enabled'):
@@ -32,11 +32,7 @@ def access_status(domain):
     return 'login_required' if domain['fine_grained_access'] == 'enabled' and not domain['anonymous_access'] else 'open'
 
 
-class Domains(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Domains(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.opensearch.get_domains(self.region):
             self[raw['DomainName']] = self._parse_domain(raw)

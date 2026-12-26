@@ -1,5 +1,5 @@
-from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import AWSBaseFacade as AWSFacade
+from piarun.providers.aws import Regions
 
 from .domains import Domains
 

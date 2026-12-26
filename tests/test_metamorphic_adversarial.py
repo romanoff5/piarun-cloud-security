@@ -23,7 +23,7 @@ from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
 from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from piarun.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
 from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
-from ScoutSuite.providers.aws.resources.rds.proxy_health import classify_proxy_targets
+from piarun.providers.aws.resources.rds.proxy_health import classify_proxy_targets
 
 REGION = 'eu-central-1'
 LB_DNS = 'web-123.eu-central-1.elb.amazonaws.com'
