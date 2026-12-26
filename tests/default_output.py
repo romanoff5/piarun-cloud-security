@@ -105,7 +105,8 @@ def _text(path):
         return json.dumps(sorted([error['service'], error['exception']] for error in json.loads(text)))
     if path.name.startswith('scoutsuite_results_'):  # Its parts have a digest each. This is about spaces and line breaks.
         return f'{text[:60]}... {len(text)} characters'
-    return text
+    # The page names its data with the separator of the computer: Windows and Linux differ.
+    return text.replace('src="scoutsuite-results\\', 'src="scoutsuite-results/')
 
 
 def _is_asset(path):
