@@ -1,12 +1,13 @@
 """Collected data of synthetic accounts, as a scan leaves it: careful, everything wrong and without access.
 
-Each one is judged again with missing values and in turned order. A scan runs once; both engines judge what it collected.
+Each one is judged again with missing values and in turned order. A scan runs once.
 """
 import functools
 import importlib
 from pathlib import Path
 import tempfile
 
+from ScoutSuite.bridge.gaps import OF_RULES as REASONS_OF_RULES
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.other_accounts import azure_storage_account, gcp_bucket
@@ -33,12 +34,13 @@ SCANS = {
 
 
 def collected(provider, name):
-    """(services without findings, gaps) of a synthetic scan."""
-    with tempfile.TemporaryDirectory() as folder, scanner.chosen('inherited'):  # Its own gaps are no part of the data.
+    """(services without findings, gaps of the collection) of a synthetic scan."""
+    with tempfile.TemporaryDirectory() as folder:
         results = SCANS[provider][name]()(Path(folder)).results()
     services = {service: {field: value for field, value in results['services'][service].items() if field not in OF_RULES}
                 for service in results['service_list']}
-    return services, results['collection_status'].get('issues') or []
+    return services, [issue for issue in results['collection_status'].get('issues') or []
+                      if issue['reason_code'] not in REASONS_OF_RULES]
 
 
 def turned(value):

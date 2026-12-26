@@ -5,12 +5,12 @@ from types import SimpleNamespace
 
 from ScoutSuite.core.finding_cards import build_resource_cards, build_observation_checks
 from ScoutSuite.core.finding_confidence import build_finding_confidence
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of
 
 
 def assess(policy, path, services, hits=1, status=None, level='danger'):
     rule = SimpleNamespace(evidence_policy=policy, path=path, filename='synthetic.json')
-    summary = evaluate_rule_evidence(rule, services)
+    summary = evidence_of(rule, services)
     finding = {'level': level, 'flagged_items': hits,
                'assessment_status': status or summary['assessment_status'],
                'evaluation_summary': summary}

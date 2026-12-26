@@ -5,8 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
 from ScoutSuite.providers.aws.resources.wafv2.web_acls import WebACLs
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 
 ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
 
@@ -14,8 +13,8 @@ def run(name, services):
     spec = json.loads((ROOT/'findings'/name).read_text())
     rule = SimpleNamespace(filename=name, path=spec['path'], conditions=spec['conditions'],
                            evidence_policy=spec['evidence_policy'], checked_items=0)
-    return (recurse(services, services, rule.path.split('.'), [], rule, True),
-            evaluate_rule_evidence(rule, services))
+    return (flagged(rule, services),
+            evidence_of(rule, services))
 
 def test_ecs_writable_root_including_missing_default():
     async def fetch(region):

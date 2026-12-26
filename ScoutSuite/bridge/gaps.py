@@ -5,10 +5,11 @@ A name that is no service of the provider stands for the whole account. So no ga
 import json
 
 from piarun.rules.declared import NOT_COLLECTED, NOT_EVALUATED
-from ScoutSuite.core.processingengine import RULE_EVALUATION_REASON_CODES
+from ScoutSuite.core.earlier_run import RULE_EVALUATION_REASON_CODES
 
 
 WHOLE_ACCOUNT = 'assessment'
+UNCLASSIFIED = 'UnclassifiedError'
 # Gaps that rules of an earlier run have recorded. This run evaluates its rules again.
 OF_RULES = RULE_EVALUATION_REASON_CODES | {NOT_COLLECTED, NOT_EVALUATED}
 
@@ -33,9 +34,12 @@ def issues_before_rules(provider, context, errors):
     known = _known_services(provider)
     saved = getattr(provider, 'collection_status', None)  # Only a saved report has it before the rules run.
     recorded = [*context.collection_issues, *((saved.get('issues') or []) if isinstance(saved, dict) else [])]
-    found = [{**issue, 'scope': scope} for issue in recorded if issue['reason_code'] not in OF_RULES
+    # Older reports have gaps without a reason. They stay gaps.
+    whole = [{'status': 'partial', 'scope': WHOLE_ACCOUNT, 'reason_code': UNCLASSIFIED,
+              **{name: value for name, value in issue.items() if value}} for issue in recorded]
+    found = [{**issue, 'scope': scope} for issue in whole if issue['reason_code'] not in OF_RULES
              for scope in _scopes(issue['scope'], provider, known)]
     explained = {issue['scope'] for issue in found}
     unexplained = {scope for error in errors for scope in _scopes(error.get('service') or WHOLE_ACCOUNT, provider, known)}
-    return found + [{'status': 'partial', 'scope': scope, 'reason_code': 'UnclassifiedError'}
+    return found + [{'status': 'partial', 'scope': scope, 'reason_code': UNCLASSIFIED}
                     for scope in sorted(unexplained - explained)]

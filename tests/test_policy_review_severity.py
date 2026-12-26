@@ -6,9 +6,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_policy_log_retention
-from ScoutSuite.core.ruleset import PolicyProfileError, Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
+from ScoutSuite.core.policy_profiles import PolicyProfileError
 from ScoutSuite.providers.base.provider import BaseProvider
 
 
@@ -61,7 +62,7 @@ def test_review_default_flags_candidate_but_not_medium_severity(tmp_path):
     path = tmp_path / "review.json"
     path.write_text(json.dumps(data))
     report = _service(_groups())
-    ProcessingEngine(Ruleset("aws", filename=str(path))).run(report)
+    run_rules(Ruleset("aws", str(path)), report)
     f = report.services["cloudwatch"]["findings"][
         "cloudwatch-log-group-unlimited-retention"]
     assert f["flagged_items"] == 1
@@ -79,7 +80,7 @@ def test_no_review_candidates_is_not_a_verified_pass(tmp_path):
     path.write_text(json.dumps(data))
     report = _service({"finite": {
         "retention_status": "configured", "retention_days": 14}})
-    ProcessingEngine(Ruleset("aws", filename=str(path))).run(report)
+    run_rules(Ruleset("aws", str(path)), report)
     f = report.services["cloudwatch"]["findings"][
         "cloudwatch-log-group-unlimited-retention"]
     assert f["flagged_items"] == 0
@@ -89,16 +90,14 @@ def test_no_review_candidates_is_not_a_verified_pass(tmp_path):
 
 
 def test_opt_in_retention_threshold_boundary_and_unknown():
-    profile = Ruleset("aws", filename=str(POLICY))
-    rule = profile.rules["cloudwatch-log-group-retention-exceeds-policy.json"][0]
-    assert rule.args == ["365"]
+    profile = Ruleset("aws", str(POLICY))
+    rule, = [one for one in profile.rules if one.file == "cloudwatch-log-group-retention-exceeds-policy.json"]
+    assert rule.arguments == ("365",)
     assert profile.profile_id == "aws-compliance-policy"
     assert profile.policy_thresholds["max_cloudwatch_retention_days"] == 365
-    # Verify the loaded rule condition, including replacement of _ARG_0_.
-    assert "365" in json.dumps(rule.conditions)
-    assert "_ARG_0_" not in json.dumps(rule.conditions)
+    # The number of flagged groups below shows that the condition got this value for _ARG_0_.
     report = _service(_groups())
-    ProcessingEngine(profile).run(report)
+    run_rules(profile, report)
     f = report.services["cloudwatch"]["findings"][
         "cloudwatch-log-group-retention-exceeds-policy"]
     assert f["level"] == "warning"
@@ -140,7 +139,7 @@ def test_invalid_or_mismatched_policy_rejected(tmp_path, mutate):
     path = tmp_path / "invalid.json"
     path.write_text(json.dumps(p))
     with pytest.raises(PolicyProfileError):
-        Ruleset("aws", filename=str(path))
+        Ruleset("aws", str(path))
 
 
 def test_policy_thresholds_not_silently_accepted_by_unrelated_profiles(tmp_path):
@@ -149,12 +148,12 @@ def test_policy_thresholds_not_silently_accepted_by_unrelated_profiles(tmp_path)
     path = tmp_path / "unrelated.json"
     path.write_text(json.dumps(p))
     with pytest.raises(PolicyProfileError):
-        Ruleset("aws", filename=str(path))
+        Ruleset("aws", str(path))
     p.pop("profile_id")
     p.pop("profile_version")
     path.write_text(json.dumps(p))
     with pytest.raises(PolicyProfileError):
-        Ruleset("aws", filename=str(path))
+        Ruleset("aws", str(path))
 
 
 def test_review_summary_not_promoted_to_issues_or_passed():

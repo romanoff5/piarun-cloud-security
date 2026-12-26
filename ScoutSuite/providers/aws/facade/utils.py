@@ -2,7 +2,7 @@ import boto3
 from botocore.exceptions import ClientError, ReadTimeoutError, ConnectTimeoutError, EndpointConnectionError
 from botocore.config import Config
 
-from ScoutSuite.core.conditions import print_exception
+from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.utils import run_concurrently
 from ScoutSuite.core.run_context import get_current_run_context, safe_collection_issue_code
 

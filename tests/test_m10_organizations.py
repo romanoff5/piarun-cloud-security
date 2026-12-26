@@ -10,10 +10,10 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_organizations_features, classify_organizations_scp)
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.organizations import (
     OrganizationsFacade, HOME_REGIONS, MAX_ACCOUNT_PAGES, PAGE_SIZE)
@@ -292,7 +292,7 @@ def test_rule_engine_feature_and_scp_secure_insecure_unknown(tmp_path):
     provider = SimpleNamespace(services={'organizations': data}, service_list=['organizations'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         findings = data['findings']
         feature = findings['organizations-features-not-enabled']
         scp = findings['organizations-root-scp-not-enabled']

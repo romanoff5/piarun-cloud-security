@@ -33,7 +33,7 @@ def kinds_of(path: Names) -> tuple[str, ...]:
 class DeclaredRule:
     """A rule file with the arguments of one entry of a ruleset.
 
-    fields: the whole file with its arguments filled in, for reports. doubt: why nothing is called secure, for example because
+    fields: the whole file with its arguments filled in, for reports. file, arguments: from the entry. doubt: why nothing is called secure, for example because
     the file has a field that nobody knows. now: the time of the scan.
     """
 
@@ -46,6 +46,8 @@ class DeclaredRule:
     suffix: Text | None = None
     fields: Mapping[str, Any] = FrozenMap()
     doubt: str = ''
+    file: str = ''
+    arguments: tuple[Any, ...] = ()
 
     @property
     def service(self) -> str:

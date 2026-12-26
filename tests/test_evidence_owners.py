@@ -16,8 +16,8 @@ OF_SEVERAL_SERVICES = {'backup-workload-arn-evidence-v1': 'backup', 'p5d-cross-a
 WITHOUT_A_RULE = {'identitycenter-admin-managed-policy-v1'}
 # Names that programs and tests import from the two modules. They were there before ticket 97.
 NAMES = {
-    rule_evidence: """CLASSIFIERS OBSERVED_FIELDS_POLICY OBSERVED_TYPES P5B_EVIDENCE_FIELDS SCOPED_POLICIES UNREAD_VALUES _walk_resources
-        evaluate_rule_evidence evidence_policy_of EvidencePolicy classify_policy_log_retention""",
+    rule_evidence: """CLASSIFIERS OBSERVED_FIELDS_POLICY OBSERVED_TYPES P5B_EVIDENCE_FIELDS SCOPED_POLICIES UNREAD_VALUES
+        evidence_policy_of EvidencePolicy classify_policy_log_retention""",
     finding_confidence: """ATTACK_PATH_POLICIES MONITORING_POLICIES POTENTIAL_EXPOSURE_POLICIES RECOVERY_POLICIES TLS_POLICIES
         build_finding_confidence"""}
 

@@ -19,7 +19,7 @@ def test_the_allowed_directions_have_no_circle():
     ('piarun/engine/run.py', 'from piarun.rules import load\nfrom ..model.item import Item'),
     ('piarun/providers/aws/s3.py', 'import boto3\nfrom botocore.exceptions import ClientError'),
     ('piarun/scan/stages.py', 'from piarun import engine, providers, report'), ('piarun/__init__.py', '"""Piarun."""'),
-    ('ScoutSuite/bridge/engine.py', 'from piarun.engine import run'), ('ScoutSuite/core/rule.py', 'import piarunner'),
+    ('ScoutSuite/bridge/engine.py', 'from piarun.engine import run'), ('ScoutSuite/core/fs.py', 'import piarunner'),
     ('tests/contract/adapter_new.py', 'import piarun.engine')])
 def test_allowed(path, code):
     assert boundaries.problems(path, code) == []
@@ -36,7 +36,7 @@ def test_allowed(path, code):
     ('piarun/providers/aws.py', 'import importlib\nimportlib.import_module("ScoutSuite")',
      'import_module hides what is imported'),
     ('piarun/helpers.py', '', 'helpers is not a part of piarun that docs/adr/0001 knows'),
-    ('ScoutSuite/core/rule.py', 'from piarun.engine import run', 'only ScoutSuite/bridge/ may import piarun')])
+    ('ScoutSuite/core/fs.py', 'from piarun.engine import run', 'only ScoutSuite/bridge/ may import piarun')])
 def test_forbidden(path, code, message):
     found = boundaries.problems(path, code)
     assert len(found) == 1 and found[0].startswith(path) and found[0].endswith(message), found

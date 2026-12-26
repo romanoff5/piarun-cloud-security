@@ -44,7 +44,7 @@ def modifications(clone):
     """Also moves lines between two files: Git finds them only if it looks into files that did not change."""
     text = (clone.root / AWS / 'iam.py').read_bytes().decode('utf-8')
     rest = text[len(_half(text)):]
-    clone.edit({AWS + 'iam.py': _half, AWS + 'ec2.py': lambda other: other + rest, CORE + 'rule.py': lambda other: other + 'X = 1\n'})
+    clone.edit({AWS + 'iam.py': _half, AWS + 'ec2.py': lambda other: other + rest, CORE + 'console.py': lambda other: other + 'X = 1\n'})
 
 
 def deletions(clone):
@@ -52,33 +52,33 @@ def deletions(clone):
 
 
 def renames(clone):
-    clone.git('mv', CORE + 'ruleset.py', CORE + 'set_of_rules.py')
-    clone.git('mv', CORE + 'rule_definition.py', CORE + 'definition.py')
-    clone.edit({CORE + 'definition.py': lambda text: text + 'X = 1\n'})
+    clone.git('mv', CORE + 'fs.py', CORE + 'files.py')
+    clone.git('mv', CORE + 'exceptions.py', CORE + 'errors.py')
+    clone.edit({CORE + 'errors.py': lambda text: text + 'X = 1\n'})
 
 
 def moves(clone):
     clone.git('mv', AWS + 's3.py', 'ScoutSuite/providers/gcp/facade/s3.py')
-    clone.git('mv', CORE + 'set_of_rules.py', 'piarun/engine/set_of_rules.py')
+    clone.git('mv', CORE + 'files.py', 'piarun/engine/files.py')
 
 
 def copies(clone):
-    text = (clone.root / CORE / 'processingengine.py').read_bytes().decode('utf-8')
-    clone.edit({CORE + 'engine_copy.py': text, 'ScoutSuite/providers/azure/engine_copy.py': 'X = 1\n' + text})
+    text = (clone.root / CORE / 'server.py').read_bytes().decode('utf-8')
+    clone.edit({CORE + 'server_copy.py': text, 'ScoutSuite/providers/azure/server_copy.py': 'X = 1\n' + text})
 
 
 def extensions(clone):
     clone.git('mv', CORE + 'old_copy.py', CORE + 'old_copy.txt')
-    clone.git('mv', CORE + 'engine_copy.py', CORE + 'engine_copy.js')
+    clone.git('mv', CORE + 'server_copy.py', CORE + 'server_copy.js')
     clone.git('mv', 'ScoutSuite/output/result_encoder.py', 'ScoutSuite/output/result_encoder.png')
 
 
 def windows_line_endings(clone):
-    clone.edit({CORE + name: _windows for name in ('processingengine.py', 'own.py', 'rule.py')})
+    clone.edit({CORE + name: _windows for name in ('server.py', 'own.py', 'console.py')})
 
 
 def unix_line_endings(clone):
-    clone.edit({CORE + 'processingengine.py': _unix, CORE + 'rule.py': lambda text: _unix(text).replace('    ', '  ')})
+    clone.edit({CORE + 'server.py': _unix, CORE + 'console.py': lambda text: _unix(text).replace('    ', '  ')})
 
 
 def merge(clone):

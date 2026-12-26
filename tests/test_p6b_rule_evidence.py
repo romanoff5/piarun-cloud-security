@@ -13,8 +13,8 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.rule_evidence import OBSERVED_FIELDS_POLICY, OBSERVED_TYPES, _walk_resources, evaluate_rule_evidence
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.core.rule_evidence import OBSERVED_FIELDS_POLICY, OBSERVED_TYPES
+from ScoutSuite.bridge.rulesets import Ruleset, as_the_scanner_sees_it
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
 from ScoutSuite.providers.aws.facade.config import ConfigFacade
@@ -24,7 +24,7 @@ from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade
 from ScoutSuite.providers.aws.resources.config.base import Config
 from ScoutSuite.providers.aws.resources.iam.credentialreports import CredentialReports
-from tests import test_p6b_danger_rules as danger, test_p6b_warning_rules as warning
+from tests import rule_runs, test_p6b_danger_rules as danger, test_p6b_warning_rules as warning
 from tests.test_p6b_danger_rules import DEFAULT, REGION, ROOT, aws_call, evaluate, flagged, in_vpc, regional
 from tests import test_p6e_api_gateway as api_gateway, test_p6e_cis_evidence as cis, test_p6e_opensearch as opensearch
 from tests import test_p6e_eventbridge as eventbridge, test_p6e_stepfunctions as stepfunctions, test_p6e_streaming as streaming
@@ -60,7 +60,7 @@ def loaded_rules(name, tmp_path):
     path = tmp_path / 'ruleset.json'
     path.write_text(json.dumps({'about': 'offline', 'rules': {
         name + '.json': [entry for entry in DEFAULT[name + '.json'] if entry['enabled']]}}))
-    return Ruleset(cloud_provider='aws', filename=str(path), account_id='1').rules[name + '.json']
+    return [as_the_scanner_sees_it(rule) for rule in Ruleset('aws', str(path)).rules]
 
 
 def in_context(function):
@@ -120,13 +120,13 @@ def test_each_declared_field_is_needed_for_a_verdict(rule, tmp_path):
         for name in loaded.evidence['fields']:
             for services in [CASES[rule][0], *CASES[rule][1]]:
                 services = copy.deepcopy(services)
-                before = evaluate_rule_evidence(loaded, services)['counts']
+                before = rule_runs.evidence_of(loaded, services)['counts']
                 *parents, last = name.split('.')
-                for _, resource in _walk_resources(services, parts):
+                for resource in rule_runs.objects_at(services, parts):
                     for parent in parents:
                         resource = resource.get(parent) or {}
                     resource.pop(last, None)
-                after = evaluate_rule_evidence(loaded, services)['counts']
+                after = rule_runs.evidence_of(loaded, services)['counts']
                 assert after['secure'] == after['insecure'] == 0, name
                 assert after['unknown'] == before['secure'] + before['unknown'], name
                 checked += after['unknown']
@@ -152,7 +152,7 @@ def test_organization_trail_gap(state, gap, outcome, tmp_path):
     account = {'m10s_cloudtrail_config_gap': gap, 'm10s_cloudtrail_coverage': {'state': state} if state else {}}
     rule, = loaded_rules('m10s-org-cloudtrail-config-gap', tmp_path)
     items = ['organizations.accounts.1'] if gap else []
-    counts = evaluate_rule_evidence(rule, {'organizations': {'accounts': {'1': account}}}, items)['counts']
+    counts = rule_runs.evidence_of(rule, {'organizations': {'accounts': {'1': account}}}, items)['counts']
     assert counts[outcome] == sum(counts.values()) == 1
 
 

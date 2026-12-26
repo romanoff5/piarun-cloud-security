@@ -32,7 +32,8 @@
     "A digest for each part of a report names the place of a change without a copy of the report",
     "Every sample of a gap has a control: the same scan without the fault is complete",
     "Gaps that do not arrive today are tests too, so that a repair changes them knowingly",
-    "2026-12-26, ticket 99: the digests are those of --engine inherited. Recorded again because the report names the engine; no digest of a finding changed"
+    "2026-12-26, ticket 99: the digests are those of --engine inherited. Recorded again because the report names the engine; no digest of a finding changed",
+    "2026-12-26, ticket 100: the values are those of the new engine. They were recorded after a comparison of all 19 scans with commit 4103175ce; the only difference is the name of three services in the coverage matrix"
   ],
   "author": {
     "responsible": "Repository owner",

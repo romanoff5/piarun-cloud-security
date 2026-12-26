@@ -7,8 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from ScoutSuite.providers.aws.facade.cloudtrail import CloudTrailFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.resources.cloudtrail.root_write_events import RootWriteEvents
 
 REGION='eu-central-1'
@@ -42,8 +41,8 @@ def test_lookupevents_root_write_filtered_without_raw_json_retention():
     c=SimpleNamespace(filename='cloudtrail-root-management-write-recent.json',path=rule['path'],
                       conditions=rule['conditions'],evidence_policy=rule['evidence_policy'],checked_items=0)
     services={'cloudtrail':{'regions':{REGION:{'root_write_events':dict(root)}}}}
-    assert len(recurse(services,services,c.path.split('.'),[],c,True))==1
-    assert evaluate_rule_evidence(c,services)['counts']['insecure']==1
+    assert len(flagged(c, services))==1
+    assert evidence_of(c,services)['counts']['insecure']==1
 
 def test_root_event_history_failure_cannot_appear_complete():
     cli=SimpleNamespace(lookup_events=lambda **kw: (_ for _ in ()).throw(PermissionError('denied')))

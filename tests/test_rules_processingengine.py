@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import pytest
 
 from ScoutSuite import ERRORS_LIST
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from tests.fixtures import DATA, case_key, load_fixture, read_manifest, validate_manifest_catalog
 
 
@@ -30,13 +30,13 @@ def test_declared_aws_rule(case, tmp_path, record_property):
     rule['enabled'] = True
     rules_path = tmp_path / 'rules.json'
     rules_path.write_text(json.dumps({'about': 'offline regression', 'rules': {case['rule']: [rule]}}))
-    ruleset = Ruleset(cloud_provider='aws', filename=str(rules_path))
-    assert len(ruleset.rules[case['rule']]) == 1
+    ruleset = Ruleset('aws', str(rules_path))
+    assert [rule.file for rule in ruleset.rules] == [case['rule']]
     provider = SimpleNamespace(**config)
     service = case['rule'].split('-')[0]
     provider.service_list = [service]
     ERRORS_LIST.clear()
-    ProcessingEngine(ruleset).run(provider)
+    run_rules(ruleset, provider)
     assert not ERRORS_LIST, 'A failed rule evaluation must not count as a passing fixture'
     findings = provider.services[service]['findings']
     assert len(findings) == 1

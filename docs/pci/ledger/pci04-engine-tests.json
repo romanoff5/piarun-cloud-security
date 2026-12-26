@@ -5,8 +5,7 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/test_engine.py",
-    "tests/contract/test_exceptions.py",
-    "tests/contract/new_findings.py"
+    "tests/contract/test_exceptions.py"
   ],
   "sources": [
     {

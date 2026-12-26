@@ -11,13 +11,13 @@
  "violations": {
   "ScoutSuite/__main__.py": {
    "": {
-    "file_lines": 743
+    "file_lines": 706
    },
    "_run_impl": {
-    "cognitive": 120,
-    "cyclomatic": 63,
-    "function_lines": 395,
-    "parameters": 63
+    "cognitive": 111,
+    "cyclomatic": 60,
+    "function_lines": 382,
+    "parameters": 62
    },
    "run": {
     "function_lines": 71,
@@ -30,10 +30,10 @@
   },
   "ScoutSuite/core/cli_parser.py": {
    "": {
-    "file_lines": 521
+    "file_lines": 516
    },
    "ScoutSuiteArgumentParser": {
-    "class_lines": 509
+    "class_lines": 504
    },
    "ScoutSuiteArgumentParser._init_aws_parser": {
     "function_lines": 83
@@ -42,26 +42,12 @@
     "function_lines": 83
    },
    "ScoutSuiteArgumentParser._init_common_args_parser": {
-    "function_lines": 121
+    "function_lines": 116
    },
    "ScoutSuiteArgumentParser.parse_args": {
     "cognitive": 39,
     "cyclomatic": 17,
     "function_lines": 51
-   }
-  },
-  "ScoutSuite/core/conditions.py": {
-   "": {
-    "file_lines": 317
-   },
-   "pass_condition": {
-    "cognitive": 198,
-    "cyclomatic": 97,
-    "function_lines": 249,
-    "nesting": 5
-   },
-   "pass_conditions": {
-    "cognitive": 18
    }
   },
   "ScoutSuite/core/console.py": {
@@ -171,49 +157,6 @@
     "cyclomatic": 12
    }
   },
-  "ScoutSuite/core/processingengine.py": {
-   "ProcessingEngine.run": {
-    "cognitive": 52,
-    "cyclomatic": 14,
-    "function_lines": 78
-   }
-  },
-  "ScoutSuite/core/rule.py": {
-   "Rule.set_definition": {
-    "cognitive": 55,
-    "cyclomatic": 23,
-    "function_lines": 94,
-    "nesting": 6
-   }
-  },
-  "ScoutSuite/core/rule_definition.py": {
-   "RuleDefinition.load": {
-    "cognitive": 27,
-    "cyclomatic": 15
-   }
-  },
-  "ScoutSuite/core/ruleset.py": {
-   "": {
-    "file_lines": 291
-   },
-   "Ruleset": {
-    "class_lines": 202
-   },
-   "Ruleset.__init__": {
-    "parameters": 9
-   },
-   "Ruleset.load": {
-    "cognitive": 16,
-    "nesting": 5
-   },
-   "Ruleset.load_rule_definitions": {
-    "cognitive": 16
-   },
-   "_check_profile": {
-    "cognitive": 35,
-    "cyclomatic": 19
-   }
-  },
   "ScoutSuite/core/run_context.py": {
    "": {
     "file_lines": 436
@@ -224,7 +167,7 @@
   },
   "ScoutSuite/core/semantic_replay.py": {
    "": {
-    "file_lines": 448
+    "file_lines": 442
    },
    "_make_body": {
     "cognitive": 28,
@@ -241,7 +184,7 @@
    },
    "replay_semantic_facts": {
     "cognitive": 16,
-    "function_lines": 58
+    "function_lines": 54
    }
   },
   "ScoutSuite/core/server.py": {
@@ -253,12 +196,6 @@
    },
    "Server.get_item": {
     "cognitive": 22
-   }
-  },
-  "ScoutSuite/core/utils.py": {
-   "recurse": {
-    "function_lines": 63,
-    "parameters": 6
    }
   },
   "ScoutSuite/output/data/html/partials/dashboard.html": {
@@ -409,7 +346,7 @@
   },
   "ScoutSuite/providers/aws/facade/base.py": {
    "": {
-    "file_lines": 253
+    "file_lines": 252
    },
    "AWSFacade": {
     "class_lines": 165
@@ -1915,7 +1852,7 @@
   },
   "ScoutSuite/providers/kubernetes/provider.py": {
    "": {
-    "file_lines": 208
+    "file_lines": 207
    },
    "KubernetesProvider": {
     "class_lines": 198
@@ -2083,7 +2020,7 @@
   },
   "tests/test_m10_ecr.py": {
    "": {
-    "file_lines": 275
+    "file_lines": 272
    }
   },
   "tests/test_m10_ecs.py": {
@@ -2244,27 +2181,27 @@
   },
   "tests/test_metamorphic_adversarial.py": {
    "": {
-    "file_lines": 380
+    "file_lines": 379
    }
   },
   "tests/test_p3b_cross_resource.py": {
    "": {
-    "file_lines": 267
+    "file_lines": 266
    }
   },
   "tests/test_p3d_security_gap_closure.py": {
    "": {
-    "file_lines": 325
+    "file_lines": 324
    }
   },
   "tests/test_p4a_five_coverage_gaps.py": {
    "": {
-    "file_lines": 255
+    "file_lines": 254
    }
   },
   "tests/test_p4b2_iam_paths.py": {
    "": {
-    "file_lines": 278
+    "file_lines": 277
    }
   },
   "tests/test_p4b_iam_evidence_completeness.py": {
@@ -2274,7 +2211,7 @@
   },
   "tests/test_p4b_iam_relationship_graph.py": {
    "": {
-    "file_lines": 235
+    "file_lines": 234
    }
   },
   "tests/test_p4f2_semantic_replay.py": {
@@ -2328,7 +2265,7 @@
   },
   "tests/test_p5c_adversarial_replay.py": {
    "": {
-    "file_lines": 289
+    "file_lines": 286
    }
   },
   "tests/test_p5d2_report_podidentity.py": {
@@ -2433,17 +2370,6 @@
     "parameters": 6
    }
   },
-  "tests/test_utils_conditions.py": {
-   "": {
-    "file_lines": 226
-   },
-   "TestOpinelConditionClass": {
-    "class_lines": 219
-   },
-   "TestOpinelConditionClass.test_pass_condition": {
-    "function_lines": 209
-   }
-  },
   "tools/audit_scan_evidence.py": {
    "analyze": {
     "cognitive": 33,
@@ -2494,12 +2420,12 @@
   },
   "tools/p3c_quality.py": {
    "": {
-    "file_lines": 347
+    "file_lines": 346
    },
    "validate_triads": {
     "cognitive": 55,
     "cyclomatic": 20,
-    "function_lines": 91,
+    "function_lines": 90,
     "nesting": 5
    }
   },
@@ -2561,15 +2487,14 @@
   },
   "tools/verify_distribution.py": {
    "main": {
-    "cognitive": 29,
-    "cyclomatic": 16,
-    "function_lines": 110,
-    "nesting": 5
+    "cognitive": 24,
+    "cyclomatic": 15,
+    "function_lines": 110
    }
   },
   "tools/verify_p5_phase2_pipeline.py": {
    "": {
-    "file_lines": 491
+    "file_lines": 489
    },
    "_assert_assembled": {
     "cognitive": 44,

@@ -3,24 +3,22 @@
 Separate from normal Scout RESULTS and HTML. This module does NOT modify report
 serialization or cloud inventory; it projects only predefined safe enum values,
 HMAC-pseudonymizes resource paths, and reexecutes current supported JSON conditions
-via ScoutSuite's own recursive rule evaluator. No SDK, auth, network or subprocess.
+via the evaluator of every scan. No SDK, auth, network or subprocess.
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import hmac
 import json
 import re
 from dataclasses import dataclass
-from types import SimpleNamespace
 
 from ScoutSuite import __version__ as SCOUT_VERSION
 from ScoutSuite.core.evidence_snapshot import (
     SnapshotError, _account_scope, _canonical, _checked_key, _identity,
     _installed_services, _rule_definition_digest,
 )
-from ScoutSuite.core.utils import recurse
+from ScoutSuite.bridge.conditions import is_flagged
 
 FORMAT = "scoutsuite-semantic-facts"
 VERSION = 1
@@ -415,13 +413,9 @@ def replay_semantic_facts(snapshot, key):
                 unknown += 1
                 continue
             observed = _synthetic_info(adapter, fact["token"], fact["value"])
-            rule = SimpleNamespace(
-                path=adapter.path, conditions=copy.deepcopy(grammar),
-                checked_items=0)
-            # Exact ScoutSuite condition evaluator; no fake decision function.
-            hits = recurse(observed, observed, adapter.path.split("."), [], rule, False)
             checked += 1
-            if hits:
+            # The evaluator of every scan; no fake decision function.
+            if is_flagged(observed, adapter.path, grammar):
                 matched.append(fact["token"])
         partial = (
             snapshot["source_collection_status"] != "observed_complete"

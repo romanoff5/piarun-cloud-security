@@ -19,5 +19,6 @@ asks for. It starts from Scout Suite revision `7909f2fc6186063e5c9e7ddef8c4d7d10
 | 2026-12-26 | A scan of Google Cloud that cannot list the projects is incomplete |
 | 2026-12-26 | Option `--engine` for all providers. With `--engine piarun` the new engine evaluates the rules; without the option nothing changes |
 | 2026-12-26 | The new engine evaluates the rules of every scan. The report names the engine, and a comparison of two reports warns if they had different ones |
+| 2026-12-26 | The engine of Scout Suite and the option `--engine` are gone. A skipped API Gateway, DocumentDB or Step Functions is reported as not assessed and no longer as not in use. Of `0.0.0.0/0` and ranges inside of it, only `0.0.0.0/0` is reported |
 
 A release with changed files adds a line.

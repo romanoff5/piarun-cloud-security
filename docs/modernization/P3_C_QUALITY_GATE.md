@@ -37,9 +37,9 @@ fails on missing/deleted entries and invalid rule references.
 ## Actual-rule synthetic TP / TN / UNKNOWN matrix
 
 The `tests/data/p3c_detection_triads.json` corpus defines 25 synthetic
-triplets. The gate runs the *actual* JSON `conditions` through
-`ScoutSuite.core.utils.recurse`, and the *actual* evidence policy through
-`evaluate_rule_evidence`.
+triplets. The gate runs the *actual* JSON `conditions` through the rule
+engine, and the *actual* evidence policy through the evidence reader of the
+bridge (`tests/rule_runs.py`; until 2026-12-26 the inherited functions).
 
 - Positive configuration → must flag one affected resource and classify
   `insecure` (**TP**), otherwise **FN**.

@@ -15,7 +15,7 @@ from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
 from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from tests.test_p5d_attack_paths import ACCOUNT, OTHER, allow, edges, role, scan, trust_service
 from tools.verify_p5_phase2_pipeline import _aws_provider, _ruleset
 
@@ -73,7 +73,7 @@ def test_cloudgoat_lambda_privesc_role_and_service_trust_pipeline():
     assert graph['edges_count'] == 1
     # Production finding and independently assembled P5-B/B2 metadata.
     provider = _aws_provider(services)
-    ProcessingEngine(_ruleset()).run(provider)
+    run_rules(_ruleset(), provider)
     found = provider.services['iam']['findings']['iam-p5d-role-workload-delegation']
     assert found['flagged_items'] == 1
     assert found['confidence_assessment']['verification_status'] == 'POTENTIAL'
@@ -127,7 +127,7 @@ def test_cloudgoat_attachment_path_without_privileged_profile():
     assert PROFILE in found[0]['evidence']['basis']
     assert graph['status'] == 'complete'
     provider = _aws_provider(services)
-    ProcessingEngine(_ruleset()).run(provider)
+    run_rules(_ruleset(), provider)
     finding = provider.services['iam']['findings']['iam-p5d-user-workload-delegation']
     assert finding['flagged_items'] == 1
     assert finding['confidence_assessment']['verification_status'] == 'POTENTIAL'

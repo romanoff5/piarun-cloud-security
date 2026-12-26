@@ -6,8 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
     build_relationship_graph, _oidc_scope, _permission,
 )
@@ -75,8 +74,8 @@ def run_rule(rule_name, services):
     rule = SimpleNamespace(filename=rule_name, path=d['path'],
                            evidence_policy=d['evidence_policy'],
                            conditions=d['conditions'], checked_items=0)
-    matches = recurse(services, services, rule.path.split('.'), [], rule, True)
-    evidence = evaluate_rule_evidence(rule, services)
+    matches = flagged(rule, services)
+    evidence = evidence_of(rule, services)
     return matches, evidence
 
 

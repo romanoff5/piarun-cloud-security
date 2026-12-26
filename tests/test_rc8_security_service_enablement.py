@@ -13,9 +13,9 @@ from unittest.mock import AsyncMock, patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_accessanalyzer_region, classify_guardduty_region
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from ScoutSuite.providers.aws.facade.guardduty import GuardDutyPublicFacade
@@ -176,7 +176,7 @@ def test_region_rules_flag_only_verified_absence(tmp_path):
                                service_list=['guardduty', 'accessanalyzer'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
         guardduty = provider.services['guardduty']['findings']['guardduty-not-enabled']
         analyzer = provider.services['accessanalyzer']['findings']['accessanalyzer-not-configured']
     finally:

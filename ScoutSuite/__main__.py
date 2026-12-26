@@ -11,18 +11,19 @@ M03: Python lifecycle and synchronous/async API contracts.
 """
 
 import asyncio
+import collections
 import os
 import webbrowser
-from typing import Any, Optional, Dict, List
+from typing import Any, List, Optional
 
 from ScoutSuite import ERRORS_LIST
+from ScoutSuite.bridge.rulesets import Ruleset
+from ScoutSuite.bridge.run import add_filters, evaluate
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
 from ScoutSuite.core.earlier_run import restore_coverage, restore_report, take_over_services
 from ScoutSuite.core.exceptions import RuleExceptions
 from ScoutSuite.core.logged_errors import record_logged_errors
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.core.server import Server
 from ScoutSuite.core.service_coverage import apply_matrix
@@ -32,7 +33,6 @@ from ScoutSuite.providers import get_provider
 from ScoutSuite.providers.base.authentication_strategy_factory import get_authentication_strategy
 
 # Dirty workaround for compatibility with Python >= 3.10
-import collections
 collections.Callable = collections.abc.Callable
 
 
@@ -130,8 +130,7 @@ async def run_async(provider: str,
                     cdn_ranges_update: bool = True,
                     external_waf_dns: bool = False,
                     waf_domains: Optional[List[str]] = None,
-                    preflight: bool = False,
-                    engine: str = 'piarun') -> int:
+                    preflight: bool = False) -> int:
     """Run ScoutSuite as an async coroutine.
     
     This is the explicit awaitable programmatic entry point.
@@ -139,8 +138,6 @@ async def run_async(provider: str,
     
     The caller manages their own loop lifecycle - we do not close it.
     """
-    if engine not in ('inherited', 'piarun'):
-        raise ValueError(f'There is no engine {engine!r}')
     # Configure the debug level
     set_logger_configuration(debug, quiet, log_file)
 
@@ -215,8 +212,7 @@ async def run_async(provider: str,
             cdn_ranges_update=cdn_ranges_update,
             external_waf_dns=external_waf_dns,
             waf_domains=waf_domains,
-            preflight=preflight,
-            engine=engine
+            preflight=preflight
         )
     finally:
         await context.aclose()
@@ -233,24 +229,6 @@ async def _run_sync(provider: str, max_workers: int = 10, max_rate: Optional[int
         return 130
     finally:
         await context.aclose()
-
-
-def _assess(cloud_provider, context, engine, ruleset, ip_ranges):
-    """Evaluate the rules with the chosen engine. Returns the ruleset."""
-    collection_errors = list(context.errors)
-    finding_rules = Ruleset(
-        cloud_provider=cloud_provider.provider_code,
-        environment_name=cloud_provider.environment,
-        filename=ruleset,
-        ip_ranges=ip_ranges,
-        account_id=cloud_provider.account_id
-    )
-    if engine == 'inherited':
-        ProcessingEngine(finding_rules).run(cloud_provider)
-    else:
-        from ScoutSuite.bridge.run import evaluate  # With the inherited engine, nothing of piarun is loaded.
-        evaluate(cloud_provider, context, finding_rules, ip_ranges, collection_errors)
-    return finding_rules
 
 
 async def _run_impl(context: RunContext,
@@ -308,7 +286,6 @@ async def _run_impl(context: RunContext,
                     force_write: bool = False,
                     debug: bool = False,
                     quiet: bool = False,
-                    engine: str = 'piarun',
                     no_browser: bool = False,
                     programmatic_execution: bool = False,
                     strict_completeness: bool = False,
@@ -518,7 +495,8 @@ async def _run_impl(context: RunContext,
     # Analyze config
     try:
         print_info('Running rule engine')
-        finding_rules = _assess(cloud_provider, context, engine, ruleset, ip_ranges)
+        finding_rules = Ruleset(cloud_provider.provider_code, ruleset, cloud_provider.environment, ip_ranges)
+        evaluate(cloud_provider, context, finding_rules)
     except Exception as e:
         print_exception('Failure while running rule engine: {}'.format(e))
         return 106
@@ -526,15 +504,7 @@ async def _run_impl(context: RunContext,
     # Create display filters
     try:
         print_info('Applying display filters')
-        filter_rules = Ruleset(
-            cloud_provider=cloud_provider.provider_code,
-            environment_name=cloud_provider.environment,
-            filename='filters.json',
-            rule_type='filters',
-            account_id=cloud_provider.account_id
-        )
-        processing_engine = ProcessingEngine(filter_rules)
-        processing_engine.run(cloud_provider)
+        add_filters(cloud_provider)
     except Exception as e:
         print_exception('Failure while applying display filters: {}'.format(e))
         return 107
@@ -578,7 +548,7 @@ async def _run_impl(context: RunContext,
     try:
         print_info('Running post-processing engine')
         run_parameters = {'services': services, 'skipped_services': skipped_services, 'regions': regions,
-                          'excluded_regions': excluded_regions, 'engine': engine}
+                          'excluded_regions': excluded_regions, 'engine': 'piarun'}
         cloud_provider.postprocessing(report.current_time, finding_rules, run_parameters)
     except Exception as e:
         print_exception('Failure while running post-processing engine: {}'.format(e))
@@ -605,12 +575,7 @@ async def _run_impl(context: RunContext,
     # have been recorded. A saved report keeps its own matrix.
     if provider == 'aws' and not fetch_local:
         from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
-        enabled_rule_counts = {}
-        for configurations in finding_rules.rules.values():
-            for rule in configurations:
-                if rule.enabled:
-                    enabled_rule_counts[rule.service] = (
-                        enabled_rule_counts.get(rule.service, 0) + 1)
+        enabled_rule_counts = collections.Counter(rule.service for rule in finding_rules.rules)
         matrix = build_aws_coverage_matrix(
             cloud_provider.service_list, cloud_provider.services, context,
             requested_regions=regions, excluded_regions=excluded_regions,
@@ -705,8 +670,7 @@ def run(provider,
         cdn_ranges_update=True,
         external_waf_dns=False,
         waf_domains=None,
-        preflight=False,
-        engine='piarun'):
+        preflight=False):
     """
     Run a scout job - backward compatible wrapper.
     
@@ -736,7 +700,6 @@ def _extract_run_args(args: dict) -> dict:
         access_secret report_name report_dir timestamp services skipped_services list_services result_format
         database_name host_ip host_port max_workers regions excluded_regions fetch_local update max_rate
         ip_ranges ip_ranges_name_key ruleset exceptions force_write debug quiet no_browser waf_domains
-        engine
     """.split()
     defaults = {'preflight': False, 'strict_completeness': False, 'cdn_ranges_update': True, 'external_waf_dns': False}
     return {**{name: args.get(name) for name in taken}, **{name: args.get(name, value) for name, value in defaults.items()},

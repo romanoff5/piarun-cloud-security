@@ -5,8 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 
 RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
@@ -19,8 +18,8 @@ def check_rule(name, services):
                           conditions=rule['conditions'],
                           evidence_policy=rule['evidence_policy'],
                           id_suffix=rule.get('id_suffix'), checked_items=0)
-    hits = recurse(services, services, cfg.path.split('.'), [], cfg, True)
-    evidence = evaluate_rule_evidence(cfg, services)
+    hits = flagged(cfg, services)
+    evidence = evidence_of(cfg, services)
     return hits, evidence
 
 from ScoutSuite.providers.aws.facade.athena_audit import AthenaAuditFacade

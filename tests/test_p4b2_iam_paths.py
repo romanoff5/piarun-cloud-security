@@ -7,8 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
@@ -88,8 +87,8 @@ def check(name, data):
     rule = json.loads((ROOT / "findings" / name).read_text(encoding="utf-8"))
     cfg = SimpleNamespace(filename=name, path=rule["path"], conditions=rule["conditions"],
                           evidence_policy=rule["evidence_policy"], checked_items=0)
-    hits = recurse(data, data, cfg.path.split("."), [], cfg, True)
-    return hits, evaluate_rule_evidence(cfg, data)
+    hits = flagged(cfg, data)
+    return hits, evidence_of(cfg, data)
 
 
 def test_user_passrole_privileged_service_and_json_finding():

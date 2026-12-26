@@ -1,12 +1,11 @@
-"""The document about rule files is complete, and today's engine answers as it says. Exceptions are known disagreements."""
+"""The document about rule files is complete. test_operators.py and test_declared_rules.py ask the engine about each case."""
 import json
 import re
 
 import pytest
 
-from tests.contract import adapter_current as engine
-from tests.contract.operator_cases import MET, NOT_MET, OPERATOR_CASES, UNKNOWN, VARIES
-from tests.contract.rule_file_cases import RULE, RULE_FILE_CASES, SERVICES
+from tests.contract.operator_cases import MET, NOT_MET, OPERATOR_CASES
+from tests.contract.rule_file_cases import RULE, RULE_FILE_CASES
 from tests.contract.rule_format import (
     ENTRY_FIELDS, MACROS, OPERATORS, RULE_OPTIONAL, RULE_REQUIRED, RULESET_FIELDS, condition_problems, rule_problems,
     ruleset_problems)
@@ -14,7 +13,6 @@ from tests.fixtures import ROOT
 
 PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir() if (path / 'rules').is_dir())
 DOCUMENT = (ROOT / 'docs/pci/RULE-FORMAT.md').read_text(encoding='utf-8')
-WORDS = {True: MET, False: NOT_MET, None: UNKNOWN}
 
 
 def files(provider, folder):
@@ -58,23 +56,6 @@ def test_every_operator_has_the_answers_that_matter():
     for operator, outcomes in answers.items():
         assert 'None' in outcomes, f'{operator}: no case without a value'
         assert {MET, NOT_MET} <= set(outcomes.values()), operator
-
-
-@pytest.mark.parametrize('case', OPERATOR_CASES, ids=lambda case: f'{case.operator}-{case.value!r}'[:60])
-def test_an_operator_today(case):
-    assert bool(case.disagreement) is (case.outcome != case.today)
-    if case.today != VARIES:
-        assert WORDS[engine.answer(case.operator, case.expected, case.value)] == case.today
-
-
-@pytest.mark.parametrize('case', RULE_FILE_CASES, ids=lambda case: case.name)
-def test_a_rule_file_today(case, tmp_path):
-    findings = engine.judge(tmp_path, {**RULE, **case.rule}, case.entries, SERVICES)
-    expected = case.today or case.findings
-    assert set(findings) == set(expected)
-    for rule_id, values in expected.items():
-        found = {'undetermined_items': [], **findings[rule_id]}
-        assert {name: found.get(name) for name in values} == values
 
 
 def test_each_disagreement_is_in_the_list():

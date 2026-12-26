@@ -11,8 +11,8 @@ import io
 import json
 from pathlib import Path
 
+from ScoutSuite.core.earlier_run import RULE_EVALUATION_REASON_CODES
 from ScoutSuite.core.item_identity import counterpart, item_key, steps
-from ScoutSuite.core.processingengine import RULE_EVALUATION_REASON_CODES
 from ScoutSuite.core.run_differences import warnings_about
 from ScoutSuite.output.result_encoder import SqlLiteEncoder, validate_results
 

@@ -11,8 +11,8 @@ For every case:
 2. Deep-copy it and mutate exactly one raw input field (or replace one
    resource collection as a single structural mutation).
 3. Recompute the *production* classifier/correlator and run the *published*
-   JSON finding through Scout Suite's recursive rule traversal and
-   `evaluate_rule_evidence`.
+   JSON finding through the rule engine and the evidence reader of the
+   bridge (`tests/rule_runs.py`).
 4. Check both the finding count and the evidence-state classification.
 5. Ensure that missing or denied API data produces `UNKNOWN`, not
    `secure`/PASS, and that inapplicable resources produce

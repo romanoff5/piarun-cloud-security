@@ -14,10 +14,10 @@ from unittest.mock import AsyncMock, patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (classify_ec2_user_data_secrets, classify_ecs_environment_secrets,
                                            classify_lambda_environment_secrets)
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -225,7 +225,7 @@ def test_secret_rules_flag_detected_and_mark_unreadable_incomplete(tmp_path):
         'ecs': {'regions': {REGION: {'task_definitions': tasks}}}}, service_list=['ec2', 'awslambda', 'ecs'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
     finally:
         context.cleanup()
     ec2 = provider.services['ec2']['findings']['ec2-instance-with-user-data-secrets']

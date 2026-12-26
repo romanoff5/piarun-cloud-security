@@ -8,11 +8,11 @@ from unittest.mock import AsyncMock, Mock, patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_inspector2_account, classify_inspector2_coverage, CLASSIFIERS,
 )
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.providers.aws.facade.inspector2 import (
@@ -190,7 +190,7 @@ def test_scan_type_rule_evidence_no_duplicate_account_or_coverage_rule(tmp_path)
         service_list=['inspector2'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rule_path))).run(provider)
+        run_rules(Ruleset('aws', str(rule_path)), provider)
         rows = provider.services['inspector2']['findings']
         assert set(rows) == {
             'inspector2-account-disabled', 'inspector2-coverage-inactive',

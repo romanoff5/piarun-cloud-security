@@ -11,8 +11,8 @@ from unittest.mock import AsyncMock, Mock, patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, PAGE_SIZE
@@ -280,7 +280,7 @@ def test_member_account_rule_displays_real_account_ids_and_unknown(tmp_path):
         service_list=['inspector2'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         finding = provider.services['inspector2']['findings']['inspector2-member-account-disabled']
         assert finding['flagged_items'] == 1
         assert finding['assessment_status'] == 'incomplete'

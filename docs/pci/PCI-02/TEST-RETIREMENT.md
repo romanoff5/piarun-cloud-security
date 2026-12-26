@@ -2,6 +2,7 @@
 
 2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md). Ticket: [11](../../../.scratch/pci-01r/issues/11-coverage-equivalence.md).
 **Nothing is deleted here.** An inherited test goes together with the component it tests, and only with proof that no protection is lost.
+Gone with PCI-04: `test_utils_conditions.py` and `test_rules_ruleset.py` with their five fixtures ([proof](../PCI-04/TEST-STRENGTH.md)). The list below stays as it was counted.
 
 ## Files
 

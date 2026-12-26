@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from ScoutSuite.core import undetermined
-from ScoutSuite.core.conditions import pass_condition
+from tests.rule_runs import answers, decide
 from tests.test_p6b_danger_rules import (
     ACCOUNT, FACADE, REGION, ClusterSecurityGroups, RDSSecurityGroups, SecurityGroups, evaluate, flagged, in_vpc, regional)
 from tests.fixtures import ROOT
 
+RULE_PATH = '{}.regions.id.security_groups.id.IPRanges.id.CIDRIP'
 HALVES, HALVES_6 = ['0.0.0.0/1', '128.0.0.0/1'], ['::/1', '8000::/1']
 # Ranges, and the positions of those that a rule names.
 CASES = [
@@ -82,7 +82,7 @@ def test_databases(rule, cidrs, positions, tmp_path):
     (group,) = services[rule.split('-')[0]]['regions'][REGION]['security_groups']
     path = f'{rule.split("-")[0]}.regions.{REGION}.security_groups.{group}.IPRanges'
     findings = evaluate(rule, services, tmp_path)
-    assert findings[rule]['items'] == [f'{path}.{position}.CIDRIP' for position in positions]
+    assert sorted(findings[rule]['items']) == [f'{path}.{position}.CIDRIP' for position in positions]
     assert findings[rule]['checked_items'] == len(cidrs)
 
 
@@ -113,10 +113,10 @@ def test_a_range_without_a_value_stays_undetermined(rule):
     services, service = database(rule, ['10.0.0.0/8', None]), rule.split('-')[0]
     (group,) = services[service]['regions'][REGION]['security_groups']
     conditions = json.loads((RULES / f'{rule}.json').read_text(encoding='utf-8'))['conditions']
-    path = [service, 'regions', REGION, 'security_groups', group, 'IPRanges']
-    assert [undetermined.evaluate(services, [*path, position, 'CIDRIP'], conditions) for position in '01'] == [False, None]
+    path, item = RULE_PATH.format(service), f'{service}.regions.{REGION}.security_groups.{group}.IPRanges.%s.CIDRIP'
+    assert answers(services, path, conditions) == {item % 0: None, item % 1: None}  # Together they could be everything.
     # A ruleset may add conditions of its own to the list. They must keep narrowing the rule.
-    assert undetermined.evaluate(services, [*path, '0', 'CIDRIP'], [*conditions, ['this', 'equal', '10.0.0.0/8']]) is False
+    assert answers(services, path, [*conditions, ['this', 'equal', '192.0.2.0/24']])[item % 0] is False
 
 
 @pytest.mark.parametrize('rule', sorted({case[0] for case in EC2_RULES} | set(DATABASE_RULES)))
@@ -129,7 +129,6 @@ def test_the_advice_fits_split_ranges(rule):
 @pytest.mark.parametrize('field', ['CIDR', 'CIDRIP'])
 def test_the_operator(field):
     ranges = [{field: cidr, 'Status': 'authorized'} for cidr in ['10.0.0.0/8', *HALVES]]
-    answers = [pass_condition(ranges, 'openToEveryoneWith', cidr) for cidr in ['10.0.0.0/8', *HALVES, 'None']]
-    assert answers == [False, True, True, False]
-    assert pass_condition(ranges[:2], 'openToEveryoneWith', HALVES[0]) is False
-    assert undetermined.decide(None, 'openToEveryoneWith', HALVES[0]) is None
+    assert [decide(ranges, 'openToEveryoneWith', cidr) for cidr in ['10.0.0.0/8', *HALVES]] == [False, True, True]
+    assert decide(ranges[:2], 'openToEveryoneWith', HALVES[0]) is False
+    assert decide(None, 'openToEveryoneWith', HALVES[0]) is None

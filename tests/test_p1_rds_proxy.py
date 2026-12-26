@@ -7,8 +7,7 @@ from unittest.mock import AsyncMock,patch
 from ScoutSuite.providers.aws.resources.rds.proxies import RDSProxies
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 
 NAME='rds-proxy-require-tls-disabled.json'
 def test_proxy_tls_status_and_rule():
@@ -27,8 +26,8 @@ def test_proxy_tls_status_and_rule():
                      'ScoutSuite/providers/aws/rules/findings'/NAME).read_text())
     cfg=SimpleNamespace(filename=NAME,conditions=rule['conditions'],path=rule['path'],
                         evidence_policy=rule['evidence_policy'],checked_items=0)
-    hits=recurse(services,services,cfg.path.split('.'),[],cfg,True)
-    evidence=evaluate_rule_evidence(cfg,services)
+    hits=flagged(cfg, services)
+    evidence=evidence_of(cfg,services)
     assert len(hits)==1
     assert evidence['counts']['insecure']==1
     assert evidence['counts']['secure']==1

@@ -1,4 +1,7 @@
 """An opt-in policy contract for AWS compliance-review findings."""
+import re
+
+
 COMPLIANCE_PROFILE_ID = "aws-compliance-policy"
 POLICY_RULE_REQUIREMENTS = {
  "vpc-default-with-igw-and-no-network-interfaces-review.json": "disallow_unused_default_vpc_with_igw",
@@ -48,6 +51,70 @@ def validate_compliance_thresholds(profile):
                 raise ValueError("Retention threshold and rule argument must match")
         elif values.get(requirement) is not True:
             raise ValueError("Selected policy rule must have an explicit true requirement")
+
+
+class PolicyProfileError(ValueError):
+    """Invalid opt-in policy profile; never fall back to an empty ruleset."""
+
+
+def check_profile(data):
+    """Validate optional profile metadata without changing legacy rulesets."""
+    values = (data.get('profile_id'), data.get('profile_version'))
+    if all(value is None for value in values):
+        if 'policy_thresholds' in data:
+            raise PolicyProfileError('Thresholds require a compliance profile')
+        return
+    if not all(isinstance(value, str) and value for value in values):
+        raise PolicyProfileError('Profile ID and version must both be present')
+    _check_header(data)
+    _check_thresholds(data)
+    if data.get('benchmark') is not None:
+        _check_benchmark(data['benchmark'])
+        _check_mappings(data.get('control_mappings'), data['rules'])
+
+
+def _check_header(data):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,63}', data['profile_id']):
+        raise PolicyProfileError('Invalid profile ID')
+    if not re.fullmatch(r'[0-9]{4}\.[0-9]{1,2}\.[0-9]+', data['profile_version']):
+        raise PolicyProfileError('Invalid profile version')
+    if data.get('schema_version') != 1:
+        raise PolicyProfileError('Unsupported policy profile schema version')
+    if not isinstance(data.get('rules'), dict) or not data['rules']:
+        raise PolicyProfileError('Profile must explicitly select rule definitions')
+
+
+def _check_thresholds(data):
+    if data['profile_id'] == COMPLIANCE_PROFILE_ID:
+        try:
+            validate_compliance_thresholds(data)
+        except ValueError as exc:
+            raise PolicyProfileError(str(exc)) from exc
+    elif 'policy_thresholds' in data:
+        raise PolicyProfileError('Policy thresholds are restricted to the compliance profile')
+
+
+def _check_benchmark(benchmark):
+    if (not isinstance(benchmark, dict)
+            or benchmark.get('coverage') != 'partial'
+            or not isinstance(benchmark.get('id'), str)
+            or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){2}', str(benchmark.get('version')))):
+        raise PolicyProfileError('Invalid partial benchmark metadata')
+
+
+def _check_mappings(mappings, rules):
+    if not isinstance(mappings, dict) or not mappings:
+        raise PolicyProfileError('Benchmark crosswalk must declare mapped rules')
+    for rule_name, entries in mappings.items():
+        if rule_name not in rules or not isinstance(entries, list) or not entries:
+            raise PolicyProfileError('Benchmark crosswalk references an undeclared rule')
+        if not all(map(_is_candidate, entries)):
+            raise PolicyProfileError('Unverified benchmark crosswalk entry')
+
+
+def _is_candidate(entry):
+    return (isinstance(entry, dict) and entry.get('coverage') == 'candidate'
+            and bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+)+', str(entry.get('control_id', '')))))
 
 
 def policy_requirement_for(rule):

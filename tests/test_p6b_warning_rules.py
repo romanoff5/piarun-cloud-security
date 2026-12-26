@@ -5,7 +5,6 @@ empty inventory and a failed collection.
 """
 
 import asyncio
-import copy
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
@@ -41,6 +40,7 @@ from ScoutSuite.providers.aws.resources.vpc.flow_logs import FlowLogs
 from ScoutSuite.providers.aws.resources.vpc.network_acls import NetworkACLs
 from ScoutSuite.providers.aws.resources.vpc.peering_connections import PeeringConnections
 from ScoutSuite.providers.aws.resources.vpc.subnets import Subnets
+from tests.rule_runs import nothing_of
 from tests.test_p6b_danger_rules import (
     ACCOUNT, FACADE, REGION, assume, aws_call, evaluate, flagged, in_vpc, load_balancer, regional, role, root_account)
 
@@ -440,7 +440,7 @@ def test_secure_resource_is_evaluated_and_not_flagged(rule, tmp_path):
 @pytest.mark.parametrize('rule', sorted(CASES))
 def test_empty_and_failed_collection_differ(rule, tmp_path):
     service = rule.split('-')[0]
-    empty = evaluate(rule, {service: {}}, tmp_path)
+    empty = evaluate(rule, nothing_of(rule), tmp_path) if nothing_of(rule) else {}
     failed = evaluate(rule, {service: {}}, tmp_path, collection_issue=True)
     assert flagged(empty) == flagged(failed) == {}
     assert all(finding.get('assessment_status') != 'incomplete' for finding in empty.values())

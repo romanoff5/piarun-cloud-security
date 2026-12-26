@@ -1,4 +1,4 @@
-"""One synthetic example for each kind of collection gap that the scanner records today: the table in ticket 94 of PCI-04.
+"""One synthetic example for each kind of collection gap that the scanner records: the table in ticket 94 of PCI-04.
 
 A fault is put into the answers of the provider where an answer can cause it, and into the scanner only where none can.
 """
@@ -23,16 +23,12 @@ CLEAR_TEXT = 'storageaccount-account-allowing-clear-text'
 
 @dataclasses.dataclass(frozen=True)
 class Sample:
-    """scan: a folder to a run. gap: (status, scope, reason code) in the results. rule: if only this rule is concerned.
-
-    arrives: whether the findings of the service say today that data is missing.
-    """
+    """scan: a folder to a run. gap: (status, scope, reason code) in the results. rule: if only this rule is concerned."""
 
     service: str
     scan: Callable
     gap: tuple | None
     rule: str = ''
-    arrives: bool = True
 
 
 def _raise(*_, **__):
@@ -50,7 +46,7 @@ def _azure(https_only=True):
 
 def _broken(target, scan, replacement=_raise):
     def run(folder):
-        with patch('ScoutSuite.' + target.removeprefix('ScoutSuite.'), replacement):
+        with patch(target if target.startswith(('ScoutSuite.', 'piarun.')) else 'ScoutSuite.' + target, replacement):
             return scan(folder)
     return run
 
@@ -108,6 +104,7 @@ def _google_without_projects(folder):
 REFUSED = _aws(SNS, {'sns:ListTopics': denied()})
 REFUSED_GAP = ('denied', SNS, 'AccessDenied')
 UNCLASSIFIED = ('partial', 'assessment', 'UnclassifiedError')
+NOT_COLLECTED = ('partial', STORAGE, 'RulePathNotCollected')
 CONTROLS = {SNS: _aws(SNS), SQS: _aws(SQS), REDSHIFT: _aws(REDSHIFT), STORAGE: _azure()}
 SAMPLES = {
     'G-01 refused': Sample(SNS, REFUSED, REFUSED_GAP),
@@ -134,15 +131,15 @@ SAMPLES = {
     'G-14 saved without status': Sample(SNS, _again(_aws(SNS), scanner.replay, lambda results: results.pop('collection_status')),
                                         ('partial', 'assessment', 'EarlierReportWithoutStatus')),
     'G-15 no value': Sample(STORAGE, _azure(None), ('partial', STORAGE, 'RuleEvidenceUnknown'), CLEAR_TEXT),
-    'G-17 error in a rule': Sample(STORAGE, _broken('core.processingengine.recurse', _azure()),
-                                   ('failed', STORAGE, 'RuleEvaluation')),
+    'G-17 error in a rule': Sample(STORAGE, _broken('piarun.rules.declared.decide', _azure()),
+                                   ('partial', STORAGE, 'RuleEvidenceUnknown'), CLEAR_TEXT),
+    'G-17 error in the evidence': Sample(SNS, _broken('ScoutSuite.bridge.evidence.evidence_policy_of', _aws(SNS)),
+                                         ('failed', SNS, 'RuleEvaluation')),
     'G-18 counted request': Sample(SNS, _not_recorded(REFUSED), None),
     'G-19 Region without an answer': Sample(SNS, _aws(SNS, regions=['eu-west-1', 'eu-central-1']), None),
-    'G-21 after collection': Sample(STORAGE, _broken(CALLBACKS, _azure(), lambda *_: print_exception('synthetic')), UNCLASSIFIED,
-                                    arrives=False),
-    'G-22 inventory is null': Sample(STORAGE, _with_inventory(lambda one: one.update(storage_accounts=None)), UNCLASSIFIED,
-                                     arrives=False),
-    'G-23 no inventory': Sample(STORAGE, _with_inventory(lambda one: one.pop('storage_accounts')), None, arrives=False),
-    'G-24 rule file': Sample(STORAGE, _missing_rule_file, UNCLASSIFIED, arrives=False),
+    'G-21 after collection': Sample(STORAGE, _broken(CALLBACKS, _azure(), lambda *_: print_exception('synthetic')), UNCLASSIFIED),
+    'G-22 inventory is null': Sample(STORAGE, _with_inventory(lambda one: one.update(storage_accounts=None)), NOT_COLLECTED),
+    'G-23 no inventory': Sample(STORAGE, _with_inventory(lambda one: one.pop('storage_accounts')), NOT_COLLECTED),
+    'G-24 rule file': Sample(STORAGE, _missing_rule_file, ('failed', 'assessment', 'RuleNotEvaluated')),
     'G-25 no projects': Sample('cloudstorage', _google_without_projects, ('partial', 'cloudstorage', 'UnclassifiedError')),
 }

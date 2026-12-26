@@ -1,6 +1,7 @@
 """Help for the tests of declared rules: rule files in a folder, collected data as a tree, and findings in short."""
 import copy
 import datetime
+import functools
 import json
 
 from piarun.contracts import from_schema_1
@@ -67,3 +68,9 @@ def product_reader(provider, kind='findings'):
     files, data = RuleFolder([PRODUCT / 'providers' / provider / 'rules']), RuleFolder([PRODUCT / 'data'])
     ranges = RangeFiles(data, {'ip-ranges-from-args': {'prefixes': []}}, NOW)
     return files, RulesetReader(files, ranges, NOW, kind)
+
+
+@functools.cache
+def default_ruleset(provider='aws'):
+    files, reader = product_reader(provider)
+    return reader.read(files.read('rulesets/default.json'), 'default')

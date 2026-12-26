@@ -1,8 +1,7 @@
-"""What a scan leaves with --engine inherited, the way back: exit code, files, and one digest for each part of the report.
+"""What a scan leaves: exit code, files, and one digest for each part of the report.
 
-`tests/data/default-output.json` holds the values from before the option existed, when this was the only engine. Since then only
-the name of the engine was added to the report. The digests say nothing about whether the output is right; the rule cases in
-tests/contract do that. tests/test_engine_option.py compares the default engine with it. When a change of the report is intended:
+`tests/data/default-output.json` holds the values from when ticket 100 removed the inherited engine. The digests say nothing about
+whether the output is right; the rule cases in tests/contract do that. When a change of the report is intended:
 
     python -B -m tests.default_output FOLDER     # write what the digests are made of; compare two commits with a diff tool
     python -B -m tests.default_output --record   # write new values and name the reason in the commit
@@ -124,17 +123,12 @@ def output_of(scan, folder):
     return run.exit_code, own, {**texts, **(_results(run) if has_results else {})}
 
 
-def inherited_output(scan, folder):
-    with scanner.chosen('inherited'):
-        return output_of(scan, folder)
-
-
 def digest(text):
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
 
 
 def summary_of(scan, folder):
-    code, files, parts = inherited_output(scan, folder)
+    code, files, parts = output_of(scan, folder)
     return {'exit_code': code, 'files': files, 'parts': {name: digest(text) for name, text in parts.items()}}
 
 
@@ -163,7 +157,7 @@ def interfaces():
 def _write(folder):
     for scan in SCANS:
         with tempfile.TemporaryDirectory() as temporary:
-            _, _, parts = inherited_output(scan, Path(temporary))
+            _, _, parts = output_of(scan, Path(temporary))
         for name, text in parts.items():
             path = folder / scan.replace(' ', '-') / (name.replace('/', '-') + '.txt')
             path.parent.mkdir(parents=True, exist_ok=True)

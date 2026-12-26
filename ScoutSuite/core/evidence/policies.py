@@ -90,7 +90,7 @@ def _classifier_of(policy, rule):
 def evidence_policy_of(rule, items=()):
     """The policy of a rule, or None if it has none. items: paths that the rule flagged.
 
-    The only way from a rule to its classifier, for the inherited engine and for the bridge.
+    The only way from a rule to its classifier.
     """
     policy = getattr(rule, 'evidence_policy', None)
     if policy is None:

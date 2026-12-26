@@ -9,11 +9,11 @@ from unittest.mock import AsyncMock, patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_ecr_registry_scanning, classify_ecs_task_privilege,
     classify_eks_control_plane_audit)
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ecr_public import ECRPublicFacade
 from ScoutSuite.providers.aws.facade.ecs_public import ECSPublicFacade, PAGE_SIZE
@@ -205,7 +205,7 @@ def test_three_evidence_classifiers_in_rule_engine(tmp_path):
         service_list=['ecs'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         finding = provider.services['ecs']['findings']['ecs-task-definition-privileged']
         assert finding['flagged_items'] == 1
         assert finding['assessment_status'] == 'incomplete'

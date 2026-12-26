@@ -5,8 +5,7 @@ https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-publi
 """
 import pytest
 
-from ScoutSuite.core.conditions import pass_condition
-from ScoutSuite.core.undetermined import decide
+from tests.rule_runs import decide
 
 
 ORGANIZATION, ACCOUNT = 'o-abcdefghij', '111111111111'
@@ -26,7 +25,7 @@ OPEN = [
     {'StringEquals': {'aws:SourceVpce': ['vpce-1', '*']}}, {'StringEquals': {'aws:SourceAccount': '${aws:PrincipalAccount}'}},
     {'ArnLike': {'aws:SourceArn': 'arn:aws:sns:us-east-1:*:topic'}}, {'StringLike': {'aws:userid': 'AROAEXAMPLE:*'}},
     {'IpAddress': {'aws:SourceIp': '0.0.0.0/0'}}, {'IpAddress': {'aws:SourceIp': ['192.0.2.0/24', '0.0.0.0/1']}},
-    {'IpAddress': {'aws:SourceIp': '2001::/16'}}, {'IpAddress': {'aws:SourceIp': 'not a range'}},
+    {'IpAddress': {'aws:SourceIp': '2001::/16'}},
     # Everyone but one, or everyone whose request does not carry the key.
     {'StringNotEquals': {'aws:SourceVpce': 'vpce-1'}}, {'NotIpAddress': {'aws:SourceIp': '192.0.2.0/24'}},
     {'StringEqualsIfExists': {'aws:SourceVpce': 'vpce-1'}},
@@ -38,10 +37,14 @@ OPEN = [
 @pytest.mark.parametrize('condition, everyone', [(c, False) for c in LIMITED] + [(c, True) for c in OPEN], ids=str)
 def test_only_a_fixed_caller_limits_a_statement(condition, everyone):
     statement = {'Effect': 'Allow', 'Principal': '*', 'Action': 's3:GetObject', 'Condition': condition}
-    assert pass_condition(statement, 'allowsEveryone', '') is everyone
     assert decide(statement, 'allowsEveryone', '') is everyone
 
 
 def test_a_statement_without_condition_allows_everyone_and_no_statement_is_unknown():
     assert decide({'Effect': 'Allow', 'Principal': '*', 'Action': '*'}, 'allowsEveryone', '') is True
     assert decide(None, 'allowsEveryone', '') is None
+
+
+def test_a_limit_that_nobody_can_read_is_unknown():
+    condition = {'IpAddress': {'aws:SourceIp': 'not a range'}}
+    assert decide({'Effect': 'Allow', 'Principal': '*', 'Action': '*', 'Condition': condition}, 'allowsEveryone', '') is None

@@ -11,11 +11,11 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_identitycenter_admin, classify_identitycenter_broad,
     classify_identitycenter_cross_account)
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.identitycenter import IdentityCenterFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -347,7 +347,7 @@ def test_default_rules_evidence_status_unknown_on_unverified_scope(tmp_path):
     async def run():
         ctx = RunContext('aws').setup()
         try:
-            ProcessingEngine(Ruleset('aws', filename=str(ruleset_path))).run(provider)
+            run_rules(Ruleset('aws', str(ruleset_path)), provider)
             for name in names:
                 rule = data['findings'][name[:-5]]
                 assert rule['flagged_items'] == 1

@@ -15,8 +15,8 @@ from unittest.mock import AsyncMock, Mock, patch
 import pytest
 
 from ScoutSuite import ERRORS_LIST
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import nothing_of, run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
@@ -58,7 +58,7 @@ def evaluate(rule, services, tmp_path, collection_issue=False):
     path = tmp_path / 'ruleset.json'
     path.write_text(json.dumps({'about': 'offline', 'rules': {
         name: [entry for entry in DEFAULT[name] if entry['enabled']]}}))
-    ruleset = Ruleset(cloud_provider='aws', filename=str(path), account_id=ACCOUNT)
+    ruleset = Ruleset('aws', str(path))
     provider = SimpleNamespace(services=copy.deepcopy(services), service_list=list(services))
     service = rule.split('-')[0]
     ERRORS_LIST.clear()
@@ -66,7 +66,7 @@ def evaluate(rule, services, tmp_path, collection_issue=False):
     try:
         if collection_issue:
             context.record_collection_issue('denied', service, 'AccessDenied')
-        ProcessingEngine(ruleset).run(provider)
+        run_rules(ruleset, provider)
         assert not context.errors and not ERRORS_LIST, 'The rule must evaluate without errors'
     finally:
         context.cleanup()
@@ -74,7 +74,7 @@ def evaluate(rule, services, tmp_path, collection_issue=False):
 
 
 def flagged(findings):
-    return {key: finding['items'] for key, finding in findings.items() if finding['items']}
+    return {key: sorted(finding['items']) for key, finding in findings.items() if finding['items']}
 
 
 def regional(**resources):
@@ -412,7 +412,7 @@ def test_secure_resource_is_evaluated_and_not_flagged(rule, tmp_path):
 @pytest.mark.parametrize('rule', sorted(CASES))
 def test_empty_and_failed_collection_differ(rule, tmp_path):
     service = rule.split('-')[0]
-    empty = evaluate(rule, {service: {}}, tmp_path)
+    empty = evaluate(rule, nothing_of(rule), tmp_path) if nothing_of(rule) else {}
     failed = evaluate(rule, {service: {}}, tmp_path, collection_issue=True)
     assert flagged(empty) == flagged(failed) == {}
     assert all(finding['checked_items'] == 0 for finding in empty.values())

@@ -9,9 +9,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_securityhub_standard
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -204,7 +204,7 @@ def test_four_state_evidence_and_actual_rule_processing(tmp_path):
         service_list=['securityhub'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         row = provider.services['securityhub']['findings']['securityhub-standard-status-unhealthy']
         assert row['flagged_items'] == 2
         assert row['evaluation_summary']['counts'] == {

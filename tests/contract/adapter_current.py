@@ -8,15 +8,12 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from piarun.rules import declared
+from piarun.rules.answers import turned
 import ScoutSuite
-from ScoutSuite import __main__ as scan
 from ScoutSuite.__main__ import run_async
 from ScoutSuite.bridge import run as bridge
-from ScoutSuite.core import utils as engine_utils
 from ScoutSuite.core.findings_report import compare_results, finding_rows
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
-from ScoutSuite.core.undetermined import decide
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract.aws_account import REGION
@@ -40,14 +37,6 @@ class Run:
         if self.results_file():
             return json.loads(self.results_file().read_text(encoding='utf-8').partition('\n')[2])
         return SqlLiteEncoder(NAME, str(self.folder)).load_from_file('RESULTS')
-
-
-def chosen(engine):
-    """Every scan inside uses this engine, as if the command line had --engine. None: nobody chose one."""
-    if engine is None:
-        return contextlib.nullcontext()
-    original = scan._run_impl
-    return patch.object(scan, '_run_impl', lambda **options: original(**{**options, 'engine': engine}))
 
 
 def _defaults(folder):
@@ -132,8 +121,8 @@ def replay(folder, provider='aws', **options):
 
 @contextlib.contextmanager
 def stopwatch():
-    """Yields a dictionary with the seconds for the rules, by the new and the inherited engine, and for writing the report."""
-    seconds = {'evaluate': 0.0, 'inherited': 0.0, 'write': 0.0}
+    """Yields a dictionary with the seconds that evaluating the rules and writing the report take."""
+    seconds = {'evaluate': 0.0, 'write': 0.0}
 
     def timed(function, name):
         def call(*args, **options):
@@ -146,7 +135,6 @@ def stopwatch():
         return call
 
     with patch.object(bridge, 'evaluate', timed(bridge.evaluate, 'evaluate')), \
-            patch.object(ProcessingEngine, 'run', timed(ProcessingEngine.run, 'inherited')), \
             patch.object(ScoutReport, 'save', timed(ScoutReport.save, 'write')):
         yield seconds
 
@@ -172,23 +160,5 @@ def compare_reports(before, after):
 
 def inverted_conditions():
     """Fault: every rule decides the opposite. A useful rule case has to notice it."""
-    original = engine_utils.pass_conditions
-    return patch.object(engine_utils, 'pass_conditions', lambda *args, **kwargs: not original(*args, **kwargs))
-
-
-def answer(operator, expected, value):
-    """True, False, or None if the engine cannot tell."""
-    return decide(copy.deepcopy(value), operator, copy.deepcopy(expected))
-
-
-def judge(folder, rule, entries, services):
-    """Findings by rule ID for one rule file, its entries in a ruleset, and collected data."""
-    (folder / 'findings').mkdir()
-    (folder / 'findings/example.json').write_text(json.dumps(rule), encoding='utf-8')
-    ruleset = folder / 'ruleset.json'
-    ruleset.write_text(json.dumps({'about': 'Synthetic', 'rules': {'example.json': entries}}), encoding='utf-8')
-    services = copy.deepcopy(services)
-    ProcessingEngine(Ruleset(cloud_provider='aws', environment_name='synthetic', filename=str(ruleset),
-                             rules_dir=[str(folder / 'findings')], account_id=ACCOUNT)).run(
-        SimpleNamespace(services=services, service_list=list(services), provider_code='aws', account_id=ACCOUNT))
-    return {rule_id: finding for service in services.values() for rule_id, finding in (service.get('findings') or {}).items()}
+    original = declared.decide
+    return patch.object(declared, 'decide', lambda *arguments: turned(original(*arguments)))

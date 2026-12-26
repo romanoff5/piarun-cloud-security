@@ -1,4 +1,4 @@
-"""Every kind of collection gap arrives in the findings of the new engine, also one that the bridge does not know."""
+"""Gaps of the collection on their way to the engine, also one with a name that the bridge does not know."""
 import json
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -12,48 +12,13 @@ from ScoutSuite.providers.aws.provider import AWSProvider
 from tests.contract import adapter_current as scanner
 from tests.contract.accounts import databases, messaging
 from tests.contract.aws_account import SyntheticAccount
-from tests.engine_choice import chosen
 from tests.fixtures import ROOT
-from tests.gap_samples import CLEAR_TEXT, CONTROLS, SAMPLES, Sample, _broken
+from tests.gap_samples import CONTROLS
 from tests.test_collection_gaps_arrive import lacking, recorded
 
 
-def _broken_rule(folder):
-    with patch('piarun.rules.declared.decide', side_effect=RuntimeError('synthetic')):
-        return CONTROLS['storageaccounts'](folder)
-
-
-# The samples of G-17, G-21 to G-24 name what today's engine records.
-NEW = {
-    'G-17 error in a rule': Sample('storageaccounts', _broken_rule,
-                                   ('partial', 'storageaccounts', 'RuleEvidenceUnknown'), CLEAR_TEXT),
-    'G-17 error in the evidence': Sample('sns', _broken('ScoutSuite.bridge.evidence.evidence_policy_of', CONTROLS['sns']),
-                                         ('failed', 'sns', 'RuleEvaluation')),
-}
-PATH, FILE = ('partial', 'storageaccounts', 'RulePathNotCollected'), ('failed', 'assessment', 'RuleNotEvaluated')
-GAPS = {'G-22 inventory is null': PATH, 'G-23 no inventory': PATH, 'G-24 rule file': FILE}
-
-
-@pytest.mark.parametrize('service', CONTROLS)
-def test_without_a_fault_nothing_is_missing(tmp_path, service):
-    with chosen('piarun'):
-        results = CONTROLS[service](tmp_path).results()
-    assert recorded(results) == set() and set(lacking(results, service).values()) == {False}
-
-
-@pytest.mark.parametrize('name', {**SAMPLES, **NEW})
-def test_every_kind_of_gap_arrives(tmp_path, name):
-    sample = {**SAMPLES, **NEW}[name]
-    with chosen('piarun'):
-        results = sample.scan(tmp_path).results()
-    gap = GAPS.get(name, sample.gap)
-    assert gap in recorded(results) if gap else recorded(results) == set()
-    assert set(lacking(results, sample.service, sample.rule).values()) == {True}
-    assert not results['collection_status']['complete']
-
-
 def test_a_rule_that_the_scanner_could_not_read_has_an_incomplete_finding(tmp_path):
-    with chosen('piarun'), patch('ScoutSuite.bridge.findings._rules_by_id', return_value={}):
+    with patch('ScoutSuite.bridge.findings._rules_by_id', return_value={}):
         run = CONTROLS['sns'](tmp_path)
     assert run.exit_code == 200 and ('failed', 'sns', 'RuleEvaluation') in recorded(run.results())
     findings = run.results()['services']['sns']['findings']
@@ -70,8 +35,7 @@ def test_a_region_with_a_strange_name_does_not_end_the_evaluation(tmp_path):
         for instance in vpc['instances'].values():
             instance.pop('StorageEncrypted', None)
     saved.results_file().write_text('scoutsuite_results =\n' + json.dumps(results), encoding='utf-8')
-    with chosen('piarun'):
-        run = scanner.replay(tmp_path)
+    run = scanner.replay(tmp_path)
     assert run.exit_code == 200 and ('partial', 'rds', 'RuleEvidenceUnknown') in recorded(run.results())
 
 
@@ -92,7 +56,7 @@ def _recorded_as(scope):
     ('sqs', {'sqs'}), ('ec2', set()), ('assessment', {'sns', 'sqs'}), ('aws', {'sns', 'sqs'}),
     ('never-heard-of', {'sns', 'sqs'})])
 def test_a_gap_with_an_unknown_name_concerns_every_service(tmp_path, scope, incomplete):
-    with chosen('piarun'), patch('ScoutSuite.__main__.apply_matrix'):  # Without the matrix, which has its own way.
+    with patch('ScoutSuite.__main__.apply_matrix'):  # Without the matrix, which has its own way.
         results = _recorded_as(scope)(tmp_path).results()
     assert {service for service in ('sns', 'sqs') if any(lacking(results, service).values())} == incomplete
     assert recorded(results) == {('partial', scope, 'Synthetic')}
@@ -136,10 +100,13 @@ def test_a_logged_error_is_a_gap_unless_another_one_explains_it(errors, found):
     assert _issues(recorded_now=[('denied', 'sns', 'AccessDenied')], errors=errors) == found
 
 
-def test_a_status_that_nobody_knows_is_a_gap(tmp_path):
+@pytest.mark.parametrize('issue', [
+    {'status': 'odd', 'scope': 'sns', 'reason_code': 'Synthetic'}, {'status': 'denied', 'scope': 'sns'}, {'scope': 'sns'},
+    {'status': 'denied', 'scope': None, 'reason_code': None}, {}], ids=str)
+def test_a_gap_that_an_older_report_describes_badly_is_a_gap(tmp_path, issue):
     saved = CONTROLS['sns'](tmp_path)
     results = saved.results()
-    results['collection_status']['issues'] = [{'status': 'odd', 'scope': 'sns', 'reason_code': 'Synthetic'}]
+    results['collection_status']['issues'] = [issue]
     saved.results_file().write_text('scoutsuite_results =\n' + json.dumps(results), encoding='utf-8')
-    with chosen('piarun'), patch('ScoutSuite.__main__.apply_matrix'):
+    with patch('ScoutSuite.__main__.apply_matrix'):
         assert set(lacking(scanner.replay(tmp_path).results(), 'sns').values()) == {True}

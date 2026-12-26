@@ -11,7 +11,7 @@ from piarun.rules.conditions import Group, Question
 from tests.contract.declared import inventory_of
 from tests.contract.rule_inventories import MET, NOT_MET, _place
 from tests.contract.rule_suite import decisions, outcome_of
-from tests.engine_comparison.solver import solve
+from tests.rule_data.solver import solve
 
 
 ONE = 'one'  # The name that solve() gives to an object.
@@ -161,7 +161,7 @@ def _joined(rule, objects):
 def together(rule, cases):
     """The cases as few services: each one that can is an object of the same service, under the name of the case.
 
-    Null and values of a wrong type are apart, because an error there makes today's engine forget everything about the rule.
+    Null and values of a wrong type are apart, so that nothing that they do can hide in the other cases.
     """
     joined, alone = {'together': {}, 'together-with-null': {}}, {}
     for name, tree in cases.items():

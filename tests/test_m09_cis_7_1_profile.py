@@ -4,8 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import PolicyProfileError, Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
+from ScoutSuite.core.policy_profiles import PolicyProfileError
 from tests.fixtures import ROOT
 
 
@@ -21,18 +22,18 @@ def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
     assert profile['control_mappings']['ec2-instance-imdsv1-enabled.json'][0]['control_id'] == '6.7'
     assert profile['control_mappings']['iam-password-policy-minimum-length.json'][0]['control_id'] == '2.8'
     assert (ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json').exists()
-    ruleset = Ruleset('aws', filename=str(PROFILE))
+    ruleset = Ruleset('aws', str(PROFILE))
     assert ruleset.benchmark['version'] == '7.1.0'
     assert ruleset.control_mappings['ec2-instance-imdsv1-enabled.json']
 
 
 def test_partial_profile_emits_candidate_control_without_claiming_compliance():
-    ruleset = Ruleset('aws', filename=str(PROFILE))
+    ruleset = Ruleset('aws', str(PROFILE))
     provider = SimpleNamespace(services={'ec2': {'regions': {'us-east-1': {
         'vpcs': {'vpc-test': {'instances': {
             'i-test': {'imds_v2_status': 'optional'},
         }}}}}}}, service_list=['ec2'])
-    ProcessingEngine(ruleset).run(provider)
+    run_rules(ruleset, provider)
     finding = provider.services['ec2']['findings']['ec2-instance-imdsv1-enabled']
     assert finding['flagged_items'] == 1
     assert finding['policy_profile'] == {
@@ -59,7 +60,7 @@ def test_invalid_benchmark_metadata_fails_closed(tmp_path, invalid):
     name = tmp_path / 'invalid-cis.json'
     name.write_text(json.dumps(original), encoding='utf-8')
     with pytest.raises(PolicyProfileError):
-        Ruleset('aws', filename=str(name))
+        Ruleset('aws', str(name))
 
 
 def test_rc4_profile_adds_observed_auto_controls_without_replacing_legacy():

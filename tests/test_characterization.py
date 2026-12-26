@@ -18,8 +18,8 @@ from sqlitedict import SqliteDict
 # workaround. Standalone provider imports are a separate M03/M07 limitation.
 from ScoutSuite import ERRORS_LIST, __main__ as cli_bootstrap
 from ScoutSuite.core.exceptions import RuleExceptions
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
@@ -139,10 +139,10 @@ def test_collection_rule_exceptions_and_report(case, tmp_path, record_property):
     default = json.loads((ROOT / 'ScoutSuite/providers' / case['provider'] / 'rules/rulesets/default.json').read_text())
     rules_path = tmp_path / 'rules.json'
     rules_path.write_text(json.dumps({'rules': {case['rule']: default['rules'][case['rule']]}}))
-    ruleset = Ruleset(cloud_provider=case['provider'], filename=str(rules_path))
+    ruleset = Ruleset(case['provider'], str(rules_path))
     service = next(iter(services))
     provider = SimpleNamespace(provider_code=case['provider'], services=services, service_list=[service])
-    ProcessingEngine(ruleset).run(provider)
+    run_rules(ruleset, provider)
     assert not ERRORS_LIST, 'Failed rule evaluation must not pass as zero findings'
     findings = services[service]['findings']
     assert len(findings) == 1

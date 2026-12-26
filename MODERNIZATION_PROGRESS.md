@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04 is done: the engine of Scout Suite is gone (2026-12-26)
+
+- Tickets [99](.scratch/pci-01r/issues/99-new-engine-is-the-default.md), [100](.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) and [101](.scratch/pci-01r/issues/101-remove-the-old-rule-loading.md). **Before:** the engine of Scout Suite evaluated the rules, and `--engine piarun` selected the new one. **After:** `piarun` evaluates the rules and the display
+  filters of every provider; nine modules of the old engine, the option and the comparison of both engines are gone. Rule files, rule IDs, own rulesets, exceptions, exit codes and permissions are the same. [What users may notice](docs/rule-engine.md).
+- Inherited lines: 57,708 to 56,867. PCI-04 has none left; 325 lines of three helper files are now counted for PCI-08 (decision A).
+- Found on the way and repaired: `0.0.0.0/0` with its halves was reported three times, a gap without a reason in an old report ended the scan, and a skipped API Gateway, DocumentDB or Step Functions looked unused.
+- Checks: 19 synthetic scans and all recorded evidence before and after, [strength of the tests](docs/pci/PCI-04/TEST-STRENGTH.md) on GitHub, about 5,300 tests on Windows, ratchet, boundaries, ledger, inherited lines.
+- FULLCI
+- Rollback: commit `4103175ce` is the last one with both engines. A revert brings inherited lines back and needs an approved entry in `rollbacks`.
+
 ## PCI-04: one evidence module for each service (2026-12-26)
 
 - [Ticket 97](.scratch/pci-01r/issues/97-evidence-by-service.md). **Before:** the classifiers of 31 AWS services were in one file of 1,734 lines, and what a finding claims was in lists of names in another. **After:** each service has a module with its policies, claims and report fields, and each of the 128 policies has exactly one owner.

@@ -61,13 +61,12 @@ def check_bridge(provider, ruleset):
     import ScoutSuite
     from ScoutSuite.bridge.run import evaluate
     from ScoutSuite.core.run_context import RunContext
-    enabled = [rule for rules in ruleset.rules.values() for rule in rules if rule.enabled]
     metadata = Path(ScoutSuite.__file__).parent / 'providers' / provider / 'metadata.json'
     scan = SimpleNamespace(provider_code=provider, account_id='000000000000', services={}, metadata_path=metadata,
-                           service_list=sorted({rule.path.split('.')[0] for rule in enabled}))
-    evaluate(scan, RunContext(provider=provider), ruleset, [], [])
+                           service_list=sorted({rule.service for rule in ruleset.rules}))
+    evaluate(scan, RunContext(provider=provider), ruleset)
     statuses = [finding['assessment_status'] for data in scan.services.values() for finding in data['findings'].values()]
-    assert statuses and statuses == ['incomplete'] * len(enabled), provider
+    assert statuses and statuses == ['incomplete'] * len(ruleset.rules), provider
 
 
 def main():
@@ -151,19 +150,19 @@ def main():
             assert 'aws' in stdout.getvalue() and 'azure' in stdout.getvalue() and 'gcp' in stdout.getvalue()
         finally:
             sys.argv = old_argv
-        from ScoutSuite.core.ruleset import Ruleset
-        from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+        from ScoutSuite.bridge.evidence import EvidenceReader
+        from ScoutSuite.bridge.rulesets import Ruleset, as_the_scanner_sees_it
+        from piarun.model import Inventory
         from ScoutSuite.output.html import ScoutReport
         from ScoutSuite import ERRORS_LIST
         ERRORS_LIST.clear()
         for provider in ('aws', 'azure', 'gcp'):
-            rules = Ruleset(cloud_provider=provider, filename='default.json')
+            rules = Ruleset(provider, 'default.json')
             check_bridge(provider, rules)
-            for definitions in rules.rules.values():
-                for rule in definitions:
-                    if getattr(rule, 'evidence_policy', None):
-                        summary = evaluate_rule_evidence(rule, {})
-                        assert summary['assessment_status'] == 'not_applicable', rule.filename
+            evidence = EvidenceReader({}, Inventory((), (), ()), None)
+            for rule in map(as_the_scanner_sees_it, rules.rules):
+                if getattr(rule, 'evidence_policy', None):
+                    assert evidence.read(rule, ())['assessment_status'] == 'not_applicable', rule.filename
             with tempfile.TemporaryDirectory() as report_dir:
                 report = ScoutReport(provider, 'synthetic', report_dir)
                 output = report.save(SimpleNamespace(services={}, service_list=[]), {}, force_write=True)

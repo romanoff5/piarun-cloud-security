@@ -39,14 +39,13 @@
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-04": 826,
   "PCI-05": 7175,
   "PCI-06": 9640,
   "PCI-07": 5969,
-  "PCI-08": 977,
+  "PCI-08": 964,
   "PCI-09A": 8646,
   "PCI-09B": 9102,
-  "PCI-10A": 10568,
+  "PCI-10A": 10566,
   "PCI-10B": 2045,
   "PCI-10C": 990,
   "PCI-10D": 1770

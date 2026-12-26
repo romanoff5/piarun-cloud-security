@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from unittest.mock import Mock, patch
 
 import boto3
@@ -288,7 +288,7 @@ def test_rule_engine_reports_only_confirmed_account_gaps(tmp_path):
             data, ['cloudtrail', 'organizations'], MASTER)
         provider = SimpleNamespace(services=data, service_list=[
             'cloudtrail', 'organizations'])
-        ProcessingEngine(Ruleset('aws', filename=str(ruleset_file))).run(provider)
+        run_rules(Ruleset('aws', str(ruleset_file)), provider)
         finding = data['organizations']['findings']['m10s-org-cloudtrail-config-gap']
         assert len(finding['items']) == 1
         assert MEMBER in finding['items'][0]
@@ -301,7 +301,7 @@ def test_rule_engine_reports_only_confirmed_account_gaps(tmp_path):
             data, ['cloudtrail', 'organizations'], MASTER)
         provider = SimpleNamespace(services=data, service_list=[
             'cloudtrail', 'organizations'])
-        ProcessingEngine(Ruleset('aws', filename=str(ruleset_file))).run(provider)
+        run_rules(Ruleset('aws', str(ruleset_file)), provider)
         finding = data['organizations']['findings']['m10s-org-cloudtrail-config-gap']
         assert not finding['items']
     finally:

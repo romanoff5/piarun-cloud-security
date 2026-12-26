@@ -12,9 +12,9 @@ import boto3
 import pytest
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_alb_waf_protection
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -179,7 +179,7 @@ def test_rule_flags_only_open_albs_without_waf(tmp_path):
                                service_list=['elbv2'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
     finally:
         context.cleanup()
     finding = provider.services['elbv2']['findings']['elbv2-internet-facing-alb-without-waf']

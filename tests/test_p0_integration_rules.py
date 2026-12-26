@@ -9,8 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
 from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
@@ -27,8 +26,8 @@ def _run(rule_name, services):
         id_suffix=definition.get('id_suffix'),
         evidence_policy=definition.get('evidence_policy'),
         filename=rule_name, checked_items=0)
-    matches = recurse(services, services, config.path.split('.'), [], config, True)
-    evidence = evaluate_rule_evidence(config, services)
+    matches = flagged(config, services)
+    evidence = evidence_of(config, services)
     return matches, evidence
 
 

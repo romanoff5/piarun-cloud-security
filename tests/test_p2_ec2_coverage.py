@@ -5,8 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 
 RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
 REGION = 'eu-central-1'
@@ -17,8 +16,8 @@ def check_rule(name, services):
     cfg = SimpleNamespace(filename=name, path=data['path'], conditions=data['conditions'],
                           evidence_policy=data['evidence_policy'],
                           id_suffix=data.get('id_suffix'), checked_items=0)
-    matches = recurse(services, services, cfg.path.split('.'), [], cfg, True)
-    summary = evaluate_rule_evidence(cfg, services)
+    matches = flagged(cfg, services)
+    summary = evidence_of(cfg, services)
     return matches, summary
 
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade

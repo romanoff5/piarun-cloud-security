@@ -10,11 +10,11 @@ import pytest
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_inspector2_account, classify_inspector2_coverage,
 )
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, MAX_PAGES, PAGE_SIZE
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -229,7 +229,7 @@ def test_rule_engine_flag_and_incomplete_evidence(tmp_path):
         service_list=['inspector2'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         findings = provider.services['inspector2']['findings']
         for name in ('inspector2-account-disabled', 'inspector2-coverage-inactive'):
             result = findings[name]

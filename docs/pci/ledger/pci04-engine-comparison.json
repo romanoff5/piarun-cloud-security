@@ -1,12 +1,10 @@
 {
-  "component": "Comparison of both engines, with its list of differences and the cases of the repaired rule files",
+  "component": "Data for the tests of rules, and the cases of the repaired rule files. Until ticket 100 also the comparison of both engines",
   "ticket": ".scratch/pci-01r/issues/95-compare-both-engines.md",
   "date": "2026-12-26",
   "kind": "adapter",
   "files": [
-    "tests/engine_comparison/*.py",
-    "tests/test_engine_comparison.py",
-    "tests/data/engine-differences.json",
+    "tests/rule_data/*.py",
     "tests/test_repaired_rule_files.py",
     "tests/test_repaired_dns_ruleset.py"
   ],
@@ -43,7 +41,8 @@
     "The data is made from the conditions, so forms that only a collector writes are added by hand",
     "It is outside of tests/contract/, because it describes the inherited engine too, and it goes with that engine",
     "Repaired rule files are judged by both engines, with items as in the report, because exceptions name them",
-    "The two rule files for open SSH have their own texts. Their conditions mean the same as in the inherited file ec2-security-group-opens-known-port-to-all.json and come from it, although the count of inherited lines does not see that"
+    "The two rule files for open SSH have their own texts. Their conditions mean the same as in the inherited file ec2-security-group-opens-known-port-to-all.json and come from it, although the count of inherited lines does not see that",
+    "2026-12-26, ticket 100: the comparison and its list of differences went with the inherited engine; commit 4103175ce is the last one that has them. The data stays, because the recorded evidence and the repaired rule files use it"
   ],
   "author": {
     "responsible": "Repository owner",

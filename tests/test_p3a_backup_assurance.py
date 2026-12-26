@@ -5,8 +5,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.backup import BoundedResults
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 from ScoutSuite.providers.aws.resources.backup.restore_assurance import (
@@ -46,8 +45,8 @@ def rule_result(filename, data):
                            evidence_policy=raw['evidence_policy'])
     services = {'backup': {'regions': {REGION: {
         'restore_testing_plans': {'p': data}}}}}
-    matches = recurse(services, services, rule.path.split('.'), [], rule, True)
-    return matches, evaluate_rule_evidence(rule, services)
+    matches = flagged(rule, services)
+    return matches, evidence_of(rule, services)
 
 
 def test_failed_latest_restore_outcome_and_complete_rule():
@@ -139,6 +138,6 @@ def test_actual_backup_resource_enrichment_and_rule():
     rule = SimpleNamespace(filename='backup-restore-testing-latest-job-failed.json',
                            path=raw['path'], conditions=raw['conditions'],
                            evidence_policy=raw['evidence_policy'], checked_items=0)
-    hits = recurse(services, services, rule.path.split('.'), [], rule, True)
+    hits = flagged(rule, services)
     assert len(hits) == 1
-    assert evaluate_rule_evidence(rule, services)['counts']['insecure'] == 1
+    assert evidence_of(rule, services)['counts']['insecure'] == 1

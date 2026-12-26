@@ -3,8 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from ScoutSuite.core.finding_confidence import build_finding_confidence
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from ScoutSuite.bridge.rulesets import Ruleset
+from tests.rule_runs import evidence_of, run_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -112,7 +112,7 @@ def test_real_machine_readable_evidence_preserves_ids_not_secrets():
         'AIDA456': {'arn': 'arn:aws:iam::123456789012:user/Unknown',
                     'p4b2_user_passrole_status': 'unknown'},
     }}}
-    summary = evaluate_rule_evidence(rule('iam-p4b2-user-passrole-v1', 'iam.users.id'), payload)
+    summary = evidence_of(rule('iam-p4b2-user-passrole-v1', 'iam.users.id'), payload)
     assert summary['counts'] == {'secure': 0, 'insecure': 1, 'unknown': 1, 'not_applicable': 0}
     assert len(summary['observations']) == 2
     confirmed = summary['observations'][0]
@@ -130,23 +130,16 @@ def test_html_dashboard_escapes_all_confidence_fields():
 
 
 def test_global_collection_gap_downgrades_confidence_after_rule_evaluation():
-    # Regression: ProcessingEngine applies global gap scopes in the else
-    # clause after evaluating the rule; confidence must use the final status.
+    # A gap of the whole service sets the status after the rule was evaluated; confidence must use the final status.
     report = SimpleNamespace(
         services={'iam': {'users': {'u': {'p4b2_user_passrole_status': 'candidate'}}}},
         service_list=['iam'],
         collection_status={'issues': [{'scope': 'iam', 'reason_code': 'AccessDenied'}]},
     )
-    test_rule = SimpleNamespace(
-        filename='iam-p4b2-user-passrole-to-privileged-role.json',
-        key='iam-p4b2-user-passrole-to-privileged-role',
-        service='iam', path='iam.users.id', description='Synthetic IAM',
-        dashboard_name='IAM users', conditions=[], enabled=True, level='review',
-        evidence_policy='iam-p4b2-user-passrole-v1',
-    )
-    rules = SimpleNamespace(rule_type='findings', rules={'iam-p4b2': [test_rule]})
-    ProcessingEngine(rules).run(report)
-    finding = report.services['iam']['findings'][test_rule.key]
+    name, ruleset = 'iam-p4b2-user-passrole-to-privileged-role', Ruleset('aws')
+    ruleset.rules = [rule for rule in ruleset.rules if rule.id == name]
+    run_rules(ruleset, report)
+    finding = report.services['iam']['findings'][name]
     assert finding['assessment_status'] == 'incomplete'
     assert finding['confidence_assessment']['evidence_quality'] == 'PARTIAL'
     assert finding['confidence_assessment']['verification_status'] == 'POTENTIAL'

@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import pytest
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
     acm, cloudformation, ec2, efs, elasticache, elb, elbv2, iam, kms, redshift, route53, s3, ses, sns)
@@ -127,33 +127,33 @@ def test_every_service_that_walks_vpcs_records_a_failed_vpc_list(resources, serv
 
 # --- From the gap to the finding ---
 
-def assessed(service, rule, issue):
+def assessed(service, rule, issue, region):
     """The assessment status of one clean rule when the run recorded this issue."""
-    services = {service: {'regions': {}}}
-    provider = SimpleNamespace(services=copy.deepcopy(services), service_list=[service],
+    provider = SimpleNamespace(services={service: {'regions': {REGION: copy.deepcopy(region)}}}, service_list=[service],
                                COLLECTION_SCOPE_ALIASES=AWSProvider.COLLECTION_SCOPE_ALIASES)
     context = RunContext('aws').setup()
     try:
         if issue:
             context.record_collection_issue('denied', issue, 'AccessDenied')
-        from ScoutSuite.core.ruleset import Ruleset
+        from ScoutSuite.bridge.rulesets import Ruleset
         ruleset = Ruleset('aws')
-        ruleset.rules = {rule + '.json': ruleset.rules[rule + '.json']}
-        ProcessingEngine(ruleset).run(provider)
+        ruleset.rules = [one for one in ruleset.rules if one.file == rule + '.json']
+        run_rules(ruleset, provider)
     finally:
         context.cleanup()
     finding, *_ = provider.services[service]['findings'].values()
     return finding.get('assessment_status')
 
 
-@pytest.mark.parametrize('service,rule,sdk_name', [
-    ('awslambda', 'awslambda-function-env-secrets', 'lambda'), ('macie', 'macie-session-not-enabled', 'macie2'),
-    ('ec2', 'ec2-ebs-volume-not-encrypted', 'ec2')])
-def test_gap_under_the_sdk_name_reaches_the_rules_of_the_service(service, rule, sdk_name):
+@pytest.mark.parametrize('service,rule,sdk_name,region', [
+    ('awslambda', 'awslambda-function-env-secrets', 'lambda', {'functions': {}}),
+    ('macie', 'macie-session-not-enabled', 'macie2', {'session_verified': True, 'session_status': 'ENABLED', 'not_enabled': False}),
+    ('ec2', 'ec2-ebs-volume-not-encrypted', 'ec2', {'volumes': {}})])
+def test_gap_under_the_sdk_name_reaches_the_rules_of_the_service(service, rule, sdk_name, region):
     assert rule + '.json' in DEFAULT
-    assert assessed(service, rule, sdk_name) == 'incomplete'
-    assert assessed(service, rule, 'sqs') != 'incomplete'
-    assert assessed(service, rule, None) != 'incomplete'
+    assert assessed(service, rule, sdk_name, region) == 'incomplete'
+    assert assessed(service, rule, 'sqs', region) != 'incomplete'
+    assert assessed(service, rule, None, region) != 'incomplete'
 
 
 @pytest.mark.parametrize('provider', ['aws', 'azure', 'gcp'])

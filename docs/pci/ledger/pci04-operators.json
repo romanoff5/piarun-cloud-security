@@ -46,7 +46,8 @@
     "Ranges are sorted and searched by halves, because lists of a cloud provider have thousands of ranges",
     "The time comes from the caller, so the same input gives the same answer",
     "An expected action with a wildcard is met if the two patterns can mean one common action",
-    "2026-12-26, ticket 95: a principal that is neither a text nor a list is undecided. That session had read inherited code; the change follows the rule on values of another type in RULE-FORMAT.md"
+    "2026-12-26, ticket 95: a principal that is neither a text nor a list is undecided. That session had read inherited code; the change follows the rule on values of another type in RULE-FORMAT.md",
+    "2026-12-26, ticket 100: a range inside of another listed range is not needed by openToEveryoneWith. The specification of ticket 88 and its test say so; the operator had said the opposite"
   ],
   "author": {
     "responsible": "Repository owner",

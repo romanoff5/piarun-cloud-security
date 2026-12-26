@@ -7,7 +7,7 @@ SERVICES = {'svc': {
     'rows': [{'on': False}, {'on': True}], 'names': ['p', 'q'], 'other': {'x': {'zone': 'Z'}}, 'chosen': 'a', 'nothing': {},
     'racks': {'r1': {'up': True, 'units': {'x': {'on': False}}}, 'r2': {'up': False, 'units': {'y': {'on': False}}}}}}
 OFF = ['svc.things.id.on', 'false', '']
-# rule: what differs from RULE. findings: {rule ID: values}. today: the same for the inherited engine if it differs.
+# rule: what differs from RULE. findings: {rule ID: values}. today: the same for the removed inherited engine if it differed.
 RuleFileCase = collections.namedtuple(
     'RuleFileCase', 'name rule entries findings today disagreement', defaults=(ON, None, None, ''))
 RULE = {'description': 'About _ARG_0_', 'rationale': 'Because', 'dashboard_name': 'Things', 'path': 'svc.things.id',

@@ -1,6 +1,6 @@
 # PCI-04 — Assessment engine
 
-Date: 2026-12-25. Status: **started by the owner on 2026-12-26 (E-38).** The three recommendations below are accepted (E-39 to E-41).
+Date: 2026-12-25. Status: **done on 2026-12-26**, started by the owner on the same day (E-38). The three recommendations below are accepted (E-39 to E-41).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-04](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-04-assessment-engine---effort-l).
 
 ## Problem
@@ -45,7 +45,7 @@ flowchart LR
     T94 --> T96[96 evidence walk] --> T97[97 by service]
     T95 --> T99[99 default]
     T97 --> T99
-    T99 -->|owner confirms| T100[100 remove evaluation] --> T101[101 remove loading]
+    T99 --> T100[100 remove evaluation] --> T101[101 remove loading]
 ```
 
 ## Inherited lines
@@ -59,6 +59,7 @@ Measured with `tools/pci_inherited_lines.py`. An indicator of the migration, no 
 | Ticket 100 | `conditions.py` 278, `processingengine.py` 64, `condition_values.py` 24, `undetermined.py` 1 | 789 | -367 |
 | Ticket 101 | `ruleset.py` 192, `rule.py` 130, `rule_definition.py` 77 | 390 | -399 |
 | Decision A | `console.py` 222, `fs.py` 87, `utils.py` 65, `exceptions.py` 16 | 0 or 390 | see below |
+| **Result** | `utils.py` was deleted with the engine; the other three are counted for PCI-08 (325 lines) | **0** | |
 
 The number stands still for five stages. Those stages are measured by what works instead: operators with cases, rules that both engines judge alike, services with moved evidence.
 
@@ -68,7 +69,7 @@ The number stands still for five stages. Those stages are measured by what works
 |---|---|---|
 | A | Four files counted for PCI-04 are no engine: text output, reading files, helpers, exception types. 96 provider files use `console.py`. Where do they go? | To PCI-08 with the application. The record then moves 390 lines from PCI-04 to PCI-08 as a named adjustment; the total stays |
 | B | How is an engine selected? | A new option `--engine inherited\|piarun`. It adds to the [contract](../../docs/pci/EXTERNAL-CONTRACTS.md#command-line) and changes nothing that exists. It goes with ticket 100 |
-| C | There are no releases, so what is the period of observation before ticket 100? | Until the owner has used the new default in the installed scanner and says so. No fixed number of days |
+| C | There are no releases, so what is the period of observation before ticket 100? | Until the owner has used the new default in the installed scanner and says so. No fixed number of days. **Replaced by E-49:** tickets 99 to 101 were done at once |
 
 ## Rules for this phase
 
@@ -107,10 +108,10 @@ New rules or IDs, new texts, other levels, changes of collectors, a new external
 
 ## Acceptance of the phase
 
-- [ ] All 769 rule files run in the new engine. The comparison over all providers shows no difference that is not repaired or approved.
-- [ ] A missing value, a refused request, a wrong type and an error in a rule are never a clean result, for every operator.
-- [ ] Budgets are met; the evaluation is not slower than today.
-- [ ] `ScoutSuite/core/` has none of the seven engine files, and nothing imports them. PCI-04 has 0 inherited lines, or 390 if the owner decides against A.
-- [ ] Inherited tests that went away have a comparison of their strength ([method](../../docs/pci/PCI-02/TEST-RETIREMENT.md)).
-- [ ] Every new file has a ledger entry without an inherited source. Notices and licence texts are unchanged.
+- [x] All 771 rule files (769 and two of ticket 95) run in the new engine. The comparison over all providers showed no difference that is not repaired or approved. Two that it had missed were found and repaired in ticket 100.
+- [x] A missing value, a refused request, a wrong type and an error in a rule are never a clean result, for every operator.
+- [x] Budgets are met; the evaluation was not slower than the inherited one while both existed (ticket 99).
+- [x] `ScoutSuite/core/` has none of the seven engine files, and nothing imports them. PCI-04 has 0 inherited lines.
+- [x] Inherited tests that went away have a [comparison of their strength](../../docs/pci/PCI-04/TEST-STRENGTH.md).
+- [x] Every new file has a ledger entry without an inherited source. Notices and licence texts are unchanged.
 - [ ] Full CI on the published commit. The owner has seen the results before PCI-06 and PCI-07 start.

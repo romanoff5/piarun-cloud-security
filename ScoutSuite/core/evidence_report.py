@@ -1,4 +1,4 @@
-"""What the report says about the evidence of a rule, for both engines: observations, summary, gaps and checked resources."""
+"""What the report says about the evidence of a rule: observations, summary, gaps and checked resources."""
 from ScoutSuite.core.evidence.owners import FACTS
 from ScoutSuite.core.finding_cards import build_observation_checks, resource_identity
 

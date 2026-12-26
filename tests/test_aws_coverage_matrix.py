@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from botocore.hooks import HierarchicalEmitter
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of
 from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.base.services import BaseServicesConfig
@@ -146,7 +146,7 @@ def test_rule_evidence_unknown_is_assigned_to_actual_region():
         filename='rds-proxy-no-registered-targets.json',
         path='rds.regions.id.proxies.id')
     with ctx.lifecycle():
-        summary = evaluate_rule_evidence(rule, services)
+        summary = evidence_of(rule, services)
         assert summary['counts']['secure'] == 1
         assert summary['counts']['unknown'] == 1
         assert ctx.collection_issues == [{

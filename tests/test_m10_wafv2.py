@@ -9,9 +9,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_wafv2_empty_allow
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.wafv2 import (
     WAFv2PublicFacade, MAX_PAGES, PAGE_SIZE)
@@ -291,7 +291,7 @@ def test_safe_rule_summary_and_waf_action_evidence(tmp_path):
         service_list=['wafv2'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(file))).run(provider)
+        run_rules(Ruleset('aws', str(file)), provider)
         finding = provider.services['wafv2']['findings']['wafv2-web-acl-empty-allow']
         assert finding['flagged_items'] == 1
         assert finding['assessment_status'] == 'incomplete'

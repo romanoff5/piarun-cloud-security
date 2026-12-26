@@ -10,9 +10,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_ecr_tag_mutability
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ecr_public import (
     ECRPublicFacade, MAX_PAGES, PAGE_SIZE, MAX_REPOSITORIES)
@@ -199,7 +199,7 @@ def test_mutability_mixed_mode_unknown_and_rule_engine(tmp_path):
                                service_list=['ecr'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         finding = provider.services['ecr']['findings']['ecr-repository-tags-mutable']
         assert finding['flagged_items'] == 1
         assert finding['assessment_status'] == 'incomplete'
@@ -242,11 +242,8 @@ def test_registry_basic_scanning_real_report_contract_creates_finding():
     definition = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/findings/'
                              'ecr-registry-not-enhanced-scanning.json').read_text(encoding='utf-8'))
     assert definition['conditions'] == ['and', ['scan_type', 'equal', 'BASIC']]
-    ruleset = Ruleset('aws', filename='default.json')
-    ruleset.rules = {
-        key: value for key, value in ruleset.rules.items()
-        if key == 'ecr-registry-not-enhanced-scanning.json'
-    }
+    ruleset = Ruleset('aws', 'default.json')
+    ruleset.rules = [rule for rule in ruleset.rules if rule.file == 'ecr-registry-not-enhanced-scanning.json']
     assert len(ruleset.rules) == 1
     provider = SimpleNamespace(
         service_list=['ecr'],
@@ -259,7 +256,7 @@ def test_registry_basic_scanning_real_report_contract_creates_finding():
         }}})
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(ruleset).run(provider)
+        run_rules(ruleset, provider)
         result = provider.services['ecr']['findings']['ecr-registry-not-enhanced-scanning']
         assert result['checked_items'] == 3
         assert result['flagged_items'] == 1

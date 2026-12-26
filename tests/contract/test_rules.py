@@ -1,4 +1,4 @@
-"""Every inherited default AWS rule: flagged, clean and unknown as documented, and each case notices a wrong rule."""
+"""Every default AWS rule with an inherited origin: flagged, clean and unknown as documented, and each case notices a wrong rule."""
 import functools
 import importlib
 
@@ -7,7 +7,6 @@ import pytest
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.canonical import findings_of
-from tests.contract.new_findings import NEW, with_new_findings
 from tests.contract.rule_cases import (
     NO_LONGER_POSSIBLE, RefusingAccount, problems_in_bad_account, problems_in_good_account, problems_without_access)
 
@@ -18,23 +17,15 @@ ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GRO
 
 
 @pytest.fixture(scope='module')
-def inherited_report(tmp_path_factory):
+def report(tmp_path_factory):
     @functools.cache
     def scan(name, kind):
         group = GROUPS[name]
         account = RefusingAccount(group.REFUSED) if kind == 'refused' else SyntheticAccount(getattr(group.account, kind)())
         options = getattr(group.account, 'OPTIONS', {})
-        with scanner.chosen('inherited'):
-            return scanner.scan_aws(account, group.account.SERVICES, tmp_path_factory.mktemp(name), **options).results()
+        return scanner.scan_aws(account, group.account.SERVICES, tmp_path_factory.mktemp(name), **options).results()
 
     return scan
-
-
-@pytest.fixture(scope='module', params=['inherited engine', NEW])
-def report(request, inherited_report):
-    """The same collected data, judged by each engine."""
-    return inherited_report if request.param != NEW else functools.cache(
-        lambda name, kind: with_new_findings(inherited_report(name, kind)))
 
 
 @pytest.fixture(scope='module')
@@ -42,7 +33,7 @@ def wrong_report(tmp_path_factory):
     @functools.cache
     def scan(name):
         account = GROUPS[name].account
-        with scanner.inverted_conditions(), scanner.chosen('inherited'):
+        with scanner.inverted_conditions():
             return scanner.scan_aws(SyntheticAccount(account.bad()), account.SERVICES, tmp_path_factory.mktemp(name),
                                     **getattr(account, 'OPTIONS', {})).results()
 

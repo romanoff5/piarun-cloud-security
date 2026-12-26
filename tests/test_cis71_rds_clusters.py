@@ -4,9 +4,9 @@ import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.rds.clusters import RDSClusters
 
@@ -80,7 +80,7 @@ def test_cluster_member_false_does_not_produce_four_duplicate_instance_findings(
     }}})
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(ruleset_path))).run(provider)
+        run_rules(Ruleset('aws', str(ruleset_path)), provider)
         findings = provider.services['rds']['findings']
         instance = findings['rds-instance-deletion-protection-disabled']
         cluster = findings['rds-cluster-deletion-protection-disabled']

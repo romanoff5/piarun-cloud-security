@@ -3,8 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from ScoutSuite.providers.aws.resources.coverage_reconciliation_deep import enrich_backup_workload_coverage
-from ScoutSuite.core.utils import recurse
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of, flagged
 
 REGION='eu-central-1'
 ACCOUNT='123456789012'
@@ -40,9 +39,9 @@ def test_complete_empty_inventory_reports_only_applicable_missing_records():
         spec=json.loads((ROOT/name).read_text())
         rule=SimpleNamespace(filename=name,conditions=spec['conditions'],path=spec['path'],
                              evidence_policy=spec['evidence_policy'],checked_items=0)
-        hits=recurse(services,services,rule.path.split('.'),[],rule,True)
+        hits=flagged(rule, services)
         assert len(hits)==1
-        assert evaluate_rule_evidence(rule,services)['counts']['insecure']==1
+        assert evidence_of(rule,services)['counts']['insecure']==1
 
 def test_protected_record_and_incomplete_inventory_not_marked_missing():
     verified=sample(protected=[EC2,RDS,DB])

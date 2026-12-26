@@ -8,9 +8,9 @@ from unittest.mock import Mock
 import pytest
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence, SCOPED_POLICIES
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import evidence_of, run_rules
+from ScoutSuite.core.rule_evidence import SCOPED_POLICIES
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, safe_collection_issue_code
 from ScoutSuite.providers.aws.facade.networkfirewall import NetworkFirewallFacade
 from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
@@ -35,7 +35,7 @@ def inventory(definition, resource):
 def test_every_published_evidence_policy_executes_on_empty_inventory():
     for path in FINDINGS.glob('*.json'):
         definition = rule(path.name)
-        summary = evaluate_rule_evidence(definition, {})
+        summary = evidence_of(definition, {})
         if getattr(definition, 'evidence_policy', None):
             assert summary['assessment_status'] == 'not_applicable', path.name
             assert summary['compliance_verified'] is False
@@ -52,11 +52,11 @@ def test_scoped_rules_preserve_positive_and_unknown_evidence(policy, filename, f
                 'logging_verified': True, 'detail_verified': True,
                 'routing_status': 'no_endpoint_routes' if field == 'no_endpoint_routes'
                 else 'inactive_or_unready'}
-    result = evaluate_rule_evidence(definition, inventory(definition, positive))
+    result = evidence_of(definition, inventory(definition, positive))
     assert result['counts']['insecure'] == 1
     assert result['policy'] == policy
     for missing in ({}, {field: False}, None):
-        result = evaluate_rule_evidence(definition, inventory(definition, missing))
+        result = evidence_of(definition, inventory(definition, missing))
         assert result['counts']['unknown'] == 1
         assert result['assessment_status'] == 'incomplete'
         assert result['compliance_verified'] is False
@@ -97,7 +97,7 @@ def test_scoped_rules_preserve_positive_and_unknown_evidence(policy, filename, f
 ])
 def test_observed_secure_insecure_inapplicable_and_missing_cases(filename, resource, expected):
     definition = rule(filename)
-    result = evaluate_rule_evidence(definition, inventory(definition, resource))
+    result = evidence_of(definition, inventory(definition, resource))
     assert result['counts'][expected] == 1
     assert result['compliance_verified'] is False
 
@@ -106,12 +106,12 @@ def test_default_processing_keeps_all_thirteen_findings_instead_of_rule_errors()
     async def scenario():
         context = RunContext('aws').setup()
         try:
-            ruleset = Ruleset('aws', filename='default.json')
-            ruleset.rules = {name: entries for name, entries in ruleset.rules.items()
-                             if name.startswith(('networkfirewall-', 'macie-', 'bedrock-'))}
+            ruleset = Ruleset('aws', 'default.json')
+            ruleset.rules = [entry for entry in ruleset.rules
+                             if entry.file.startswith(('networkfirewall-', 'macie-', 'bedrock-'))]
             services = {}
-            for name, entries in ruleset.rules.items():
-                definition = entries[0]
+            for name in [entry.file for entry in ruleset.rules]:
+                definition = rule(name)
                 field = definition.conditions[1][0]
                 resource = {field: True, 'detail_complete': True, 'logging_complete': True,
                             'logging_verified': True, 'detail_verified': True,
@@ -126,7 +126,7 @@ def test_default_processing_keeps_all_thirteen_findings_instead_of_rule_errors()
                     current = current.setdefault('synthetic' if part == 'id' else part, {})
                 current[name if parts[-1] == 'id' else parts[-1]] = resource
             provider = SimpleNamespace(services=services, service_list=list(services))
-            ProcessingEngine(ruleset).run(provider)
+            run_rules(ruleset, provider)
             findings = [finding for value in services.values() for finding in value['findings'].values()]
             assert len(findings) == 13
             assert all('evaluation_summary' in finding for finding in findings)

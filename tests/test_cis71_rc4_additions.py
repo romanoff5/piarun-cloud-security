@@ -2,12 +2,12 @@
 import json
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_efs_encryption, classify_rds_deletion_protection,
     classify_rds_cluster_deletion_protection,
 )
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 
@@ -63,7 +63,7 @@ def test_cis71_rules_run_normally_and_unknown_blocks_compliance_pass(tmp_path):
     }
     file = tmp_path / 'cis71-two-rules.json'
     file.write_text(json.dumps(data), encoding='utf-8')
-    ruleset = Ruleset('aws', filename=str(file))
+    ruleset = Ruleset('aws', str(file))
     provider = SimpleNamespace(
         service_list=['rds', 'efs'],
         services={
@@ -80,7 +80,7 @@ def test_cis71_rules_run_normally_and_unknown_blocks_compliance_pass(tmp_path):
         })
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(ruleset).run(provider)
+        run_rules(ruleset, provider)
         for service, key, policy in (
                 ('rds', name_rds.removesuffix('.json'), 'cis71-rds-deletion-protection-v1'),
                 ('efs', name_efs.removesuffix('.json'), 'cis71-efs-encryption-v1')):
@@ -202,7 +202,7 @@ def test_cis71_s3_and_securityhub_findings_do_not_promote_unknown_to_pass(tmp_pa
         })
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(target))).run(provider)
+        run_rules(Ruleset('aws', str(target)), provider)
         for service, key in (
                 ('s3', 's3-bucket-public-access-block-incomplete'),
                 ('securityhub', 'securityhub-region-not-subscribed')):

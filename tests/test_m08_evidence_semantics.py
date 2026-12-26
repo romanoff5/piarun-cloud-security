@@ -2,13 +2,13 @@
 import asyncio
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_cloudtrail_data_coverage,
     classify_cloudtrail_data_events,
     classify_kms_automatic_rotation,
 )
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.fixtures import ROOT
@@ -95,10 +95,10 @@ def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
         context = RunContext('aws').setup()
         provider = SimpleNamespace(services=services(), service_list=['kms', 'cloudtrail'])
         try:
-            ruleset = Ruleset('aws', filename=str(PROFILE))
+            ruleset = Ruleset('aws', str(PROFILE))
             assert ruleset.profile_id == 'aws-security-focused'
             assert ruleset.profile_version == '2026.11.0'
-            ProcessingEngine(ruleset).run(provider)
+            run_rules(ruleset, provider)
             kms = provider.services['kms']['findings']['kms-cmk-rotation-disabled']
             expected = 'kms.regions.us-east-1.keys.insecure.rotation_enabled'
             assert kms['items'] == [expected]
@@ -150,11 +150,11 @@ def test_all_inapplicable_keys_and_no_trails_do_not_imply_verified_compliance():
             'kms': {'regions': {'us-east-1': {'keys': {
                 'imported': kms_key(origin='EXTERNAL', rotation_status='not_supported')
             }}}},
-            'cloudtrail': {'regions': {}},
+            'cloudtrail': {'regions': {'us-east-1': {'trails': {}}}},
         }
         provider = SimpleNamespace(services=dataset, service_list=['kms', 'cloudtrail'])
         try:
-            ProcessingEngine(Ruleset('aws', filename=str(PROFILE))).run(provider)
+            run_rules(Ruleset('aws', str(PROFILE)), provider)
             for service in ('kms', 'cloudtrail'):
                 for finding in provider.services[service]['findings'].values():
                     assert finding['items'] == []
@@ -170,7 +170,7 @@ def test_all_inapplicable_keys_and_no_trails_do_not_imply_verified_compliance():
 
 def test_legacy_default_profile_is_not_silently_upgraded():
     ruleset = Ruleset('aws')
-    assert ruleset.filename.endswith('rulesets/default.json')
+    assert ruleset.file.as_posix().endswith('rulesets/default.json')
     assert ruleset.profile_id is None
     assert ruleset.profile_version is None
-    assert 'kms-cmk-rotation-disabled.json' in ruleset.rules
+    assert 'kms-cmk-rotation-disabled.json' in [rule.file for rule in ruleset.rules]

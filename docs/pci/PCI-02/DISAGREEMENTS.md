@@ -4,6 +4,7 @@ Found by independent expectations in PCI-02. They are not adjusted in the tests;
 X-08, X-10, X-12 and X-19 to X-23 were repaired on 2026-12-25 by the owner's decision. The others are open. X-19 to X-21 were found on 2026-12-25 while reading the [local modules](../PCI-03/LOCAL-MODULES.md).
 X-24 to X-32 were found on 2026-12-26 while the meaning of [rule files](../RULE-FORMAT.md) was written down, X-35 when both engines were compared for the [bridge](../../../.scratch/pci-01r/issues/94-bridge-and-package.md), X-33 and X-34 while the [kinds of gaps](../../../.scratch/pci-01r/issues/94-bridge-and-package.md#kinds-of-collection-gaps) were listed.
 X-36 to X-39 were found on 2026-12-26 by the [comparison of both engines](../PCI-04/ENGINE-DIFFERENCES.md).
+**X-24, X-26 to X-30, X-33, X-35, X-36, X-38 and X-39 describe the inherited engine. It is gone since [ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md); the new one follows the expectation.**
 [Charter](../../../.scratch/pci-programme/spec.md), [specification](../../../.scratch/pci-02/spec.md).
 
 | ID | Expectation and source | Product | State |

@@ -140,8 +140,7 @@ def _inventory(rule_path, resource):
 
 def validate_triads(document, case_index, enabled_rules):
     """Execute the REAL rule conditions and evidence classification on three states."""
-    from ScoutSuite.core.utils import recurse
-    from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+    from tests.rule_runs import evidence_of, flagged
 
     errors, rows = [], document.get('triads')
     metrics = Counter()
@@ -190,8 +189,8 @@ def validate_triads(document, case_index, enabled_rules):
                                      id_suffix=definition.get('id_suffix'),
                                      checked_items=0)
             try:
-                found = recurse(inventory, inventory, config.path.split('.'), [], config, True)
-                detail = evaluate_rule_evidence(config, inventory)
+                found = flagged(config, inventory)
+                detail = evidence_of(config, inventory)
                 status = expected[stage]
                 counts = detail['counts']
                 actual = next((key for key, count in counts.items() if count == 1), None)

@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
@@ -39,7 +39,7 @@ def assess(rule, services, tmp_path):
     assert provider.services == once, 'A saved report can be evaluated again'
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset(cloud_provider='aws', filename=str(path), account_id=ACCOUNT)).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         assert not context.errors
     finally:
         context.cleanup()

@@ -1,9 +1,9 @@
-"""The evidence of AWS rules is the same as before the walk through the resources moved (ticket 96), with both engines."""
+"""The evidence of AWS rules is the same as recorded (tests/evidence_record.py)."""
 import json
 
 import pytest
 
-from tests.engine_comparison.accounts import SCANS
+from tests.rule_data.accounts import SCANS
 from tests.evidence_record import OUTCOMES, RECORD, of_account, of_rule, rules_with_evidence, summary_of
 
 

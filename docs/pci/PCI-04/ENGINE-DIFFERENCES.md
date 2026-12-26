@@ -1,7 +1,8 @@
 # Differences between both engines
 
-[Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md). Both engines judge the same synthetic data, and `tests/test_engine_comparison.py` compares every item.
-The exact list (rule, case, item, both outcomes) is [engine-differences.json](../../../tests/data/engine-differences.json). This page gives each reason once, with its source, a recommendation and the decision of the owner.
+[Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md). Both engines judged the same synthetic data, and a gate compared every item.
+**The inherited engine is gone since [ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md), and the gate with it.** "Today" on this page means 2026-12-26 before that. Commit `4103175ce` is the last one with both engines, the gate and the list.
+The exact list (rule, case, item, both outcomes) is [engine-differences.json](https://github.com/romanoff5/piarun-cloud-security/blob/4103175ce/tests/data/engine-differences.json). This page gives each reason once, with its source, a recommendation and the decision of the owner.
 The owner decided on 2026-12-26 (E-44 to E-46): eleven reasons are approved, and six are repaired. **No difference is open.** The tool, the list and this page were made by one session; it decided nothing.
 
 ## Numbers
@@ -32,7 +33,7 @@ All 21 rulesets of the product are compared too. A rule without data is no match
 
 ## Reasons, by risk
 
-"Today" is the inherited engine, "new" is `--engine piarun`. A difference that becomes unknown makes the finding incomplete, so it never looks clean.
+"Today" is the inherited engine, "new" is `piarun`. A difference that becomes unknown makes the finding incomplete, so it never looks clean.
 
 | ID | Rules (differences) | Today | New | Reason and source | Recommendation | Decision |
 |---|---|---|---|---|---|---|
@@ -85,6 +86,13 @@ Two clear faults against [RULE-FORMAT.md](../RULE-FORMAT.md) were repaired befor
 - A principal that is no text and no list (`{"AWS": null}`, a number) was "not public" and so secure. It is unknown now.
 - A Region with a name that no Region can have ended the whole scan with exit code 106. Now the gap is recorded without the name.
 
+**Found when the inherited engine was removed**, because its own tests then asked the new one. The comparison had not seen them:
+
+- `0.0.0.0/0` together with both of its halves gave three items instead of one. A range inside of another one opens nothing more, so only `0.0.0.0/0` is reported ([ticket 88](../../../.scratch/pci-01r/issues/88-d25-split-ranges-in-inherited-rules.md)). Now both answers are equal for 7,018 cases: every choice of one to six out of eleven ranges.
+- A gap without a reason code or scope in the report of an older version ended the evaluation with exit code 106. Now it is a gap with the reason `UnclassifiedError`.
+
+If the evidence of a rule cannot be read, the finding is incomplete with both engines. The new one also keeps the items that the rule flagged; the inherited one dropped them.
+
 ## Points that were known before
 
 | Point | Result |
@@ -96,7 +104,7 @@ Two clear faults against [RULE-FORMAT.md](../RULE-FORMAT.md) were repaired befor
 | A gap of `ec2` reaches `vpc` | Works: with that gap, 13 findings of `vpc` are incomplete |
 | `versions` in `detailed.json` | Repaired, DIFF-08 |
 | Missing files of `cis-1.1.0` | Repaired, DIFF-12. The files were never missing; their names in the ruleset were wrong |
-| A Google Cloud scan with the new engine once stopped without a visible error | **Did not happen again, cause unknown.** 600 scans (200 each of Google Cloud, Azure and AWS messaging) with the new engine and the real libraries [ended normally on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873), and about 300 before that on the computer of the developer. `tests/engine_comparison/repeated_scans.py` repeats it |
+| A Google Cloud scan with the new engine once stopped without a visible error | **Did not happen again, cause unknown.** 600 scans (200 each of Google Cloud, Azure and AWS messaging) with the new engine and the real libraries [ended normally on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873), and about 300 before that on the computer of the developer. `tests/rule_data/repeated_scans.py` repeats it |
 
 ## How it works
 
@@ -104,6 +112,5 @@ Two clear faults against [RULE-FORMAT.md](../RULE-FORMAT.md) were repaired befor
   from the real collectors (AWS, Azure storage, Google Cloud storage), and by hand the forms that the collectors of Google Cloud, Aliyun and Kubernetes write.
 - **Limits:** the data follows the rule files. If a collector writes another form, only the accounts and the cases by hand show it, as for DIFF-01. For DIFF-02 a case by hand first had a form that Kubernetes does not write; it is corrected. The data is checked with the new engine, so a fault there can leave out a case;
   the numbers in the gate then go down, and it fails.
-- **Gate:** it fails if a difference appears, changes or disappears, if a number changes, or if a reason has no decision here. It stays until ticket 100.
-- **By hand:** `python -B -m tests.engine_comparison` prints the numbers, with `--record` it writes the list again; a new difference then has no reason and the gate refuses it.
+- **Gate:** it fails if a difference appears, changes or disappears, if a number changes, or if a reason has no decision here. It went with the inherited engine. Its data stays in `tests/rule_data/`: `tests/data/evidence.json` and the tests of repaired rule files use it.
 - **A decision** is written into the last column: `Approved by the owner on YYYY-MM-DD`. After a repair the differences disappear, and their lines have to leave the list.

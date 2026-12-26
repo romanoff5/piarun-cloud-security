@@ -1,7 +1,6 @@
 """Take over services from an earlier report, together with everything that report knew to be missing."""
-from ScoutSuite.core.processingengine import RULE_EVALUATION_REASON_CODES
-
-
+# Issues raised while evaluating one rule; they mark that rule only, never its sibling rules.
+RULE_EVALUATION_REASON_CODES = frozenset(('RuleEvidenceUnknown', 'RuleEvaluation'))
 UNKNOWN_STATUS = {'status': 'partial', 'reason_code': 'EarlierReportWithoutStatus'}
 # Rules run again over the data of the earlier report, so their numbers are the present ones.
 EVALUATED_NOW = ('checked_resources', 'unknown_resources', 'not_applicable_resources', 'flagged_rule_items')

@@ -4,7 +4,7 @@ import collections
 MET, NOT_MET, UNKNOWN = 'met', 'not met', 'unknown'
 MISSING = None
 VARIES = 'depends on the time of day'
-# today: the answer of the inherited engine, if it is another one. disagreement: its number in DISAGREEMENTS.md.
+# today: the answer of the inherited engine, which ticket 100 removed, if it was another one. disagreement: its number in DISAGREEMENTS.md.
 OperatorCase = collections.namedtuple('OperatorCase', 'operator expected value outcome today disagreement')
 Other = collections.namedtuple('Other', 'outcome today disagreement')
 

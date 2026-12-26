@@ -29,7 +29,8 @@
   "decisions": [
     "Recorded before the first change of the code, through the entry points of both engines and not through the replaced function",
     "Gaps and the count of checked resources belong to the record, because the coverage matrix is made of them",
-    "The bridge is also compared with the inherited walk directly, on data that no collector should leave"
+    "The bridge is also compared with the inherited walk directly, on data that no collector should leave",
+    "2026-12-26, ticket 100: the record has the new engine only. It was made with the code of commit 4103175ce, and the code without the inherited engine gives the same"
   ],
   "author": {
     "responsible": "Repository owner",

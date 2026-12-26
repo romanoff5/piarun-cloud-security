@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_s3_bucket_exposure
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.providers.aws.resources.s3.base import S3
@@ -165,9 +165,9 @@ class TestM08DS3Exposure(TestCase):
             provider = SimpleNamespace(services={'s3': {'buckets': dataset}},
                                        service_list=['s3'])
             try:
-                ruleset = Ruleset('aws', filename=str(PROFILE))
+                ruleset = Ruleset('aws', str(PROFILE))
                 self.assertEqual(ruleset.profile_id, 'aws-s3-evidence')
-                ProcessingEngine(ruleset).run(provider)
+                run_rules(ruleset, provider)
                 checks = {
                     's3-bucket-no-default-encryption':
                         's3.buckets.exposed.default_encryption_enabled',

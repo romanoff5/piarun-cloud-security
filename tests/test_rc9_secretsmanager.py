@@ -13,10 +13,10 @@ from unittest.mock import patch
 import boto3
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (classify_secret_policy_cross_account, classify_secret_policy_public,
                                            classify_secret_rotation, classify_secret_unused)
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.secretsmanager import SecretsManagerFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -206,7 +206,7 @@ def test_rules_flag_only_verified_insecure_secrets(tmp_path):
                                service_list=['secretsmanager'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
     finally:
         context.cleanup()
     findings = provider.services['secretsmanager']['findings']

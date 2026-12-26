@@ -10,10 +10,9 @@ from piarun.model import FindingStatus, Inventory, Outcome
 from tests.contract import adapter_current as scanner
 from tests.contract.accounts import large
 from tests.contract.aws_account import SyntheticAccount
-from tests.contract.declared import evaluate, inventory_of, ruleset_of
+from tests.contract.declared import default_ruleset, evaluate, inventory_of, ruleset_of
 from tests.contract.engine_suite import RULES, engine_problems
 from tests.contract.model_samples import ACCOUNT, bucket
-from tests.contract.new_findings import default_ruleset
 
 
 @pytest.mark.parametrize('key_of', [None, lambda item, inventory: 'k1:sample'])

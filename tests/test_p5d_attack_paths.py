@@ -7,7 +7,7 @@ from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths, _resource_permission,
 )
 from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
+from tests.rule_runs import evidence_of
 
 ACCOUNT = '123456789012'
 OTHER = '999999999999'
@@ -233,11 +233,11 @@ def test_p5d_versioned_evidence_never_converts_unknown_to_pass():
                            filename='iam-p5d-role-workload-delegation.json',
                            path='iam.roles.id')
     services = {'iam': {'roles': {'r': {'p5d_service_delegation_status': 'unknown'}}}}
-    result = evaluate_rule_evidence(rule, services)
+    result = evidence_of(rule, services)
     assert result['counts']['unknown'] == 1
     assert result['assessment_status'] == 'incomplete'
     services['iam']['roles']['r']['p5d_service_delegation_status'] = 'candidate'
-    result = evaluate_rule_evidence(rule, services)
+    result = evidence_of(rule, services)
     assert result['counts']['insecure'] == 1
 
 

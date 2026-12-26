@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 
 from ScoutSuite.core import semantic_replay as replay
-from ScoutSuite.core.utils import recurse
+from types import SimpleNamespace
+from tests.rule_runs import flagged
 from ScoutSuite.providers.aws.resources.ec2.direct_https import (
     _ingress_world_https, _port_covers_443,
 )
@@ -229,15 +230,11 @@ def test_world_cidr_and_port_boundaries(port, cidr, v4, v6, expected):
 ])
 def test_rds_retention_thresholds_on_published_rules(days, short, disabled):
     def hits(rule_id):
-        definition, _ = replay._expected_rule(rule_id)
         data = {"rds": {"regions": {"test": {"vpcs": {"vpc": {
             "instances": {"db": {"BackupRetentionPeriod": days,
                                  "is_read_replica": False}}
         }}}}}}
-        from types import SimpleNamespace
-        rule = SimpleNamespace(path=definition["path"],
-                               conditions=definition["conditions"], checked_items=0)
-        return bool(recurse(data, data, definition["path"].split("."), [], rule, False))
+        return bool(flagged(SimpleNamespace(filename=rule_id + ".json"), data))
     assert hits("rds-instance-short-backup-retention-period") is short
     assert hits("rds-instance-backup-disabled") is disabled
 

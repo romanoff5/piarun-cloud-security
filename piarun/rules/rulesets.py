@@ -115,7 +115,8 @@ class RulesetReader:
         marked = rule.get('id_suffix') or rule.get('class_suffix')
         return DeclaredRule(
             _name(rule, field), self._level(entry, file), _text(rule), read_plain_path(rule['path'], file), condition,
-            self._now, read_text(marked, file) if marked else None, freeze(rule, file), next(iter(wrong.values()), ''))
+            self._now, read_text(marked, file) if marked else None, freeze(rule, file), next(iter(wrong.values()), ''),
+            field, freeze(arguments, file))
 
     def _add(self, rule: DeclaredRule | UnreadableRule) -> None:
         """A second rule with an ID that is taken gets a number, because otherwise one of the two results would be lost."""

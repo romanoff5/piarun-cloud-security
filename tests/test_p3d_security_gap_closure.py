@@ -7,8 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -27,8 +26,8 @@ def actual(name, services):
         filename=name, path=doc['path'], conditions=doc['conditions'],
         evidence_policy=doc['evidence_policy'], id_suffix=doc.get('id_suffix'),
         checked_items=0)
-    hits = recurse(services, services, rule.path.split('.'), [], rule, True)
-    return hits, evaluate_rule_evidence(rule, services)['counts']
+    hits = flagged(rule, services)
+    return hits, evidence_of(rule, services)['counts']
 
 
 def alb_inventory(state='unhealthy', reason='Target.ResponseCodeMismatch', complete='complete'):

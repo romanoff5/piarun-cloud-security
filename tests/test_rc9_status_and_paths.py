@@ -59,8 +59,8 @@ def test_every_aws_rule_path_starts_with_a_report_service_key():
 
 
 def test_lambda_runtime_rule_flags_function_under_real_service_key(tmp_path):
-    from ScoutSuite.core.processingengine import ProcessingEngine
-    from ScoutSuite.core.ruleset import Ruleset
+    from tests.rule_runs import run_rules
+    from ScoutSuite.bridge.rulesets import Ruleset
     rules = tmp_path / 'rules.json'
     rules.write_text(json.dumps({'about': 'Synthetic RC9', 'rules': {
         'awslambda-function-deprecated-runtime.json': [{'enabled': True, 'level': 'warning'}]}}), encoding='utf-8')
@@ -71,7 +71,7 @@ def test_lambda_runtime_rule_flags_function_under_real_service_key(tmp_path):
                                service_list=['awslambda'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
     finally:
         context.cleanup()
     finding = provider.services['awslambda']['findings']['awslambda-function-deprecated-runtime']

@@ -16,8 +16,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
@@ -76,8 +75,8 @@ def evaluate(filename, services, expected):
                            id_suffix=doc.get('id_suffix'),
                            evidence_policy=doc['evidence_policy'],
                            checked_items=0)
-    hits = recurse(services, services, rule.path.split('.'), [], rule, True)
-    summary = evaluate_rule_evidence(rule, services)
+    hits = flagged(rule, services)
+    summary = evidence_of(rule, services)
     counts = summary['counts']
     assert counts[expected] == 1, (filename, expected, counts)
     assert sum(counts.values()) == 1, (filename, counts)

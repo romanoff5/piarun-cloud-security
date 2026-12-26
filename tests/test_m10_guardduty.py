@@ -9,9 +9,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_guardduty_detector
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -180,7 +180,7 @@ def test_evidence_and_rule_evaluation_no_false_clean(tmp_path):
         services={'guardduty': {'regions': data}}, service_list=['guardduty'])
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(rules))).run(provider)
+        run_rules(Ruleset('aws', str(rules)), provider)
         row = provider.services['guardduty']['findings']['guardduty-detector-disabled']
         assert row['flagged_items'] == 1
         assert row['evaluation_summary']['counts'] == {

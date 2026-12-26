@@ -1,17 +1,17 @@
 """Findings of piarun in the results of the scanner, with the fields that only the scanner knows.
 
-Until tickets 97 and 98, classifiers, confidence and cards come from the scanner. A finding is incomplete if the engine or the
-evidence says so.
+Classifiers, confidence and cards come from the scanner. A finding is incomplete if the engine or the evidence says so.
 """
-import collections
 import re
 from types import SimpleNamespace
 
 from piarun.contracts import to_schema_1
 from piarun.engine import path_of
 from piarun.model import GLOBAL, Outcome, Place, Results
+from piarun.rules import DeclaredRule
 from ScoutSuite.bridge.collected import NO_RUN
 from ScoutSuite.bridge.evidence import EvidenceReader
+from ScoutSuite.bridge.rulesets import as_the_scanner_sees_it
 from ScoutSuite.core import console
 from ScoutSuite.core.finding_cards import build_resource_cards
 from ScoutSuite.core.finding_confidence import build_finding_confidence
@@ -25,17 +25,12 @@ REGION = re.compile(r'[A-Za-z0-9-]{1,64}')  # RunContext refuses other names. Th
 
 
 def _rules_by_id(ruleset):
-    """{(service, rule ID): rule of the scanner}. A second rule with the same ID gets a number, as in piarun."""
-    found, times = {}, collections.Counter()
-    for rule in (rule for rules in ruleset.rules.values() for rule in rules if rule.enabled and hasattr(rule, 'path')):
-        name = rule.path.split('.')[0], rule.key
-        times[name] += 1
-        found[name if times[name] == 1 else (name[0], f'{name[1]}-{times[name]}')] = rule
-    return found
+    """{(service, rule ID): rule as the scanner sees it}, without those that nobody can read."""
+    return {(rule.service, rule.id): as_the_scanner_sees_it(rule) for rule in ruleset.rules if isinstance(rule, DeclaredRule)}
 
 
 def _unread_rule(finding):
-    """Stands for a rule that the scanner could not read. Nobody can check its evidence, so its finding is incomplete."""
+    """Stands for a rule that nobody could read. Nobody can check its evidence, so its finding is incomplete."""
     return SimpleNamespace(path=finding.service, service=finding.service, filename=finding.rule_id, evidence_policy='not read',
                            rationale=finding.text.rationale, remediation=finding.text.remediation,
                            references=list(finding.text.references))

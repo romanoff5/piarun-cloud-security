@@ -1,7 +1,6 @@
 import os
 import re
 
-from ScoutSuite.core.ruleset import Ruleset
 from ScoutSuite.providers.base.provider import BaseProvider
 from ScoutSuite.providers.kubernetes.authentication_strategy import ClusterProvider, KubernetesCredentials
 from ScoutSuite.providers.kubernetes.resources.workload import Workload
@@ -110,7 +109,7 @@ class KubernetesProvider(BaseProvider):
 
         return super().preprocessing(ip_ranges, ip_ranges_name_key)
 
-    def postprocessing(self, current_time, ruleset: Ruleset, run_parameters):
+    def postprocessing(self, current_time, ruleset, run_parameters):
         self._postprocess_regular_resources()
         self._postprocess_composite_resource('workload')
         self._postprocess_composite_resource('rbac')

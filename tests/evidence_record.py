@@ -1,6 +1,6 @@
-"""What the evidence of AWS rules says about synthetic data, with each engine: one digest for each rule.
+"""What the evidence of AWS rules says about synthetic data: one digest for each rule.
 
-`tests/data/evidence.json` holds the values from before ticket 96 moved the walk through the resources. They describe the output
+`tests/data/evidence.json` holds the values from before ticket 100 removed the inherited engine. They describe the output
 of that day and say nothing about whether it is right; the rule cases in tests/contract do that. When a change is intended:
 
     python -B -m tests.evidence_record FOLDER     # write what the digests are made of; compare two commits with a diff tool
@@ -12,23 +12,19 @@ import functools
 import json
 from pathlib import Path
 import sys
-from unittest.mock import patch
 
-from piarun.rules.rulesets import Ruleset as NewRuleset
 from ScoutSuite.bridge import run as bridge
 from ScoutSuite.core import run_context
-from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.run_context import RunContext
 from tests.default_output import _masked, digest
-from tests.engine_comparison.accounts import SCANS, collected, variants
-from tests.engine_comparison.generated import cases_of, together
-from tests.engine_comparison.judging import _provider, quietly
-from tests.engine_comparison.rule_files import all_rules
+from tests.rule_data.accounts import SCANS, collected, variants
+from tests.rule_data.generated import cases_of, together
+from tests.rule_data.judging import provider_of, quietly, ruleset_of
+from tests.rule_data.rule_files import all_rules
 
 
 RECORD = Path(__file__).parent / 'data/evidence.json'
 OUTCOMES = ('secure', 'insecure', 'unknown', 'not_applicable')
-ENGINES = ('inherited', 'piarun')
 
 
 @contextlib.contextmanager
@@ -41,21 +37,18 @@ def _active(context):
         run_context._active_context.reset(token)
 
 
-def judged(engine, rules, services, issues=()):
+def judged(rules, services, issues=()):
     """(the provider with its findings, the context with gaps and checked paths) after one evaluation."""
-    provider, context = _provider(rules.provider, services, issues), RunContext(provider=rules.provider)
+    provider, context = provider_of(rules.provider, services, issues), RunContext(provider=rules.provider)
     context.collection_issues += [dict(issue) for issue in issues]
-    with quietly(), _active(context), patch.object(bridge, 'read_ruleset', lambda *_: NewRuleset('', rules.new)):
-        if engine == 'inherited':
-            ProcessingEngine(rules.old).run(provider)
-        else:
-            bridge.evaluate(provider, context, rules.old, [], [])
+    with quietly(), _active(context):
+        bridge.evaluate(provider, context, ruleset_of(rules))
     return provider, context
 
 
-def text_of(engine, rules, services, issues=()):
+def text_of(rules, services, issues=()):
     """{rule: its finding as text}, and under "context" the gaps and the number of checked paths."""
-    provider, context = judged(engine, rules, services, issues)
+    provider, context = judged(rules, services, issues)
     found = {name: finding for data in provider.services.values() for name, finding in (data.get('findings') or {}).items()}
     seen = sorted((*place, sorted(counts.items())) for place, counts in context.aws_telemetry_snapshot()['evidence'].items())
     found['context'] = {'gaps': context.collection_issues, 'checked': seen}
@@ -66,9 +59,8 @@ def text_of(engine, rules, services, issues=()):
 def rules_with_evidence():
     """{rule: Rules with this one alone}"""
     rules = all_rules('aws')
-    old = [rule for chosen in rules.old.rules.values() for rule in chosen]
     return {name: rules.only(position) for position, name in enumerate(rules.names)
-            if getattr(old[position], 'evidence_policy', None)}
+            if 'evidence_policy' in rules.rules[position].fields}
 
 
 @functools.cache
@@ -76,13 +68,13 @@ def made_services():
     """{rule: {case: services}} in which each condition of the rule is met and not met, also without its value and with null
     instead. Rules that include the same long file share its questions, so the order of the rules decides who asks them."""
     tried = set()
-    return {name: together(one.new[0], cases_of(one.new[0], tried)) for name, one in rules_with_evidence().items()}
+    return {name: together(one.rules[0], cases_of(one.rules[0], tried)) for name, one in rules_with_evidence().items()}
 
 
 def of_rule(name):
     one = rules_with_evidence()[name]
-    return {f'{case}, {engine}, {part}': text for case, services in made_services()[name].items() for engine in ENGINES
-            for part, text in text_of(engine, one, services).items()}
+    return {f'{case}, piarun, {part}': text for case, services in made_services()[name].items()
+            for part, text in text_of(one, services).items()}
 
 
 def _chosen_variants(account, services):
@@ -92,16 +84,15 @@ def _chosen_variants(account, services):
 
 
 def of_account(account):
-    """{rule: {variant and engine: text}} of one synthetic scan. An ID that two entries have is left out."""
+    """{rule: {variant: text}} of one synthetic scan. An ID that two entries have is left out."""
     services, issues = collected('aws', account)
     issues.sort(key=lambda issue: json.dumps(issue, sort_keys=True))  # Services are read at the same time.
     rules, found = all_rules('aws'), collections.defaultdict(dict)
     here = rules.only(*(position for position, name in enumerate(rules.names)
-                        if not name.endswith(')') and rules.new[position].service in services))
+                        if not name.endswith(')') and rules.rules[position].service in services))
     for variant, data in _chosen_variants(account, services).items():
-        for engine in ENGINES:
-            for name, text in text_of(engine, here, data, issues).items():
-                found[name][f'{variant}, {engine}'] = text
+        for name, text in text_of(here, data, issues).items():
+            found[name][f'{variant}, piarun'] = text
     return found
 
 

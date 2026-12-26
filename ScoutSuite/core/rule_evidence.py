@@ -6,7 +6,6 @@ from ScoutSuite.core.evidence import owners
 from ScoutSuite.core.evidence.owners import FACTS as P5B_EVIDENCE_FIELDS, AROUND as JUDGED_WITH_THE_OBJECT_AROUND
 from ScoutSuite.core.evidence.policies import (
     OBSERVED_FIELDS_POLICY, OBSERVED_TYPES, UNREAD_VALUES, EvidencePolicy, evidence_policy_of)
-from ScoutSuite.core.evidence.walk import _walk_resources, evaluate_rule_evidence
 
 # accessanalyzer
 from ScoutSuite.core.evidence.accessanalyzer import classify_accessanalyzer_region, classify_access_analyzer

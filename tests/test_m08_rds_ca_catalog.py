@@ -2,9 +2,9 @@
 import json
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_rds_ca_lifecycle
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from tests.fixtures import ROOT
 
@@ -62,7 +62,7 @@ def test_rds_ca_finding_paths_and_severity_stable(tmp_path):
             }}},
             service_list=['rds']
         )
-        ProcessingEngine(Ruleset('aws', filename=str(path))).run(provider)
+        run_rules(Ruleset('aws', str(path)), provider)
         finding = provider.services['rds']['findings'][
             'rds-instance-ca-certificate-deprecated'
         ]

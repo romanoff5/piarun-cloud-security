@@ -2,7 +2,7 @@
 
 
 def engine_of(results):
-    """The engine that evaluated the rules. A report from before the option --engine does not name it."""
+    """The engine that evaluated the rules. Only a report from before ticket 99 of PCI-04 lacks its name."""
     run = results.get('last_run')
     parameters = run.get('run_parameters') if isinstance(run, dict) else None
     return parameters.get('engine') or 'inherited' if isinstance(parameters, dict) else 'inherited'

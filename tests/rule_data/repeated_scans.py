@@ -1,6 +1,6 @@
-"""Many scans with the new engine, for a failure that does not happen every time. No part of the normal tests:
+"""Many scans, for a failure that does not happen every time. No part of the normal tests:
 
-gh workflow run targeted.yml -f check=tests -f tests="tests/engine_comparison/repeated_scans.py"
+gh workflow run targeted.yml -f check=tests -f tests="tests/rule_data/repeated_scans.py"
 """
 import traceback
 from unittest.mock import patch
@@ -9,7 +9,6 @@ import pytest
 
 from ScoutSuite.core import console
 from tests.default_output import SCANS
-from tests.engine_choice import chosen
 
 
 TIMES = 200
@@ -24,7 +23,7 @@ def test_every_repetition_ends_alike(tmp_path_factory, scan):
         errors.append(f'{message}\n{traceback.format_exc()}')
 
     for number in range(TIMES):
-        with chosen('piarun'), patch('ScoutSuite.__main__.print_exception', keep), \
+        with patch('ScoutSuite.__main__.print_exception', keep), \
                 patch.object(console, 'print_exception', keep):
             run = SCANS[scan](tmp_path_factory.mktemp('scan'))
         assert (run.exit_code, errors) == (0, []), f'repetition {number}: exit code {run.exit_code}\n' + '\n'.join(errors)

@@ -2,8 +2,7 @@
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.resources.iam.trust_review import review_trust
 from ScoutSuite.providers.aws.resources.iam.users import Users
 ROOT=Path(__file__).resolve().parents[1]/'ScoutSuite/providers/aws/rules'
@@ -13,8 +12,8 @@ def run(name, service):
     rule=SimpleNamespace(filename=name,path=definition['path'],
         conditions=definition['conditions'],evidence_policy=definition['evidence_policy'],
         checked_items=0)
-    return (recurse(service,service,rule.path.split('.'),[],rule,True),
-            evaluate_rule_evidence(rule,service))
+    return (flagged(rule, service),
+            evidence_of(rule,service))
 
 def trust(statement):
     return review_trust({'PolicyDocument':{'Statement':statement}})

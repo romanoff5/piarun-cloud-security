@@ -98,7 +98,7 @@ def test_moved_code_is_recognized_without_its_name_and_indentation():
 
 def test_cyclomatic_complexity_is_the_one_of_mccabe():
     compared = 0
-    for path in sorted((ROOT / 'ScoutSuite/core').glob('*.py')):
+    for path in sorted((ROOT / 'ScoutSuite/core').rglob('*.py')):
         text = path.read_text(encoding='utf-8')
         visitor = mccabe.PathGraphingAstVisitor()
         visitor.preorder(ast.parse(text), visitor)

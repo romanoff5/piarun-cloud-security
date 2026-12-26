@@ -3,7 +3,7 @@ import json
 import os
 
 from ScoutSuite.core.console import print_exception, prompt_overwrite, print_info
-from ScoutSuite.core.conditions import pass_condition
+from ScoutSuite.bridge.conditions import is_met
 
 
 class CustomJSONEncoder(json.JSONEncoder):
@@ -71,7 +71,7 @@ def read_ip_ranges(filename, local_file=True, ip_only=False, conditions=None):
         for condition in conditions:
             if type(condition) != list or len(condition) < 3:
                 continue
-            condition_passed = pass_condition(d[condition[0]], condition[1], condition[2])
+            condition_passed = is_met(d[condition[0]], condition[1], condition[2])
             if not condition_passed:
                 break
         if condition_passed:

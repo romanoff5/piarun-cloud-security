@@ -6,7 +6,7 @@ from tools.negative.case import Case
 
 ENTRY = 'docs/pci/ledger/pci03-model.json'
 BASELINE, EXCEPTIONS, METRICS = (f'tools/ratchet/{name}' for name in ('baseline.json', 'exceptions.json', 'metrics.py'))
-OLD_FILE = 'ScoutSuite/core/conditions.py'
+OLD_FILE = 'ScoutSuite/core/cli_parser.py'
 SUFFIXES = ('.py', '.js', '.mjs', '.cjs', '.ts', '.css', '.html', '.ps1', '.psm1', '.sh')
 
 

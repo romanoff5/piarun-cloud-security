@@ -9,9 +9,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_backup_vault_lock
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.backup import BackupPublicFacade, PAGE_SIZE
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -176,7 +176,7 @@ def test_lock_rule_only_flags_explicit_unlocked_and_preserves_unknown(tmp_path):
         'vaults': objects}}}}, service_list=['backup'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(file))).run(provider)
+        run_rules(Ruleset('aws', str(file)), provider)
         result = provider.services['backup']['findings']['backup-vault-lock-disabled']
         assert result['flagged_items'] == 1
         assert result['assessment_status'] == 'incomplete'

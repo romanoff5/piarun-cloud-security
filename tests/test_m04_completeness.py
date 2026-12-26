@@ -8,7 +8,8 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite import ERRORS_LIST
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.core.processingengine import ProcessingEngine
+from ScoutSuite.bridge.rulesets import Ruleset
+from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 
@@ -91,20 +92,16 @@ class TestCollectionIntegrity(TestCase):
     def test_rule_failure_is_marked_incomplete_in_finding(self):
         async def scenario():
             context = RunContext('aws').setup()
-            rule = SimpleNamespace(
-                enabled=True, path='ec2.instances.id', service='ec2', key='test-rule',
-                description='synthetic', filename='synthetic.json',
-                dashboard_name='synthetic'
-            )
-            ruleset = SimpleNamespace(rules={'synthetic.json': [rule]}, rule_type='findings')
+            ruleset, name = Ruleset('aws'), 'ec2-instance-imdsv1-enabled'
+            ruleset.rules = [rule for rule in ruleset.rules if rule.id == name]
             provider = SimpleNamespace(
                 services={'ec2': {'instances': {}}}, service_list=['ec2']
             )
             try:
-                with patch('ScoutSuite.core.processingengine.recurse',
+                with patch('ScoutSuite.bridge.evidence.evidence_policy_of',
                            side_effect=ValueError('synthetic broken rule')):
-                    ProcessingEngine(ruleset).run(provider)
-                finding = provider.services['ec2']['findings']['test-rule']
+                    run_rules(ruleset, provider)
+                finding = provider.services['ec2']['findings'][name]
                 self.assertEqual(finding['assessment_status'], 'incomplete')
                 self.assertEqual(finding['checked_items'], 0)
                 self.assertEqual(finding['items'], [])

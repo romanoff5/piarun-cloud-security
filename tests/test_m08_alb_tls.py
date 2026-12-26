@@ -2,9 +2,9 @@
 import json
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_alb_listener_tls
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from tests.fixtures import ROOT
 
@@ -72,7 +72,7 @@ def test_elbv2_legacy_rule_id_and_checked_counts_with_unknown_tls(tmp_path):
     )
     context = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(filename))).run(provider)
+        run_rules(Ruleset('aws', str(filename)), provider)
         finding = provider.services['elbv2']['findings']['elbv2-older-ssl-policy']
         assert finding['items'] == [
             'elbv2.regions.us-east-1.vpcs.vpc-1.lbs.lb-1.listeners.legacy.SslPolicy'

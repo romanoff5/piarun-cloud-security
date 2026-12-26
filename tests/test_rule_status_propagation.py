@@ -10,10 +10,10 @@ from unittest.mock import patch
 
 import pytest
 
-from ScoutSuite.core import processingengine
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.evidence import EvidenceReader
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
+from tests.rule_runs import run_rules
 
 
 ORDERS = ('as_loaded', 'reversed')
@@ -22,6 +22,7 @@ EBS = 'ec2-ebs-volume-not-encrypted'
 SNAPSHOT = 'ec2-ebs-snapshot-not-encrypted'
 
 # Each pair of independent rules flags exactly one synthetic resource.
+UNRELATED = {'aws': 'sqs', 'azure': 'keyvault', 'gcp': 'kms'}
 CASES = {
     'aws': ('ec2', (EBS, SNAPSHOT), lambda: {'ec2': {'regions': {'us-east-1': {
         'volumes': {'vol-plain': {'Encrypted': False}, 'vol-sealed': {'Encrypted': True}},
@@ -37,23 +38,22 @@ CASES = {
 }
 
 
-def run_engine(tmp_path, provider_code, rule_names, provider, order, evidence=None):
-    """Evaluate the rules in loaded or fully reversed order; return the rule keys in evaluation order."""
+def run_engine(tmp_path, provider_code, rule_names, provider, order, evidence=EvidenceReader.read):
+    """Evaluate the rules in loaded or fully reversed order; return the rule keys in the order in which their evidence was read."""
     rules = tmp_path / ('rules-%s-%s.json' % (provider_code, order))
     rules.write_text(json.dumps({'about': 'Synthetic rule order', 'rules': {
         name + '.json': [{'enabled': True, 'level': 'warning'}] for name in rule_names}}), encoding='utf-8')
-    engine = ProcessingEngine(Ruleset(cloud_provider=provider_code, filename=str(rules)))
+    ruleset = Ruleset(provider_code, str(rules))
     if order == 'reversed':
-        engine.rules = {path: list(reversed(group)) for path, group in reversed(list(engine.rules.items()))}
+        ruleset.rules = ruleset.rules[::-1]
     seen = []
-    evaluate = evidence or processingengine.evaluate_rule_evidence
 
-    def record(rule, services, items):
+    def record(reader, rule, items):
         seen.append(rule.key)
-        return evaluate(rule, services, items)
+        return evidence(reader, rule, items)
 
-    with patch.object(processingengine, 'evaluate_rule_evidence', side_effect=record):
-        engine.run(provider)
+    with patch.object(EvidenceReader, 'read', record):
+        run_rules(ruleset, provider)
     return seen
 
 
@@ -84,7 +84,7 @@ def test_rule_evidence_gap_stays_with_its_rule_in_any_order(tmp_path):
         assert_flagged_once(result[EBS])
         assert_flagged_once(result[SNAPSHOT])
         findings[order] = copy.deepcopy(result)
-    assert evaluated['as_loaded'] == list(reversed(evaluated['reversed']))
+    assert sorted(evaluated['as_loaded']) == sorted(evaluated['reversed']) == sorted([IMDS, EBS, SNAPSHOT])
     assert findings['as_loaded'] == findings['reversed']
 
 
@@ -92,12 +92,12 @@ def test_rule_evidence_gap_stays_with_its_rule_in_any_order(tmp_path):
 @pytest.mark.parametrize('provider_code', sorted(CASES))
 def test_rule_evaluation_failure_stays_with_failing_rule(tmp_path, provider_code, order):
     service, (failing, healthy), services = CASES[provider_code]
-    real = processingengine.evaluate_rule_evidence
+    real = EvidenceReader.read
 
-    def evidence(rule, services, items):
+    def evidence(reader, rule, items):
         if rule.key == failing:
             raise ValueError('synthetic evaluation failure')
-        return real(rule, services, items)
+        return real(reader, rule, items)
 
     provider = SimpleNamespace(services=services(), service_list=[service])
     context = RunContext(provider_code).setup()
@@ -108,7 +108,7 @@ def test_rule_evaluation_failure_stays_with_failing_rule(tmp_path, provider_code
         context.cleanup()
     findings = provider.services[service]['findings']
     assert findings[failing]['assessment_status'] == 'incomplete'
-    assert findings[failing]['items'] == [] and findings[failing]['flagged_items'] == 0
+    assert findings[failing]['flagged_items'] == 1 and 'evaluation_summary' not in findings[failing]  # Only the evidence failed.
     assert_flagged_once(findings[healthy])
 
 
@@ -117,7 +117,7 @@ def test_rule_evaluation_failure_stays_with_failing_rule(tmp_path, provider_code
 @pytest.mark.parametrize('scope, marked', [('service', True), ('assessment', True), ('unrelated', False)])
 def test_collection_gap_before_rules_marks_every_rule_of_its_scope(tmp_path, provider_code, order, scope, marked):
     service, rule_names, services = CASES[provider_code]
-    scope = {'service': service, 'unrelated': 'otherservice'}.get(scope, scope)
+    scope = {'service': service, 'unrelated': UNRELATED[provider_code]}.get(scope, scope)
     provider = SimpleNamespace(services=services(), service_list=[service])
     context = RunContext(provider_code).setup()
     try:

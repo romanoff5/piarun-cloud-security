@@ -7,8 +7,7 @@ from unittest.mock import patch
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
@@ -39,8 +38,8 @@ def check(name, resources):
                           conditions=rule["conditions"],
                           evidence_policy=rule["evidence_policy"],
                           id_suffix=rule.get("id_suffix"), checked_items=0)
-    hits = recurse(resources, resources, cfg.path.split("."), [], cfg, True)
-    evidence = evaluate_rule_evidence(cfg, resources)
+    hits = flagged(cfg, resources)
+    evidence = evidence_of(cfg, resources)
     return hits, evidence
 
 

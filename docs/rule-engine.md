@@ -1,6 +1,6 @@
 # Rule engine
 
-Since 2026-12-26 the package `piarun` evaluates the rules of every provider. Before, the engine of Scout Suite did. **Execution Details** in the report and
+Since 2026-12-26 the package `piarun` evaluates the rules of every provider. Before, the engine of Scout Suite did; it is no longer part of the product. **Execution Details** in the report and
 `last_run.run_parameters.engine` in the results name the engine. A report that names none was made by the earlier one.
 
 Rule IDs, rule files, own rulesets, exceptions, exit codes and the format of the report are the same. No scan needs other permissions.
@@ -32,5 +32,5 @@ and compare the result with the new report.
 
 ## Go back
 
-`scout PROVIDER --engine inherited` uses the earlier engine; nothing has to be installed. Python programs pass `engine='inherited'` to `run` or `run_async`. With `--update` and
-`--local`, all rules are evaluated again with the engine of the new run, so one report never mixes both.
+There is no option for it. Commit `4103175ce` is the last one with both engines: there, `scout PROVIDER --engine inherited` uses the earlier one. An installation that was made before stays beside the
+new one, and `scripts/select-scanner.ps1` switches between them. Reports of both engines can be opened, compared and updated by either version.

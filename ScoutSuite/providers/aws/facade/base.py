@@ -57,7 +57,6 @@ from ScoutSuite.providers.aws.facade.docdb import DocDBPublicFacade
 from ScoutSuite.providers.aws.utils import get_aws_account_id, get_partition_name
 from ScoutSuite.providers.utils import run_concurrently
 
-from ScoutSuite.core.conditions import print_error
 
 # Try to import proprietary facades
 try:

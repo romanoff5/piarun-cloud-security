@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 
 import cherrypy
 from ScoutSuite.bridge.run import evaluate
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import SqlLiteEncoder, prepare_results
@@ -79,14 +79,12 @@ class QuietHandler(WSGIRequestHandler):
 
 
 def _ruleset():
-    """Use the real default ruleset, Rule objects and JSON definitions."""
+    """Use the real default ruleset and JSON definitions."""
     rules = Ruleset('aws')
-    for name in RULES:
-        assert name in rules.rules, 'Default AWS ruleset missing P5-D: ' + name
-        assert len(rules.rules[name]) == 1 and rules.rules[name][0].enabled
-        assert rules.rules[name][0].level == 'review', name
-        assert rules.rules[name][0].evidence_policy.startswith('p5d-')
-    rules.rules = {name: rules.rules[name] for name in RULES}
+    rules.rules = [rule for rule in rules.rules if rule.file in RULES]
+    assert sorted(rule.file for rule in rules.rules) == sorted(RULES), 'Default AWS ruleset lacks a rule of P5-D'
+    for rule in rules.rules:
+        assert rule.level.value == 'review' and rule.fields['evidence_policy'].startswith('p5d-'), rule.file
     return rules
 
 

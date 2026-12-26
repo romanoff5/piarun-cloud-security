@@ -6,8 +6,9 @@
   "files": [
     "ScoutSuite/bridge/*.py",
     "ScoutSuite/core/run_differences.py",
-    "tests/engine_choice.py",
-    "tests/test_engine_option.py",
+    "tests/test_scans_with_rules.py",
+    "tests/test_rulesets.py",
+    "tests/rule_runs.py",
     "tests/test_bridge_gaps.py"
   ],
   "sources": [
@@ -34,7 +35,9 @@
     "It belongs to the old side and goes with it (docs/adr/0001)",
     "2026-12-26, ticket 95: the name of a Region comes from collected data, so a strange one is left out of the gap and does not end the scan",
     "2026-12-26, ticket 96: piarun walks and counts for the evidence. A classifier gets the object as it was collected, and the observations keep the order of the collection",
-    "2026-12-26, ticket 99: the new engine is the default. The warnings of a comparison moved from findings_report.py and name the engine as well"
+    "2026-12-26, ticket 99: the new engine is the default. The warnings of a comparison moved from findings_report.py and name the engine as well",
+    "2026-12-26, tickets 100 and 101: the bridge finds and reads the ruleset, evaluates it and makes the display filters. It follows the documented behaviour (names of rulesets, question about the environment, exit codes) and the tests of the removed classes, not their text",
+    "2026-12-26: a gap of an older report without a reason or a scope is a gap of the whole account and no error"
   ],
   "author": {
     "responsible": "Repository owner",

@@ -86,9 +86,15 @@ def _listed(entry: Any) -> Network:
     return network_of(entry.get(field or ''))
 
 
+def _is_needed(wanted: Network, listed: list[Network]) -> bool:
+    """Whether everyone gets in with the listed ranges and not without this one. Inside of a larger one it opens nothing more."""
+    others = [other for other in listed if other.version == wanted.version and other != wanted]
+    return not any(wanted.subnet_of(other) for other in others) and _closes_the_rest(wanted, others)  # type: ignore[arg-type]
+
+
 def _closes_the_rest(wanted: Network, others: Iterable[Network]) -> bool:
-    """Whether ranges beside the wanted one are everything else. Then it is needed, because nothing else reaches into it."""
-    beside = Ranges(str(other) for other in others if other.version == wanted.version and not other.overlaps(wanted))
+    """Whether ranges beside the wanted one are everything else."""
+    beside = Ranges(str(other) for other in others if not other.overlaps(wanted))
     return beside.size(wanted.version) + wanted.num_addresses == 2 ** wanted.max_prefixlen
 
 
@@ -101,7 +107,7 @@ def open_to_everyone_with(value: Any, expected: Any) -> bool:
             listed.append(_listed(entry))
         except Undecided as reason:
             unread.append(str(reason))
-    if wanted in listed and _closes_the_rest(wanted, listed):
+    if wanted in listed and _is_needed(wanted, listed):
         return True
     if unread:
         raise Undecided(unread[0])

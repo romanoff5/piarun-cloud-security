@@ -5,8 +5,9 @@ from types import SimpleNamespace
 import pytest
 
 from ScoutSuite.core.exceptions import RuleExceptions
-from ScoutSuite.core.processingengine import ProcessingEngine
-from ScoutSuite.core.ruleset import PolicyProfileError, Ruleset
+from tests.rule_runs import run_rules
+from ScoutSuite.bridge.rulesets import Ruleset
+from ScoutSuite.core.policy_profiles import PolicyProfileError
 from tests.fixtures import ROOT
 
 
@@ -32,7 +33,7 @@ def test_invalid_opt_in_profile_is_rejected_not_loaded_empty(tmp_path, profile_f
     path = tmp_path / 'invalid-profile.json'
     path.write_text(json.dumps(data), encoding='utf-8')
     with pytest.raises(PolicyProfileError):
-        Ruleset('aws', filename=str(path))
+        Ruleset('aws', str(path))
 
 
 def test_m08_evidence_additions_preserve_existing_exception_keys(tmp_path):
@@ -47,7 +48,7 @@ def test_m08_evidence_additions_preserve_existing_exception_keys(tmp_path):
         }}}},
         'cloudtrail': {'regions': {}},
     }, service_list=['kms', 'cloudtrail'])
-    ProcessingEngine(Ruleset('aws', filename=str(PROFILE))).run(provider)
+    run_rules(Ruleset('aws', str(PROFILE)), provider)
     key = 'kms-cmk-rotation-disabled'
     finding = provider.services['kms']['findings'][key]
     original_path = 'kms.regions.us-east-1.keys.key1.rotation_enabled'

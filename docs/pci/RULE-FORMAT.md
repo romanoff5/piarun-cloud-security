@@ -4,7 +4,7 @@ What a rule file, a ruleset and a condition mean. [Ticket 89](../../.scratch/pci
 [charter](../../.scratch/pci-programme/spec.md). Users write such files, so the format is an [external contract](EXTERNAL-CONTRACTS.md).
 
 This document is enough to implement an engine without seeing the inherited one. The cases in [`operator_cases.py`](../../tests/contract/operator_cases.py) and
-[`rule_file_cases.py`](../../tests/contract/rule_file_cases.py) decide where words are not exact. Where today's engine answers differently, the case says so and names the entry in the list of
+[`rule_file_cases.py`](../../tests/contract/rule_file_cases.py) decide where words are not exact. Where the inherited engine, which ticket 100 removed, answered differently, the case says so and names the entry in the list of
 [disagreements](PCI-02/DISAGREEMENTS.md).
 
 **Sources:** the 769 rule files, 13 condition files, 5 filters and 28 rulesets of the seven providers; results of synthetic scans; the [decision](../adr/0003-outcomes-are-derived-and-unknown-is-one.md)
@@ -122,7 +122,7 @@ Ranges as in [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632) and [RFC 4291](h
 | `inSubnets`, `notInSubnets` | The whole range lies in one of the expected ranges, or does not. Ranges of IPv4 and IPv6 never contain each other |
 | `isSubnetRange` | The range has more than one address |
 | `isPrivateSubnet`, `isPublicSubnet` | The whole range is private in the [IANA registry](https://www.iana.org/assignments/iana-ipv4-special-registry/), or not. `0.0.0.0/0` is public |
-| `openToEveryoneWith` | The expected range is needed by a group of the listed ranges that together is all of IPv4 or all of IPv6. The value is a list of objects with `CIDR` or `CIDRIP` |
+| `openToEveryoneWith` | The expected range is needed by a group of the listed ranges that together is all of IPv4 or all of IPv6. A range inside of another listed one is not needed. The value is a list of objects with `CIDR` or `CIDRIP` |
 | `portsInPortList` | One of the expected ports is in the value: a port, a range `400-500`, or a list of both |
 
 ### Policies and accounts

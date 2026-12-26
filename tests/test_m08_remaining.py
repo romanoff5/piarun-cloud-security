@@ -3,12 +3,12 @@ import json
 from datetime import date
 from types import SimpleNamespace
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import (
     classify_imds_v2, classify_lambda_runtime, classify_classic_elb_policy,
 )
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from tests.fixtures import ROOT
 
 
@@ -104,7 +104,7 @@ def test_rule_engine_reports_insecure_only_and_marks_unknown(tmp_path):
         provider = SimpleNamespace(services={service: resources}, service_list=[service])
         context = RunContext('aws').setup()
         try:
-            ProcessingEngine(Ruleset('aws', filename=str(chosen))).run(provider)
+            run_rules(Ruleset('aws', str(chosen)), provider)
             key = rule_name[:-5]
             finding = provider.services[service]['findings'][key]
             assert finding['items'] == [expected]

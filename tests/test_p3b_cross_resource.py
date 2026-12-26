@@ -11,8 +11,7 @@ from unittest.mock import patch
 import pytest
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
-from ScoutSuite.core.utils import recurse
+from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -31,8 +30,8 @@ def actual_rule(filename, services):
     rule = SimpleNamespace(filename=filename, path=data['path'],
                            conditions=data['conditions'], id_suffix=data['id_suffix'],
                            evidence_policy=data['evidence_policy'], checked_items=0)
-    items = recurse(services, services, rule.path.split('.'), [], rule, True)
-    summary = evaluate_rule_evidence(rule, services)
+    items = flagged(rule, services)
+    summary = evidence_of(rule, services)
     return items, summary['counts']
 
 

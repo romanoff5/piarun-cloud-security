@@ -10,9 +10,9 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.core.processingengine import ProcessingEngine
+from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_eks_api_endpoint
-from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade, MAX_PAGES, PAGE_SIZE
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
@@ -215,7 +215,7 @@ def test_rule_engine_and_unknown_endpoint_state(tmp_path):
         'bad': unprotected, 'good': protected, 'unknown': unknown}}}}}, service_list=['eks'])
     ctx = RunContext('aws').setup()
     try:
-        ProcessingEngine(Ruleset('aws', filename=str(filename))).run(provider)
+        run_rules(Ruleset('aws', str(filename)), provider)
         row = provider.services['eks']['findings']['eks-public-api-unrestricted']
         assert row['flagged_items'] == 1
         assert row['assessment_status'] == 'incomplete'
