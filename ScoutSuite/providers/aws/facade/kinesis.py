@@ -1,5 +1,5 @@
 """Read-only configuration of Kinesis data streams. Records are never read."""
-from ScoutSuite.providers.aws.facade.listing import ListingFacade
+from ScoutSuite.bridge.aws_collectors import ListingFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
 
 

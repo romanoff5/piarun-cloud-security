@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 import pytest
 
-from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade
+from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
@@ -94,7 +94,7 @@ def _p5_fixture(case):
         client = _PodIdentityClient(api)
         assert all("roleArn" not in item for item in api["list"]["associations"])
         with patch(
-            "ScoutSuite.providers.aws.facade.eks_public.AWSFacadeUtils.get_client",
+            "piarun.providers.aws.facade.eks_public.AWSFacadeUtils.get_client",
             return_value=client,
         ):
             collected = asyncio.run(

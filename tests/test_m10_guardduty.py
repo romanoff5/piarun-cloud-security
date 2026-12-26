@@ -13,7 +13,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_guardduty_detector
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.guardduty import GuardDutyPublicFacade
+from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
@@ -149,8 +149,8 @@ def test_bounded_pages_duplicate_and_malformed_responses():
             ctx = RunContext('aws').setup()
             try:
                 with patch.object(AWSFacadeUtils, 'get_client', return_value=sdk), \
-                     patch('ScoutSuite.providers.aws.facade.guardduty.MAX_PAGES', 8), \
-                     patch('ScoutSuite.providers.aws.facade.guardduty.MAX_DETECTORS', 5):
+                     patch('piarun.providers.aws.facade.guardduty.MAX_PAGES', 8), \
+                     patch('piarun.providers.aws.facade.guardduty.MAX_DETECTORS', 5):
                     rows = await GuardDutyPublicFacade(object()).get_detectors(REGION)
                 assert len(rows) <= 5
                 assert sdk.list_detectors.call_count <= 8

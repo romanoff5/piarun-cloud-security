@@ -284,26 +284,6 @@
     "parameters": 8
    }
   },
-  "ScoutSuite/providers/aws/facade/accessanalyzer.py": {
-   "AccessAnalyzerFacade.get_analyzers": {
-    "cognitive": 45,
-    "cyclomatic": 15,
-    "function_lines": 61
-   }
-  },
-  "ScoutSuite/providers/aws/facade/athena_audit.py": {
-   "AthenaAuditFacade.inventory_workgroups": {
-    "cognitive": 78,
-    "cyclomatic": 23,
-    "function_lines": 87
-   },
-   "AthenaAuditFacade.inventory_workgroups.collect": {
-    "cognitive": 56,
-    "cyclomatic": 18,
-    "function_lines": 71,
-    "nesting": 5
-   }
-  },
   "ScoutSuite/providers/aws/facade/backup.py": {
    "": {
     "file_lines": 456
@@ -334,22 +314,6 @@
     "cognitive": 25,
     "cyclomatic": 13,
     "function_lines": 69
-   }
-  },
-  "ScoutSuite/providers/aws/facade/bedrock.py": {
-   "": {
-    "file_lines": 340
-   },
-   "BedrockFacade": {
-    "class_lines": 291
-   },
-   "BedrockFacade.inventory": {
-    "cognitive": 102,
-    "cyclomatic": 32,
-    "function_lines": 226
-   },
-   "BedrockFacade.pages": {
-    "cognitive": 21
    }
   },
   "ScoutSuite/providers/aws/facade/cloudtrail.py": {
@@ -391,47 +355,6 @@
     "function_lines": 74
    }
   },
-  "ScoutSuite/providers/aws/facade/ecs_public.py": {
-   "ECSPublicFacade": {
-    "class_lines": 168
-   },
-   "ECSPublicFacade._describe": {
-    "cognitive": 23
-   },
-   "ECSPublicFacade.get_clusters": {
-    "cognitive": 38,
-    "cyclomatic": 15,
-    "function_lines": 53
-   },
-   "ECSPublicFacade.get_task_definitions": {
-    "cognitive": 42,
-    "cyclomatic": 17,
-    "function_lines": 63
-   }
-  },
-  "ScoutSuite/providers/aws/facade/eks_public.py": {
-   "": {
-    "file_lines": 346
-   },
-   "EKSPublicFacade": {
-    "class_lines": 330
-   },
-   "EKSPublicFacade.get_access_entries": {
-    "cognitive": 66,
-    "cyclomatic": 25,
-    "function_lines": 106
-   },
-   "EKSPublicFacade.get_clusters": {
-    "cognitive": 49,
-    "cyclomatic": 20,
-    "function_lines": 72
-   },
-   "EKSPublicFacade.get_pod_identity_associations": {
-    "cognitive": 57,
-    "cyclomatic": 20,
-    "function_lines": 129
-   }
-  },
   "ScoutSuite/providers/aws/facade/elbv2.py": {
    "": {
     "file_lines": 215
@@ -455,25 +378,6 @@
     "cognitive": 31,
     "cyclomatic": 13,
     "function_lines": 59
-   }
-  },
-  "ScoutSuite/providers/aws/facade/glue_audit.py": {
-   "GlueAuditFacade.inventory_catalog": {
-    "cognitive": 35,
-    "cyclomatic": 23,
-    "function_lines": 73
-   },
-   "GlueAuditFacade.inventory_catalog.collect": {
-    "cognitive": 20,
-    "cyclomatic": 18,
-    "function_lines": 57
-   }
-  },
-  "ScoutSuite/providers/aws/facade/guardduty.py": {
-   "GuardDutyPublicFacade.get_detectors": {
-    "cognitive": 64,
-    "cyclomatic": 21,
-    "function_lines": 97
    }
   },
   "ScoutSuite/providers/aws/facade/iam.py": {
@@ -518,30 +422,6 @@
     "function_lines": 66
    }
   },
-  "ScoutSuite/providers/aws/facade/identitycenter.py": {
-   "": {
-    "file_lines": 337
-   },
-   "IdentityCenterFacade": {
-    "class_lines": 301
-   },
-   "IdentityCenterFacade._identities": {
-    "cognitive": 59,
-    "cyclomatic": 14,
-    "function_lines": 80,
-    "nesting": 5
-   },
-   "IdentityCenterFacade._pages": {
-    "cognitive": 28,
-    "cyclomatic": 11
-   },
-   "IdentityCenterFacade.get_region": {
-    "cognitive": 71,
-    "cyclomatic": 20,
-    "function_lines": 130,
-    "nesting": 6
-   }
-  },
   "ScoutSuite/providers/aws/facade/inspector2.py": {
    "": {
     "file_lines": 282
@@ -565,39 +445,10 @@
     "function_lines": 61
    }
   },
-  "ScoutSuite/providers/aws/facade/inspector2_organization.py": {
-   "": {
-    "file_lines": 246
-   },
-   "Inspector2OrganizationMixin": {
-    "class_lines": 215
-   },
-   "Inspector2OrganizationMixin._collect_member_states": {
-    "cognitive": 56,
-    "cyclomatic": 16,
-    "function_lines": 69,
-    "nesting": 5
-   },
-   "Inspector2OrganizationMixin._collect_members": {
-    "cognitive": 32,
-    "cyclomatic": 13,
-    "function_lines": 52
-   },
-   "Inspector2OrganizationMixin.get_organization_context": {
-    "cognitive": 16,
-    "cyclomatic": 13,
-    "function_lines": 61
-   }
-  },
   "ScoutSuite/providers/aws/facade/kms.py": {
    "KMSFacade.get_grants_with_status": {
     "cognitive": 28,
     "cyclomatic": 11
-   }
-  },
-  "ScoutSuite/providers/aws/facade/listing.py": {
-   "ListingFacade._pages": {
-    "cognitive": 20
    }
   },
   "ScoutSuite/providers/aws/facade/macie.py": {
@@ -1856,6 +1707,155 @@
     "cognitive": 18,
     "cyclomatic": 11,
     "nesting": 5
+   }
+  },
+  "piarun/providers/aws/facade/accessanalyzer.py": {
+   "AccessAnalyzerFacade.get_analyzers": {
+    "cognitive": 45,
+    "cyclomatic": 15,
+    "function_lines": 61
+   }
+  },
+  "piarun/providers/aws/facade/athena_audit.py": {
+   "AthenaAuditFacade.inventory_workgroups": {
+    "cognitive": 78,
+    "cyclomatic": 23,
+    "function_lines": 87
+   },
+   "AthenaAuditFacade.inventory_workgroups.collect": {
+    "cognitive": 56,
+    "cyclomatic": 18,
+    "function_lines": 71,
+    "nesting": 5
+   }
+  },
+  "piarun/providers/aws/facade/bedrock.py": {
+   "": {
+    "file_lines": 340
+   },
+   "BedrockFacade": {
+    "class_lines": 291
+   },
+   "BedrockFacade.inventory": {
+    "cognitive": 102,
+    "cyclomatic": 32,
+    "function_lines": 226
+   },
+   "BedrockFacade.pages": {
+    "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/facade/ecs_public.py": {
+   "ECSPublicFacade": {
+    "class_lines": 168
+   },
+   "ECSPublicFacade._describe": {
+    "cognitive": 23
+   },
+   "ECSPublicFacade.get_clusters": {
+    "cognitive": 38,
+    "cyclomatic": 15,
+    "function_lines": 53
+   },
+   "ECSPublicFacade.get_task_definitions": {
+    "cognitive": 42,
+    "cyclomatic": 17,
+    "function_lines": 63
+   }
+  },
+  "piarun/providers/aws/facade/eks_public.py": {
+   "": {
+    "file_lines": 346
+   },
+   "EKSPublicFacade": {
+    "class_lines": 330
+   },
+   "EKSPublicFacade.get_access_entries": {
+    "cognitive": 66,
+    "cyclomatic": 25,
+    "function_lines": 106
+   },
+   "EKSPublicFacade.get_clusters": {
+    "cognitive": 49,
+    "cyclomatic": 20,
+    "function_lines": 72
+   },
+   "EKSPublicFacade.get_pod_identity_associations": {
+    "cognitive": 57,
+    "cyclomatic": 20,
+    "function_lines": 129
+   }
+  },
+  "piarun/providers/aws/facade/glue_audit.py": {
+   "GlueAuditFacade.inventory_catalog": {
+    "cognitive": 35,
+    "cyclomatic": 23,
+    "function_lines": 73
+   },
+   "GlueAuditFacade.inventory_catalog.collect": {
+    "cognitive": 20,
+    "cyclomatic": 18,
+    "function_lines": 57
+   }
+  },
+  "piarun/providers/aws/facade/guardduty.py": {
+   "GuardDutyPublicFacade.get_detectors": {
+    "cognitive": 64,
+    "cyclomatic": 21,
+    "function_lines": 97
+   }
+  },
+  "piarun/providers/aws/facade/identitycenter.py": {
+   "": {
+    "file_lines": 337
+   },
+   "IdentityCenterFacade": {
+    "class_lines": 301
+   },
+   "IdentityCenterFacade._identities": {
+    "cognitive": 59,
+    "cyclomatic": 14,
+    "function_lines": 80,
+    "nesting": 5
+   },
+   "IdentityCenterFacade._pages": {
+    "cognitive": 28,
+    "cyclomatic": 11
+   },
+   "IdentityCenterFacade.get_region": {
+    "cognitive": 71,
+    "cyclomatic": 20,
+    "function_lines": 130,
+    "nesting": 6
+   }
+  },
+  "piarun/providers/aws/facade/inspector2_organization.py": {
+   "": {
+    "file_lines": 246
+   },
+   "Inspector2OrganizationMixin": {
+    "class_lines": 215
+   },
+   "Inspector2OrganizationMixin._collect_member_states": {
+    "cognitive": 56,
+    "cyclomatic": 16,
+    "function_lines": 69,
+    "nesting": 5
+   },
+   "Inspector2OrganizationMixin._collect_members": {
+    "cognitive": 32,
+    "cyclomatic": 13,
+    "function_lines": 52
+   },
+   "Inspector2OrganizationMixin.get_organization_context": {
+    "cognitive": 16,
+    "cyclomatic": 13,
+    "function_lines": 61
+   }
+  },
+  "piarun/providers/aws/facade/listing.py": {
+   "ListingFacade._pages": {
+    "cognitive": 20
    }
   },
   "piarun/providers/run_context.py": {

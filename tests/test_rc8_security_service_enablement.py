@@ -17,8 +17,8 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_accessanalyzer_region, classify_guardduty_region
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
-from ScoutSuite.providers.aws.facade.guardduty import GuardDutyPublicFacade
+from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
+from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
 from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic

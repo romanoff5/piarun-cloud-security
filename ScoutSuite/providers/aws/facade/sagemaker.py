@@ -1,5 +1,5 @@
 """Read-only configuration of SageMaker AI notebook instances, Studio domains and models."""
-from ScoutSuite.providers.aws.facade.listing import ListingFacade
+from ScoutSuite.bridge.aws_collectors import ListingFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
 from ScoutSuite.providers.aws.resources.secret_detection import detect_in_variables
 

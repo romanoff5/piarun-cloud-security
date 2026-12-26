@@ -3,7 +3,7 @@ import asyncio
 
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
-from ScoutSuite.providers.aws.facade.bedrock import select, safe_issue_code
+from ScoutSuite.bridge.aws_collectors import safe_issue_code, select
 
 
 FIELDS = {

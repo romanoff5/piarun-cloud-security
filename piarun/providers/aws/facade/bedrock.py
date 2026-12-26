@@ -8,8 +8,8 @@ from datetime import datetime
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context, safe_collection_issue_code
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context, safe_collection_issue_code
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 def safe_issue_code(reason):
     """Compatibility entry point for Bedrock resource diagnostics."""

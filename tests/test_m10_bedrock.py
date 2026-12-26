@@ -10,7 +10,7 @@ from botocore.session import get_session
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.bedrock import BedrockFacade, PAGE_SIZE
+from piarun.providers.aws.facade.bedrock import BedrockFacade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.bedrock.base import BedrockPublic
 
@@ -35,7 +35,7 @@ def test_sdk_contracts_and_read_only_allowlist():
             'GetDataSource', 'ListFlows', 'ListPrompts'} <= set(
                 models['bedrock-agent'].operation_names)
     text = (Path(__file__).resolve().parents[1] /
-            'ScoutSuite/providers/aws/facade/bedrock.py').read_text()
+            'piarun/providers/aws/facade/bedrock.py').read_text()
     for forbidden in ('invoke_model(', 'invoke_agent(', 'retrieve(', 'get_prompt(',
                       'get_knowledge_base_documents(', 'get_model_invocation_job('):
         assert forbidden not in text.lower()

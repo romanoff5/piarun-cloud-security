@@ -11,8 +11,8 @@ from sqlitedict import SqliteDict
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
-from ScoutSuite.providers.aws.facade.guardduty import GuardDutyPublicFacade
-from ScoutSuite.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
+from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
+from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.organizations.base import Organizations

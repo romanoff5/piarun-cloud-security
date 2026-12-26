@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade
+from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
 from ScoutSuite.core.finding_cards import build_observation_checks, build_resource_cards
 from ScoutSuite.core.finding_confidence import build_finding_confidence
@@ -33,7 +33,7 @@ def described(**changes):
 
 
 def collect(client):
-    with patch('ScoutSuite.providers.aws.facade.eks_public.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.eks_public.AWSFacadeUtils.get_client',
                return_value=client):
         return asyncio.run(EKSPublicFacade(SimpleNamespace(), ACCOUNT)
                            .get_pod_identity_associations('eu-central-1', 'sample'))

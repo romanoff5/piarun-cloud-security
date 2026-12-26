@@ -21,7 +21,7 @@ def rule_result(filename, services):
     hits = flagged(rule, services)
     return hits, evidence_of(rule, services)
 
-from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade
+from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from ScoutSuite.providers.aws.resources.eks_public.clusters import Clusters
 from ScoutSuite.providers.aws.resources.eks_public.access_review import classify_eks_cluster_admin
 

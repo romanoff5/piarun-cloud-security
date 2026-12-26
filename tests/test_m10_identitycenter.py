@@ -17,7 +17,7 @@ from ScoutSuite.core.rule_evidence import (
     classify_identitycenter_cross_account)
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.identitycenter import IdentityCenterFacade
+from piarun.providers.aws.facade.identitycenter import IdentityCenterFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.identitycenter.base import IdentityCenter, _risk
 

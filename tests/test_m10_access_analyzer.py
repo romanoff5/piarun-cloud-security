@@ -14,7 +14,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_access_analyzer
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
+from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.accessanalyzer.analyzers import Analyzers
@@ -151,8 +151,8 @@ def test_malformed_and_token_loop_are_recorded_without_unbounded_work():
             ctx = RunContext('aws').setup()
             try:
                 with patch.object(AWSFacadeUtils, 'get_client', return_value=sdk), \
-                     patch('ScoutSuite.providers.aws.facade.accessanalyzer.MAX_PAGES', 8), \
-                     patch('ScoutSuite.providers.aws.facade.accessanalyzer.MAX_ANALYZERS',
+                     patch('piarun.providers.aws.facade.accessanalyzer.MAX_PAGES', 8), \
+                     patch('piarun.providers.aws.facade.accessanalyzer.MAX_ANALYZERS',
                            5 if reason == 'ResultLimit' else 100):
                     items = await AccessAnalyzerFacade(object()).get_analyzers(REGION)
                 assert len(items) <= (5 if reason == 'ResultLimit' else 100)

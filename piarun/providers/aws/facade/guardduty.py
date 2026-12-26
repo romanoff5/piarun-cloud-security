@@ -4,8 +4,8 @@ Never fetch GuardDuty findings, member accounts, IP sets or trusted lists.
 """
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 
 MAX_PAGES = 1000

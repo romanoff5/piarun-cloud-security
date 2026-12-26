@@ -22,8 +22,8 @@ def check_rule(name, services):
     evidence = evidence_of(cfg, services)
     return hits, evidence
 
-from ScoutSuite.providers.aws.facade.athena_audit import AthenaAuditFacade
-from ScoutSuite.providers.aws.facade.glue_audit import GlueAuditFacade
+from piarun.providers.aws.facade.athena_audit import AthenaAuditFacade
+from piarun.providers.aws.facade.glue_audit import GlueAuditFacade
 from ScoutSuite.providers.aws.resources.athena_audit import AthenaAudit
 from ScoutSuite.providers.aws.resources.glue_audit import GlueAudit
 

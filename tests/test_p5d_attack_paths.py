@@ -6,7 +6,7 @@ from unittest.mock import patch
 from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths, _resource_permission,
 )
-from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade
+from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from tests.rule_runs import evidence_of
 
 ACCOUNT = '123456789012'
@@ -245,7 +245,7 @@ def test_pod_identity_pagination_access_denied_fail_closed():
     class Client:
         def list_pod_identity_associations(self, **kwargs):
             raise PermissionError('AccessDenied')
-    with patch('ScoutSuite.providers.aws.facade.eks_public.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.eks_public.AWSFacadeUtils.get_client',
                return_value=Client()):
         facade = EKSPublicFacade(SimpleNamespace(), ACCOUNT)
         result = asyncio.run(facade.get_pod_identity_associations('eu-central-1', 'test'))

@@ -180,7 +180,7 @@ def test_s3_directory_access_points_resume_when_directory_bucket_exists():
 
 
 def test_bedrock_enforced_guardrails_resume_when_customer_workload_observed():
-    from ScoutSuite.providers.aws.facade.bedrock import BedrockFacade
+    from piarun.providers.aws.facade.bedrock import BedrockFacade
 
     async def scenario():
         control, agent = Mock(), Mock()

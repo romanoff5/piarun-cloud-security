@@ -1,5 +1,5 @@
 """Read-only configuration of Cognito user pools and identity pools."""
-from ScoutSuite.providers.aws.facade.listing import ListingFacade, status_of
+from ScoutSuite.bridge.aws_collectors import ListingFacade, status_of
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
 
 PAGE_SIZE = 60  # The largest page that both Cognito APIs accept. They have no default.

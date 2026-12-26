@@ -13,7 +13,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_ecs_container_insights
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.ecs_public import (
+from piarun.providers.aws.facade.ecs_public import (
     ECSPublicFacade, INCLUDE, MAX_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider

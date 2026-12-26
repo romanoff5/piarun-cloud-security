@@ -1,8 +1,8 @@
 """Shared reading for facades that list resources and then describe each of them."""
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.console import print_exception
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList, run_concurrently
+from piarun.providers.aws import report_failure as print_exception
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, IncompleteList, run_concurrently
 
 
 class ListingFacade(AWSBaseFacade):
