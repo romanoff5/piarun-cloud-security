@@ -15,7 +15,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **Before:** `piarun` had a model and contracts, and no way to judge anything. **After:** it reads all 769 rule files and their rulesets, and judges collected data (tickets [90](.scratch/pci-01r/issues/90-service-settings-in-the-model.md) to [93](.scratch/pci-01r/issues/93-engine.md)). The scanner does not use it yet.
 - A missing value, a wrong type, an unreadable rule or an error is unknown, and never a clean result. No provider needs more permissions.
 - Both engines answer the 158 rule cases. One difference is named, for the root user in `iam-unused-credentials-not-disabled`. The budgets now also fail if the new engine is slower than the inherited one.
-- Written in a session that opened no inherited code. Commits `1976e6ec4` to `24efefb44`. Test strength on GitHub: 410 of 443 faults noticed; 19 of the others led to better tests or simpler code (`47c1217af`), 13 change no answer, one is out of reach of the tool. Rollback: revert the commits, nothing uses this code.
+- Written in a session that opened no inherited code. Commits `1976e6ec4` to `24efefb44`. Full Offline CI for `761bbe359` (6,320 tests on Linux and Windows). Test strength on GitHub: 410 of 443 faults noticed; 19 of the others led to better tests or simpler code (`47c1217af`), 13 change no answer, one is out of reach of the tool. Rollback: revert the commits, nothing uses this code.
 
 ## PCI-04: preparation of the bridge between both engines (2026-12-26)
 

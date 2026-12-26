@@ -35,7 +35,7 @@ Revert the commit; nobody uses it yet.
 
 ## Comments
 
-2026-12-26: done. Open: the budget for 6,000 resources and the full Offline CI run on GitHub after the push.
+2026-12-26: done. Full Offline CI for `761bbe359`: 6,320 tests on Linux and Windows. 6,000 resources there: 3.7 s, and 10.2 s with the inherited engine.
 
 - `AssessmentEngine` groups resources by kind once and copies nothing. An error in a rule makes this one resource unknown.
 - `accept` applies exceptions: the key decides, and only positions in lists may differ from the saved path. `uncertain` names items that only a position connects with their exception.
