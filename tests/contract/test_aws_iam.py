@@ -25,7 +25,8 @@ def test_a_user_has_every_fact_that_rules_and_the_report_use():
     assert user['persistent_key_review_status'] == 'active'
     assert user['LoginProfile']['UserName'] == 'anna' and user['MFADevices'][0]['SerialNumber'] == arn('mfa', 'anna')
     assert [policy['name'] for policy in user['inline_policies'].values()] == ['read'] and user['inline_policies_count'] == 1
-    assert {name: number for name, number in account.requests.items() if number != 1} == {}
+    # The policies of the customer and those of AWS are two lists (X-04).
+    assert {name: number for name, number in account.requests.items() if number != 1} == {'iam:ListPolicies': 2}
 
 
 def test_a_user_without_password_keys_and_tags():
@@ -94,6 +95,7 @@ def test_a_policy_and_what_it_is_attached_to():
         'id': unique_id('ANPA', 'reader'), 'name': 'reader', 'arn': arn('policy', 'reader'), 'management': 'Customer',
         'PolicyDocument': {'Version': '2012-10-17', 'Statement': [
             {'Effect': 'Allow', 'Action': 's3:GetObject', 'Resource': 'arn:aws:s3:::reports/*'}]},
+        'attachment_count': 1, 'permissions_boundary_usage_count': None,
         'attached_to': {'users': [{'name': 'anna', 'id': USER}],
                         'groups': [{'name': 'staff', 'id': GROUP}, {'name': 'all', 'id': GROUP + '2'}]}}]
 

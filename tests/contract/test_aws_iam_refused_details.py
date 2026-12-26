@@ -29,8 +29,9 @@ def test_tags_that_were_read_are_complete(kind):
 
 @pytest.mark.parametrize('problem, status', [(denied(), 'denied'), (error('ThrottlingException'), 'failed')])
 def test_a_refused_document_keeps_the_policy(problem, status):
-    service, gaps, _ = collect(roles={'job': {'trust': LAMBDA}}, policies={'reader': {'document': document({})}}, finalize=True,
-                               answers={'GetPolicyVersion': problem, 'ListEntitiesForPolicy': attached(roles=['job'])})
+    service, gaps, _ = collect(roles={'job': {'trust': LAMBDA}}, policies={'reader': {'document': document({})}},
+                               finalize=True, answers={
+                                   'GetPolicyVersion': problem, 'ListEntitiesForPolicy': attached(roles=['job'])})
     policy, = service['policies'].values()
     assert policy['PolicyDocument'] is None and [role['name'] for role in policy['attached_to']['roles']] == ['job']
     assert by_name(service['roles'])['job']['policies'] == [policy['id']]  # Only what it allows is unknown.
@@ -50,7 +51,8 @@ def test_rules_about_a_document_do_not_pass_without_it(tmp_path, fault):
 
 
 @pytest.mark.parametrize('operation, rule, flagged', [
-    ('iam:ListUserTags', 'iam-user-without-mfa', 'nomfa'), ('iam:ListRoleTags', 'iam-assume-role-policy-allows-all', 'anyone')])
+    ('iam:ListUserTags', 'iam-user-without-mfa', 'nomfa'),
+    ('iam:ListRoleTags', 'iam-assume-role-policy-allows-all', 'anyone')])
 def test_rules_judge_identities_without_their_tags(tmp_path, operation, rule, flagged):
     run = scanner.scan_aws(with_fault(iam.bad(), operation, 'denied'), iam.SERVICES, tmp_path, **iam.OPTIONS)
     result = verdict(run.results(), rule)

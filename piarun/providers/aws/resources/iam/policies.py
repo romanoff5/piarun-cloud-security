@@ -1,5 +1,10 @@
-"""The managed policies that are attached to something."""
+"""The managed policies: all of the customer, and those of AWS that are attached to something."""
 from piarun.providers.aws.resources.iam.listed import IAMList
+
+# None if AWS did not say it.
+OR_UNKNOWN = (
+    ('PolicyDocument', 'PolicyDocument'), ('attached_to', 'attached_to'), ('AttachmentCount', 'attachment_count'),
+    ('PermissionsBoundaryUsageCount', 'permissions_boundary_usage_count'))
 
 
 class Policies(IAMList):
@@ -12,4 +17,4 @@ class Policies(IAMList):
         return raw_policy['PolicyId'], {
             'id': raw_policy['PolicyId'], 'name': raw_policy['PolicyName'], 'arn': arn,
             'management': 'AWS' if of_aws else 'Customer',
-            'PolicyDocument': raw_policy.get('PolicyDocument'), 'attached_to': raw_policy.get('attached_to')}  # None: unknown.
+            **{target: raw_policy.get(source) for source, target in OR_UNKNOWN}}

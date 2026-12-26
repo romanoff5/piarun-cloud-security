@@ -1225,9 +1225,11 @@
        }
       ]
      },
+     "attachment_count": null,
      "id": "PolicyId-11xxxxx",
      "management": "Customer",
-     "name": "PolicyName-11"
+     "name": "PolicyName-11",
+     "permissions_boundary_usage_count": null
     },
     "PolicyId-12xxxxx": {
      "PolicyDocument": null,
@@ -1288,9 +1290,11 @@
        }
       ]
      },
+     "attachment_count": null,
      "id": "PolicyId-12xxxxx",
      "management": "Customer",
-     "name": "PolicyName-12"
+     "name": "PolicyName-12",
+     "permissions_boundary_usage_count": null
     },
     "PolicyId-21xxxxx": {
      "PolicyDocument": null,
@@ -1351,9 +1355,11 @@
        }
       ]
      },
+     "attachment_count": null,
      "id": "PolicyId-21xxxxx",
      "management": "Customer",
-     "name": "PolicyName-21"
+     "name": "PolicyName-21",
+     "permissions_boundary_usage_count": null
     },
     "PolicyId-22xxxxx": {
      "PolicyDocument": null,
@@ -1414,9 +1420,11 @@
        }
       ]
      },
+     "attachment_count": null,
      "id": "PolicyId-22xxxxx",
      "management": "Customer",
-     "name": "PolicyName-22"
+     "name": "PolicyName-22",
+     "permissions_boundary_usage_count": null
     }
    },
    "policies_count": 4,
@@ -3390,7 +3398,7 @@
      null
     ]
    ],
-   "resources": "d4b53ed445413061"
+   "resources": "d8c308a38191ae2f"
   },
   "iam:GenerateCredentialReport": {
    "exit_code": 200,
@@ -3402,7 +3410,7 @@
      null
     ]
    ],
-   "resources": "e05deecfefd24409"
+   "resources": "813af18df7cc035c"
   },
   "iam:GetAccountPasswordPolicy": {
    "exit_code": 200,
@@ -3414,7 +3422,7 @@
      null
     ]
    ],
-   "resources": "3b860a657242bdd1"
+   "resources": "a602dfb00f1348f1"
   },
   "iam:GetCredentialReport": {
    "exit_code": 200,
@@ -3426,7 +3434,7 @@
      null
     ]
    ],
-   "resources": "e05deecfefd24409"
+   "resources": "813af18df7cc035c"
   },
   "iam:GetGroup": {
    "exit_code": 200,
@@ -3438,7 +3446,7 @@
      null
     ]
    ],
-   "resources": "7082e546a52247a3"
+   "resources": "778a52448587ed9b"
   },
   "iam:GetGroupPolicy": {
    "exit_code": 0,
@@ -3450,7 +3458,7 @@
      null
     ]
    ],
-   "resources": "488a366f00bd0e96"
+   "resources": "3eb58f2ef5279fbc"
   },
   "iam:GetLoginProfile": {
    "exit_code": 200,
@@ -3462,7 +3470,7 @@
      null
     ]
    ],
-   "resources": "95c16fd75a0ad6af"
+   "resources": "8c011f59ea060dc6"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
@@ -3474,7 +3482,7 @@
      null
     ]
    ],
-   "resources": "20cacba3348ecc7e"
+   "resources": "4b5dbbc7ebc66483"
   },
   "iam:GetRole": {
    "exit_code": 0,
@@ -3486,7 +3494,7 @@
      null
     ]
    ],
-   "resources": "2fbd60f86a3ea511"
+   "resources": "39bbdd0baecefae7"
   },
   "iam:GetRolePolicy": {
    "exit_code": 0,
@@ -3498,7 +3506,7 @@
      null
     ]
    ],
-   "resources": "1bb1bc5e6e58ce8a"
+   "resources": "26ff922ee62330df"
   },
   "iam:GetUser": {
    "exit_code": 0,
@@ -3510,7 +3518,7 @@
      null
     ]
    ],
-   "resources": "3409beccbd40df0d"
+   "resources": "cc45c8a5976520fd"
   },
   "iam:GetUserPolicy": {
    "exit_code": 0,
@@ -3522,7 +3530,7 @@
      null
     ]
    ],
-   "resources": "316df8908540b776"
+   "resources": "cc2b67cbefab5fe8"
   },
   "iam:ListAccessKeys": {
    "exit_code": 200,
@@ -3534,7 +3542,7 @@
      null
     ]
    ],
-   "resources": "f2450cabaa6fb50d"
+   "resources": "89ba43833982be24"
   },
   "iam:ListAttachedGroupPolicies": {
    "exit_code": 0,
@@ -3546,7 +3554,7 @@
      null
     ]
    ],
-   "resources": "ca37010f551f0096"
+   "resources": "cddb35e2288a5f57"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 0,
@@ -3558,7 +3566,7 @@
      null
     ]
    ],
-   "resources": "b41900fbb63fe29e"
+   "resources": "c588f075a8c741d6"
   },
   "iam:ListAttachedUserPolicies": {
    "exit_code": 0,
@@ -3570,7 +3578,7 @@
      null
     ]
    ],
-   "resources": "53e13eb7f9032646"
+   "resources": "30edfe26b1bd17b1"
   },
   "iam:ListEntitiesForPolicy": {
    "exit_code": 200,
@@ -3582,7 +3590,7 @@
      null
     ]
    ],
-   "resources": "23895fbd33e08738"
+   "resources": "875961e00d925f3e"
   },
   "iam:ListGroupPolicies": {
    "exit_code": 0,
@@ -3594,7 +3602,7 @@
      null
     ]
    ],
-   "resources": "488a366f00bd0e96"
+   "resources": "3eb58f2ef5279fbc"
   },
   "iam:ListGroups": {
    "exit_code": 200,
@@ -3606,7 +3614,7 @@
      null
     ]
    ],
-   "resources": "9f27d9da1253b60e"
+   "resources": "13d37939efefbba9"
   },
   "iam:ListGroupsForUser": {
    "exit_code": 0,
@@ -3618,7 +3626,7 @@
      null
     ]
    ],
-   "resources": "599f3c87e46f8e69"
+   "resources": "21ed7e5f421494c2"
   },
   "iam:ListInstanceProfilesForRole": {
    "exit_code": 200,
@@ -3630,7 +3638,7 @@
      null
     ]
    ],
-   "resources": "506e0992e63b66b5"
+   "resources": "ad9a0c6856037082"
   },
   "iam:ListMFADevices": {
    "exit_code": 200,
@@ -3642,7 +3650,7 @@
      null
     ]
    ],
-   "resources": "531ac8c4143b6015"
+   "resources": "a1460292b5ba6643"
   },
   "iam:ListPolicies": {
    "exit_code": 200,
@@ -3666,7 +3674,7 @@
      null
     ]
    ],
-   "resources": "1bb1bc5e6e58ce8a"
+   "resources": "26ff922ee62330df"
   },
   "iam:ListRoleTags": {
    "exit_code": 200,
@@ -3678,7 +3686,7 @@
      null
     ]
    ],
-   "resources": "28aaf2a2b4e5208e"
+   "resources": "b731a0aeacbd128b"
   },
   "iam:ListRoles": {
    "exit_code": 200,
@@ -3690,7 +3698,7 @@
      null
     ]
    ],
-   "resources": "1a850b3db6f269ea"
+   "resources": "70ec384cb085426e"
   },
   "iam:ListUserPolicies": {
    "exit_code": 0,
@@ -3702,7 +3710,7 @@
      null
     ]
    ],
-   "resources": "316df8908540b776"
+   "resources": "cc2b67cbefab5fe8"
   },
   "iam:ListUserTags": {
    "exit_code": 200,
@@ -3714,7 +3722,7 @@
      null
     ]
    ],
-   "resources": "084361db344f21e7"
+   "resources": "6468eeeab629bc1f"
   },
   "iam:ListUsers": {
    "exit_code": 200,
@@ -3726,7 +3734,7 @@
      null
     ]
    ],
-   "resources": "c1c165cdbd517c1b"
+   "resources": "1953b8c43cc7b872"
   }
  },
  "requests": {
@@ -3752,7 +3760,7 @@
   "iam:ListGroupsForUser": 8,
   "iam:ListInstanceProfilesForRole": 8,
   "iam:ListMFADevices": 10,
-  "iam:ListPolicies": 2,
+  "iam:ListPolicies": 4,
   "iam:ListRolePolicies": 8,
   "iam:ListRoleTags": 8,
   "iam:ListRoles": 2,
@@ -5361,9 +5369,11 @@
       }
      ]
     },
+    "attachment_count": 55,
     "id": "PolicyId-11xxxxx",
     "management": "Customer",
-    "name": "PolicyName-11"
+    "name": "PolicyName-11",
+    "permissions_boundary_usage_count": 40
    },
    "PolicyId-12xxxxx": {
     "PolicyDocument": {
@@ -5446,9 +5456,11 @@
       }
      ]
     },
+    "attachment_count": 11,
     "id": "PolicyId-12xxxxx",
     "management": "Customer",
-    "name": "PolicyName-12"
+    "name": "PolicyName-12",
+    "permissions_boundary_usage_count": 88
    },
    "PolicyId-21xxxxx": {
     "PolicyDocument": {
@@ -5531,9 +5543,11 @@
       }
      ]
     },
+    "attachment_count": 62,
     "id": "PolicyId-21xxxxx",
     "management": "Customer",
-    "name": "PolicyName-21"
+    "name": "PolicyName-21",
+    "permissions_boundary_usage_count": 37
    },
    "PolicyId-22xxxxx": {
     "PolicyDocument": {
@@ -5616,9 +5630,11 @@
       }
      ]
     },
+    "attachment_count": 50,
     "id": "PolicyId-22xxxxx",
     "management": "Customer",
-    "name": "PolicyName-22"
+    "name": "PolicyName-22",
+    "permissions_boundary_usage_count": 45
    }
   },
   "policies_count": 4,
@@ -7755,13 +7771,13 @@
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.groups",
+    "ListPoliciesThrottlingException",
     null
    ],
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.policies",
+    "ResourceFetchFailed.groups",
     null
    ],
    [

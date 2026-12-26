@@ -10,7 +10,7 @@ def join_identities(iam):
     for policy_id, policy in iam.get('policies', {}).items():
         for kind, entity in _attached(policy):
             entity['id'] = ids[kind].get(entity['name'])
-            if entity['id'] is not None:
+            if entity['id'] is not None and _grants(policy):
                 identity = iam[kind][entity['id']]
                 identity.setdefault('policies', []).append(policy_id)
                 identity['policies_counts'] = len(identity['policies'])
@@ -24,7 +24,7 @@ def permissions_of(iam):
             for policy_id, policy in (resource.get('inline_policies') or {}).items():
                 _add_policy(tree, policy, ('inline_policies', policy_id), [(kind, identity)])
     for policy_id, policy in iam.get('policies', {}).items():
-        holders = [(kind, entity['id']) for kind, entity in _attached(policy) if entity['id'] is not None]
+        holders = [(kind, entity['id']) for kind, entity in _attached(policy) if entity['id'] is not None and _grants(policy)]
         _add_policy(tree, policy, ('policies', policy_id), holders)
     return tree
 
@@ -32,6 +32,11 @@ def permissions_of(iam):
 def _attached(policy):
     """Every (kind, identity) of a managed policy. None if they are unknown is the same as no identity here."""
     return [(kind, entity) for kind, entities in (policy.get('attached_to') or {}).items() for entity in entities]
+
+
+def _grants(policy):
+    """Whether the identities have the policy itself. If AWS counts no attachment, it is only their permissions boundary."""
+    return policy.get('attachment_count') != 0
 
 
 def _add_policy(tree, policy, source, holders):

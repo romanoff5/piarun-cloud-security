@@ -6,6 +6,7 @@
   "files": [
     "tests/contract/iam_collection.py",
     "tests/contract/test_aws_iam.py",
+    "tests/contract/test_aws_iam_attachments.py",
     "tests/contract/test_aws_iam_permissions.py",
     "tests/contract/test_aws_iam_refused_details.py",
     "tests/contract/test_aws_iam_report.py"

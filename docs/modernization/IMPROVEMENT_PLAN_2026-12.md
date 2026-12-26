@@ -76,7 +76,7 @@ Done when: an advisory check runs in CI and fails on any new advisory without a 
 2. Test the remaining 44 (the first estimate was 40). **Done 2026-12-25**; six more detection defects fixed. Limits left as is:
    - `vpc-routing-tables-with-peering` could not fire, because route tables were not collected. Fixed in P6-E.
    - `iam-managed-policy-no-attachments` cannot fire in a scan: only attached policies are collected. Collecting all of them
-     would make the other policy rules flag unattached policies.
+     would make the other policy rules flag unattached policies. Changed on 2026-12-26 with approval of the owner: they are collected.
    - The ICMP rule does not cover ICMPv6, and the CloudFront origin rule accepts TLS 1.1.
    - `ec2-unused-security-group` and `iam-ec2-role-without-instances` flagged everything if the network interface or instance
      list failed, and the second one also after a scan of selected Regions. Fixed; both are now unknown in that case.

@@ -157,3 +157,14 @@ An `AWSCompositeResources` with the children `credential_reports`, `groups`, `po
 - **A role without a trust policy** in the answer of `ListRoles`: `{'PolicyDocument': None}`, and the gap `partial`, `iam`, `RoleTrustPolicyMissing` (`record_gap`).
 - `review_trust` and the relationships must take `None` for a document without an error. They are own code; report it if they do not.
 - Rules that need a document must say for this policy that they lack data. That comes from the rules and not from this code; if a test about it fails, report it and change no rule.
+
+### X-04: policies that are attached to nothing (decision B of PCI-05, E-50)
+
+`tests/contract/test_aws_iam_attachments.py`.
+
+- `ListPolicies` is asked twice, each to its last page: `Scope='Local'` for every policy of the customer, and `Scope='AWS'` with `OnlyAttached=True`. The more than thousand policies of AWS that nobody uses are not asked for. If one of the two lists
+  fails, the other stays.
+- The resource gets two numbers of AWS: `attachment_count` (`AttachmentCount`) and `permissions_boundary_usage_count` (`PermissionsBoundaryUsageCount`), `None` if AWS did not say.
+- Documents and identities are read for every policy as before.
+- **A boundary grants nothing.** `ListEntitiesForPolicy` also returns identities that use the policy only as a permissions boundary. If `attachment_count` is 0, `attached_to` shows them, because the policy is in use, but they get neither the policy in
+  `policies` nor a permission. Without a number of AWS, the policy counts as attached. The mixed case (attached to one identity and boundary of another) does not change (X-47).

@@ -107,11 +107,16 @@ def user_data(answer, request):
     return {**answer, 'UserData': {'Value': base64.b64encode(b'#!/bin/sh\necho started\n').decode()}}
 
 
+def policies_of(answer, request):
+    """All generated policies belong to the customer, so the list of those from AWS is empty."""
+    return {**named('policy')(answer, request), **({'Policies': []} if request.get('Scope') == 'AWS' else {})}
+
+
 CORRECTIONS = {
     'ec2:DescribeInstanceAttribute': user_data,
     **{f'iam:{operation}{kind.capitalize()}{more}': named(kind) for kind in ('user', 'role', 'group')
        for operation, more in (('Get', ''), ('List', 's'))},
-    'iam:ListPolicies': named('policy'), 'iam:GetPolicy': named('policy'),
+    'iam:ListPolicies': policies_of, 'iam:GetPolicy': named('policy'),
     'iam:GenerateCredentialReport': lambda answer, request: {'State': 'COMPLETE'},
     'iam:GetCredentialReport': users_report,
     'cloudtrail:LookupEvents': root_event,

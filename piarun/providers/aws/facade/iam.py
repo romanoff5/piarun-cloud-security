@@ -11,6 +11,9 @@ from piarun.providers.aws.gaps import error_code, record_gap
 # key of ListEntitiesForPolicy: name in the report, and how the fields of an entry begin
 ENTITIES = {'PolicyGroups': ('groups', 'Group'), 'PolicyRoles': ('roles', 'Role'), 'PolicyUsers': ('users', 'User')}
 
+# Every policy of the customer, but of the more than thousand policies of AWS only those that are in use.
+POLICIES = ({'Scope': 'Local'}, {'Scope': 'AWS', 'OnlyAttached': True})
+
 
 class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
     async def get_users(self) -> list[dict]:
@@ -50,8 +53,10 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
         return roles
 
     async def get_policies(self) -> list[dict]:
-        """Only policies that are attached to something."""
-        policies = await self._pages('list_policies', 'Policies', OnlyAttached=True)
+        """Every policy of the customer, and those of AWS that are attached. If one list fails, the other stays."""
+        listed = [policy for choice in POLICIES
+                  for policy in await self._listed('ListPolicies', 'list_policies', 'Policies', **choice)]
+        policies = list({policy['PolicyId']: policy for policy in listed}.values())
         await get_and_set_concurrently([self._add_document_and_entities], policies)
         return policies
 

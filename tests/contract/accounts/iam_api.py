@@ -124,7 +124,9 @@ def _policy_answers(policies, support_role):
         return {'Policies': [{
             'PolicyName': name, 'PolicyId': unique_id('ANPA', name), 'Arn': key, 'Path': '/', 'DefaultVersionId': 'v1',
             'AttachmentCount': int(policy.get('attached', True)), 'IsAttachable': True}
-            for key, (name, policy) in by_arn.items() if policy.get('attached', True) or not request.get('OnlyAttached')]}
+            for key, (name, policy) in by_arn.items()
+            if (policy.get('attached', True) or not request.get('OnlyAttached'))
+            and request.get('Scope', 'All') in ('All', 'AWS' if key == SUPPORT_POLICY else 'Local')]}
 
     def entities(request):
         attached = by_arn[request['PolicyArn']][1].get('attached', True)

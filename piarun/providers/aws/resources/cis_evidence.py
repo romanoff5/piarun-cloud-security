@@ -235,7 +235,7 @@ def _policies_complete(iam):
 
 
 def support_access(iam):
-    """Whether AWSSupportAccess is attached. Only attached policies are collected."""
+    """Whether AWSSupportAccess is attached. Of the policies of AWS, only attached ones are collected."""
     record = {'id': 'support', 'name': 'AWS Support access', 'support_access_status': 'unknown', 'attached_to': {}}
     for policy in _values(iam.get('policies')):
         if str(policy.get('arn')).endswith(':iam::aws:policy/AWSSupportAccess') and policy.get('attached_to'):
