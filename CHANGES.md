@@ -16,5 +16,6 @@ asks for. It starts from Scout Suite revision `7909f2fc6186063e5c9e7ddef8c4d7d10
 | 2026-12-25 | Rules for public S3 bucket policies, for TLS policies of Classic Load Balancers and for secrets in configuration find cases that they missed |
 | 2026-12-25 | Missing data is reported as incomplete and no longer as passed or flagged. Reports are written completely or not at all (exit code 109). Items of lists are named by their content. Large reports open in the browser. The values of environment variables of Google Cloud functions are no longer stored. License texts and notices in every report |
 | 2026-12-26 | Managed IAM policies are judged in every form that AWS accepts. The package `piarun` is part of the wheel and the source distribution; no scan uses it yet |
+| 2026-12-26 | Managed IAM policies are judged in every form that AWS accepts. A scan of Google Cloud that cannot list the projects is incomplete |
 
 A release with changed files adds a line.

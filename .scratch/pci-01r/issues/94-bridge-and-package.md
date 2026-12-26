@@ -66,6 +66,7 @@ Remove the option; the bridge has no other user.
 | G-09 | The Regions of AWS are not known | `aws/facade/base.py` | `partial`, `failed`; **`aws`**; `RegionOptInUnverified`, `RegionModelUnavailable` | **Matrix only**: no service has the name `aws` | G-09 |
 | G-10 | As G-01, with the name of the service in the SDK: `lambda`, `events`, `kafka`, `macie2` and others | As G-01 | Scope is the name in the SDK. `account` and `resourcegroupstaggingapi` have no counterpart; an error of the service itself is logged beside them (G-11) | Scope, over `COLLECTION_SCOPE_ALIASES` | `test_p6h_collection_gaps.py`, `test_gap_under_the_sdk_name_...` |
 | G-11 | An error is only logged during collection. Usual for all providers but AWS | `core/logged_errors.py` | `partial`; service; `UnclassifiedError`, if the service has no other gap | Scope | G-11 |
+| G-25 | Google Cloud cannot list the projects. Only a warning until [ticket 103](103-d27-no-projects-is-a-gap.md) | `gcp/facade/base.py`, as G-11 | As G-11, for every service of the scan | Scope | G-25 |
 | G-12 | Gaps of a service that `--update` takes over | `core/earlier_run.py` | As in the earlier report, with its rows of the matrix | Scope, matrix | G-12 |
 | G-13 | Gaps of a saved report with `--local` | They stay in the results; `ProcessingEngine` reads them there | As saved | Scope, matrix | G-13 |
 | G-14 | A saved report does not say what is missing | `core/earlier_run.py` | `partial`; `assessment`, or the service with `--update`; `EarlierReportWithoutStatus` | Scope | G-14 |
@@ -78,7 +79,7 @@ Remove the option; the bridge has no other user.
 
 ### Gaps that do not arrive today
 
-The findings look clean. [X-30, X-33 and X-34](../../../docs/pci/PCI-02/DISAGREEMENTS.md). Without the option this stays as it is.
+The findings look clean. [X-30 and X-33](../../../docs/pci/PCI-02/DISAGREEMENTS.md). Without the option this stays as it is.
 
 | ID | Kind | What the report says today | Sample |
 |---|---|---|---|
@@ -86,7 +87,6 @@ The findings look clean. [X-30, X-33 and X-34](../../../docs/pci/PCI-02/DISAGREE
 | G-22 | An inventory is `null` where a rule expects objects | As G-21 | G-22 |
 | G-23 | An inventory that a rule names is not in the results | **Nothing.** Complete, exit code 0 | G-23 |
 | G-24 | A rule file cannot be found or read | As G-21. The finding is not in the report | G-24 |
-| G-25 | The collector only gives a warning: Google Cloud cannot list the projects at the moment | **Nothing.** Complete, exit code 0, "not in use" | G-25 |
 
 How the list was made: all calls that record a gap or log an error in `ScoutSuite/` (85 direct ones in the providers, 110 over the two helpers of G-01 and G-05), and all warnings. Warnings of AWS that a
 bucket, table or key has disappeared since it was listed are no gap, or leave a value without content (G-15). Not a gap: services and Regions that the user left out (`SKIPPED`).
@@ -146,7 +146,7 @@ The bridge passes the ruleset as an object that the old side has already found a
 **No change of `piarun` is needed for this design.** Note: with the contracts of `398ddac27`, `to_schema_1(..., carried)` lost the other fields of a service without resources when a finding was added
 (`config` without recorders). The unpublished version keeps them. The bridge does not depend on it.
 
-G-25 cannot be repaired by a bridge: the collector knows about the failure and tells nobody. The repair is one line in the frozen provider and needs the decision of the owner.
+G-25 could not be repaired by a bridge, because the collector told nobody about the failure. [Ticket 103](103-d27-no-projects-is-a-gap.md) repaired the collector.
 
 ### Cost
 

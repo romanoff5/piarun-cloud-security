@@ -31,7 +31,7 @@ def test_a_gap_arrives_in_the_finding(tmp_path, name):
 
 @pytest.mark.parametrize('name', [name for name, sample in SAMPLES.items() if not sample.arrives])
 def test_known_gaps_that_do_not_arrive_today(tmp_path, name):
-    """False clean findings, X-30, X-33 and X-34 in docs/pci/PCI-02/DISAGREEMENTS.md. The bridge has to do better."""
+    """False clean findings, X-30 and X-33 in docs/pci/PCI-02/DISAGREEMENTS.md. The bridge has to do better."""
     sample = SAMPLES[name]
     results = sample.scan(tmp_path).results()
     assert recorded(results) == ({sample.gap} if sample.gap else set())

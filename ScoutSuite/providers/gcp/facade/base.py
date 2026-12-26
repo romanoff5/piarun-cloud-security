@@ -134,20 +134,17 @@ class GCPFacade(GCPBaseFacade):
                                 'you may have specified a non-existing Organization, Folder or Project')
 
         except Exception as e:
-            print_level = print_exception
             exception_str = str(e)
             try:
-                if 'The service is currently unavailable' in exception_str or 'Internal error encountered' in exception_str:
-                    print_level = print_warning
                 if hasattr(e, 'content'):
                     content = e.content.decode("utf-8")
                     content_dict = json.loads(content)
                     exception_str = content_dict.get("error").get("message")
             except Exception:
-                # The default output level and message have been set. Use those in the event of any error processing the exception.
+                # The default message has been set. Use it in the event of any error processing the exception.
                 pass
 
-            print_level(f'Unable to list accessible Projects: {exception_str}')
+            print_exception(f'Unable to list accessible Projects: {exception_str}')
 
         return projects
 

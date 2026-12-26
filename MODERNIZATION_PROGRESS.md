@@ -4,6 +4,12 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Google Cloud without projects is a gap (2026-12-26)
+
+- [Ticket 103](.scratch/pci-01r/issues/103-d27-no-projects-is-a-gap.md) (X-34, E-43): when Google cannot list the projects at the moment, the report is incomplete and the exit code 200. Before, it was
+  complete with exit code 0. One narrow repair in the frozen provider; AWS and Azure are not affected.
+- Checks before the push: 28 tests of collection gaps, ratchet, inherited lines (57,791), links. The full Offline CI runs on the pushed commit. Rollback: revert the commit.
+
 ## PCI-04: settings, operators, rule files and engine (2026-12-26)
 
 - **Before:** `piarun` had a model and contracts, and no way to judge anything. **After:** it reads all 769 rule files and their rulesets, and judges collected data (tickets [90](.scratch/pci-01r/issues/90-service-settings-in-the-model.md) to [93](.scratch/pci-01r/issues/93-engine.md)). The scanner does not use it yet.

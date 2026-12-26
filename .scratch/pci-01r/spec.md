@@ -72,6 +72,7 @@ that follows the evaluations of PCI-10. They get them with their own specificati
 | 71-73 | PCI-03, PCI-07 | Architecture ratchet: [checker](issues/71-ratchet-checker.md), [CI gate](issues/72-ratchet-ci.md), [JavaScript and dependency direction](issues/73-ratchet-javascript.md) |
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 | 102 | PCI-02A, owner's decision | [D-26: other forms of a policy](issues/102-d26-other-forms-of-a-policy.md) |
+| 103 | PCI-02A, owner's decision | [D-27: Google Cloud without projects is a gap](issues/103-d27-no-projects-is-a-gap.md) |
 
 ## Review
 

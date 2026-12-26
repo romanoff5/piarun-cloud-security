@@ -1834,15 +1834,15 @@
   },
   "ScoutSuite/providers/gcp/facade/base.py": {
    "": {
-    "file_lines": 251
+    "file_lines": 248
    },
    "GCPFacade": {
-    "class_lines": 229
+    "class_lines": 226
    },
    "GCPFacade._get_projects_recursively": {
-    "cognitive": 21,
-    "cyclomatic": 14,
-    "function_lines": 64
+    "cognitive": 18,
+    "cyclomatic": 13,
+    "function_lines": 61
    },
    "GCPFacade.get_enabled_services": {
     "cognitive": 21

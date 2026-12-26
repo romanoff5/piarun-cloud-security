@@ -93,7 +93,7 @@ def _missing_rule_file(folder):
 
 
 def _google_without_projects(folder):
-    """Google answers the request for the projects with an error that the collector takes for a passing one."""
+    """Google cannot answer the request for the projects at the moment."""
     from ScoutSuite.providers.gcp.authentication_strategy import GCPAuthenticationStrategy
     from ScoutSuite.providers.gcp.facade.base import GCPFacade
     client = Mock(**{'projects.side_effect': RuntimeError('The service is currently unavailable')})
@@ -144,5 +144,5 @@ SAMPLES = {
                                      arrives=False),
     'G-23 no inventory': Sample(STORAGE, _with_inventory(lambda one: one.pop('storage_accounts')), None, arrives=False),
     'G-24 rule file': Sample(STORAGE, _missing_rule_file, UNCLASSIFIED, arrives=False),
-    'G-25 only a warning': Sample('cloudstorage', _google_without_projects, None, arrives=False),
+    'G-25 no projects': Sample('cloudstorage', _google_without_projects, ('partial', 'cloudstorage', 'UnclassifiedError')),
 }
