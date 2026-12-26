@@ -66,6 +66,9 @@ Example: `"s3-bucket-no-versioning": {"level": "warning", "items": ["s3.buckets.
 `scoutsuiteFinding/v1` stay. `scoutsuiteFinding/v2` stands beside it and
 follows the content of list elements. Rows in JSONL have the additional field `resource_key`.
 
+`scout-report export-security-report` writes a file for Piarun Security Report and `send-security-report` sends it, by [contract v1](../../.scratch/cloud-report-integration/contract-v1.md). Exit codes: 0 done, 2 nothing
+written or sent, 3 refused by the receiver, 4 outcome unknown. [Fields and use](../security-report-integration.md).
+
 ## Command line
 
 `scout PROVIDER` with the flags of `--help`, and `scout-report`. Python: `ScoutSuite.__main__.run` and `run_async` with their present keyword arguments, until PCI-11.

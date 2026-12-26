@@ -48,7 +48,8 @@ Only scan accounts that you are authorized to assess. `scout --help` and `scout 
 - Since 2026-12-26 a new engine evaluates the rules. Compared with older reports, some findings differ although the account is the same;
   see [rule-engine.md](docs/rule-engine.md).
 - `scout-report` exports findings to CSV, JSON Lines, SARIF or OCSF, and compares two reports; see
-  [report-tools.md](docs/report-tools.md).
+  [report-tools.md](docs/report-tools.md). It also writes and, only when asked, sends findings for Piarun Security Report; see
+  [security-report-integration.md](docs/security-report-integration.md).
 
 ## Develop
 

@@ -31,6 +31,8 @@ SARIF carries it in the fingerprint `scoutsuiteFinding/v2`; `v1` is unchanged.
 
 `--flagged-only` leaves the last three out. SARIF marks unknown rows as `open`, and OCSF gives them compliance status Unknown.
 
+For drafts in Piarun Security Report there are two other commands; see [security-report-integration.md](security-report-integration.md).
+
 ## Compare
 
 ```
