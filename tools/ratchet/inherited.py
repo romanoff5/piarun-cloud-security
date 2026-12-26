@@ -18,7 +18,7 @@ RULES = ('tools/pci_exclusions.py', 'tools/pci_git.py', 'tools/pci_inherited_lin
          'tools/ratchet/inherited.py')
 # Folders without production files. A new folder must be sorted into one of the two groups.
 OTHER = ('.github', '.scratch', 'constraints', 'docker', 'docs', 'licenses', 'scripts', 'tests', 'tools')
-# Owner, 2026-12-26 (E-55): in the new package, where one line is already too much, these are no sign of a copy: a plain import,
+# Owner, 2026-12-26 (E-55): in the new package, where one line is too much, these are no sign of a copy: a plain import,
 # and the signature of fetch_all, which the interface of the collectors gives. In the old packages they still count.
 COMMON = re.compile(rb"import [\w.]+( as \w+)?|from [\w.]+ import \w+( as \w+)?(, \w+( as \w+)?)*"
                     rb"|async def fetch_all\(self, regions=None, excluded_regions=None, partition_name='aws', \*\*kwargs\):")
