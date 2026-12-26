@@ -1,0 +1,43 @@
+{
+  "component": "Evidence before and after the walk moved, with both engines",
+  "ticket": ".scratch/pci-01r/issues/96-evidence-walk.md",
+  "date": "2026-12-26",
+  "kind": "regression-test",
+  "files": [
+    "tests/evidence_record.py",
+    "tests/test_evidence_record.py",
+    "tests/data/evidence.json"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/ (processingengine.py, run_context.py, rule_evidence.py), rule files of AWS",
+      "used_for": "To ask both engines for the evidence of the same data"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Findings, gaps and checked paths of the scanner at c122023fb",
+      "used_for": "Recorded values, to notice a change. They do not say what is right"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/engine_comparison, tests/default_output.py",
+      "used_for": "Synthetic accounts, data made from the conditions of a rule, digests"
+    }
+  ],
+  "decisions": [
+    "Recorded before the first change of the code, through the entry points of both engines and not through the replaced function",
+    "Gaps and the count of checked resources belong to the record, because the coverage matrix is made of them"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 96 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Needed: the tests ask the scanner"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic data of AWS; no other provider has rules with an evidence policy. Rules whose classifier reads other fields than the conditions get mostly unknown evidence from the made-up data"
+}
