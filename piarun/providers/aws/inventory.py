@@ -21,6 +21,14 @@ class AWSResources(dict):
         raise NotImplementedError
 
 
+class RegionResources(AWSResources):
+    """Resources of one Region."""
+
+    def __init__(self, facade: Any, region: str):
+        super().__init__(facade)
+        self.region = region
+
+
 def _report_child(name: str, error: Exception, *regions) -> None:
     """The gap of a child, in the first of these places that is a Region."""
     region = next((region for region in map(region_or_none, regions) if region), None)

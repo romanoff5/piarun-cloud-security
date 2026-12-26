@@ -117,7 +117,7 @@ SAMPLES = {
     'G-04 malformed': Sample(SQS, _aws(SQS, {'sqs:GetQueueAttributes': {}}), ('partial', SQS, 'MalformedAttributes')),
     'G-05 other list': Sample(REDSHIFT, _aws(REDSHIFT, {'ec2:DescribeVpcs': denied()}),
                               ('partial', REDSHIFT, 'DescribeVpcsIncomplete')),
-    'G-06 service': Sample(SNS, _broken('piarun.providers.aws.resources.Regions.fetch_all', _aws(SNS)),
+    'G-06 service': Sample(SNS, _broken('piarun.providers.aws.inventory.Regions.fetch_all', _aws(SNS)),
                            ('failed', SNS, 'ServiceFetchFailed')),
     'G-07 child': Sample(SNS, _broken('providers.aws.resources.sns.topics.Topics.__init__', _aws(SNS)),
                          ('failed', SNS, 'ResourceFetchFailed.topics')),

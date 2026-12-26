@@ -9,8 +9,8 @@
     "piarun/providers/aws/concurrency.py",
     "piarun/providers/aws/gaps.py",
     "piarun/providers/aws/identifiers.py",
-    "piarun/providers/aws/pages.py",
-    "piarun/providers/aws/resources.py"
+    "piarun/providers/aws/inventory.py",
+    "piarun/providers/aws/pages.py"
   ],
   "sources": [
     {
@@ -58,6 +58,7 @@
     "One function starts all bounded work, for items and for children, so cancellation is handled in one place",
     "Answers of a client without a Region are counted as global",
     "A client that cannot be made and a list that was not read also leave a message: their gap belongs to the service that was asked, the message to the one that needs the answer",
+    "RegionResources holds the constructor that 28 own modules repeated",
     "A child without a name is reported with the name of its class",
     "Answers are counted, requests without an answer are not: a timeout is a gap of the list"
   ],

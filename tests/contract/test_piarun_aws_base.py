@@ -69,6 +69,17 @@ def test_a_message_has_the_place_of_the_error_if_there_is_one(caplog):
     assert caplog.messages == ['nothing is handled', 'something is handled'] and gaps == []
 
 
+def test_resources_of_a_region_know_it():
+    class Topics(aws.RegionResources):
+        async def fetch_all(self):
+            self['topic'] = self.facade, self.region
+
+    for topics in (Topics('facade', 'r'), Topics(region='r', facade='facade')):
+        in_run(topics.fetch_all)
+        assert topics == {'topic': ('facade', 'r')} and isinstance(topics, aws.AWSResources)
+        assert (topics.facade, topics.region) == ('facade', 'r')
+
+
 class Child(aws.AWSResources):
     """Finds one resource with its own name. Subclasses say how long it takes, how it ends, and where to note that it ended."""
     seconds, problem, ended = 0, None, []
