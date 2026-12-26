@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, Mock
 
 from botocore.session import get_session
 
-from ScoutSuite.providers.aws.resources.kms.keys import Keys
+from piarun.providers.aws.resources.kms.keys import Keys
 
 
 class TestKMSRotation(TestCase):

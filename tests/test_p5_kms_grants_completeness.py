@@ -5,15 +5,15 @@ from unittest.mock import patch
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.providers.aws.facade.kms import KMSFacade
-from ScoutSuite.providers.aws.resources.kms.grants import Grants
+from piarun.providers.aws.facade.kms import KMSFacade
+from piarun.providers.aws.resources.kms.grants import Grants
 from tests.test_p5d_attack_paths import ACCOUNT, scan
 
 REGION = 'eu-central-1'
 
 
 def census(client):
-    with patch('ScoutSuite.providers.aws.facade.kms.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.kms.AWSFacadeUtils.get_client',
                return_value=client):
         facade = KMSFacade(SimpleNamespace())
         return asyncio.run(facade.get_grants_with_status(REGION, 'key-1'))

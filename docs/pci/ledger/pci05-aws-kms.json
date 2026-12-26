@@ -1,0 +1,40 @@
+{
+  "component": "Collector of KMS",
+  "ticket": ".scratch/pci-01r/issues/25-aws-collectors-iam-kms.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/kms.py",
+    "piarun/providers/aws/resources/kms/__init__.py",
+    "piarun/providers/aws/resources/kms/base.py",
+    "piarun/providers/aws/resources/kms/grants.py",
+    "piarun/providers/aws/resources/kms/keys.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/iam-kms-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_kms.py, tests/test_m06_kms_rotation.py and tests/test_p5_kms_grants_completeness.py",
+      "used_for": "Expected behaviour"
+    }
+  ],
+  "decisions": [
+    "_policy_facts, account_of and Grants.fetch_all are own code of the owner that was moved into these files before",
+    "The rotation of several keys is asked for side by side. The number of requests is the same"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "iam-kms-requirement.md, base-requirement.md, the tests named here, facade/listing.py, listings.py and resources/macie/base.py"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author has not read the inherited files that the requirement names, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

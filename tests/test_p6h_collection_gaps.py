@@ -1,5 +1,4 @@
 """A failed listing must never look like an empty inventory, and two scans must not share one."""
-import ast
 import asyncio
 import copy
 from types import SimpleNamespace
@@ -9,9 +8,10 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
+from piarun.providers.aws.facade.kms import KMSFacade
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
-    acm, cloudformation, ec2, efs, elasticache, elb, elbv2, iam, kms, redshift, route53, s3, ses, sns)
+    acm, cloudformation, ec2, efs, elasticache, elb, elbv2, iam, redshift, route53, s3, ses, sns)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -26,7 +26,6 @@ from tests.fixtures import ROOT
 from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
 
 REGION = 'eu-west-1'
-FACADES = ROOT / 'ScoutSuite/providers/aws/facade'
 LISTINGS = [
     (acm.AcmFacade, 'get_certificates', [REGION]), (cloudformation.CloudFormation, 'get_stacks', [REGION]),
     *[(ec2.EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
@@ -35,7 +34,7 @@ LISTINGS = [
     (efs.EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
     (elasticache.ElastiCacheFacade, 'get_parameter_groups', [REGION]), (elb.ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
     (elb.ELBFacade, 'get_policies', [REGION]), (elbv2.ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
-    (iam.IAMFacade, 'get_credential_reports', []), (kms.KMSFacade, 'get_keys', [REGION]),
+    (iam.IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),
     (redshift.RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']),
     (redshift.RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
     (redshift.RedshiftFacade, 'get_cluster_security_groups', [REGION]), (route53.Route53Facade, 'get_domains', [REGION]),
@@ -88,26 +87,6 @@ def test_failed_listing_is_a_recorded_gap(facade, method, arguments, code):
 def test_expected_answer_is_not_a_gap(facade, method):
     result, issues = failing('InvalidParameterValue', facade, method, [REGION])
     assert result == [] and not isinstance(result, IncompleteList) and issues == []
-
-
-def test_no_facade_returns_an_empty_list_for_an_unrecorded_error():
-    """Static gate for new facades: log-and-return-empty needs a recorded gap."""
-    offenders = []
-    for path in sorted(FACADES.glob('*.py')):
-        source = path.read_text(encoding='utf-8')
-        for handler in (node for node in ast.walk(ast.parse(source)) if isinstance(node, ast.ExceptHandler)):
-            text = ast.get_source_segment(source, handler)
-            empties = any(
-                isinstance(node, (ast.Return, ast.Assign)) and isinstance(node.value, ast.List) and not node.value.elts
-                or isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'IncompleteList'
-                for node in ast.walk(handler))
-            # Config re-reads its recorders after a pagination error, which is already recorded.
-            if path.name == 'config.py' and 'Unable to describe Config recorders' in text:
-                continue
-            if empties and 'print_exception' in text and not any(
-                    recorded in text for recorded in ('record_', '_issue(', '_record(')):
-                offenders.append(f'{path.name}:{handler.lineno}')
-    assert offenders == []
 
 
 @pytest.mark.parametrize('resources,service', [

@@ -368,12 +368,6 @@
     "function_lines": 66
    }
   },
-  "ScoutSuite/providers/aws/facade/kms.py": {
-   "KMSFacade.get_grants_with_status": {
-    "cognitive": 28,
-    "cyclomatic": 11
-   }
-  },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
     "file_lines": 325
@@ -574,12 +568,6 @@
     "cognitive": 23,
     "cyclomatic": 11,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/kms/keys.py": {
-   "Keys._parse_key": {
-    "cognitive": 29,
-    "function_lines": 72
    }
   },
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {
@@ -2303,7 +2291,7 @@
   },
   "tests/test_p6h_collection_gaps.py": {
    "": {
-    "file_lines": 277
+    "file_lines": 256
    }
   },
   "tests/test_rc8_disabled_service_evidence.py": {
