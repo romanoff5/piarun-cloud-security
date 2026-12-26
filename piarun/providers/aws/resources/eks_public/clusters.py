@@ -1,5 +1,5 @@
 """Normalize Kubernetes API endpoint exposure without guessing CIDRs."""
-from piarun.providers.aws.address_ranges import whole_internet
+from piarun.model.address_ranges import whole_internet
 from piarun.providers.run_context import get_current_run_context
 from piarun.providers.aws import get_non_provider_id, RegionResources
 from .access_review import classify_eks_cluster_admin

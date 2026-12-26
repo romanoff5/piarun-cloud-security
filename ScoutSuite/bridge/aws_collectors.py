@@ -1,5 +1,4 @@
 """The collectors of AWS services from piarun, for the modules of the inherited program that still use them."""
-from piarun.providers.aws.address_ranges import whole_internet
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.apigateway import APIGatewayFacade
@@ -100,4 +99,4 @@ __all__ = [
     'correlate_rds_monitoring', 'disabled_catalog', 'disabled_result', 'every_page', 'exit_code',
     'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory', 'load_policy', 'read_pages',
     'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'reconcile_m10q_coverage',
-    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'whole_internet', 'world_ranges']
+    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges']

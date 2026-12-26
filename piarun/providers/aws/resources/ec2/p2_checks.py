@@ -1,5 +1,5 @@
 """P2 account-level EC2 policy and conservative shared-resource review signals."""
-from piarun.providers.aws.address_ranges import whole_internet
+from piarun.model.address_ranges import whole_internet
 
 
 def assess_account_imds_defaults(response):

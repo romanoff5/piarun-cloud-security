@@ -3,7 +3,8 @@
   "ticket": ".scratch/pci-01r/issues/80-typed-model.md",
   "date": "2026-12-26",
   "kind": "component",
-  "files": ["piarun/__init__.py", "piarun/model/*"],
+  "files": ["piarun/__init__.py", "piarun/model/__init__.py", "piarun/model/collected.py", "piarun/model/finding.py", "piarun/model/inventory.py",
+            "piarun/model/place.py", "piarun/model/results.py", "piarun/model/tree.py", "piarun/model/values.py"],
   "sources": [
     {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Outcomes, and the status that follows from them"},
     {"type": "requirement", "reference": "docs/adr/0002-internal-model-and-external-formats.md", "used_for": "Immutable objects, standard library only"},

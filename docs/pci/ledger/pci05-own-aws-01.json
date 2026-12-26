@@ -4,7 +4,7 @@
   "date": "2026-12-26",
   "kind": "component",
   "files": [
-    "piarun/providers/aws/address_ranges.py",
+    "piarun/model/address_ranges.py",
     "piarun/providers/aws/statement_limits.py"
   ],
   "sources": [
