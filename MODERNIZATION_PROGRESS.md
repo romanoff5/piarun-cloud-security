@@ -11,7 +11,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - Inherited lines: 57,708 to 56,867. PCI-04 has none left; 325 lines of three helper files are now counted for PCI-08 (decision A).
 - Found on the way and repaired: `0.0.0.0/0` with its halves was reported three times, a gap without a reason in an old report ended the scan, and a skipped API Gateway, DocumentDB or Step Functions looked unused.
 - Checks: 19 synthetic scans and all recorded evidence before and after, [strength of the tests](docs/pci/PCI-04/TEST-STRENGTH.md) on GitHub, about 5,300 tests on Windows, ratchet, boundaries, ledger, inherited lines.
-- FULLCI
+- Commits: `4103175ce` (99), `cf123e36b` (decision A), `ebd854115` (100 and 101), `6fd04219d` (two checks follow the new engine), on the branch `ticket-99`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51936424491) at `4d25f185f`: every gate passed on Linux and Windows. The [run before](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51934975023) failed: the time budgets measured nothing, and the attack path check called the engine in the old way
 - Rollback: commit `4103175ce` is the last one with both engines. A revert brings inherited lines back and needs an approved entry in `rollbacks`.
 
 ## PCI-04: one evidence module for each service (2026-12-26)

@@ -114,4 +114,4 @@ New rules or IDs, new texts, other levels, changes of collectors, a new external
 - [x] `ScoutSuite/core/` has none of the seven engine files, and nothing imports them. PCI-04 has 0 inherited lines.
 - [x] Inherited tests that went away have a [comparison of their strength](../../docs/pci/PCI-04/TEST-STRENGTH.md).
 - [x] Every new file has a ledger entry without an inherited source. Notices and licence texts are unchanged.
-- [ ] Full CI on the published commit. The owner has seen the results before PCI-06 and PCI-07 start.
+- [ ] Full CI on the published commit: [passed](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51936424491). **Still open:** the owner has seen the results before PCI-06 and PCI-07 start.
