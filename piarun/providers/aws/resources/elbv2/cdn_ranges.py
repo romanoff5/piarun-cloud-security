@@ -8,15 +8,16 @@ refreshed catalog is held on the current RunContext, not in process state.
 """
 import ipaddress
 import json
+import logging
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
-from ScoutSuite.core.console import print_info, print_warning
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
+print_info, print_warning = logging.getLogger('scout').info, logging.getLogger('scout').warning
 CATALOG = Path(__file__).resolve().parents[2] / 'rules/catalogs/cdn-origin-ranges-2026-11.json'
 
 

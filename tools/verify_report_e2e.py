@@ -69,8 +69,8 @@ async def _synthetic_services():
     await analyzer.fetch_all(regions=['eu-central-1'])
     from datetime import datetime, timedelta, timezone
     from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
-    from ScoutSuite.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains
-    from ScoutSuite.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
+    from piarun.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains
+    from piarun.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
     from ScoutSuite.providers.aws.resources.secretsmanager.secrets import Secrets
     now = datetime(2026, 11, 2, tzinfo=timezone.utc)
     secret_arn = 'arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf'

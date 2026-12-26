@@ -1,7 +1,7 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_base import AWSCompositeResources, get_non_provider_id
 from .listeners import Listeners
-from .waf_exposure import cdn_catalog
+from ScoutSuite.bridge.aws_collectors import cdn_catalog
 
 
 class LoadBalancers(AWSCompositeResources):

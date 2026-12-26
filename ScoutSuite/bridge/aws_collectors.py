@@ -1,6 +1,6 @@
 """The collectors of AWS services from piarun, for the modules of the inherited program that still use them."""
 from piarun.providers.aws import statement_limits
-from piarun.providers.aws.address_ranges import sources_of_everyone, whole_internet
+from piarun.providers.aws.address_ranges import whole_internet
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.apigateway import APIGatewayFacade
@@ -46,21 +46,30 @@ from piarun.providers.aws.resources.ec2.direct_https import (
 from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annotate_ssh_key_reuse, assess_account_imds_defaults
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from piarun.providers.aws.resources.ecr_public.base import ECRPublic
+from piarun.providers.aws.resources.eks_public.base import EKSPublic
+from piarun.providers.aws.resources.elbv2.cdn_ranges import active_catalog, disabled_catalog, refresh_cdn_catalog
+from piarun.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains, disabled_result
+from piarun.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
+from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
+from piarun.providers.aws.resources.elbv2.waf_exposure import cdn_catalog, classify_load_balancer
 from piarun.providers.aws.resources.glue_audit import GlueAudit
 from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
 from piarun.providers.aws.resources.identitycenter.base import IdentityCenter
+from piarun.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 from piarun.providers.aws.statement_limits import ALL_CALLERS, denied_callers, SOME_CALLERS
 
 __all__ = [
     'ALL_CALLERS', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CognitoPublic', 'CognitoPublicFacade',
-    'DocDBPublic', 'DocDBPublicFacade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublicFacade',
+    'DocDBPublic', 'DocDBPublicFacade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic', 'EKSPublicFacade',
     'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IdentityCenter',
     'IdentityCenterFacade', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade',
-    'NetworkFirewallFacade', 'OpenSearchFacade', 'PaginationError', 'RootWriteEvents', 'S3AdvancedFacade', 'SCAN_TYPES',
-    'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade', 'StepFunctionsFacade', 'VALID_SCAN_STATES',
-    'WAFv2PublicFacade', '_public_ipv6', 'age_days', 'annotate_cis_evidence', 'annotate_egress', 'annotate_ssh_key_reuse',
-    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
-    'classify_detailed_monitoring', 'classify_direct_public_https', 'collect_token_pages', 'denied_callers', 'every_page',
-    'exit_code', 'format_report', 'https_sources', 'read_pages', 'run_preflight', 'sources_of_everyone', 'statement_limits',
+    'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearchFacade', 'PaginationError', 'RootWriteEvents',
+    'S3AdvancedFacade', 'SCAN_TYPES', 'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade',
+    'StepFunctionsFacade', 'VALID_SCAN_STATES', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'age_days',
+    'annotate_alb_health', 'annotate_cis_evidence', 'annotate_egress', 'annotate_load_balancers', 'annotate_ssh_key_reuse',
+    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix', 'cdn_catalog',
+    'check_domains', 'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer',
+    'collect_token_pages', 'correlate_p3b', 'denied_callers', 'disabled_catalog', 'disabled_result', 'every_page',
+    'exit_code', 'format_report', 'https_sources', 'read_pages', 'refresh_cdn_catalog', 'run_preflight', 'statement_limits',
     'status_of', 'whole_internet', 'world_ranges']

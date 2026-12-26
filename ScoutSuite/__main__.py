@@ -427,7 +427,7 @@ async def _run_impl(context: RunContext,
     # RC9: best-effort refresh of CDN/WAF origin ranges for the ALB WAF check;
     # failures only warn and fall back to the bundled catalog.
     if provider == 'aws' and not fetch_local and 'elbv2' in (cloud_provider.service_list or []):
-        from ScoutSuite.providers.aws.resources.elbv2.cdn_ranges import disabled_catalog, refresh_cdn_catalog
+        from ScoutSuite.bridge.aws_collectors import disabled_catalog, refresh_cdn_catalog
         from ScoutSuite.providers.utils import run_concurrently
         if cdn_ranges_update:
             print_info('Updating CDN/WAF origin ranges')
@@ -467,7 +467,7 @@ async def _run_impl(context: RunContext,
 
     # RC9: opt-in public DNS check of the account's domains (system resolver only).
     if provider == 'aws' and not fetch_local and isinstance((cloud_provider.services or {}).get('elbv2'), dict):
-        from ScoutSuite.providers.aws.resources.elbv2.dns_front_door import check_domains, disabled_result
+        from ScoutSuite.bridge.aws_collectors import check_domains, disabled_result
         from ScoutSuite.providers.utils import run_concurrently
         if external_waf_dns or waf_domains:
             print_info('Checking public DNS of the account domains for an external WAF/CDN')

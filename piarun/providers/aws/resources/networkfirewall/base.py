@@ -1,7 +1,7 @@
 """Region-scoped Network Firewall inventories in the default AWS scan."""
 import asyncio
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, Regions
 
 
 class NetworkFirewallPublic(Regions):

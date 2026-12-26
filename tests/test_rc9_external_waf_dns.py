@@ -12,8 +12,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.elbv2 import dns_front_door
-from ScoutSuite.providers.aws.resources.elbv2.dns_front_door import (annotate_load_balancers, check_domains,
+from piarun.providers.aws.resources.elbv2 import dns_front_door
+from piarun.providers.aws.resources.elbv2.dns_front_door import (annotate_load_balancers, check_domains,
                                                                      collect_domains, disabled_result)
 from ScoutSuite.providers.base.provider import BaseProvider
 

@@ -22,8 +22,8 @@ def rule_result(filename, services):
     return hits, evidence_of(rule, services)
 
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade
-from ScoutSuite.providers.aws.resources.eks_public.clusters import Clusters
-from ScoutSuite.providers.aws.resources.eks_public.access_review import classify_eks_cluster_admin
+from piarun.providers.aws.resources.eks_public.clusters import Clusters
+from piarun.providers.aws.resources.eks_public.access_review import classify_eks_cluster_admin
 
 CLUSTER_POLICY = 'arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy'
 ADMIN_POLICY = 'arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminPolicy'

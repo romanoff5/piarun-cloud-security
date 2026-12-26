@@ -1,5 +1,5 @@
 """EKS region-scoped cluster metadata."""
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import Regions
 
 from .clusters import Clusters
 

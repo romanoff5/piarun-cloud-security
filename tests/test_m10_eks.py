@@ -17,8 +17,8 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade, MAX_PAGES, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.eks_public.base import EKSPublic
-from ScoutSuite.providers.aws.resources.eks_public.clusters import Clusters
+from piarun.providers.aws.resources.eks_public.base import EKSPublic
+from piarun.providers.aws.resources.eks_public.clusters import Clusters
 
 
 ROOT = Path(__file__).resolve().parents[1]

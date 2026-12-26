@@ -133,13 +133,13 @@ class AWSProvider(BaseProvider):
         # P3-B: process cross-service relationships after ELBv2 WAF classification.
         # Missing EC2/ACM/Route53 inventory is UNKNOWN, never a false PASS.
         if 'elbv2' in self.service_list:
-            from ScoutSuite.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
+            from ScoutSuite.bridge.aws_collectors import correlate_p3b
             correlate_p3b(self.services, self.service_list)
 
         # P3-D: correlate already-collected read-only AWS resource inventories.
         # Missing collectors and partial API results never produce a verified PASS.
         if 'elbv2' in self.service_list:
-            from ScoutSuite.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
+            from ScoutSuite.bridge.aws_collectors import annotate_alb_health
             annotate_alb_health(self.services)
         if 'ec2' in self.service_list:
             from ScoutSuite.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
@@ -247,9 +247,9 @@ class AWSProvider(BaseProvider):
                             elbv2_config['regions'][region]['vpcs'][vpc]['lbs'][lb], i, 'egress')
 
     def _classify_elbv2_waf_protection(self):
-        from ScoutSuite.providers.aws.resources.elbv2.cdn_ranges import active_catalog
-        from ScoutSuite.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers
-        from ScoutSuite.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
+        from ScoutSuite.bridge.aws_collectors import active_catalog
+        from ScoutSuite.bridge.aws_collectors import annotate_load_balancers
+        from ScoutSuite.bridge.aws_collectors import classify_load_balancer
         self.services['elbv2']['cdn_catalog'] = active_catalog()['summary']
         for region in self.services['elbv2'].get('regions', {}).values():
             for vpc in region.get('vpcs', {}).values():

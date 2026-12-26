@@ -21,8 +21,8 @@ from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchF
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
 from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
-from ScoutSuite.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
-from ScoutSuite.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
+from piarun.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
+from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from ScoutSuite.providers.aws.resources.rds.proxy_health import classify_proxy_targets
 
 REGION = 'eu-central-1'

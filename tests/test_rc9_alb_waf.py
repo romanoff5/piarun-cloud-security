@@ -19,8 +19,8 @@ from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
-from ScoutSuite.providers.aws.resources.elbv2 import cdn_ranges
-from ScoutSuite.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
+from piarun.providers.aws.resources.elbv2 import cdn_ranges
+from piarun.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
 
 REGION = 'eu-central-1'
 ALB_ARN = 'arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/0123456789abcdef'

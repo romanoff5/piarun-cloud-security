@@ -13,7 +13,7 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.networkfirewall import (
     NetworkFirewallFacade, PAGE_SIZE, broad_pass, reconcile_group_references)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
+from piarun.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 
 REGION = 'us-east-1'
 ACCOUNT = '000000000000'

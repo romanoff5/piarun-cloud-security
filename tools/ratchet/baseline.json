@@ -647,82 +647,9 @@
     "function_lines": 112
    }
   },
-  "ScoutSuite/providers/aws/resources/eks_public/clusters.py": {
-   "Clusters": {
-    "class_lines": 162
-   },
-   "Clusters._enrich_access": {
-    "cognitive": 22
-   },
-   "Clusters._enrich_pod_identities": {
-    "cognitive": 33
-   },
-   "Clusters._enrich_pod_identities.enrich": {
-    "cognitive": 22
-   },
-   "Clusters._parse_cluster": {
-    "cognitive": 21
-   }
-  },
-  "ScoutSuite/providers/aws/resources/elbv2/dns_front_door.py": {
-   "check_domains": {
-    "cognitive": 39,
-    "cyclomatic": 16,
-    "function_lines": 68
-   },
-   "collect_domains": {
-    "cognitive": 17
-   }
-  },
   "ScoutSuite/providers/aws/resources/elbv2/load_balancers.py": {
    "LoadBalancers.fetch_all": {
     "cognitive": 19
-   }
-  },
-  "ScoutSuite/providers/aws/resources/elbv2/p3b_correlation.py": {
-   "": {
-    "file_lines": 282
-   },
-   "_backend_bypass": {
-    "cognitive": 39,
-    "cyclomatic": 19,
-    "function_lines": 52
-   },
-   "_certificate_host_coverage": {
-    "cognitive": 28,
-    "cyclomatic": 15
-   },
-   "_instance_target_exposure": {
-    "cognitive": 61,
-    "cyclomatic": 19,
-    "function_lines": 53,
-    "nesting": 5
-   },
-   "_route53_alias_hosts": {
-    "cognitive": 50,
-    "cyclomatic": 15,
-    "nesting": 5
-   },
-   "correlate_p3b": {
-    "cognitive": 23
-   }
-  },
-  "ScoutSuite/providers/aws/resources/elbv2/p3d_health.py": {
-   "annotate_alb_health": {
-    "cognitive": 109,
-    "cyclomatic": 22,
-    "function_lines": 80,
-    "nesting": 6
-   }
-  },
-  "ScoutSuite/providers/aws/resources/elbv2/waf_exposure.py": {
-   "classify_load_balancer": {
-    "cyclomatic": 11
-   },
-   "origin_exposure": {
-    "cognitive": 51,
-    "cyclomatic": 15,
-    "nesting": 5
    }
   },
   "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py": {
@@ -933,11 +860,6 @@
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {
    "Clusters._parse_provisioned": {
     "cognitive": 22
-   }
-  },
-  "ScoutSuite/providers/aws/resources/networkfirewall/base.py": {
-   "NetworkFirewallPublic.fetch_all": {
-    "cognitive": 16
    }
   },
   "ScoutSuite/providers/aws/resources/opensearch/domains.py": {
@@ -1833,6 +1755,79 @@
     "cognitive": 20
    }
   },
+  "piarun/providers/aws/resources/eks_public/clusters.py": {
+   "Clusters": {
+    "class_lines": 158
+   },
+   "Clusters._enrich_access": {
+    "cognitive": 22
+   },
+   "Clusters._enrich_pod_identities": {
+    "cognitive": 33
+   },
+   "Clusters._enrich_pod_identities.enrich": {
+    "cognitive": 22
+   },
+   "Clusters._parse_cluster": {
+    "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/resources/elbv2/dns_front_door.py": {
+   "check_domains": {
+    "cognitive": 39,
+    "cyclomatic": 16,
+    "function_lines": 68
+   },
+   "collect_domains": {
+    "cognitive": 17
+   }
+  },
+  "piarun/providers/aws/resources/elbv2/p3b_correlation.py": {
+   "": {
+    "file_lines": 282
+   },
+   "_backend_bypass": {
+    "cognitive": 39,
+    "cyclomatic": 19,
+    "function_lines": 52
+   },
+   "_certificate_host_coverage": {
+    "cognitive": 28,
+    "cyclomatic": 15
+   },
+   "_instance_target_exposure": {
+    "cognitive": 61,
+    "cyclomatic": 19,
+    "function_lines": 53,
+    "nesting": 5
+   },
+   "_route53_alias_hosts": {
+    "cognitive": 50,
+    "cyclomatic": 15,
+    "nesting": 5
+   },
+   "correlate_p3b": {
+    "cognitive": 23
+   }
+  },
+  "piarun/providers/aws/resources/elbv2/p3d_health.py": {
+   "annotate_alb_health": {
+    "cognitive": 109,
+    "cyclomatic": 22,
+    "function_lines": 80,
+    "nesting": 6
+   }
+  },
+  "piarun/providers/aws/resources/elbv2/waf_exposure.py": {
+   "classify_load_balancer": {
+    "cyclomatic": 11
+   },
+   "origin_exposure": {
+    "cognitive": 51,
+    "cyclomatic": 15,
+    "nesting": 5
+   }
+  },
   "piarun/providers/aws/resources/guardduty/base.py": {
    "GuardDutyPublic.fetch_all": {
     "cognitive": 16
@@ -1856,6 +1851,11 @@
     "cognitive": 35,
     "cyclomatic": 16,
     "function_lines": 52
+   }
+  },
+  "piarun/providers/aws/resources/networkfirewall/base.py": {
+   "NetworkFirewallPublic.fetch_all": {
+    "cognitive": 16
    }
   },
   "piarun/providers/run_context.py": {
