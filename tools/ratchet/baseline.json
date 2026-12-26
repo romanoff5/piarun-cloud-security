@@ -2491,10 +2491,10 @@
   },
   "tools/ci.py": {
    "": {
-    "file_lines": 461
+    "file_lines": 454
    },
    "Pipeline": {
-    "class_lines": 331
+    "class_lines": 324
    }
   },
   "tools/format_findings.py": {

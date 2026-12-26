@@ -7,15 +7,18 @@ import sys
 import pytest
 
 from tests.offline import OfflineGuard, validate_test_item
+from tools.ci_shards import select
 
 
 offline_guard = OfflineGuard().install()
 verified_cases = {}
 warning_counts = {}
+shard_evidence = {}
 
 
 def pytest_addoption(parser):
     parser.addoption('--offline-manifest-report', help='Write fixture validity and actual verification results as JSON')
+    parser.addoption('--shard', help='Run one part of the tests, for example 2/4. tools/ci_shards.py puts the parts together')
 
 
 def pytest_configure(config):
@@ -23,7 +26,7 @@ def pytest_configure(config):
         config.option.basetemp = str(offline_guard.home / 'pytest-temp')
 
 
-def pytest_collection_modifyitems(items):
+def pytest_collection_modifyitems(config, items):
     from tests.fixtures import read_manifest, validate_manifest_catalog
 
     try:
@@ -39,6 +42,18 @@ def pytest_collection_modifyitems(items):
         offline_guard.assert_no_violations()
     except AssertionError as error:
         raise pytest.UsageError(str(error)) from error
+    if config.option.shard:
+        keep_shard(config, items)
+
+
+def keep_shard(config, items):
+    try:
+        shard_evidence['shard'] = select([item.nodeid for item in items], config.option.shard)
+    except ValueError as error:
+        raise pytest.UsageError(str(error)) from error
+    mine = set(shard_evidence['shard']['selected'])
+    config.hook.pytest_deselected(items=[item for item in items if item.nodeid not in mine])
+    items[:] = [item for item in items if item.nodeid in mine]
 
 
 def pytest_sessionfinish(session, exitstatus):
@@ -107,5 +122,6 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
             f'{len(untested)} untested rules')
     report = config.getoption('--offline-manifest-report')
     if report:
-        Path(report).write_text(json.dumps({'exitstatus': int(exitstatus), 'cases': rows, 'warnings': warning_counts,
-                                          'untested': manifest['untested']}, indent=2) + '\n', encoding='utf-8')
+        evidence = {'exitstatus': int(exitstatus), 'cases': rows, 'warnings': warning_counts,
+                    'untested': manifest['untested'], **shard_evidence}
+        Path(report).write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')

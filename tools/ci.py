@@ -116,7 +116,7 @@ class Pipeline:
         self.env = clean_environment(self.root, self.offline)
         self.enforce = os.environ.get('SCOUT_CI_ENFORCE_OS_ISOLATION') == '1'
 
-    def run(self, command, cwd=None):
+    def run(self, command, cwd=None, **options):
         command = [str(arg) for arg in command]
         if self.offline and self.enforce and os.name != 'nt':
             preserved = ('HOME,USERPROFILE,APPDATA,LOCALAPPDATA,AWS_EC2_METADATA_DISABLED,'
@@ -135,7 +135,7 @@ class Pipeline:
                            'unshare', '--net', '--', 'runuser', '--preserve-environment',
                            '-u', os.environ['USER'], '--'] + command
         print('+ ' + ' '.join(command), flush=True)
-        subprocess.run(command, cwd=cwd or self.root, env=self.env, check=True)
+        subprocess.run(command, cwd=cwd or self.root, env=self.env, check=True, **options)
 
     def parallel(self, tasks, max_workers=3):
         """Run independent, isolated CI environment gates concurrently.
@@ -251,11 +251,11 @@ class Pipeline:
     @staticmethod
     def independent_gates(system):
         """Every required gate of one operating system."""
-        # The full real wheel installer is expensive: start it first to overlap with the test suite.
-        phases = ['windows_install'] if system == 'Windows' else []
-        phases += ['dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
+        # The longest gates start first, so that the short ones run beside them.
+        phases = ['windows_install' if system == 'Windows' else 'report_budgets', 'tests']
+        phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
         if system == 'Linux':
-            phases += ['sqlite_http', 'report_budgets']
+            phases += ['sqlite_http']
         return tuple(phases)
 
     def _verify_one(self, phase):
@@ -287,11 +287,7 @@ class Pipeline:
         """
         system = platform.system()
         gates = self.independent_gates(system)
-        # Avoid oversubscribing Windows runners during browser and packaging
-        # checks; Linux runners can overlap pytest, browser, and smoke gates.
-        workers = 2 if system == 'Windows' else 3
-        self.parallel([(phase, lambda item=phase: self._verify_one(item))
-                       for phase in gates], max_workers=workers)
+        self.parallel([(phase, lambda item=phase: self._verify_one(item)) for phase in gates], max_workers=3)
 
     def windows_install(self):
         """Run the unchanged provenance-checked wheel installer alongside other gates.
@@ -355,12 +351,9 @@ class Pipeline:
             self._run_tool(f'tools/{script}.py', 'check', '--base', os.environ.get('RATCHET_BASE', ''))
 
     def tests(self):
-        self.run([python_at(self.root, 'test'), '-B', '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
-                  '--tb=short', '--show-capture=no', '-o', 'junit_family=xunit1',
-                  '--junitxml=' + str(self.root / 'junit.xml'),
-                  '--offline-manifest-report=' + str(self.root / 'fixtures.json')], cwd=SOURCE)
-        data = verify_execution((self.root / 'junit.xml').read_text(encoding='utf-8'),
-                                json.loads((self.root / 'fixtures.json').read_text(encoding='utf-8')))
+        sys.path.insert(0, str(SOURCE))
+        from tools.ci_shards import run_tests
+        data = verify_execution(*run_tests(self, python_at(self.root, 'test'), SOURCE))
         self.write('test-execution', data)
         print(json.dumps(data, sort_keys=True), flush=True)
 
