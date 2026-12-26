@@ -281,21 +281,6 @@
     "function_lines": 53
    }
   },
-  "ScoutSuite/providers/aws/facade/ec2.py": {
-   "": {
-    "file_lines": 347
-   },
-   "EC2Facade": {
-    "class_lines": 336
-   },
-   "EC2Facade.get_default_vpc_usage": {
-    "cognitive": 29,
-    "cyclomatic": 12
-   },
-   "EC2Facade.get_default_vpc_usage.collect": {
-    "cognitive": 18
-   }
-  },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
     "file_lines": 325
@@ -368,10 +353,10 @@
   },
   "ScoutSuite/providers/aws/provider.py": {
    "": {
-    "file_lines": 979
+    "file_lines": 978
    },
    "AWSProvider": {
-    "class_lines": 962
+    "class_lines": 961
    },
    "AWSProvider.__init__": {
     "parameters": 6
@@ -446,17 +431,6 @@
     "function_lines": 78
    }
   },
-  "ScoutSuite/providers/aws/resources/ec2/instances.py": {
-   "EC2Instances._user_data_evidence": {
-    "cognitive": 23
-   }
-  },
-  "ScoutSuite/providers/aws/resources/ec2/securitygroups.py": {
-   "SecurityGroups._parse_security_group_rules": {
-    "cognitive": 19,
-    "function_lines": 55
-   }
-  },
   "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
    "TaskDefinitions.fetch_all": {
     "cognitive": 61,
@@ -472,16 +446,6 @@
    "analyze_policy": {
     "cognitive": 36,
     "cyclomatic": 17
-   }
-  },
-  "ScoutSuite/providers/aws/resources/vpc/network_acls.py": {
-   "NetworkACLs._parse_network_acl_entries": {
-    "cognitive": 25
-   }
-  },
-  "ScoutSuite/providers/aws/resources/vpc/peering_connections.py": {
-   "PeeringConnections._peering_routes": {
-    "cognitive": 25
    }
   },
   "ScoutSuite/providers/aws/services.py": {
@@ -2199,7 +2163,7 @@
   },
   "tests/test_rc9_alb_waf.py": {
    "": {
-    "file_lines": 273
+    "file_lines": 271
    },
    "permission": {
     "parameters": 6

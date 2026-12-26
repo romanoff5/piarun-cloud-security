@@ -109,3 +109,110 @@ The other files in `resources/elbv2/` are own code: leave them.
   and `listener_protocols`, `[]` at first.
 - `fetch_all()`: the load balancers, then their listeners, then `add_targets(facade.elbv2, region, load balancers)`, then `add_web_acls(…)`, then `listener_protocols`: the `Protocol` of every listener, for those that have listeners.
 - **`Listeners(facade, region, load_balancer_arn)`**: "_parse_listener(raw)", ID `Port`: all fields without `ListenerArn`, `LoadBalancerArn` and `Port`, which are necessary. Then `certificates_of(facade.elbv2, region, raw)`, which needs the raw entry, is added.
+
+## 4. EC2
+
+`tests/contract/test_aws_ec2_instances.py`, `test_aws_ec2_disks.py` and `test_aws_security_groups.py` say what they do.
+
+| File in `piarun/providers/aws/` | There | Missing |
+|---|---|---|
+| `facade/ec2_account.py`, `facade/ec2_user_data.py` | Everything; `EC2UserDataFacade` has `_client(region)` | Nothing |
+| `facade/user_data_text.py` | – | `text_of(value)` |
+| `facade/ec2.py`, `ec2_lists.py`, `ec2_disks.py`, `ec2_network.py` | – | `EC2Facade(session, owner_id)`, on top of `EC2UserDataFacade`; divide the methods as you think best |
+| `resources/ec2/metadata_service.py`, `user_data.py`, `vpc_reviews.py` | Everything | Nothing |
+| `resources/ec2/snapshots.py`, `security_group_rules.py` | `_is_public`, `_prefix_lists` | The class `Snapshots`; the rules of a group |
+| `resources/ec2/base.py`, `vpcs.py`, `images.py`, `instances.py`, `network_interfaces.py`, `regional_settings.py`, `security_groups.py`, `volumes.py` | – | The classes below |
+
+**`text_of(value)`** decodes user data. `value` is Base64; if its padding is missing, it is decoded as if it were there, also with line breaks or other characters that are not Base64 in it, which are skipped. If the bytes begin with the mark of gzip, the text is what the first compressed
+stream holds, in UTF-8; bytes after it are ignored, and any error leaves the function. Otherwise the bytes may be Base64 a second time:
+they are decoded again only if they are **strictly** Base64, because a tolerant decoder drops characters of plain scripts. The text is UTF-8, or Latin-1 if it is not valid UTF-8.
+
+**`EC2Facade`**
+
+All gaps have the service `ec2` and the Region, except where this page says otherwise. "By VPC" means the filter `vpc-id`, "own" the filter `owner-id` with the owner of the facade.
+
+| Method | Operation, key | Filter | How |
+|---|---|---|---|
+| `get_instances(region, vpc)` | `DescribeInstances`, `Reservations` | by VPC | `get_all_pages`; a flat list of the `Instances` of all reservations, each with `ReservationId` and `OwnerId` of its reservation |
+| `get_security_groups(region, vpc)` | `DescribeSecurityGroups`, `SecurityGroups` | by VPC | `get_all_pages` |
+| `get_network_interfaces(region, vpc)` | `DescribeNetworkInterfaces`, `NetworkInterfaces` | by VPC | `get_all_pages` |
+| `get_network_acls(region, vpc)` | `DescribeNetworkAcls`, `NetworkAcls` | by VPC | `get_all_pages` |
+| `get_vpcs(region)` | `DescribeVpcs`, `Vpcs` | – | `every_page` |
+| `get_subnets(region, vpc)` | `DescribeSubnets`, `Subnets` | by VPC | `every_page`, then the flow logs of each |
+| `get_images(region)` | `DescribeImages`, `Images` | own | `every_page` |
+| `get_volumes(region)` | `DescribeVolumes`, `Volumes` | – | `get_all_pages`, then the key manager of each |
+| `get_snapshots(region)` | `DescribeSnapshots`, `Snapshots` | own | `get_all_pages`, then the attribute of each |
+| `get_flow_logs(region)` | `DescribeFlowLogs`, `FlowLogs` | – | `get_all_pages`, once for each Region |
+| `get_peering_connections(region)` | `DescribeVpcPeeringConnections`, `VpcPeeringConnections` | – | `get_all_pages`; the gap of a raised error has the service `vpc` |
+| `get_route_tables(region)` | `DescribeRouteTables`, `RouteTables` | – | the same |
+
+- `failed_vpc_listings`: a set of `(region, vpc, 'instances')` and `(region, vpc, 'network_interfaces')` for the lists that were not read completely, whether the error was raised or `get_all_pages` returned an `IncompleteList`. The set, and everything else that the facade remembers, belongs to the instance;
+  dictionaries that remember answers have `cache` in their names.
+- Flow logs: one lock for each Region. The result is kept in every case, also the empty `IncompleteList` of a failure, so there is one request, one gap and one message although every subnet asks.
+- "_get_and_set_subnet_flow_logs(subnet, region)": `flow_logs`, those whose `ResourceId` is the subnet or its VPC; `flow_logs_inventory_status`, `failed` if the list is an `IncompleteList`, otherwise `complete`.
+- The key manager of a volume: `KeyManager`, from `KeyMetadata` of `kms:DescribeKey` for its `KmsKeyId`, one request for each volume; `None` without a key. After a failure `None` and a message, but only a warning if the error has `NotFoundException` in its text.
+- "_get_and_set_snapshot_attributes(snapshot, region)": `CreateVolumePermissions` of `DescribeSnapshotAttribute` with the attribute `createVolumePermission`. After a failure the gap of `DescribeSnapshotAttribute` and a message, or a warning if the error has `NotFound` in its text; the field stays missing.
+- `get_ebs_encryption(region)`: the whole answer of `GetEbsEncryptionByDefault`. `get_ebs_default_encryption_key(region)`: that of `GetEbsDefaultKmsKeyId`. After a failure a message without a gap, and `None`.
+
+**Resources.** `EC2` is a `Regions` for `ec2` with the children `vpcs` (`Ec2Vpcs`), `images` (`Images`), `snapshots` (`Snapshots`), `volumes` (`Volumes`), `regional_settings` (`RegionalSettings`), in this order.
+
+- `EC2.fetch_all(regions=None, excluded_regions=None, partition_name='aws', **kwargs)`: the children, then `review(vpcs)` for the VPCs of every Region, then `instances_count`, `security_groups_count` and `network_interfaces_count`: for each Region the sum of the counts of its VPCs with the same name, and
+  for the service the sum of its Regions.
+- `Ec2Vpcs` is a `Vpcs` with the children `instances` (`EC2Instances`), `security_groups` (`SecurityGroups`), `network_interfaces` (`NetworkInterfaces`). After them `add_inventory_status(self, region, facade.ec2.failed_vpc_listings)`.
+- **Image**, "_parse_image(raw)": all fields, and `id`, `name` from `ImageId`, `Name`. ARN: `ec2`, `OwnerId`, `amazon-machine-image`.
+- **Interface**, "_parse_network_interface(raw)", ID `NetworkInterfaceId`: all fields and `name` (`get_name`). ARN: `ec2`, `OwnerId`, `network-interface`.
+- **Volume**, "_parse_volume(raw)": all fields, with `id` in place of `VolumeId`, and `name` (`get_name`). ARN: `ec2`, the owner of the facade, `volume`.
+- **Snapshot**, "_parse_snapshot(raw)": only `id`, `name` (`get_name`), `description`, `public` (`_is_public`), `encrypted`, `kms_key_id`, `owner_id`, `progress`, `start_time`, `state`, `volume_id`, `volume_size`, `create_volume_permissions`, `None` if missing. ARN: `ec2`, `OwnerId`, `snapshot`.
+- **Regional settings**: one entry with the ID `0` (a number): `ebs_encryption_default` (`EbsEncryptionByDefault`), `ebs_default_encryption_key_id` (`KmsKeyId`), then the entries of `account_imds(facade.ec2, region)`. They are read in this order and put into the entry one by one.
+  If one of the first two has no answer, the error of reading it leaves `fetch_all`, with the entry as far as it is. That is an open question for the owner; keep it.
+- **Instance**, "_parse_instance(raw)", async, ID `InstanceId`: `id`; `name` (`get_name`); ARN: `ec2`, `OwnerId`, `instance`; `reservation_id`; `availability_zone` of `Placement`, or `None`; `detailed_monitoring_status` from `classify_detailed_monitoring(raw)` of `p4a_monitoring.py`, and `monitoring_enabled`, whether that is `detailed`;
+  the entries of `user_data_evidence(status, text, facade.secret_detector)` for the answer of `facade.ec2.get_instance_user_data_evidence(region, id)`; `KeyName`, `LaunchTime`, `InstanceType`, `State`, `IamInstanceProfile`, `SubnetId`, `Tags` under these names (`get_keys`);
+  `iam_role`, the last part of the ARN of the profile or `None`, and only with a profile `iam_instance_profile_id` and `iam_instance_profile_arn`; `metadata_options` (`MetadataOptions` or `{}`) and `imds_v2_status` from `imds_v2_status(instance)`;
+  `network_interfaces`: for each ID `Association`, `Groups`, `PrivateIpAddresses`, `SubnetId`, `Ipv6Addresses` (`get_keys`). The interfaces, and `Id` and `Arn` of a profile, are necessary.
+- **Security group**, "_parse_security_group(raw)": `id`, `name`, `description`, `owner_id` from `GroupId`, `GroupName`, `Description`, `OwnerId`, all necessary; ARN: `ec2`, `OwnerId`, `security-group`; `tags` as `{key: value}` only if `Tags` is there; `rules`: `ingress` and `egress`, each with `protocols` and `count`;
+  `is_default_configuration`: a permission for all protocols (`-1`) lets everything out to `0.0.0.0/0`, and another one lets everything in from the group itself.
+- **Rules of a group** (`IpPermissions`, `IpPermissionsEgress`): `protocols[protocol]['ports'][port]` is an entry with those of `security_groups`, `cidrs` and `prefix_lists` for which there is something. Permissions with the same protocol and port share one entry.
+  The protocol is `IpProtocol` in capitals, or `ALL` for `-1`. The port is `1-65535` unless there are both `FromPort` and `ToPort`; for `ICMP` the name of the type `FromPort` in `ICMP_TYPES`; otherwise one number as text, or `from-to`.
+  `security_groups`: the `UserIdGroupPairs` as they are. `cidrs`: `{'CIDR': …}` for every IPv4 range and then every IPv6 range of the permission. `prefix_lists`: from `_prefix_lists`. `count` is the number of pairs and ranges, without prefix lists. A permission that grants nothing still has its port.
+  `UserIdGroupPairs`, `IpRanges` and `Ipv6Ranges` are necessary.
+
+## 5. VPC
+
+`tests/contract/test_aws_vpc.py` and `test_aws_network_acls.py` say what they do. VPC is a part of EC2 and has no facade.
+
+| File in `piarun/providers/aws/resources/vpc/` | There | Missing |
+|---|---|---|
+| `default_vpc_usage.py`, `peering_routes.py`, `p4a_default_vpc.py` | Everything | Nothing |
+| `base.py`, `vpcs.py`, `flow_logs.py`, `network_acls.py`, `peering_connections.py`, `subnets.py` | – | The classes below |
+
+- `VPC` is a `Regions` for **`ec2`** with the children `vpcs` (`RegionalVpcs`), `flow_logs` (`FlowLogs`), `peering_connections` (`PeeringConnections`), in this order. `RegionalVpcs` is a `Vpcs` with the children `network_acls` (`NetworkACLs`) and `subnets` (`Subnets`).
+  After them `add_usage(facade.ec2, region, its VPCs)`.
+- Every list here is also marked for the service: `AWSFacadeUtils.record_incomplete('vpc', list, 'DescribeNetworkAcls', region)`, and so for `DescribeSubnets`, `DescribeFlowLogs`, `DescribeVpcPeeringConnections` and `DescribeRouteTables`.
+- **Flow log**, "_parse_log(raw)", ID `FlowLogId`: only `id` and `name` (both the ID), `creation_time`, `deliver_logs_error_message`, `deliver_logs_status`, `flow_log_status`, `resource_id`, `traffic_type`, `log_destination_type`, `log_destination`, `log_format`, `tags`, `max_aggregation_interval`, `None` if missing.
+  ARN: `vpc`, an empty account, `flow-log`.
+- **Subnet**, "_parse_subnet(raw)": all fields, with `id` and `arn` in place of `SubnetId` and `SubnetArn`; `name` (`get_name`); `CidrBlockv6`: `Ipv6CidrBlock` of the first entry of `Ipv6CidrBlockAssociationSet`, or `None` if that is empty. The set is necessary.
+- **Peering connection**, "_parse_peering_connections(raw)": all fields, and `id` and `name`, both `VpcPeeringConnectionId`. ARN: `vpc`, an empty account, `peering-connection`. Then `route_table_inventory_status` (`failed` if the route tables are an `IncompleteList`, otherwise `complete`), and
+  `peering_route_status` and `peering_routes` from `peering_routes(connection, route_tables)`. Route tables are read once, and only if there is a connection.
+- **Network ACL**, "_parse_network_acl(raw)": all fields, with `id` in place of `NetworkAclId` and `rules` in place of `Entries`; `name` (`get_name`); ARN: `vpc`, `OwnerId`, `network-acl`. `rules`: `ingress` and `egress`, each `{RuleNumber: rule}` in the order of AWS.
+  A rule has `RuleAction`, `CidrBlock` (or `Ipv6CidrBlock` if that is missing), `protocol` (the name in `PROTOCOLS`), and `port_range`: `1-65535` without `PortRange`; otherwise `from-to`, where a `From` of 0 is 1 and a `To` of 0 is 65535, and one number (not text) if both are equal.
+
+## 6. Names
+
+| File in `piarun/providers/aws/resources/` | There | Missing |
+|---|---|---|
+| `vpc/protocols.py` | – | `PROTOCOLS`: `{'6': 'TCP', …}` |
+| `ec2/icmp_types.py` | – | `ICMP_TYPES`: `{'8': 'Echo', …}` |
+| `ec2/cidr_names.py` | – | `CidrNames` |
+
+`tests/contract/test_aws_network_acls.py` compares the first two with the names that reports have had, by a digest, and `test_aws_cidr_names.py` describes the third.
+
+- **`PROTOCOLS`** and **`ICMP_TYPES`** take their names from the registries of IANA, [protocol numbers](https://www.iana.org/assignments/protocol-numbers/) (column "Keyword") and [ICMP parameters](https://www.iana.org/assignments/icmp-parameters/) (column "Name" of the types).
+  Keys are numbers as text, in the order of the numbers, and `-1` is `ALL` in both. Write them compactly, but so that a reader can check them against the registry. A comment names the registry and says that the names are older than today's registry on purpose, because reports and rules use them.
+- Names that stay although IANA has changed them. Protocols: 13 `ARGUS`, 53 `SWIPE`, 55 `MOBILE`, 84 `IPTM`, 95 `MICP`, 122 `SM` (without the note "deprecated"). ICMP: 10 `Router Selection`, 1, 2, 7 and 44–252 `Unassigned`, 19 `Reserved (for Security)`, 20–29 `Reserved (for Robustness Experiment)`,
+  253 and 254 `RFC3692-style Experiment 1` and `RFC3692-style Experiment 2`.
+- Numbers without a name are not in the lists: protocols 61, 63, 68, 99, 114 and 143–255, and the ICMP type 255. They raise a `KeyError` today, which loses the list from there on, with a gap. That is an open question for the owner; keep it.
+- **`CidrNames(ranges, key)`**: `ranges` are entries with `ip_prefix` and their name under `key`. `of(cidr)` returns `All` for `0.0.0.0/0`, otherwise the name of the first range that contains the network, without spaces around it, or `Unknown CIDR`. A network can have bits behind its mask, and an IPv6 network is in no IPv4 range.
+  A range without `key` is an error only when its name is needed.
+  `add_to(port)` replaces `cidrs` of an entry of `ports` by `[{'CIDR': …, 'CIDRName': …}]`; a member can be text or an entry with `CIDR`; an entry without `cidrs` stays as it is. The list of AWS has thousands of ranges and an account many repeated networks, so remember answers, in the object only.
+- **`ScoutSuite/data/aws/ip-ranges/aws-in-ec2.json` and `aws-in-us.json`** are lists that choose from another one: an object with `source`, here `aws/ip-ranges/aws.json`, and `conditions`, `"and"` followed by each `[field, operator, value]` that an entry must meet.
+  The first chooses the ranges whose `service` is (`equal`) `EC2`, the second those whose `region` matches (`match`, with a list of patterns) `us-.*`. Rules and users name these paths, so they stay. `aws.json` is what AWS publishes and stays as it is.

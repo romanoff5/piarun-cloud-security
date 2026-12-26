@@ -4,17 +4,36 @@
   "date": "2026-12-26",
   "kind": "component",
   "files": [
+    "ScoutSuite/data/aws/ip-ranges/aws-in-ec2.json",
+    "ScoutSuite/data/aws/ip-ranges/aws-in-us.json",
     "piarun/providers/aws/facade/directconnect.py",
+    "piarun/providers/aws/facade/ec2.py",
+    "piarun/providers/aws/facade/ec2_disks.py",
+    "piarun/providers/aws/facade/ec2_lists.py",
+    "piarun/providers/aws/facade/ec2_network.py",
     "piarun/providers/aws/facade/elb.py",
     "piarun/providers/aws/facade/elbv2.py",
     "piarun/providers/aws/facade/load_balancers.py",
     "piarun/providers/aws/facade/route53.py",
+    "piarun/providers/aws/facade/user_data_text.py",
     "piarun/providers/aws/resources/cloudfront/__init__.py",
     "piarun/providers/aws/resources/cloudfront/base.py",
     "piarun/providers/aws/resources/cloudfront/distributions.py",
     "piarun/providers/aws/resources/directconnect/__init__.py",
     "piarun/providers/aws/resources/directconnect/base.py",
     "piarun/providers/aws/resources/directconnect/connections.py",
+    "piarun/providers/aws/resources/ec2/base.py",
+    "piarun/providers/aws/resources/ec2/cidr_names.py",
+    "piarun/providers/aws/resources/ec2/icmp_types.py",
+    "piarun/providers/aws/resources/ec2/images.py",
+    "piarun/providers/aws/resources/ec2/instances.py",
+    "piarun/providers/aws/resources/ec2/network_interfaces.py",
+    "piarun/providers/aws/resources/ec2/regional_settings.py",
+    "piarun/providers/aws/resources/ec2/security_group_rules.py",
+    "piarun/providers/aws/resources/ec2/security_groups.py",
+    "piarun/providers/aws/resources/ec2/snapshots.py",
+    "piarun/providers/aws/resources/ec2/volumes.py",
+    "piarun/providers/aws/resources/ec2/vpcs.py",
     "piarun/providers/aws/resources/elb/__init__.py",
     "piarun/providers/aws/resources/elb/base.py",
     "piarun/providers/aws/resources/elb/load_balancers.py",
@@ -29,6 +48,13 @@
     "piarun/providers/aws/resources/route53/base.py",
     "piarun/providers/aws/resources/route53/domains.py",
     "piarun/providers/aws/resources/route53/hosted_zones.py",
+    "piarun/providers/aws/resources/vpc/base.py",
+    "piarun/providers/aws/resources/vpc/flow_logs.py",
+    "piarun/providers/aws/resources/vpc/network_acls.py",
+    "piarun/providers/aws/resources/vpc/peering_connections.py",
+    "piarun/providers/aws/resources/vpc/protocols.py",
+    "piarun/providers/aws/resources/vpc/subnets.py",
+    "piarun/providers/aws/resources/vpc/vpcs.py",
     "piarun/providers/aws/resources/vpcs.py"
   ],
   "sources": [
@@ -41,12 +67,18 @@
       "type": "requirement",
       "reference": "tests/contract/test_aws_*.py of the network services",
       "used_for": "Expected behaviour"
+    },
+    {
+      "type": "standard",
+      "reference": "IANA registries: protocol numbers, and ICMP parameters (types), read on 2026-12-26",
+      "used_for": "Names of protocols and ICMP types"
     }
   ],
   "decisions": [
     "Requests, resources, gaps and findings are as recorded for every service",
     "Load balancers of both services share one facade class, and resources one small base for lists",
-    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and chose clearer names"
+    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and chose clearer names",
+    "Names of protocols and ICMP types come from IANA. The few that IANA has changed since stay as reports have had them; the requirement lists them"
   ],
   "author": {
     "responsible": "Repository owner",

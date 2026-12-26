@@ -1,6 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
-    CloudFront, DirectConnect, ELB, ELBv2, IAM, KMS, Route53,
+    CloudFront, DirectConnect, EC2, ELB, ELBv2, IAM, KMS, Route53, VPC,
     AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, ECRPublic, EKSPublic,
     GlueAudit, GuardDutyPublic, IdentityCenter, Inspector2, MaciePublic, NetworkFirewallPublic, OpenSearch, Organizations,
     SecurityHubPublic, SSMPublic, StepFunctions, WAFv2Public)
@@ -13,7 +13,6 @@ from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
 from ScoutSuite.providers.aws.resources.codebuild.base import CodeBuild
 from ScoutSuite.providers.aws.resources.config.base import Config
 from ScoutSuite.providers.aws.resources.dynamodb.base import DynamoDB
-from ScoutSuite.providers.aws.resources.ec2.base import EC2
 from ScoutSuite.providers.aws.resources.efs.base import EFS
 from ScoutSuite.providers.aws.resources.elasticache.base import ElastiCache
 from ScoutSuite.providers.aws.resources.emr.base import EMR
@@ -23,7 +22,6 @@ from ScoutSuite.providers.aws.resources.s3.base import S3
 from ScoutSuite.providers.aws.resources.ses.base import SES
 from ScoutSuite.providers.aws.resources.sns.base import SNS
 from ScoutSuite.providers.aws.resources.sqs.base import SQS
-from ScoutSuite.providers.aws.resources.vpc.base import VPC
 from ScoutSuite.providers.aws.resources.secretsmanager.base import SecretsManager
 from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis

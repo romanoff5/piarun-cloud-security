@@ -3,11 +3,11 @@ import os
 from types import SimpleNamespace
 
 from ScoutSuite.core.console import print_error, print_exception, print_warning, print_debug
+from ScoutSuite.core.fs import read_ip_ranges
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.services import AWSServicesConfig
-from ScoutSuite.providers.aws.resources.vpc.base import put_cidr_name
 from ScoutSuite.bridge.aws_collectors import (
-    describe_tls_policy, reconcile_cloudtrail_organization_coverage, reconcile_inspector_inventory,
+    CidrNames, describe_tls_policy, reconcile_cloudtrail_organization_coverage, reconcile_inspector_inventory,
     reconcile_m10q_coverage)
 from ScoutSuite.bridge.aws_base import ec2_classic, get_aws_account_id, get_partition_name
 from ScoutSuite.providers.base.configs.browser import combine_paths, get_object_at, get_value_at
@@ -194,13 +194,12 @@ class AWSProvider(BaseProvider):
 
     def _add_cidr_display_name(self, ip_ranges, ip_ranges_name_key):
         if len(ip_ranges):
-            callback_args = {'ip_ranges': ip_ranges,
-                             'ip_ranges_name_key': ip_ranges_name_key}
+            names = CidrNames([entry for file in ip_ranges for entry in read_ip_ranges(file)], ip_ranges_name_key)
             self._go_to_and_do(self.services['ec2'],
                                ['regions', 'vpcs', 'security_groups', 'rules', 'protocols', 'ports'],
                                ['services', 'ec2'],
-                               put_cidr_name,
-                               callback_args)
+                               lambda port, *_: names.add_to(port),
+                               {})
 
     def _add_security_group_name_to_ec2_grants(self):
         """

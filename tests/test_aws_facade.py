@@ -14,7 +14,7 @@ SESSION = {
     'accessanalyzer': ('accessanalyzer', 'AccessAnalyzerFacade'), 'acm': ('acm', 'AcmFacade'),
     'apigateway': ('apigateway', 'APIGatewayFacade'), 'athena': ('athena_audit', 'AthenaAuditFacade'),
     'awslambda': ('awslambda', 'LambdaFacade'), 'bedrock': ('bedrock', 'BedrockFacade'),
-    'cloudformation': ('cloudformation', 'CloudFormation'), 'cloudfront': ('cloudfront', 'CloudFront'),
+    'cloudformation': ('cloudformation', 'CloudFormation'), 'cloudfront': ('cloudfront', 'CloudFrontFacade'),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade'), 'cloudwatch': ('cloudwatch', 'CloudWatch'),
     'codebuild': ('codebuild', 'CodeBuild'), 'cognito': ('cognito', 'CognitoPublicFacade'),
     'config': ('config', 'ConfigFacade'), 'directconnect': ('directconnect', 'DirectConnectFacade'),
@@ -63,7 +63,7 @@ def test_every_service_has_its_facade(facade, group, extra):
 
 def test_there_is_no_other_service(facade):
     services = facade()
-    assert set(vars(services)) == {*SESSION, *ACCOUNT, *PARTITION, 'session', 'owner_id', 'partition'}
+    assert set(vars(services)) == {*SESSION, *ACCOUNT, *PARTITION, 'session', 'owner_id', 'partition', 'secret_detector'}
     assert (services.owner_id, services.partition) == ('222222222222', 'aws-cn')
 
 

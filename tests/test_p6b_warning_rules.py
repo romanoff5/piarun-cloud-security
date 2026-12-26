@@ -21,11 +21,11 @@ from piarun.providers.aws.resources.cloudfront.origins import origin_protocol_po
 from ScoutSuite.providers.aws.resources.cloudtrail.base import CloudTrail
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
-from ScoutSuite.providers.aws.resources.ec2.networkinterfaces import NetworkInterfaces
-from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings
-from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
-from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
-from ScoutSuite.providers.aws.resources.ec2.volumes import Volumes
+from piarun.providers.aws.resources.ec2.network_interfaces import NetworkInterfaces
+from piarun.providers.aws.resources.ec2.regional_settings import RegionalSettings
+from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups
+from piarun.providers.aws.resources.ec2.snapshots import Snapshots
+from piarun.providers.aws.resources.ec2.volumes import Volumes
 from piarun.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from piarun.providers.aws.resources.iam.groups import Groups
 from piarun.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
@@ -37,10 +37,10 @@ from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import Clust
 from ScoutSuite.providers.aws.resources.redshift.clusters import Clusters
 from ScoutSuite.providers.aws.resources.ses.identities import Identities
 from ScoutSuite.providers.aws.resources.sqs.queues import Queues
-from ScoutSuite.providers.aws.resources.vpc.flow_logs import FlowLogs
-from ScoutSuite.providers.aws.resources.vpc.network_acls import NetworkACLs
-from ScoutSuite.providers.aws.resources.vpc.peering_connections import PeeringConnections
-from ScoutSuite.providers.aws.resources.vpc.subnets import Subnets
+from piarun.providers.aws.resources.vpc.flow_logs import FlowLogs
+from piarun.providers.aws.resources.vpc.network_acls import NetworkACLs
+from piarun.providers.aws.resources.vpc.peering_connections import PeeringConnections
+from piarun.providers.aws.resources.vpc.subnets import Subnets
 from tests.rule_runs import nothing_of
 from tests.test_p6b_danger_rules import (
     ACCOUNT, FACADE, REGION, assume, aws_call, evaluate, flagged, in_vpc, load_balancer, regional, role, root_account)

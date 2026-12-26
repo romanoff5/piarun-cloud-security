@@ -18,7 +18,7 @@ from ScoutSuite.bridge.rulesets import Ruleset, as_the_scanner_sees_it
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
 from ScoutSuite.providers.aws.facade.config import ConfigFacade
-from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
+from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade

@@ -3,6 +3,7 @@ from importlib import import_module
 
 from ScoutSuite.bridge import aws_collectors
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, build_region_list, get_aws_account_id, get_partition_name
+from ScoutSuite.providers.aws.resources.secret_detection import DETECTOR_VERSION, detect_in_text
 
 ACCOUNT = ('owner_id',)
 # service: module in this folder or the same one of piarun, class, and the attributes of AWSFacade after the session.
@@ -100,6 +101,7 @@ class AWSFacade(AWSBaseFacade):
         super().__init__(credentials.session)
         self.owner_id = get_aws_account_id(self.session)
         self.partition = get_partition_name(self.session)
+        self.secret_detector = aws_collectors.SecretDetector(DETECTOR_VERSION, detect_in_text)
         for service, (facade, arguments) in FACADES.items():
             setattr(self, service, facade(self.session, *(getattr(self, argument) for argument in arguments)))
 

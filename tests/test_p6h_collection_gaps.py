@@ -8,19 +8,19 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
-from ScoutSuite.bridge.aws_collectors import ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade
+from ScoutSuite.bridge.aws_collectors import EC2Facade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
-    acm, cloudformation, ec2, efs, elasticache, redshift, s3, ses, sns)
+    acm, cloudformation, efs, elasticache, redshift, s3, ses, sns)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
+from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
 from ScoutSuite.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs
 from piarun.providers.aws.resources.elb.vpcs import ELBVpcs
 from piarun.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
 from ScoutSuite.providers.aws.resources.rds.vpcs import RDSVpcs
 from ScoutSuite.providers.aws.resources.redshift.vpcs import RedshiftVpcs
-from ScoutSuite.providers.aws.resources.vpc.vpcs import RegionalVpcs
+from piarun.providers.aws.resources.vpc.vpcs import RegionalVpcs
 from ScoutSuite.providers.base.services import BaseServicesConfig
 from tests.fixtures import ROOT
 from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
@@ -28,8 +28,8 @@ from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
 REGION = 'eu-west-1'
 LISTINGS = [
     (acm.AcmFacade, 'get_certificates', [REGION]), (cloudformation.CloudFormation, 'get_stacks', [REGION]),
-    *[(ec2.EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
-    *[(ec2.EC2Facade, name, [REGION, 'vpc-1']) for name in (
+    *[(EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
+    *[(EC2Facade, name, [REGION, 'vpc-1']) for name in (
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],
     (efs.EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
     (elasticache.ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
@@ -59,7 +59,7 @@ class Client:
 
 def failing(code, facade, method, arguments):
     """Call one listing of a facade while AWS answers every request with an error."""
-    instance = facade(None, '111111111111') if facade is ec2.EC2Facade else facade(None)
+    instance = facade(None, '111111111111') if facade is EC2Facade else facade(None)
     context = RunContext('aws').setup()
     try:
         with patch.object(AWSFacadeUtils, 'get_client', return_value=Client(code)), \
@@ -96,7 +96,7 @@ def test_every_service_that_walks_vpcs_records_a_failed_vpc_list(resources, serv
     context = RunContext('aws').setup()
     try:
         facade = SimpleNamespace(partition='aws', ec2=SimpleNamespace(
-            get_vpcs=AsyncMock(return_value=IncompleteList()), get_flow_logs=AsyncMock(return_value=[])))
+            failed_vpc_listings=set(), get_vpcs=AsyncMock(return_value=IncompleteList()), get_flow_logs=AsyncMock(return_value=[])))
         context.loop.run_until_complete(resources(facade, REGION).fetch_all())
         assert context.collection_issues == [{
             'status': 'partial', 'scope': service, 'reason_code': 'DescribeVpcsIncomplete', 'region': REGION}]
@@ -191,7 +191,7 @@ def ec2_inventory(broken=()):
     client = Mock()
     client.get_paginator.return_value.paginate.return_value = [{'Vpcs': [
         {'VpcId': 'vpc-1', 'CidrBlock': '10.0.0.0/16', 'IsDefault': False, 'State': 'available', 'OwnerId': '1'}]}]
-    facade = SimpleNamespace(partition='aws', ec2=ec2.EC2Facade(None, '1'))
+    facade = SimpleNamespace(partition='aws', ec2=EC2Facade(None, '1'))
     context = RunContext('aws').setup()
     try:
         with patch.object(AWSFacadeUtils, 'get_all_pages', get_all_pages), \
@@ -240,9 +240,9 @@ def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, 
 # --- Isolation between scans ---
 
 @pytest.mark.parametrize('facade', [
-    ec2.EC2Facade, elasticache.ElastiCacheFacade, ELBFacade, ELBv2Facade, redshift.RedshiftFacade, sns.SNSFacade])
+    EC2Facade, elasticache.ElastiCacheFacade, ELBFacade, ELBv2Facade, redshift.RedshiftFacade, sns.SNSFacade])
 def test_caches_belong_to_one_scan(facade):
-    first, second = (facade(None, '1') if facade is ec2.EC2Facade else facade(None) for _ in range(2))
+    first, second = (facade(None, '1') if facade is EC2Facade else facade(None) for _ in range(2))
     caches = [name for name in vars(first) if 'cache' in name]
     assert caches and not [name for name in vars(facade) if name.endswith(('_cache', '_locks'))]
     assert all(getattr(first, name) is not getattr(second, name) for name in caches)
@@ -251,6 +251,6 @@ def test_caches_belong_to_one_scan(facade):
 def test_second_account_does_not_inherit_flow_logs():
     async def flow_logs(account, pages):
         with patch.object(AWSFacadeUtils, 'get_all_pages', AsyncMock(return_value=pages)):
-            return await ec2.EC2Facade(None, account).get_flow_logs(REGION)
+            return await EC2Facade(None, account).get_flow_logs(REGION)
     assert asyncio.run(flow_logs('1', [{'FlowLogId': 'fl-1'}])) == [{'FlowLogId': 'fl-1'}]
     assert asyncio.run(flow_logs('2', [])) == []

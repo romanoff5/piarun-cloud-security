@@ -20,11 +20,11 @@ def check_rule(name, services):
     summary = evidence_of(cfg, services)
     return matches, summary
 
-from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
+from piarun.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.ec2.p2_checks import (
     assess_account_imds_defaults, annotate_egress, annotate_ssh_key_reuse)
-from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings
+from piarun.providers.aws.resources.ec2.regional_settings import RegionalSettings
 
 
 def test_account_imdsv2_policy_differentiates_default_enforcement_unknown():

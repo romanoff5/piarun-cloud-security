@@ -7,7 +7,7 @@ from ScoutSuite.providers import get_provider
 from ScoutSuite.providers.aws.authentication_strategy import AWSCredentials
 from ScoutSuite.providers.base.authentication_strategy import AuthenticationException
 from ScoutSuite.providers.base.authentication_strategy_factory import get_authentication_strategy
-from ScoutSuite.providers.aws.resources.ec2.instances import EC2Instances
+from ScoutSuite.providers.aws.resources.secret_detection import detect_in_text
 
 class Object(object):
     pass
@@ -131,4 +131,4 @@ class TestAWSProviderClass(unittest.TestCase):
                  ('s' * 40, []), ('', []), (None, [])]
         for data, expected in cases:
             with self.subTest(length=len(data) if data is not None else None):
-                self.assertEqual(EC2Instances._identify_user_data_secrets(data), expected)
+                self.assertEqual(detect_in_text(data), expected)

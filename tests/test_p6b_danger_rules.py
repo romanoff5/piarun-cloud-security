@@ -25,9 +25,9 @@ from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
 from ScoutSuite.providers.aws.resources.cloudformation.stacks import Stacks
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
-from ScoutSuite.providers.aws.resources.ec2.ami import AmazonMachineImages
-from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
-from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
+from piarun.providers.aws.resources.ec2.images import Images
+from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups
+from piarun.providers.aws.resources.ec2.snapshots import Snapshots
 from piarun.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from piarun.providers.aws.resources.elbv2.listeners import Listeners
 from piarun.providers.aws.resources.elbv2.load_balancers import LoadBalancers
@@ -117,7 +117,7 @@ def trail(**changes):
 
 
 def image(public):
-    name, item = AmazonMachineImages(FACADE, REGION)._parse_image(
+    name, item = Images(FACADE, REGION)._parse_image(
         {'ImageId': 'ami-1', 'Name': 'demo', 'OwnerId': ACCOUNT, 'Public': public})
     return {'ec2': regional(images={name: item})}
 

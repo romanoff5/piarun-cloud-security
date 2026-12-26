@@ -17,7 +17,11 @@ SERVICES = {
     'cloudfront': ('CloudFrontFacade', (), 'CloudFront'),
     'elb': ('ELBFacade', (), 'ELB'),
     'elbv2': ('ELBv2Facade', (), 'ELBv2'),
+    'ec2': ('EC2Facade', (ACCOUNT,), 'EC2'),
+    'vpc': ('EC2Facade', (ACCOUNT,), 'VPC'),
 }
+ASKED = {'vpc': 'ec2'}  # VPC is a part of EC2.
+DETECTOR = SimpleNamespace(version='synthetic', find=lambda text: ['a masked detection'] if 'password=' in text else [])
 
 
 def vpc(name, **change):
@@ -38,7 +42,7 @@ def facade_of(service):
     """The facade of a service with a synthetic session, as AWSFacade makes it."""
     name, arguments, _ = SERVICES[service]
     session = boto3.Session('synthetic', 'synthetic', region_name=REGION)
-    return getattr(import_module(f'{PACKAGE}.facade.{service}'), name)(session, *arguments)
+    return getattr(import_module(f'{PACKAGE}.facade.{ASKED.get(service, service)}'), name)(session, *arguments)
 
 
 def paged(place, token, *contents, truncated=None):
@@ -73,8 +77,9 @@ def collect(service, answers, region=REGION, vpcs=()):
         return [region]
 
     async def action():
-        facade = SimpleNamespace(partition='aws', owner_id=ACCOUNT, build_region_list=regions, ec2=OnlyVPCs(vpcs))
-        setattr(facade, service, facade_of(service))
+        facade = SimpleNamespace(partition='aws', owner_id=ACCOUNT, build_region_list=regions,
+                                 secret_detector=DETECTOR, ec2=OnlyVPCs(vpcs))
+        setattr(facade, ASKED.get(service, service), facade_of(service))
         resources = getattr(import_module(f'{PACKAGE}.resources.{service}.base'), SERVICES[service][2])(facade)
         await resources.fetch_all()
         account.messages = len(get_current_run_context().errors)  # A scan makes a gap from a message without one.

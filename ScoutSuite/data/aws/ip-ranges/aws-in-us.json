@@ -1,6 +1,4 @@
 {
     "source": "aws/ip-ranges/aws.json",
-    "conditions": [ "and",
-        [ "region", "match", [ "us-.*" ] ]
-    ]
+    "conditions": ["and", ["region", "match", ["us-.*"]]]
 }

@@ -24,9 +24,9 @@ from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.output.utils import get_filename
-from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
+from piarun.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings
+from piarun.providers.aws.resources.ec2.regional_settings import RegionalSettings
 from ScoutSuite.providers.azure.facade.storageaccounts import StorageAccountsFacade
 from ScoutSuite.providers.azure.resources.storageaccounts.storage_accounts import StorageAccounts
 from ScoutSuite.providers.gcp.facade.cloudstorage import CloudStorageFacade

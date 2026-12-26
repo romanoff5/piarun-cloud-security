@@ -5,11 +5,17 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/network_collection.py",
+    "tests/contract/test_aws_cidr_names.py",
     "tests/contract/test_aws_cloudfront.py",
     "tests/contract/test_aws_direct_connect.py",
+    "tests/contract/test_aws_ec2_disks.py",
+    "tests/contract/test_aws_ec2_instances.py",
     "tests/contract/test_aws_elb.py",
     "tests/contract/test_aws_elbv2.py",
-    "tests/contract/test_aws_route53.py"
+    "tests/contract/test_aws_network_acls.py",
+    "tests/contract/test_aws_route53.py",
+    "tests/contract/test_aws_security_groups.py",
+    "tests/contract/test_aws_vpc.py"
   ],
   "sources": [
     {

@@ -31,7 +31,7 @@ POLICY_LIMIT = 6144
 FILE_SERVICES = {
     'facade/cloudwatch.py': ('cloudwatch', 'logs'), 'facade/elbv2_details.py': ('ec2', 'elbv2', 'wafv2'),
     'facade/iam_inline.py': ('iam',), 'facade/inspector2_organization.py': ('inspector2',),
-    'facade/secretsmanager.py': ('secretsmanager',),
+    'facade/secretsmanager.py': ('secretsmanager',), 'facade/ec2_user_data.py': ('ec2',),
     'facade/wafv2_associations.py': ('cloudfront', 'wafv2'),
 }
 # Generic callers: these get the operation from the collectors, preflight.py from the catalogue itself.

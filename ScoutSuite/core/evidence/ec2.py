@@ -1,4 +1,5 @@
 """Evidence about EC2: instances, security groups and settings of a Region."""
+from ScoutSuite.bridge.aws_verdicts import classify_imds_v2
 from ScoutSuite.core.evidence.states import _classify_p2, _classify_p3b, _p4a_state, _secret_detection_status
 
 
@@ -14,28 +15,6 @@ def classify_ec2_direct_public_https(instance):
     return {'exposed': 'insecure', 'not_exposed': 'secure',
             'not_applicable': 'not_applicable'}.get(
                 instance.get('public_https_status'), 'unknown')
-
-
-def classify_imds_v2(instance):
-    """Classify effective per-instance metadata settings from DescribeInstances."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    options = instance.get('metadata_options')
-    if not isinstance(options, dict) or not options:
-        return 'unknown'
-    if options.get('State') not in (None, 'applied'):
-        return 'unknown'
-    endpoint = options.get('HttpEndpoint')
-    if endpoint == 'disabled':
-        return 'not_applicable'
-    if endpoint not in (None, 'enabled'):
-        return 'unknown'
-    tokens = options.get('HttpTokens')
-    if tokens == 'required':
-        return 'secure'
-    if tokens == 'optional':
-        return 'insecure'
-    return 'unknown'
 
 
 def classify_m10q_ec2_inspector(instance):

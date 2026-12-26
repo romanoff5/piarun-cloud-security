@@ -94,7 +94,7 @@ def test_a_scan_with_a_failing_child_is_partial(tmp_path, monkeypatch):
     def broken(self, *_, **__):
         raise TypeError('synthetic')
 
-    monkeypatch.setattr('ScoutSuite.providers.aws.resources.ec2.volumes.Volumes.__init__', broken)
+    monkeypatch.setattr('piarun.providers.aws.resources.ec2.volumes.Volumes.__init__', broken)
     run = scanner.scan_aws(SyntheticAccount(EC2), ['ec2'], tmp_path, strict_completeness=True)
     status = run.results()['collection_status']
     assert (run.exit_code, status['status'], status['complete']) == (201, 'partial', False)

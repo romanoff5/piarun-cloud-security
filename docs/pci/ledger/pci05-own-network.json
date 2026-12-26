@@ -5,11 +5,19 @@
   "kind": "component",
   "files": [
     "piarun/model/classic_tls.py",
+    "piarun/model/instance_metadata.py",
     "piarun/providers/aws/facade/cloudfront.py",
+    "piarun/providers/aws/facade/ec2_account.py",
+    "piarun/providers/aws/facade/ec2_user_data.py",
     "piarun/providers/aws/facade/elbv2_details.py",
     "piarun/providers/aws/resources/cloudfront/origins.py",
+    "piarun/providers/aws/resources/ec2/metadata_service.py",
+    "piarun/providers/aws/resources/ec2/user_data.py",
+    "piarun/providers/aws/resources/ec2/vpc_reviews.py",
     "piarun/providers/aws/resources/elb/tls_policies.py",
     "piarun/providers/aws/resources/elbv2/details.py",
+    "piarun/providers/aws/resources/vpc/default_vpc_usage.py",
+    "piarun/providers/aws/resources/vpc/peering_routes.py",
     "piarun/providers/aws/rules/catalogs/classic-elb-tls-2026-11.json"
   ],
   "sources": [

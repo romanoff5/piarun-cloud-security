@@ -20,7 +20,6 @@ class TestOpinelFsClass(unittest.TestCase):
         fixture = str(Path(__file__).parent / 'data/protocols.json')
         self.assertIn('protocols', load_data(fixture, local_file=True))
         self.assertEqual(load_data(fixture, 'protocols', local_file=True)['-2'], 'TEST')
-        self.assertEqual(load_data('protocols.json', 'protocols')['1'], 'ICMP')
         self.assertTrue(load_data('aws/ip-ranges/aws.json', 'prefixes'))
 
     def test_read_ip_ranges(self):

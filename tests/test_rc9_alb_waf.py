@@ -18,7 +18,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
+from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups
 from piarun.providers.aws.resources.elbv2 import cdn_ranges
 from piarun.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
 
@@ -97,9 +97,7 @@ def test_prefix_list_names_are_resolved_once_per_region():
 def security_group(group_id, *permissions):
     raw = {'GroupName': group_id, 'GroupId': group_id, 'Description': 'synthetic', 'OwnerId': '000000000000',
            'IpPermissions': list(permissions), 'IpPermissionsEgress': []}
-    resources = SecurityGroups.__new__(SecurityGroups)
-    resources.partition, resources.service, resources.region, resources.resource_type = (
-        'aws', 'ec2', REGION, 'security-group')
+    resources = SecurityGroups(SimpleNamespace(partition='aws'), REGION, 'vpc-1')
     return resources._parse_security_group(raw)[1]
 
 
