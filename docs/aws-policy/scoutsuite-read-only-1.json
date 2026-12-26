@@ -148,7 +148,9 @@
         "iam:GetUser",
         "iam:GetUserPolicy",
         "iam:ListAccessKeys",
+        "iam:ListAttachedGroupPolicies",
         "iam:ListAttachedRolePolicies",
+        "iam:ListAttachedUserPolicies",
         "iam:ListEntitiesForPolicy",
         "iam:ListGroupPolicies",
         "iam:ListGroups",
@@ -196,9 +198,7 @@
         "macie2:ListFindings",
         "network-firewall:DescribeFirewall",
         "network-firewall:DescribeFirewallPolicy",
-        "network-firewall:DescribeLoggingConfiguration",
-        "network-firewall:DescribeRuleGroup",
-        "network-firewall:ListFirewallPolicies"
+        "network-firewall:DescribeLoggingConfiguration"
       ],
       "Resource": "*"
     },

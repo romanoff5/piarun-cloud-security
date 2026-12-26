@@ -5,6 +5,8 @@
       "Sid": "ScoutSuiteReadOnly2",
       "Effect": "Allow",
       "Action": [
+        "network-firewall:DescribeRuleGroup",
+        "network-firewall:ListFirewallPolicies",
         "network-firewall:ListFirewalls",
         "network-firewall:ListRuleGroups",
         "organizations:DescribeOrganization",

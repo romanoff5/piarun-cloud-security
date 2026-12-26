@@ -39,7 +39,7 @@ PLUMBING = {'facade/utils.py', 'clients.py', 'pages.py', 'preflight.py'}
 # Operations whose method name is assembled at run time.
 DYNAMIC = {
     'facade/iam.py': tuple('iam:' + name for name in (
-        'GetGroupPolicy', 'GetRolePolicy', 'GetUserPolicy',
+        'GetGroupPolicy', 'GetRolePolicy', 'GetUserPolicy', 'ListAttachedGroupPolicies', 'ListAttachedUserPolicies',
         'ListGroupPolicies', 'ListRolePolicies', 'ListUserPolicies')),
 }
 CLIENT_FACTORIES = {'client', 'get_client', 'get_all_pages', 'get_multiple_entities_from_all_pages'}
