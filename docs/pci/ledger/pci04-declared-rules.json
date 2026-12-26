@@ -1,0 +1,52 @@
+{
+  "component": "Rule files and rulesets as rules",
+  "ticket": ".scratch/pci-01r/issues/92-declared-rules.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/rules/files.py",
+    "piarun/rules/paths.py",
+    "piarun/rules/macros.py",
+    "piarun/rules/ranges.py",
+    "piarun/rules/conditions.py",
+    "piarun/rules/items.py",
+    "piarun/rules/decisions.py",
+    "piarun/rules/declared.py",
+    "piarun/rules/fields.py",
+    "piarun/rules/rulesets.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, paths, macros and rulesets"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Rule IDs and paths of items"
+    },
+    {
+      "type": "observed-output",
+      "reference": "769 rule files and their rulesets (data)",
+      "used_for": "Fields and forms that occur"
+    }
+  ],
+  "decisions": [
+    "A file is named only by a rule file, and only below the given folders; links that lead outside are refused",
+    "A rule that cannot be read stays as a rule that says so, because a missing rule looks like a passed one",
+    "A path that exists nowhere is a gap; a path that exists for other resources is not, because collectors leave out optional fields",
+    "A second rule with the same ID gets a number, because one of the two results would be lost"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
+  },
+  "reviewer": "pending",
+  "limits": "What the document leaves open is listed in the comments of the ticket"
+}

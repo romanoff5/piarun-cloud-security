@@ -86,7 +86,9 @@ def test_a_broken_provider_is_noticed(provider, noticed):
     (broken.StopsAtError, 'an error in a rule is an unknown item, and the others stay: RuntimeError'),
     (broken.DropsErrors, 'an error in a rule is an unknown item, and the others stay'),
     (broken.QuotesErrors, 'no message of an error in the evidence'),
-    (broken.HidesGaps, 'findings name the gaps of their service')])
+    (broken.HidesGaps, 'findings name the gaps of their service'),
+    (broken.ForgetsService, 'a rule can ask about the service beside its resources'),
+    (broken.ForgetsGapsOfRules, 'a gap that a rule names makes its finding incomplete')])
 def test_a_broken_engine_is_noticed(engine, noticed):
     assert any(problem.startswith(noticed) for problem in engine_problems(engine()))
 

@@ -1,0 +1,46 @@
+{
+  "component": "Tests of rule files and rulesets",
+  "ticket": ".scratch/pci-01r/issues/92-declared-rules.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/declared.py",
+    "tests/contract/rule_inventories.py",
+    "tests/contract/test_declared_rules.py",
+    "tests/contract/test_rule_reading.py",
+    "tests/contract/test_range_files.py",
+    "tests/contract/test_all_rule_files.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/RULE-FORMAT.md",
+      "used_for": "Expected findings"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/92-declared-rules.md",
+      "used_for": "The suite for each file, and hostile files"
+    },
+    {
+      "type": "observed-output",
+      "reference": "769 rule files (data)",
+      "used_for": "Every file is tried"
+    }
+  ],
+  "decisions": [
+    "Data for each rule file is generated from its own conditions, so that a file for which no insecure data exists is noticed",
+    "Rules without a generated outcome are named with the reason, and a new one fails the test"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
+  },
+  "reviewer": "pending",
+  "limits": "Generated data shows that a rule can decide, and not that it asks the right question"
+}

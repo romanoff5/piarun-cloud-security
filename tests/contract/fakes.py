@@ -4,6 +4,7 @@ import json
 
 from piarun.model import (
     GLOBAL, CheckedItem, Evidence, Finding, Gap, GapStatus, Level, Marker, Outcome, Place, Resource, ResourceRef, RuleText)
+from piarun.rules import SERVICE
 from tests.contract.model_samples import place
 
 
@@ -99,9 +100,12 @@ class FakeEngine:
 
     def finding(self, account, inventory, rule):
         whole = Place(account.provider, account.account, rule.service, GLOBAL, account.partition)
-        subjects = inventory.of_kind(rule.service, rule.kinds) if rule.kinds else (whole,)
-        items = [item for subject in subjects for item in self.decided(rule, subject, inventory)]
-        return Finding(rule.service, rule.id, rule.level, rule.text, tuple(items), gaps=inventory.gaps_of(rule.service))
+        subjects = (whole,) if not rule.kinds or SERVICE in rule.kinds else ()
+        subjects += inventory.of_kind(rule.service, rule.kinds)
+        parts = [part for subject in subjects for part in self.decided(rule, subject, inventory)]
+        items = tuple(part for part in parts if isinstance(part, CheckedItem))
+        gaps = {*inventory.gaps_of(rule.service), *(part for part in parts if isinstance(part, Gap))}
+        return Finding(rule.service, rule.id, rule.level, rule.text, items, gaps=tuple(gaps))
 
     def decided(self, rule, subject, inventory):
         try:

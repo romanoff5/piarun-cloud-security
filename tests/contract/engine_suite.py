@@ -1,6 +1,7 @@
 """Reusable checks of piarun.engine.Engine, with rules of their own."""
-from piarun.model import CheckedItem, Evidence, Inventory, Level, Outcome, Results, RuleText, Run, Unlisted
-from tests.contract.model_samples import ACCOUNT, SOURCE, bucket, gap
+from piarun.model import CheckedItem, Evidence, FindingStatus, Inventory, Level, Outcome, Results, RuleText, Run, Unlisted
+from piarun.rules import SERVICE
+from tests.contract.model_samples import ACCOUNT, SOURCE, bucket, gap, place
 from tests.contract.suite import problems_of
 
 
@@ -28,6 +29,17 @@ class AccountRule(SampleRule):
 
     def decide(self, subject, inventory):
         yield CheckedItem(subject, Outcome.INSECURE, Evidence({'buckets': len(inventory.resources)}, SOURCE))
+
+
+class EverywhereRule(SampleRule):
+    """Asks about buckets and about the service beside them, and says that something in the service was not collected."""
+
+    kinds = ('buckets', SERVICE)
+
+    def decide(self, subject, inventory):
+        if subject == place():
+            yield gap(reason='NotCollected')
+        yield CheckedItem(getattr(subject, 'ref', subject), Outcome.SECURE, Evidence({'seen': True}, SOURCE))
 
 
 RULES = (SampleRule('b'), SampleRule('a', level=Level.REVIEW), SampleRule('c', 'ec2'), AccountRule('d'))
@@ -65,6 +77,14 @@ class EngineChecks:
         Results(ACCOUNT, Run('', '', ''), ('s3', 'ec2'), inventory, findings)  # Refuses a finding that claims too much.
         return all(found.gaps == inventory.gaps_of(found.service) for found in findings)
 
+    def service_beside_resources(self):
+        found, = self.findings(rules=(EverywhereRule('e'),))
+        return found.numbers.secure == 4 and [item.resource for item in found.items].count(place()) == 1
+
+    def gaps_of_a_rule(self):
+        found, = self.findings(rules=(EverywhereRule('e'),))
+        return found.gaps == (gap(reason='NotCollected'),) and found.status is FindingStatus.INCOMPLETE
+
     def silent_about_messages(self):
         return SENSITIVE not in repr(self.findings())
 
@@ -79,6 +99,8 @@ def engine_problems(engine):
         'the same input gives the same output': checks.repeatable,
         'an error in a rule is an unknown item, and the others stay': checks.outcomes,
         'a rule without kinds decides once about the account': checks.about_the_account,
+        'a rule can ask about the service beside its resources': checks.service_beside_resources,
+        'a gap that a rule names makes its finding incomplete': checks.gaps_of_a_rule,
         'findings name the gaps of their service': checks.names_gaps,
         'no message of an error in the evidence': checks.silent_about_messages,
         'every item is listed and has evidence': checks.lists_everything,

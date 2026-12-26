@@ -63,7 +63,8 @@ class StopsAtError(FakeEngine):
 
 class DropsErrors(FakeEngine):
     def decided(self, rule, subject, inventory):
-        return [item for item in super().decided(rule, subject, inventory) if item.outcome is not Outcome.UNKNOWN]
+        decided = super().decided(rule, subject, inventory)
+        return [item for item in decided if getattr(item, 'outcome', '') is not Outcome.UNKNOWN]
 
 
 class QuotesErrors(FakeEngine):
@@ -78,6 +79,25 @@ class HidesGaps(FakeEngine):
     def finding(self, account, inventory, rule):
         found = super().finding(account, inventory, rule)
         return Finding(found.service, found.rule_id, found.level, found.text, found.items)
+
+
+class ForgetsService(FakeEngine):
+    def finding(self, account, inventory, rule):
+        kinds = tuple(kind for kind in rule.kinds if kind)
+        return super().finding(account, inventory, Without(rule, kinds) if kinds else rule)
+
+
+class Without:
+    """A rule that names fewer kinds."""
+
+    def __init__(self, rule, kinds):
+        self.id, self.service, self.level, self.text, self.kinds = rule.id, rule.service, rule.level, rule.text, kinds
+        self.decide = rule.decide
+
+
+class ForgetsGapsOfRules(FakeEngine):
+    def decided(self, rule, subject, inventory):
+        return [part for part in super().decided(rule, subject, inventory) if isinstance(part, CheckedItem)]
 
 
 class MissingIsSecure(VersioningRule):
