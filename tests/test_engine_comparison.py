@@ -40,7 +40,8 @@ compared = functools.cache(compare_provider)
 
 @pytest.mark.parametrize('provider', PROVIDERS)
 def test_only_listed_differences(provider):
-    assert problems(provider, compared(provider).differences) == []
+    found = problems(provider, compared(provider).differences)
+    assert not found, '\n'.join(found)  # pytest would cut a list off.
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)
