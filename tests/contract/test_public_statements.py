@@ -60,6 +60,7 @@ def test_a_condition_that_cannot_be_read_is_unknown(condition):
 @pytest.mark.parametrize('principal, expected', [
     ('*', Truth.MET), ({'AWS': '*'}, Truth.MET), ({'AWS': [ACCOUNT, '*']}, Truth.MET), (['*'], Truth.MET),
     ({'AWS': ACCOUNT}, Truth.NOT_MET), ({'Service': 'sns.amazonaws.com'}, Truth.NOT_MET), (ACCOUNT, Truth.NOT_MET),
-    ({'AWS': 'arn:aws:iam::*:root'}, Truth.NOT_MET), (None, Truth.UNKNOWN)])
+    ({'AWS': 'arn:aws:iam::*:root'}, Truth.NOT_MET), (None, Truth.UNKNOWN), ({'AWS': None}, Truth.UNKNOWN), ({}, Truth.NOT_MET),
+    (7, Truth.UNKNOWN), ({'AWS': {'x': 1}}, Truth.UNKNOWN)])
 def test_who_is_everyone(principal, expected):
     assert truth(Principal=principal) is expected

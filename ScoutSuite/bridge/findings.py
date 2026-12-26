@@ -4,6 +4,7 @@ Until tickets 96 to 98, evidence, confidence and cards come from the scanner. A 
 evidence says so.
 """
 import collections
+import re
 from types import SimpleNamespace
 
 from piarun.contracts import to_schema_1
@@ -20,6 +21,7 @@ from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
 OF_THE_ENGINE = ('description', 'level', 'items', 'checked_items', 'flagged_items')
 OF_THE_RULE = ('rationale', 'remediation', 'compliance', 'references')
 IF_ANY = ('id_suffix', 'class_suffix', 'display_path')
+REGION = re.compile(r'[A-Za-z0-9-]{1,64}')  # RunContext refuses other names. Then the gap concerns every Region.
 
 
 def _rules_by_id(ruleset):
@@ -93,7 +95,7 @@ class FindingWriter:
             fields['undetermined_items'] = sorted(map(path_of, unknown))
         for item in unknown:
             place = item.resource if isinstance(item.resource, Place) else item.resource.place
-            region = None if place.region == GLOBAL else place.region
+            region = place.region if place.region != GLOBAL and REGION.fullmatch(place.region or '') else None
             self.context.record_collection_issue('partial', finding.service, 'RuleEvidenceUnknown', region=region)
         for gap in set(finding.gaps) - set(self.inventory.gaps):
             self.context.record_collection_issue(gap.status.value, finding.service, gap.reason)

@@ -10,7 +10,7 @@ from ScoutSuite.bridge.gaps import issues_before_rules
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.provider import AWSProvider
 from tests.contract import adapter_current as scanner
-from tests.contract.accounts import messaging
+from tests.contract.accounts import databases, messaging
 from tests.contract.aws_account import SyntheticAccount
 from tests.engine_choice import chosen
 from tests.fixtures import ROOT
@@ -58,6 +58,21 @@ def test_a_rule_that_the_scanner_could_not_read_has_an_incomplete_finding(tmp_pa
     assert run.exit_code == 200 and ('failed', 'sns', 'RuleEvaluation') in recorded(run.results())
     findings = run.results()['services']['sns']['findings']
     assert findings and {finding['assessment_status'] for finding in findings.values()} == {'incomplete'}
+
+
+def test_a_region_with_a_strange_name_does_not_end_the_evaluation(tmp_path):
+    """A saved report can have any name there. The item is unknown, and the gap concerns the whole service."""
+    saved = scanner.scan_aws(SyntheticAccount(databases.bad()), databases.SERVICES, tmp_path)
+    results = saved.results()
+    regions = results['services']['rds']['regions']
+    regions['eu west, 1'] = regions.pop('eu-west-1')
+    for vpc in regions['eu west, 1']['vpcs'].values():
+        for instance in vpc['instances'].values():
+            instance.pop('StorageEncrypted', None)
+    saved.results_file().write_text('scoutsuite_results =\n' + json.dumps(results), encoding='utf-8')
+    with chosen('piarun'):
+        run = scanner.replay(tmp_path)
+    assert run.exit_code == 200 and ('partial', 'rds', 'RuleEvidenceUnknown') in recorded(run.results())
 
 
 def _recorded_as(scope):

@@ -56,6 +56,8 @@ def _limits(operator: str, tests: Any) -> bool:
 def _is_everyone(principal: Any) -> bool:
     if isinstance(principal, Mapping):
         principal = principal.get('AWS', ())
+    if not isinstance(principal, (str, tuple, list)):
+        raise Undecided('a principal that is neither a text nor a list')
     return EVERYONE in texts_of(principal)
 
 
