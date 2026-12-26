@@ -38,14 +38,15 @@ PY314_COMPAT_BLOBS = {
         'facade/storageaccounts.py': '51edc0fa8fef46d036717334a33ca1337d658829',
     },
     'gcp': {
-        'facade/base.py': '13a85b97f27b9e61c8c8743574b0f8f8e6c30ed5',
         'facade/gce.py': '1dc0c02a9d41b2c2f768a815803ac8bedbcd6513',
     },
 }
-# PCI-02A (approved by the owner on 2026-12-25): one collector keeps no values. Exactly these files, exactly this content.
+# PCI-02A (approved by the owner): one collector keeps no values (2026-12-25), and a failed list of projects is a gap
+# (2026-12-26, ticket 103; the file also has a change for Python 3.14). Exactly these files, exactly this content.
 PCI02A_BLOBS = {
     'azure': {},
     'gcp': {
+        'facade/base.py': '30e8d35b4d6e3e07db3784113fc0390a20383cbe',
         'resources/functions/functions_v1.py': '2a8ad950d62aadafd529594700687f75b8806e10',
         'resources/functions/functions_v2.py': '59ba3192eaf74b38062587512312b9f1c9b8878a',
         'resources/functions/utils.py': 'd30dd4a936edc792b9cb824ef50ff2a9926358d1',

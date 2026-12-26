@@ -21,6 +21,8 @@ X-34 in the [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md): if the p
 
 `tests/gap_samples.py`, G-25: a scan in which Google cannot list the projects. It failed with the former code.
 
+`tests/test_m07_deferred_provider_preservation.py` guards the frozen providers. It allows exactly the new content of this one file.
+
 ## Rollback
 
 Revert the commit.
