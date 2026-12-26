@@ -6,10 +6,11 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## The CI runs the tests in four processes (2026-12-26)
 
-- **Before:** one pytest process used one of four processors; a full run took 10.7 minutes. **After:** four processes, and the longest gates start first. No test, gate or guard was removed, and there is no new dependency.
+- **Before:** one pytest process used one of four processors; full runs took 7 to 10.7 minutes. **After:** four processes, and the longest gates start first: 5.6 and 6.1 minutes, with 63 more tests. No test, gate or guard was removed, and there is no new dependency.
   The gate proves that every collected test ran exactly once ([how](tests/README.md)). All providers are affected alike; no permissions change.
 - Repaired in the gate of ticket 95: it failed on Linux, because rule files with capital letters in their names have another order there. The list of differences is unchanged.
-- The time budgets of the reports share the runner with the tests. They held with a margin of at least three times.
+- The time budgets of the reports share the runner with the tests. They held; the smallest margin was 2.7 times (the new engine with 6,000 resources: 6.6 of 18 seconds).
+- Checks: [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51916678898) for `e4186874c` (6,466 tests on Linux and Windows). It is also the first full run of ticket 95.
 - Rollback: revert the commits. Without `--shard`, pytest runs as before.
 
 ## PCI-04: both engines are compared (2026-12-26)
