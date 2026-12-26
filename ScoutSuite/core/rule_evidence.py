@@ -57,37 +57,7 @@ from ScoutSuite.core.evidence.elbv2 import (
 # glue
 from ScoutSuite.core.evidence.glue import classify_p2_glue_catalog, classify_p2_glue_password
 # guardduty
-from ScoutSuite.core.evidence import guardduty
-
-def classify_guardduty_region(region):
-    """No detector in a fully enumerated Region; denials stay UNKNOWN."""
-    if not isinstance(region, dict) or region.get('detector_census_status') != 'complete':
-        return 'unknown'
-    status = region.get('guardduty_status')
-    if status == 'not_enabled':
-        return 'insecure'
-    if status in ('enabled', 'detector_disabled'):
-        return 'secure'  # Detector exists; its state has a separate rule.
-    return 'unknown'
-
-
-def classify_guardduty_detector(detector):
-    """Disabled is a confirmed finding; unknown and missing status never pass."""
-    if not isinstance(detector, dict):
-        return 'unknown'
-    state = detector.get('status')
-    if state == 'ENABLED':
-        return 'secure'
-    if state == 'DISABLED':
-        return 'insecure'
-    return 'unknown'
-
-
-guardduty.POLICIES.update({
-    'guardduty-region-enablement-v1': classify_guardduty_region,
-    'guardduty-detector-state-v1': classify_guardduty_detector,
-})
-
+from ScoutSuite.core.evidence.guardduty import classify_guardduty_region, classify_guardduty_detector
 # iam
 from ScoutSuite.core.evidence import iam
 from ScoutSuite.core.evidence.states import _p4a_state, _p5d_state
