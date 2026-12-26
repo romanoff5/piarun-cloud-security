@@ -1,7 +1,7 @@
 {
   "component": "Mapping between the model and results schema 1",
   "ticket": ".scratch/pci-01r/issues/82-mapping-to-schema-1.md",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "kind": "component",
   "files": ["piarun/contracts/*"],
   "sources": [
@@ -16,11 +16,12 @@
     "The document is computed from the model, and only the difference to the file is carried. A contradiction is therefore visible and can be tested",
     "The words of a file are written back only while the model computes the same as when it was read",
     "What the file claims never makes the model more optimistic: a gap of the service or an undetermined item prevents a pass",
+    "Everything of a service beside findings and filters is a resource or a setting, so nothing of the inventory is only carried (ticket 90)",
     "Carried fields are refused for another inventory, because counts and graphs in them would be wrong",
     "A file above a limit is refused as a whole and never cut"
   ],
   "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
-  "exposure": {"level": "observed-output", "detail": "The same session as pci03-model.json"},
+  "exposure": {"level": "observed-output", "detail": "The same sessions as pci03-model.json"},
   "reviewer": "pending",
   "limits": "The format itself is that of today's product. The description that was used was written by a session that had read inherited code"
 }

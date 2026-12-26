@@ -28,6 +28,10 @@ _Avoid_: Module, product
 One object in the account that the scan collected, with its identifiers and observed configuration.
 _Avoid_: Asset, entity
 
+**Setting**:
+A value that belongs to an account or Region itself and to no resource, such as a password policy.
+_Avoid_: Property (that is a value of a resource), option, parameter
+
 **Place**:
 Where a resource or a collection gap is: provider, partition, account, service, and a Region or "global".
 _Avoid_: Location, scope
@@ -42,7 +46,7 @@ is not a gap.
 _Avoid_: Error, missing data, empty result
 
 **Inventory**:
-The resources and collection gaps that one collection brought. An empty inventory without gaps means that there is nothing; with gaps it
+The resources, settings and collection gaps that one collection brought. An empty inventory without gaps means that there is nothing; with gaps it
 means that nobody knows.
 _Avoid_: Assets, data
 

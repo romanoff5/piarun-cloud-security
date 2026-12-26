@@ -5,6 +5,7 @@ import dataclasses
 
 
 GLOBAL = 'global'
+REGIONS = 'regions'  # The name in a path before the name of a Region.
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -30,6 +31,15 @@ class Place:
         """Whether something that concerns this place also concerns the service."""
         return self.service in (None, service)
 
+    def hides(self, other: Place) -> bool:
+        """Whether a gap here can be the reason that something is missing at the other place."""
+        return self.service in (None, other.service) and self.region in (None, other.region)
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        """The path to this place in an account: the service, and its Region if it has one."""
+        return (self.service or '', *(() if self.region in (None, GLOBAL) else (REGIONS, self.region)))
+
     def sort_key(self) -> tuple[str, ...]:
         return self.provider, self.partition or '', self.account, self.service or '', self.region or ''
 
@@ -47,6 +57,11 @@ class ResourceRef:
         object.__setattr__(self, 'within', tuple(self.within))
         if not self.place.service or not self.place.region:
             raise ValueError('A resource needs a service, and a Region or GLOBAL')
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        """The path from the service to the resource."""
+        return (*self.place.names, *self.within, self.kind, self.id)
 
     def sort_key(self) -> tuple[object, ...]:
         return self.place.sort_key(), self.within, self.kind, self.id

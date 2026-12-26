@@ -8,10 +8,10 @@ from piarun.contracts import checks
 from piarun.contracts.carry import corrections, difference, restore, without
 from piarun.contracts.checks import SchemaError, optional, required, texts, typed
 from piarun.contracts.findings import read_finding, write_finding
-from piarun.contracts.inventory_tree import read_resources, write_resources
+from piarun.contracts.inventory_tree import read_inventory, write_inventory
 from piarun.contracts.json_text import Limits, check_depth
-from piarun.contracts.paths import REGIONS, Locator
-from piarun.model import Finding, Gap, GapStatus, Inventory, Place, Results, Run
+from piarun.contracts.paths import Locator
+from piarun.model import REGIONS, Finding, Gap, GapStatus, Inventory, Place, Results, Run
 
 
 SUCCESS, PARTIAL = 'success', 'partial'
@@ -93,11 +93,11 @@ def from_schema_1(payload: Any, limits: Limits = Limits()) -> Saved:
     _check(payload, limits)
     partition = optional(payload, 'partition', str, 'results')
     account = Place(payload['provider_code'], payload['account_id'], partition=partition)
-    resources = tuple(read_resources(account, payload['services']))
-    locator = Locator(account, (resource.ref for resource in resources))
+    collected = Inventory.of(read_inventory(account, payload['services']))
+    locator = Locator(account, (resource.ref for resource in collected.resources))
     gaps = [_gap(locator, issue, f'collection_status.issues[{number}]')
             for number, issue in enumerate(payload['collection_status']['issues'])]
-    inventory, last_run = Inventory(resources, tuple(gaps)), payload['last_run']
+    inventory, last_run = dataclasses.replace(collected, gaps=tuple(gaps)), payload['last_run']
     results = Results(account, Run(last_run['time'], last_run['version'], last_run['ruleset_name']),
                       tuple(texts(payload, 'service_list', 'results')), inventory,
                       tuple(_findings(payload, locator, inventory)))
@@ -117,7 +117,7 @@ def _known(results: Results) -> dict[str, Any]:
     """Everything that the model itself says."""
     account, run, complete = results.account, results.run, results.is_complete
     services: dict[str, Any] = {}
-    write_resources(results.inventory.resources, services)
+    write_inventory(results.inventory, services)
     for finding in results.findings:
         services.setdefault(finding.service, {}).setdefault('findings', {})[finding.rule_id] = write_finding(finding)
     status = {'status': SUCCESS if complete else PARTIAL, 'complete': complete,
@@ -152,6 +152,10 @@ def _fill(payload: dict[str, Any]) -> None:
         payload['collection_status'].setdefault(name, value)
 
 
+def _nodes(value: Any) -> list[tuple[str, dict[str, Any]]]:
+    return [(name, node) for name, node in value.items() if isinstance(node, dict)] if isinstance(value, dict) else []
+
+
 def to_schema_1(results: Results, carried: Carried | None = None) -> dict[str, Any]:
     """Results as an object of schema 1. carried: the other fields of the report that the results were read from."""
     payload = _known(results)
@@ -161,7 +165,7 @@ def to_schema_1(results: Results, carried: Carried | None = None) -> dict[str, A
         for tree in payload['services'].values():
             tree.setdefault('findings', {})
             tree.setdefault('filters', {})
-            for region, node in tree.get(REGIONS, {}).items():
+            for region, node in _nodes(tree.get(REGIONS)):
                 node.update({name: region for name in ('id', 'name', 'region') if name not in node})
     else:
         payload = restore(payload, carried.patch_for(results))

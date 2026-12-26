@@ -1,4 +1,5 @@
 """Every synthetic account goes through the model and back without a difference, in both formats."""
+import dataclasses
 import functools
 import importlib
 import json
@@ -86,6 +87,16 @@ def test_the_model_explains_the_report(report, name):
     """Carried fields would hide a mistake of the mapping, so every contradiction has to be a known one."""
     unexpected = [found for found in from_schema_1(report(name)).carried.corrections() if not is_expected(*found)]
     assert unexpected == []
+
+
+@pytest.mark.parametrize('name', REPORTS)
+def test_nothing_of_the_inventory_is_only_carried(report, name):
+    """Everything that a service has beside findings and filters is a resource or a setting of the model."""
+    services = report(name)['services']
+    alone = to_schema_1(dataclasses.replace(from_schema_1(report(name)).results, findings=()))['services']
+    for service, tree in services.items():
+        fields = {field: value for field, value in (tree or {}).items() if field not in ('findings', 'filters')}
+        assert strict(fields) == strict({field: alone[service][field] for field in fields}), service
 
 
 @pytest.mark.parametrize('name', REPORTS)

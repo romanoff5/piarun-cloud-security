@@ -1,13 +1,14 @@
 {
   "component": "Typed internal model",
   "ticket": ".scratch/pci-01r/issues/80-typed-model.md",
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "kind": "component",
   "files": ["piarun/__init__.py", "piarun/model/*"],
   "sources": [
     {"type": "requirement", "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md", "used_for": "Outcomes, and the status that follows from them"},
     {"type": "requirement", "reference": "docs/adr/0002-internal-model-and-external-formats.md", "used_for": "Immutable objects, standard library only"},
     {"type": "requirement", "reference": ".scratch/pci-01r/issues/80-typed-model.md", "used_for": "Objects, their parts and tests"},
+    {"type": "requirement", "reference": ".scratch/pci-01r/issues/90-service-settings-in-the-model.md", "used_for": "Settings, and the inventory as objects in objects"},
     {"type": "requirement", "reference": "GLOSSARY.md", "used_for": "Names and meaning of every object"},
     {"type": "observed-output", "reference": "Results of synthetic scans of three providers", "used_for": "Resources inside of others, settings of a Region, items that are only counted"}
   ],
@@ -16,7 +17,9 @@
     "A finding without a flagged item cannot be created in results whose service has a gap, unless it is incomplete",
     "Items without a record of their own exist only as Unlisted, for saved reports; insecure and unknown items are always listed",
     "A Region or account can be the subject of an item, because some settings belong to no resource",
-    "A secret value is refused when an object is created; the marker of a collector forgets the value at once"
+    "A secret value is refused when an object is created; the marker of a collector forgets the value at once",
+    "A setting has a path, because it can be inside of a group whose other members are resources",
+    "The view for paths points into the inventory and is made when somebody asks, so that nothing is copied for a rule"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -25,7 +28,7 @@
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "A new session that opened no inherited file and no inherited test. It saw names of inherited modules in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files, and by accident a traceback with one import line each of the Google Cloud facade files base.py and kms.py. None of it was used"
+    "detail": "A new session that opened no inherited file and no inherited test. It saw names of inherited modules in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files, and by accident a traceback with one import line each of the Google Cloud facade files base.py and kms.py. None of it was used. Ticket 90 was done by another new session (Claude Opus 5.6, 2026-12-26) that opened no inherited code or test. It saw the public names in tests/contract/adapter_current.py and log lines of synthetic scans that name inherited files"
   },
   "reviewer": "pending",
   "limits": "The specification and the contract tests were written by sessions that had read inherited code"

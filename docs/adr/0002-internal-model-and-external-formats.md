@@ -7,5 +7,9 @@
 
 Using schema 1 inside would be less work now. But it is a tree of dictionaries in which a missing field and a safe value look alike, which caused D-02, D-13 and a part of D-19.
 
+**Added on 2026-12-26 (ticket 90).** What belongs to an account or Region and to no resource, such as a password policy, is a `Setting` with a place, a path and a value. Rules follow paths, so an
+inventory can also be read as objects in objects (`Inventory.tree`), from the services down, with the same names as in the path of an item. This view points into the inventory and is computed from it; it is no second store of data. An absent value is
+told apart from a refused request by the gaps that could hide it (`Inventory.look_up`).
+
 **Consequences.** The mapping keeps fields that the model does not know, so nothing is lost on the way. The model uses the standard library only; a validation library would be a new
 dependency without a need today. A new external schema needs its own record, converters in both directions and the owner's approval.

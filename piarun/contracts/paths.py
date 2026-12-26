@@ -4,23 +4,11 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from piarun.contracts.checks import SchemaError
-from piarun.model import GLOBAL, CheckedItem, Place, ResourceRef
-
-
-REGIONS = 'regions'
-
-
-def place_path(place: Place) -> tuple[str, ...]:
-    regional = () if place.region in (None, GLOBAL) else (REGIONS, place.region)
-    return (place.service or '', *regional)
-
-
-def resource_path(ref: ResourceRef) -> tuple[str, ...]:
-    return (*place_path(ref.place), *ref.within, ref.kind, ref.id)
+from piarun.model import GLOBAL, REGIONS, CheckedItem, Place, ResourceRef
 
 
 def subject_path(subject: ResourceRef | Place) -> str:
-    return '.'.join(place_path(subject) if isinstance(subject, Place) else resource_path(subject))
+    return '.'.join(subject.names)
 
 
 def item_path(item: CheckedItem) -> str:

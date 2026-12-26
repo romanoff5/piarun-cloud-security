@@ -1,0 +1,40 @@
+{
+  "component": "Tests of settings of a service",
+  "ticket": ".scratch/pci-01r/issues/90-service-settings-in-the-model.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_settings.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/90-service-settings-in-the-model.md",
+      "used_for": "What has to be told apart, and that every path can be reached"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/RULE-FORMAT.md",
+      "used_for": "How a path is written"
+    },
+    {
+      "type": "observed-output",
+      "reference": "769 rule files (data)",
+      "used_for": "The paths that have to be reachable"
+    }
+  ],
+  "decisions": [
+    "Every path of a rule file is tried with a small report, because a synthetic scan has only some of them"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py and log lines of synthetic scans that name inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Whether a real collector fills these paths is a question of the bridge (ticket 94)"
+}

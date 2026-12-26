@@ -6,7 +6,7 @@ import dataclasses
 import enum
 from typing import Any, NamedTuple
 
-from piarun.model.inventory import Gap
+from piarun.model.collected import Gap
 from piarun.model.place import Place, ResourceRef
 from piarun.model.values import freeze
 

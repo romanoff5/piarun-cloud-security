@@ -5,7 +5,7 @@ from collections.abc import AsyncGenerator, Mapping
 import dataclasses
 from typing import Protocol
 
-from piarun.model import GLOBAL, Gap, Resource
+from piarun.model import GLOBAL, Gap, Resource, Setting
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -25,7 +25,7 @@ class Provider(Protocol):
     def permissions(self) -> Mapping[str, frozenset[str]]:
         """Every service that it knows, with the read permissions that collecting it needs."""
 
-    def collect(self, selection: Selection, parallel: int) -> AsyncGenerator[Resource | Gap, None]:
+    def collect(self, selection: Selection, parallel: int) -> AsyncGenerator[Resource | Setting | Gap, None]:
         """A stream of what was found and what could not be read, in any order.
 
         - It sends requests for selected services and Regions only, and at most `parallel` at the same time.
