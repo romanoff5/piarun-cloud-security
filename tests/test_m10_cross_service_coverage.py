@@ -8,7 +8,7 @@ from unittest.mock import Mock
 from ScoutSuite.core.rule_evidence import (
     CLASSIFIERS, classify_m10q_ec2_inspector, classify_m10q_ecr_image_scanning,
     classify_m10q_s3_backup)
-from ScoutSuite.providers.aws.resources.coverage_reconciliation import (
+from piarun.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage, _enhanced_rules_match)
 
 ROOT = Path(__file__).resolve().parents[1]

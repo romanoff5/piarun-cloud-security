@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from ScoutSuite.providers.aws.resources.coverage_reconciliation_deep import enrich_backup_workload_coverage
+from piarun.providers.aws.resources.coverage_reconciliation_deep import enrich_backup_workload_coverage
 from tests.rule_runs import evidence_of, flagged
 
 REGION='eu-central-1'

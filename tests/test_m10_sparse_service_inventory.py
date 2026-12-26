@@ -92,7 +92,7 @@ def test_backup_verified_empty_current_census_defers_restricted_history_not_abse
 
 def test_backup_verified_empty_census_keeps_s3_backup_evidence_gap_finding():
     from ScoutSuite.core.rule_evidence import classify_m10q_s3_backup
-    from ScoutSuite.providers.aws.resources.coverage_reconciliation import (
+    from piarun.providers.aws.resources.coverage_reconciliation import (
         reconcile_m10q_coverage)
 
     async def scenario():

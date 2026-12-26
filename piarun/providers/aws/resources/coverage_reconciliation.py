@@ -7,7 +7,7 @@ other than additive, versioned annotations on the observed resources.
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
 _VERSION = 1
 _EC2 = 'AWS_EC2_INSTANCE'
@@ -429,8 +429,7 @@ def reconcile_m10q_coverage(services, selected_services, account_id=None):
         source = _source(services, name, selected)
         if source is not None:
             source['m10q_reconciliation'] = summary
-    from ScoutSuite.providers.aws.resources.coverage_reconciliation_deep import (
-        reconcile_m10q_deep)
+    from piarun.providers.aws.resources.coverage_reconciliation_deep import reconcile_m10q_deep
     summary['deep'] = reconcile_m10q_deep(services, selected, account_id)
     summary['version'] = 2
     return summary

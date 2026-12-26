@@ -11,9 +11,9 @@ from ScoutSuite.core.rule_evidence import (
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from piarun.providers.aws.facade import s3_advanced as advanced_module
-from ScoutSuite.providers.aws.resources.coverage_reconciliation import (
+from piarun.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage)
-from ScoutSuite.providers.aws.resources.coverage_reconciliation_deep import (
+from piarun.providers.aws.resources.coverage_reconciliation_deep import (
     _selection_for, _bucket_from_scope, _bucket_from_reference)
 
 ROOT = Path(__file__).resolve().parents[1]

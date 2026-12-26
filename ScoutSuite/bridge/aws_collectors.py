@@ -40,6 +40,7 @@ from piarun.providers.aws.resources.cloudtrail.root_write_events import RootWrit
 from piarun.providers.aws.resources.cloudwatch.log_groups import LogGroups
 from piarun.providers.aws.resources.cloudwatch.security_alerting import assess_security_metric_alerting
 from piarun.providers.aws.resources.cognito.base import CognitoPublic
+from piarun.providers.aws.resources.coverage_reconciliation import reconcile_m10q_coverage
 from piarun.providers.aws.resources.docdb.base import DocDBPublic
 from piarun.providers.aws.resources.ec2.direct_https import (
     _public_ipv6, classify_direct_public_https, https_sources, world_ranges)
@@ -98,5 +99,5 @@ __all__ = [
     'classify_rds_instance_controls', 'collect_token_pages', 'combine_public_access_blocks', 'correlate_p3b',
     'correlate_rds_monitoring', 'disabled_catalog', 'disabled_result', 'every_page', 'exit_code',
     'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory', 'load_policy', 'read_pages',
-    'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'refresh_cdn_catalog', 'review_trust',
-    'run_preflight', 'status_of', 'whole_internet', 'world_ranges']
+    'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'reconcile_m10q_coverage',
+    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'whole_internet', 'world_ranges']

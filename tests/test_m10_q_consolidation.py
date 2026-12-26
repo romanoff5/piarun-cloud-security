@@ -9,7 +9,7 @@ import json
 import textwrap
 from pathlib import Path
 
-from ScoutSuite.providers.aws.resources.coverage_reconciliation import (
+from piarun.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage,
 )
 from ScoutSuite.providers.aws.services import AWSServicesConfig

@@ -556,80 +556,6 @@
     "function_lines": 78
    }
   },
-  "ScoutSuite/providers/aws/resources/coverage_reconciliation.py": {
-   "": {
-    "file_lines": 436
-   },
-   "_ec2": {
-    "cognitive": 34
-   },
-   "_ecr": {
-    "cognitive": 68,
-    "cyclomatic": 12,
-    "function_lines": 57,
-    "nesting": 6
-   },
-   "_enhanced_rules_match": {
-    "cognitive": 20
-   },
-   "_inspector_evidence": {
-    "cognitive": 23,
-    "cyclomatic": 14,
-    "function_lines": 58
-   },
-   "_s3": {
-    "cognitive": 48,
-    "cyclomatic": 12,
-    "function_lines": 87
-   },
-   "_target_inventory": {
-    "cognitive": 32,
-    "nesting": 5
-   },
-   "_waf": {
-    "cognitive": 45,
-    "cyclomatic": 12,
-    "function_lines": 52
-   }
-  },
-  "ScoutSuite/providers/aws/resources/coverage_reconciliation_deep.py": {
-   "": {
-    "file_lines": 529
-   },
-   "_link_reference": {
-    "cognitive": 25,
-    "parameters": 8
-   },
-   "_selection_for": {
-    "cognitive": 20
-   },
-   "enrich_backup_relationships": {
-    "cognitive": 62,
-    "cyclomatic": 25,
-    "function_lines": 81
-   },
-   "enrich_backup_workload_coverage": {
-    "cognitive": 78,
-    "cyclomatic": 21,
-    "function_lines": 85
-   },
-   "enrich_backup_workload_coverage.inspect": {
-    "cognitive": 25,
-    "cyclomatic": 11
-   },
-   "enrich_inspector_and_waf": {
-    "cognitive": 129,
-    "cyclomatic": 27,
-    "function_lines": 87,
-    "nesting": 6
-   },
-   "reconcile_s3_advanced": {
-    "cognitive": 114,
-    "cyclomatic": 33,
-    "function_lines": 151,
-    "nesting": 5
-   }
-  },
   "ScoutSuite/providers/aws/resources/ec2/instances.py": {
    "EC2Instances._user_data_evidence": {
     "cognitive": 23
@@ -1491,6 +1417,80 @@
   "piarun/providers/aws/resources/cognito/user_pools.py": {
    "UserPools._parse_user_pool": {
     "cognitive": 34
+   }
+  },
+  "piarun/providers/aws/resources/coverage_reconciliation.py": {
+   "": {
+    "file_lines": 435
+   },
+   "_ec2": {
+    "cognitive": 34
+   },
+   "_ecr": {
+    "cognitive": 68,
+    "cyclomatic": 12,
+    "function_lines": 57,
+    "nesting": 6
+   },
+   "_enhanced_rules_match": {
+    "cognitive": 20
+   },
+   "_inspector_evidence": {
+    "cognitive": 23,
+    "cyclomatic": 14,
+    "function_lines": 58
+   },
+   "_s3": {
+    "cognitive": 48,
+    "cyclomatic": 12,
+    "function_lines": 87
+   },
+   "_target_inventory": {
+    "cognitive": 32,
+    "nesting": 5
+   },
+   "_waf": {
+    "cognitive": 45,
+    "cyclomatic": 12,
+    "function_lines": 52
+   }
+  },
+  "piarun/providers/aws/resources/coverage_reconciliation_deep.py": {
+   "": {
+    "file_lines": 527
+   },
+   "_link_reference": {
+    "cognitive": 25,
+    "parameters": 8
+   },
+   "_selection_for": {
+    "cognitive": 20
+   },
+   "enrich_backup_relationships": {
+    "cognitive": 62,
+    "cyclomatic": 25,
+    "function_lines": 81
+   },
+   "enrich_backup_workload_coverage": {
+    "cognitive": 78,
+    "cyclomatic": 21,
+    "function_lines": 85
+   },
+   "enrich_backup_workload_coverage.inspect": {
+    "cognitive": 25,
+    "cyclomatic": 11
+   },
+   "enrich_inspector_and_waf": {
+    "cognitive": 129,
+    "cyclomatic": 27,
+    "function_lines": 87,
+    "nesting": 6
+   },
+   "reconcile_s3_advanced": {
+    "cognitive": 114,
+    "cyclomatic": 33,
+    "function_lines": 151,
+    "nesting": 5
    }
   },
   "piarun/providers/aws/resources/ec2/direct_https.py": {

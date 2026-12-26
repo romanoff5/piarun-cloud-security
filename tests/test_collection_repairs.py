@@ -4,7 +4,7 @@ import json
 import pytest
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.resources.coverage_reconciliation import reconcile_m10q_coverage
+from piarun.providers.aws.resources.coverage_reconciliation import reconcile_m10q_coverage
 from tests.collection import record
 from tests.collection.account import GeneratedAccount
 from tests.contract.aws_errors import denied
