@@ -1,12 +1,8 @@
 """Sanitized recent root management write activity (90-day regional event history)."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
-class RootWriteEvents(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region=region
-
+class RootWriteEvents(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.cloudtrail.get_recent_root_write_events(self.region):
             eid=raw.get('event_id') if isinstance(raw,dict) else None

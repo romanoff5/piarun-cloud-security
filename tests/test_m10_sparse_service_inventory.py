@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, Mock, patch
 from piarun.providers.aws.facade.backup import BoundedResults
 from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
+from piarun.providers.aws.resources.backup.base import BackupPublic
 
 REGION = 'eu-central-1'
 

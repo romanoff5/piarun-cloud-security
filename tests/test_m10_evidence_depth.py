@@ -10,7 +10,7 @@ from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.backup import BackupPublicFacade
 from piarun.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.backup.base import _selection_decision
+from piarun.providers.aws.resources.backup.base import _selection_decision
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
 
 
@@ -169,7 +169,7 @@ def test_tagged_candidate_pagination_discovers_unprotected_resources():
 
 def test_backup_tagged_selection_gap_only_when_protected_inventory_complete():
     from piarun.providers.aws.facade.backup import BoundedResults
-    from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
+    from piarun.providers.aws.resources.backup.base import BackupPublic
 
     async def run(protected_status):
         resources = BoundedResults()

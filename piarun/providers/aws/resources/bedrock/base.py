@@ -1,9 +1,9 @@
 """M10-R Bedrock metadata-only inventory for standard AWS scans."""
 import asyncio
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
-from ScoutSuite.bridge.aws_collectors import safe_issue_code, select
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, Regions
+from piarun.providers.aws.facade.bedrock import safe_issue_code, select
 
 
 FIELDS = {

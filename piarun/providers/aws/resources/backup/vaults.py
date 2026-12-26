@@ -1,13 +1,9 @@
 """Actionable backup vault metadata; missing Vault Lock status remains unknown."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class Vaults(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Vaults(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.backup.get_vaults(self.region):
             arn = raw.get('arn') if isinstance(raw, dict) else None

@@ -1,12 +1,12 @@
 """The collectors of AWS services from piarun, for the modules of the inherited program that still use them."""
 from piarun.providers.aws import statement_limits
-from piarun.providers.aws.address_ranges import ANYWHERE, covers_everything, sources_of_everyone, whole_internet
+from piarun.providers.aws.address_ranges import sources_of_everyone, whole_internet
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.apigateway import APIGatewayFacade
 from piarun.providers.aws.facade.athena_audit import AthenaAuditFacade
 from piarun.providers.aws.facade.backup import BackupPublicFacade
-from piarun.providers.aws.facade.bedrock import BedrockFacade, safe_issue_code, select
+from piarun.providers.aws.facade.bedrock import BedrockFacade
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
 from piarun.providers.aws.facade.docdb import DocDBPublicFacade
 from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
@@ -33,15 +33,20 @@ from piarun.providers.aws.facade.wafv2 import WAFv2PublicFacade
 from piarun.providers.aws.preflight import exit_code, format_report, run_preflight
 from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
 from piarun.providers.aws.resources.athena_audit import AthenaAudit
+from piarun.providers.aws.resources.backup.base import BackupPublic
+from piarun.providers.aws.resources.bedrock.base import BedrockPublic
+from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
+from piarun.providers.aws.resources.cloudtrail.root_write_events import RootWriteEvents
+from piarun.providers.aws.resources.glue_audit import GlueAudit
 from piarun.providers.aws.statement_limits import ALL_CALLERS, denied_callers, SOME_CALLERS
 
 __all__ = [
-    'ALL_CALLERS', 'ANYWHERE', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit',
-    'AthenaAuditFacade', 'BackupPublicFacade', 'BedrockFacade', 'CognitoPublicFacade', 'DocDBPublicFacade',
-    'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublicFacade', 'EventBridgeFacade', 'GlueAuditFacade', 'GuardDutyPublicFacade',
-    'IdentityCenterFacade', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade',
-    'NetworkFirewallFacade', 'OpenSearchFacade', 'PaginationError', 'S3AdvancedFacade', 'SCAN_TYPES', 'SOME_CALLERS',
-    'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade', 'StepFunctionsFacade', 'VALID_SCAN_STATES',
-    'WAFv2PublicFacade', 'age_days', 'build_aws_coverage_matrix', 'collect_token_pages', 'covers_everything',
-    'denied_callers', 'every_page', 'exit_code', 'format_report', 'read_pages', 'run_preflight', 'safe_issue_code', 'select',
+    'ALL_CALLERS', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
+    'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CognitoPublicFacade', 'DocDBPublicFacade',
+    'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublicFacade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade',
+    'GuardDutyPublicFacade', 'IdentityCenterFacade', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'MSKFacade',
+    'MacieFacade', 'NetworkFirewallFacade', 'OpenSearchFacade', 'PaginationError', 'RootWriteEvents', 'S3AdvancedFacade',
+    'SCAN_TYPES', 'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade', 'StepFunctionsFacade',
+    'VALID_SCAN_STATES', 'WAFv2PublicFacade', 'age_days', 'annotate_cis_evidence', 'build_aws_coverage_matrix',
+    'collect_token_pages', 'denied_callers', 'every_page', 'exit_code', 'format_report', 'read_pages', 'run_preflight',
     'sources_of_everyone', 'statement_limits', 'status_of', 'whole_internet']

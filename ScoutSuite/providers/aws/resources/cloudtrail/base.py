@@ -2,7 +2,7 @@ from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_base import Regions
 
 from .trails import Trails
-from .root_write_events import RootWriteEvents
+from ScoutSuite.bridge.aws_collectors import RootWriteEvents
 
 
 class CloudTrail(Regions):

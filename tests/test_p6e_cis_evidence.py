@@ -13,7 +13,7 @@ from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
-from ScoutSuite.providers.aws.resources.cis_evidence import annotate_cis_evidence
+from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.iam.policies import Policies

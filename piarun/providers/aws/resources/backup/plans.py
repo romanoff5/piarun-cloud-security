@@ -1,13 +1,9 @@
 """Backup plan schedules and retention lifecycle evidence (read-only)."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class Plans(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Plans(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.backup.get_plans(self.region):
             arn = raw.get('arn') if isinstance(raw, dict) else None

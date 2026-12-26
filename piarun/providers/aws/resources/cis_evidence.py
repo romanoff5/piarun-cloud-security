@@ -5,7 +5,7 @@ status is "unknown" whenever the stored data cannot settle the question.
 """
 import ipaddress
 
-from ScoutSuite.bridge.aws_collectors import ANYWHERE, covers_everything
+from piarun.providers.aws.address_ranges import ANYWHERE, covers_everything
 
 REMOTE_ADMIN_PORTS = {'TCP': (22, 3389), 'UDP': (3389,)}
 CIFS_PORTS = {'TCP': (445,)}

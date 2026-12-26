@@ -1,7 +1,7 @@
 """P2 regional Glue Data Catalog encryption governance evidence."""
 import asyncio
 
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import Regions
 
 
 class GlueAudit(Regions):

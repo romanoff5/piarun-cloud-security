@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 from tests.rule_runs import evidence_of, flagged
 from piarun.providers.aws.facade.backup import BoundedResults
-from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
-from ScoutSuite.providers.aws.resources.backup.restore_assurance import (
+from piarun.providers.aws.resources.backup.base import BackupPublic
+from piarun.providers.aws.resources.backup.restore_assurance import (
     assess_restore_testing_plan)
 
 ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'

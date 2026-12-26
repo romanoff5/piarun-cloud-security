@@ -540,71 +540,6 @@
     "nesting": 5
    }
   },
-  "ScoutSuite/providers/aws/resources/backup/base.py": {
-   "": {
-    "file_lines": 372
-   },
-   "BackupPublic": {
-    "class_lines": 249
-   },
-   "BackupPublic._enrich_region": {
-    "cognitive": 116,
-    "cyclomatic": 33,
-    "function_lines": 233,
-    "nesting": 6
-   },
-   "_selection_decision": {
-    "cognitive": 63,
-    "cyclomatic": 29,
-    "function_lines": 79
-   }
-  },
-  "ScoutSuite/providers/aws/resources/backup/restore_assurance.py": {
-   "assess_restore_testing_plan": {
-    "cognitive": 31,
-    "cyclomatic": 14,
-    "function_lines": 57
-   }
-  },
-  "ScoutSuite/providers/aws/resources/backup/vaults.py": {
-   "Vaults.fetch_all": {
-    "cognitive": 16
-   }
-  },
-  "ScoutSuite/providers/aws/resources/bedrock/base.py": {
-   "BedrockPublic.fetch_all": {
-    "cognitive": 74,
-    "cyclomatic": 19,
-    "function_lines": 135,
-    "nesting": 6
-   }
-  },
-  "ScoutSuite/providers/aws/resources/cis_evidence.py": {
-   "": {
-    "file_lines": 257
-   },
-   "_advanced_selector": {
-    "cognitive": 28,
-    "cyclomatic": 11
-   },
-   "_security_group_ports": {
-    "cognitive": 37,
-    "cyclomatic": 11,
-    "nesting": 6
-   },
-   "annotate_cis_evidence": {
-    "cognitive": 39,
-    "cyclomatic": 16
-   },
-   "bucket_object_logging": {
-    "cognitive": 24
-   },
-   "network_acl_exposure": {
-    "cognitive": 36,
-    "cyclomatic": 12,
-    "nesting": 6
-   }
-  },
   "ScoutSuite/providers/aws/resources/cloudtrail/trails.py": {
    "Trails._parse_trail": {
     "function_lines": 53
@@ -1856,6 +1791,71 @@
   "piarun/providers/aws/resources/accessanalyzer/base.py": {
    "AccessAnalyzer.fetch_all": {
     "cognitive": 16
+   }
+  },
+  "piarun/providers/aws/resources/backup/base.py": {
+   "": {
+    "file_lines": 372
+   },
+   "BackupPublic": {
+    "class_lines": 249
+   },
+   "BackupPublic._enrich_region": {
+    "cognitive": 116,
+    "cyclomatic": 33,
+    "function_lines": 233,
+    "nesting": 6
+   },
+   "_selection_decision": {
+    "cognitive": 63,
+    "cyclomatic": 29,
+    "function_lines": 79
+   }
+  },
+  "piarun/providers/aws/resources/backup/restore_assurance.py": {
+   "assess_restore_testing_plan": {
+    "cognitive": 31,
+    "cyclomatic": 14,
+    "function_lines": 57
+   }
+  },
+  "piarun/providers/aws/resources/backup/vaults.py": {
+   "Vaults.fetch_all": {
+    "cognitive": 16
+   }
+  },
+  "piarun/providers/aws/resources/bedrock/base.py": {
+   "BedrockPublic.fetch_all": {
+    "cognitive": 74,
+    "cyclomatic": 19,
+    "function_lines": 135,
+    "nesting": 6
+   }
+  },
+  "piarun/providers/aws/resources/cis_evidence.py": {
+   "": {
+    "file_lines": 257
+   },
+   "_advanced_selector": {
+    "cognitive": 28,
+    "cyclomatic": 11
+   },
+   "_security_group_ports": {
+    "cognitive": 37,
+    "cyclomatic": 11,
+    "nesting": 6
+   },
+   "annotate_cis_evidence": {
+    "cognitive": 39,
+    "cyclomatic": 16
+   },
+   "bucket_object_logging": {
+    "cognitive": 24
+   },
+   "network_acl_exposure": {
+    "cognitive": 36,
+    "cyclomatic": 12,
+    "nesting": 6
    }
   },
   "piarun/providers/run_context.py": {
