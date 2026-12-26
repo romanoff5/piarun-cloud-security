@@ -24,50 +24,8 @@ from ScoutSuite.core.evidence.backup import (
 # bedrock
 # Without public names; SCOPED_POLICIES has its rule files.
 # cloudtrail
-from ScoutSuite.core.evidence import cloudtrail
-
-def classify_cloudtrail_data_events(trail):
-    """Unknown selectors are not evidence that CloudTrail data logging is on."""
-    if not isinstance(trail, dict):
-        return 'unknown'
-    if trail.get('selector_collection_status') == 'failed':
-        return 'unknown'
-    enabled = trail.get('DataEventsEnabled')
-    if enabled is True:
-        return 'secure'
-    if enabled is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_cloudtrail_data_coverage(trail):
-    """Avoid false clean when wildcard selector evidence was unavailable."""
-    if not isinstance(trail, dict):
-        return 'unknown'
-    if trail.get('selector_collection_status') == 'failed':
-        return 'unknown'
-    coverage = trail.get('wildcard_data_logging')
-    if coverage is True:
-        return 'secure'
-    if coverage is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_cloudtrail_root_write_event(event):
-    if not isinstance(event,dict):
-        return 'unknown'
-    if event.get('root_identity_verified') is True and event.get('management_write_verified') is True:
-        return 'insecure'  # Historical event observed, not proof of ongoing misuse.
-    return 'unknown'
-
-
-cloudtrail.POLICIES.update({
-    'cloudtrail-root-write-history-v1': classify_cloudtrail_root_write_event,
-    'cloudtrail-data-events-v1': classify_cloudtrail_data_events,
-    'cloudtrail-data-coverage-v1': classify_cloudtrail_data_coverage,
-})
-
+from ScoutSuite.core.evidence.cloudtrail import (
+    classify_cloudtrail_data_events, classify_cloudtrail_data_coverage, classify_cloudtrail_root_write_event)
 # cloudwatch
 from ScoutSuite.core.evidence import cloudwatch
 from ScoutSuite.core.evidence.states import _classify_p2
