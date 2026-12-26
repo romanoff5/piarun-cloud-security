@@ -37,7 +37,8 @@ OPEN = [
     {'ForAllValues:StringEquals': {'aws:PrincipalOrgID': 'o-abc123'}}, {'NotIpAddress': {'aws:SourceIp': '198.51.100.0/24'}},
     {'IpAddress': {'aws:SourceIp': '0.0.0.0/0'}}, {'IpAddress': {'aws:SourceIp': '0.0.0.0/1'}},
     {'IpAddress': {'aws:SourceIp': ['198.51.100.0/24', '::/0']}}, {'IpAddress': {'aws:VpcSourceIp': '10.0.0.0/8'}},
-    {'IpAddress': {'aws:SourceIp': '64.0.0.0/7'}}, {'IpAddress': {'aws:SourceIp': '2600::/31'}}, {'IpAddress': {'aws:SourceIp': []}}]
+    {'IpAddress': {'aws:SourceIp': '64.0.0.0/7'}}, {'IpAddress': {'aws:SourceIp': '2600::/31'}},
+    {'IpAddress': {'aws:SourceIp': []}}]
 
 
 @pytest.mark.parametrize('condition', LIMITS, ids=str)
