@@ -44,7 +44,7 @@ Not needed: retries of `run_concurrently`, since the SDK repeats throttled reque
 - **An unread list also leaves a message**, not only a gap. The run turns a message of a service without a gap of its own into one. If `elbv2` asks for a list of `ec2`, the gap belongs to `ec2`; without the message `elbv2` would look complete.
 - **Outcomes:** HTTP 401 and 403 are denied whatever the code is. An answer with an error code is never a success, even with status 200. Counting never raises, since that would break the request.
 - A `None` that the parent holds under the name of a child counts as absent.
-- **X-17 stays for now:** a refused second page loses the first. Its repair is a commit of its own, with the list of changed findings (decision B).
+- **X-17:** the first version kept it, a second commit repaired it (decision B). A list that breaks off keeps the pages before the failure.
 
 ## Place
 

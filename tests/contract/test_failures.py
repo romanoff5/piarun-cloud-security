@@ -57,7 +57,7 @@ def test_every_kind_of_error_is_unknown(tmp_path, fault, operation, rule):
     assert verdict(run.results(), rule).status == 'incomplete'
 
 
-def test_a_refused_second_page_is_a_gap(tmp_path):  # The first page is lost, see X-17.
+def test_a_refused_second_page_is_a_gap(tmp_path):
     def pages(request):
         if 'Marker' in request:
             raise denied()
@@ -65,7 +65,7 @@ def test_a_refused_second_page_is_a_gap(tmp_path):  # The first page is lost, se
 
     results = scan(iam, SyntheticAccount({**iam.bad(), 'iam:ListUsers': pages}), tmp_path).results()
     assert statuses(results, 'iam') <= {'incomplete', 'flagged'}
-    assert verdict(results, 'iam-user-without-mfa').status == 'incomplete'
+    assert verdict(results, 'iam-user-without-mfa').status == 'flagged'  # A user of the first page (X-17).
 
 
 def test_an_answer_without_its_content_is_a_gap(tmp_path):

@@ -21,7 +21,7 @@
   ],
   "decisions": [
     "Pages are read with a real client of the SDK and synthetic answers",
-    "The known fault X-17 has a test, so that its repair is visible"
+    "A list that breaks off keeps the pages before it (X-17)"
   ],
   "author": {
     "responsible": "Repository owner",

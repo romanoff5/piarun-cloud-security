@@ -1,6 +1,6 @@
 # 22 — Provider runtime
 
-Status: done
+Status: in progress
 Phase: PCI-05. Size: L. Blocked by: none.
 Requirement: [what the new AWS base has to do](../../pci-05/base-requirement.md). The code is written in a session that has not read the inherited base.
 Approval: with the phase.
@@ -41,6 +41,20 @@ Switch back to the inherited implementation through the bridge; it stays for one
 - **Deleted (decision C):** `facade/basefacade.py`, `resources/base.py` and `resources/regions.py`. `facade/utils.py` stays, because the frozen provider DigitalOcean uses it, and so do the shared files of decision A.
 - **Review:** the requirement lacked three facts, which were added: a message for an unread list, the outcome of HTTP 401 and 403, and `None` under the name of a child.
 
-**Open:** X-17 (a refused second page loses the first) has its own commit next (decision B). `s3control:GetPublicAccessBlock` without a configuration is counted as a failed request and not as absent, as before. The adjustment for the shared files comes with ticket 31.
+**X-17 is repaired** (decision B). If AWS refuses a later page, does not answer in time or sends a malformed one, the pages before it stay in the report, with the same gap. Measured with one scan of all services and all 235 rules in which every second page is refused:
+
+| | Before | After |
+|---|---:|---:|
+| Flagged resources | 19 | 40 |
+| Requests | 206 | 356 |
+| Gaps | 48 | 59 |
+
+- **Changed findings:** 11 rules flag 21 resources more: three for certificates of ACM, one each for functions, stacks, file systems, database clusters and SES identities, and three for snapshots and volumes. No finding, resource or gap is gone, and no rule changed its status.
+- A timeout gives the same differences. More requests are needed because the details of the known resources are read now.
+- Throttling on a later page is still raised to the collector, which loses the pages before it. To change that is a decision of its own.
+
+**Not finished:** `aws/utils.py` and `facade/base.py` also belong to this ticket and still hold inherited lines. They follow with ticket 23.
+
+**Open:** `s3control:GetPublicAccessBlock` without a configuration is counted as a failed request and not as absent, as before. The adjustment for the shared files comes with ticket 31.
 
 **Limits:** Windows and Python 3.14 only, not run on Linux yet. **Rollback:** revert.

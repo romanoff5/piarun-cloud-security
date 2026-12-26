@@ -1,9 +1,11 @@
 """What the AWS base of piarun makes of the answers of AWS: lists, gaps, messages and counts."""
+import asyncio
+import threading
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import boto3
-from botocore.exceptions import ConnectTimeoutError, EndpointConnectionError
+from botocore.exceptions import ClientError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError
 from botocore.stub import Stubber
 import pytest
 
@@ -40,9 +42,9 @@ def test_pages_of_the_sdk_are_read_and_counted():
     assert lists == {'QueueUrls': ['a', 'b']} and gaps == [] and counts == {'success': 2}
 
 
-def test_a_refused_second_page_loses_the_first_until_x_17_is_repaired():
+def test_a_refused_second_page_keeps_the_first():
     lists, gaps, counts = queues({'QueueUrls': ['a'], 'NextToken': 'more'}, 'AccessDeniedException')
-    assert lists == {'QueueUrls': []} and isinstance(lists['QueueUrls'], aws.IncompleteList)
+    assert lists == {'QueueUrls': ['a']} and isinstance(lists['QueueUrls'], aws.IncompleteList)
     assert gaps == [('denied', 'sqs', 'AccessDenied', 'eu-west-1')] and counts == {'success': 1, 'denied': 1}
 
 
@@ -68,6 +70,66 @@ def test_an_unread_list_leaves_a_message_of_the_service_that_needs_it(problem, r
     assert lists == {'A': [], 'B': []} and [gap[1:] for gap in gaps] == [('ec2', reason, 'r')]
     assert message['service'] == 'elbv2'
     assert message['exception'] == f'describe_things of ec2 in r was not read: {reason} ({kind})'
+
+
+def paged(*answers):
+    """A session whose client gives these pages. An error is raised when its page is asked for."""
+    def paginate(**_):
+        for answer in answers:
+            if isinstance(answer, Exception):
+                raise answer
+            yield answer
+
+    session = Mock()
+    session.client.return_value.get_paginator.return_value.paginate = paginate
+    return session
+
+
+@pytest.mark.parametrize('second, reason', [
+    (denied(), 'AccessDenied'), (client_error('UnsupportedOperation'), 'UnsupportedOperation'),
+    (ReadTimeoutError(endpoint_url='x'), 'Timeout'), ({'A': [3], 'B': None}, 'MalformedPage'), ({'B': [3]}, 'MalformedPage'),
+    ('no page', 'MalformedPage')])
+def test_the_pages_before_a_failure_stay_and_a_bad_page_adds_nothing(second, reason):
+    first = {'A': [1], 'B': [2]}
+    lists, gaps, messages = read_with(paged(first, second, {'A': [4], 'B': [4]}))
+    assert lists == first and all(isinstance(found, aws.IncompleteList) for found in lists.values())
+    assert [gap[1:] for gap in gaps] == [('ec2', reason, 'r')] and len(messages) == 1
+    assert first == {'A': [1], 'B': [2]}, 'the answer of the SDK is not changed'
+
+    lists, gaps, messages = read_with(paged(second, first))
+    assert lists == {'A': [], 'B': []} and all(isinstance(found, aws.IncompleteList) for found in lists.values())
+    assert [gap[1:] for gap in gaps] == [('ec2', reason, 'r')] and len(messages) == 1
+
+
+def test_a_later_error_that_is_for_the_caller_is_still_raised():
+    with pytest.raises(ClientError, match='ThrottlingException'):
+        read_with(paged({'A': [1], 'B': [2]}, client_error('ThrottlingException')))
+
+
+def test_a_cancelled_call_gives_no_list():
+    asked, go_on = threading.Event(), threading.Event()
+
+    def paginate(**_):
+        yield {'A': [1], 'B': [2]}
+        asked.set()
+        go_on.wait(5)
+        raise denied()
+
+    session = Mock()
+    session.client.return_value.get_paginator.return_value.paginate = paginate
+
+    async def action():
+        reading = asyncio.ensure_future(read_lists('ec2', 'r', session, 'describe_things', ['A', 'B']))
+        await asyncio.to_thread(asked.wait, 5)
+        reading.cancel()
+        try:
+            with pytest.raises(asyncio.CancelledError):
+                await reading
+        finally:
+            go_on.set()
+        return get_current_run_context().errors
+
+    assert in_run(action) == ([], [])
 
 
 def test_without_a_client_every_list_is_incomplete_and_there_is_one_message():
