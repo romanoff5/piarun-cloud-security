@@ -1,0 +1,2 @@
+"""Evidence about GuardDuty."""
+POLICIES = {}

@@ -7,6 +7,7 @@ import pytest
 from ScoutSuite.bridge.collected import read_collected
 from ScoutSuite.bridge.evidence import EvidenceReader
 from ScoutSuite.core import rule_evidence
+from ScoutSuite.core.evidence import walk
 from ScoutSuite.core.run_context import RunContext
 from tests.contract.canonical import findings_of
 from tests.default_output import GROUPS, SCANS
@@ -26,7 +27,7 @@ def _both(rule, services, items=(), monkeypatch=None, report=None):
     provider = SimpleNamespace(provider_code='aws', account_id='111111111111', services=services)
     _, inventory = read_collected(provider, services if report is None else report, [])
     contexts = [RunContext('aws'), RunContext('aws')]
-    monkeypatch.setattr(rule_evidence, 'get_current_run_context', lambda: contexts[0])
+    monkeypatch.setattr(walk, 'get_current_run_context', lambda: contexts[0])
     found = [rule_evidence.evaluate_rule_evidence(rule, services, items),
              EvidenceReader(services, inventory, contexts[1]).read(rule, items)]
     return [(evidence, context.collection_issues, context.aws_telemetry_snapshot())

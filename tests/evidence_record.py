@@ -7,6 +7,7 @@ of that day and say nothing about whether it is right; the rule cases in tests/c
     python -B -m tests.evidence_record --record   # write new values and name the reason in the commit
 """
 import collections
+import contextlib
 import functools
 import json
 from pathlib import Path
@@ -15,6 +16,7 @@ from unittest.mock import patch
 
 from piarun.rules.rulesets import Ruleset as NewRuleset
 from ScoutSuite.bridge import run as bridge
+from ScoutSuite.core import run_context
 from ScoutSuite.core.processingengine import ProcessingEngine
 from ScoutSuite.core.run_context import RunContext
 from tests.default_output import _masked, digest
@@ -29,19 +31,25 @@ OUTCOMES = ('secure', 'insecure', 'unknown', 'not_applicable')
 ENGINES = ('inherited', 'piarun')
 
 
+@contextlib.contextmanager
+def _active(context):
+    """Gaps and checked paths of everything inside go to this context, as in a scan."""
+    token = run_context._active_context.set(context)
+    try:
+        yield
+    finally:
+        run_context._active_context.reset(token)
+
+
 def judged(engine, rules, services, issues=()):
     """(the provider with its findings, the context with gaps and checked paths) after one evaluation."""
     provider, context = _provider(rules.provider, services, issues), RunContext(provider=rules.provider)
     context.collection_issues += [dict(issue) for issue in issues]
-    with quietly(), patch('ScoutSuite.core.run_context.get_current_run_context', lambda: context), \
-            patch('ScoutSuite.core.rule_evidence.get_current_run_context', lambda: context), \
-            patch('ScoutSuite.core.processingengine.get_current_run_context', lambda: context), \
-            patch('ScoutSuite.core.undetermined.get_current_run_context', lambda: context):
+    with quietly(), _active(context), patch.object(bridge, 'read_ruleset', lambda *_: NewRuleset('', rules.new)):
         if engine == 'inherited':
             ProcessingEngine(rules.old).run(provider)
         else:
-            with patch.object(bridge, 'read_ruleset', lambda *_: NewRuleset('', rules.new)):
-                bridge.evaluate(provider, context, rules.old, [], [])
+            bridge.evaluate(provider, context, rules.old, [], [])
     return provider, context
 
 

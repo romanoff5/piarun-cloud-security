@@ -1,368 +1,15 @@
-"""Additive evidence classification for explicitly versioned security rules.
+"""The names of the evidence of AWS rules, for whoever imports them from here.
 
-Does not rewrite legacy findings or infer compliance from missing resources.
-Every supported policy has a narrow named contract and remains read-only.
+Each service owns its evidence policies in a module of its own; ScoutSuite/core/evidence/owners.py lists them.
 """
-import json
-from bisect import bisect_left
-from collections import Counter
-from functools import lru_cache
-from pathlib import Path
-from typing import Callable, NamedTuple
-
-from ScoutSuite.core.address_ranges import whole_internet
-from ScoutSuite.core.evidence_report import OUTCOMES, note_checked, observation_of, summary_of
-from ScoutSuite.core.run_context import get_current_run_context
-
-
-OBSERVED_FIELDS_POLICY = 'aws-observed-fields-v1'
-# Text that collectors store in place of a value they could not read.
-UNREAD_VALUES = frozenset(('unknown', 'failed', 'denied', 'partial', 'unavailable', 'n/a'))
-OBSERVED_TYPES = {
-    'boolean': lambda value: isinstance(value, bool) or (
-        isinstance(value, str) and value.lower() in ('true', 'false')),
-    'number': lambda value: type(value) in (int, float) or (isinstance(value, str) and value.isdecimal()),
-    'string': lambda value: isinstance(value, str) and bool(value) and value.lower() not in UNREAD_VALUES,
-    'list': lambda value: isinstance(value, list),
-    'object': lambda value: isinstance(value, dict),
-}
-_MISSING = object()
-
-
-def _field_value(resource, name):
-    for part in name.split('.'):
-        if not isinstance(resource, dict) or part not in resource:
-            return _MISSING
-        resource = resource[part]
-    return resource
-
-
-def _field_matches(resource, name, expected):
-    """Whether one collected field satisfies a type name, 'recorded', 'absent' or a list of values."""
-    value = _field_value(resource, name)
-    if expected == 'absent':
-        return value is _MISSING
-    if value is _MISSING:
-        return False
-    if expected == 'recorded':
-        return True
-    if isinstance(expected, list):
-        return value in expected
-    return OBSERVED_TYPES[expected](value)
-
-
-def _observed_fields_outcomes(rule, items):
-    """Classifier for rules that declare which collected fields their verdict depends on.
-
-    The rule's own conditions decide whether a resource is insecure; this only decides whether
-    the rule had the data to decide. It returns (outcome, number of flagged items).
-    """
-    evidence = rule.evidence
-    if rule.path != evidence['resource'] and not rule.path.startswith(evidence['resource'] + '.'):
-        raise ValueError('Unexpected rule evidence path')
-    items = sorted(items)
-    exact = Counter(items)
-
-    def classify(resource, path):
-        # '/' follows '.' in sort order, so this counts the items below the resource without a full scan.
-        flagged = exact[path] + bisect_left(items, path + '/') - bisect_left(items, path + '.')
-        if not flagged and any(not _field_matches(resource, name, expected)
-                               for name, expected in evidence.get('applies', {}).items()):
-            return 'not_applicable', 1
-        if any(not _field_matches(resource, name, expected) for name, expected in evidence['fields'].items()):
-            return 'unknown', 1
-        return ('insecure', flagged) if flagged else ('secure', 1)
-
-    return classify
-
-
-def _walk_resources(current, parts, prefix=()):
-    """Yield (stable report path, resource dict) for a rule's existing path."""
-    if not parts:
-        yield '.'.join(prefix), current
-        return
-    if not isinstance(current, dict):
-        return
-    key, *remaining = parts
-    if key == 'id':
-        for resource_id, child in current.items():
-            yield from _walk_resources(child, remaining, prefix + (str(resource_id),))
-    elif key in current:
-        yield from _walk_resources(current[key], remaining, prefix + (key,))
-
-
-def classify_kms_automatic_rotation(key):
-    """Classify eligibility before treating rotation_enabled as evidence.
-
-    Return one of secure, insecure, unknown or not_applicable.
-    """
-    if not isinstance(key, dict):
-        return 'unknown'
-    manager = key.get('key_manager')
-    enabled = key.get('key_enabled')
-    if manager not in ('AWS', 'CUSTOMER') or enabled not in (True, False):
-        return 'unknown'
-    if manager == 'AWS' or enabled is False:
-        return 'not_applicable'
-
-    # For a customer-managed key, missing attributes are not proof of
-    # ineligibility. Explicit nonmatching attributes are not applicable.
-    expected = {'origin': 'AWS_KMS', 'key_spec': 'SYMMETRIC_DEFAULT',
-                'key_usage': 'ENCRYPT_DECRYPT'}
-    if any(key.get(field) is None for field in expected):
-        return 'unknown'
-    if any(key[field] != value for field, value in expected.items()):
-        return 'not_applicable'
-
-    status = key.get('rotation_status')
-    rotation = key.get('rotation_enabled')
-    if status == 'enabled' and rotation is True:
-        return 'secure'
-    if status == 'disabled' and rotation is False:
-        return 'insecure'
-    # Conflict, denied, malformed response, missing status or false-positive
-    # not_supported on an otherwise eligible key: cannot assert compliance.
-    return 'unknown'
-
-
-def classify_cloudtrail_data_events(trail):
-    """Unknown selectors are not evidence that CloudTrail data logging is on."""
-    if not isinstance(trail, dict):
-        return 'unknown'
-    if trail.get('selector_collection_status') == 'failed':
-        return 'unknown'
-    enabled = trail.get('DataEventsEnabled')
-    if enabled is True:
-        return 'secure'
-    if enabled is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_cloudtrail_data_coverage(trail):
-    """Avoid false clean when wildcard selector evidence was unavailable."""
-    if not isinstance(trail, dict):
-        return 'unknown'
-    if trail.get('selector_collection_status') == 'failed':
-        return 'unknown'
-    coverage = trail.get('wildcard_data_logging')
-    if coverage is True:
-        return 'secure'
-    if coverage is False:
-        return 'insecure'
-    return 'unknown'
-
-
-@lru_cache(maxsize=1)
-def _rds_ca_catalog():
-    path = (Path(__file__).resolve().parents[1] / 'providers/aws/rules/catalogs'
-            / 'rds-ca-2026-11.json')
-    catalog = json.loads(path.read_text(encoding='utf-8'))
-    if catalog.get('schema_version') != 1 or not catalog.get('catalog_version'):
-        raise ValueError('Unsupported RDS CA reference catalog')
-    current = catalog.get('current_ca', [])
-    deprecated = catalog.get('deprecated_ca', [])
-    if (not current or not deprecated or set(current) & set(deprecated)
-            or len(set(current)) != len(current)
-            or len(set(deprecated)) != len(deprecated)):
-        raise ValueError('Invalid RDS CA reference catalog')
-    return frozenset(current), frozenset(deprecated)
-
-
-def classify_rds_deletion_protection(instance):
-    """Only standalone DB instances; cluster members need DBCluster evidence."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    membership = instance.get('is_cluster_member')
-    if membership is True:
-        return 'not_applicable'
-    if membership is not False:
-        return 'unknown'
-    value = instance.get('DeletionProtection')
-    if value is True:
-        return 'secure'
-    if value is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_rds_cluster_deletion_protection(cluster):
-    """Aurora and Multi-AZ DB clusters, counted once per DBClusterIdentifier."""
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    value = cluster.get('DeletionProtection')
-    if value is True:
-        return 'secure'
-    if value is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_efs_encryption(filesystem):
-    """AWS EFS DescribeFileSystems Encrypted state; missing is not clean."""
-    if not isinstance(filesystem, dict):
-        return 'unknown'
-    value = filesystem.get('Encrypted')
-    if value is True:
-        return 'secure'
-    if value is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_rds_ca_lifecycle(instance):
-    """Current, deprecated or unknown CA; never invent validity for new names."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    identifier = instance.get('CACertificateIdentifier')
-    if not isinstance(identifier, str) or not identifier:
-        return 'unknown'
-    current, deprecated = _rds_ca_catalog()
-    if identifier in current:
-        return 'secure'
-    if identifier in deprecated:
-        return 'insecure'
-    return 'unknown'
-
-
-@lru_cache(maxsize=1)
-def _alb_tls_catalog():
-    path = (Path(__file__).resolve().parents[1] / 'providers/aws/rules/catalogs'
-            / 'alb-tls-2026-11.json')
-    catalog = json.loads(path.read_text(encoding='utf-8'))
-    if catalog.get('schema_version') != 1 or not catalog.get('catalog_version'):
-        raise ValueError('Unsupported ALB TLS protocol catalog')
-    secure = catalog.get('allows_tls_1_2_or_newer_only', [])
-    legacy = catalog.get('allows_tls_before_1_2', [])
-    if (not secure or not legacy or set(secure) & set(legacy)
-            or len(set(secure)) != len(secure)
-            or len(set(legacy)) != len(legacy)):
-        raise ValueError('Invalid ALB TLS protocol catalog')
-    return frozenset(secure), frozenset(legacy)
-
-
-def classify_alb_listener_tls(listener):
-    """Evaluate protocol floor only, not cipher strength or FIPS compliance."""
-    if not isinstance(listener, dict):
-        return 'unknown'
-    protocol = listener.get('Protocol')
-    if protocol in ('HTTP', 'TCP', 'UDP', 'TCP_UDP'):
-        return 'not_applicable'
-    if protocol not in ('HTTPS', 'TLS'):
-        return 'unknown'
-    policy = listener.get('SslPolicy')
-    if not isinstance(policy, str) or not policy:
-        return 'unknown'
-    secure, legacy = _alb_tls_catalog()
-    if policy in secure:
-        return 'secure'
-    if policy in legacy:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_s3_encryption(bucket):
-    """Check observed new-write encryption, not all historical S3 objects."""
-    if not isinstance(bucket, dict):
-        return 'unknown'
-    evidence = bucket.get('encryption_evidence')
-    algorithm = bucket.get('default_encryption_algorithm')
-    enabled = bucket.get('default_encryption_enabled')
-    if (enabled is True and evidence in ('api', 'aws_baseline')
-            and algorithm in ('AES256', 'aws:kms', 'aws:kms:dsse')):
-        return 'secure'
-    # A positively observed disabled configuration could be insecure, but
-    # absence of an explicit configuration is SSE-S3 since January 2023.
-    if enabled is False and evidence == 'api':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_s3_block_public_access(bucket):
-    """Evaluate effective S3 BPA across the four flags, never infer no public access."""
-    if not isinstance(bucket, dict):
-        return 'unknown'
-    state = bucket.get('effective_bpa_review')
-    if state == 'complete':
-        return 'secure'
-    if state == 'missing':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_guardduty_region(region):
-    """No detector in a fully enumerated Region; denials stay UNKNOWN."""
-    if not isinstance(region, dict) or region.get('detector_census_status') != 'complete':
-        return 'unknown'
-    status = region.get('guardduty_status')
-    if status == 'not_enabled':
-        return 'insecure'
-    if status in ('enabled', 'detector_disabled'):
-        return 'secure'  # Detector exists; its state has a separate rule.
-    return 'unknown'
-
-
-def _secret_field(secret, field, verdicts):
-    if not isinstance(secret, dict):
-        return 'unknown'
-    return verdicts.get(secret.get(field), 'unknown')
-
-
-def classify_secret_rotation(secret):
-    """Rotation of a live secret; undescribed secrets stay UNKNOWN."""
-    return _secret_field(secret, 'rotation_status', {
-        'enabled': 'secure', 'disabled': 'insecure', 'scheduled_for_deletion': 'not_applicable'})
-
-
-def classify_secret_unused(secret):
-    """No retrieval within the threshold, or never retrieved since creation beyond it."""
-    return _secret_field(secret, 'unused_status', {
-        'unused': 'insecure', 'in_use': 'secure', 'recently_created': 'secure',
-        'scheduled_for_deletion': 'not_applicable'})
-
-
-def classify_secret_policy_public(secret):
-    """Allow to '*' (or NotPrincipal) without a caller-binding condition; unreadable policy is UNKNOWN."""
-    return _secret_field(secret, 'policy_exposure', {
-        'public': 'insecure', 'cross_account': 'secure', 'conditional': 'secure',
-        'private': 'secure', 'none': 'secure'})
-
-
-def classify_secret_policy_cross_account(secret):
-    """Named principals outside the owning account; public policies have their own rule."""
-    return _secret_field(secret, 'policy_exposure', {
-        'cross_account': 'insecure', 'public': 'not_applicable', 'conditional': 'secure',
-        'private': 'secure', 'none': 'secure'})
-
-
-def _secret_detection_status(resource, field):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    return {'detected': 'insecure', 'none': 'secure', 'no_user_data': 'not_applicable',
-            'no_variables': 'not_applicable'}.get(resource.get(field), 'unknown')
-
-
-def classify_ec2_user_data_secrets(instance):
-    """Masked detections in readable user data; unreadable/undecodable stays UNKNOWN."""
-    return _secret_detection_status(instance, 'user_data_secret_status')
-
-
-def classify_lambda_environment_secrets(function):
-    return _secret_detection_status(function, 'env_secret_status')
-
-
-def classify_ecs_environment_secrets(task):
-    return _secret_detection_status(task, 'environment_secret_status')
-
-
-def classify_alb_waf_protection(lb):
-    """Internet-facing ALB reachable from the whole internet with no AWS WAF web ACL."""
-    if not isinstance(lb, dict):
-        return 'unknown'
-    return {'open_without_waf': 'insecure', 'aws_waf': 'secure', 'external_waf_likely': 'secure',
-            'restricted_origin': 'secure', 'not_internet_facing': 'not_applicable',
-            'not_applicable': 'not_applicable'}.get(lb.get('waf_protection_status'), 'unknown')
-
+from ScoutSuite.core.evidence import owners
+from ScoutSuite.core.evidence.owners import FACTS as P5B_EVIDENCE_FIELDS, AROUND as JUDGED_WITH_THE_OBJECT_AROUND
+from ScoutSuite.core.evidence.policies import (
+    OBSERVED_FIELDS_POLICY, OBSERVED_TYPES, UNREAD_VALUES, EvidencePolicy, evidence_policy_of)
+from ScoutSuite.core.evidence.walk import _walk_resources, evaluate_rule_evidence
+
+# accessanalyzer
+from ScoutSuite.core.evidence import accessanalyzer
 
 def classify_accessanalyzer_region(region):
     """No visible analyzer in a fully enumerated Region; denials stay UNKNOWN."""
@@ -376,55 +23,25 @@ def classify_accessanalyzer_region(region):
     return 'unknown'
 
 
-def classify_securityhub_subscription(region):
-    """Known subscription or explicit AWS not-subscribed response, not a permissions guess."""
-    if not isinstance(region, dict):
+def classify_access_analyzer(analyzer):
+    """Current account-visible analyzer state; CREATING or unknown is incomplete."""
+    if not isinstance(analyzer, dict):
         return 'unknown'
-    status = region.get('hub_subscription_status')
-    if status == 'enabled':
+    state = analyzer.get('status')
+    if state == 'ACTIVE':
         return 'secure'
-    if status == 'not_subscribed':
+    if state in ('FAILED', 'DISABLED'):
         return 'insecure'
     return 'unknown'
 
 
-def classify_s3_secure_transport(bucket):
-    if not isinstance(bucket, dict):
-        return 'unknown'
-    status = bucket.get('secure_transport_enabled')
-    if status is True:
-        return 'secure'
-    if status is False:
-        return 'insecure'
-    return 'unknown'
+accessanalyzer.POLICIES.update({
+    'accessanalyzer-region-configured-v1': classify_accessanalyzer_region,
+    'access-analyzer-state-v1': classify_access_analyzer,
+})
 
-
-def classify_s3_bucket_exposure(bucket):
-    if not isinstance(bucket, dict):
-        return 'unknown'
-    state = bucket.get('public_exposure_status')
-    if state == 'exposed':
-        return 'insecure'
-    if state == 'no_bucket_level_exposure_detected':
-        return 'secure'
-    return 'unknown'
-
-
-
-def classify_cloudwatch_security_metric_alerting(region):
-    """No false PASS for incomplete inventories or unverified filter-alarm links."""
-    if not isinstance(region, dict):
-        return 'unknown'
-    if (region.get('metric_filters_collection_status') != 'complete'
-            or region.get('metric_alarms_collection_status') != 'complete'):
-        return 'unknown'
-    state = region.get('security_metric_alerting_status')
-    if state in ('missing', 'unlinked_security_filters'):
-        return 'insecure'
-    # Alternative filter syntax, metric math, and apparent linked alarms all
-    # require manual end-to-end verification; none is a verified PASS.
-    return 'unknown'
-
+# acm
+from ScoutSuite.core.evidence import acm
 
 def classify_acm_expiring_cert(cert):
     """In-use certificate expiry evidence: missing NotAfter is UNKNOWN."""
@@ -448,35 +65,39 @@ def classify_acm_imported_renewal(cert):
                 cert.get('renewal_review_status'), 'unknown')
 
 
-def classify_ec2_direct_public_https(instance):
-    """Direct inbound HTTPS is an exposure candidate, not verified reachability."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    return {'exposed': 'insecure', 'not_exposed': 'secure',
-            'not_applicable': 'not_applicable'}.get(
-                instance.get('public_https_status'), 'unknown')
+acm.POLICIES.update({
+    'acm-expiry-45d-v1': classify_acm_expiring_cert,
+    'acm-imported-renewal-90d-v1': classify_acm_imported_renewal,
+})
+
+# athena
+from ScoutSuite.core.evidence import athena
+from ScoutSuite.core.evidence.states import _classify_p2
+
+def classify_p2_athena_enforcement(resource):
+    return _classify_p2(resource, 'enforcement_status',
+                        ('not_enforced',), ('enforced',), ('not_applicable',))
 
 
-def classify_imds_v2(instance):
-    """Classify effective per-instance metadata settings from DescribeInstances."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    options = instance.get('metadata_options')
-    if not isinstance(options, dict) or not options:
-        return 'unknown'
-    if options.get('State') not in (None, 'applied'):
-        return 'unknown'
-    endpoint = options.get('HttpEndpoint')
-    if endpoint == 'disabled':
-        return 'not_applicable'
-    if endpoint not in (None, 'enabled'):
-        return 'unknown'
-    tokens = options.get('HttpTokens')
-    if tokens == 'required':
-        return 'secure'
-    if tokens == 'optional':
-        return 'insecure'
-    return 'unknown'
+def classify_p2_athena_kms(resource):
+    return _classify_p2(resource, 'query_result_kms_status',
+                        ('kms_not_enforced',), ('kms_enforced',), ('not_applicable',))
+
+
+athena.POLICIES.update({
+    'p2-athena-workgroup-enforcement-v1': classify_p2_athena_enforcement,
+    'p2-athena-workgroup-kms-v1': classify_p2_athena_kms,
+})
+
+# awslambda
+import json
+from functools import lru_cache
+from pathlib import Path
+from ScoutSuite.core.evidence import awslambda
+from ScoutSuite.core.evidence.states import _p5d_state, _secret_detection_status
+
+def classify_lambda_environment_secrets(function):
+    return _secret_detection_status(function, 'env_secret_status')
 
 
 @lru_cache(maxsize=1)
@@ -512,6 +133,483 @@ def classify_lambda_runtime(function, as_of=None):
         return 'unknown'
     return 'insecure' if as_of >= deprecation else 'secure'
 
+
+def classify_p5d_external_invoke(resource):
+    return _p5d_state(resource, 'p5d_resource_policy_review', review=True)
+
+
+awslambda.POLICIES.update({
+    'p5d-external-invoke-review-v1': classify_p5d_external_invoke,
+    'lambda-environment-secrets-v1': classify_lambda_environment_secrets,
+    'lambda-managed-runtime-v1': classify_lambda_runtime,
+})
+
+# backup
+from ScoutSuite.core.evidence import backup
+from ScoutSuite.core.evidence.states import _p3a_status
+
+def classify_backup_protected_resource(resource):
+    """AWS Backup protected-resource *record*, not overall backup compliance."""
+    if not isinstance(resource,dict):
+        return 'unknown'
+    status=resource.get('p1_backup_evidence_status')
+    if status=='not_reported':
+        return 'insecure'
+    if status=='protected_record_observed':
+        return 'secure'  # Exact AWS Backup inventory record only.
+    if status=='not_applicable':
+        return 'not_applicable'
+    return 'unknown'
+
+
+def classify_backup_vault_lock(vault):
+    """Only explicit Vault Lock state is evidence; absent does not imply clean."""
+    if not isinstance(vault, dict):
+        return 'unknown'
+    state = vault.get('locked')
+    if state is True:
+        return 'secure'
+    if state is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_p3a_backup_failed(resource):
+    return _p3a_status(resource, 'latest_restore_job_status', ('failed',),
+                       ('completed',))
+
+
+def classify_p3a_backup_validation(resource):
+    return _p3a_status(resource, 'latest_validation_status', ('failed',),
+                       ('successful',))
+
+
+def classify_p3a_backup_freshness(resource):
+    return _p3a_status(resource, 'restore_testing_schedule_status',
+                       ('stale', 'never_executed_stale'), ('recent',),
+                       ('not_yet_due',))
+
+
+backup.POLICIES.update({
+    'backup-latest-restore-failure-v1': classify_p3a_backup_failed,
+    'backup-latest-validation-failure-v1': classify_p3a_backup_validation,
+    'backup-restore-testing-freshness-v1': classify_p3a_backup_freshness,
+    'backup-vault-lock-v1': classify_backup_vault_lock,
+    'backup-workload-arn-evidence-v1': classify_backup_protected_resource,
+})
+
+# bedrock
+from ScoutSuite.core.evidence import bedrock
+from ScoutSuite.core.evidence.states import by_rule_file
+
+def _classify_bedrock_review(resource, field):
+    if not isinstance(resource, dict):
+        return 'unknown'
+    logging = field == 'invocation_logging_review'
+    if resource.get('logging_verified' if logging else 'detail_verified') is not True:
+        return 'unknown'
+    if resource.get(field) is True:
+        return 'insecure'
+    if not logging:
+        guardrail = resource.get('guardrail_identifier')
+        # Explicit attachment, not validated runtime effectiveness.
+        return 'secure' if isinstance(guardrail, str) and guardrail else 'unknown'
+    config = resource.get('logging_config')
+    if isinstance(config, dict) and any(config.get(k) is True for k in (
+            'text_enabled', 'image_enabled', 'embedding_enabled', 'audio_enabled', 'video_enabled')):
+        return 'secure'
+    return 'unknown'
+
+
+def _bedrock_classifier(rule):
+    return by_rule_file(rule, 'bedrock', bedrock.FILES, _classify_bedrock_review)
+
+
+bedrock.BOUND.update({
+    'bedrock-m10-r-v1': _bedrock_classifier,
+})
+
+# cloudtrail
+from ScoutSuite.core.evidence import cloudtrail
+
+def classify_cloudtrail_data_events(trail):
+    """Unknown selectors are not evidence that CloudTrail data logging is on."""
+    if not isinstance(trail, dict):
+        return 'unknown'
+    if trail.get('selector_collection_status') == 'failed':
+        return 'unknown'
+    enabled = trail.get('DataEventsEnabled')
+    if enabled is True:
+        return 'secure'
+    if enabled is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_cloudtrail_data_coverage(trail):
+    """Avoid false clean when wildcard selector evidence was unavailable."""
+    if not isinstance(trail, dict):
+        return 'unknown'
+    if trail.get('selector_collection_status') == 'failed':
+        return 'unknown'
+    coverage = trail.get('wildcard_data_logging')
+    if coverage is True:
+        return 'secure'
+    if coverage is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_cloudtrail_root_write_event(event):
+    if not isinstance(event,dict):
+        return 'unknown'
+    if event.get('root_identity_verified') is True and event.get('management_write_verified') is True:
+        return 'insecure'  # Historical event observed, not proof of ongoing misuse.
+    return 'unknown'
+
+
+cloudtrail.POLICIES.update({
+    'cloudtrail-root-write-history-v1': classify_cloudtrail_root_write_event,
+    'cloudtrail-data-events-v1': classify_cloudtrail_data_events,
+    'cloudtrail-data-coverage-v1': classify_cloudtrail_data_coverage,
+})
+
+# cloudwatch
+from ScoutSuite.core.evidence import cloudwatch
+from ScoutSuite.core.evidence.states import _classify_p2
+
+def classify_cloudwatch_security_metric_alerting(region):
+    """No false PASS for incomplete inventories or unverified filter-alarm links."""
+    if not isinstance(region, dict):
+        return 'unknown'
+    if (region.get('metric_filters_collection_status') != 'complete'
+            or region.get('metric_alarms_collection_status') != 'complete'):
+        return 'unknown'
+    state = region.get('security_metric_alerting_status')
+    if state in ('missing', 'unlinked_security_filters'):
+        return 'insecure'
+    # Alternative filter syntax, metric math, and apparent linked alarms all
+    # require manual end-to-end verification; none is a verified PASS.
+    return 'unknown'
+
+
+def classify_p2_log_retention(resource):
+    return _classify_p2(resource, 'retention_status', ('unlimited',), ('configured',))
+
+
+def classify_p2_log_kms(resource):
+    return _classify_p2(resource, 'customer_kms_status', ('aws_managed',), ('customer_kms',))
+
+
+def classify_p2_alarm_actions(resource):
+    return _classify_p2(resource, 'monitoring_action_status',
+                        ('disabled',), ('enabled',), ('not_applicable',))
+
+
+def classify_policy_log_retention(resource, maximum_days):
+    """Compare observed retention to an explicit organizational maximum."""
+    if not isinstance(resource, dict):
+        return 'unknown'
+    state = resource.get('retention_status')
+    if state == 'unlimited':
+        return 'insecure'
+    if state != 'configured':
+        return 'unknown'
+    days = resource.get('retention_days')
+    if type(days) is not int or days <= 0:
+        return 'unknown'
+    return 'insecure' if days > maximum_days else 'secure'
+
+
+def _retention_classifier(rule):
+    if getattr(rule, 'filename', None) != 'cloudwatch-log-group-retention-exceeds-policy.json':
+        raise ValueError('Unexpected retention policy filename')
+    args = getattr(rule, 'args', [])
+    if (not isinstance(args, list) or len(args) != 1
+            or not isinstance(args[0], str) or not args[0].isdecimal()
+            or not 1 <= int(args[0]) <= 3650):
+        # Without a configured maximum nobody can judge a log group. An account
+        # without log groups is still not applicable, not a failed rule. An
+        # approved policy profile fails validation before reaching here.
+        return lambda resource: 'unknown'
+    maximum = int(args[0])
+    return lambda resource: classify_policy_log_retention(resource, maximum)
+
+
+cloudwatch.POLICIES.update({
+    'p2-cloudwatch-log-retention-v1': classify_p2_log_retention,
+    'p2-cloudwatch-customer-kms-v1': classify_p2_log_kms,
+    'p2-cloudwatch-alarm-actions-v1': classify_p2_alarm_actions,
+    'cloudwatch-security-metric-alerting-v1': classify_cloudwatch_security_metric_alerting,
+})
+cloudwatch.BOUND.update({
+    'aws-policy-log-retention-max-v1': _retention_classifier,
+})
+
+# ec2
+from ScoutSuite.core.evidence import ec2
+from ScoutSuite.core.evidence.states import _classify_p2, _classify_p3b, _p4a_state, _secret_detection_status
+
+def classify_ec2_user_data_secrets(instance):
+    """Masked detections in readable user data; unreadable/undecodable stays UNKNOWN."""
+    return _secret_detection_status(instance, 'user_data_secret_status')
+
+
+def classify_ec2_direct_public_https(instance):
+    """Direct inbound HTTPS is an exposure candidate, not verified reachability."""
+    if not isinstance(instance, dict):
+        return 'unknown'
+    return {'exposed': 'insecure', 'not_exposed': 'secure',
+            'not_applicable': 'not_applicable'}.get(
+                instance.get('public_https_status'), 'unknown')
+
+
+def classify_imds_v2(instance):
+    """Classify effective per-instance metadata settings from DescribeInstances."""
+    if not isinstance(instance, dict):
+        return 'unknown'
+    options = instance.get('metadata_options')
+    if not isinstance(options, dict) or not options:
+        return 'unknown'
+    if options.get('State') not in (None, 'applied'):
+        return 'unknown'
+    endpoint = options.get('HttpEndpoint')
+    if endpoint == 'disabled':
+        return 'not_applicable'
+    if endpoint not in (None, 'enabled'):
+        return 'unknown'
+    tokens = options.get('HttpTokens')
+    if tokens == 'required':
+        return 'secure'
+    if tokens == 'optional':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_m10q_ec2_inspector(instance):
+    """Missing from a complete Inspector listing is an evidence gap, not ineligibility."""
+    if not isinstance(instance, dict):
+        return 'unknown'
+    evidence = instance.get('m10q_inspector')
+    if not isinstance(evidence, dict):
+        return 'unknown'
+    state = evidence.get('state')
+    if state == 'not_reported':
+        return 'insecure'
+    if state == 'active_observed':
+        return 'secure'  # Active coverage record, not a completed scan.
+    if state == 'not_applicable':
+        return 'not_applicable'
+    # Inactive records have their own Inspector rule. Do not double-count.
+    return 'unknown'
+
+
+def classify_p2_account_imds(resource):
+    return _classify_p2(resource, 'account_imds_default_status',
+                        ('not_required',), ('required', 'required_default'))
+
+
+def classify_p2_sg_egress(resource):
+    return _classify_p2(resource, 'egress_world_all_protocols_status',
+                        ('unrestricted',), ('restricted',), ('not_applicable',))
+
+
+def classify_p2_ssh_reuse(resource):
+    return _classify_p2(resource, 'ssh_key_reuse_status',
+                        ('reused',), ('unique',), ('not_applicable',))
+
+
+def classify_p3d_broad_s3_read(resource):
+    return _classify_p3b(resource, 's3_wildcard_read_status',
+                         'broad_grant_candidate', 'no_broad_grant_observed')
+
+
+def classify_p4a_ec2_detailed(resource):
+    return _p4a_state(resource, 'detailed_monitoring_status',
+                       ('basic',), ('detailed',), ('not_applicable',))
+
+
+ec2.POLICIES.update({
+    'p4a-ec2-detailed-monitoring-v1': classify_p4a_ec2_detailed,
+    'p3d-ec2-s3-broad-read-v1': classify_p3d_broad_s3_read,
+    'p2-ec2-imds-account-default-v1': classify_p2_account_imds,
+    'p2-ec2-sg-egress-v1': classify_p2_sg_egress,
+    'p2-ec2-ssh-key-reuse-v1': classify_p2_ssh_reuse,
+    'ec2-user-data-secrets-v1': classify_ec2_user_data_secrets,
+    'm10q-ec2-inspector-coverage-v1': classify_m10q_ec2_inspector,
+    'ec2-imds-v2-v1': classify_imds_v2,
+    'ec2-direct-public-https-v1': classify_ec2_direct_public_https,
+})
+
+# ecr
+from ScoutSuite.core.evidence import ecr
+
+def classify_ecr_registry_scanning(registry):
+    if not isinstance(registry, dict):
+        return 'unknown'
+    if registry.get('scan_type') == 'ENHANCED':
+        return 'secure'
+    if registry.get('scan_type') == 'BASIC':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_ecr_tag_mutability(repository):
+    """Only plain MUTABLE is an actionable tag-overwrite configuration warning."""
+    if not isinstance(repository, dict):
+        return 'unknown'
+    mode = repository.get('image_tag_mutability')
+    if mode == 'MUTABLE':
+        return 'insecure'
+    if mode == 'IMMUTABLE':
+        return 'secure'
+    # Mixed policies, absent data and unexpected values require review.
+    return 'unknown'
+
+
+def classify_m10q_ecr_image_scanning(repository):
+    """Config and Inspector enrollment never prove a particular image was scanned."""
+    if not isinstance(repository, dict):
+        return 'unknown'
+    if repository.get('m10q_repository_scan_gap_candidate') is True:
+        return 'insecure'
+    return 'unknown'
+
+
+ecr.POLICIES.update({
+    'm10q-ecr-image-scan-evidence-v1': classify_m10q_ecr_image_scanning,
+    'ecr-tag-mutability-v1': classify_ecr_tag_mutability,
+    'ecr-registry-scanning-v1': classify_ecr_registry_scanning,
+})
+
+# ecs
+from ScoutSuite.core.evidence import ecs
+from ScoutSuite.core.evidence.states import _secret_detection_status
+
+def classify_ecs_environment_secrets(task):
+    return _secret_detection_status(task, 'environment_secret_status')
+
+
+def classify_ecs_writable_root(task):
+    if not isinstance(task, dict):
+        return 'unknown'
+    status = task.get('writable_root_filesystem_status')
+    if status == 'not_applicable':
+        return 'not_applicable'
+    if task.get('writable_root_filesystem_observation_complete') is not True:
+        return 'unknown'
+    return {'writable': 'insecure', 'read_only': 'secure'}.get(status, 'unknown')
+
+
+def classify_ecs_task_privilege(task):
+    if not isinstance(task, dict):
+        return 'unknown'
+    if task.get('has_privileged_container') is True:
+        return 'insecure'
+    if task.get('privilege_observation_complete') is not True:
+        return 'unknown'
+    if task.get('has_privileged_container') is False:
+        return 'secure'
+    return 'unknown'
+
+
+def classify_ecs_container_insights(cluster):
+    """Only explicit ECS Container Insights settings constitute evidence."""
+    if not isinstance(cluster, dict):
+        return 'unknown'
+    mode = cluster.get('container_insights')
+    if mode in ('enabled', 'enhanced'):
+        return 'secure'
+    if mode == 'disabled':
+        return 'insecure'
+    return 'unknown'
+
+
+ecs.POLICIES.update({
+    'ecs-environment-secrets-v1': classify_ecs_environment_secrets,
+    'ecs-container-insights-v1': classify_ecs_container_insights,
+    'ecs-task-privileged-v1': classify_ecs_task_privilege,
+    'ecs-readonly-root-v1': classify_ecs_writable_root,
+})
+
+# efs
+from ScoutSuite.core.evidence import efs
+
+def classify_efs_encryption(filesystem):
+    """AWS EFS DescribeFileSystems Encrypted state; missing is not clean."""
+    if not isinstance(filesystem, dict):
+        return 'unknown'
+    value = filesystem.get('Encrypted')
+    if value is True:
+        return 'secure'
+    if value is False:
+        return 'insecure'
+    return 'unknown'
+
+
+efs.POLICIES.update({
+    'cis71-efs-encryption-v1': classify_efs_encryption,
+})
+
+# eks
+from ScoutSuite.core.address_ranges import whole_internet
+from ScoutSuite.core.evidence import eks
+from ScoutSuite.core.evidence.states import _p3a_status, _p5d_state
+
+def classify_eks_control_plane_audit(cluster):
+    if not isinstance(cluster, dict):
+        return 'unknown'
+    status = cluster.get('audit_logging_enabled')
+    if status is True:
+        return 'secure'
+    if status is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_eks_api_endpoint(cluster):
+    """Public endpoint exposure requires explicit CIDR evidence."""
+    if not isinstance(cluster, dict):
+        return 'unknown'
+    public = cluster.get('public_endpoint_access')
+    if public is False:
+        return 'secure'
+    if public is not True:
+        return 'unknown'
+    cidrs = cluster.get('public_access_cidrs')
+    if not isinstance(cidrs, list) or not cidrs or any(
+            not isinstance(value, str) for value in cidrs):
+        return 'unknown'
+    return 'insecure' if whole_internet(cidrs) else 'secure'
+
+
+def classify_p3a_eks_cluster_admin(resource):
+    return _p3a_status(resource, 'admin_grant_status', ('cluster_admin',),
+                       (), ('not_detected', 'admin'))
+
+
+def classify_p3a_eks_admin(resource):
+    return _p3a_status(resource, 'admin_grant_status', ('admin',),
+                       (), ('not_detected', 'cluster_admin'))
+
+
+def classify_p5d_eks_cluster(resource):
+    return _p5d_state(resource, 'p5d_workload_identity_status')
+
+
+eks.POLICIES.update({
+    'p5d-eks-cluster-v1': classify_p5d_eks_cluster,
+    'eks-api-cluster-admin-v1': classify_p3a_eks_cluster_admin,
+    'eks-api-wide-admin-v1': classify_p3a_eks_admin,
+    'eks-api-endpoint-v1': classify_eks_api_endpoint,
+    'eks-control-plane-audit-v1': classify_eks_control_plane_audit,
+})
+
+# elb
+import json
+from functools import lru_cache
+from pathlib import Path
+from ScoutSuite.core.evidence import elb
 
 @lru_cache(maxsize=1)
 def _classic_elb_catalog():
@@ -559,68 +657,146 @@ def classify_classic_elb_policy(policy):
     return 'unknown'
 
 
-def classify_access_analyzer(analyzer):
-    """Current account-visible analyzer state; CREATING or unknown is incomplete."""
-    if not isinstance(analyzer, dict):
+elb.POLICIES.update({
+    'classic-elb-tls-v1': classify_classic_elb_policy,
+})
+
+# elbv2
+import json
+from functools import lru_cache
+from pathlib import Path
+from ScoutSuite.core.evidence import elbv2
+from ScoutSuite.core.evidence.states import _classify_p3b
+
+@lru_cache(maxsize=1)
+def _alb_tls_catalog():
+    path = (Path(__file__).resolve().parents[1] / 'providers/aws/rules/catalogs'
+            / 'alb-tls-2026-11.json')
+    catalog = json.loads(path.read_text(encoding='utf-8'))
+    if catalog.get('schema_version') != 1 or not catalog.get('catalog_version'):
+        raise ValueError('Unsupported ALB TLS protocol catalog')
+    secure = catalog.get('allows_tls_1_2_or_newer_only', [])
+    legacy = catalog.get('allows_tls_before_1_2', [])
+    if (not secure or not legacy or set(secure) & set(legacy)
+            or len(set(secure)) != len(secure)
+            or len(set(legacy)) != len(legacy)):
+        raise ValueError('Invalid ALB TLS protocol catalog')
+    return frozenset(secure), frozenset(legacy)
+
+
+def classify_alb_listener_tls(listener):
+    """Evaluate protocol floor only, not cipher strength or FIPS compliance."""
+    if not isinstance(listener, dict):
         return 'unknown'
-    state = analyzer.get('status')
-    if state == 'ACTIVE':
-        return 'secure'
-    if state in ('FAILED', 'DISABLED'):
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_securityhub_standard(standard):
-    """Only READY is healthy; FAILED/INCOMPLETE are confirmed unhealthy."""
-    if not isinstance(standard, dict):
-        return 'unknown'
-    status = standard.get('status')
-    if status == 'READY':
-        return 'secure'
-    if status in ('FAILED', 'INCOMPLETE'):
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_ecr_registry_scanning(registry):
-    if not isinstance(registry, dict):
-        return 'unknown'
-    if registry.get('scan_type') == 'ENHANCED':
-        return 'secure'
-    if registry.get('scan_type') == 'BASIC':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_backup_protected_resource(resource):
-    """AWS Backup protected-resource *record*, not overall backup compliance."""
-    if not isinstance(resource,dict):
-        return 'unknown'
-    status=resource.get('p1_backup_evidence_status')
-    if status=='not_reported':
-        return 'insecure'
-    if status=='protected_record_observed':
-        return 'secure'  # Exact AWS Backup inventory record only.
-    if status=='not_applicable':
+    protocol = listener.get('Protocol')
+    if protocol in ('HTTP', 'TCP', 'UDP', 'TCP_UDP'):
         return 'not_applicable'
+    if protocol not in ('HTTPS', 'TLS'):
+        return 'unknown'
+    policy = listener.get('SslPolicy')
+    if not isinstance(policy, str) or not policy:
+        return 'unknown'
+    secure, legacy = _alb_tls_catalog()
+    if policy in secure:
+        return 'secure'
+    if policy in legacy:
+        return 'insecure'
     return 'unknown'
 
 
-def classify_cloudtrail_root_write_event(event):
-    if not isinstance(event,dict):
+def classify_alb_waf_protection(lb):
+    """Internet-facing ALB reachable from the whole internet with no AWS WAF web ACL."""
+    if not isinstance(lb, dict):
         return 'unknown'
-    if event.get('root_identity_verified') is True and event.get('management_write_verified') is True:
-        return 'insecure'  # Historical event observed, not proof of ongoing misuse.
+    return {'open_without_waf': 'insecure', 'aws_waf': 'secure', 'external_waf_likely': 'secure',
+            'restricted_origin': 'secure', 'not_internet_facing': 'not_applicable',
+            'not_applicable': 'not_applicable'}.get(lb.get('waf_protection_status'), 'unknown')
+
+
+def classify_p3b_backend_bypass(resource):
+    return _classify_p3b(resource, 'backend_bypass_status',
+                         'potential_bypass', 'no_direct_backend_path')
+
+
+def classify_p3b_hostname_cert(resource):
+    return _classify_p3b(resource, 'https_hostname_coverage_status',
+                         'mismatch', 'covered')
+
+
+def classify_p3d_alb_mismatch(resource):
+    return _classify_p3b(resource, 'p3d_health_mismatch_status',
+                         'response_mismatch', 'not_observed')
+
+
+def classify_p3d_other_unhealthy(resource):
+    return _classify_p3b(resource, 'p3d_unhealthy_status',
+                         'other_unhealthy', 'not_observed')
+
+
+elbv2.POLICIES.update({
+    'p3d-alb-health-mismatch-v1': classify_p3d_alb_mismatch,
+    'p3d-alb-other-unhealthy-v1': classify_p3d_other_unhealthy,
+    'p3b-alb-backend-bypass-v1': classify_p3b_backend_bypass,
+    'p3b-alb-hostname-cert-v1': classify_p3b_hostname_cert,
+    'alb-waf-protection-v1': classify_alb_waf_protection,
+    'alb-listener-tls-v1': classify_alb_listener_tls,
+})
+
+# glue
+from ScoutSuite.core.evidence import glue
+from ScoutSuite.core.evidence.states import _classify_p2
+
+def classify_p2_glue_catalog(resource):
+    return _classify_p2(resource, 'catalog_encryption_status',
+                        ('kms_not_configured',), ('kms_configured',), ('not_applicable',))
+
+
+def classify_p2_glue_password(resource):
+    return _classify_p2(resource, 'connection_password_status',
+                        ('unencrypted_response',), ('encrypted_response',),
+                        ('not_applicable',))
+
+
+glue.POLICIES.update({
+    'p2-glue-catalog-kms-v1': classify_p2_glue_catalog,
+    'p2-glue-password-response-v1': classify_p2_glue_password,
+})
+
+# guardduty
+from ScoutSuite.core.evidence import guardduty
+
+def classify_guardduty_region(region):
+    """No detector in a fully enumerated Region; denials stay UNKNOWN."""
+    if not isinstance(region, dict) or region.get('detector_census_status') != 'complete':
+        return 'unknown'
+    status = region.get('guardduty_status')
+    if status == 'not_enabled':
+        return 'insecure'
+    if status in ('enabled', 'detector_disabled'):
+        return 'secure'  # Detector exists; its state has a separate rule.
     return 'unknown'
 
 
-def classify_rds_proxy_tls(proxy):
-    if not isinstance(proxy,dict):
+def classify_guardduty_detector(detector):
+    """Disabled is a confirmed finding; unknown and missing status never pass."""
+    if not isinstance(detector, dict):
         return 'unknown'
-    return {'disabled':'insecure','enforced':'secure'}.get(
-        proxy.get('tls_status'),'unknown')
+    state = detector.get('status')
+    if state == 'ENABLED':
+        return 'secure'
+    if state == 'DISABLED':
+        return 'insecure'
+    return 'unknown'
 
+
+guardduty.POLICIES.update({
+    'guardduty-region-enablement-v1': classify_guardduty_region,
+    'guardduty-detector-state-v1': classify_guardduty_detector,
+})
+
+# iam
+from ScoutSuite.core.evidence import iam
+from ScoutSuite.core.evidence.states import _p4a_state, _p5d_state
 
 def classify_service_role_trust(role):
     if not isinstance(role, dict):
@@ -637,213 +813,107 @@ def classify_persistent_iam_key(user):
         user.get('persistent_key_review_status'), 'unknown')
 
 
-def classify_ecs_writable_root(task):
-    if not isinstance(task, dict):
-        return 'unknown'
-    status = task.get('writable_root_filesystem_status')
-    if status == 'not_applicable':
-        return 'not_applicable'
-    if task.get('writable_root_filesystem_observation_complete') is not True:
-        return 'unknown'
-    return {'writable': 'insecure', 'read_only': 'secure'}.get(status, 'unknown')
+def classify_p4a_security_contact(resource):
+    return _p4a_state(resource, 'security_contact_status',
+                       ('missing',), ('configured',))
 
 
-def classify_waf_explicit_rate(web_acl):
-    """Only explicitly configured ACL rules; other mitigations are not assessed."""
-    if not isinstance(web_acl, dict):
-        return 'unknown'
-    # A Count-only rate rule has no enforcing effect.
-    return {'present': 'secure', 'not_present': 'insecure',
-            'count_only': 'insecure'}.get(
-        web_acl.get('explicit_rate_based_rule_status'), 'unknown')
-
-
-def classify_ecs_task_privilege(task):
-    if not isinstance(task, dict):
-        return 'unknown'
-    if task.get('has_privileged_container') is True:
-        return 'insecure'
-    if task.get('privilege_observation_complete') is not True:
-        return 'unknown'
-    if task.get('has_privileged_container') is False:
-        return 'secure'
-    return 'unknown'
-
-
-def classify_eks_control_plane_audit(cluster):
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    status = cluster.get('audit_logging_enabled')
-    if status is True:
-        return 'secure'
-    if status is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_wafv2_association(web_acl):
-    """Unknown API/resource coverage must never imply an unused Web ACL."""
-    if not isinstance(web_acl, dict):
-        return 'unknown'
-    status = web_acl.get('association_status')
-    resources = web_acl.get('associated_resources')
-    if not isinstance(resources, list):
-        return 'unknown'
-    if status == 'associated' and resources:
-        return 'secure'
-    if (status == 'unused_candidate' and not resources
-            and web_acl.get('association_scope_complete') is True):
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_wafv2_empty_allow(web_acl):
-    """A verified empty, non-FMS Web ACL with ALLOW default cannot filter."""
-    if not isinstance(web_acl, dict):
-        return 'unknown'
-    action = web_acl.get('default_action')
-    count = web_acl.get('rule_count')
-    managed = web_acl.get('managed_by_firewall_manager')
-    before = web_acl.get('firewall_manager_pre_rules_count')
-    after = web_acl.get('firewall_manager_post_rules_count')
-    if action not in ('ALLOW', 'BLOCK') or not isinstance(count, int) or count < 0:
-        return 'unknown'
-    if managed is True or (before not in (None, 0)) or (after not in (None, 0)):
-        return 'unknown'
-    if managed is not False:
-        return 'unknown'
-    if action == 'ALLOW' and count == 0:
-        return 'insecure'
-    return 'secure'
-
-
-def classify_eks_api_endpoint(cluster):
-    """Public endpoint exposure requires explicit CIDR evidence."""
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    public = cluster.get('public_endpoint_access')
-    if public is False:
-        return 'secure'
-    if public is not True:
-        return 'unknown'
-    cidrs = cluster.get('public_access_cidrs')
-    if not isinstance(cidrs, list) or not cidrs or any(
-            not isinstance(value, str) for value in cidrs):
-        return 'unknown'
-    return 'insecure' if whole_internet(cidrs) else 'secure'
-
-
-def classify_ecs_container_insights(cluster):
-    """Only explicit ECS Container Insights settings constitute evidence."""
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    mode = cluster.get('container_insights')
-    if mode in ('enabled', 'enhanced'):
-        return 'secure'
-    if mode == 'disabled':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_ecr_tag_mutability(repository):
-    """Only plain MUTABLE is an actionable tag-overwrite configuration warning."""
-    if not isinstance(repository, dict):
-        return 'unknown'
-    mode = repository.get('image_tag_mutability')
-    if mode == 'MUTABLE':
-        return 'insecure'
-    if mode == 'IMMUTABLE':
-        return 'secure'
-    # Mixed policies, absent data and unexpected values require review.
-    return 'unknown'
-
-
-def classify_guardduty_detector(detector):
-    """Disabled is a confirmed finding; unknown and missing status never pass."""
-    if not isinstance(detector, dict):
-        return 'unknown'
-    state = detector.get('status')
-    if state == 'ENABLED':
-        return 'secure'
-    if state == 'DISABLED':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_organizations_features(organization):
-    """All-features is the prerequisite for organization policy governance."""
-    if not isinstance(organization, dict):
-        return 'unknown'
-    value = organization.get('feature_set')
-    if value == 'ALL':
-        return 'secure'
-    if value == 'CONSOLIDATED_BILLING':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_organizations_scp(root):
-    """Never turn missing/transitioning SCP evidence into a clean result."""
-    if not isinstance(root, dict):
-        return 'unknown'
-    status = root.get('scp_status')
-    if status == 'ENABLED':
-        return 'secure'
-    if status in ('DISABLED', 'NOT_ENABLED'):
-        return 'insecure'
-    if status == 'NOT_APPLICABLE':
-        return 'not_applicable'
-    return 'unknown'
-
-
-
-def classify_inspector2_account(account):
-    """An incomplete or transitional Inspector2 state is never a verified pass."""
-    if not isinstance(account, dict):
-        return 'unknown'
-    state = account.get('status')
-    if state == 'ENABLED':
-        return 'secure'
-    if state in ('DISABLED', 'SUSPENDED'):
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_inspector2_coverage(resource):
-    """Only confirmed INACTIVE scan records are flagged."""
+def classify_p4b_passrole_candidate(resource):
     if not isinstance(resource, dict):
         return 'unknown'
-    status = resource.get('scan_status')
-    if status == 'ACTIVE':
-        return 'secure'
-    if status == 'INACTIVE':
-        return 'insecure'
-    return 'unknown'
+    return 'insecure' if resource.get('p4b_passrole_path_status') == 'candidate' else (
+        'not_applicable' if resource.get('p4b_passrole_path_status') == 'not_applicable'
+        else 'unknown')
 
 
-def classify_inspector2_member(member):
-    """Member account visibility is not equivalent to healthy account state."""
-    if not isinstance(member, dict):
+def classify_p4b_broad_oidc(resource):
+    if not isinstance(resource, dict):
         return 'unknown'
-    status = member.get('account_status')
-    if status == 'ENABLED':
-        return 'secure'
-    if status in ('DISABLED', 'SUSPENDED'):
-        return 'insecure'
-    return 'unknown'
+    return 'insecure' if resource.get('p4b_oidc_scope_status') == 'broad_subject' else (
+        'not_applicable' if resource.get('p4b_oidc_scope_status') in
+        ('scoped_subject', 'not_applicable') else 'unknown')
 
 
-def classify_backup_vault_lock(vault):
-    """Only explicit Vault Lock state is evidence; absent does not imply clean."""
-    if not isinstance(vault, dict):
+def classify_p4b_privileged_oidc(resource):
+    if not isinstance(resource, dict):
         return 'unknown'
-    state = vault.get('locked')
-    if state is True:
-        return 'secure'
-    if state is False:
-        return 'insecure'
-    return 'unknown'
+    return 'insecure' if resource.get('p4b_privileged_oidc_status') == 'candidate' else (
+        'not_applicable' if resource.get('p4b_privileged_oidc_status') == 'not_applicable'
+        else 'unknown')
 
+
+def _p4b2_review(resource, field, candidate='candidate', not_applicable=()):
+    if not isinstance(resource, dict):
+        return 'unknown'
+    value = resource.get(field)
+    return ('insecure' if value == candidate else
+            'not_applicable' if value in not_applicable else 'unknown')
+
+
+def classify_p4b2_user_passrole(resource):
+    return _p4b2_review(resource, 'p4b2_user_passrole_status')
+
+
+def classify_p4b2_user_assumerole(resource):
+    return _p4b2_review(resource, 'p4b2_user_assumerole_status')
+
+
+def classify_p4b2_role_assumerole(resource):
+    return _p4b2_review(resource, 'p4b2_role_assumerole_status')
+
+
+def classify_p4b2_group_passrole(resource):
+    return _p4b2_review(resource, 'p4b2_group_passrole_status')
+
+
+def classify_p4b2_oidc_audience(resource):
+    return _p4b2_review(resource, 'p4b2_oidc_audience_status',
+                        'review', ('scoped', 'not_applicable'))
+
+
+def classify_p4b2_oidc_subject(resource):
+    return _p4b2_review(resource, 'p4b2_oidc_subject_status',
+                        'review', ('scoped', 'not_applicable'))
+
+
+def classify_p4b2_analyzer_warning(resource):
+    return _p4b2_review(resource, 'p4b2_access_analyzer_status',
+                        'security_warning')
+
+
+def classify_p5d_delegation(resource):
+    return _p5d_state(resource, 'p5d_service_delegation_status')
+
+
+def classify_p6d_data_path(resource):
+    return _p5d_state(resource, 'p6d_data_path_status')
+
+
+def classify_p5d_eks_role(resource):
+    return _p5d_state(resource, 'p5d_eks_identity_status')
+
+
+iam.POLICIES.update({
+    'p5d-iam-delegation-v1': classify_p5d_delegation,
+    'p6d-iam-data-path-v1': classify_p6d_data_path,
+    'p5d-eks-role-v1': classify_p5d_eks_role,
+    'iam-p4b2-user-passrole-v1': classify_p4b2_user_passrole,
+    'iam-p4b2-user-assumerole-v1': classify_p4b2_user_assumerole,
+    'iam-p4b2-role-assumerole-v1': classify_p4b2_role_assumerole,
+    'iam-p4b2-group-passrole-v1': classify_p4b2_group_passrole,
+    'iam-p4b2-oidc-audience-v1': classify_p4b2_oidc_audience,
+    'iam-p4b2-oidc-subject-v1': classify_p4b2_oidc_subject,
+    'iam-p4b2-analyzer-warning-v1': classify_p4b2_analyzer_warning,
+    'iam-p4b-passrole-v1': classify_p4b_passrole_candidate,
+    'iam-p4b-oidc-subject-v1': classify_p4b_broad_oidc,
+    'iam-p4b-privileged-oidc-v1': classify_p4b_privileged_oidc,
+    'p4a-security-contact-v1': classify_p4a_security_contact,
+    'iam-service-trust-scope-v1': classify_service_role_trust,
+    'iam-persistent-key-review-v1': classify_persistent_iam_key,
+})
+
+# identitycenter
+from ScoutSuite.core.evidence import identitycenter
 
 def classify_identitycenter_admin_assignment(assignment):
     """Warn on a confirmed AWS-managed AdministratorAccess assignment only."""
@@ -893,6 +963,581 @@ def classify_identitycenter_cross_account(assignment):
     return 'unknown'
 
 
+identitycenter.POLICIES.update({
+    'identitycenter-admin-assignment-v1': classify_identitycenter_admin,
+    'identitycenter-broad-assignment-v1': classify_identitycenter_broad,
+    'identitycenter-cross-account-admin-v1': classify_identitycenter_cross_account,
+    'identitycenter-admin-managed-policy-v1': classify_identitycenter_admin_assignment,
+})
+
+# inspector2
+from ScoutSuite.core.evidence import inspector2
+
+def classify_inspector2_account(account):
+    """An incomplete or transitional Inspector2 state is never a verified pass."""
+    if not isinstance(account, dict):
+        return 'unknown'
+    state = account.get('status')
+    if state == 'ENABLED':
+        return 'secure'
+    if state in ('DISABLED', 'SUSPENDED'):
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_inspector2_coverage(resource):
+    """Only confirmed INACTIVE scan records are flagged."""
+    if not isinstance(resource, dict):
+        return 'unknown'
+    status = resource.get('scan_status')
+    if status == 'ACTIVE':
+        return 'secure'
+    if status == 'INACTIVE':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_inspector2_member(member):
+    """Member account visibility is not equivalent to healthy account state."""
+    if not isinstance(member, dict):
+        return 'unknown'
+    status = member.get('account_status')
+    if status == 'ENABLED':
+        return 'secure'
+    if status in ('DISABLED', 'SUSPENDED'):
+        return 'insecure'
+    return 'unknown'
+
+
+inspector2.POLICIES.update({
+    'inspector2-member-state-v1': classify_inspector2_member,
+    'inspector2-account-state-v1': classify_inspector2_account,
+    'inspector2-scan-type-state-v1': classify_inspector2_account,
+    'inspector2-coverage-state-v1': classify_inspector2_coverage,
+})
+
+# kms
+from ScoutSuite.core.evidence import kms
+
+def classify_kms_automatic_rotation(key):
+    """Classify eligibility before treating rotation_enabled as evidence.
+
+    Return one of secure, insecure, unknown or not_applicable.
+    """
+    if not isinstance(key, dict):
+        return 'unknown'
+    manager = key.get('key_manager')
+    enabled = key.get('key_enabled')
+    if manager not in ('AWS', 'CUSTOMER') or enabled not in (True, False):
+        return 'unknown'
+    if manager == 'AWS' or enabled is False:
+        return 'not_applicable'
+
+    # For a customer-managed key, missing attributes are not proof of
+    # ineligibility. Explicit nonmatching attributes are not applicable.
+    expected = {'origin': 'AWS_KMS', 'key_spec': 'SYMMETRIC_DEFAULT',
+                'key_usage': 'ENCRYPT_DECRYPT'}
+    if any(key.get(field) is None for field in expected):
+        return 'unknown'
+    if any(key[field] != value for field, value in expected.items()):
+        return 'not_applicable'
+
+    status = key.get('rotation_status')
+    rotation = key.get('rotation_enabled')
+    if status == 'enabled' and rotation is True:
+        return 'secure'
+    if status == 'disabled' and rotation is False:
+        return 'insecure'
+    # Conflict, denied, malformed response, missing status or false-positive
+    # not_supported on an otherwise eligible key: cannot assert compliance.
+    return 'unknown'
+
+
+kms.POLICIES.update({
+    'kms-automatic-rotation-v1': classify_kms_automatic_rotation,
+})
+
+# macie
+from ScoutSuite.core.evidence import macie
+
+def classify_macie_session(region):
+    if not isinstance(region, dict) or region.get('session_verified') is not True:
+        return 'unknown'
+    if region.get('session_status') == 'ENABLED':
+        return 'secure'
+    if region.get('session_status') in ('NOT_ENABLED', 'PAUSED'):
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_macie_configuration(region):
+    if classify_macie_session(region) == 'insecure':
+        return 'not_applicable'
+    if (classify_macie_session(region) != 'secure'
+            or region.get('automated_discovery_verified') is not True):
+        return 'unknown'
+    if region.get('automated_discovery_status') == 'ENABLED':
+        return 'secure'  # Configuration only, not successful classification.
+    if (region.get('automated_discovery_status') == 'DISABLED'
+            and region.get('jobs_complete') is True
+            and type(region.get('jobs_count')) is int and region['jobs_count'] >= 0):
+        return 'insecure' if region['jobs_count'] == 0 else 'secure'
+    return 'unknown'
+
+
+def classify_macie_bucket(bucket):
+    if isinstance(bucket, dict) and bucket.get('coverage_status') in (
+            'ERROR', 'STALE_ACTIVITY', 'NO_RECENT_ACTIVITY_EVIDENCE', 'NO_MONITORING_CONFIGURED'):
+        return 'insecure'
+    # Recent activity does not establish that objects were classified successfully.
+    return 'unknown'
+
+
+def classify_macie_recency(job):
+    if not isinstance(job, dict):
+        return 'unknown'
+    if job.get('type') == 'ONE_TIME':
+        return 'not_applicable'
+    if job.get('type') != 'SCHEDULED':
+        return 'unknown'
+    if job.get('stale') is True:
+        return 'insecure'
+    age = job.get('last_run_age_days')
+    if type(age) in (int, float) and 0 <= age <= 45:
+        return 'secure'  # Run recency only, not successful classification.
+    return 'unknown'
+
+
+def classify_macie_execution(job):
+    if not isinstance(job, dict):
+        return 'unknown'
+    if job.get('execution_issue') is True:
+        return 'insecure'
+    if job.get('execution_success_evidence') is True:
+        return 'secure'  # No reported execution errors, not content coverage.
+    return 'unknown'
+
+
+macie.POLICIES.update({
+    'macie-session-v1': classify_macie_session,
+    'macie-no-classification-v1': classify_macie_configuration,
+    'macie-bucket-coverage-v1': classify_macie_bucket,
+    'macie-job-recency-v1': classify_macie_recency,
+    'macie-job-execution-v1': classify_macie_execution,
+})
+
+# networkfirewall
+from ScoutSuite.core.evidence import networkfirewall
+from ScoutSuite.core.evidence.states import by_rule_file
+
+def _classify_routing(resource, field):
+    state = resource.get('routing_status')
+    if state not in ('endpoint_referenced', 'inactive_or_unready', 'no_endpoint_routes'):
+        return 'unknown'
+    bad = 'no_endpoint_routes' if field == 'no_endpoint_routes' else 'inactive_or_unready'
+    return 'insecure' if state == bad else 'secure'  # Routing references only.
+
+
+def _classify_default_actions(actions):
+    if isinstance(actions, list) and actions and all(isinstance(x, str) for x in actions):
+        return 'insecure' if 'aws:pass' in actions else 'secure'
+    return 'unknown'
+
+
+def _classify_firewall_review(resource, field):
+    if not isinstance(resource, dict):
+        return 'unknown'
+    if field in ('no_endpoint_routes', 'routing_not_ready'):
+        return _classify_routing(resource, field)
+    if resource.get('logging_complete' if field == 'logging_disabled' else 'detail_complete') is not True:
+        return 'unknown'
+    if resource.get(field) is True:
+        return 'insecure'
+    if field == 'logging_disabled':
+        destinations = resource.get('logging_destinations')
+        return 'secure' if isinstance(destinations, list) and destinations else 'unknown'
+    if field in ('stateless_default_pass', 'stateless_fragment_default_pass'):
+        return _classify_default_actions(resource.get(field.replace('_pass', '_actions')))
+    # A negative heuristic (e.g. no broad signature) is not verified protection.
+    return 'unknown'
+
+
+def _firewall_classifier(rule):
+    return by_rule_file(rule, 'networkfirewall', networkfirewall.FILES, _classify_firewall_review)
+
+
+networkfirewall.BOUND.update({
+    'networkfirewall-m10-m-v1': _firewall_classifier,
+})
+
+# organizations
+from ScoutSuite.core.evidence import organizations
+
+def classify_organizations_features(organization):
+    """All-features is the prerequisite for organization policy governance."""
+    if not isinstance(organization, dict):
+        return 'unknown'
+    value = organization.get('feature_set')
+    if value == 'ALL':
+        return 'secure'
+    if value == 'CONSOLIDATED_BILLING':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_organizations_scp(root):
+    """Never turn missing/transitioning SCP evidence into a clean result."""
+    if not isinstance(root, dict):
+        return 'unknown'
+    status = root.get('scp_status')
+    if status == 'ENABLED':
+        return 'secure'
+    if status in ('DISABLED', 'NOT_ENABLED'):
+        return 'insecure'
+    if status == 'NOT_APPLICABLE':
+        return 'not_applicable'
+    return 'unknown'
+
+
+organizations.POLICIES.update({
+    'organizations-features-v1': classify_organizations_features,
+    'organizations-root-scp-v1': classify_organizations_scp,
+})
+
+# rds
+import json
+from functools import lru_cache
+from pathlib import Path
+from ScoutSuite.core.evidence import rds
+from ScoutSuite.core.evidence.states import _p3a_status, _p4a_state
+
+@lru_cache(maxsize=1)
+def _rds_ca_catalog():
+    path = (Path(__file__).resolve().parents[1] / 'providers/aws/rules/catalogs'
+            / 'rds-ca-2026-11.json')
+    catalog = json.loads(path.read_text(encoding='utf-8'))
+    if catalog.get('schema_version') != 1 or not catalog.get('catalog_version'):
+        raise ValueError('Unsupported RDS CA reference catalog')
+    current = catalog.get('current_ca', [])
+    deprecated = catalog.get('deprecated_ca', [])
+    if (not current or not deprecated or set(current) & set(deprecated)
+            or len(set(current)) != len(current)
+            or len(set(deprecated)) != len(deprecated)):
+        raise ValueError('Invalid RDS CA reference catalog')
+    return frozenset(current), frozenset(deprecated)
+
+
+def classify_rds_deletion_protection(instance):
+    """Only standalone DB instances; cluster members need DBCluster evidence."""
+    if not isinstance(instance, dict):
+        return 'unknown'
+    membership = instance.get('is_cluster_member')
+    if membership is True:
+        return 'not_applicable'
+    if membership is not False:
+        return 'unknown'
+    value = instance.get('DeletionProtection')
+    if value is True:
+        return 'secure'
+    if value is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_rds_cluster_deletion_protection(cluster):
+    """Aurora and Multi-AZ DB clusters, counted once per DBClusterIdentifier."""
+    if not isinstance(cluster, dict):
+        return 'unknown'
+    value = cluster.get('DeletionProtection')
+    if value is True:
+        return 'secure'
+    if value is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_rds_ca_lifecycle(instance):
+    """Current, deprecated or unknown CA; never invent validity for new names."""
+    if not isinstance(instance, dict):
+        return 'unknown'
+    identifier = instance.get('CACertificateIdentifier')
+    if not isinstance(identifier, str) or not identifier:
+        return 'unknown'
+    current, deprecated = _rds_ca_catalog()
+    if identifier in current:
+        return 'secure'
+    if identifier in deprecated:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_rds_proxy_tls(proxy):
+    if not isinstance(proxy,dict):
+        return 'unknown'
+    return {'disabled':'insecure','enforced':'secure'}.get(
+        proxy.get('tls_status'),'unknown')
+
+
+def classify_p3a_rds_empty(resource):
+    return _p3a_status(resource, 'target_health_status', ('no_targets',),
+                       ('healthy', 'degraded', 'all_unavailable', 'transitioning'),
+                       ('not_applicable',))
+
+
+def classify_p3a_rds_unavailable(resource):
+    return _p3a_status(resource, 'target_health_status', ('all_unavailable',),
+                       ('healthy', 'degraded', 'no_targets', 'transitioning'),
+                       ('not_applicable',))
+
+
+def classify_p3a_rds_degraded(resource):
+    return _p3a_status(resource, 'target_health_status', ('degraded',),
+                       ('healthy', 'all_unavailable', 'no_targets', 'transitioning'),
+                       ('not_applicable',))
+
+
+def classify_p3d_rds_metric_alarm(resource):
+    if not isinstance(resource, dict):
+        return 'unknown'
+    status = resource.get('rds_alarm_status')
+    return ('insecure' if status in ('missing', 'no_action') else
+            'secure' if status == 'actionable' else
+            'not_applicable' if status == 'not_applicable' else 'unknown')
+
+
+def classify_p3d_rds_event_subscription(resource):
+    if not isinstance(resource, dict):
+        return 'unknown'
+    status = resource.get('rds_event_subscription_status')
+    return ('insecure' if status in ('missing', 'inactive') else
+            'secure' if status == 'active' else
+            'not_applicable' if status == 'not_applicable' else 'unknown')
+
+
+def classify_p4a_rds_enhanced_monitoring(resource):
+    return _p4a_state(resource, 'enhanced_monitoring_status',
+                       ('disabled',), ('enabled',), ('not_applicable',))
+
+
+def classify_p4a_rds_query_metrics(resource):
+    return _p4a_state(resource, 'detailed_query_metrics_status',
+                       ('disabled',), ('enabled',), ('not_applicable',))
+
+
+def classify_p4a_rds_iam_auth(resource):
+    return _p4a_state(resource, 'iam_db_auth_status',
+                       ('disabled',), ('enabled',), ('not_applicable',))
+
+
+def classify_p4a_rds_baseline(resource):
+    return _p4a_state(resource, 'monitoring_auth_baseline_status',
+                       ('all_disabled',), ('not_all_disabled',), ('not_applicable',))
+
+
+rds.POLICIES.update({
+    'p4a-rds-enhanced-monitoring-v1': classify_p4a_rds_enhanced_monitoring,
+    'p4a-rds-detailed-query-v1': classify_p4a_rds_query_metrics,
+    'p4a-rds-iam-db-auth-v1': classify_p4a_rds_iam_auth,
+    'p4a-rds-all-disabled-v1': classify_p4a_rds_baseline,
+    'p3d-rds-metric-alarm-v1': classify_p3d_rds_metric_alarm,
+    'p3d-rds-event-subscription-v1': classify_p3d_rds_event_subscription,
+    'rds-proxy-targets-empty-v1': classify_p3a_rds_empty,
+    'rds-proxy-targets-unavailable-v1': classify_p3a_rds_unavailable,
+    'rds-proxy-targets-degraded-v1': classify_p3a_rds_degraded,
+    'cis71-rds-deletion-protection-v1': classify_rds_deletion_protection,
+    'cis71-rds-cluster-deletion-protection-v1': classify_rds_cluster_deletion_protection,
+    'rds-proxy-require-tls-v1': classify_rds_proxy_tls,
+    'rds-ca-lifecycle-v1': classify_rds_ca_lifecycle,
+})
+
+# s3
+from ScoutSuite.core.evidence import s3
+from ScoutSuite.core.evidence.states import _classify_p3b, _p5d_state
+
+def classify_s3_encryption(bucket):
+    """Check observed new-write encryption, not all historical S3 objects."""
+    if not isinstance(bucket, dict):
+        return 'unknown'
+    evidence = bucket.get('encryption_evidence')
+    algorithm = bucket.get('default_encryption_algorithm')
+    enabled = bucket.get('default_encryption_enabled')
+    if (enabled is True and evidence in ('api', 'aws_baseline')
+            and algorithm in ('AES256', 'aws:kms', 'aws:kms:dsse')):
+        return 'secure'
+    # A positively observed disabled configuration could be insecure, but
+    # absence of an explicit configuration is SSE-S3 since January 2023.
+    if enabled is False and evidence == 'api':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_s3_block_public_access(bucket):
+    """Evaluate effective S3 BPA across the four flags, never infer no public access."""
+    if not isinstance(bucket, dict):
+        return 'unknown'
+    state = bucket.get('effective_bpa_review')
+    if state == 'complete':
+        return 'secure'
+    if state == 'missing':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_s3_secure_transport(bucket):
+    if not isinstance(bucket, dict):
+        return 'unknown'
+    status = bucket.get('secure_transport_enabled')
+    if status is True:
+        return 'secure'
+    if status is False:
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_s3_bucket_exposure(bucket):
+    if not isinstance(bucket, dict):
+        return 'unknown'
+    state = bucket.get('public_exposure_status')
+    if state == 'exposed':
+        return 'insecure'
+    if state == 'no_bucket_level_exposure_detected':
+        return 'secure'
+    return 'unknown'
+
+
+def classify_m10q_s3_backup(bucket):
+    """A recovery point and past job do not prove an ongoing backup schedule."""
+    if not isinstance(bucket, dict):
+        return 'unknown'
+    evidence = bucket.get('m10q_backup')
+    if not isinstance(evidence, dict):
+        return 'unknown'
+    if evidence.get('state') in ('not_reported', 'partial_evidence'):
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_m10q_s3_target_reference(point):
+    """A missing target is actionable only with verified own-account census."""
+    if not isinstance(point, dict):
+        return 'unknown'
+    evidence = point.get('m10q_bucket_target')
+    if not isinstance(evidence, dict):
+        return 'unknown'
+    status = evidence.get('status')
+    if status in ('not_in_local_bucket_inventory',
+                  'not_in_local_directory_bucket_inventory'):
+        return 'insecure'
+    if status in ('observed_local_bucket', 'observed_directory_bucket'):
+        return 'secure'  # Inventory reference, NOT evidence of safe access.
+    if status == 'foreign_account':
+        return 'not_applicable'
+    return 'unknown'
+
+
+def classify_p3b_object_lock(resource):
+    return _classify_p3b(resource, 'object_lock_status', 'absent', 'enabled')
+
+
+def classify_p3b_object_lock_default_retention(resource):
+    return _classify_p3b(resource, 'object_lock_default_retention_status',
+                         'missing', 'configured')
+
+
+def classify_p5d_cross_account(resource):
+    return _p5d_state(resource, 'p5d_cross_account_status')
+
+
+s3.POLICIES.update({
+    'p5d-cross-account-v1': classify_p5d_cross_account,
+    'p3b-s3-object-lock-v1': classify_p3b_object_lock,
+    'p3b-s3-object-lock-retention-v1': classify_p3b_object_lock_default_retention,
+    'cis71-s3-bpa-v1': classify_s3_block_public_access,
+    'm10q-s3-target-reference-v2': classify_m10q_s3_target_reference,
+    'm10q-s3-backup-evidence-v1': classify_m10q_s3_backup,
+    's3-new-write-encryption-v1': classify_s3_encryption,
+    's3-secure-transport-v1': classify_s3_secure_transport,
+    's3-bucket-level-exposure-v1': classify_s3_bucket_exposure,
+})
+
+# secretsmanager
+from ScoutSuite.core.evidence import secretsmanager
+
+def _secret_field(secret, field, verdicts):
+    if not isinstance(secret, dict):
+        return 'unknown'
+    return verdicts.get(secret.get(field), 'unknown')
+
+
+def classify_secret_rotation(secret):
+    """Rotation of a live secret; undescribed secrets stay UNKNOWN."""
+    return _secret_field(secret, 'rotation_status', {
+        'enabled': 'secure', 'disabled': 'insecure', 'scheduled_for_deletion': 'not_applicable'})
+
+
+def classify_secret_unused(secret):
+    """No retrieval within the threshold, or never retrieved since creation beyond it."""
+    return _secret_field(secret, 'unused_status', {
+        'unused': 'insecure', 'in_use': 'secure', 'recently_created': 'secure',
+        'scheduled_for_deletion': 'not_applicable'})
+
+
+def classify_secret_policy_public(secret):
+    """Allow to '*' (or NotPrincipal) without a caller-binding condition; unreadable policy is UNKNOWN."""
+    return _secret_field(secret, 'policy_exposure', {
+        'public': 'insecure', 'cross_account': 'secure', 'conditional': 'secure',
+        'private': 'secure', 'none': 'secure'})
+
+
+def classify_secret_policy_cross_account(secret):
+    """Named principals outside the owning account; public policies have their own rule."""
+    return _secret_field(secret, 'policy_exposure', {
+        'cross_account': 'insecure', 'public': 'not_applicable', 'conditional': 'secure',
+        'private': 'secure', 'none': 'secure'})
+
+
+secretsmanager.POLICIES.update({
+    'secretsmanager-rotation-v1': classify_secret_rotation,
+    'secretsmanager-unused-v1': classify_secret_unused,
+    'secretsmanager-policy-public-v1': classify_secret_policy_public,
+    'secretsmanager-policy-cross-account-v1': classify_secret_policy_cross_account,
+})
+
+# securityhub
+from ScoutSuite.core.evidence import securityhub
+
+def classify_securityhub_subscription(region):
+    """Known subscription or explicit AWS not-subscribed response, not a permissions guess."""
+    if not isinstance(region, dict):
+        return 'unknown'
+    status = region.get('hub_subscription_status')
+    if status == 'enabled':
+        return 'secure'
+    if status == 'not_subscribed':
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_securityhub_standard(standard):
+    """Only READY is healthy; FAILED/INCOMPLETE are confirmed unhealthy."""
+    if not isinstance(standard, dict):
+        return 'unknown'
+    status = standard.get('status')
+    if status == 'READY':
+        return 'secure'
+    if status in ('FAILED', 'INCOMPLETE'):
+        return 'insecure'
+    return 'unknown'
+
+
+securityhub.POLICIES.update({
+    'cis71-securityhub-subscription-v1': classify_securityhub_subscription,
+    'securityhub-standard-state-v1': classify_securityhub_standard,
+})
+
+# ssm
+from ScoutSuite.core.evidence import ssm
+from ScoutSuite.core.evidence.states import _classify_p2, _p4a_state
 
 def classify_ssm_unmanaged(node):
     if not isinstance(node, dict):
@@ -968,417 +1613,8 @@ def classify_ssm_missing_patches(node):
     return 'unknown'
 
 
-
-def classify_m10q_ec2_inspector(instance):
-    """Missing from a complete Inspector listing is an evidence gap, not ineligibility."""
-    if not isinstance(instance, dict):
-        return 'unknown'
-    evidence = instance.get('m10q_inspector')
-    if not isinstance(evidence, dict):
-        return 'unknown'
-    state = evidence.get('state')
-    if state == 'not_reported':
-        return 'insecure'
-    if state == 'active_observed':
-        return 'secure'  # Active coverage record, not a completed scan.
-    if state == 'not_applicable':
-        return 'not_applicable'
-    # Inactive records have their own Inspector rule. Do not double-count.
-    return 'unknown'
-
-
-def classify_m10q_ecr_image_scanning(repository):
-    """Config and Inspector enrollment never prove a particular image was scanned."""
-    if not isinstance(repository, dict):
-        return 'unknown'
-    if repository.get('m10q_repository_scan_gap_candidate') is True:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_m10q_s3_backup(bucket):
-    """A recovery point and past job do not prove an ongoing backup schedule."""
-    if not isinstance(bucket, dict):
-        return 'unknown'
-    evidence = bucket.get('m10q_backup')
-    if not isinstance(evidence, dict):
-        return 'unknown'
-    if evidence.get('state') in ('not_reported', 'partial_evidence'):
-        return 'insecure'
-    return 'unknown'
-
-
-
-def classify_m10q_s3_target_reference(point):
-    """A missing target is actionable only with verified own-account census."""
-    if not isinstance(point, dict):
-        return 'unknown'
-    evidence = point.get('m10q_bucket_target')
-    if not isinstance(evidence, dict):
-        return 'unknown'
-    status = evidence.get('status')
-    if status in ('not_in_local_bucket_inventory',
-                  'not_in_local_directory_bucket_inventory'):
-        return 'insecure'
-    if status in ('observed_local_bucket', 'observed_directory_bucket'):
-        return 'secure'  # Inventory reference, NOT evidence of safe access.
-    if status == 'foreign_account':
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_macie_session(region):
-    if not isinstance(region, dict) or region.get('session_verified') is not True:
-        return 'unknown'
-    if region.get('session_status') == 'ENABLED':
-        return 'secure'
-    if region.get('session_status') in ('NOT_ENABLED', 'PAUSED'):
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_macie_configuration(region):
-    if classify_macie_session(region) == 'insecure':
-        return 'not_applicable'
-    if (classify_macie_session(region) != 'secure'
-            or region.get('automated_discovery_verified') is not True):
-        return 'unknown'
-    if region.get('automated_discovery_status') == 'ENABLED':
-        return 'secure'  # Configuration only, not successful classification.
-    if (region.get('automated_discovery_status') == 'DISABLED'
-            and region.get('jobs_complete') is True
-            and type(region.get('jobs_count')) is int and region['jobs_count'] >= 0):
-        return 'insecure' if region['jobs_count'] == 0 else 'secure'
-    return 'unknown'
-
-
-def classify_macie_bucket(bucket):
-    if isinstance(bucket, dict) and bucket.get('coverage_status') in (
-            'ERROR', 'STALE_ACTIVITY', 'NO_RECENT_ACTIVITY_EVIDENCE', 'NO_MONITORING_CONFIGURED'):
-        return 'insecure'
-    # Recent activity does not establish that objects were classified successfully.
-    return 'unknown'
-
-
-def classify_macie_recency(job):
-    if not isinstance(job, dict):
-        return 'unknown'
-    if job.get('type') == 'ONE_TIME':
-        return 'not_applicable'
-    if job.get('type') != 'SCHEDULED':
-        return 'unknown'
-    if job.get('stale') is True:
-        return 'insecure'
-    age = job.get('last_run_age_days')
-    if type(age) in (int, float) and 0 <= age <= 45:
-        return 'secure'  # Run recency only, not successful classification.
-    return 'unknown'
-
-
-def classify_macie_execution(job):
-    if not isinstance(job, dict):
-        return 'unknown'
-    if job.get('execution_issue') is True:
-        return 'insecure'
-    if job.get('execution_success_evidence') is True:
-        return 'secure'  # No reported execution errors, not content coverage.
-    return 'unknown'
-
-
-
-# P2 configuration-only evidence policies. Do not promote an observed baseline
-# setting to verified compliance with customer-specific controls.
-def _classify_p2(resource, field, bad, good, not_applicable=()):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    value = resource.get(field)
-    if value in bad:
-        return 'insecure'
-    if value in good:
-        return 'secure'
-    if value in not_applicable:
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_p2_log_retention(resource):
-    return _classify_p2(resource, 'retention_status', ('unlimited',), ('configured',))
-
-
-def classify_p2_log_kms(resource):
-    return _classify_p2(resource, 'customer_kms_status', ('aws_managed',), ('customer_kms',))
-
-
-def classify_p2_alarm_actions(resource):
-    return _classify_p2(resource, 'monitoring_action_status',
-                        ('disabled',), ('enabled',), ('not_applicable',))
-
-
-def classify_p2_account_imds(resource):
-    return _classify_p2(resource, 'account_imds_default_status',
-                        ('not_required',), ('required', 'required_default'))
-
-
-def classify_p2_sg_egress(resource):
-    return _classify_p2(resource, 'egress_world_all_protocols_status',
-                        ('unrestricted',), ('restricted',), ('not_applicable',))
-
-
-def classify_p2_ssh_reuse(resource):
-    return _classify_p2(resource, 'ssh_key_reuse_status',
-                        ('reused',), ('unique',), ('not_applicable',))
-
-
-def classify_p2_athena_enforcement(resource):
-    return _classify_p2(resource, 'enforcement_status',
-                        ('not_enforced',), ('enforced',), ('not_applicable',))
-
-
-def classify_p2_athena_kms(resource):
-    return _classify_p2(resource, 'query_result_kms_status',
-                        ('kms_not_enforced',), ('kms_enforced',), ('not_applicable',))
-
-
-def classify_p2_glue_catalog(resource):
-    return _classify_p2(resource, 'catalog_encryption_status',
-                        ('kms_not_configured',), ('kms_configured',), ('not_applicable',))
-
-
-def classify_p2_glue_password(resource):
-    return _classify_p2(resource, 'connection_password_status',
-                        ('unencrypted_response',), ('encrypted_response',),
-                        ('not_applicable',))
-
-
 def classify_p2_ssm_public(resource):
     return _classify_p2(resource, 'public_sharing_status', ('public',), ('private',))
-
-
-
-# P3-A classifiers: bounded AWS observations, not penetration-test proof,
-# full Kubernetes RBAC enumeration or verified backup recovery objectives.
-def _p3a_status(resource, field, bad, good=(), na=()):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    value = resource.get(field)
-    if value in bad:
-        return 'insecure'
-    if value in good:
-        return 'secure'
-    if value in na:
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_p3a_rds_empty(resource):
-    return _p3a_status(resource, 'target_health_status', ('no_targets',),
-                       ('healthy', 'degraded', 'all_unavailable', 'transitioning'),
-                       ('not_applicable',))
-
-
-def classify_p3a_rds_unavailable(resource):
-    return _p3a_status(resource, 'target_health_status', ('all_unavailable',),
-                       ('healthy', 'degraded', 'no_targets', 'transitioning'),
-                       ('not_applicable',))
-
-
-def classify_p3a_rds_degraded(resource):
-    return _p3a_status(resource, 'target_health_status', ('degraded',),
-                       ('healthy', 'all_unavailable', 'no_targets', 'transitioning'),
-                       ('not_applicable',))
-
-
-def classify_p3a_eks_cluster_admin(resource):
-    return _p3a_status(resource, 'admin_grant_status', ('cluster_admin',),
-                       (), ('not_detected', 'admin'))
-
-
-def classify_p3a_eks_admin(resource):
-    return _p3a_status(resource, 'admin_grant_status', ('admin',),
-                       (), ('not_detected', 'cluster_admin'))
-
-
-def classify_p3a_backup_failed(resource):
-    return _p3a_status(resource, 'latest_restore_job_status', ('failed',),
-                       ('completed',))
-
-
-def classify_p3a_backup_validation(resource):
-    return _p3a_status(resource, 'latest_validation_status', ('failed',),
-                       ('successful',))
-
-
-def classify_p3a_backup_freshness(resource):
-    return _p3a_status(resource, 'restore_testing_schedule_status',
-                       ('stale', 'never_executed_stale'), ('recent',),
-                       ('not_yet_due',))
-
-
-# These published policies cover multiple rules, so bind each to its exact
-# filename/path/observed field instead of guessing from unrelated resource flags.
-SCOPED_POLICIES = {
-    'networkfirewall-m10-m-v1': {
-        'networkfirewall-broad-pass-rule.json': ('rule_groups', 'broad_pass'),
-        'networkfirewall-stateless-default-pass.json': ('policies', 'stateless_default_pass'),
-        'networkfirewall-fragment-default-pass.json': ('policies', 'stateless_fragment_default_pass'),
-        'networkfirewall-logging-disabled.json': ('firewalls', 'logging_disabled'),
-        'networkfirewall-no-route-references.json': ('firewalls', 'no_endpoint_routes'),
-        'networkfirewall-routes-not-ready.json': ('firewalls', 'routing_not_ready'),
-    },
-    'bedrock-m10-r-v1': {
-        'bedrock-invocation-logging-review.json': (None, 'invocation_logging_review'),
-        'bedrock-agent-no-explicit-guardrail-review.json': ('agents', 'no_explicit_guardrail_review'),
-    },
-}
-
-
-def _classify_scoped_review(resource, field):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    if field in ('no_endpoint_routes', 'routing_not_ready'):
-        state = resource.get('routing_status')
-        if state not in ('endpoint_referenced', 'inactive_or_unready', 'no_endpoint_routes'):
-            return 'unknown'
-        bad = 'no_endpoint_routes' if field == 'no_endpoint_routes' else 'inactive_or_unready'
-        return 'insecure' if state == bad else 'secure'  # Routing references only.
-    verified = {
-        'logging_disabled': 'logging_complete',
-        'broad_pass': 'detail_complete',
-        'stateless_default_pass': 'detail_complete',
-        'stateless_fragment_default_pass': 'detail_complete',
-        'invocation_logging_review': 'logging_verified',
-        'no_explicit_guardrail_review': 'detail_verified',
-    }[field]
-    if resource.get(verified) is not True:
-        return 'unknown'
-    if resource.get(field) is True:
-        return 'insecure'
-    if field == 'logging_disabled' and isinstance(resource.get('logging_destinations'), list):
-        return 'secure' if resource['logging_destinations'] else 'unknown'
-    if field in ('stateless_default_pass', 'stateless_fragment_default_pass'):
-        actions = resource.get(field.replace('_pass', '_actions'))
-        if isinstance(actions, list) and actions and all(isinstance(x, str) for x in actions):
-            return 'insecure' if 'aws:pass' in actions else 'secure'
-    if (field == 'no_explicit_guardrail_review'
-            and isinstance(resource.get('guardrail_identifier'), str) and resource['guardrail_identifier']):
-        return 'secure'  # Explicit attachment, not validated runtime effectiveness.
-    if field == 'invocation_logging_review':
-        config = resource.get('logging_config')
-        if isinstance(config, dict) and any(config.get(k) is True for k in (
-                'text_enabled', 'image_enabled', 'embedding_enabled', 'audio_enabled', 'video_enabled')):
-            return 'secure'
-    # A negative heuristic (e.g. no broad signature) is not verified protection.
-    return 'unknown'
-
-
-def _classify_p3b(resource, field, bad, good, not_applicable='not_applicable'):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    value = resource.get(field)
-    if value == bad:
-        return 'insecure'
-    if value == good:
-        return 'secure'
-    if value == not_applicable:
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_p3b_backend_bypass(resource):
-    return _classify_p3b(resource, 'backend_bypass_status',
-                         'potential_bypass', 'no_direct_backend_path')
-
-
-def classify_p3b_hostname_cert(resource):
-    return _classify_p3b(resource, 'https_hostname_coverage_status',
-                         'mismatch', 'covered')
-
-
-def classify_p3b_object_lock(resource):
-    return _classify_p3b(resource, 'object_lock_status', 'absent', 'enabled')
-
-
-def classify_p3b_object_lock_default_retention(resource):
-    return _classify_p3b(resource, 'object_lock_default_retention_status',
-                         'missing', 'configured')
-
-
-
-def classify_p3d_alb_mismatch(resource):
-    return _classify_p3b(resource, 'p3d_health_mismatch_status',
-                         'response_mismatch', 'not_observed')
-
-
-def classify_p3d_other_unhealthy(resource):
-    return _classify_p3b(resource, 'p3d_unhealthy_status',
-                         'other_unhealthy', 'not_observed')
-
-
-def classify_p3d_broad_s3_read(resource):
-    return _classify_p3b(resource, 's3_wildcard_read_status',
-                         'broad_grant_candidate', 'no_broad_grant_observed')
-
-
-def classify_p3d_rds_metric_alarm(resource):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    status = resource.get('rds_alarm_status')
-    return ('insecure' if status in ('missing', 'no_action') else
-            'secure' if status == 'actionable' else
-            'not_applicable' if status == 'not_applicable' else 'unknown')
-
-
-def classify_p3d_rds_event_subscription(resource):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    status = resource.get('rds_event_subscription_status')
-    return ('insecure' if status in ('missing', 'inactive') else
-            'secure' if status == 'active' else
-            'not_applicable' if status == 'not_applicable' else 'unknown')
-
-
-
-def _p4a_state(resource, field, bad, good, na=()):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    status = resource.get(field)
-    if status in bad:
-        return 'insecure'
-    if status in good:
-        return 'secure'
-    if status in na:
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_p4a_default_vpc(resource):
-    return _p4a_state(resource, 'default_vpc_gateway_status',
-                       ('unused_candidate',), ('in_use',), ('not_applicable',))
-
-
-def classify_p4a_security_contact(resource):
-    return _p4a_state(resource, 'security_contact_status',
-                       ('missing',), ('configured',))
-
-
-def classify_p4a_rds_enhanced_monitoring(resource):
-    return _p4a_state(resource, 'enhanced_monitoring_status',
-                       ('disabled',), ('enabled',), ('not_applicable',))
-
-
-def classify_p4a_rds_query_metrics(resource):
-    return _p4a_state(resource, 'detailed_query_metrics_status',
-                       ('disabled',), ('enabled',), ('not_applicable',))
-
-
-def classify_p4a_rds_iam_auth(resource):
-    return _p4a_state(resource, 'iam_db_auth_status',
-                       ('disabled',), ('enabled',), ('not_applicable',))
-
-
-def classify_p4a_rds_baseline(resource):
-    return _p4a_state(resource, 'monitoring_auth_baseline_status',
-                       ('all_disabled',), ('not_all_disabled',), ('not_applicable',))
 
 
 def classify_p4a_ssm_sharing_setting(resource):
@@ -1386,349 +1622,84 @@ def classify_p4a_ssm_sharing_setting(resource):
                        ('enabled',), ('blocked',))
 
 
-def classify_p4a_ec2_detailed(resource):
-    return _p4a_state(resource, 'detailed_monitoring_status',
-                       ('basic',), ('detailed',), ('not_applicable',))
-
-
-
-def classify_p4b_passrole_candidate(resource):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    return 'insecure' if resource.get('p4b_passrole_path_status') == 'candidate' else (
-        'not_applicable' if resource.get('p4b_passrole_path_status') == 'not_applicable'
-        else 'unknown')
-
-
-def classify_p4b_broad_oidc(resource):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    return 'insecure' if resource.get('p4b_oidc_scope_status') == 'broad_subject' else (
-        'not_applicable' if resource.get('p4b_oidc_scope_status') in
-        ('scoped_subject', 'not_applicable') else 'unknown')
-
-
-def classify_p4b_privileged_oidc(resource):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    return 'insecure' if resource.get('p4b_privileged_oidc_status') == 'candidate' else (
-        'not_applicable' if resource.get('p4b_privileged_oidc_status') == 'not_applicable'
-        else 'unknown')
-
-
-
-def _p4b2_review(resource, field, candidate='candidate', not_applicable=()):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    value = resource.get(field)
-    return ('insecure' if value == candidate else
-            'not_applicable' if value in not_applicable else 'unknown')
-
-
-def classify_p4b2_user_passrole(resource):
-    return _p4b2_review(resource, 'p4b2_user_passrole_status')
-
-
-def classify_p4b2_user_assumerole(resource):
-    return _p4b2_review(resource, 'p4b2_user_assumerole_status')
-
-
-def classify_p4b2_role_assumerole(resource):
-    return _p4b2_review(resource, 'p4b2_role_assumerole_status')
-
-
-def classify_p4b2_group_passrole(resource):
-    return _p4b2_review(resource, 'p4b2_group_passrole_status')
-
-
-def classify_p4b2_oidc_audience(resource):
-    return _p4b2_review(resource, 'p4b2_oidc_audience_status',
-                        'review', ('scoped', 'not_applicable'))
-
-
-def classify_p4b2_oidc_subject(resource):
-    return _p4b2_review(resource, 'p4b2_oidc_subject_status',
-                        'review', ('scoped', 'not_applicable'))
-
-
-def classify_p4b2_analyzer_warning(resource):
-    return _p4b2_review(resource, 'p4b2_access_analyzer_status',
-                        'security_warning')
-
-
-def _p5d_state(resource, field, *, review=False):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    value = resource.get(field)
-    if value == ('review' if review else 'candidate'):
-        return 'insecure'
-    if value == 'not_applicable':
-        return 'not_applicable'
-    return 'unknown'
-
-
-def classify_p5d_delegation(resource):
-    return _p5d_state(resource, 'p5d_service_delegation_status')
-
-
-def classify_p6d_data_path(resource):
-    return _p5d_state(resource, 'p6d_data_path_status')
-
-
-def classify_p5d_eks_role(resource):
-    return _p5d_state(resource, 'p5d_eks_identity_status')
-
-
-def classify_p5d_eks_cluster(resource):
-    return _p5d_state(resource, 'p5d_workload_identity_status')
-
-
-def classify_p5d_cross_account(resource):
-    return _p5d_state(resource, 'p5d_cross_account_status')
-
-
-def classify_p5d_external_invoke(resource):
-    return _p5d_state(resource, 'p5d_resource_policy_review', review=True)
-
-
-CLASSIFIERS = {
-    'p5d-iam-delegation-v1': classify_p5d_delegation,
-    'p6d-iam-data-path-v1': classify_p6d_data_path,
-    'p5d-eks-role-v1': classify_p5d_eks_role,
-    'p5d-eks-cluster-v1': classify_p5d_eks_cluster,
-    'p5d-cross-account-v1': classify_p5d_cross_account,
-    'p5d-external-invoke-review-v1': classify_p5d_external_invoke,
-    'iam-p4b2-user-passrole-v1': classify_p4b2_user_passrole,
-    'iam-p4b2-user-assumerole-v1': classify_p4b2_user_assumerole,
-    'iam-p4b2-role-assumerole-v1': classify_p4b2_role_assumerole,
-    'iam-p4b2-group-passrole-v1': classify_p4b2_group_passrole,
-    'iam-p4b2-oidc-audience-v1': classify_p4b2_oidc_audience,
-    'iam-p4b2-oidc-subject-v1': classify_p4b2_oidc_subject,
-    'iam-p4b2-analyzer-warning-v1': classify_p4b2_analyzer_warning,
-    'iam-p4b-passrole-v1': classify_p4b_passrole_candidate,
-    'iam-p4b-oidc-subject-v1': classify_p4b_broad_oidc,
-    'iam-p4b-privileged-oidc-v1': classify_p4b_privileged_oidc,
-    'p4a-default-vpc-igw-v1': classify_p4a_default_vpc,
-    'p4a-security-contact-v1': classify_p4a_security_contact,
-    'p4a-rds-enhanced-monitoring-v1': classify_p4a_rds_enhanced_monitoring,
-    'p4a-rds-detailed-query-v1': classify_p4a_rds_query_metrics,
-    'p4a-rds-iam-db-auth-v1': classify_p4a_rds_iam_auth,
-    'p4a-rds-all-disabled-v1': classify_p4a_rds_baseline,
+ssm.POLICIES.update({
     'p4a-ssm-public-sharing-setting-v1': classify_p4a_ssm_sharing_setting,
-    'p4a-ec2-detailed-monitoring-v1': classify_p4a_ec2_detailed,
-    'p3d-alb-health-mismatch-v1': classify_p3d_alb_mismatch,
-    'p3d-alb-other-unhealthy-v1': classify_p3d_other_unhealthy,
-    'p3d-ec2-s3-broad-read-v1': classify_p3d_broad_s3_read,
-    'p3d-rds-metric-alarm-v1': classify_p3d_rds_metric_alarm,
-    'p3d-rds-event-subscription-v1': classify_p3d_rds_event_subscription,
-    'p3b-alb-backend-bypass-v1': classify_p3b_backend_bypass,
-    'p3b-alb-hostname-cert-v1': classify_p3b_hostname_cert,
-    'p3b-s3-object-lock-v1': classify_p3b_object_lock,
-    'p3b-s3-object-lock-retention-v1': classify_p3b_object_lock_default_retention,
-    'rds-proxy-targets-empty-v1': classify_p3a_rds_empty,
-    'rds-proxy-targets-unavailable-v1': classify_p3a_rds_unavailable,
-    'rds-proxy-targets-degraded-v1': classify_p3a_rds_degraded,
-    'eks-api-cluster-admin-v1': classify_p3a_eks_cluster_admin,
-    'eks-api-wide-admin-v1': classify_p3a_eks_admin,
-    'backup-latest-restore-failure-v1': classify_p3a_backup_failed,
-    'backup-latest-validation-failure-v1': classify_p3a_backup_validation,
-    'backup-restore-testing-freshness-v1': classify_p3a_backup_freshness,
-    'p2-cloudwatch-log-retention-v1': classify_p2_log_retention,
-    'p2-cloudwatch-customer-kms-v1': classify_p2_log_kms,
-    'p2-cloudwatch-alarm-actions-v1': classify_p2_alarm_actions,
-    'p2-ec2-imds-account-default-v1': classify_p2_account_imds,
-    'p2-ec2-sg-egress-v1': classify_p2_sg_egress,
-    'p2-ec2-ssh-key-reuse-v1': classify_p2_ssh_reuse,
-    'p2-athena-workgroup-enforcement-v1': classify_p2_athena_enforcement,
-    'p2-athena-workgroup-kms-v1': classify_p2_athena_kms,
-    'p2-glue-catalog-kms-v1': classify_p2_glue_catalog,
-    'p2-glue-password-response-v1': classify_p2_glue_password,
     'p2-ssm-public-sharing-v1': classify_p2_ssm_public,
-    'cis71-s3-bpa-v1': classify_s3_block_public_access,
-    'cis71-securityhub-subscription-v1': classify_securityhub_subscription,
-    'guardduty-region-enablement-v1': classify_guardduty_region,
-    'accessanalyzer-region-configured-v1': classify_accessanalyzer_region,
-    'ec2-user-data-secrets-v1': classify_ec2_user_data_secrets,
-    'lambda-environment-secrets-v1': classify_lambda_environment_secrets,
-    'ecs-environment-secrets-v1': classify_ecs_environment_secrets,
-    'alb-waf-protection-v1': classify_alb_waf_protection,
-    'secretsmanager-rotation-v1': classify_secret_rotation,
-    'secretsmanager-unused-v1': classify_secret_unused,
-    'secretsmanager-policy-public-v1': classify_secret_policy_public,
-    'secretsmanager-policy-cross-account-v1': classify_secret_policy_cross_account,
-    'cis71-rds-deletion-protection-v1': classify_rds_deletion_protection,
-    'cis71-rds-cluster-deletion-protection-v1': classify_rds_cluster_deletion_protection,
-    'cis71-efs-encryption-v1': classify_efs_encryption,
-    'macie-session-v1': classify_macie_session,
-    'macie-no-classification-v1': classify_macie_configuration,
-    'macie-bucket-coverage-v1': classify_macie_bucket,
-    'macie-job-recency-v1': classify_macie_recency,
-    'macie-job-execution-v1': classify_macie_execution,
-    'm10q-s3-target-reference-v2': classify_m10q_s3_target_reference,
-    'm10q-ec2-inspector-coverage-v1': classify_m10q_ec2_inspector,
-    'm10q-ecr-image-scan-evidence-v1': classify_m10q_ecr_image_scanning,
-    'm10q-s3-backup-evidence-v1': classify_m10q_s3_backup,
     'ssm-unmanaged-ec2-v1': classify_ssm_unmanaged,
     'ssm-offline-agent-v1': classify_ssm_offline,
     'ssm-scan-unverified-v1': classify_ssm_scan_unverified,
     'ssm-security-patches-v1': classify_ssm_security_noncompliant,
     'ssm-missing-patches-v1': classify_ssm_missing_patches,
-    'identitycenter-admin-assignment-v1': classify_identitycenter_admin,
-    'identitycenter-broad-assignment-v1': classify_identitycenter_broad,
-    'identitycenter-cross-account-admin-v1': classify_identitycenter_cross_account,
-    'identitycenter-admin-managed-policy-v1': classify_identitycenter_admin_assignment,
-    'backup-vault-lock-v1': classify_backup_vault_lock,
-    'inspector2-member-state-v1': classify_inspector2_member,
-    'inspector2-account-state-v1': classify_inspector2_account,
-    # Account and individual scan enrollment share the same AWS state model.
-    # Reuse one classifier instead of duplicating semantics.
-    'inspector2-scan-type-state-v1': classify_inspector2_account,
-    'inspector2-coverage-state-v1': classify_inspector2_coverage,
-    'organizations-features-v1': classify_organizations_features,
-    'organizations-root-scp-v1': classify_organizations_scp,
-    'guardduty-detector-state-v1': classify_guardduty_detector,
-    'ecr-tag-mutability-v1': classify_ecr_tag_mutability,
-    'ecs-container-insights-v1': classify_ecs_container_insights,
-    'eks-api-endpoint-v1': classify_eks_api_endpoint,
-    'ecr-registry-scanning-v1': classify_ecr_registry_scanning,
-    'ecs-task-privileged-v1': classify_ecs_task_privilege,
-    'ecs-readonly-root-v1': classify_ecs_writable_root,
-    'iam-service-trust-scope-v1': classify_service_role_trust,
-    'rds-proxy-require-tls-v1': classify_rds_proxy_tls,
-    'cloudtrail-root-write-history-v1': classify_cloudtrail_root_write_event,
-    'backup-workload-arn-evidence-v1': classify_backup_protected_resource,
-    'iam-persistent-key-review-v1': classify_persistent_iam_key,
+})
+
+# vpc
+from ScoutSuite.core.evidence import vpc
+from ScoutSuite.core.evidence.states import _p4a_state
+
+def classify_p4a_default_vpc(resource):
+    return _p4a_state(resource, 'default_vpc_gateway_status',
+                       ('unused_candidate',), ('in_use',), ('not_applicable',))
+
+
+vpc.POLICIES.update({
+    'p4a-default-vpc-igw-v1': classify_p4a_default_vpc,
+})
+
+# wafv2
+from ScoutSuite.core.evidence import wafv2
+
+def classify_waf_explicit_rate(web_acl):
+    """Only explicitly configured ACL rules; other mitigations are not assessed."""
+    if not isinstance(web_acl, dict):
+        return 'unknown'
+    # A Count-only rate rule has no enforcing effect.
+    return {'present': 'secure', 'not_present': 'insecure',
+            'count_only': 'insecure'}.get(
+        web_acl.get('explicit_rate_based_rule_status'), 'unknown')
+
+
+def classify_wafv2_association(web_acl):
+    """Unknown API/resource coverage must never imply an unused Web ACL."""
+    if not isinstance(web_acl, dict):
+        return 'unknown'
+    status = web_acl.get('association_status')
+    resources = web_acl.get('associated_resources')
+    if not isinstance(resources, list):
+        return 'unknown'
+    if status == 'associated' and resources:
+        return 'secure'
+    if (status == 'unused_candidate' and not resources
+            and web_acl.get('association_scope_complete') is True):
+        return 'insecure'
+    return 'unknown'
+
+
+def classify_wafv2_empty_allow(web_acl):
+    """A verified empty, non-FMS Web ACL with ALLOW default cannot filter."""
+    if not isinstance(web_acl, dict):
+        return 'unknown'
+    action = web_acl.get('default_action')
+    count = web_acl.get('rule_count')
+    managed = web_acl.get('managed_by_firewall_manager')
+    before = web_acl.get('firewall_manager_pre_rules_count')
+    after = web_acl.get('firewall_manager_post_rules_count')
+    if action not in ('ALLOW', 'BLOCK') or not isinstance(count, int) or count < 0:
+        return 'unknown'
+    if managed is True or (before not in (None, 0)) or (after not in (None, 0)):
+        return 'unknown'
+    if managed is not False:
+        return 'unknown'
+    if action == 'ALLOW' and count == 0:
+        return 'insecure'
+    return 'secure'
+
+
+wafv2.POLICIES.update({
     'wafv2-explicit-rate-v1': classify_waf_explicit_rate,
-    'eks-control-plane-audit-v1': classify_eks_control_plane_audit,
     'wafv2-empty-allow-v1': classify_wafv2_empty_allow,
     'wafv2-association-v1': classify_wafv2_association,
-    'securityhub-standard-state-v1': classify_securityhub_standard,
-    'access-analyzer-state-v1': classify_access_analyzer,
-    'ec2-imds-v2-v1': classify_imds_v2,
-    'ec2-direct-public-https-v1': classify_ec2_direct_public_https,
-    'acm-expiry-45d-v1': classify_acm_expiring_cert,
-    'acm-imported-renewal-90d-v1': classify_acm_imported_renewal,
-    'cloudwatch-security-metric-alerting-v1': classify_cloudwatch_security_metric_alerting,
-    'lambda-managed-runtime-v1': classify_lambda_runtime,
-    'classic-elb-tls-v1': classify_classic_elb_policy,
-    'kms-automatic-rotation-v1': classify_kms_automatic_rotation,
-    'cloudtrail-data-events-v1': classify_cloudtrail_data_events,
-    'cloudtrail-data-coverage-v1': classify_cloudtrail_data_coverage,
-    'rds-ca-lifecycle-v1': classify_rds_ca_lifecycle,
-    'alb-listener-tls-v1': classify_alb_listener_tls,
-    's3-new-write-encryption-v1': classify_s3_encryption,
-    's3-secure-transport-v1': classify_s3_secure_transport,
-    's3-bucket-level-exposure-v1': classify_s3_bucket_exposure,
-}
+})
 
-
-def classify_policy_log_retention(resource, maximum_days):
-    """Compare observed retention to an explicit organizational maximum."""
-    if not isinstance(resource, dict):
-        return 'unknown'
-    state = resource.get('retention_status')
-    if state == 'unlimited':
-        return 'insecure'
-    if state != 'configured':
-        return 'unknown'
-    days = resource.get('retention_days')
-    if type(days) is not int or days <= 0:
-        return 'unknown'
-    return 'insecure' if days > maximum_days else 'secure'
-
-
-RETENTION_POLICY = 'aws-policy-log-retention-max-v1'
-# These rules point at one value, and their classifiers need the object around it. For example, only the protocol
-# of a listener tells whether it needs an SSL policy.
-JUDGED_WITH_THE_OBJECT_AROUND = {
-    'alb-listener-tls-v1': 'SslPolicy',
-    'ec2-imds-v2-v1': 'imds_v2_status',
-    'lambda-managed-runtime-v1': 'runtime_lifecycle_status',
-    'classic-elb-tls-v1': 'reference_security_policy',
-}
-
-
-class EvidencePolicy(NamedTuple):
-    """The evidence policy of one rule, for whoever walks through the resources.
-
-    path: names that lead to the resources; "id" stands for every name.
-    classify: (resource, its path in the report) -> (outcome, number of items).
-    """
-
-    name: str
-    path: tuple
-    classify: Callable
-
-
-def _retention_classifier(rule):
-    if getattr(rule, 'filename', None) != 'cloudwatch-log-group-retention-exceeds-policy.json':
-        raise ValueError('Unexpected retention policy filename')
-    args = getattr(rule, 'args', [])
-    if (not isinstance(args, list) or len(args) != 1
-            or not isinstance(args[0], str) or not args[0].isdecimal()
-            or not 1 <= int(args[0]) <= 3650):
-        # Without a configured maximum nobody can judge a log group. An account
-        # without log groups is still not applicable, not a failed rule. An
-        # approved policy profile fails validation before reaching here.
-        return lambda resource: 'unknown'
-    maximum = int(args[0])
-    return lambda resource: classify_policy_log_retention(resource, maximum)
-
-
-def _scoped_classifier(policy, rule):
-    binding = SCOPED_POLICIES[policy].get(getattr(rule, 'filename', None))
-    if binding is None:
-        raise ValueError('Unexpected scoped rule evidence filename')
-    kind, field = binding
-    service = 'networkfirewall' if policy == 'networkfirewall-m10-m-v1' else 'bedrock'
-    if rule.path != service + '.regions.id' + ('.' + kind + '.id' if kind else ''):
-        raise ValueError('Unexpected rule evidence path')
-    return lambda resource: _classify_scoped_review(resource, field)
-
-
-def _classifier_of(policy, rule):
-    if policy == RETENTION_POLICY:
-        return _retention_classifier(rule)
-    if policy in SCOPED_POLICIES:
-        return _scoped_classifier(policy, rule)
-    if policy in CLASSIFIERS:
-        return CLASSIFIERS[policy]
-    raise ValueError('Unsupported rule evidence policy: ' + str(policy))
-
-
-def evidence_policy_of(rule, items=()):
-    """The policy of a rule, or None if it has none. items: paths that the rule flagged.
-
-    The only way from a rule to its classifier, for the inherited engine and for the bridge.
-    """
-    policy = getattr(rule, 'evidence_policy', None)
-    if policy is None:
-        return None
-    if policy == OBSERVED_FIELDS_POLICY:
-        classify = _observed_fields_outcomes(rule, items)
-        return EvidencePolicy(policy, tuple(rule.evidence['resource'].split('.')), classify)
-    classifier, path = _classifier_of(policy, rule), tuple(rule.path.split('.'))
-    if policy in JUDGED_WITH_THE_OBJECT_AROUND:
-        if path[-1] != JUDGED_WITH_THE_OBJECT_AROUND[policy]:
-            raise ValueError('Unexpected rule evidence path')
-        path = path[:-1]
-    return EvidencePolicy(policy, path, lambda resource, _: (classifier(resource), 1))
-
-
-def evaluate_rule_evidence(rule, services, items=()):
-    """Evaluate optional status metadata without changing flagged item IDs.
-
-    For the inherited engine, until ticket 100 removes it. With piarun, ScoutSuite/bridge/evidence.py does this.
-    """
-    policy = evidence_policy_of(rule, items)
-    if policy is None:
-        return None
-    context = get_current_run_context()
-    counts, observations = dict.fromkeys(OUTCOMES, 0), []
-    for path, resource in _walk_resources(services, policy.path):
-        outcome, number = policy.classify(resource, path)
-        counts[outcome] += number
-        note_checked(context, path, outcome)
-        if outcome in ('insecure', 'unknown'):
-            observations.append(observation_of(policy.name, resource, services, path, outcome))
-    return summary_of(rule, policy.name, counts, observations, context)
+# all services
+CLASSIFIERS = owners.merged('POLICIES')
+SCOPED_POLICIES = {'networkfirewall-m10-m-v1': owners.networkfirewall.FILES, 'bedrock-m10-r-v1': owners.bedrock.FILES}

@@ -5,53 +5,27 @@ authorization, Internet reachability, notification delivery or RTO/RPO.
 Only explicitly classified evidence policies can receive an assessed confidence.
 This metadata is additive; it never changes finding IDs, severity or rule results.
 """
+from ScoutSuite.core.evidence.owners import CLAIMS
 
-ATTACK_PATH_POLICIES = frozenset((
-    'p5d-iam-delegation-v1',
-    'p5d-eks-role-v1',
-    'p5d-eks-cluster-v1',
-    'p5d-cross-account-v1',
-    'p6d-iam-data-path-v1',
-    'iam-p4b-passrole-v1',
-    'iam-p4b-privileged-oidc-v1',
-    'iam-p4b2-user-passrole-v1',
-    'iam-p4b2-user-assumerole-v1',
-    'iam-p4b2-role-assumerole-v1',
-    'iam-p4b2-group-passrole-v1',
-))
-POTENTIAL_EXPOSURE_POLICIES = frozenset((
-    'ec2-direct-public-https-v1',
-    'p3b-alb-backend-bypass-v1',
-))
-TLS_POLICIES = frozenset(('p3b-alb-hostname-cert-v1',))
-MONITORING_POLICIES = frozenset(('cloudwatch-security-metric-alerting-v1',))
-RECOVERY_POLICIES = frozenset((
-    'backup-workload-arn-evidence-v1',
-    'backup-latest-restore-failure-v1',
-    'backup-latest-validation-failure-v1',
-    'backup-restore-testing-freshness-v1',
-    'm10q-s3-backup-evidence-v1',
-))
+
+def _policies_that_claim(kind):
+    return frozenset(policy for policy, claim in CLAIMS.items() if claim == kind)
+
+
+# The owner of a policy says what it claims. These names stay for whoever imports them.
+ATTACK_PATH_POLICIES = _policies_that_claim('POTENTIAL_ATTACK_PATH')
+POTENTIAL_EXPOSURE_POLICIES = _policies_that_claim('POTENTIAL_NETWORK_EXPOSURE')
+TLS_POLICIES = _policies_that_claim('VISIBLE_HOSTNAME_CORRELATION')
+MONITORING_POLICIES = _policies_that_claim('LOCAL_MONITORING_CONFIGURATION')
+RECOVERY_POLICIES = _policies_that_claim('BACKUP_RESTORE_OBSERVATION')
 
 
 def _claim_kind(policy, finding):
     if finding.get('finding_category') == 'policy_dependent':
         return 'POLICY_REVIEW'
-    if policy == 'p5d-external-invoke-review-v1':
-        return 'RESOURCE_POLICY_REVIEW'
-    if policy in ATTACK_PATH_POLICIES:
-        return 'POTENTIAL_ATTACK_PATH'
-    if policy in POTENTIAL_EXPOSURE_POLICIES:
-        return 'POTENTIAL_NETWORK_EXPOSURE'
-    if policy in MONITORING_POLICIES:
-        return 'LOCAL_MONITORING_CONFIGURATION'
-    if policy in RECOVERY_POLICIES:
-        return 'BACKUP_RESTORE_OBSERVATION'
-    if policy in TLS_POLICIES:
-        return 'VISIBLE_HOSTNAME_CORRELATION'
-    if policy:
-        return 'OBSERVED_CONFIGURATION'
-    return 'UNCLASSIFIED_LEGACY_RULE'
+    if not policy:
+        return 'UNCLASSIFIED_LEGACY_RULE'
+    return CLAIMS.get(policy, 'OBSERVED_CONFIGURATION')
 
 
 def build_finding_confidence(rule, finding):
