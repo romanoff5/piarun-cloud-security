@@ -7,7 +7,7 @@ from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.bridge.aws_base import (
     AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, get_non_provider_id,
     normalize_policy_statements, run_concurrently)
-from ScoutSuite.providers.aws.facade.listings import every_page
+from ScoutSuite.bridge.aws_collectors import every_page
 
 
 class IAMFacade(AWSBaseFacade):

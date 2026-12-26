@@ -8,7 +8,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
 from ScoutSuite.providers.aws.facade.backup import BackupPublicFacade
-from ScoutSuite.providers.aws.facade.macie import MacieFacade
+from piarun.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import _selection_decision
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic

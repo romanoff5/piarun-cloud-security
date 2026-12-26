@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from ScoutSuite.providers.aws.facade.kinesis import KinesisFacade
-from ScoutSuite.providers.aws.facade.msk import MSKFacade
+from piarun.providers.aws.facade.kinesis import KinesisFacade
+from piarun.providers.aws.facade.msk import MSKFacade
 from ScoutSuite.providers.aws.resources.kinesis.streams import Streams
 from ScoutSuite.providers.aws.resources.msk.clusters import Clusters
 from tests.aws_collect import (

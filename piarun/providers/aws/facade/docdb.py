@@ -1,6 +1,6 @@
 """Read-only configuration of DocumentDB instance-based clusters and their snapshots."""
-from ScoutSuite.bridge.aws_collectors import ListingFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
+from piarun.providers.aws.facade.listing import ListingFacade
+from piarun.providers.aws import AWSFacadeUtils, map_concurrently
 
 
 def documentdb_only(rows):

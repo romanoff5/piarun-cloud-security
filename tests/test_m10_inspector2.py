@@ -16,7 +16,7 @@ from ScoutSuite.core.rule_evidence import (
 )
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, MAX_PAGES, PAGE_SIZE
+from piarun.providers.aws.facade.inspector2 import Inspector2Facade, MAX_PAGES, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
@@ -180,7 +180,7 @@ def test_malformed_bounded_and_cross_account_collections(pages, reason):
         ctx = RunContext('aws').setup()
         try:
             with patch.object(AWSFacadeUtils, 'get_client', return_value=sdk), \
-                 patch('ScoutSuite.providers.aws.facade.inspector2.MAX_PAGES', 3):
+                 patch('piarun.providers.aws.facade.inspector2.MAX_PAGES', 3):
                 result = await Inspector2Facade(object(), ACCOUNT).get_coverage(REGION)
             assert len(result) <= 600
             assert sdk.list_coverage.call_count <= 3

@@ -15,7 +15,7 @@ from ScoutSuite.core.rule_evidence import (
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
-from ScoutSuite.providers.aws.facade.inspector2 import (
+from piarun.providers.aws.facade.inspector2 import (
     Inspector2Facade, SCAN_TYPES, REQUIRED_SCAN_TYPES,
 )
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
@@ -220,4 +220,4 @@ def test_no_duplicate_colliding_inspector_names_and_safe_partial():
     assert '{{scan_types.codeRepository.status}}' in html
     assert '{{{' not in html and 'onclick=' not in html and 'javascript:' not in html
     assert 'Inspector2PublicFacade' not in (
-        ROOT / 'ScoutSuite/providers/aws/facade/inspector2.py').read_text(encoding='utf-8')
+        ROOT / 'piarun/providers/aws/facade/inspector2.py').read_text(encoding='utf-8')

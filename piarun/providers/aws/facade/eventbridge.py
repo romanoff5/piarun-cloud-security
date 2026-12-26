@@ -1,6 +1,6 @@
 """Read-only configuration of EventBridge event buses, their rules and targets."""
-from ScoutSuite.bridge.aws_collectors import ListingFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
+from piarun.providers.aws.facade.listing import ListingFacade
+from piarun.providers.aws import AWSFacadeUtils, map_concurrently
 
 # A target can also hold a constant input, headers and query strings, which can contain secrets.
 TARGET_FIELDS = ('Id', 'Arn', 'RoleArn', 'DeadLetterConfig', 'RetryPolicy')

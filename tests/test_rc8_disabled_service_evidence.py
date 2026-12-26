@@ -15,7 +15,7 @@ from botocore.stub import Stubber
 from ScoutSuite.core.rule_evidence import classify_macie_session, classify_securityhub_subscription
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.bedrock import PAGE_SIZE, BedrockFacade
-from ScoutSuite.providers.aws.facade.macie import MacieFacade
+from piarun.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 

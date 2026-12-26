@@ -422,74 +422,10 @@
     "function_lines": 66
    }
   },
-  "ScoutSuite/providers/aws/facade/inspector2.py": {
-   "": {
-    "file_lines": 282
-   },
-   "Inspector2Facade": {
-    "class_lines": 247
-   },
-   "Inspector2Facade.get_accounts": {
-    "cognitive": 28,
-    "cyclomatic": 15,
-    "function_lines": 56
-   },
-   "Inspector2Facade.get_coverage": {
-    "cognitive": 48,
-    "cyclomatic": 18,
-    "function_lines": 80
-   },
-   "Inspector2Facade.get_coverage_statistics": {
-    "cognitive": 33,
-    "cyclomatic": 14,
-    "function_lines": 61
-   }
-  },
   "ScoutSuite/providers/aws/facade/kms.py": {
    "KMSFacade.get_grants_with_status": {
     "cognitive": 28,
     "cyclomatic": 11
-   }
-  },
-  "ScoutSuite/providers/aws/facade/macie.py": {
-   "": {
-    "file_lines": 350
-   },
-   "MacieFacade": {
-    "class_lines": 242
-   },
-   "MacieFacade._pages": {
-    "cognitive": 18
-   },
-   "MacieFacade.get_region": {
-    "cognitive": 73,
-    "cyclomatic": 25,
-    "function_lines": 168
-   }
-  },
-  "ScoutSuite/providers/aws/facade/networkfirewall.py": {
-   "": {
-    "file_lines": 301
-   },
-   "NetworkFirewallFacade": {
-    "class_lines": 240
-   },
-   "NetworkFirewallFacade.indexed": {
-    "parameters": 6
-   },
-   "NetworkFirewallFacade.inventory": {
-    "cognitive": 72,
-    "cyclomatic": 14,
-    "function_lines": 116
-   },
-   "NetworkFirewallFacade.pages": {
-    "cognitive": 17
-   },
-   "NetworkFirewallFacade.routing": {
-    "cognitive": 22
-   },
-   "broad_pass": {
-    "cognitive": 31
    }
   },
   "ScoutSuite/providers/aws/facade/operational_evidence.py": {
@@ -1829,6 +1765,29 @@
     "nesting": 6
    }
   },
+  "piarun/providers/aws/facade/inspector2.py": {
+   "": {
+    "file_lines": 282
+   },
+   "Inspector2Facade": {
+    "class_lines": 247
+   },
+   "Inspector2Facade.get_accounts": {
+    "cognitive": 28,
+    "cyclomatic": 15,
+    "function_lines": 56
+   },
+   "Inspector2Facade.get_coverage": {
+    "cognitive": 48,
+    "cyclomatic": 18,
+    "function_lines": 80
+   },
+   "Inspector2Facade.get_coverage_statistics": {
+    "cognitive": 33,
+    "cyclomatic": 14,
+    "function_lines": 61
+   }
+  },
   "piarun/providers/aws/facade/inspector2_organization.py": {
    "": {
     "file_lines": 246
@@ -1856,6 +1815,47 @@
   "piarun/providers/aws/facade/listing.py": {
    "ListingFacade._pages": {
     "cognitive": 20
+   }
+  },
+  "piarun/providers/aws/facade/macie.py": {
+   "": {
+    "file_lines": 350
+   },
+   "MacieFacade": {
+    "class_lines": 242
+   },
+   "MacieFacade._pages": {
+    "cognitive": 18
+   },
+   "MacieFacade.get_region": {
+    "cognitive": 73,
+    "cyclomatic": 25,
+    "function_lines": 168
+   }
+  },
+  "piarun/providers/aws/facade/networkfirewall.py": {
+   "": {
+    "file_lines": 301
+   },
+   "NetworkFirewallFacade": {
+    "class_lines": 240
+   },
+   "NetworkFirewallFacade.indexed": {
+    "parameters": 6
+   },
+   "NetworkFirewallFacade.inventory": {
+    "cognitive": 72,
+    "cyclomatic": 14,
+    "function_lines": 116
+   },
+   "NetworkFirewallFacade.pages": {
+    "cognitive": 17
+   },
+   "NetworkFirewallFacade.routing": {
+    "cognitive": 22
+   },
+   "broad_pass": {
+    "cognitive": 31
    }
   },
   "piarun/providers/run_context.py": {

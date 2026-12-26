@@ -1,6 +1,6 @@
 """Normalized Inspector account status."""
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.inspector2 import SCAN_TYPES, VALID_SCAN_STATES
+from ScoutSuite.bridge.aws_collectors import SCAN_TYPES, VALID_SCAN_STATES
 from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 
 

@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from ScoutSuite.providers.aws.facade.cognito import CognitoPublicFacade
-from ScoutSuite.providers.aws.facade.docdb import DocDBPublicFacade
+from piarun.providers.aws.facade.cognito import CognitoPublicFacade
+from piarun.providers.aws.facade.docdb import DocDBPublicFacade
 from ScoutSuite.providers.aws.policy_actions import load_operations
 from ScoutSuite.providers.aws.resources.cognito.identity_pools import IdentityPools
 from ScoutSuite.providers.aws.resources.cognito.user_pools import UserPools

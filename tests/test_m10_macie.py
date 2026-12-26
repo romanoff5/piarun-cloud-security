@@ -11,7 +11,7 @@ from botocore.session import get_session
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.macie import (
+from piarun.providers.aws.facade.macie import (
     MacieFacade, PAGE_SIZE, PageRows, STALE_DAYS, bucket_coverage,
     is_macie_session_not_enabled)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
@@ -221,7 +221,7 @@ def test_metadata_templates_and_privacy_guards():
         text = (root / 'ScoutSuite/output/data/html/partials/aws' / name).read_text()
         assert '{{{' not in text and 'javascript:' not in text and 'onclick=' not in text
         assert 'Handlebars.registerPartial' in text
-    source = (root / 'ScoutSuite/providers/aws/facade/macie.py').read_text()
+    source = (root / 'piarun/providers/aws/facade/macie.py').read_text()
     for forbidden in ('get_findings(', 'get_sensitive_data_occurrences(', 'get_object(',
                       'get_resource_profile('):
         assert forbidden not in source

@@ -1,8 +1,8 @@
 """M10-M: read-only Network Firewall collector; unknown is never PASS."""
 import re
 from botocore.exceptions import ClientError
-from ScoutSuite.core.run_context import get_current_run_context, safe_collection_issue_code
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context, safe_collection_issue_code
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 PAGE_SIZE, MAX_PAGES, MAX_ITEMS = 100, 1000, 100000
 DENIED = {'AccessDenied', 'AccessDeniedException', 'UnauthorizedOperation'}

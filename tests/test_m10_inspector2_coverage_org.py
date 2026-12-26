@@ -15,7 +15,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
-from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, PAGE_SIZE
+from piarun.providers.aws.facade.inspector2 import Inspector2Facade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
 
@@ -88,7 +88,7 @@ def test_safety_cap_and_repeated_token_explicitly_incomplete():
         ctx = RunContext('aws').setup()
         try:
             with patch.object(AWSFacadeUtils, 'get_client', return_value=client), \
-                 patch('ScoutSuite.providers.aws.facade.inspector2.MAX_COVERED_RESOURCES', 250):
+                 patch('piarun.providers.aws.facade.inspector2.MAX_COVERED_RESOURCES', 250):
                 records = await Inspector2Facade(object(), ACCOUNT).get_coverage(REGION)
             assert len(records) == 250
             assert records.status == 'partial' and not records.complete
@@ -295,7 +295,7 @@ def test_org_template_uses_escaped_identifiers_and_no_duplicate_facade():
             'services.inspector2.regions.id.organization.members.html').read_text(encoding='utf-8')
     assert '{{account_id}}' in html and '{{account_status}}' in html
     assert '{{{' not in html and 'onclick=' not in html and 'javascript:' not in html
-    facade = (ROOT / 'ScoutSuite/providers/aws/facade/inspector2.py').read_text(encoding='utf-8')
+    facade = (ROOT / 'piarun/providers/aws/facade/inspector2.py').read_text(encoding='utf-8')
     assert 'Inspector2OrganizationMixin' in facade
     assert 'class Inspector2Facade(' in facade
     definitions = {path.name for path in (

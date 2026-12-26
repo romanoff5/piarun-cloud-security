@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 PAGE_SIZE = 100
 MAX_PAGES = 500

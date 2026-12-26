@@ -1,7 +1,7 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.bridge.aws_base import (
     AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, run_concurrently)
-from ScoutSuite.providers.aws.facade.listings import every_page
+from ScoutSuite.bridge.aws_collectors import every_page
 import json
 from botocore.exceptions import ClientError
 

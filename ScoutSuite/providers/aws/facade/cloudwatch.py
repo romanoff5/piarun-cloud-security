@@ -6,7 +6,7 @@ and paginator timeouts and return [], indistinguishable from an empty inventory.
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
-from ScoutSuite.providers.aws.facade.listings import every_page
+from ScoutSuite.bridge.aws_collectors import every_page
 
 
 class CloudWatch(AWSBaseFacade):

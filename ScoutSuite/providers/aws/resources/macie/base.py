@@ -54,7 +54,7 @@ class MaciePublic(Regions):
                     data['jobs_complete'] = False
                     continue
                 item = dict(job)
-                from ScoutSuite.providers.aws.facade.macie import age_days, STALE_DAYS
+                from ScoutSuite.bridge.aws_collectors import age_days, STALE_DAYS
                 age = age_days(item.get('last_run_at'))
                 created_age = age_days(item.get('created_at'))
                 item.update({

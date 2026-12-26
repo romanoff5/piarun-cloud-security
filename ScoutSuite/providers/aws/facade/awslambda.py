@@ -2,7 +2,7 @@ import json
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
-from ScoutSuite.providers.aws.facade.listings import read_pages
+from ScoutSuite.bridge.aws_collectors import read_pages
 
 
 class LambdaFacade(AWSBaseFacade):
