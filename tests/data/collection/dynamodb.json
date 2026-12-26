@@ -1,0 +1,222 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "dynamodb",
+    "failed",
+    "ResourceFetchFailed.tables",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "tables": {},
+     "tables_count": 0
+    }
+   },
+   "regions_count": 1,
+   "tables_count": 0
+  }
+ },
+ "refused": {
+  "dynamodb:DescribeContinuousBackups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "dynamodb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "f0b753116543e0bd"
+  },
+  "dynamodb:DescribeTable": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "assessment",
+     "failed",
+     "ChildTaskError",
+     null
+    ],
+    [
+     "dynamodb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "51e5cdc8a4c2df26"
+  },
+  "dynamodb:ListBackups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "dynamodb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "e02a557791dd33f3"
+  },
+  "dynamodb:ListTables": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "dynamodb",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "51e5cdc8a4c2df26"
+  },
+  "dynamodb:ListTagsOfResource": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "dynamodb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "db61d8b6acf856b2"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "b4f29501754fdc1c"
+  }
+ },
+ "requests": {
+  "dynamodb:DescribeContinuousBackups": 4,
+  "dynamodb:DescribeTable": 4,
+  "dynamodb:ListBackups": 4,
+  "dynamodb:ListTables": 2,
+  "dynamodb:ListTagsOfResource": 4,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "tables": {
+     "TableId-1": {
+      "arn": "arn:aws:iam::111111111111:table/1",
+      "attribute_definitions": [
+       {
+        "AttributeName": "AttributeName-11",
+        "AttributeType": "B"
+       }
+      ],
+      "automatic_backups_enabled": false,
+      "backup_summaries": [
+       {
+        "BackupArn": "arn:aws:iam::111111111111:backup/11xx",
+        "BackupCreationDateTime": "2020-08-05 03:04:05+00:00",
+        "BackupExpiryDateTime": "2020-06-19 03:04:05+00:00",
+        "BackupName": "BackupName-11",
+        "BackupSizeBytes": 42,
+        "BackupStatus": "DELETED",
+        "BackupType": "USER",
+        "TableArn": "arn:aws:iam::111111111111:table/11",
+        "TableId": "TableId-11",
+        "TableName": "TableNames-22-667"
+       },
+       {
+        "BackupArn": "arn:aws:iam::111111111111:backup/12xx",
+        "BackupCreationDateTime": "2020-02-29 03:04:05+00:00",
+        "BackupExpiryDateTime": "2020-09-25 03:04:05+00:00",
+        "BackupName": "BackupName-12",
+        "BackupSizeBytes": 68,
+        "BackupStatus": "DELETED",
+        "BackupType": "AWS_BACKUP",
+        "TableArn": "arn:aws:iam::111111111111:table/12",
+        "TableId": "TableId-12",
+        "TableName": "TableNames-22-667"
+       }
+      ],
+      "continuous_backups": {
+       "ContinuousBackupsStatus": "DISABLED",
+       "PointInTimeRecoveryDescription": {
+        "EarliestRestorableDateTime": "2020-07-03 03:04:05+00:00",
+        "LatestRestorableDateTime": "2020-03-17 03:04:05+00:00",
+        "PointInTimeRecoveryStatus": "DISABLED",
+        "RecoveryPeriodInDays": 35
+       }
+      },
+      "creation_date_time": "2020-08-23 03:04:05+00:00",
+      "id": "TableId-1",
+      "item_count": 62,
+      "key_schema": [
+       {
+        "AttributeName": "AttributeName-11",
+        "KeyType": "HASH"
+       }
+      ],
+      "name": "TableNames-22-667",
+      "provisioned_throughput": {
+       "LastDecreaseDateTime": "2020-06-17 03:04:05+00:00",
+       "LastIncreaseDateTime": "2020-01-10 03:04:05+00:00",
+       "NumberOfDecreasesToday": 35,
+       "ReadCapacityUnits": 24,
+       "WriteCapacityUnits": 79
+      },
+      "sse_enabled": true,
+      "table_size_bytes": 2,
+      "table_status": "REPLICATION_NOT_AUTHORIZED",
+      "tags": [
+       {
+        "Key": "Key-11-73",
+        "Value": "Value-11-779"
+       },
+       {
+        "Key": "Key-12-73",
+        "Value": "Value-12-779"
+       }
+      ]
+     }
+    },
+    "tables_count": 1
+   }
+  },
+  "regions_count": 1,
+  "tables_count": 1
+ },
+ "second_page_not_read": [
+  "dynamodb:ListBackups",
+  "dynamodb:ListTagsOfResource"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "dynamodb",
+    "failed",
+    "ListTablesThrottlingException",
+    null
+   ]
+  ],
+  "resources": "51e5cdc8a4c2df26"
+ }
+}

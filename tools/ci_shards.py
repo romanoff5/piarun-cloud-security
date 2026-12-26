@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 SHARDS = 4  # The hosted runners have four processors.
 # Files whose tests are divided one by one.
-DIVISIBLE = ('tests/contract/test_failures.py',)
+DIVISIBLE = ('tests/contract/test_failures.py', 'tests/test_collection_record.py')
 # Seconds on Windows with four processes; the log of each run shows new ones. They only balance the processes: a wrong or missing number costs time and never a test.
 SECONDS = {
     'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[iam]': 62,
@@ -24,6 +24,12 @@ SECONDS = {
     'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[databases]': 12,
     'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[trails]': 7,
     'tests/test_evidence_record.py': 40,
+    'tests/test_collection_record.py::test_collection_is_as_recorded[iam]': 25,
+    'tests/test_collection_record.py::test_collection_is_as_recorded[s3]': 25,
+    'tests/test_collection_record.py::test_collection_is_as_recorded[ec2]': 14,
+    'tests/test_collection_record.py::test_collection_is_as_recorded[rds]': 14,
+    'tests/test_collection_losses.py': 20,
+    'tests/test_collection_speed.py': 14,
     'tests/test_scans_with_rules.py': 12,
     'tests/test_bridge_gaps.py': 37,
     'tests/contract/test_rules.py': 36,

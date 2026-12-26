@@ -1,0 +1,1034 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "domains_count": 4,
+   "hosted_zones_count": 4,
+   "regions": {
+    "us-east-1": {
+     "domains": {
+      "scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0": {
+       "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0",
+       "auto_renew": null,
+       "expiry": null,
+       "id": "scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0",
+       "name": "DomainName-21",
+       "transfer_lock": null
+      },
+      "scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33": {
+       "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33",
+       "auto_renew": null,
+       "expiry": null,
+       "id": "scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33",
+       "name": "DomainName-22",
+       "transfer_lock": null
+      },
+      "scoutid-c1476142da631d3a423410515ded42bd307ce272": {
+       "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-c1476142da631d3a423410515ded42bd307ce272",
+       "auto_renew": null,
+       "expiry": null,
+       "id": "scoutid-c1476142da631d3a423410515ded42bd307ce272",
+       "name": "DomainName-11",
+       "transfer_lock": null
+      },
+      "scoutid-fe75e782bdd1c119440dff8523815b52390a80c2": {
+       "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-fe75e782bdd1c119440dff8523815b52390a80c2",
+       "auto_renew": null,
+       "expiry": null,
+       "id": "scoutid-fe75e782bdd1c119440dff8523815b52390a80c2",
+       "name": "DomainName-12",
+       "transfer_lock": null
+      }
+     },
+     "domains_count": 4,
+     "hosted_zones": {
+      "Id-11": {
+       "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-11",
+       "caller_reference": "CallerReference-11-650",
+       "config": null,
+       "id": "Id-11",
+       "name": "Name-11",
+       "resource_record_set_count": null,
+       "resource_record_sets": [
+        {
+         "HealthCheckId": "HealthCheckId-11",
+         "Name": "Name-11",
+         "SetIdentifier": "SetIdentifier-11",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+         "Type": "A"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-12",
+         "Name": "Name-12",
+         "SetIdentifier": "SetIdentifier-12",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+         "Type": "TLSA"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-21",
+         "Name": "Name-21",
+         "SetIdentifier": "SetIdentifier-21",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+         "Type": "PTR"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-22",
+         "Name": "Name-22",
+         "SetIdentifier": "SetIdentifier-22",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+         "Type": "MX"
+        }
+       ]
+      },
+      "Id-12": {
+       "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-12",
+       "caller_reference": "CallerReference-12-650",
+       "config": null,
+       "id": "Id-12",
+       "name": "Name-12",
+       "resource_record_set_count": null,
+       "resource_record_sets": [
+        {
+         "HealthCheckId": "HealthCheckId-11",
+         "Name": "Name-11",
+         "SetIdentifier": "SetIdentifier-11",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+         "Type": "SOA"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-12",
+         "Name": "Name-12",
+         "SetIdentifier": "SetIdentifier-12",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+         "Type": "CAA"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-21",
+         "Name": "Name-21",
+         "SetIdentifier": "SetIdentifier-21",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+         "Type": "CNAME"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-22",
+         "Name": "Name-22",
+         "SetIdentifier": "SetIdentifier-22",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+         "Type": "HTTPS"
+        }
+       ]
+      },
+      "Id-21": {
+       "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-21",
+       "caller_reference": "CallerReference-21-650",
+       "config": null,
+       "id": "Id-21",
+       "name": "Name-21",
+       "resource_record_set_count": null,
+       "resource_record_sets": [
+        {
+         "HealthCheckId": "HealthCheckId-11",
+         "Name": "Name-11",
+         "SetIdentifier": "SetIdentifier-11",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+         "Type": "CNAME"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-12",
+         "Name": "Name-12",
+         "SetIdentifier": "SetIdentifier-12",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+         "Type": "SRV"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-21",
+         "Name": "Name-21",
+         "SetIdentifier": "SetIdentifier-21",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+         "Type": "SSHFP"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-22",
+         "Name": "Name-22",
+         "SetIdentifier": "SetIdentifier-22",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+         "Type": "A"
+        }
+       ]
+      },
+      "Id-22": {
+       "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-22",
+       "caller_reference": "CallerReference-22-650",
+       "config": null,
+       "id": "Id-22",
+       "name": "Name-22",
+       "resource_record_set_count": null,
+       "resource_record_sets": [
+        {
+         "HealthCheckId": "HealthCheckId-11",
+         "Name": "Name-11",
+         "SetIdentifier": "SetIdentifier-11",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+         "Type": "TLSA"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-12",
+         "Name": "Name-12",
+         "SetIdentifier": "SetIdentifier-12",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+         "Type": "A"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-21",
+         "Name": "Name-21",
+         "SetIdentifier": "SetIdentifier-21",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+         "Type": "CAA"
+        },
+        {
+         "HealthCheckId": "HealthCheckId-22",
+         "Name": "Name-22",
+         "SetIdentifier": "SetIdentifier-22",
+         "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+         "Type": "AAAA"
+        }
+       ]
+      }
+     },
+     "hosted_zones_count": 4,
+     "id": "us-east-1",
+     "name": "us-east-1",
+     "region": "us-east-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "e3d40a36270909d6"
+  },
+  "route53:ListHostedZones": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "route53",
+     "denied",
+     "AccessDenied",
+     null
+    ]
+   ],
+   "resources": "a9bedc86318137f1"
+  },
+  "route53:ListResourceRecordSets": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "route53",
+     "denied",
+     "AccessDenied",
+     null
+    ]
+   ],
+   "resources": "04ed05f6d74f8b49"
+  },
+  "route53domains:ListDomains": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "route53domains",
+     "denied",
+     "AccessDenied",
+     "us-east-1"
+    ]
+   ],
+   "resources": "a7dc6e93a2af4b69"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "route53:ListHostedZones": 2,
+  "route53:ListResourceRecordSets": 8,
+  "route53domains:ListDomains": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "domains_count": 4,
+  "hosted_zones_count": 4,
+  "regions": {
+   "us-east-1": {
+    "domains": {
+     "scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0": {
+      "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0",
+      "auto_renew": false,
+      "expiry": "2020-02-27 03:04:05+00:00",
+      "id": "scoutid-6104aa9ad9b742f8b3f9b802065d1c1e1b2eb4b0",
+      "name": "DomainName-21",
+      "transfer_lock": true
+     },
+     "scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33": {
+      "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33",
+      "auto_renew": false,
+      "expiry": "2020-02-21 03:04:05+00:00",
+      "id": "scoutid-979f34053eb2360bb64b8330fa8eb1cf4a537b33",
+      "name": "DomainName-22",
+      "transfer_lock": true
+     },
+     "scoutid-c1476142da631d3a423410515ded42bd307ce272": {
+      "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-c1476142da631d3a423410515ded42bd307ce272",
+      "auto_renew": true,
+      "expiry": "2020-06-17 03:04:05+00:00",
+      "id": "scoutid-c1476142da631d3a423410515ded42bd307ce272",
+      "name": "DomainName-11",
+      "transfer_lock": false
+     },
+     "scoutid-fe75e782bdd1c119440dff8523815b52390a80c2": {
+      "arn": "arn:aws:route53:us-east-1:111111111111:domain/scoutid-fe75e782bdd1c119440dff8523815b52390a80c2",
+      "auto_renew": true,
+      "expiry": "2020-06-23 03:04:05+00:00",
+      "id": "scoutid-fe75e782bdd1c119440dff8523815b52390a80c2",
+      "name": "DomainName-12",
+      "transfer_lock": false
+     }
+    },
+    "domains_count": 4,
+    "hosted_zones": {
+     "Id-11": {
+      "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-11",
+      "caller_reference": "CallerReference-11-650",
+      "config": {
+       "Comment": "Comment-11-937",
+       "PrivateZone": false
+      },
+      "id": "Id-11",
+      "name": "Name-11",
+      "resource_record_set_count": 49,
+      "resource_record_sets": [
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-11",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-11"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-11",
+         "LocationName": "LocationName-11"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-11-385",
+         "CountryCode": "CountryCode-11-966",
+         "SubdivisionCode": "SubdivisionCode-11-901"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-11-776",
+         "Bias": -28,
+         "Coordinates": {
+          "Latitude": "Latitude-11-17",
+          "Longitude": "Longitude-11-20"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-11-820"
+        },
+        "HealthCheckId": "HealthCheckId-11",
+        "MultiValueAnswer": false,
+        "Name": "Name-11",
+        "Region": "eu-west-2",
+        "ResourceRecords": [
+         {
+          "Value": "Value-111-94"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-11",
+        "TTL": 43,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+        "Type": "A",
+        "Weight": 69
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-12",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-11"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-12",
+         "LocationName": "LocationName-12"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-12-385",
+         "CountryCode": "CountryCode-12-966",
+         "SubdivisionCode": "SubdivisionCode-12-901"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-12-776",
+         "Bias": -30,
+         "Coordinates": {
+          "Latitude": "Latitude-12-17",
+          "Longitude": "Longitude-12-20"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-12-820"
+        },
+        "HealthCheckId": "HealthCheckId-12",
+        "MultiValueAnswer": false,
+        "Name": "Name-12",
+        "Region": "ap-southeast-7",
+        "ResourceRecords": [
+         {
+          "Value": "Value-121-94"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-12",
+        "TTL": 77,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+        "Type": "TLSA",
+        "Weight": 1
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-21",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-11"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-21",
+         "LocationName": "LocationName-21"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-21-385",
+         "CountryCode": "CountryCode-21-966",
+         "SubdivisionCode": "SubdivisionCode-21-901"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-21-776",
+         "Bias": -15,
+         "Coordinates": {
+          "Latitude": "Latitude-21-17",
+          "Longitude": "Longitude-21-20"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-21-820"
+        },
+        "HealthCheckId": "HealthCheckId-21",
+        "MultiValueAnswer": true,
+        "Name": "Name-21",
+        "Region": "eu-south-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-211-94"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-21",
+        "TTL": 80,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+        "Type": "PTR",
+        "Weight": 50
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-22",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-11"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-22",
+         "LocationName": "LocationName-22"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-22-385",
+         "CountryCode": "CountryCode-22-966",
+         "SubdivisionCode": "SubdivisionCode-22-901"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-22-776",
+         "Bias": -37,
+         "Coordinates": {
+          "Latitude": "Latitude-22-17",
+          "Longitude": "Longitude-22-20"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-22-820"
+        },
+        "HealthCheckId": "HealthCheckId-22",
+        "MultiValueAnswer": true,
+        "Name": "Name-22",
+        "Region": "mx-central-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-221-94"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-22",
+        "TTL": 68,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+        "Type": "MX",
+        "Weight": 78
+       }
+      ]
+     },
+     "Id-12": {
+      "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-12",
+      "caller_reference": "CallerReference-12-650",
+      "config": {
+       "Comment": "Comment-12-937",
+       "PrivateZone": false
+      },
+      "id": "Id-12",
+      "name": "Name-12",
+      "resource_record_set_count": 59,
+      "resource_record_sets": [
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-11",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-12"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-11",
+         "LocationName": "LocationName-11"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-11-275",
+         "CountryCode": "CountryCode-11-965",
+         "SubdivisionCode": "SubdivisionCode-11-231"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-11-312",
+         "Bias": -93,
+         "Coordinates": {
+          "Latitude": "Latitude-11-168",
+          "Longitude": "Longitude-11-516"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-11-632"
+        },
+        "HealthCheckId": "HealthCheckId-11",
+        "MultiValueAnswer": true,
+        "Name": "Name-11",
+        "Region": "eusc-de-east-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-111-941"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-11",
+        "TTL": 52,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+        "Type": "SOA",
+        "Weight": 68
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-12",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-12"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-12",
+         "LocationName": "LocationName-12"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-12-275",
+         "CountryCode": "CountryCode-12-965",
+         "SubdivisionCode": "SubdivisionCode-12-231"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-12-312",
+         "Bias": -43,
+         "Coordinates": {
+          "Latitude": "Latitude-12-168",
+          "Longitude": "Longitude-12-516"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-12-632"
+        },
+        "HealthCheckId": "HealthCheckId-12",
+        "MultiValueAnswer": true,
+        "Name": "Name-12",
+        "Region": "ap-southeast-4",
+        "ResourceRecords": [
+         {
+          "Value": "Value-121-941"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-12",
+        "TTL": 24,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+        "Type": "CAA",
+        "Weight": 24
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-21",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-12"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-21",
+         "LocationName": "LocationName-21"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-21-275",
+         "CountryCode": "CountryCode-21-965",
+         "SubdivisionCode": "SubdivisionCode-21-231"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-21-312",
+         "Bias": -84,
+         "Coordinates": {
+          "Latitude": "Latitude-21-168",
+          "Longitude": "Longitude-21-516"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-21-632"
+        },
+        "HealthCheckId": "HealthCheckId-21",
+        "MultiValueAnswer": false,
+        "Name": "Name-21",
+        "Region": "eu-central-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-211-941"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-21",
+        "TTL": 71,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+        "Type": "CNAME",
+        "Weight": 57
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-22",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-12"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-22",
+         "LocationName": "LocationName-22"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-22-275",
+         "CountryCode": "CountryCode-22-965",
+         "SubdivisionCode": "SubdivisionCode-22-231"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-22-312",
+         "Bias": -94,
+         "Coordinates": {
+          "Latitude": "Latitude-22-168",
+          "Longitude": "Longitude-22-516"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-22-632"
+        },
+        "HealthCheckId": "HealthCheckId-22",
+        "MultiValueAnswer": false,
+        "Name": "Name-22",
+        "Region": "us-west-2",
+        "ResourceRecords": [
+         {
+          "Value": "Value-221-941"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-22",
+        "TTL": 7,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+        "Type": "HTTPS",
+        "Weight": 7
+       }
+      ]
+     },
+     "Id-21": {
+      "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-21",
+      "caller_reference": "CallerReference-21-650",
+      "config": {
+       "Comment": "Comment-21-937",
+       "PrivateZone": true
+      },
+      "id": "Id-21",
+      "name": "Name-21",
+      "resource_record_set_count": 26,
+      "resource_record_sets": [
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-11",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-21"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-11",
+         "LocationName": "LocationName-11"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-11-717",
+         "CountryCode": "CountryCode-11-423",
+         "SubdivisionCode": "SubdivisionCode-11-140"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-11-830",
+         "Bias": -31,
+         "Coordinates": {
+          "Latitude": "Latitude-11-193",
+          "Longitude": "Longitude-11-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-11-158"
+        },
+        "HealthCheckId": "HealthCheckId-11",
+        "MultiValueAnswer": false,
+        "Name": "Name-11",
+        "Region": "ap-east-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-111-755"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-11",
+        "TTL": 28,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+        "Type": "CNAME",
+        "Weight": 45
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-12",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-21"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-12",
+         "LocationName": "LocationName-12"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-12-717",
+         "CountryCode": "CountryCode-12-423",
+         "SubdivisionCode": "SubdivisionCode-12-140"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-12-830",
+         "Bias": -31,
+         "Coordinates": {
+          "Latitude": "Latitude-12-193",
+          "Longitude": "Longitude-12-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-12-158"
+        },
+        "HealthCheckId": "HealthCheckId-12",
+        "MultiValueAnswer": false,
+        "Name": "Name-12",
+        "Region": "eu-north-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-121-755"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-12",
+        "TTL": 16,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+        "Type": "SRV",
+        "Weight": 31
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-21",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-21"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-21",
+         "LocationName": "LocationName-21"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-21-717",
+         "CountryCode": "CountryCode-21-423",
+         "SubdivisionCode": "SubdivisionCode-21-140"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-21-830",
+         "Bias": -88,
+         "Coordinates": {
+          "Latitude": "Latitude-21-193",
+          "Longitude": "Longitude-21-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-21-158"
+        },
+        "HealthCheckId": "HealthCheckId-21",
+        "MultiValueAnswer": true,
+        "Name": "Name-21",
+        "Region": "ap-southeast-6",
+        "ResourceRecords": [
+         {
+          "Value": "Value-211-755"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-21",
+        "TTL": 53,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+        "Type": "SSHFP",
+        "Weight": 38
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-22",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-21"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-22",
+         "LocationName": "LocationName-22"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-22-717",
+         "CountryCode": "CountryCode-22-423",
+         "SubdivisionCode": "SubdivisionCode-22-140"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-22-830",
+         "Bias": -84,
+         "Coordinates": {
+          "Latitude": "Latitude-22-193",
+          "Longitude": "Longitude-22-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-22-158"
+        },
+        "HealthCheckId": "HealthCheckId-22",
+        "MultiValueAnswer": true,
+        "Name": "Name-22",
+        "Region": "us-gov-west-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-221-755"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-22",
+        "TTL": 61,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+        "Type": "A",
+        "Weight": 88
+       }
+      ]
+     },
+     "Id-22": {
+      "arn": "arn:aws:route53:us-east-1::hosted-zone/Id-22",
+      "caller_reference": "CallerReference-22-650",
+      "config": {
+       "Comment": "Comment-22-937",
+       "PrivateZone": true
+      },
+      "id": "Id-22",
+      "name": "Name-22",
+      "resource_record_set_count": 18,
+      "resource_record_sets": [
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-11",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-22"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-11",
+         "LocationName": "LocationName-11"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-11-263",
+         "CountryCode": "CountryCode-11-972",
+         "SubdivisionCode": "SubdivisionCode-11-446"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-11-950",
+         "Bias": -20,
+         "Coordinates": {
+          "Latitude": "Latitude-11-536",
+          "Longitude": "Longitude-11-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-11-386"
+        },
+        "HealthCheckId": "HealthCheckId-11",
+        "MultiValueAnswer": true,
+        "Name": "Name-11",
+        "Region": "us-west-1",
+        "ResourceRecords": [
+         {
+          "Value": "Value-111-248"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-11",
+        "TTL": 33,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-11",
+        "Type": "TLSA",
+        "Weight": 12
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-12",
+         "EvaluateTargetHealth": false,
+         "HostedZoneId": "Id-22"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-12",
+         "LocationName": "LocationName-12"
+        },
+        "Failover": "PRIMARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-12-263",
+         "CountryCode": "CountryCode-12-972",
+         "SubdivisionCode": "SubdivisionCode-12-446"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-12-950",
+         "Bias": -98,
+         "Coordinates": {
+          "Latitude": "Latitude-12-536",
+          "Longitude": "Longitude-12-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-12-386"
+        },
+        "HealthCheckId": "HealthCheckId-12",
+        "MultiValueAnswer": true,
+        "Name": "Name-12",
+        "Region": "ap-southeast-7",
+        "ResourceRecords": [
+         {
+          "Value": "Value-121-248"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-12",
+        "TTL": 17,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-12",
+        "Type": "A",
+        "Weight": 68
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-21",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-22"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-21",
+         "LocationName": "LocationName-21"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-21-263",
+         "CountryCode": "CountryCode-21-972",
+         "SubdivisionCode": "SubdivisionCode-21-446"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-21-950",
+         "Bias": -59,
+         "Coordinates": {
+          "Latitude": "Latitude-21-536",
+          "Longitude": "Longitude-21-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-21-386"
+        },
+        "HealthCheckId": "HealthCheckId-21",
+        "MultiValueAnswer": false,
+        "Name": "Name-21",
+        "Region": "eu-west-3",
+        "ResourceRecords": [
+         {
+          "Value": "Value-211-248"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-21",
+        "TTL": 4,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-21",
+        "Type": "CAA",
+        "Weight": 11
+       },
+       {
+        "AliasTarget": {
+         "DNSName": "DNSName-22",
+         "EvaluateTargetHealth": true,
+         "HostedZoneId": "Id-22"
+        },
+        "CidrRoutingConfig": {
+         "CollectionId": "CollectionId-22",
+         "LocationName": "LocationName-22"
+        },
+        "Failover": "SECONDARY",
+        "GeoLocation": {
+         "ContinentCode": "ContinentCode-22-263",
+         "CountryCode": "CountryCode-22-972",
+         "SubdivisionCode": "SubdivisionCode-22-446"
+        },
+        "GeoProximityLocation": {
+         "AWSRegion": "AWSRegion-22-950",
+         "Bias": -93,
+         "Coordinates": {
+          "Latitude": "Latitude-22-536",
+          "Longitude": "Longitude-22-970"
+         },
+         "LocalZoneGroup": "LocalZoneGroup-22-386"
+        },
+        "HealthCheckId": "HealthCheckId-22",
+        "MultiValueAnswer": false,
+        "Name": "Name-22",
+        "Region": "ap-southeast-4",
+        "ResourceRecords": [
+         {
+          "Value": "Value-221-248"
+         }
+        ],
+        "SetIdentifier": "SetIdentifier-22",
+        "TTL": 82,
+        "TrafficPolicyInstanceId": "TrafficPolicyInstanceId-22",
+        "Type": "AAAA",
+        "Weight": 79
+       }
+      ]
+     }
+    },
+    "hosted_zones_count": 4,
+    "id": "us-east-1",
+    "name": "us-east-1",
+    "region": "us-east-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "route53",
+    "failed",
+    "ListDomainsThrottlingException",
+    "us-east-1"
+   ],
+   [
+    "route53",
+    "failed",
+    "ListHostedZonesThrottlingException",
+    null
+   ],
+   [
+    "route53",
+    "failed",
+    "ResourceFetchFailed.hosted_zones",
+    "us-east-1"
+   ]
+  ],
+  "resources": "6c4e13f8d4d4fbcd"
+ }
+}

@@ -1,0 +1,583 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "certificates_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "certificates": {
+      "scoutid-313e14317cab50fa56b06060ccc4372fa25682fc": {
+       "AcmeAccountId": "AcmeAccountId-22xxxxxxxxxxxxxxxxxxxx",
+       "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/22",
+       "CertificateArn": "arn:aws:iam::111111111111:certificate/22",
+       "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/22",
+       "DomainName": "DomainName-22",
+       "arn": "arn:aws:iam::111111111111:certificate/22",
+       "days_until_expiry": "NoneType",
+       "expiry_status": "unknown",
+       "id": "scoutid-313e14317cab50fa56b06060ccc4372fa25682fc",
+       "name": "DomainName-22",
+       "renewal_review_status": "unknown"
+      },
+      "scoutid-431d404e34898d87b028eccb3d34abaeabcbacc4": {
+       "AcmeAccountId": "AcmeAccountId-21xxxxxxxxxxxxxxxxxxxx",
+       "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/21",
+       "CertificateArn": "arn:aws:iam::111111111111:certificate/21",
+       "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/21",
+       "DomainName": "DomainName-21",
+       "arn": "arn:aws:iam::111111111111:certificate/21",
+       "days_until_expiry": "NoneType",
+       "expiry_status": "unknown",
+       "id": "scoutid-431d404e34898d87b028eccb3d34abaeabcbacc4",
+       "name": "DomainName-21",
+       "renewal_review_status": "unknown"
+      },
+      "scoutid-48df4c2b9f877a5071ab41f6fa648da6dd908dba": {
+       "AcmeAccountId": "AcmeAccountId-11xxxxxxxxxxxxxxxxxxxx",
+       "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/11",
+       "CertificateArn": "arn:aws:iam::111111111111:certificate/11",
+       "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/11",
+       "DomainName": "DomainName-11",
+       "arn": "arn:aws:iam::111111111111:certificate/11",
+       "days_until_expiry": "NoneType",
+       "expiry_status": "unknown",
+       "id": "scoutid-48df4c2b9f877a5071ab41f6fa648da6dd908dba",
+       "name": "DomainName-11",
+       "renewal_review_status": "unknown"
+      },
+      "scoutid-662e8ffe4b5cd2296e8e62c002ebeddb2087427d": {
+       "AcmeAccountId": "AcmeAccountId-12xxxxxxxxxxxxxxxxxxxx",
+       "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/12",
+       "CertificateArn": "arn:aws:iam::111111111111:certificate/12",
+       "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/12",
+       "DomainName": "DomainName-12",
+       "arn": "arn:aws:iam::111111111111:certificate/12",
+       "days_until_expiry": "NoneType",
+       "expiry_status": "unknown",
+       "id": "scoutid-662e8ffe4b5cd2296e8e62c002ebeddb2087427d",
+       "name": "DomainName-12",
+       "renewal_review_status": "unknown"
+      }
+     },
+     "certificates_count": 4,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "acm:DescribeCertificate": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "acm",
+     "partial",
+     "UnclassifiedError",
+     null
+    ],
+    [
+     "assessment",
+     "failed",
+     "ChildTaskError",
+     null
+    ]
+   ],
+   "resources": "788dcb3bd1d39d0b"
+  },
+  "acm:ListCertificates": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "acm",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "788dcb3bd1d39d0b"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "f504ea10a96ce248"
+  }
+ },
+ "requests": {
+  "acm:DescribeCertificate": 4,
+  "acm:ListCertificates": 2,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "certificates_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "certificates": {
+     "scoutid-313e14317cab50fa56b06060ccc4372fa25682fc": {
+      "AcmeAccountId": "AcmeAccountId-22xxxxxxxxxxxxxxxxxxxx",
+      "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/22",
+      "CertificateArn": "arn:aws:iam::111111111111:certificate/22",
+      "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/22",
+      "CertificateKeyPairOrigin": "ACME",
+      "CreatedAt": "2020-04-07 03:04:05+00:00",
+      "DomainName": "DomainName-22",
+      "DomainValidationOptions": [
+       {
+        "DomainName": "DomainName-11",
+        "HttpRedirect": {
+         "RedirectFrom": "RedirectFrom-11-871",
+         "RedirectTo": "RedirectTo-11-85"
+        },
+        "ResourceRecord": {
+         "Name": "Name-11",
+         "Type": "CNAME",
+         "Value": "Value-11-714"
+        },
+        "ValidationDomain": "ValidationDomain-11-832",
+        "ValidationEmails": [
+         "ValidationEmails-111-593"
+        ],
+        "ValidationMethod": "EMAIL",
+        "ValidationStatus": "FAILED"
+       }
+      ],
+      "ExtendedKeyUsages": [
+       {
+        "Name": "ANY",
+        "OID": "OID-11"
+       }
+      ],
+      "FailureReason": "PCA_RESOURCE_NOT_FOUND",
+      "ImportedAt": "2020-01-04 03:04:05+00:00",
+      "InUseBy": [
+       "InUseBy-11-919"
+      ],
+      "IssuedAt": "2020-08-04 03:04:05+00:00",
+      "Issuer": "Issuer-1-273",
+      "KeyAlgorithm": "RSA_1024",
+      "KeyUsages": [
+       {
+        "Name": "KEY_AGREEMENT"
+       }
+      ],
+      "ManagedBy": "CLOUDFRONT",
+      "NotAfter": "2020-04-05 03:04:05+00:00",
+      "NotBefore": "2020-04-07 03:04:05+00:00",
+      "Options": {
+       "CertificateTransparencyLoggingPreference": "ENABLED",
+       "Export": "ENABLED",
+       "ValidationMethod": "HTTP"
+      },
+      "RenewalEligibility": "ELIGIBLE",
+      "RenewalSummary": {
+       "DomainValidationOptions": [
+        {
+         "DomainName": "DomainName-11",
+         "HttpRedirect": {
+          "RedirectFrom": "RedirectFrom-11-871",
+          "RedirectTo": "RedirectTo-11-85"
+         },
+         "ResourceRecord": {
+          "Name": "Name-11",
+          "Type": "CNAME",
+          "Value": "Value-11-714"
+         },
+         "ValidationDomain": "ValidationDomain-11-832",
+         "ValidationEmails": [
+          "ValidationEmails-111-593"
+         ],
+         "ValidationMethod": "EMAIL",
+         "ValidationStatus": "FAILED"
+        }
+       ],
+       "RenewalStatus": "PENDING_VALIDATION",
+       "RenewalStatusReason": "PCA_LIMIT_EXCEEDED",
+       "UpdatedAt": "2020-02-10 03:04:05+00:00"
+      },
+      "RevocationReason": "KEY_COMPROMISE",
+      "RevokedAt": "2020-04-24 03:04:05+00:00",
+      "Serial": "Serial-1-656",
+      "SignatureAlgorithm": "SignatureAlgorithm-1-930",
+      "Status": "VALIDATION_TIMED_OUT",
+      "Subject": "Subject-1-242",
+      "SubjectAlternativeNames": [
+       "SubjectAlternativeNames-11-731"
+      ],
+      "Type": "PRIVATE",
+      "UpdateSummary": {
+       "DomainValidationMethodUpdateSummary": {
+        "From": "DNS",
+        "To": "HTTP"
+       },
+       "RequestedAt": "2020-10-12 03:04:05+00:00",
+       "Status": "SUCCESS",
+       "Type": "DOMAIN_VALIDATION_METHOD",
+       "UpdatedAt": "2020-02-10 03:04:05+00:00"
+      },
+      "arn": "arn:aws:iam::111111111111:certificate/22",
+      "days_until_expiry": "float",
+      "expiry_status": "expired",
+      "id": "scoutid-313e14317cab50fa56b06060ccc4372fa25682fc",
+      "name": "DomainName-22",
+      "renewal_review_status": "not_applicable"
+     },
+     "scoutid-431d404e34898d87b028eccb3d34abaeabcbacc4": {
+      "AcmeAccountId": "AcmeAccountId-21xxxxxxxxxxxxxxxxxxxx",
+      "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/21",
+      "CertificateArn": "arn:aws:iam::111111111111:certificate/21",
+      "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/21",
+      "CertificateKeyPairOrigin": "AWS_MANAGED",
+      "CreatedAt": "2020-05-23 03:04:05+00:00",
+      "DomainName": "DomainName-21",
+      "DomainValidationOptions": [
+       {
+        "DomainName": "DomainName-11",
+        "HttpRedirect": {
+         "RedirectFrom": "RedirectFrom-11-134",
+         "RedirectTo": "RedirectTo-11-939"
+        },
+        "ResourceRecord": {
+         "Name": "Name-11",
+         "Type": "CNAME",
+         "Value": "Value-11-689"
+        },
+        "ValidationDomain": "ValidationDomain-11-17",
+        "ValidationEmails": [
+         "ValidationEmails-111-600"
+        ],
+        "ValidationMethod": "EMAIL",
+        "ValidationStatus": "FAILED"
+       }
+      ],
+      "ExtendedKeyUsages": [
+       {
+        "Name": "TLS_WEB_SERVER_AUTHENTICATION",
+        "OID": "OID-11"
+       }
+      ],
+      "FailureReason": "CAA_ERROR",
+      "ImportedAt": "2020-10-25 03:04:05+00:00",
+      "InUseBy": [
+       "InUseBy-11-68"
+      ],
+      "IssuedAt": "2020-02-02 03:04:05+00:00",
+      "Issuer": "Issuer-1-228",
+      "KeyAlgorithm": "RSA_3072",
+      "KeyUsages": [
+       {
+        "Name": "NON_REPUDIATION"
+       }
+      ],
+      "ManagedBy": "CLOUDFRONT",
+      "NotAfter": "2020-05-15 03:04:05+00:00",
+      "NotBefore": "2020-06-16 03:04:05+00:00",
+      "Options": {
+       "CertificateTransparencyLoggingPreference": "ENABLED",
+       "Export": "DISABLED",
+       "ValidationMethod": "EMAIL"
+      },
+      "RenewalEligibility": "ELIGIBLE",
+      "RenewalSummary": {
+       "DomainValidationOptions": [
+        {
+         "DomainName": "DomainName-11",
+         "HttpRedirect": {
+          "RedirectFrom": "RedirectFrom-11-134",
+          "RedirectTo": "RedirectTo-11-939"
+         },
+         "ResourceRecord": {
+          "Name": "Name-11",
+          "Type": "CNAME",
+          "Value": "Value-11-689"
+         },
+         "ValidationDomain": "ValidationDomain-11-17",
+         "ValidationEmails": [
+          "ValidationEmails-111-600"
+         ],
+         "ValidationMethod": "EMAIL",
+         "ValidationStatus": "FAILED"
+        }
+       ],
+       "RenewalStatus": "PENDING_VALIDATION",
+       "RenewalStatusReason": "PCA_INVALID_ARGS",
+       "UpdatedAt": "2020-06-27 03:04:05+00:00"
+      },
+      "RevocationReason": "SUPERSEDED",
+      "RevokedAt": "2020-02-22 03:04:05+00:00",
+      "Serial": "Serial-1-517",
+      "SignatureAlgorithm": "SignatureAlgorithm-1-689",
+      "Status": "INACTIVE",
+      "Subject": "Subject-1-273",
+      "SubjectAlternativeNames": [
+       "SubjectAlternativeNames-11-691"
+      ],
+      "Type": "AMAZON_ISSUED",
+      "UpdateSummary": {
+       "DomainValidationMethodUpdateSummary": {
+        "From": "HTTP",
+        "To": "HTTP"
+       },
+       "RequestedAt": "2020-05-22 03:04:05+00:00",
+       "Status": "PENDING_DOMAIN_VALIDATION",
+       "Type": "DOMAIN_VALIDATION_METHOD",
+       "UpdatedAt": "2020-06-27 03:04:05+00:00"
+      },
+      "arn": "arn:aws:iam::111111111111:certificate/21",
+      "days_until_expiry": "float",
+      "expiry_status": "expired",
+      "id": "scoutid-431d404e34898d87b028eccb3d34abaeabcbacc4",
+      "name": "DomainName-21",
+      "renewal_review_status": "not_applicable"
+     },
+     "scoutid-48df4c2b9f877a5071ab41f6fa648da6dd908dba": {
+      "AcmeAccountId": "AcmeAccountId-11xxxxxxxxxxxxxxxxxxxx",
+      "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/11",
+      "CertificateArn": "arn:aws:iam::111111111111:certificate/11",
+      "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/11",
+      "CertificateKeyPairOrigin": "CUSTOMER_PROVIDED",
+      "CreatedAt": "2020-05-26 03:04:05+00:00",
+      "DomainName": "DomainName-11",
+      "DomainValidationOptions": [
+       {
+        "DomainName": "DomainName-11",
+        "HttpRedirect": {
+         "RedirectFrom": "RedirectFrom-11-444",
+         "RedirectTo": "RedirectTo-11-168"
+        },
+        "ResourceRecord": {
+         "Name": "Name-11",
+         "Type": "CNAME",
+         "Value": "Value-11-12"
+        },
+        "ValidationDomain": "ValidationDomain-11-611",
+        "ValidationEmails": [
+         "ValidationEmails-111-890"
+        ],
+        "ValidationMethod": "HTTP",
+        "ValidationStatus": "PENDING_VALIDATION"
+       }
+      ],
+      "ExtendedKeyUsages": [
+       {
+        "Name": "IPSEC_TUNNEL",
+        "OID": "OID-11"
+       }
+      ],
+      "FailureReason": "NO_AVAILABLE_CONTACTS",
+      "ImportedAt": "2020-05-01 03:04:05+00:00",
+      "InUseBy": [
+       "InUseBy-11-597"
+      ],
+      "IssuedAt": "2020-05-02 03:04:05+00:00",
+      "Issuer": "Issuer-1-255",
+      "KeyAlgorithm": "RSA_1024",
+      "KeyUsages": [
+       {
+        "Name": "DIGITAL_SIGNATURE"
+       }
+      ],
+      "ManagedBy": "CLOUDFRONT",
+      "NotAfter": "2020-07-08 03:04:05+00:00",
+      "NotBefore": "2020-08-22 03:04:05+00:00",
+      "Options": {
+       "CertificateTransparencyLoggingPreference": "DISABLED",
+       "Export": "ENABLED",
+       "ValidationMethod": "HTTP"
+      },
+      "RenewalEligibility": "INELIGIBLE",
+      "RenewalSummary": {
+       "DomainValidationOptions": [
+        {
+         "DomainName": "DomainName-11",
+         "HttpRedirect": {
+          "RedirectFrom": "RedirectFrom-11-444",
+          "RedirectTo": "RedirectTo-11-168"
+         },
+         "ResourceRecord": {
+          "Name": "Name-11",
+          "Type": "CNAME",
+          "Value": "Value-11-12"
+         },
+         "ValidationDomain": "ValidationDomain-11-611",
+         "ValidationEmails": [
+          "ValidationEmails-111-890"
+         ],
+         "ValidationMethod": "HTTP",
+         "ValidationStatus": "PENDING_VALIDATION"
+        }
+       ],
+       "RenewalStatus": "FAILED",
+       "RenewalStatusReason": "PCA_INVALID_ARGS",
+       "UpdatedAt": "2020-06-24 03:04:05+00:00"
+      },
+      "RevocationReason": "KEY_COMPROMISE",
+      "RevokedAt": "2020-09-02 03:04:05+00:00",
+      "Serial": "Serial-1-558",
+      "SignatureAlgorithm": "SignatureAlgorithm-1-617",
+      "Status": "ISSUED",
+      "Subject": "Subject-1-920",
+      "SubjectAlternativeNames": [
+       "SubjectAlternativeNames-11-80"
+      ],
+      "Type": "AMAZON_ISSUED",
+      "UpdateSummary": {
+       "DomainValidationMethodUpdateSummary": {
+        "From": "DNS",
+        "To": "EMAIL"
+       },
+       "RequestedAt": "2020-09-29 03:04:05+00:00",
+       "Status": "PENDING_DOMAIN_VALIDATION",
+       "Type": "DOMAIN_VALIDATION_METHOD",
+       "UpdatedAt": "2020-06-24 03:04:05+00:00"
+      },
+      "arn": "arn:aws:iam::111111111111:certificate/11",
+      "days_until_expiry": "float",
+      "expiry_status": "expired",
+      "id": "scoutid-48df4c2b9f877a5071ab41f6fa648da6dd908dba",
+      "name": "DomainName-11",
+      "renewal_review_status": "not_applicable"
+     },
+     "scoutid-662e8ffe4b5cd2296e8e62c002ebeddb2087427d": {
+      "AcmeAccountId": "AcmeAccountId-12xxxxxxxxxxxxxxxxxxxx",
+      "AcmeEndpointArn": "arn:aws:iam::111111111111:acmeendpoint/12",
+      "CertificateArn": "arn:aws:iam::111111111111:certificate/12",
+      "CertificateAuthorityArn": "arn:aws:iam::111111111111:certificateauthority/12",
+      "CertificateKeyPairOrigin": "CUSTOMER_PROVIDED",
+      "CreatedAt": "2020-03-09 03:04:05+00:00",
+      "DomainName": "DomainName-12",
+      "DomainValidationOptions": [
+       {
+        "DomainName": "DomainName-11",
+        "HttpRedirect": {
+         "RedirectFrom": "RedirectFrom-11-5",
+         "RedirectTo": "RedirectTo-11-286"
+        },
+        "ResourceRecord": {
+         "Name": "Name-11",
+         "Type": "CNAME",
+         "Value": "Value-11-239"
+        },
+        "ValidationDomain": "ValidationDomain-11-786",
+        "ValidationEmails": [
+         "ValidationEmails-111-11"
+        ],
+        "ValidationMethod": "DNS",
+        "ValidationStatus": "SUCCESS"
+       }
+      ],
+      "ExtendedKeyUsages": [
+       {
+        "Name": "IPSEC_END_SYSTEM",
+        "OID": "OID-11"
+       }
+      ],
+      "FailureReason": "PCA_NAME_CONSTRAINTS_VALIDATION",
+      "ImportedAt": "2020-01-29 03:04:05+00:00",
+      "InUseBy": [
+       "InUseBy-11-118"
+      ],
+      "IssuedAt": "2020-08-02 03:04:05+00:00",
+      "Issuer": "Issuer-1-322",
+      "KeyAlgorithm": "RSA_4096",
+      "KeyUsages": [
+       {
+        "Name": "KEY_ENCIPHERMENT"
+       }
+      ],
+      "ManagedBy": "CLOUDFRONT",
+      "NotAfter": "2020-06-10 03:04:05+00:00",
+      "NotBefore": "2020-05-08 03:04:05+00:00",
+      "Options": {
+       "CertificateTransparencyLoggingPreference": "DISABLED",
+       "Export": "DISABLED",
+       "ValidationMethod": "DNS"
+      },
+      "RenewalEligibility": "INELIGIBLE",
+      "RenewalSummary": {
+       "DomainValidationOptions": [
+        {
+         "DomainName": "DomainName-11",
+         "HttpRedirect": {
+          "RedirectFrom": "RedirectFrom-11-5",
+          "RedirectTo": "RedirectTo-11-286"
+         },
+         "ResourceRecord": {
+          "Name": "Name-11",
+          "Type": "CNAME",
+          "Value": "Value-11-239"
+         },
+         "ValidationDomain": "ValidationDomain-11-786",
+         "ValidationEmails": [
+          "ValidationEmails-111-11"
+         ],
+         "ValidationMethod": "DNS",
+         "ValidationStatus": "SUCCESS"
+        }
+       ],
+       "RenewalStatus": "FAILED",
+       "RenewalStatusReason": "INVALID_PUBLIC_DOMAIN",
+       "UpdatedAt": "2020-01-14 03:04:05+00:00"
+      },
+      "RevocationReason": "CERTIFICATE_HOLD",
+      "RevokedAt": "2020-01-24 03:04:05+00:00",
+      "Serial": "Serial-1-859",
+      "SignatureAlgorithm": "SignatureAlgorithm-1-618",
+      "Status": "ISSUED",
+      "Subject": "Subject-1-795",
+      "SubjectAlternativeNames": [
+       "SubjectAlternativeNames-11-688"
+      ],
+      "Type": "IMPORTED",
+      "UpdateSummary": {
+       "DomainValidationMethodUpdateSummary": {
+        "From": "EMAIL",
+        "To": "EMAIL"
+       },
+       "RequestedAt": "2020-03-24 03:04:05+00:00",
+       "Status": "PENDING_DOMAIN_VALIDATION",
+       "Type": "DOMAIN_VALIDATION_METHOD",
+       "UpdatedAt": "2020-01-14 03:04:05+00:00"
+      },
+      "arn": "arn:aws:iam::111111111111:certificate/12",
+      "days_until_expiry": "float",
+      "expiry_status": "expired",
+      "id": "scoutid-662e8ffe4b5cd2296e8e62c002ebeddb2087427d",
+      "name": "DomainName-12",
+      "renewal_review_status": "review_due"
+     }
+    },
+    "certificates_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "acm",
+    "failed",
+    "ListCertificatesThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "788dcb3bd1d39d0b"
+ }
+}

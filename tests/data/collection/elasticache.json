@@ -1,0 +1,875 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "elasticache",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "clusters_count": 0,
+   "regions": {
+    "eu-west-1": {
+     "clusters_count": 0,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "parameter_groups": {
+      "scoutid-0bce0d8056159ac9bb9ddccec6961a9aa62bbe26": {
+       "ARN": "arn:aws:iam::111111111111:resource/12",
+       "id": "scoutid-0bce0d8056159ac9bb9ddccec6961a9aa62bbe26",
+       "name": "CacheParameterGroupName-12"
+      },
+      "scoutid-2b230c90ad5e03d47ea75d118f1a6c02c9df4e9d": {
+       "ARN": "arn:aws:iam::111111111111:resource/11",
+       "id": "scoutid-2b230c90ad5e03d47ea75d118f1a6c02c9df4e9d",
+       "name": "CacheParameterGroupName-11"
+      },
+      "scoutid-349a7d8dcf08ae35cf0bf463b24b5e22e8102dc8": {
+       "ARN": "arn:aws:iam::111111111111:resource/22",
+       "id": "scoutid-349a7d8dcf08ae35cf0bf463b24b5e22e8102dc8",
+       "name": "CacheParameterGroupName-22"
+      },
+      "scoutid-9d728ab5aba0078b1b8f4a89e1f5cf8931a92f2e": {
+       "ARN": "arn:aws:iam::111111111111:resource/21",
+       "id": "scoutid-9d728ab5aba0078b1b8f4a89e1f5cf8931a92f2e",
+       "name": "CacheParameterGroupName-21"
+      }
+     },
+     "parameter_groups_count": 4,
+     "region": "eu-west-1",
+     "security_groups": {
+      "scoutid-3fbb913dad0884da8067838c6aa5845a5bf6edc9": {
+       "ARN": "arn:aws:iam::111111111111:resource/22",
+       "OwnerId": "OwnerId-22",
+       "name": "CacheSecurityGroupName-22"
+      },
+      "scoutid-652510ef2c2e21972f1a373696929cc3ede63da2": {
+       "ARN": "arn:aws:iam::111111111111:resource/12",
+       "OwnerId": "OwnerId-12",
+       "name": "CacheSecurityGroupName-12"
+      },
+      "scoutid-bbc490dbfb47d61fa08f15bb8d64518929de48f7": {
+       "ARN": "arn:aws:iam::111111111111:resource/21",
+       "OwnerId": "OwnerId-21",
+       "name": "CacheSecurityGroupName-21"
+      },
+      "scoutid-e8463a185d7991cc6eb6d98743ef4b9e2d6444ed": {
+       "ARN": "arn:aws:iam::111111111111:resource/11",
+       "OwnerId": "OwnerId-11",
+       "name": "CacheSecurityGroupName-11"
+      }
+     },
+     "security_groups_count": 4,
+     "subnet_groups_count": 0,
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1,
+   "security_groups_count": 4
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "67a40aa194587ceb"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "elasticache",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "d71a45c14f31b379"
+  },
+  "elasticache:DescribeCacheClusters": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elasticache",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "706aa379c070107c"
+  },
+  "elasticache:DescribeCacheParameterGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elasticache",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "bc8cbea569290794"
+  },
+  "elasticache:DescribeCacheSecurityGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elasticache",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "3bde4874d71d3d09"
+  },
+  "elasticache:DescribeCacheSubnetGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "assessment",
+     "failed",
+     "ChildTaskError",
+     null
+    ],
+    [
+     "elasticache",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "elasticache",
+     "failed",
+     "ResourceFetchFailed.clusters",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "a0a3fdaabbf3eb70"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeVpcs": 1,
+  "elasticache:DescribeCacheClusters": 2,
+  "elasticache:DescribeCacheParameterGroups": 2,
+  "elasticache:DescribeCacheSecurityGroups": 2,
+  "elasticache:DescribeCacheSubnetGroups": 10,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "clusters_count": 4,
+  "external_attack_surface": {
+   "Address-11-380": {
+    "protocols": {}
+   },
+   "Address-12-380": {
+    "protocols": {}
+   },
+   "Address-21-380": {
+    "protocols": {}
+   },
+   "Address-22-380": {
+    "protocols": {}
+   }
+  },
+  "regions": {
+   "eu-west-1": {
+    "clusters_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "parameter_groups": {
+     "scoutid-0bce0d8056159ac9bb9ddccec6961a9aa62bbe26": {
+      "ARN": "arn:aws:iam::111111111111:resource/12",
+      "CacheParameterGroupFamily": "CacheParameterGroupFamily-12-562",
+      "Description": "Description-12-602",
+      "IsGlobal": false,
+      "id": "scoutid-0bce0d8056159ac9bb9ddccec6961a9aa62bbe26",
+      "name": "CacheParameterGroupName-12"
+     },
+     "scoutid-2b230c90ad5e03d47ea75d118f1a6c02c9df4e9d": {
+      "ARN": "arn:aws:iam::111111111111:resource/11",
+      "CacheParameterGroupFamily": "CacheParameterGroupFamily-11-562",
+      "Description": "Description-11-602",
+      "IsGlobal": false,
+      "id": "scoutid-2b230c90ad5e03d47ea75d118f1a6c02c9df4e9d",
+      "name": "CacheParameterGroupName-11"
+     },
+     "scoutid-349a7d8dcf08ae35cf0bf463b24b5e22e8102dc8": {
+      "ARN": "arn:aws:iam::111111111111:resource/22",
+      "CacheParameterGroupFamily": "CacheParameterGroupFamily-22-562",
+      "Description": "Description-22-602",
+      "IsGlobal": true,
+      "id": "scoutid-349a7d8dcf08ae35cf0bf463b24b5e22e8102dc8",
+      "name": "CacheParameterGroupName-22"
+     },
+     "scoutid-9d728ab5aba0078b1b8f4a89e1f5cf8931a92f2e": {
+      "ARN": "arn:aws:iam::111111111111:resource/21",
+      "CacheParameterGroupFamily": "CacheParameterGroupFamily-21-562",
+      "Description": "Description-21-602",
+      "IsGlobal": true,
+      "id": "scoutid-9d728ab5aba0078b1b8f4a89e1f5cf8931a92f2e",
+      "name": "CacheParameterGroupName-21"
+     }
+    },
+    "parameter_groups_count": 4,
+    "region": "eu-west-1",
+    "security_groups": {
+     "scoutid-3fbb913dad0884da8067838c6aa5845a5bf6edc9": {
+      "ARN": "arn:aws:iam::111111111111:resource/22",
+      "Description": "Description-22-602",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupName": "EC2SecurityGroupName-22",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-22",
+        "Status": "Status-221-437"
+       }
+      ],
+      "OwnerId": "OwnerId-22",
+      "name": "CacheSecurityGroupName-22"
+     },
+     "scoutid-652510ef2c2e21972f1a373696929cc3ede63da2": {
+      "ARN": "arn:aws:iam::111111111111:resource/12",
+      "Description": "Description-12-602",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupName": "EC2SecurityGroupName-12",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-12",
+        "Status": "Status-121-437"
+       }
+      ],
+      "OwnerId": "OwnerId-12",
+      "name": "CacheSecurityGroupName-12"
+     },
+     "scoutid-bbc490dbfb47d61fa08f15bb8d64518929de48f7": {
+      "ARN": "arn:aws:iam::111111111111:resource/21",
+      "Description": "Description-21-602",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupName": "EC2SecurityGroupName-21",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-21",
+        "Status": "Status-211-437"
+       }
+      ],
+      "OwnerId": "OwnerId-21",
+      "name": "CacheSecurityGroupName-21"
+     },
+     "scoutid-e8463a185d7991cc6eb6d98743ef4b9e2d6444ed": {
+      "ARN": "arn:aws:iam::111111111111:resource/11",
+      "Description": "Description-11-602",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupName": "EC2SecurityGroupName-11",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-11",
+        "Status": "Status-111-437"
+       }
+      ],
+      "OwnerId": "OwnerId-11",
+      "name": "CacheSecurityGroupName-11"
+     }
+    },
+    "security_groups_count": 4,
+    "subnet_groups_count": 2,
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "clusters": {
+       "scoutid-78924e1570d8b011c57620e268ee895c839b02f1": {
+        "ARN": "arn:aws:iam::111111111111:resource/22",
+        "AtRestEncryptionEnabled": true,
+        "AuthTokenEnabled": true,
+        "AuthTokenLastModifiedDate": "2020-10-14 03:04:05+00:00",
+        "AutoMinorVersionUpgrade": true,
+        "CacheClusterCreateTime": "2020-03-20 03:04:05+00:00",
+        "CacheClusterStatus": "CacheClusterStatus-22-757",
+        "CacheNodeType": "CacheNodeType-22-366",
+        "CacheNodes": [
+         {
+          "CacheNodeCreateTime": "2020-03-15 03:04:05+00:00",
+          "CacheNodeId": "CacheNodeId-22",
+          "CacheNodeStatus": "CacheNodeStatus-221-639",
+          "CustomerAvailabilityZone": "CustomerAvailabilityZone-221-941",
+          "CustomerOutpostArn": "arn:aws:iam::111111111111:customeroutpost/22",
+          "Endpoint": {
+           "Address": "Address-221-380",
+           "Port": 89
+          },
+          "ParameterGroupStatus": "ParameterGroupStatus-221-390",
+          "SourceCacheNodeId": "SourceCacheNodeId-22"
+         }
+        ],
+        "CacheParameterGroup": {
+         "CacheNodeIdsToReboot": [
+          "CacheNodeIdsToReboot-221-286"
+         ],
+         "CacheParameterGroupName": "CacheParameterGroupName-22",
+         "ParameterApplyStatus": "ParameterApplyStatus-22-619"
+        },
+        "CacheSecurityGroups": [
+         {
+          "CacheSecurityGroupName": "CacheSecurityGroupName-22",
+          "Status": "Status-221-437"
+         }
+        ],
+        "CacheSubnetGroupName": "CacheSubnetGroupName-22",
+        "ClientDownloadLandingPage": "ClientDownloadLandingPage-22-125",
+        "ConfigurationEndpoint": {
+         "Address": "Address-22-380",
+         "Port": 50
+        },
+        "Engine": "Engine-22-228",
+        "EngineVersion": "EngineVersion-22-164",
+        "IpDiscovery": "ipv6",
+        "LogDeliveryConfigurations": [
+         {
+          "DestinationDetails": {
+           "CloudWatchLogsDetails": {
+            "LogGroup": "LogGroup-221-371"
+           },
+           "KinesisFirehoseDetails": {
+            "DeliveryStream": "DeliveryStream-221-498"
+           }
+          },
+          "DestinationType": "kinesis-firehose",
+          "LogFormat": "text",
+          "LogType": "slow-log",
+          "Message": "Message-221-498",
+          "Status": "enabling"
+         }
+        ],
+        "NetworkType": "ipv6",
+        "NotificationConfiguration": {
+         "TopicArn": "arn:aws:iam::111111111111:topic/22",
+         "TopicStatus": "TopicStatus-22-120"
+        },
+        "NumCacheNodes": 88,
+        "PendingModifiedValues": {
+         "AuthTokenStatus": "ROTATING",
+         "CacheNodeIdsToRemove": [
+          "CacheNodeIdsToRemove-221-538"
+         ],
+         "CacheNodeType": "CacheNodeType-22-366",
+         "EngineVersion": "EngineVersion-22-164",
+         "LogDeliveryConfigurations": [
+          {
+           "DestinationDetails": {
+            "CloudWatchLogsDetails": {
+             "LogGroup": "LogGroup-221-371"
+            },
+            "KinesisFirehoseDetails": {
+             "DeliveryStream": "DeliveryStream-221-498"
+            }
+           },
+           "DestinationType": "kinesis-firehose",
+           "LogFormat": "text",
+           "LogType": "slow-log"
+          }
+         ],
+         "NumCacheNodes": 88,
+         "ScaleConfig": {
+          "ScaleIntervalMinutes": 26,
+          "ScalePercentage": 58
+         },
+         "TransitEncryptionEnabled": false,
+         "TransitEncryptionMode": "preferred"
+        },
+        "PreferredAvailabilityZone": "PreferredAvailabilityZone-22-254",
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-22-145",
+        "PreferredOutpostArn": "arn:aws:iam::111111111111:preferredoutpost/22",
+        "ReplicationGroupId": "ReplicationGroupId-22",
+        "ReplicationGroupLogDeliveryEnabled": true,
+        "SecurityGroups": [
+         {
+          "SecurityGroupId": "sg-00000022",
+          "Status": "Status-221-437"
+         }
+        ],
+        "SnapshotRetentionLimit": 8,
+        "SnapshotWindow": "SnapshotWindow-22-45",
+        "TransitEncryptionEnabled": false,
+        "TransitEncryptionMode": "preferred",
+        "VpcId": "vpc-00000011",
+        "name": "CacheClusterId-22"
+       },
+       "scoutid-9f91cd9eeeaaa855b75da36d343257eba811d008": {
+        "ARN": "arn:aws:iam::111111111111:resource/11",
+        "AtRestEncryptionEnabled": false,
+        "AuthTokenEnabled": false,
+        "AuthTokenLastModifiedDate": "2020-02-18 03:04:05+00:00",
+        "AutoMinorVersionUpgrade": false,
+        "CacheClusterCreateTime": "2020-01-29 03:04:05+00:00",
+        "CacheClusterStatus": "CacheClusterStatus-11-757",
+        "CacheNodeType": "CacheNodeType-11-366",
+        "CacheNodes": [
+         {
+          "CacheNodeCreateTime": "2020-03-13 03:04:05+00:00",
+          "CacheNodeId": "CacheNodeId-11",
+          "CacheNodeStatus": "CacheNodeStatus-111-639",
+          "CustomerAvailabilityZone": "CustomerAvailabilityZone-111-941",
+          "CustomerOutpostArn": "arn:aws:iam::111111111111:customeroutpost/11",
+          "Endpoint": {
+           "Address": "Address-111-380",
+           "Port": 9
+          },
+          "ParameterGroupStatus": "ParameterGroupStatus-111-390",
+          "SourceCacheNodeId": "SourceCacheNodeId-11"
+         }
+        ],
+        "CacheParameterGroup": {
+         "CacheNodeIdsToReboot": [
+          "CacheNodeIdsToReboot-111-286"
+         ],
+         "CacheParameterGroupName": "CacheParameterGroupName-11",
+         "ParameterApplyStatus": "ParameterApplyStatus-11-619"
+        },
+        "CacheSecurityGroups": [
+         {
+          "CacheSecurityGroupName": "CacheSecurityGroupName-11",
+          "Status": "Status-111-437"
+         }
+        ],
+        "CacheSubnetGroupName": "CacheSubnetGroupName-11",
+        "ClientDownloadLandingPage": "ClientDownloadLandingPage-11-125",
+        "ConfigurationEndpoint": {
+         "Address": "Address-11-380",
+         "Port": 77
+        },
+        "Engine": "Engine-11-228",
+        "EngineVersion": "EngineVersion-11-164",
+        "IpDiscovery": "ipv4",
+        "LogDeliveryConfigurations": [
+         {
+          "DestinationDetails": {
+           "CloudWatchLogsDetails": {
+            "LogGroup": "LogGroup-111-371"
+           },
+           "KinesisFirehoseDetails": {
+            "DeliveryStream": "DeliveryStream-111-498"
+           }
+          },
+          "DestinationType": "kinesis-firehose",
+          "LogFormat": "text",
+          "LogType": "slow-log",
+          "Message": "Message-111-498",
+          "Status": "modifying"
+         }
+        ],
+        "NetworkType": "ipv6",
+        "NotificationConfiguration": {
+         "TopicArn": "arn:aws:iam::111111111111:topic/11",
+         "TopicStatus": "TopicStatus-11-120"
+        },
+        "NumCacheNodes": 21,
+        "PendingModifiedValues": {
+         "AuthTokenStatus": "SETTING",
+         "CacheNodeIdsToRemove": [
+          "CacheNodeIdsToRemove-111-538"
+         ],
+         "CacheNodeType": "CacheNodeType-11-366",
+         "EngineVersion": "EngineVersion-11-164",
+         "LogDeliveryConfigurations": [
+          {
+           "DestinationDetails": {
+            "CloudWatchLogsDetails": {
+             "LogGroup": "LogGroup-111-371"
+            },
+            "KinesisFirehoseDetails": {
+             "DeliveryStream": "DeliveryStream-111-498"
+            }
+           },
+           "DestinationType": "kinesis-firehose",
+           "LogFormat": "text",
+           "LogType": "slow-log"
+          }
+         ],
+         "NumCacheNodes": 21,
+         "ScaleConfig": {
+          "ScaleIntervalMinutes": 89,
+          "ScalePercentage": 23
+         },
+         "TransitEncryptionEnabled": true,
+         "TransitEncryptionMode": "required"
+        },
+        "PreferredAvailabilityZone": "PreferredAvailabilityZone-11-254",
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-11-145",
+        "PreferredOutpostArn": "arn:aws:iam::111111111111:preferredoutpost/11",
+        "ReplicationGroupId": "ReplicationGroupId-11",
+        "ReplicationGroupLogDeliveryEnabled": false,
+        "SecurityGroups": [
+         {
+          "SecurityGroupId": "sg-00000011",
+          "Status": "Status-111-437"
+         }
+        ],
+        "SnapshotRetentionLimit": 61,
+        "SnapshotWindow": "SnapshotWindow-11-45",
+        "TransitEncryptionEnabled": true,
+        "TransitEncryptionMode": "required",
+        "VpcId": "vpc-00000011",
+        "name": "CacheClusterId-11"
+       },
+       "scoutid-c69247041bd511e93716ce6a7a68622327a9cefb": {
+        "ARN": "arn:aws:iam::111111111111:resource/12",
+        "AtRestEncryptionEnabled": false,
+        "AuthTokenEnabled": false,
+        "AuthTokenLastModifiedDate": "2020-05-10 03:04:05+00:00",
+        "AutoMinorVersionUpgrade": false,
+        "CacheClusterCreateTime": "2020-01-23 03:04:05+00:00",
+        "CacheClusterStatus": "CacheClusterStatus-12-757",
+        "CacheNodeType": "CacheNodeType-12-366",
+        "CacheNodes": [
+         {
+          "CacheNodeCreateTime": "2020-03-14 03:04:05+00:00",
+          "CacheNodeId": "CacheNodeId-12",
+          "CacheNodeStatus": "CacheNodeStatus-121-639",
+          "CustomerAvailabilityZone": "CustomerAvailabilityZone-121-941",
+          "CustomerOutpostArn": "arn:aws:iam::111111111111:customeroutpost/12",
+          "Endpoint": {
+           "Address": "Address-121-380",
+           "Port": 60
+          },
+          "ParameterGroupStatus": "ParameterGroupStatus-121-390",
+          "SourceCacheNodeId": "SourceCacheNodeId-12"
+         }
+        ],
+        "CacheParameterGroup": {
+         "CacheNodeIdsToReboot": [
+          "CacheNodeIdsToReboot-121-286"
+         ],
+         "CacheParameterGroupName": "CacheParameterGroupName-12",
+         "ParameterApplyStatus": "ParameterApplyStatus-12-619"
+        },
+        "CacheSecurityGroups": [
+         {
+          "CacheSecurityGroupName": "CacheSecurityGroupName-12",
+          "Status": "Status-121-437"
+         }
+        ],
+        "CacheSubnetGroupName": "CacheSubnetGroupName-12",
+        "ClientDownloadLandingPage": "ClientDownloadLandingPage-12-125",
+        "ConfigurationEndpoint": {
+         "Address": "Address-12-380",
+         "Port": 61
+        },
+        "Engine": "Engine-12-228",
+        "EngineVersion": "EngineVersion-12-164",
+        "IpDiscovery": "ipv4",
+        "LogDeliveryConfigurations": [
+         {
+          "DestinationDetails": {
+           "CloudWatchLogsDetails": {
+            "LogGroup": "LogGroup-121-371"
+           },
+           "KinesisFirehoseDetails": {
+            "DeliveryStream": "DeliveryStream-121-498"
+           }
+          },
+          "DestinationType": "cloudwatch-logs",
+          "LogFormat": "json",
+          "LogType": "engine-log",
+          "Message": "Message-121-498",
+          "Status": "modifying"
+         }
+        ],
+        "NetworkType": "ipv6",
+        "NotificationConfiguration": {
+         "TopicArn": "arn:aws:iam::111111111111:topic/12",
+         "TopicStatus": "TopicStatus-12-120"
+        },
+        "NumCacheNodes": 3,
+        "PendingModifiedValues": {
+         "AuthTokenStatus": "SETTING",
+         "CacheNodeIdsToRemove": [
+          "CacheNodeIdsToRemove-121-538"
+         ],
+         "CacheNodeType": "CacheNodeType-12-366",
+         "EngineVersion": "EngineVersion-12-164",
+         "LogDeliveryConfigurations": [
+          {
+           "DestinationDetails": {
+            "CloudWatchLogsDetails": {
+             "LogGroup": "LogGroup-121-371"
+            },
+            "KinesisFirehoseDetails": {
+             "DeliveryStream": "DeliveryStream-121-498"
+            }
+           },
+           "DestinationType": "cloudwatch-logs",
+           "LogFormat": "json",
+           "LogType": "engine-log"
+          }
+         ],
+         "NumCacheNodes": 3,
+         "ScaleConfig": {
+          "ScaleIntervalMinutes": 53,
+          "ScalePercentage": 45
+         },
+         "TransitEncryptionEnabled": true,
+         "TransitEncryptionMode": "required"
+        },
+        "PreferredAvailabilityZone": "PreferredAvailabilityZone-12-254",
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-12-145",
+        "PreferredOutpostArn": "arn:aws:iam::111111111111:preferredoutpost/12",
+        "ReplicationGroupId": "ReplicationGroupId-12",
+        "ReplicationGroupLogDeliveryEnabled": false,
+        "SecurityGroups": [
+         {
+          "SecurityGroupId": "sg-00000012",
+          "Status": "Status-121-437"
+         }
+        ],
+        "SnapshotRetentionLimit": 77,
+        "SnapshotWindow": "SnapshotWindow-12-45",
+        "TransitEncryptionEnabled": true,
+        "TransitEncryptionMode": "required",
+        "VpcId": "vpc-00000011",
+        "name": "CacheClusterId-12"
+       },
+       "scoutid-e151d9ef4519635c32a63872be598b60ec59381a": {
+        "ARN": "arn:aws:iam::111111111111:resource/21",
+        "AtRestEncryptionEnabled": true,
+        "AuthTokenEnabled": true,
+        "AuthTokenLastModifiedDate": "2020-01-10 03:04:05+00:00",
+        "AutoMinorVersionUpgrade": true,
+        "CacheClusterCreateTime": "2020-01-14 03:04:05+00:00",
+        "CacheClusterStatus": "CacheClusterStatus-21-757",
+        "CacheNodeType": "CacheNodeType-21-366",
+        "CacheNodes": [
+         {
+          "CacheNodeCreateTime": "2020-03-16 03:04:05+00:00",
+          "CacheNodeId": "CacheNodeId-21",
+          "CacheNodeStatus": "CacheNodeStatus-211-639",
+          "CustomerAvailabilityZone": "CustomerAvailabilityZone-211-941",
+          "CustomerOutpostArn": "arn:aws:iam::111111111111:customeroutpost/21",
+          "Endpoint": {
+           "Address": "Address-211-380",
+           "Port": 62
+          },
+          "ParameterGroupStatus": "ParameterGroupStatus-211-390",
+          "SourceCacheNodeId": "SourceCacheNodeId-21"
+         }
+        ],
+        "CacheParameterGroup": {
+         "CacheNodeIdsToReboot": [
+          "CacheNodeIdsToReboot-211-286"
+         ],
+         "CacheParameterGroupName": "CacheParameterGroupName-21",
+         "ParameterApplyStatus": "ParameterApplyStatus-21-619"
+        },
+        "CacheSecurityGroups": [
+         {
+          "CacheSecurityGroupName": "CacheSecurityGroupName-21",
+          "Status": "Status-211-437"
+         }
+        ],
+        "CacheSubnetGroupName": "CacheSubnetGroupName-21",
+        "ClientDownloadLandingPage": "ClientDownloadLandingPage-21-125",
+        "ConfigurationEndpoint": {
+         "Address": "Address-21-380",
+         "Port": 38
+        },
+        "Engine": "Engine-21-228",
+        "EngineVersion": "EngineVersion-21-164",
+        "IpDiscovery": "ipv6",
+        "LogDeliveryConfigurations": [
+         {
+          "DestinationDetails": {
+           "CloudWatchLogsDetails": {
+            "LogGroup": "LogGroup-211-371"
+           },
+           "KinesisFirehoseDetails": {
+            "DeliveryStream": "DeliveryStream-211-498"
+           }
+          },
+          "DestinationType": "cloudwatch-logs",
+          "LogFormat": "json",
+          "LogType": "engine-log",
+          "Message": "Message-211-498",
+          "Status": "modifying"
+         }
+        ],
+        "NetworkType": "ipv6",
+        "NotificationConfiguration": {
+         "TopicArn": "arn:aws:iam::111111111111:topic/21",
+         "TopicStatus": "TopicStatus-21-120"
+        },
+        "NumCacheNodes": 74,
+        "PendingModifiedValues": {
+         "AuthTokenStatus": "ROTATING",
+         "CacheNodeIdsToRemove": [
+          "CacheNodeIdsToRemove-211-538"
+         ],
+         "CacheNodeType": "CacheNodeType-21-366",
+         "EngineVersion": "EngineVersion-21-164",
+         "LogDeliveryConfigurations": [
+          {
+           "DestinationDetails": {
+            "CloudWatchLogsDetails": {
+             "LogGroup": "LogGroup-211-371"
+            },
+            "KinesisFirehoseDetails": {
+             "DeliveryStream": "DeliveryStream-211-498"
+            }
+           },
+           "DestinationType": "cloudwatch-logs",
+           "LogFormat": "json",
+           "LogType": "engine-log"
+          }
+         ],
+         "NumCacheNodes": 74,
+         "ScaleConfig": {
+          "ScaleIntervalMinutes": 82,
+          "ScalePercentage": 56
+         },
+         "TransitEncryptionEnabled": false,
+         "TransitEncryptionMode": "preferred"
+        },
+        "PreferredAvailabilityZone": "PreferredAvailabilityZone-21-254",
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-21-145",
+        "PreferredOutpostArn": "arn:aws:iam::111111111111:preferredoutpost/21",
+        "ReplicationGroupId": "ReplicationGroupId-21",
+        "ReplicationGroupLogDeliveryEnabled": true,
+        "SecurityGroups": [
+         {
+          "SecurityGroupId": "sg-00000021",
+          "Status": "Status-211-437"
+         }
+        ],
+        "SnapshotRetentionLimit": 28,
+        "SnapshotWindow": "SnapshotWindow-21-45",
+        "TransitEncryptionEnabled": false,
+        "TransitEncryptionMode": "preferred",
+        "VpcId": "vpc-00000011",
+        "name": "CacheClusterId-21"
+       }
+      },
+      "clusters_count": 4,
+      "default": false,
+      "id": "vpc-00000011",
+      "name": "vpc-00000011",
+      "owner_id": "OwnerId-11",
+      "state": "deleting",
+      "subnet_groups": {
+       "scoutid-dd52a5f8d6f044cbbe797cac7115f685a81005ff": {
+        "ARN": "arn:aws:iam::111111111111:resource/11",
+        "CacheSubnetGroupDescription": "CacheSubnetGroupDescription-11-638",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-11"
+          },
+          "SubnetIdentifier": "subnet-00000011",
+          "SubnetOutpost": {
+           "SubnetOutpostArn": "arn:aws:iam::111111111111:subnetoutpost/11"
+          },
+          "SupportedNetworkTypes": [
+           "dual_stack"
+          ]
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "dual_stack"
+        ],
+        "VpcId": "vpc-00000011",
+        "name": "CacheSubnetGroupName-11"
+       }
+      },
+      "subnet_groups_count": 1
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "clusters": {},
+      "clusters_count": 0,
+      "default": false,
+      "id": "vpc-00000012",
+      "name": "vpc-00000012",
+      "owner_id": "OwnerId-12",
+      "state": "deleting",
+      "subnet_groups": {
+       "scoutid-2b7957d066076bf96f93c8e2f38f1efa954211c9": {
+        "ARN": "arn:aws:iam::111111111111:resource/12",
+        "CacheSubnetGroupDescription": "CacheSubnetGroupDescription-12-638",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-12"
+          },
+          "SubnetIdentifier": "subnet-00000012",
+          "SubnetOutpost": {
+           "SubnetOutpostArn": "arn:aws:iam::111111111111:subnetoutpost/12"
+          },
+          "SupportedNetworkTypes": [
+           "ipv6"
+          ]
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "ipv6"
+        ],
+        "VpcId": "vpc-00000012",
+        "name": "CacheSubnetGroupName-12"
+       }
+      },
+      "subnet_groups_count": 1
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1,
+  "security_groups_count": 4
+ },
+ "second_page_not_read": [
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "elasticache",
+    "failed",
+    "DescribeCacheParameterGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elasticache",
+    "failed",
+    "DescribeCacheSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "elasticache",
+    "failed",
+    "ResourceFetchFailed.clusters",
+    "eu-west-1"
+   ],
+   [
+    "elasticache",
+    "failed",
+    "ResourceFetchFailed.subnet_groups",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "117fceac519bf4d1"
+ }
+}

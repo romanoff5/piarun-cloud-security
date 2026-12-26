@@ -1,0 +1,941 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "awslambda",
+    "failed",
+    "ResourceFetchFailed.functions",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "functions_count": 0,
+   "regions": {
+    "eu-west-1": {
+     "functions": {},
+     "functions_count": 0,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "28f26f5e27ab3977"
+  },
+  "iam:GetPolicy": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "awslambda",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "9be946c4de03f56f"
+  },
+  "iam:GetPolicyVersion": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "awslambda",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "9be946c4de03f56f"
+  },
+  "iam:GetRole": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "awslambda",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "9be946c4de03f56f"
+  },
+  "iam:ListAttachedRolePolicies": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "awslambda",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "9be946c4de03f56f"
+  },
+  "lambda:GetPolicy": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "awslambda",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "8e09943f68533028"
+  },
+  "lambda:ListFunctions": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "lambda",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "b55d07284dcf3e62"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "iam:GetPolicy": 8,
+  "iam:GetPolicyVersion": 8,
+  "iam:GetRole": 4,
+  "iam:ListAttachedRolePolicies": 4,
+  "lambda:GetPolicy": 4,
+  "lambda:ListFunctions": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "functions_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "functions": {
+     "scoutid-08d5324f270cd62f6f6b769b0834a98564133ea0": {
+      "access_policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:function/22",
+      "code_sha256": "CodeSha256-22-598",
+      "code_size": 50,
+      "description": "Description-22-602",
+      "env_secret_detections": [],
+      "env_secret_status": "none",
+      "env_variable_names": [
+       "Variables-key-22"
+      ],
+      "env_variables": {
+       "Variables-key-22": "[redacted: 16 chars]"
+      },
+      "env_variables_status": "complete",
+      "execution_role": {
+       "Arn": "arn:aws:iam::111111111111:role/1",
+       "AssumeRolePolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "CreateDate": "2020-09-27 03:04:05+00:00",
+       "Description": "Description-1-103",
+       "MaxSessionDuration": 3617,
+       "Path": "Path-1-825",
+       "PermissionsBoundary": {
+        "PermissionsBoundaryArn": "arn:aws:iam::111111111111:permissionsboundary/1",
+        "PermissionsBoundaryType": "PermissionsBoundaryPolicy"
+       },
+       "RoleId": "RoleId-1xxxxxxxx",
+       "RoleLastUsed": {
+        "LastUsedDate": "2020-10-02 03:04:05+00:00",
+        "Region": "Region-1-871"
+       },
+       "RoleName": "Role-22-335",
+       "SourceRoleTemplate": {
+        "TemplateArn": "arn:aws:iam::111111111111:template/1",
+        "TemplateMinorVersion": 62
+       },
+       "Tags": [
+        {
+         "Key": "Key-11-871",
+         "Value": "Value-11-128"
+        }
+       ],
+       "policies": [
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/11",
+         "PolicyName": "PolicyName-11"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/12",
+         "PolicyName": "PolicyName-12"
+        }
+       ],
+       "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ]
+      },
+      "handler": "Handler-22-736",
+      "last_modified": "LastModified-22-293",
+      "memory_size": 198,
+      "name": "FunctionName-22",
+      "package_type": "Image",
+      "revision_id": "RevisionId-22",
+      "role_arn": "Role-22-335",
+      "runtime": "nodejs",
+      "runtime_lifecycle_status": "image",
+      "secret_detector_version": "rc9-secret-detection-v2",
+      "timeout": 31,
+      "tracing_config": {
+       "Mode": "Active"
+      },
+      "version": "Version-22-742"
+     },
+     "scoutid-62c9751eb791f740c3e801e001cc456b6e0598e4": {
+      "access_policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:function/21",
+      "code_sha256": "CodeSha256-21-598",
+      "code_size": 86,
+      "description": "Description-21-602",
+      "env_secret_detections": [],
+      "env_secret_status": "none",
+      "env_variable_names": [
+       "Variables-key-21"
+      ],
+      "env_variables": {
+       "Variables-key-21": "[redacted: 16 chars]"
+      },
+      "env_variables_status": "complete",
+      "execution_role": {
+       "Arn": "arn:aws:iam::111111111111:role/1",
+       "AssumeRolePolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "CreateDate": "2020-08-12 03:04:05+00:00",
+       "Description": "Description-1-405",
+       "MaxSessionDuration": 3607,
+       "Path": "Path-1-848",
+       "PermissionsBoundary": {
+        "PermissionsBoundaryArn": "arn:aws:iam::111111111111:permissionsboundary/1",
+        "PermissionsBoundaryType": "PermissionsBoundaryPolicy"
+       },
+       "RoleId": "RoleId-1xxxxxxxx",
+       "RoleLastUsed": {
+        "LastUsedDate": "2020-04-11 03:04:05+00:00",
+        "Region": "Region-1-233"
+       },
+       "RoleName": "Role-21-335",
+       "SourceRoleTemplate": {
+        "TemplateArn": "arn:aws:iam::111111111111:template/1",
+        "TemplateMinorVersion": 19
+       },
+       "Tags": [
+        {
+         "Key": "Key-11-988",
+         "Value": "Value-11-120"
+        }
+       ],
+       "policies": [
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/11",
+         "PolicyName": "PolicyName-11"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/12",
+         "PolicyName": "PolicyName-12"
+        }
+       ],
+       "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ]
+      },
+      "handler": "Handler-21-736",
+      "last_modified": "LastModified-21-293",
+      "memory_size": 148,
+      "name": "FunctionName-21",
+      "package_type": "Image",
+      "revision_id": "RevisionId-21",
+      "role_arn": "Role-21-335",
+      "runtime": "java21",
+      "runtime_lifecycle_status": "image",
+      "secret_detector_version": "rc9-secret-detection-v2",
+      "timeout": 85,
+      "tracing_config": {
+       "Mode": "Active"
+      },
+      "version": "Version-21-742"
+     },
+     "scoutid-828940f5ce64eb93e68e6b7fe98c39473f28b31f": {
+      "access_policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:function/12",
+      "code_sha256": "CodeSha256-12-598",
+      "code_size": 55,
+      "description": "Description-12-602",
+      "env_secret_detections": [],
+      "env_secret_status": "none",
+      "env_variable_names": [
+       "Variables-key-12"
+      ],
+      "env_variables": {
+       "Variables-key-12": "[redacted: 16 chars]"
+      },
+      "env_variables_status": "complete",
+      "execution_role": {
+       "Arn": "arn:aws:iam::111111111111:role/1",
+       "AssumeRolePolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "CreateDate": "2020-06-18 03:04:05+00:00",
+       "Description": "Description-1-134",
+       "MaxSessionDuration": 3600,
+       "Path": "Path-1-89",
+       "PermissionsBoundary": {
+        "PermissionsBoundaryArn": "arn:aws:iam::111111111111:permissionsboundary/1",
+        "PermissionsBoundaryType": "PermissionsBoundaryPolicy"
+       },
+       "RoleId": "RoleId-1xxxxxxxx",
+       "RoleLastUsed": {
+        "LastUsedDate": "2020-06-03 03:04:05+00:00",
+        "Region": "Region-1-988"
+       },
+       "RoleName": "Role-12-335",
+       "SourceRoleTemplate": {
+        "TemplateArn": "arn:aws:iam::111111111111:template/1",
+        "TemplateMinorVersion": 4
+       },
+       "Tags": [
+        {
+         "Key": "Key-11-118",
+         "Value": "Value-11-542"
+        }
+       ],
+       "policies": [
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/11",
+         "PolicyName": "PolicyName-11"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/12",
+         "PolicyName": "PolicyName-12"
+        }
+       ],
+       "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ]
+      },
+      "handler": "Handler-12-736",
+      "last_modified": "LastModified-12-293",
+      "memory_size": 217,
+      "name": "FunctionName-12",
+      "package_type": "Zip",
+      "revision_id": "RevisionId-12",
+      "role_arn": "Role-12-335",
+      "runtime": "provided.al2",
+      "runtime_lifecycle_status": "deprecated",
+      "secret_detector_version": "rc9-secret-detection-v2",
+      "timeout": 38,
+      "tracing_config": {
+       "Mode": "PassThrough"
+      },
+      "version": "Version-12-742"
+     },
+     "scoutid-aa6f19370535b5b3e81a4efa63cb4d2425112920": {
+      "access_policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:function/11",
+      "code_sha256": "CodeSha256-11-598",
+      "code_size": 21,
+      "description": "Description-11-602",
+      "env_secret_detections": [],
+      "env_secret_status": "none",
+      "env_variable_names": [
+       "Variables-key-11"
+      ],
+      "env_variables": {
+       "Variables-key-11": "[redacted: 16 chars]"
+      },
+      "env_variables_status": "complete",
+      "execution_role": {
+       "Arn": "arn:aws:iam::111111111111:role/1",
+       "AssumeRolePolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "CreateDate": "2020-01-04 03:04:05+00:00",
+       "Description": "Description-1-780",
+       "MaxSessionDuration": 3664,
+       "Path": "Path-1-264",
+       "PermissionsBoundary": {
+        "PermissionsBoundaryArn": "arn:aws:iam::111111111111:permissionsboundary/1",
+        "PermissionsBoundaryType": "PermissionsBoundaryPolicy"
+       },
+       "RoleId": "RoleId-1xxxxxxxx",
+       "RoleLastUsed": {
+        "LastUsedDate": "2020-08-12 03:04:05+00:00",
+        "Region": "Region-1-866"
+       },
+       "RoleName": "Role-11-335",
+       "SourceRoleTemplate": {
+        "TemplateArn": "arn:aws:iam::111111111111:template/1",
+        "TemplateMinorVersion": 71
+       },
+       "Tags": [
+        {
+         "Key": "Key-11-13",
+         "Value": "Value-11-910"
+        }
+       ],
+       "policies": [
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/11",
+         "PolicyName": "PolicyName-11"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/12",
+         "PolicyName": "PolicyName-12"
+        }
+       ],
+       "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ]
+      },
+      "handler": "Handler-11-736",
+      "last_modified": "LastModified-11-293",
+      "memory_size": 205,
+      "name": "FunctionName-11",
+      "package_type": "Zip",
+      "revision_id": "RevisionId-11",
+      "role_arn": "Role-11-335",
+      "runtime": "nodejs16.x",
+      "runtime_lifecycle_status": "deprecated",
+      "secret_detector_version": "rc9-secret-detection-v2",
+      "timeout": 72,
+      "tracing_config": {
+       "Mode": "PassThrough"
+      },
+      "version": "Version-11-742"
+     }
+    },
+    "functions_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [
+  "iam:ListAttachedRolePolicies"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "lambda",
+    "failed",
+    "ListFunctionsThrottlingException",
+    null
+   ]
+  ],
+  "resources": "b55d07284dcf3e62"
+ }
+}

@@ -1,0 +1,1623 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "elbv2",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "cdn_catalog": {
+    "catalog_version": "2026.11.1",
+    "providers": {
+     "Akamai": {
+      "count": 9,
+      "reason": "update_disabled",
+      "source": "bundled"
+     },
+     "Cloudflare": {
+      "count": 22,
+      "reason": "update_disabled",
+      "source": "bundled"
+     },
+     "Fastly": {
+      "count": 24,
+      "reason": "update_disabled",
+      "source": "bundled"
+     },
+     "Gcore": {
+      "count": 0,
+      "reason": "update_disabled",
+      "source": "unavailable"
+     },
+     "Imperva": {
+      "count": 12,
+      "reason": "update_disabled",
+      "source": "bundled"
+     }
+    },
+    "review_date": "2026-11-03"
+   },
+   "dns_domains": {},
+   "dns_domains_count": 0,
+   "external_waf_dns": {
+    "enabled": false,
+    "reason": "not_requested (use --external-waf-dns)"
+   },
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "a0182827887a98be"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "elbv2",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "78baaca19cbda326"
+  },
+  "elbv2:DescribeListeners": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "97cc69ce9756abe3"
+  },
+  "elbv2:DescribeLoadBalancerAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "b48c90e0af5af724"
+  },
+  "elbv2:DescribeLoadBalancers": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "5e7ed1af3c50226a"
+  },
+  "elbv2:DescribeTags": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "8206ca7818aa1b57"
+  },
+  "elbv2:DescribeTargetGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "denied",
+     "DescribeTargetGroupsOrHealthAccessDenied",
+     null
+    ]
+   ],
+   "resources": "25558706dd93ef54"
+  },
+  "elbv2:DescribeTargetHealth": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elbv2",
+     "denied",
+     "DescribeTargetGroupsOrHealthAccessDenied",
+     null
+    ]
+   ],
+   "resources": "25558706dd93ef54"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeVpcs": 1,
+  "elbv2:DescribeListeners": 4,
+  "elbv2:DescribeLoadBalancerAttributes": 4,
+  "elbv2:DescribeLoadBalancers": 2,
+  "elbv2:DescribeTags": 4,
+  "elbv2:DescribeTargetGroups": 4,
+  "elbv2:DescribeTargetHealth": 8,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "cdn_catalog": {
+   "catalog_version": "2026.11.1",
+   "providers": {
+    "Akamai": {
+     "count": 9,
+     "reason": "update_disabled",
+     "source": "bundled"
+    },
+    "Cloudflare": {
+     "count": 22,
+     "reason": "update_disabled",
+     "source": "bundled"
+    },
+    "Fastly": {
+     "count": 24,
+     "reason": "update_disabled",
+     "source": "bundled"
+    },
+    "Gcore": {
+     "count": 0,
+     "reason": "update_disabled",
+     "source": "unavailable"
+    },
+    "Imperva": {
+     "count": 12,
+     "reason": "update_disabled",
+     "source": "bundled"
+    }
+   },
+   "review_date": "2026-11-03"
+  },
+  "dns_domains": {},
+  "dns_domains_count": 0,
+  "external_attack_surface": {},
+  "external_waf_dns": {
+   "enabled": false,
+   "reason": "not_requested (use --external-waf-dns)"
+  },
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "default": false,
+      "id": "vpc-00000011",
+      "lbs": {
+       "scoutid-21bcc1aa79419fc8e86ef95946a6ab77a6ea64b9": {
+        "AvailabilityZones": [
+         {
+          "LoadBalancerAddresses": [
+           {
+            "AllocationId": "AllocationId-11",
+            "IPv6Address": "IPv6Address-1111-507",
+            "IpAddress": "IpAddress-1111-276",
+            "PrivateIPv4Address": "PrivateIPv4Address-1111-587"
+           }
+          ],
+          "OutpostId": "OutpostId-11",
+          "SourceNatIpv6Prefixes": [
+           "SourceNatIpv6Prefixes-1111-285"
+          ],
+          "SubnetId": "subnet-00000011",
+          "ZoneName": "ZoneName-11"
+         }
+        ],
+        "CanonicalHostedZoneId": "CanonicalHostedZoneId-11",
+        "CreatedTime": "2020-05-02 03:04:05+00:00",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-11-403",
+        "DNSName": "DNSName-11",
+        "EnablePrefixForIpv6SourceNat": "off",
+        "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic": "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic-11-663",
+        "IpAddressType": "dualstack",
+        "IpamPools": {
+         "Ipv4IpamPoolId": "Ipv4IpamPoolId-11"
+        },
+        "Scheme": "internal",
+        "State": {
+         "Code": "provisioning",
+         "Reason": "Reason-11-749"
+        },
+        "Type": "application",
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:iam::111111111111:loadbalancer/11",
+        "attributes": [
+         {
+          "Key": "Key-11-483",
+          "Value": "Value-11-899"
+         },
+         {
+          "Key": "Key-12-483",
+          "Value": "Value-12-899"
+         }
+        ],
+        "backend_bypass_evidence": [],
+        "backend_bypass_status": "not_applicable",
+        "cdn_catalog_sources": {
+         "Akamai": "bundled",
+         "Cloudflare": "bundled",
+         "Fastly": "bundled",
+         "Gcore": "unavailable",
+         "Imperva": "bundled"
+        },
+        "cdn_catalog_version": "2026.11.1",
+        "https_hostname_coverage_status": "not_applicable",
+        "https_hostname_mismatches": [],
+        "https_hostnames_checked": [],
+        "isNetwork": false,
+        "listener_protocols": [
+         "QUIC",
+         "TCP_UDP",
+         "GENEVE",
+         "HTTP"
+        ],
+        "listeners": {
+         "5": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/21",
+            "IsDefault": false
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-211": "AuthenticationRequestExtraParams-211-536"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-211-324",
+             "SessionCookieName": "SessionCookieName-21",
+             "SessionTimeout": 41,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/21",
+             "UserPoolClientId": "UserPoolClientId-21",
+             "UserPoolDomain": "UserPoolDomain-211-281"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-211": "AuthenticationRequestExtraParams-211-536"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-211-25",
+             "ClientId": "ClientId-21",
+             "ClientSecret": "ClientSecret-211-995",
+             "Issuer": "Issuer-211-371",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-211-324",
+             "SessionCookieName": "SessionCookieName-21",
+             "SessionTimeout": 41,
+             "TokenEndpoint": "TokenEndpoint-211-991",
+             "UseExistingClientSecret": true,
+             "UserInfoEndpoint": "UserInfoEndpoint-211-449"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-211-494",
+             "MessageBody": "MessageBody-211-740",
+             "StatusCode": "StatusCode-211-421"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 15,
+              "Enabled": false
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/21",
+               "Weight": 64
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "space-separated-values",
+               "Name": "Name-21",
+               "Values": [
+                "Values-21111-568"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-211-371",
+             "JwksEndpoint": "JwksEndpoint-211-22"
+            },
+            "Order": 29,
+            "RedirectConfig": {
+             "Host": "Host-211-965",
+             "Path": "Path-211-231",
+             "Port": "Port-211-916",
+             "Protocol": "Protocol-211-136",
+             "Query": "Query-211-844",
+             "StatusCode": "HTTP_302"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/21",
+            "Type": "authenticate-cognito"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "off",
+           "IgnoreClientCertificateExpiry": false,
+           "Mode": "Mode-21-867",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/21",
+           "TrustStoreAssociationStatus": "removed"
+          },
+          "Protocol": "GENEVE",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "60": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/11",
+            "IsDefault": true
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-111": "AuthenticationRequestExtraParams-111-536"
+             },
+             "OnUnauthenticatedRequest": "deny",
+             "Scope": "Scope-111-324",
+             "SessionCookieName": "SessionCookieName-11",
+             "SessionTimeout": 66,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/11",
+             "UserPoolClientId": "UserPoolClientId-11",
+             "UserPoolDomain": "UserPoolDomain-111-281"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-111": "AuthenticationRequestExtraParams-111-536"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-111-25",
+             "ClientId": "ClientId-11",
+             "ClientSecret": "ClientSecret-111-995",
+             "Issuer": "Issuer-111-371",
+             "OnUnauthenticatedRequest": "deny",
+             "Scope": "Scope-111-324",
+             "SessionCookieName": "SessionCookieName-11",
+             "SessionTimeout": 66,
+             "TokenEndpoint": "TokenEndpoint-111-991",
+             "UseExistingClientSecret": false,
+             "UserInfoEndpoint": "UserInfoEndpoint-111-449"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-111-494",
+             "MessageBody": "MessageBody-111-740",
+             "StatusCode": "StatusCode-111-421"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 56,
+              "Enabled": true
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/11",
+               "Weight": 64
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "single-string",
+               "Name": "Name-11",
+               "Values": [
+                "Values-11111-568"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-111-371",
+             "JwksEndpoint": "JwksEndpoint-111-22"
+            },
+            "Order": 34,
+            "RedirectConfig": {
+             "Host": "Host-111-965",
+             "Path": "Path-111-231",
+             "Port": "Port-111-916",
+             "Protocol": "Protocol-111-136",
+             "Query": "Query-111-844",
+             "StatusCode": "HTTP_301"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/11",
+            "Type": "redirect"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "on",
+           "IgnoreClientCertificateExpiry": true,
+           "Mode": "Mode-11-867",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/11",
+           "TrustStoreAssociationStatus": "active"
+          },
+          "Protocol": "QUIC",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "63": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/22",
+            "IsDefault": true
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-221": "AuthenticationRequestExtraParams-221-536"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-221-324",
+             "SessionCookieName": "SessionCookieName-22",
+             "SessionTimeout": 6,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/22",
+             "UserPoolClientId": "UserPoolClientId-22",
+             "UserPoolDomain": "UserPoolDomain-221-281"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-221": "AuthenticationRequestExtraParams-221-536"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-221-25",
+             "ClientId": "ClientId-22",
+             "ClientSecret": "ClientSecret-221-995",
+             "Issuer": "Issuer-221-371",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-221-324",
+             "SessionCookieName": "SessionCookieName-22",
+             "SessionTimeout": 6,
+             "TokenEndpoint": "TokenEndpoint-221-991",
+             "UseExistingClientSecret": false,
+             "UserInfoEndpoint": "UserInfoEndpoint-221-449"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-221-494",
+             "MessageBody": "MessageBody-221-740",
+             "StatusCode": "StatusCode-221-421"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 40,
+              "Enabled": true
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/22",
+               "Weight": 41
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "single-string",
+               "Name": "Name-22",
+               "Values": [
+                "Values-22111-568"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-221-371",
+             "JwksEndpoint": "JwksEndpoint-221-22"
+            },
+            "Order": 14,
+            "RedirectConfig": {
+             "Host": "Host-221-965",
+             "Path": "Path-221-231",
+             "Port": "Port-221-916",
+             "Protocol": "Protocol-221-136",
+             "Query": "Query-221-844",
+             "StatusCode": "HTTP_301"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/22",
+            "Type": "redirect"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "off",
+           "IgnoreClientCertificateExpiry": false,
+           "Mode": "Mode-22-867",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/22",
+           "TrustStoreAssociationStatus": "removed"
+          },
+          "Protocol": "HTTP",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "68": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/12",
+            "IsDefault": false
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-121": "AuthenticationRequestExtraParams-121-536"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-121-324",
+             "SessionCookieName": "SessionCookieName-12",
+             "SessionTimeout": 69,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/12",
+             "UserPoolClientId": "UserPoolClientId-12",
+             "UserPoolDomain": "UserPoolDomain-121-281"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-121": "AuthenticationRequestExtraParams-121-536"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-121-25",
+             "ClientId": "ClientId-12",
+             "ClientSecret": "ClientSecret-121-995",
+             "Issuer": "Issuer-121-371",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-121-324",
+             "SessionCookieName": "SessionCookieName-12",
+             "SessionTimeout": 69,
+             "TokenEndpoint": "TokenEndpoint-121-991",
+             "UseExistingClientSecret": true,
+             "UserInfoEndpoint": "UserInfoEndpoint-121-449"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-121-494",
+             "MessageBody": "MessageBody-121-740",
+             "StatusCode": "StatusCode-121-421"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 65,
+              "Enabled": false
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/12",
+               "Weight": 59
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "space-separated-values",
+               "Name": "Name-12",
+               "Values": [
+                "Values-12111-568"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-121-371",
+             "JwksEndpoint": "JwksEndpoint-121-22"
+            },
+            "Order": 53,
+            "RedirectConfig": {
+             "Host": "Host-121-965",
+             "Path": "Path-121-231",
+             "Port": "Port-121-916",
+             "Protocol": "Protocol-121-136",
+             "Query": "Query-121-844",
+             "StatusCode": "HTTP_302"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/12",
+            "Type": "forward"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "on",
+           "IgnoreClientCertificateExpiry": true,
+           "Mode": "Mode-12-867",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/12",
+           "TrustStoreAssociationStatus": "active"
+          },
+          "Protocol": "TCP_UDP",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         }
+        },
+        "listeners_count": 4,
+        "name": "LoadBalancerName-11",
+        "origin_cdn_providers": [],
+        "origin_exposure": "not_internet_facing",
+        "origin_sources": [],
+        "p3d_health_mismatch_evidence": [],
+        "p3d_health_mismatch_status": "unknown",
+        "p3d_target_health_status": "unhealthy",
+        "p3d_unhealthy_status": "other_unhealthy",
+        "p3d_unhealthy_target_evidence": [
+         {
+          "description": "Description-11-485",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 66,
+           "HealthCheckPath": "HealthCheckPath-11-358",
+           "HealthCheckPort": "HealthCheckPort-11-5",
+           "HealthCheckProtocol": "HTTP",
+           "HealthCheckTimeoutSeconds": 21,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-11-571",
+            "HttpCode": "HttpCode-11-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "health_state": "unhealthy",
+          "reason": "Target.NotRegistered",
+          "target_group_arn": "arn:aws:iam::111111111111:targetgroup/11",
+          "target_group_name": "TargetGroupName-11",
+          "target_id": "Id-11",
+          "target_port": 76,
+          "target_protocol": "QUIC"
+         },
+         {
+          "description": "Description-11-526",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 54,
+           "HealthCheckPath": "HealthCheckPath-12-358",
+           "HealthCheckPort": "HealthCheckPort-12-5",
+           "HealthCheckProtocol": "HTTPS",
+           "HealthCheckTimeoutSeconds": 67,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-12-571",
+            "HttpCode": "HttpCode-12-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "health_state": "unhealthy",
+          "reason": "Target.InvalidState",
+          "target_group_arn": "arn:aws:iam::111111111111:targetgroup/12",
+          "target_group_name": "TargetGroupName-12",
+          "target_id": "Id-11",
+          "target_port": 23,
+          "target_protocol": "TCP_UDP"
+         }
+        ],
+        "security_groups": [
+         {
+          "GroupId": "sg-00000011"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        },
+        "target_group_inventory_status": "complete",
+        "target_groups": [
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/11",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 66,
+           "HealthCheckPath": "HealthCheckPath-11-358",
+           "HealthCheckPort": "HealthCheckPort-11-5",
+           "HealthCheckProtocol": "HTTP",
+           "HealthCheckTimeoutSeconds": 21,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-11-571",
+            "HttpCode": "HttpCode-11-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-11",
+          "port": 60,
+          "protocol": "QUIC",
+          "protocol_version": "ProtocolVersion-11-659",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-485",
+            "health_reason": "Target.NotRegistered",
+            "health_state": "unhealthy",
+            "id": "Id-11",
+            "port": 76
+           },
+           {
+            "health_description": "Description-12-485",
+            "health_reason": "Elb.InternalError",
+            "health_state": "unused",
+            "id": "Id-12",
+            "port": 18
+           }
+          ],
+          "target_type": "instance",
+          "vpc_id": "vpc-00000011"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/12",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 54,
+           "HealthCheckPath": "HealthCheckPath-12-358",
+           "HealthCheckPort": "HealthCheckPort-12-5",
+           "HealthCheckProtocol": "HTTPS",
+           "HealthCheckTimeoutSeconds": 67,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-12-571",
+            "HttpCode": "HttpCode-12-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-12",
+          "port": 68,
+          "protocol": "TCP_UDP",
+          "protocol_version": "ProtocolVersion-12-659",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-526",
+            "health_reason": "Target.InvalidState",
+            "health_state": "unhealthy",
+            "id": "Id-11",
+            "port": 23
+           },
+           {
+            "health_description": "Description-12-526",
+            "health_reason": "Target.HealthCheckDisabled",
+            "health_state": "initial",
+            "id": "Id-12",
+            "port": 39
+           }
+          ],
+          "target_type": "lambda",
+          "vpc_id": "vpc-00000012"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/21",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 79,
+           "HealthCheckPath": "HealthCheckPath-21-358",
+           "HealthCheckPort": "HealthCheckPort-21-5",
+           "HealthCheckProtocol": "TCP",
+           "HealthCheckTimeoutSeconds": 72,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-21-571",
+            "HttpCode": "HttpCode-21-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-21",
+          "port": 5,
+          "protocol": "GENEVE",
+          "protocol_version": "ProtocolVersion-21-659",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-356",
+            "health_reason": "Target.IpUnusable",
+            "health_state": "initial",
+            "id": "Id-11",
+            "port": 81
+           },
+           {
+            "health_description": "Description-12-356",
+            "health_reason": "Target.DeregistrationInProgress",
+            "health_state": "initial",
+            "id": "Id-12",
+            "port": 19
+           }
+          ],
+          "target_type": "alb",
+          "vpc_id": "vpc-00000021"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/22",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 55,
+           "HealthCheckPath": "HealthCheckPath-22-358",
+           "HealthCheckPort": "HealthCheckPort-22-5",
+           "HealthCheckProtocol": "TLS",
+           "HealthCheckTimeoutSeconds": 28,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-22-571",
+            "HttpCode": "HttpCode-22-449"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-22",
+          "port": 63,
+          "protocol": "HTTP",
+          "protocol_version": "ProtocolVersion-22-659",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-159",
+            "health_reason": "Elb.RegistrationInProgress",
+            "health_state": "initial",
+            "id": "Id-11",
+            "port": 48
+           },
+           {
+            "health_description": "Description-12-159",
+            "health_reason": "Target.ResponseCodeMismatch",
+            "health_state": "unhealthy.draining",
+            "id": "Id-12",
+            "port": 66
+           }
+          ],
+          "target_type": "ip",
+          "vpc_id": "vpc-00000022"
+         }
+        ],
+        "waf_protection_status": "not_internet_facing"
+       }
+      },
+      "lbs_count": 1,
+      "name": "vpc-00000011",
+      "owner_id": "OwnerId-11",
+      "state": "deleting"
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "default": false,
+      "id": "vpc-00000012",
+      "lbs": {
+       "scoutid-e4aa5ea027187df656e5c482c9a398556960635d": {
+        "AvailabilityZones": [
+         {
+          "LoadBalancerAddresses": [
+           {
+            "AllocationId": "AllocationId-12",
+            "IPv6Address": "IPv6Address-1211-507",
+            "IpAddress": "IpAddress-1211-276",
+            "PrivateIPv4Address": "PrivateIPv4Address-1211-587"
+           }
+          ],
+          "OutpostId": "OutpostId-12",
+          "SourceNatIpv6Prefixes": [
+           "SourceNatIpv6Prefixes-1211-285"
+          ],
+          "SubnetId": "subnet-00000012",
+          "ZoneName": "ZoneName-12"
+         }
+        ],
+        "CanonicalHostedZoneId": "CanonicalHostedZoneId-12",
+        "CreatedTime": "2020-01-29 03:04:05+00:00",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-12-403",
+        "DNSName": "DNSName-12",
+        "EnablePrefixForIpv6SourceNat": "off",
+        "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic": "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic-12-663",
+        "IpAddressType": "dualstack",
+        "IpamPools": {
+         "Ipv4IpamPoolId": "Ipv4IpamPoolId-12"
+        },
+        "Scheme": "internal",
+        "State": {
+         "Code": "failed",
+         "Reason": "Reason-12-749"
+        },
+        "Type": "application",
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:iam::111111111111:loadbalancer/12",
+        "attributes": [
+         {
+          "Key": "Key-11-341",
+          "Value": "Value-11-64"
+         },
+         {
+          "Key": "Key-12-341",
+          "Value": "Value-12-64"
+         }
+        ],
+        "backend_bypass_evidence": [],
+        "backend_bypass_status": "not_applicable",
+        "cdn_catalog_sources": {
+         "Akamai": "bundled",
+         "Cloudflare": "bundled",
+         "Fastly": "bundled",
+         "Gcore": "unavailable",
+         "Imperva": "bundled"
+        },
+        "cdn_catalog_version": "2026.11.1",
+        "https_hostname_coverage_status": "not_applicable",
+        "https_hostname_mismatches": [],
+        "https_hostnames_checked": [],
+        "isNetwork": false,
+        "listener_protocols": [
+         "GENEVE",
+         "TCP_QUIC",
+         "TCP_QUIC",
+         "TCP"
+        ],
+        "listeners": {
+         "20": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/21",
+            "IsDefault": true
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-211": "AuthenticationRequestExtraParams-211-561"
+             },
+             "OnUnauthenticatedRequest": "authenticate",
+             "Scope": "Scope-211-807",
+             "SessionCookieName": "SessionCookieName-21",
+             "SessionTimeout": 35,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/21",
+             "UserPoolClientId": "UserPoolClientId-21",
+             "UserPoolDomain": "UserPoolDomain-211-901"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-211": "AuthenticationRequestExtraParams-211-561"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-211-841",
+             "ClientId": "ClientId-21",
+             "ClientSecret": "ClientSecret-211-370",
+             "Issuer": "Issuer-211-950",
+             "OnUnauthenticatedRequest": "authenticate",
+             "Scope": "Scope-211-807",
+             "SessionCookieName": "SessionCookieName-21",
+             "SessionTimeout": 35,
+             "TokenEndpoint": "TokenEndpoint-211-557",
+             "UseExistingClientSecret": true,
+             "UserInfoEndpoint": "UserInfoEndpoint-211-480"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-211-925",
+             "MessageBody": "MessageBody-211-415",
+             "StatusCode": "StatusCode-211-59"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 88,
+              "Enabled": false
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/21",
+               "Weight": 40
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "single-string",
+               "Name": "Name-21",
+               "Values": [
+                "Values-21111-509"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-211-950",
+             "JwksEndpoint": "JwksEndpoint-211-287"
+            },
+            "Order": 84,
+            "RedirectConfig": {
+             "Host": "Host-211-760",
+             "Path": "Path-211-338",
+             "Port": "Port-211-273",
+             "Protocol": "Protocol-211-953",
+             "Query": "Query-211-391",
+             "StatusCode": "HTTP_302"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/21",
+            "Type": "redirect"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "on",
+           "IgnoreClientCertificateExpiry": false,
+           "Mode": "Mode-21-846",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/21",
+           "TrustStoreAssociationStatus": "active"
+          },
+          "Protocol": "TCP_QUIC",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "28": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/22",
+            "IsDefault": false
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-221": "AuthenticationRequestExtraParams-221-561"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-221-807",
+             "SessionCookieName": "SessionCookieName-22",
+             "SessionTimeout": 74,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/22",
+             "UserPoolClientId": "UserPoolClientId-22",
+             "UserPoolDomain": "UserPoolDomain-221-901"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-221": "AuthenticationRequestExtraParams-221-561"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-221-841",
+             "ClientId": "ClientId-22",
+             "ClientSecret": "ClientSecret-221-370",
+             "Issuer": "Issuer-221-950",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-221-807",
+             "SessionCookieName": "SessionCookieName-22",
+             "SessionTimeout": 74,
+             "TokenEndpoint": "TokenEndpoint-221-557",
+             "UseExistingClientSecret": false,
+             "UserInfoEndpoint": "UserInfoEndpoint-221-480"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-221-925",
+             "MessageBody": "MessageBody-221-415",
+             "StatusCode": "StatusCode-221-59"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 17,
+              "Enabled": true
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/22",
+               "Weight": 55
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "string-array",
+               "Name": "Name-22",
+               "Values": [
+                "Values-22111-509"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-221-950",
+             "JwksEndpoint": "JwksEndpoint-221-287"
+            },
+            "Order": 9,
+            "RedirectConfig": {
+             "Host": "Host-221-760",
+             "Path": "Path-221-338",
+             "Port": "Port-221-273",
+             "Protocol": "Protocol-221-953",
+             "Query": "Query-221-391",
+             "StatusCode": "HTTP_301"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/22",
+            "Type": "forward"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "on",
+           "IgnoreClientCertificateExpiry": false,
+           "Mode": "Mode-22-846",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/22",
+           "TrustStoreAssociationStatus": "active"
+          },
+          "Protocol": "TCP",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "41": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/11",
+            "IsDefault": false
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-111": "AuthenticationRequestExtraParams-111-561"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-111-807",
+             "SessionCookieName": "SessionCookieName-11",
+             "SessionTimeout": 64,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/11",
+             "UserPoolClientId": "UserPoolClientId-11",
+             "UserPoolDomain": "UserPoolDomain-111-901"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-111": "AuthenticationRequestExtraParams-111-561"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-111-841",
+             "ClientId": "ClientId-11",
+             "ClientSecret": "ClientSecret-111-370",
+             "Issuer": "Issuer-111-950",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-111-807",
+             "SessionCookieName": "SessionCookieName-11",
+             "SessionTimeout": 64,
+             "TokenEndpoint": "TokenEndpoint-111-557",
+             "UseExistingClientSecret": false,
+             "UserInfoEndpoint": "UserInfoEndpoint-111-480"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-111-925",
+             "MessageBody": "MessageBody-111-415",
+             "StatusCode": "StatusCode-111-59"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 69,
+              "Enabled": true
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/11",
+               "Weight": 70
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "single-string",
+               "Name": "Name-11",
+               "Values": [
+                "Values-11111-509"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-111-950",
+             "JwksEndpoint": "JwksEndpoint-111-287"
+            },
+            "Order": 29,
+            "RedirectConfig": {
+             "Host": "Host-111-760",
+             "Path": "Path-111-338",
+             "Port": "Port-111-273",
+             "Protocol": "Protocol-111-953",
+             "Query": "Query-111-391",
+             "StatusCode": "HTTP_301"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/11",
+            "Type": "forward"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "off",
+           "IgnoreClientCertificateExpiry": true,
+           "Mode": "Mode-11-846",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/11",
+           "TrustStoreAssociationStatus": "removed"
+          },
+          "Protocol": "GENEVE",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         },
+         "73": {
+          "AlpnPolicy": [
+           "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+          ],
+          "Certificates": [
+           {
+            "CertificateArn": "arn:aws:iam::111111111111:certificate/12",
+            "IsDefault": true
+           }
+          ],
+          "DefaultActions": [
+           {
+            "AuthenticateCognitoConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-121": "AuthenticationRequestExtraParams-121-561"
+             },
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-121-807",
+             "SessionCookieName": "SessionCookieName-12",
+             "SessionTimeout": 57,
+             "UserPoolArn": "arn:aws:iam::111111111111:userpool/12",
+             "UserPoolClientId": "UserPoolClientId-12",
+             "UserPoolDomain": "UserPoolDomain-121-901"
+            },
+            "AuthenticateOidcConfig": {
+             "AuthenticationRequestExtraParams": {
+              "AuthenticationRequestExtraParams-key-121": "AuthenticationRequestExtraParams-121-561"
+             },
+             "AuthorizationEndpoint": "AuthorizationEndpoint-121-841",
+             "ClientId": "ClientId-12",
+             "ClientSecret": "ClientSecret-121-370",
+             "Issuer": "Issuer-121-950",
+             "OnUnauthenticatedRequest": "allow",
+             "Scope": "Scope-121-807",
+             "SessionCookieName": "SessionCookieName-12",
+             "SessionTimeout": 57,
+             "TokenEndpoint": "TokenEndpoint-121-557",
+             "UseExistingClientSecret": true,
+             "UserInfoEndpoint": "UserInfoEndpoint-121-480"
+            },
+            "FixedResponseConfig": {
+             "ContentType": "ContentType-121-925",
+             "MessageBody": "MessageBody-121-415",
+             "StatusCode": "StatusCode-121-59"
+            },
+            "ForwardConfig": {
+             "TargetGroupStickinessConfig": {
+              "DurationSeconds": 18,
+              "Enabled": false
+             },
+             "TargetGroups": [
+              {
+               "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/12",
+               "Weight": 19
+              }
+             ]
+            },
+            "JwtValidationConfig": {
+             "AdditionalClaims": [
+              {
+               "Format": "space-separated-values",
+               "Name": "Name-12",
+               "Values": [
+                "Values-12111-509"
+               ]
+              }
+             ],
+             "Issuer": "Issuer-121-950",
+             "JwksEndpoint": "JwksEndpoint-121-287"
+            },
+            "Order": 60,
+            "RedirectConfig": {
+             "Host": "Host-121-760",
+             "Path": "Path-121-338",
+             "Port": "Port-121-273",
+             "Protocol": "Protocol-121-953",
+             "Query": "Query-121-391",
+             "StatusCode": "HTTP_302"
+            },
+            "TargetGroupArn": "arn:aws:iam::111111111111:targetgroup/12",
+            "Type": "jwt-validation"
+           }
+          ],
+          "MutualAuthentication": {
+           "AdvertiseTrustStoreCaNames": "off",
+           "IgnoreClientCertificateExpiry": true,
+           "Mode": "Mode-12-846",
+           "TrustStoreArn": "arn:aws:iam::111111111111:truststore/12",
+           "TrustStoreAssociationStatus": "removed"
+          },
+          "Protocol": "TCP_QUIC",
+          "SslPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+          "certificate_arns": [],
+          "certificate_inventory_status": "not_applicable"
+         }
+        },
+        "listeners_count": 4,
+        "name": "LoadBalancerName-12",
+        "origin_cdn_providers": [],
+        "origin_exposure": "not_internet_facing",
+        "origin_sources": [],
+        "p3d_health_mismatch_evidence": [],
+        "p3d_health_mismatch_status": "unknown",
+        "p3d_target_health_status": "unhealthy",
+        "p3d_unhealthy_status": "other_unhealthy",
+        "p3d_unhealthy_target_evidence": [
+         {
+          "description": "Description-11-485",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 65,
+           "HealthCheckPath": "HealthCheckPath-11-324",
+           "HealthCheckPort": "HealthCheckPort-11-639",
+           "HealthCheckProtocol": "TCP_UDP",
+           "HealthCheckTimeoutSeconds": 67,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-11-66",
+            "HttpCode": "HttpCode-11-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "health_state": "unhealthy",
+          "reason": "Target.NotRegistered",
+          "target_group_arn": "arn:aws:iam::111111111111:targetgroup/11",
+          "target_group_name": "TargetGroupName-11",
+          "target_id": "Id-11",
+          "target_port": 76,
+          "target_protocol": "GENEVE"
+         },
+         {
+          "description": "Description-11-526",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 11,
+           "HealthCheckPath": "HealthCheckPath-12-324",
+           "HealthCheckPort": "HealthCheckPort-12-639",
+           "HealthCheckProtocol": "TCP",
+           "HealthCheckTimeoutSeconds": 35,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-12-66",
+            "HttpCode": "HttpCode-12-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "health_state": "unhealthy",
+          "reason": "Target.InvalidState",
+          "target_group_arn": "arn:aws:iam::111111111111:targetgroup/12",
+          "target_group_name": "TargetGroupName-12",
+          "target_id": "Id-11",
+          "target_port": 23,
+          "target_protocol": "TCP_QUIC"
+         }
+        ],
+        "security_groups": [
+         {
+          "GroupId": "sg-00000012"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        },
+        "target_group_inventory_status": "complete",
+        "target_groups": [
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/11",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 65,
+           "HealthCheckPath": "HealthCheckPath-11-324",
+           "HealthCheckPort": "HealthCheckPort-11-639",
+           "HealthCheckProtocol": "TCP_UDP",
+           "HealthCheckTimeoutSeconds": 67,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-11-66",
+            "HttpCode": "HttpCode-11-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-11",
+          "port": 41,
+          "protocol": "GENEVE",
+          "protocol_version": "ProtocolVersion-11-713",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-485",
+            "health_reason": "Target.NotRegistered",
+            "health_state": "unhealthy",
+            "id": "Id-11",
+            "port": 76
+           },
+           {
+            "health_description": "Description-12-485",
+            "health_reason": "Elb.InternalError",
+            "health_state": "unused",
+            "id": "Id-12",
+            "port": 18
+           }
+          ],
+          "target_type": "ip",
+          "vpc_id": "vpc-00000011"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/12",
+          "health_check": {
+           "HealthCheckEnabled": false,
+           "HealthCheckIntervalSeconds": 11,
+           "HealthCheckPath": "HealthCheckPath-12-324",
+           "HealthCheckPort": "HealthCheckPort-12-639",
+           "HealthCheckProtocol": "TCP",
+           "HealthCheckTimeoutSeconds": 35,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-12-66",
+            "HttpCode": "HttpCode-12-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-12",
+          "port": 73,
+          "protocol": "TCP_QUIC",
+          "protocol_version": "ProtocolVersion-12-713",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-526",
+            "health_reason": "Target.InvalidState",
+            "health_state": "unhealthy",
+            "id": "Id-11",
+            "port": 23
+           },
+           {
+            "health_description": "Description-12-526",
+            "health_reason": "Target.HealthCheckDisabled",
+            "health_state": "initial",
+            "id": "Id-12",
+            "port": 39
+           }
+          ],
+          "target_type": "alb",
+          "vpc_id": "vpc-00000012"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/21",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 82,
+           "HealthCheckPath": "HealthCheckPath-21-324",
+           "HealthCheckPort": "HealthCheckPort-21-639",
+           "HealthCheckProtocol": "GENEVE",
+           "HealthCheckTimeoutSeconds": 54,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-21-66",
+            "HttpCode": "HttpCode-21-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-21",
+          "port": 20,
+          "protocol": "TCP_QUIC",
+          "protocol_version": "ProtocolVersion-21-713",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-356",
+            "health_reason": "Target.IpUnusable",
+            "health_state": "initial",
+            "id": "Id-11",
+            "port": 81
+           },
+           {
+            "health_description": "Description-12-356",
+            "health_reason": "Target.DeregistrationInProgress",
+            "health_state": "initial",
+            "id": "Id-12",
+            "port": 19
+           }
+          ],
+          "target_type": "lambda",
+          "vpc_id": "vpc-00000021"
+         },
+         {
+          "arn": "arn:aws:iam::111111111111:targetgroup/22",
+          "health_check": {
+           "HealthCheckEnabled": true,
+           "HealthCheckIntervalSeconds": 86,
+           "HealthCheckPath": "HealthCheckPath-22-324",
+           "HealthCheckPort": "HealthCheckPort-22-639",
+           "HealthCheckProtocol": "HTTP",
+           "HealthCheckTimeoutSeconds": 82,
+           "HealthyThresholdCount": 10,
+           "Matcher": {
+            "GrpcCode": "GrpcCode-22-66",
+            "HttpCode": "HttpCode-22-640"
+           },
+           "UnhealthyThresholdCount": 10
+          },
+          "name": "TargetGroupName-22",
+          "port": 28,
+          "protocol": "TCP",
+          "protocol_version": "ProtocolVersion-22-713",
+          "registered_targets": [
+           {
+            "health_description": "Description-11-159",
+            "health_reason": "Elb.RegistrationInProgress",
+            "health_state": "initial",
+            "id": "Id-11",
+            "port": 48
+           },
+           {
+            "health_description": "Description-12-159",
+            "health_reason": "Target.ResponseCodeMismatch",
+            "health_state": "unhealthy.draining",
+            "id": "Id-12",
+            "port": 66
+           }
+          ],
+          "target_type": "instance",
+          "vpc_id": "vpc-00000022"
+         }
+        ],
+        "waf_protection_status": "not_internet_facing"
+       }
+      },
+      "lbs_count": 1,
+      "name": "vpc-00000012",
+      "owner_id": "OwnerId-12",
+      "state": "deleting"
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "elbv2",
+    "failed",
+    "DescribeLoadBalancersThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "5e7ed1af3c50226a"
+ }
+}

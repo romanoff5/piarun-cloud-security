@@ -1,0 +1,687 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "clusters_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "clusters_count": 4,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "vpcs": {
+      "EMR-UNKNOWN-VPC": {
+       "clusters": {
+        "Id-11": {
+         "CustomAmiId": "CustomAmiId-11",
+         "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-11",
+         "MasterPublicDnsName": "MasterPublicDnsName-11",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+         "arn": "arn:aws:iam::111111111111:cluster/11",
+         "id": "Id-11",
+         "name": "Name-11"
+        },
+        "Id-12": {
+         "CustomAmiId": "CustomAmiId-12",
+         "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-12",
+         "MasterPublicDnsName": "MasterPublicDnsName-12",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+         "arn": "arn:aws:iam::111111111111:cluster/12",
+         "id": "Id-12",
+         "name": "Name-12"
+        },
+        "Id-21": {
+         "CustomAmiId": "CustomAmiId-21",
+         "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-21",
+         "MasterPublicDnsName": "MasterPublicDnsName-21",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+         "arn": "arn:aws:iam::111111111111:cluster/21",
+         "id": "Id-21",
+         "name": "Name-21"
+        },
+        "Id-22": {
+         "CustomAmiId": "CustomAmiId-22",
+         "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-22",
+         "MasterPublicDnsName": "MasterPublicDnsName-22",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+         "arn": "arn:aws:iam::111111111111:cluster/22",
+         "id": "Id-22",
+         "name": "Name-22"
+        }
+       },
+       "clusters_count": 4
+      }
+     },
+     "vpcs_count": 1
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "4a98174250b9daa2"
+  },
+  "emr:DescribeCluster": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "assessment",
+     "failed",
+     "ChildTaskError",
+     null
+    ],
+    [
+     "emr",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "977ce8f4c9bd5435"
+  },
+  "emr:ListClusters": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "emr",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "977ce8f4c9bd5435"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "emr:DescribeCluster": 4,
+  "emr:ListClusters": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "clusters_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "clusters_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "vpcs": {
+     "EMR-UNKNOWN-VPC": {
+      "clusters": {
+       "Id-11": {
+        "Applications": [
+         {
+          "AdditionalInfo": {
+           "AdditionalInfo-key-11": "AdditionalInfo-11-292"
+          },
+          "Args": [
+           "Args-111-219"
+          ],
+          "Name": "Name-11",
+          "Version": "Version-11-832"
+         }
+        ],
+        "AutoScalingRole": "AutoScalingRole-1-51",
+        "AutoTerminate": true,
+        "Configurations": [
+         {
+          "Classification": "Classification-11-571",
+          "Configurations": [],
+          "Properties": {
+           "Properties-key-11": "Properties-11-164"
+          }
+         }
+        ],
+        "CustomAmiId": "CustomAmiId-11",
+        "EbsRootVolumeIops": 84,
+        "EbsRootVolumeSize": 12,
+        "EbsRootVolumeThroughput": 77,
+        "Ec2InstanceAttributes": {
+         "AdditionalMasterSecurityGroups": [
+          "AdditionalMasterSecurityGroups-11-679"
+         ],
+         "AdditionalSlaveSecurityGroups": [
+          "AdditionalSlaveSecurityGroups-11-70"
+         ],
+         "Ec2AvailabilityZone": "Ec2AvailabilityZone-1-113",
+         "Ec2KeyName": "Ec2KeyName-11",
+         "Ec2SubnetId": "Ec2SubnetId-11",
+         "EmrManagedMasterSecurityGroup": "EmrManagedMasterSecurityGroup-1-691",
+         "EmrManagedSlaveSecurityGroup": "EmrManagedSlaveSecurityGroup-1-188",
+         "IamInstanceProfile": "IamInstanceProfile-1-674",
+         "RequestedEc2AvailabilityZones": [
+          "RequestedEc2AvailabilityZones-11-241"
+         ],
+         "RequestedEc2SubnetIds": [
+          "RequestedEc2SubnetIds-11-345"
+         ],
+         "ServiceAccessSecurityGroup": "ServiceAccessSecurityGroup-1-268"
+        },
+        "ExtendedSupport": false,
+        "InstanceCollectionType": "INSTANCE_FLEET",
+        "KerberosAttributes": {
+         "ADDomainJoinPassword": "ADDomainJoinPassword-1-356",
+         "ADDomainJoinUser": "ADDomainJoinUser-1-642",
+         "CrossRealmTrustPrincipalPassword": "CrossRealmTrustPrincipalPassword-1-934",
+         "KdcAdminPassword": "KdcAdminPassword-1-773",
+         "Realm": "Realm-1-24"
+        },
+        "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-11",
+        "LogUri": "LogUri-1-140",
+        "MasterPublicDnsName": "MasterPublicDnsName-11",
+        "MonitoringConfiguration": {
+         "CloudWatchLogConfiguration": {
+          "Enabled": true,
+          "EncryptionKeyArn": "arn:aws:iam::111111111111:encryptionkey/11",
+          "LogGroupName": "LogGroupName-11",
+          "LogStreamNamePrefix": "LogStreamNamePrefix-1-497",
+          "LogTypes": {
+           "LogTypes-key-1": [
+            "LogTypes-11-758"
+           ]
+          }
+         },
+         "S3LoggingConfiguration": {
+          "LogTypeUploadPolicy": {
+           "application-logs": "on-customer-s3only",
+           "persistent-ui-logs": "emr-managed",
+           "system-logs": "on-customer-s3only"
+          }
+         }
+        },
+        "NormalizedInstanceHours": 28,
+        "OSReleaseLabel": "OSReleaseLabel-1-218",
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+        "PlacementGroups": [
+         {
+          "InstanceRole": "CORE",
+          "PlacementStrategy": "PARTITION"
+         }
+        ],
+        "ReleaseLabel": "ReleaseLabel-1-325",
+        "RepoUpgradeOnBoot": "NONE",
+        "RequestedAmiVersion": "RequestedAmiVersion-1-745",
+        "RunningAmiVersion": "RunningAmiVersion-1-867",
+        "ScaleDownBehavior": "TERMINATE_AT_INSTANCE_HOUR",
+        "SecurityConfiguration": "SecurityConfiguration-1-168",
+        "ServiceRole": "ServiceRole-1-220",
+        "SessionEnabled": false,
+        "Status": {
+         "ErrorDetails": [
+          {
+           "ErrorCode": "ErrorCode-11-181",
+           "ErrorData": [
+            {
+             "ErrorData-key-111": "ErrorData-111-662"
+            }
+           ],
+           "ErrorMessage": "ErrorMessage-11-48"
+          }
+         ],
+         "State": "BOOTSTRAPPING",
+         "StateChangeReason": {
+          "Code": "INSTANCE_FLEET_TIMEOUT",
+          "Message": "Message-1-548"
+         },
+         "Timeline": {
+          "CreationDateTime": "2020-01-17 03:04:05+00:00",
+          "EndDateTime": "2020-01-26 03:04:05+00:00",
+          "ReadyDateTime": "2020-05-02 03:04:05+00:00"
+         }
+        },
+        "StepConcurrencyLevel": 46,
+        "Tags": [
+         {
+          "Key": "Key-11-375",
+          "Value": "Value-11-110"
+         }
+        ],
+        "TerminationProtected": true,
+        "UnhealthyNodeReplacement": false,
+        "VisibleToAllUsers": true,
+        "arn": "arn:aws:iam::111111111111:cluster/11",
+        "id": "Id-11",
+        "name": "Name-11"
+       },
+       "Id-12": {
+        "Applications": [
+         {
+          "AdditionalInfo": {
+           "AdditionalInfo-key-11": "AdditionalInfo-11-704"
+          },
+          "Args": [
+           "Args-111-174"
+          ],
+          "Name": "Name-11",
+          "Version": "Version-11-555"
+         }
+        ],
+        "AutoScalingRole": "AutoScalingRole-1-209",
+        "AutoTerminate": true,
+        "Configurations": [
+         {
+          "Classification": "Classification-11-879",
+          "Configurations": [],
+          "Properties": {
+           "Properties-key-11": "Properties-11-338"
+          }
+         }
+        ],
+        "CustomAmiId": "CustomAmiId-12",
+        "EbsRootVolumeIops": 59,
+        "EbsRootVolumeSize": 43,
+        "EbsRootVolumeThroughput": 4,
+        "Ec2InstanceAttributes": {
+         "AdditionalMasterSecurityGroups": [
+          "AdditionalMasterSecurityGroups-11-170"
+         ],
+         "AdditionalSlaveSecurityGroups": [
+          "AdditionalSlaveSecurityGroups-11-1"
+         ],
+         "Ec2AvailabilityZone": "Ec2AvailabilityZone-1-793",
+         "Ec2KeyName": "Ec2KeyName-12",
+         "Ec2SubnetId": "Ec2SubnetId-12",
+         "EmrManagedMasterSecurityGroup": "EmrManagedMasterSecurityGroup-1-700",
+         "EmrManagedSlaveSecurityGroup": "EmrManagedSlaveSecurityGroup-1-663",
+         "IamInstanceProfile": "IamInstanceProfile-1-625",
+         "RequestedEc2AvailabilityZones": [
+          "RequestedEc2AvailabilityZones-11-382"
+         ],
+         "RequestedEc2SubnetIds": [
+          "RequestedEc2SubnetIds-11-65"
+         ],
+         "ServiceAccessSecurityGroup": "ServiceAccessSecurityGroup-1-416"
+        },
+        "ExtendedSupport": true,
+        "InstanceCollectionType": "INSTANCE_FLEET",
+        "KerberosAttributes": {
+         "ADDomainJoinPassword": "ADDomainJoinPassword-1-633",
+         "ADDomainJoinUser": "ADDomainJoinUser-1-91",
+         "CrossRealmTrustPrincipalPassword": "CrossRealmTrustPrincipalPassword-1-431",
+         "KdcAdminPassword": "KdcAdminPassword-1-860",
+         "Realm": "Realm-1-291"
+        },
+        "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-12",
+        "LogUri": "LogUri-1-777",
+        "MasterPublicDnsName": "MasterPublicDnsName-12",
+        "MonitoringConfiguration": {
+         "CloudWatchLogConfiguration": {
+          "Enabled": false,
+          "EncryptionKeyArn": "arn:aws:iam::111111111111:encryptionkey/12",
+          "LogGroupName": "LogGroupName-12",
+          "LogStreamNamePrefix": "LogStreamNamePrefix-1-793",
+          "LogTypes": {
+           "LogTypes-key-1": [
+            "LogTypes-11-967"
+           ]
+          }
+         },
+         "S3LoggingConfiguration": {
+          "LogTypeUploadPolicy": {
+           "application-logs": "on-customer-s3only",
+           "persistent-ui-logs": "on-customer-s3only",
+           "system-logs": "emr-managed"
+          }
+         }
+        },
+        "NormalizedInstanceHours": 15,
+        "OSReleaseLabel": "OSReleaseLabel-1-438",
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+        "PlacementGroups": [
+         {
+          "InstanceRole": "TASK",
+          "PlacementStrategy": "PARTITION"
+         }
+        ],
+        "ReleaseLabel": "ReleaseLabel-1-492",
+        "RepoUpgradeOnBoot": "SECURITY",
+        "RequestedAmiVersion": "RequestedAmiVersion-1-297",
+        "RunningAmiVersion": "RunningAmiVersion-1-489",
+        "ScaleDownBehavior": "TERMINATE_AT_TASK_COMPLETION",
+        "SecurityConfiguration": "SecurityConfiguration-1-464",
+        "ServiceRole": "ServiceRole-1-495",
+        "SessionEnabled": false,
+        "Status": {
+         "ErrorDetails": [
+          {
+           "ErrorCode": "ErrorCode-11-645",
+           "ErrorData": [
+            {
+             "ErrorData-key-111": "ErrorData-111-614"
+            }
+           ],
+           "ErrorMessage": "ErrorMessage-11-625"
+          }
+         ],
+         "State": "WAITING",
+         "StateChangeReason": {
+          "Code": "INTERNAL_ERROR",
+          "Message": "Message-1-191"
+         },
+         "Timeline": {
+          "CreationDateTime": "2020-07-09 03:04:05+00:00",
+          "EndDateTime": "2020-09-07 03:04:05+00:00",
+          "ReadyDateTime": "2020-10-09 03:04:05+00:00"
+         }
+        },
+        "StepConcurrencyLevel": 50,
+        "Tags": [
+         {
+          "Key": "Key-11-129",
+          "Value": "Value-11-293"
+         }
+        ],
+        "TerminationProtected": true,
+        "UnhealthyNodeReplacement": true,
+        "VisibleToAllUsers": false,
+        "arn": "arn:aws:iam::111111111111:cluster/12",
+        "id": "Id-12",
+        "name": "Name-12"
+       },
+       "Id-21": {
+        "Applications": [
+         {
+          "AdditionalInfo": {
+           "AdditionalInfo-key-11": "AdditionalInfo-11-646"
+          },
+          "Args": [
+           "Args-111-688"
+          ],
+          "Name": "Name-11",
+          "Version": "Version-11-265"
+         }
+        ],
+        "AutoScalingRole": "AutoScalingRole-1-962",
+        "AutoTerminate": true,
+        "Configurations": [
+         {
+          "Classification": "Classification-11-865",
+          "Configurations": [],
+          "Properties": {
+           "Properties-key-11": "Properties-11-151"
+          }
+         }
+        ],
+        "CustomAmiId": "CustomAmiId-21",
+        "EbsRootVolumeIops": 42,
+        "EbsRootVolumeSize": 90,
+        "EbsRootVolumeThroughput": 36,
+        "Ec2InstanceAttributes": {
+         "AdditionalMasterSecurityGroups": [
+          "AdditionalMasterSecurityGroups-11-429"
+         ],
+         "AdditionalSlaveSecurityGroups": [
+          "AdditionalSlaveSecurityGroups-11-587"
+         ],
+         "Ec2AvailabilityZone": "Ec2AvailabilityZone-1-372",
+         "Ec2KeyName": "Ec2KeyName-21",
+         "Ec2SubnetId": "Ec2SubnetId-21",
+         "EmrManagedMasterSecurityGroup": "EmrManagedMasterSecurityGroup-1-382",
+         "EmrManagedSlaveSecurityGroup": "EmrManagedSlaveSecurityGroup-1-347",
+         "IamInstanceProfile": "IamInstanceProfile-1-138",
+         "RequestedEc2AvailabilityZones": [
+          "RequestedEc2AvailabilityZones-11-36"
+         ],
+         "RequestedEc2SubnetIds": [
+          "RequestedEc2SubnetIds-11-42"
+         ],
+         "ServiceAccessSecurityGroup": "ServiceAccessSecurityGroup-1-628"
+        },
+        "ExtendedSupport": false,
+        "InstanceCollectionType": "INSTANCE_GROUP",
+        "KerberosAttributes": {
+         "ADDomainJoinPassword": "ADDomainJoinPassword-1-924",
+         "ADDomainJoinUser": "ADDomainJoinUser-1-472",
+         "CrossRealmTrustPrincipalPassword": "CrossRealmTrustPrincipalPassword-1-168",
+         "KdcAdminPassword": "KdcAdminPassword-1-263",
+         "Realm": "Realm-1-317"
+        },
+        "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-21",
+        "LogUri": "LogUri-1-711",
+        "MasterPublicDnsName": "MasterPublicDnsName-21",
+        "MonitoringConfiguration": {
+         "CloudWatchLogConfiguration": {
+          "Enabled": true,
+          "EncryptionKeyArn": "arn:aws:iam::111111111111:encryptionkey/21",
+          "LogGroupName": "LogGroupName-21",
+          "LogStreamNamePrefix": "LogStreamNamePrefix-1-556",
+          "LogTypes": {
+           "LogTypes-key-1": [
+            "LogTypes-11-710"
+           ]
+          }
+         },
+         "S3LoggingConfiguration": {
+          "LogTypeUploadPolicy": {
+           "application-logs": "disabled",
+           "persistent-ui-logs": "on-customer-s3only",
+           "system-logs": "disabled"
+          }
+         }
+        },
+        "NormalizedInstanceHours": 59,
+        "OSReleaseLabel": "OSReleaseLabel-1-168",
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+        "PlacementGroups": [
+         {
+          "InstanceRole": "CORE",
+          "PlacementStrategy": "SPREAD"
+         }
+        ],
+        "ReleaseLabel": "ReleaseLabel-1-111",
+        "RepoUpgradeOnBoot": "NONE",
+        "RequestedAmiVersion": "RequestedAmiVersion-1-196",
+        "RunningAmiVersion": "RunningAmiVersion-1-904",
+        "ScaleDownBehavior": "TERMINATE_AT_INSTANCE_HOUR",
+        "SecurityConfiguration": "SecurityConfiguration-1-35",
+        "ServiceRole": "ServiceRole-1-45",
+        "SessionEnabled": true,
+        "Status": {
+         "ErrorDetails": [
+          {
+           "ErrorCode": "ErrorCode-11-347",
+           "ErrorData": [
+            {
+             "ErrorData-key-111": "ErrorData-111-512"
+            }
+           ],
+           "ErrorMessage": "ErrorMessage-11-754"
+          }
+         ],
+         "State": "TERMINATED",
+         "StateChangeReason": {
+          "Code": "STEP_FAILURE",
+          "Message": "Message-1-301"
+         },
+         "Timeline": {
+          "CreationDateTime": "2020-10-20 03:04:05+00:00",
+          "EndDateTime": "2020-04-29 03:04:05+00:00",
+          "ReadyDateTime": "2020-09-17 03:04:05+00:00"
+         }
+        },
+        "StepConcurrencyLevel": 41,
+        "Tags": [
+         {
+          "Key": "Key-11-642",
+          "Value": "Value-11-883"
+         }
+        ],
+        "TerminationProtected": false,
+        "UnhealthyNodeReplacement": false,
+        "VisibleToAllUsers": true,
+        "arn": "arn:aws:iam::111111111111:cluster/21",
+        "id": "Id-21",
+        "name": "Name-21"
+       },
+       "Id-22": {
+        "Applications": [
+         {
+          "AdditionalInfo": {
+           "AdditionalInfo-key-11": "AdditionalInfo-11-746"
+          },
+          "Args": [
+           "Args-111-157"
+          ],
+          "Name": "Name-11",
+          "Version": "Version-11-418"
+         }
+        ],
+        "AutoScalingRole": "AutoScalingRole-1-872",
+        "AutoTerminate": true,
+        "Configurations": [
+         {
+          "Classification": "Classification-11-717",
+          "Configurations": [],
+          "Properties": {
+           "Properties-key-11": "Properties-11-481"
+          }
+         }
+        ],
+        "CustomAmiId": "CustomAmiId-22",
+        "EbsRootVolumeIops": 47,
+        "EbsRootVolumeSize": 77,
+        "EbsRootVolumeThroughput": 79,
+        "Ec2InstanceAttributes": {
+         "AdditionalMasterSecurityGroups": [
+          "AdditionalMasterSecurityGroups-11-72"
+         ],
+         "AdditionalSlaveSecurityGroups": [
+          "AdditionalSlaveSecurityGroups-11-84"
+         ],
+         "Ec2AvailabilityZone": "Ec2AvailabilityZone-1-868",
+         "Ec2KeyName": "Ec2KeyName-22",
+         "Ec2SubnetId": "Ec2SubnetId-22",
+         "EmrManagedMasterSecurityGroup": "EmrManagedMasterSecurityGroup-1-817",
+         "EmrManagedSlaveSecurityGroup": "EmrManagedSlaveSecurityGroup-1-800",
+         "IamInstanceProfile": "IamInstanceProfile-1-321",
+         "RequestedEc2AvailabilityZones": [
+          "RequestedEc2AvailabilityZones-11-339"
+         ],
+         "RequestedEc2SubnetIds": [
+          "RequestedEc2SubnetIds-11-482"
+         ],
+         "ServiceAccessSecurityGroup": "ServiceAccessSecurityGroup-1-648"
+        },
+        "ExtendedSupport": true,
+        "InstanceCollectionType": "INSTANCE_GROUP",
+        "KerberosAttributes": {
+         "ADDomainJoinPassword": "ADDomainJoinPassword-1-625",
+         "ADDomainJoinUser": "ADDomainJoinUser-1-977",
+         "CrossRealmTrustPrincipalPassword": "CrossRealmTrustPrincipalPassword-1-393",
+         "KdcAdminPassword": "KdcAdminPassword-1-982",
+         "Realm": "Realm-1-374"
+        },
+        "LogEncryptionKmsKeyId": "LogEncryptionKmsKeyId-22",
+        "LogUri": "LogUri-1-122",
+        "MasterPublicDnsName": "MasterPublicDnsName-22",
+        "MonitoringConfiguration": {
+         "CloudWatchLogConfiguration": {
+          "Enabled": false,
+          "EncryptionKeyArn": "arn:aws:iam::111111111111:encryptionkey/22",
+          "LogGroupName": "LogGroupName-22",
+          "LogStreamNamePrefix": "LogStreamNamePrefix-1-588",
+          "LogTypes": {
+           "LogTypes-key-1": [
+            "LogTypes-11-503"
+           ]
+          }
+         },
+         "S3LoggingConfiguration": {
+          "LogTypeUploadPolicy": {
+           "application-logs": "disabled",
+           "persistent-ui-logs": "disabled",
+           "system-logs": "disabled"
+          }
+         }
+        },
+        "NormalizedInstanceHours": 40,
+        "OSReleaseLabel": "OSReleaseLabel-1-748",
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+        "PlacementGroups": [
+         {
+          "InstanceRole": "CORE",
+          "PlacementStrategy": "SPREAD"
+         }
+        ],
+        "ReleaseLabel": "ReleaseLabel-1-94",
+        "RepoUpgradeOnBoot": "SECURITY",
+        "RequestedAmiVersion": "RequestedAmiVersion-1-740",
+        "RunningAmiVersion": "RunningAmiVersion-1-554",
+        "ScaleDownBehavior": "TERMINATE_AT_TASK_COMPLETION",
+        "SecurityConfiguration": "SecurityConfiguration-1-859",
+        "ServiceRole": "ServiceRole-1-950",
+        "SessionEnabled": true,
+        "Status": {
+         "ErrorDetails": [
+          {
+           "ErrorCode": "ErrorCode-11-699",
+           "ErrorData": [
+            {
+             "ErrorData-key-111": "ErrorData-111-664"
+            }
+           ],
+           "ErrorMessage": "ErrorMessage-11-283"
+          }
+         ],
+         "State": "TERMINATING",
+         "StateChangeReason": {
+          "Code": "USER_REQUEST",
+          "Message": "Message-1-630"
+         },
+         "Timeline": {
+          "CreationDateTime": "2020-05-31 03:04:05+00:00",
+          "EndDateTime": "2020-08-16 03:04:05+00:00",
+          "ReadyDateTime": "2020-04-22 03:04:05+00:00"
+         }
+        },
+        "StepConcurrencyLevel": 9,
+        "Tags": [
+         {
+          "Key": "Key-11-724",
+          "Value": "Value-11-664"
+         }
+        ],
+        "TerminationProtected": false,
+        "UnhealthyNodeReplacement": true,
+        "VisibleToAllUsers": false,
+        "arn": "arn:aws:iam::111111111111:cluster/22",
+        "id": "Id-22",
+        "name": "Name-22"
+       }
+      },
+      "clusters_count": 4
+     }
+    },
+    "vpcs_count": 1
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "emr",
+    "failed",
+    "ListClustersThrottlingException",
+    null
+   ]
+  ],
+  "resources": "977ce8f4c9bd5435"
+ }
+}

@@ -55,6 +55,8 @@ def over_budget(measured):
     median = {size: {name: statistics.median(values) for name, values in rows.items()} for size, rows in measured.items()}
     problems = [f'{size} resources: {name} is {value:.1f}, the limit is {BUDGETS[size][name]}'
                 for size, rows in median.items() for name, value in rows.items() if value > BUDGETS[size][name]]
+    problems += [f'{size} resources: {name} was not measured'  # A stopwatch that is not connected shows 0.
+                 for size, rows in median.items() for name, value in rows.items() if value <= 0]
     if {1500, 6000} <= set(median):
         problems += [f'{name} takes {median[6000][name] / median[1500][name]:.1f} times as long for four times the resources'
                      for name in GROWS if name in median[1500] and median[6000][name] > GROWTH * median[1500][name]]

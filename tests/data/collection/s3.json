@@ -1,0 +1,3359 @@
+{
+ "exit_code": 0,
+ "gaps": [
+  [
+   "s3",
+   "partial",
+   "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+   null
+  ]
+ ],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "s3",
+    "partial",
+    "BucketACL",
+    null
+   ],
+   [
+    "s3",
+    "partial",
+    "BucketPolicyStatus",
+    null
+   ],
+   [
+    "s3",
+    "partial",
+    "ExposureEvidenceUnknown",
+    null
+   ],
+   [
+    "s3",
+    "partial",
+    "GetAccessPointPolicyStatusMalformed-eu-west-1",
+    null
+   ],
+   [
+    "s3",
+    "partial",
+    "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+    null
+   ]
+  ],
+  "resources": {
+   "advanced": {
+    "access_grants_count": 2,
+    "access_grants_instances_count": 2,
+    "access_grants_locations_count": 2,
+    "access_points_count": 2,
+    "coverage_status": "incomplete",
+    "directory_access_points_count": 4,
+    "directory_buckets_count": 4,
+    "mrap_collection_status": "incomplete",
+    "multi_region_access_points": {
+     "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+      "Name": "Name-12",
+      "detail_complete": false,
+      "detail_verified": true,
+      "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+      "m10q_bucket_target_status": "partial",
+      "m10q_bucket_targets": [],
+      "name": "Name-12",
+      "policy_document": null,
+      "policy_public": null,
+      "policy_status": "unknown",
+      "public_policy_review": false,
+      "region": "us-west-2"
+     },
+     "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+      "Name": "Name-11",
+      "detail_complete": false,
+      "detail_verified": true,
+      "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+      "m10q_bucket_target_status": "partial",
+      "m10q_bucket_targets": [],
+      "name": "Name-11",
+      "policy_document": null,
+      "policy_public": null,
+      "policy_status": "unknown",
+      "public_policy_review": false,
+      "region": "us-west-2"
+     }
+    },
+    "multi_region_access_points_count": 2,
+    "regional_discovery_status": "complete",
+    "regions": {
+     "eu-west-1": {
+      "access_grants": {
+       "scoutid-bcb0b5468d7d319d6c2fe9deb5a2ad2336856d76": {
+        "AccessGrantArn": "arn:aws:iam::111111111111:accessgrant/12",
+        "AccessGrantId": "AccessGrantId-12",
+        "AccessGrantsLocationId": "AccessGrantsLocationId-12",
+        "ApplicationArn": "arn:aws:iam::111111111111:application/12",
+        "broad_write_review": false,
+        "id": "scoutid-bcb0b5468d7d319d6c2fe9deb5a2ad2336856d76",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "grant_scope": null,
+         "location_linked": true,
+         "location_scope": null,
+         "ownership_confirmed": null,
+         "permission": null,
+         "reasons": [
+          "non_exact_or_unknown_bucket_reference"
+         ],
+         "status": "unknown",
+         "target_bucket": null,
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "arn:aws:iam::111111111111:accessgrant/12",
+        "region": "eu-west-1"
+       },
+       "scoutid-f5774286fb468f17f5b7e351c52f54a934001bfb": {
+        "AccessGrantArn": "arn:aws:iam::111111111111:accessgrant/11",
+        "AccessGrantId": "AccessGrantId-11",
+        "AccessGrantsLocationId": "AccessGrantsLocationId-11",
+        "ApplicationArn": "arn:aws:iam::111111111111:application/11",
+        "broad_write_review": false,
+        "id": "scoutid-f5774286fb468f17f5b7e351c52f54a934001bfb",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "grant_scope": null,
+         "location_linked": true,
+         "location_scope": null,
+         "ownership_confirmed": null,
+         "permission": null,
+         "reasons": [
+          "non_exact_or_unknown_bucket_reference"
+         ],
+         "status": "unknown",
+         "target_bucket": null,
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "arn:aws:iam::111111111111:accessgrant/11",
+        "region": "eu-west-1"
+       }
+      },
+      "access_grants_count": 2,
+      "access_grants_instance_detail": {
+       "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/1",
+       "AccessGrantsInstanceId": "AccessGrantsInstanceId-1",
+       "CreatedAt": "2020-06-16 03:04:05+00:00",
+       "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/1",
+       "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/1",
+       "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/1",
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       }
+      },
+      "access_grants_instance_detail_verified": true,
+      "access_grants_instances": {
+       "scoutid-039610c6093148b4969d1744fa346ae6c2918cab": {
+        "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/11",
+        "AccessGrantsInstanceId": "AccessGrantsInstanceId-11",
+        "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/11",
+        "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/11",
+        "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/11",
+        "id": "scoutid-039610c6093148b4969d1744fa346ae6c2918cab",
+        "name": "arn:aws:iam::111111111111:accessgrantsinstance/11",
+        "region": "eu-west-1"
+       },
+       "scoutid-32be09ecd62a0ed93704fd2c4ccdcc651c2e88a3": {
+        "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/12",
+        "AccessGrantsInstanceId": "AccessGrantsInstanceId-12",
+        "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/12",
+        "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/12",
+        "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/12",
+        "id": "scoutid-32be09ecd62a0ed93704fd2c4ccdcc651c2e88a3",
+        "name": "arn:aws:iam::111111111111:accessgrantsinstance/12",
+        "region": "eu-west-1"
+       }
+      },
+      "access_grants_instances_count": 2,
+      "access_grants_locations": {
+       "scoutid-2e20a3f67fc5cc6c23ef90e6f090c8101708bcf7": {
+        "AccessGrantsLocationArn": "arn:aws:iam::111111111111:accessgrantslocation/12",
+        "AccessGrantsLocationId": "AccessGrantsLocationId-12",
+        "IAMRoleArn": "arn:aws:iam::111111111111:iamrole/12",
+        "id": "scoutid-2e20a3f67fc5cc6c23ef90e6f090c8101708bcf7",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "ownership_confirmed": null,
+         "reasons": [
+          "non_exact_or_unknown_bucket_reference"
+         ],
+         "status": "unknown",
+         "target_bucket": null,
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "arn:aws:iam::111111111111:accessgrantslocation/12",
+        "region": "eu-west-1"
+       },
+       "scoutid-93c1d417927fc90f461cdd85e1c8d325ac720792": {
+        "AccessGrantsLocationArn": "arn:aws:iam::111111111111:accessgrantslocation/11",
+        "AccessGrantsLocationId": "AccessGrantsLocationId-11",
+        "IAMRoleArn": "arn:aws:iam::111111111111:iamrole/11",
+        "id": "scoutid-93c1d417927fc90f461cdd85e1c8d325ac720792",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "ownership_confirmed": null,
+         "reasons": [
+          "non_exact_or_unknown_bucket_reference"
+         ],
+         "status": "unknown",
+         "target_bucket": null,
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "arn:aws:iam::111111111111:accessgrantslocation/11",
+        "region": "eu-west-1"
+       }
+      },
+      "access_grants_locations_count": 2,
+      "access_grants_resource_policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "access_grants_resource_policy_status": "verified",
+      "access_points": {
+       "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/12",
+        "Alias": "Alias-1-710",
+        "Bucket": "Bucket-1-143",
+        "BucketAccountId": "BucketAccountId-12",
+        "CreationDate": "2020-02-01 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-12",
+        "DataSourceType": "DataSourceType-1-945",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-940"
+        },
+        "Name": "Name-12",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000012"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "ownership_confirmed": false,
+         "reasons": [
+          "target_owned_by_other_account"
+         ],
+         "status": "foreign_account",
+         "target_bucket": "Bucket-1-143",
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-12",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1"
+       },
+       "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/11",
+        "Alias": "Alias-1-469",
+        "Bucket": "Bucket-1-282",
+        "BucketAccountId": "BucketAccountId-11",
+        "CreationDate": "2020-04-15 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-11",
+        "DataSourceType": "DataSourceType-1-853",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-4"
+        },
+        "Name": "Name-11",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000011"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+        "m10q_bucket_target": {
+         "bucket_listing_status": "complete",
+         "ownership_confirmed": false,
+         "reasons": [
+          "target_owned_by_other_account"
+         ],
+         "status": "foreign_account",
+         "target_bucket": "Bucket-1-282",
+         "target_region": null
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-11",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1"
+       }
+      },
+      "access_points_count": 2,
+      "collection": {
+       "access_grants": "complete",
+       "access_grants_instances": "complete",
+       "access_grants_locations": "complete",
+       "access_points": "incomplete",
+       "directory_access_points": "incomplete",
+       "directory_buckets": "complete"
+      },
+      "coverage_status": "incomplete",
+      "directory_access_points": {
+       "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/12",
+        "Alias": "Alias-1-710",
+        "Bucket": "Bucket-1-143",
+        "BucketAccountId": "BucketAccountId-12",
+        "CreationDate": "2020-02-01 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-12",
+        "DataSourceType": "DataSourceType-1-945",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-940"
+        },
+        "Name": "Name-12",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000012"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+        "m10q_bucket_target": {
+         "directory_bucket_inventory_complete": true,
+         "status": "unknown",
+         "target_bucket": "Bucket-1-143",
+         "target_region": "eu-west-1"
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-12",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1",
+        "scope": {},
+        "scope_verified": true
+       },
+       "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/11",
+        "Alias": "Alias-1-469",
+        "Bucket": "Bucket-1-282",
+        "BucketAccountId": "BucketAccountId-11",
+        "CreationDate": "2020-04-15 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-11",
+        "DataSourceType": "DataSourceType-1-853",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-4"
+        },
+        "Name": "Name-11",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000011"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+        "m10q_bucket_target": {
+         "directory_bucket_inventory_complete": true,
+         "status": "unknown",
+         "target_bucket": "Bucket-1-282",
+         "target_region": "eu-west-1"
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-11",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1",
+        "scope": {},
+        "scope_verified": true
+       },
+       "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/21",
+        "Alias": "Alias-1-536",
+        "Bucket": "Bucket-1-569",
+        "BucketAccountId": "BucketAccountId-21",
+        "CreationDate": "2020-03-10 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-21",
+        "DataSourceType": "DataSourceType-1-543",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-698"
+        },
+        "Name": "Name-21",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000021"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+        "m10q_bucket_target": {
+         "directory_bucket_inventory_complete": true,
+         "status": "unknown",
+         "target_bucket": "Bucket-1-569",
+         "target_region": "eu-west-1"
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-21",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1",
+        "scope": {},
+        "scope_verified": true
+       },
+       "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+        "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/22",
+        "Alias": "Alias-1-179",
+        "Bucket": "Bucket-1-596",
+        "BucketAccountId": "BucketAccountId-22",
+        "CreationDate": "2020-08-11 03:04:05+00:00",
+        "DataSourceId": "DataSourceId-22",
+        "DataSourceType": "DataSourceType-1-971",
+        "Endpoints": {
+         "Endpoints-key-1": "Endpoints-1-202"
+        },
+        "Name": "Name-22",
+        "NetworkOrigin": "VPC",
+        "PublicAccessBlockConfiguration": {},
+        "ResponseMetadata": {
+         "HTTPStatusCode": 200
+        },
+        "VpcConfiguration": {
+         "VpcId": "vpc-00000022"
+        },
+        "detail_complete": false,
+        "detail_verified": true,
+        "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+        "m10q_bucket_target": {
+         "directory_bucket_inventory_complete": true,
+         "status": "unknown",
+         "target_bucket": "Bucket-1-596",
+         "target_region": "eu-west-1"
+        },
+        "m10q_bucket_target_not_reported": false,
+        "name": "Name-22",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_public": null,
+        "policy_status": "verified",
+        "public_policy_review": false,
+        "region": "eu-west-1",
+        "scope": {},
+        "scope_verified": true
+       }
+      },
+      "directory_access_points_count": 4,
+      "directory_buckets": {
+       "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+        "BucketArn": "arn:aws:iam::111111111111:bucket/12",
+        "Name": "Name-12",
+        "detail_complete": true,
+        "encryption_configuration": {
+         "Rules": [
+          {
+           "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "aws:kms"
+           }
+          }
+         ]
+        },
+        "encryption_verified": true,
+        "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+        "m10q_access_points": [],
+        "m10q_backup_coverage_status": "not_evaluated",
+        "m10q_backup_support_verified": false,
+        "name": "Name-12",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_status": "verified",
+        "region": "eu-west-1",
+        "security_status": "not_evaluated"
+       },
+       "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+        "BucketArn": "arn:aws:iam::111111111111:bucket/11",
+        "Name": "Name-11",
+        "detail_complete": true,
+        "encryption_configuration": {
+         "Rules": [
+          {
+           "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "aws:kms"
+           }
+          }
+         ]
+        },
+        "encryption_verified": true,
+        "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+        "m10q_access_points": [],
+        "m10q_backup_coverage_status": "not_evaluated",
+        "m10q_backup_support_verified": false,
+        "name": "Name-11",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_status": "verified",
+        "region": "eu-west-1",
+        "security_status": "not_evaluated"
+       },
+       "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+        "BucketArn": "arn:aws:iam::111111111111:bucket/21",
+        "Name": "Name-21",
+        "detail_complete": true,
+        "encryption_configuration": {
+         "Rules": [
+          {
+           "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "aws:kms"
+           }
+          }
+         ]
+        },
+        "encryption_verified": true,
+        "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+        "m10q_access_points": [],
+        "m10q_backup_coverage_status": "not_evaluated",
+        "m10q_backup_support_verified": false,
+        "name": "Name-21",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_status": "verified",
+        "region": "eu-west-1",
+        "security_status": "not_evaluated"
+       },
+       "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+        "BucketArn": "arn:aws:iam::111111111111:bucket/22",
+        "Name": "Name-22",
+        "detail_complete": true,
+        "encryption_configuration": {
+         "Rules": [
+          {
+           "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "aws:kms"
+           }
+          }
+         ]
+        },
+        "encryption_verified": true,
+        "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+        "m10q_access_points": [],
+        "m10q_backup_coverage_status": "not_evaluated",
+        "m10q_backup_support_verified": false,
+        "name": "Name-22",
+        "policy_document": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17"
+        },
+        "policy_status": "verified",
+        "region": "eu-west-1",
+        "security_status": "not_evaluated"
+       }
+      },
+      "directory_buckets_count": 4,
+      "id": "eu-west-1",
+      "name": "eu-west-1",
+      "region": "eu-west-1"
+     }
+    },
+    "regions_count": 1
+   },
+   "bucket_inventory_status": "complete",
+   "buckets": {
+    "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+     "BucketArn": "arn:aws:iam::111111111111:bucket/12",
+     "CreationDate": "None",
+     "acl_collection_status": "failed",
+     "arn": "arn:aws:s3:::Name-12/*",
+     "bucket_public_access_block_configuration": {},
+     "default_encryption_algorithm": "aws:kms",
+     "default_encryption_enabled": true,
+     "default_encryption_key": null,
+     "effective_bpa_review": "unknown",
+     "encryption_evidence": "api",
+     "grantees": {},
+     "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+     "logging": "TargetBucket-1-933/TargetPrefix-1-581",
+     "m10q_backup": {
+      "canonical_bucket_arn": "arn:aws:s3:::Name-12",
+      "completed_job_ids": [],
+      "conditional_plan_ids": [],
+      "cross_region_evidence_regions": [],
+      "job_history_status": "unknown",
+      "last_completed_job_at": null,
+      "ongoing_schedule_verified": false,
+      "operational_rpo": null,
+      "plan_selection_status": "unknown",
+      "reasons": [
+       "backup_region_not_collected"
+      ],
+      "recovery_point_arns": [],
+      "recovery_point_freshness_verified": false,
+      "region": "eu-west-1",
+      "restore_test_jobs_observed": [],
+      "restore_test_success_verified": false,
+      "selected_plan_ids": [],
+      "source": "backup.ListProtectedResources",
+      "state": "unknown"
+     },
+     "m10q_backup_evidence_gap": false,
+     "m10q_s3_entrypoint_count": 0,
+     "m10q_s3_entrypoint_inventory_status": "unknown",
+     "m10q_s3_entrypoints": [],
+     "m10q_s3_public_access_point_count": 0,
+     "name": "Name-12",
+     "object_lock_default_days": null,
+     "object_lock_default_mode": null,
+     "object_lock_default_retention_status": "not_applicable",
+     "object_lock_requirement": "not_applicable",
+     "object_lock_status": "not_applicable",
+     "object_ownership": "ObjectWriter",
+     "object_read_logging_status": "unknown",
+     "object_read_logging_trails": [],
+     "object_write_logging_status": "unknown",
+     "object_write_logging_trails": [],
+     "policy": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
+     "policy_collection_status": "success",
+     "policy_is_public": null,
+     "public_access_block_configuration": {
+      "BlockPublicAcls": null,
+      "BlockPublicPolicy": null,
+      "IgnorePublicAcls": null,
+      "RestrictPublicBuckets": null
+     },
+     "public_exposure_reasons": [
+      "ExposureEvidenceIncomplete"
+     ],
+     "public_exposure_status": "unknown",
+     "region": "eu-west-1",
+     "secure_transport_enabled": false,
+     "tag_collection_status": "complete",
+     "tags": {
+      "Key-11-78": "Value-11-463",
+      "Key-12-78": "Value-12-463"
+     },
+     "version_mfa_delete_enabled": false,
+     "versioning_status_enabled": true,
+     "web_hosting_enabled": true
+    },
+    "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+     "BucketArn": "arn:aws:iam::111111111111:bucket/11",
+     "CreationDate": "None",
+     "acl_collection_status": "failed",
+     "arn": "arn:aws:s3:::Name-11/*",
+     "bucket_public_access_block_configuration": {},
+     "default_encryption_algorithm": "aws:kms",
+     "default_encryption_enabled": true,
+     "default_encryption_key": null,
+     "effective_bpa_review": "unknown",
+     "encryption_evidence": "api",
+     "grantees": {},
+     "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+     "logging": "TargetBucket-1-500/TargetPrefix-1-988",
+     "m10q_backup": {
+      "canonical_bucket_arn": "arn:aws:s3:::Name-11",
+      "completed_job_ids": [],
+      "conditional_plan_ids": [],
+      "cross_region_evidence_regions": [],
+      "job_history_status": "unknown",
+      "last_completed_job_at": null,
+      "ongoing_schedule_verified": false,
+      "operational_rpo": null,
+      "plan_selection_status": "unknown",
+      "reasons": [
+       "backup_region_not_collected"
+      ],
+      "recovery_point_arns": [],
+      "recovery_point_freshness_verified": false,
+      "region": "eu-west-1",
+      "restore_test_jobs_observed": [],
+      "restore_test_success_verified": false,
+      "selected_plan_ids": [],
+      "source": "backup.ListProtectedResources",
+      "state": "unknown"
+     },
+     "m10q_backup_evidence_gap": false,
+     "m10q_s3_entrypoint_count": 0,
+     "m10q_s3_entrypoint_inventory_status": "unknown",
+     "m10q_s3_entrypoints": [],
+     "m10q_s3_public_access_point_count": 0,
+     "name": "Name-11",
+     "object_lock_default_days": null,
+     "object_lock_default_mode": null,
+     "object_lock_default_retention_status": "not_applicable",
+     "object_lock_requirement": "not_applicable",
+     "object_lock_status": "not_applicable",
+     "object_ownership": "BucketOwnerPreferred",
+     "object_read_logging_status": "unknown",
+     "object_read_logging_trails": [],
+     "object_write_logging_status": "unknown",
+     "object_write_logging_trails": [],
+     "policy": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
+     "policy_collection_status": "success",
+     "policy_is_public": null,
+     "public_access_block_configuration": {
+      "BlockPublicAcls": null,
+      "BlockPublicPolicy": null,
+      "IgnorePublicAcls": null,
+      "RestrictPublicBuckets": null
+     },
+     "public_exposure_reasons": [
+      "ExposureEvidenceIncomplete"
+     ],
+     "public_exposure_status": "unknown",
+     "region": "eu-west-1",
+     "secure_transport_enabled": false,
+     "tag_collection_status": "complete",
+     "tags": {
+      "Key-11-232": "Value-11-932",
+      "Key-12-232": "Value-12-932"
+     },
+     "version_mfa_delete_enabled": false,
+     "versioning_status_enabled": false,
+     "web_hosting_enabled": true
+    },
+    "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+     "BucketArn": "arn:aws:iam::111111111111:bucket/21",
+     "CreationDate": "None",
+     "acl_collection_status": "failed",
+     "arn": "arn:aws:s3:::Name-21/*",
+     "bucket_public_access_block_configuration": {},
+     "default_encryption_algorithm": "aws:kms",
+     "default_encryption_enabled": true,
+     "default_encryption_key": null,
+     "effective_bpa_review": "unknown",
+     "encryption_evidence": "api",
+     "grantees": {},
+     "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+     "logging": "TargetBucket-1-342/TargetPrefix-1-190",
+     "m10q_backup": {
+      "canonical_bucket_arn": "arn:aws:s3:::Name-21",
+      "completed_job_ids": [],
+      "conditional_plan_ids": [],
+      "cross_region_evidence_regions": [],
+      "job_history_status": "unknown",
+      "last_completed_job_at": null,
+      "ongoing_schedule_verified": false,
+      "operational_rpo": null,
+      "plan_selection_status": "unknown",
+      "reasons": [
+       "backup_region_not_collected"
+      ],
+      "recovery_point_arns": [],
+      "recovery_point_freshness_verified": false,
+      "region": "eu-west-1",
+      "restore_test_jobs_observed": [],
+      "restore_test_success_verified": false,
+      "selected_plan_ids": [],
+      "source": "backup.ListProtectedResources",
+      "state": "unknown"
+     },
+     "m10q_backup_evidence_gap": false,
+     "m10q_s3_entrypoint_count": 0,
+     "m10q_s3_entrypoint_inventory_status": "unknown",
+     "m10q_s3_entrypoints": [],
+     "m10q_s3_public_access_point_count": 0,
+     "name": "Name-21",
+     "object_lock_default_days": null,
+     "object_lock_default_mode": null,
+     "object_lock_default_retention_status": "not_applicable",
+     "object_lock_requirement": "not_applicable",
+     "object_lock_status": "not_applicable",
+     "object_ownership": "BucketOwnerEnforced",
+     "object_read_logging_status": "unknown",
+     "object_read_logging_trails": [],
+     "object_write_logging_status": "unknown",
+     "object_write_logging_trails": [],
+     "policy": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
+     "policy_collection_status": "success",
+     "policy_is_public": null,
+     "public_access_block_configuration": {
+      "BlockPublicAcls": null,
+      "BlockPublicPolicy": null,
+      "IgnorePublicAcls": null,
+      "RestrictPublicBuckets": null
+     },
+     "public_exposure_reasons": [
+      "ExposureEvidenceIncomplete"
+     ],
+     "public_exposure_status": "unknown",
+     "region": "eu-west-1",
+     "secure_transport_enabled": false,
+     "tag_collection_status": "complete",
+     "tags": {
+      "Key-11-149": "Value-11-273",
+      "Key-12-149": "Value-12-273"
+     },
+     "version_mfa_delete_enabled": true,
+     "versioning_status_enabled": true,
+     "web_hosting_enabled": true
+    },
+    "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+     "BucketArn": "arn:aws:iam::111111111111:bucket/22",
+     "CreationDate": "None",
+     "acl_collection_status": "failed",
+     "arn": "arn:aws:s3:::Name-22/*",
+     "bucket_public_access_block_configuration": {},
+     "default_encryption_algorithm": "aws:kms",
+     "default_encryption_enabled": true,
+     "default_encryption_key": null,
+     "effective_bpa_review": "unknown",
+     "encryption_evidence": "api",
+     "grantees": {},
+     "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+     "logging": "TargetBucket-1-951/TargetPrefix-1-7",
+     "m10q_backup": {
+      "canonical_bucket_arn": "arn:aws:s3:::Name-22",
+      "completed_job_ids": [],
+      "conditional_plan_ids": [],
+      "cross_region_evidence_regions": [],
+      "job_history_status": "unknown",
+      "last_completed_job_at": null,
+      "ongoing_schedule_verified": false,
+      "operational_rpo": null,
+      "plan_selection_status": "unknown",
+      "reasons": [
+       "backup_region_not_collected"
+      ],
+      "recovery_point_arns": [],
+      "recovery_point_freshness_verified": false,
+      "region": "eu-west-1",
+      "restore_test_jobs_observed": [],
+      "restore_test_success_verified": false,
+      "selected_plan_ids": [],
+      "source": "backup.ListProtectedResources",
+      "state": "unknown"
+     },
+     "m10q_backup_evidence_gap": false,
+     "m10q_s3_entrypoint_count": 0,
+     "m10q_s3_entrypoint_inventory_status": "unknown",
+     "m10q_s3_entrypoints": [],
+     "m10q_s3_public_access_point_count": 0,
+     "name": "Name-22",
+     "object_lock_default_days": null,
+     "object_lock_default_mode": null,
+     "object_lock_default_retention_status": "not_applicable",
+     "object_lock_requirement": "not_applicable",
+     "object_lock_status": "not_applicable",
+     "object_ownership": "ObjectWriter",
+     "object_read_logging_status": "unknown",
+     "object_read_logging_trails": [],
+     "object_write_logging_status": "unknown",
+     "object_write_logging_trails": [],
+     "policy": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
+     "policy_collection_status": "success",
+     "policy_is_public": null,
+     "public_access_block_configuration": {
+      "BlockPublicAcls": null,
+      "BlockPublicPolicy": null,
+      "IgnorePublicAcls": null,
+      "RestrictPublicBuckets": null
+     },
+     "public_exposure_reasons": [
+      "ExposureEvidenceIncomplete"
+     ],
+     "public_exposure_status": "unknown",
+     "region": "eu-west-1",
+     "secure_transport_enabled": false,
+     "tag_collection_status": "complete",
+     "tags": {
+      "Key-11-131": "Value-11-498",
+      "Key-12-131": "Value-12-498"
+     },
+     "version_mfa_delete_enabled": true,
+     "versioning_status_enabled": false,
+     "web_hosting_enabled": true
+    }
+   },
+   "buckets_count": 4,
+   "m10q_reconciliation": {
+    "api_calls": 0,
+    "backup_schedule_verified": false,
+    "deep": {
+     "inspector_waf": {
+      "inspector_account_conflicts": 0,
+      "stopped_ec2_not_flagged": 0,
+      "waf_association_target_conflicts": 0
+     },
+     "no_additional_api_calls": true,
+     "p1_ec2_rds_backup": {
+      "not_applicable": 0,
+      "not_reported": 0,
+      "observed_resources": 0,
+      "protected_record_observed": 0,
+      "unknown": 0
+     },
+     "s3_advanced": {
+      "advanced_inventory_status": "incomplete",
+      "bucket_listing_status": "complete",
+      "counts": {
+       "access_grants": 2,
+       "access_grants_locations": 2,
+       "access_points": 2,
+       "directory_access_points": 4,
+       "directory_buckets": 4,
+       "multi_region_access_points": 2
+      },
+      "same_account_reference_gaps": [],
+      "status": "partial"
+     },
+     "s3_backup_plans": {
+      "count": 4
+     },
+     "version": 2
+    },
+    "image_level_scans_verified": false,
+    "mode": "report_postprocessing_only",
+    "negative_findings_are_evidence_gaps_not_proof_of_unprotected_resource": true,
+    "resource_counts": {
+     "ec2_inspector": 0,
+     "ecr_scanning": 0,
+     "s3_backup": 4,
+     "waf_targets": 0
+    },
+    "selected_sources": [
+     "s3"
+    ],
+    "version": 2,
+    "waf_request_traffic_verified": false
+   },
+   "public_access_block_configuration": {}
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "5c313ba2f5fdcf5e"
+  },
+  "s3:GetBucketAcl": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "BucketACL",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "ExposureEvidenceUnknown",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "62c4a1a268345527"
+  },
+  "s3:GetBucketEncryption": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetBucketEncryption-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "BucketEncryption",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "e662cd72bd9f9dc2"
+  },
+  "s3:GetBucketLocation": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "1fcb7040dedd1c1f"
+  },
+  "s3:GetBucketLogging": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "3a524ecd57d8caa8"
+  },
+  "s3:GetBucketOwnershipControls": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "BucketOwnership",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "d3cb26b99931b6e3"
+  },
+  "s3:GetBucketPolicy": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetBucketPolicy-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "BucketPolicy",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "SecureTransportEvidence",
+     null
+    ]
+   ],
+   "resources": "d3741cb8ccf39a8e"
+  },
+  "s3:GetBucketPolicyStatus": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "BucketPolicyStatus",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "ExposureEvidenceUnknown",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "3419cf3dd0a75c16"
+  },
+  "s3:GetBucketTagging": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "BucketTagsUnavailable",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "ff3415bf4330b906"
+  },
+  "s3:GetBucketVersioning": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "f2a9557de5ac46e4"
+  },
+  "s3:GetBucketWebsite": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "3ce6c7c643b2d7a8"
+  },
+  "s3:GetPublicAccessBlock": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "BucketPublicAccessBlock",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "9b05f9a96c653c1a"
+  },
+  "s3:ListBuckets": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "failed",
+     "ListBuckets",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "34b5e6afade0c2a1"
+  },
+  "s3:ListDirectoryBuckets": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListDirectoryBuckets-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "652736e722ff4bbb"
+  },
+  "s3control:GetAccessGrantsInstance": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessGrantsInstance-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "1cb1bbfdc541ea2d"
+  },
+  "s3control:GetAccessGrantsInstanceResourcePolicy": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessGrantsInstanceResourcePolicy-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "c911a0b2b737aafc"
+  },
+  "s3control:GetAccessPoint": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessPoint-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "ffb4cc1d8eaf9f36"
+  },
+  "s3control:GetAccessPointPolicy": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessPointPolicy-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "1a37ac4024d44468"
+  },
+  "s3control:GetAccessPointPolicyStatus": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessPointPolicyStatus-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "909eb0e764365339"
+  },
+  "s3control:GetAccessPointScope": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetAccessPointScope-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "8901f27d6fbdd1a8"
+  },
+  "s3control:GetMultiRegionAccessPoint": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetMultiRegionAccessPoint-AccessDenied-us-west-2",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "bca1a347ae9658da"
+  },
+  "s3control:GetMultiRegionAccessPointPolicy": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetMultiRegionAccessPointPolicy-AccessDenied-us-west-2",
+     null
+    ]
+   ],
+   "resources": "f78400882932a330"
+  },
+  "s3control:GetMultiRegionAccessPointPolicyStatus": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "GetMultiRegionAccessPointPolicyStatus-AccessDenied-us-west-2",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "e0db4cc1d4338a4c"
+  },
+  "s3control:GetPublicAccessBlock": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "AccountPublicAccessBlock",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "1446db123dd922c0"
+  },
+  "s3control:ListAccessGrants": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListAccessGrants-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "de09ecf221547a0c"
+  },
+  "s3control:ListAccessGrantsInstances": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListAccessGrantsInstances-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "4a98d961239d9854"
+  },
+  "s3control:ListAccessGrantsLocations": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListAccessGrantsLocations-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "be5287b52445570c"
+  },
+  "s3control:ListAccessPoints": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListAccessPoints-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "1a7d761668a54916"
+  },
+  "s3control:ListAccessPointsForDirectoryBuckets": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListAccessPointsForDirectoryBuckets-AccessDenied-eu-west-1",
+     null
+    ],
+    [
+     "s3",
+     "partial",
+     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     null
+    ]
+   ],
+   "resources": "f0494ae61724cabf"
+  },
+  "s3control:ListMultiRegionAccessPoints": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "s3",
+     "denied",
+     "ListMultiRegionAccessPoints-AccessDenied-us-west-2",
+     null
+    ]
+   ],
+   "resources": "b4d5073e7267651a"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "s3:GetBucketAcl": 4,
+  "s3:GetBucketEncryption": 8,
+  "s3:GetBucketLocation": 4,
+  "s3:GetBucketLogging": 4,
+  "s3:GetBucketOwnershipControls": 4,
+  "s3:GetBucketPolicy": 8,
+  "s3:GetBucketPolicyStatus": 4,
+  "s3:GetBucketTagging": 4,
+  "s3:GetBucketVersioning": 4,
+  "s3:GetBucketWebsite": 4,
+  "s3:GetPublicAccessBlock": 4,
+  "s3:ListBuckets": 4,
+  "s3:ListDirectoryBuckets": 2,
+  "s3control:GetAccessGrantsInstance": 1,
+  "s3control:GetAccessGrantsInstanceResourcePolicy": 1,
+  "s3control:GetAccessPoint": 6,
+  "s3control:GetAccessPointPolicy": 6,
+  "s3control:GetAccessPointPolicyStatus": 6,
+  "s3control:GetAccessPointScope": 4,
+  "s3control:GetMultiRegionAccessPoint": 2,
+  "s3control:GetMultiRegionAccessPointPolicy": 2,
+  "s3control:GetMultiRegionAccessPointPolicyStatus": 2,
+  "s3control:GetPublicAccessBlock": 1,
+  "s3control:ListAccessGrants": 1,
+  "s3control:ListAccessGrantsInstances": 1,
+  "s3control:ListAccessGrantsLocations": 1,
+  "s3control:ListAccessPoints": 1,
+  "s3control:ListAccessPointsForDirectoryBuckets": 2,
+  "s3control:ListMultiRegionAccessPoints": 1,
+  "sts:GetCallerIdentity": 7
+ },
+ "resources": {
+  "advanced": {
+   "access_grants_count": 2,
+   "access_grants_instances_count": 2,
+   "access_grants_locations_count": 2,
+   "access_points_count": 2,
+   "coverage_status": "incomplete",
+   "directory_access_points_count": 4,
+   "directory_buckets_count": 4,
+   "mrap_collection_status": "incomplete",
+   "multi_region_access_points": {
+    "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+     "Alias": "Alias-1-710",
+     "CreatedAt": "2020-04-16 03:04:05+00:00",
+     "Name": "Name-12",
+     "PublicAccessBlock": {
+      "BlockPublicAcls": true,
+      "BlockPublicPolicy": true,
+      "IgnorePublicAcls": false,
+      "RestrictPublicBuckets": false
+     },
+     "Regions": [
+      {
+       "Bucket": "Bucket-11-143",
+       "BucketAccountId": "BucketAccountId-11",
+       "Region": "Region-11-847"
+      }
+     ],
+     "Status": "DELETING",
+     "detail_complete": false,
+     "detail_verified": true,
+     "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+     "m10q_bucket_target_status": "partial",
+     "m10q_bucket_targets": [
+      {
+       "bucket": "Bucket-11-143",
+       "region": "Region-11-847",
+       "status": "unknown"
+      }
+     ],
+     "name": "Name-12",
+     "policy_document": null,
+     "policy_public": false,
+     "policy_status": "unknown",
+     "public_policy_review": false,
+     "region": "us-west-2"
+    },
+    "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+     "Alias": "Alias-1-469",
+     "CreatedAt": "2020-10-19 03:04:05+00:00",
+     "Name": "Name-11",
+     "PublicAccessBlock": {
+      "BlockPublicAcls": false,
+      "BlockPublicPolicy": false,
+      "IgnorePublicAcls": false,
+      "RestrictPublicBuckets": true
+     },
+     "Regions": [
+      {
+       "Bucket": "Bucket-11-282",
+       "BucketAccountId": "BucketAccountId-11",
+       "Region": "Region-11-930"
+      }
+     ],
+     "Status": "PARTIALLY_DELETED",
+     "detail_complete": false,
+     "detail_verified": true,
+     "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+     "m10q_bucket_target_status": "partial",
+     "m10q_bucket_targets": [
+      {
+       "bucket": "Bucket-11-282",
+       "region": "Region-11-930",
+       "status": "unknown"
+      }
+     ],
+     "name": "Name-11",
+     "policy_document": null,
+     "policy_public": false,
+     "policy_status": "unknown",
+     "public_policy_review": false,
+     "region": "us-west-2"
+    }
+   },
+   "multi_region_access_points_count": 2,
+   "regional_discovery_status": "complete",
+   "regions": {
+    "eu-west-1": {
+     "access_grants": {
+      "scoutid-bcb0b5468d7d319d6c2fe9deb5a2ad2336856d76": {
+       "AccessGrantArn": "arn:aws:iam::111111111111:accessgrant/12",
+       "AccessGrantId": "AccessGrantId-12",
+       "AccessGrantsLocationConfiguration": {
+        "S3SubPrefix": "S3SubPrefix-12-952"
+       },
+       "AccessGrantsLocationId": "AccessGrantsLocationId-12",
+       "ApplicationArn": "arn:aws:iam::111111111111:application/12",
+       "CreatedAt": "2020-07-17 03:04:05+00:00",
+       "GrantScope": "GrantScope-12-151",
+       "Grantee": {
+        "GranteeIdentifier": "GranteeIdentifier-12",
+        "GranteeType": "DIRECTORY_USER"
+       },
+       "Permission": "WRITE",
+       "broad_write_review": false,
+       "id": "scoutid-bcb0b5468d7d319d6c2fe9deb5a2ad2336856d76",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "grant_scope": "GrantScope-12-151",
+        "location_linked": true,
+        "location_scope": "LocationScope-12-870",
+        "ownership_confirmed": null,
+        "permission": "WRITE",
+        "reasons": [
+         "non_exact_or_unknown_bucket_reference"
+        ],
+        "status": "unknown",
+        "target_bucket": null,
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "arn:aws:iam::111111111111:accessgrant/12",
+       "region": "eu-west-1"
+      },
+      "scoutid-f5774286fb468f17f5b7e351c52f54a934001bfb": {
+       "AccessGrantArn": "arn:aws:iam::111111111111:accessgrant/11",
+       "AccessGrantId": "AccessGrantId-11",
+       "AccessGrantsLocationConfiguration": {
+        "S3SubPrefix": "S3SubPrefix-11-952"
+       },
+       "AccessGrantsLocationId": "AccessGrantsLocationId-11",
+       "ApplicationArn": "arn:aws:iam::111111111111:application/11",
+       "CreatedAt": "2020-08-28 03:04:05+00:00",
+       "GrantScope": "GrantScope-11-151",
+       "Grantee": {
+        "GranteeIdentifier": "GranteeIdentifier-11",
+        "GranteeType": "DIRECTORY_USER"
+       },
+       "Permission": "WRITE",
+       "broad_write_review": false,
+       "id": "scoutid-f5774286fb468f17f5b7e351c52f54a934001bfb",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "grant_scope": "GrantScope-11-151",
+        "location_linked": true,
+        "location_scope": "LocationScope-11-870",
+        "ownership_confirmed": null,
+        "permission": "WRITE",
+        "reasons": [
+         "non_exact_or_unknown_bucket_reference"
+        ],
+        "status": "unknown",
+        "target_bucket": null,
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "arn:aws:iam::111111111111:accessgrant/11",
+       "region": "eu-west-1"
+      }
+     },
+     "access_grants_count": 2,
+     "access_grants_instance_detail": {
+      "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/1",
+      "AccessGrantsInstanceId": "AccessGrantsInstanceId-1",
+      "CreatedAt": "2020-06-16 03:04:05+00:00",
+      "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/1",
+      "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/1",
+      "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/1",
+      "ResponseMetadata": {
+       "HTTPStatusCode": 200
+      }
+     },
+     "access_grants_instance_detail_verified": true,
+     "access_grants_instances": {
+      "scoutid-039610c6093148b4969d1744fa346ae6c2918cab": {
+       "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/11",
+       "AccessGrantsInstanceId": "AccessGrantsInstanceId-11",
+       "CreatedAt": "2020-08-28 03:04:05+00:00",
+       "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/11",
+       "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/11",
+       "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/11",
+       "id": "scoutid-039610c6093148b4969d1744fa346ae6c2918cab",
+       "name": "arn:aws:iam::111111111111:accessgrantsinstance/11",
+       "region": "eu-west-1"
+      },
+      "scoutid-32be09ecd62a0ed93704fd2c4ccdcc651c2e88a3": {
+       "AccessGrantsInstanceArn": "arn:aws:iam::111111111111:accessgrantsinstance/12",
+       "AccessGrantsInstanceId": "AccessGrantsInstanceId-12",
+       "CreatedAt": "2020-07-17 03:04:05+00:00",
+       "IdentityCenterApplicationArn": "arn:aws:iam::111111111111:identitycenterapplication/12",
+       "IdentityCenterArn": "arn:aws:iam::111111111111:identitycenter/12",
+       "IdentityCenterInstanceArn": "arn:aws:iam::111111111111:identitycenterinstance/12",
+       "id": "scoutid-32be09ecd62a0ed93704fd2c4ccdcc651c2e88a3",
+       "name": "arn:aws:iam::111111111111:accessgrantsinstance/12",
+       "region": "eu-west-1"
+      }
+     },
+     "access_grants_instances_count": 2,
+     "access_grants_locations": {
+      "scoutid-2e20a3f67fc5cc6c23ef90e6f090c8101708bcf7": {
+       "AccessGrantsLocationArn": "arn:aws:iam::111111111111:accessgrantslocation/12",
+       "AccessGrantsLocationId": "AccessGrantsLocationId-12",
+       "CreatedAt": "2020-07-17 03:04:05+00:00",
+       "IAMRoleArn": "arn:aws:iam::111111111111:iamrole/12",
+       "LocationScope": "LocationScope-12-870",
+       "id": "scoutid-2e20a3f67fc5cc6c23ef90e6f090c8101708bcf7",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "ownership_confirmed": null,
+        "reasons": [
+         "non_exact_or_unknown_bucket_reference"
+        ],
+        "status": "unknown",
+        "target_bucket": null,
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "arn:aws:iam::111111111111:accessgrantslocation/12",
+       "region": "eu-west-1"
+      },
+      "scoutid-93c1d417927fc90f461cdd85e1c8d325ac720792": {
+       "AccessGrantsLocationArn": "arn:aws:iam::111111111111:accessgrantslocation/11",
+       "AccessGrantsLocationId": "AccessGrantsLocationId-11",
+       "CreatedAt": "2020-08-28 03:04:05+00:00",
+       "IAMRoleArn": "arn:aws:iam::111111111111:iamrole/11",
+       "LocationScope": "LocationScope-11-870",
+       "id": "scoutid-93c1d417927fc90f461cdd85e1c8d325ac720792",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "ownership_confirmed": null,
+        "reasons": [
+         "non_exact_or_unknown_bucket_reference"
+        ],
+        "status": "unknown",
+        "target_bucket": null,
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "arn:aws:iam::111111111111:accessgrantslocation/11",
+       "region": "eu-west-1"
+      }
+     },
+     "access_grants_locations_count": 2,
+     "access_grants_resource_policy": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
+     "access_grants_resource_policy_status": "verified",
+     "access_points": {
+      "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/12",
+       "Alias": "Alias-1-710",
+       "Bucket": "Bucket-1-143",
+       "BucketAccountId": "BucketAccountId-12",
+       "CreationDate": "2020-02-01 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-12",
+       "DataSourceType": "DataSourceType-1-945",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-940"
+       },
+       "Name": "Name-12",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "BlockPublicPolicy": true,
+        "IgnorePublicAcls": false,
+        "RestrictPublicBuckets": false
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000012"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "ownership_confirmed": false,
+        "reasons": [
+         "target_owned_by_other_account"
+        ],
+        "status": "foreign_account",
+        "target_bucket": "Bucket-1-143",
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-12",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1"
+      },
+      "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/11",
+       "Alias": "Alias-1-469",
+       "Bucket": "Bucket-1-282",
+       "BucketAccountId": "BucketAccountId-11",
+       "CreationDate": "2020-04-15 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-11",
+       "DataSourceType": "DataSourceType-1-853",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-4"
+       },
+       "Name": "Name-11",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "BlockPublicPolicy": false,
+        "IgnorePublicAcls": false,
+        "RestrictPublicBuckets": true
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000011"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+       "m10q_bucket_target": {
+        "bucket_listing_status": "complete",
+        "ownership_confirmed": false,
+        "reasons": [
+         "target_owned_by_other_account"
+        ],
+        "status": "foreign_account",
+        "target_bucket": "Bucket-1-282",
+        "target_region": null
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-11",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1"
+      }
+     },
+     "access_points_count": 2,
+     "collection": {
+      "access_grants": "complete",
+      "access_grants_instances": "complete",
+      "access_grants_locations": "complete",
+      "access_points": "complete",
+      "directory_access_points": "complete",
+      "directory_buckets": "complete"
+     },
+     "coverage_status": "complete",
+     "directory_access_points": {
+      "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/12",
+       "Alias": "Alias-1-710",
+       "Bucket": "Bucket-1-143",
+       "BucketAccountId": "BucketAccountId-12",
+       "CreationDate": "2020-02-01 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-12",
+       "DataSourceType": "DataSourceType-1-945",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-940"
+       },
+       "Name": "Name-12",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "BlockPublicPolicy": true,
+        "IgnorePublicAcls": false,
+        "RestrictPublicBuckets": false
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000012"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+       "m10q_bucket_target": {
+        "directory_bucket_inventory_complete": true,
+        "status": "unknown",
+        "target_bucket": "Bucket-1-143",
+        "target_region": "eu-west-1"
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-12",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1",
+       "scope": {
+        "Permissions": [
+         "DeleteObject"
+        ],
+        "Prefixes": [
+         "Prefixes-11-611"
+        ]
+       },
+       "scope_verified": true
+      },
+      "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/11",
+       "Alias": "Alias-1-469",
+       "Bucket": "Bucket-1-282",
+       "BucketAccountId": "BucketAccountId-11",
+       "CreationDate": "2020-04-15 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-11",
+       "DataSourceType": "DataSourceType-1-853",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-4"
+       },
+       "Name": "Name-11",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "BlockPublicPolicy": false,
+        "IgnorePublicAcls": false,
+        "RestrictPublicBuckets": true
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000011"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+       "m10q_bucket_target": {
+        "directory_bucket_inventory_complete": true,
+        "status": "unknown",
+        "target_bucket": "Bucket-1-282",
+        "target_region": "eu-west-1"
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-11",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1",
+       "scope": {
+        "Permissions": [
+         "ListBucketMultipartUploads"
+        ],
+        "Prefixes": [
+         "Prefixes-11-314"
+        ]
+       },
+       "scope_verified": true
+      },
+      "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/21",
+       "Alias": "Alias-1-536",
+       "Bucket": "Bucket-1-569",
+       "BucketAccountId": "BucketAccountId-21",
+       "CreationDate": "2020-03-10 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-21",
+       "DataSourceType": "DataSourceType-1-543",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-698"
+       },
+       "Name": "Name-21",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": false,
+        "BlockPublicPolicy": false,
+        "IgnorePublicAcls": true,
+        "RestrictPublicBuckets": true
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000021"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+       "m10q_bucket_target": {
+        "directory_bucket_inventory_complete": true,
+        "status": "unknown",
+        "target_bucket": "Bucket-1-569",
+        "target_region": "eu-west-1"
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-21",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1",
+       "scope": {
+        "Permissions": [
+         "GetObject"
+        ],
+        "Prefixes": [
+         "Prefixes-11-82"
+        ]
+       },
+       "scope_verified": true
+      },
+      "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+       "AccessPointArn": "arn:aws:iam::111111111111:accesspoint/22",
+       "Alias": "Alias-1-179",
+       "Bucket": "Bucket-1-596",
+       "BucketAccountId": "BucketAccountId-22",
+       "CreationDate": "2020-08-11 03:04:05+00:00",
+       "DataSourceId": "DataSourceId-22",
+       "DataSourceType": "DataSourceType-1-971",
+       "Endpoints": {
+        "Endpoints-key-1": "Endpoints-1-202"
+       },
+       "Name": "Name-22",
+       "NetworkOrigin": "VPC",
+       "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "BlockPublicPolicy": true,
+        "IgnorePublicAcls": true,
+        "RestrictPublicBuckets": false
+       },
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "VpcConfiguration": {
+        "VpcId": "vpc-00000022"
+       },
+       "detail_complete": true,
+       "detail_verified": true,
+       "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+       "m10q_bucket_target": {
+        "directory_bucket_inventory_complete": true,
+        "status": "unknown",
+        "target_bucket": "Bucket-1-596",
+        "target_region": "eu-west-1"
+       },
+       "m10q_bucket_target_not_reported": false,
+       "name": "Name-22",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_public": false,
+       "policy_status": "verified",
+       "public_policy_review": false,
+       "region": "eu-west-1",
+       "scope": {
+        "Permissions": [
+         "ListMultipartUploadParts"
+        ],
+        "Prefixes": [
+         "Prefixes-11-51"
+        ]
+       },
+       "scope_verified": true
+      }
+     },
+     "directory_access_points_count": 4,
+     "directory_buckets": {
+      "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+       "BucketArn": "arn:aws:iam::111111111111:bucket/12",
+       "BucketRegion": "BucketRegion-12-253",
+       "CreationDate": "2020-03-17 03:04:05+00:00",
+       "Name": "Name-12",
+       "detail_complete": true,
+       "encryption_configuration": {
+        "Rules": [
+         {
+          "ApplyServerSideEncryptionByDefault": {
+           "KMSMasterKeyID": "KMSMasterKeyID-11",
+           "SSEAlgorithm": "aws:kms"
+          },
+          "BlockedEncryptionTypes": {
+           "EncryptionType": [
+            "SSE-C"
+           ]
+          },
+          "BucketKeyEnabled": true
+         }
+        ]
+       },
+       "encryption_verified": true,
+       "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+       "m10q_access_points": [],
+       "m10q_backup_coverage_status": "not_evaluated",
+       "m10q_backup_support_verified": false,
+       "name": "Name-12",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_status": "verified",
+       "region": "eu-west-1",
+       "security_status": "not_evaluated"
+      },
+      "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+       "BucketArn": "arn:aws:iam::111111111111:bucket/11",
+       "BucketRegion": "BucketRegion-11-253",
+       "CreationDate": "2020-02-16 03:04:05+00:00",
+       "Name": "Name-11",
+       "detail_complete": true,
+       "encryption_configuration": {
+        "Rules": [
+         {
+          "ApplyServerSideEncryptionByDefault": {
+           "KMSMasterKeyID": "KMSMasterKeyID-11",
+           "SSEAlgorithm": "aws:kms"
+          },
+          "BlockedEncryptionTypes": {
+           "EncryptionType": [
+            "SSE-C"
+           ]
+          },
+          "BucketKeyEnabled": false
+         }
+        ]
+       },
+       "encryption_verified": true,
+       "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+       "m10q_access_points": [],
+       "m10q_backup_coverage_status": "not_evaluated",
+       "m10q_backup_support_verified": false,
+       "name": "Name-11",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_status": "verified",
+       "region": "eu-west-1",
+       "security_status": "not_evaluated"
+      },
+      "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+       "BucketArn": "arn:aws:iam::111111111111:bucket/21",
+       "BucketRegion": "BucketRegion-21-253",
+       "CreationDate": "2020-09-20 03:04:05+00:00",
+       "Name": "Name-21",
+       "detail_complete": true,
+       "encryption_configuration": {
+        "Rules": [
+         {
+          "ApplyServerSideEncryptionByDefault": {
+           "KMSMasterKeyID": "KMSMasterKeyID-11",
+           "SSEAlgorithm": "aws:kms"
+          },
+          "BlockedEncryptionTypes": {
+           "EncryptionType": [
+            "NONE"
+           ]
+          },
+          "BucketKeyEnabled": false
+         }
+        ]
+       },
+       "encryption_verified": true,
+       "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+       "m10q_access_points": [],
+       "m10q_backup_coverage_status": "not_evaluated",
+       "m10q_backup_support_verified": false,
+       "name": "Name-21",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_status": "verified",
+       "region": "eu-west-1",
+       "security_status": "not_evaluated"
+      },
+      "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+       "BucketArn": "arn:aws:iam::111111111111:bucket/22",
+       "BucketRegion": "BucketRegion-22-253",
+       "CreationDate": "2020-07-20 03:04:05+00:00",
+       "Name": "Name-22",
+       "detail_complete": true,
+       "encryption_configuration": {
+        "Rules": [
+         {
+          "ApplyServerSideEncryptionByDefault": {
+           "KMSMasterKeyID": "KMSMasterKeyID-11",
+           "SSEAlgorithm": "aws:kms"
+          },
+          "BlockedEncryptionTypes": {
+           "EncryptionType": [
+            "NONE"
+           ]
+          },
+          "BucketKeyEnabled": true
+         }
+        ]
+       },
+       "encryption_verified": true,
+       "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+       "m10q_access_points": [],
+       "m10q_backup_coverage_status": "not_evaluated",
+       "m10q_backup_support_verified": false,
+       "name": "Name-22",
+       "policy_document": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_status": "verified",
+       "region": "eu-west-1",
+       "security_status": "not_evaluated"
+      }
+     },
+     "directory_buckets_count": 4,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  },
+  "bucket_inventory_status": "complete",
+  "buckets": {
+   "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+    "BucketArn": "arn:aws:iam::111111111111:bucket/12",
+    "BucketRegion": "BucketRegion-12-253",
+    "CreationDate": "2020-03-17 03:04:05+00:00",
+    "acl_collection_status": "success",
+    "arn": "arn:aws:s3:::Name-12/*",
+    "bucket_public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": false
+    },
+    "default_encryption_algorithm": "aws:kms",
+    "default_encryption_enabled": true,
+    "default_encryption_key": "KMSMasterKeyID-11",
+    "effective_bpa_review": "missing",
+    "encryption_evidence": "api",
+    "grantees": {
+     "ID-11": {
+      "DisplayName": "DisplayName-11",
+      "URI": "URI-11-404",
+      "permissions": {
+       "read": true,
+       "read_acp": false,
+       "write": false,
+       "write_acp": false
+      }
+     },
+     "ID-12": {
+      "DisplayName": "DisplayName-12",
+      "URI": "URI-12-404",
+      "permissions": {
+       "read": false,
+       "read_acp": false,
+       "write": false,
+       "write_acp": true
+      }
+     }
+    },
+    "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+    "logging": "TargetBucket-1-933/TargetPrefix-1-581",
+    "m10q_backup": {
+     "canonical_bucket_arn": "arn:aws:s3:::Name-12",
+     "completed_job_ids": [],
+     "conditional_plan_ids": [],
+     "cross_region_evidence_regions": [],
+     "job_history_status": "unknown",
+     "last_completed_job_at": null,
+     "ongoing_schedule_verified": false,
+     "operational_rpo": null,
+     "plan_selection_status": "unknown",
+     "reasons": [
+      "backup_region_not_collected"
+     ],
+     "recovery_point_arns": [],
+     "recovery_point_freshness_verified": false,
+     "region": "eu-west-1",
+     "restore_test_jobs_observed": [],
+     "restore_test_success_verified": false,
+     "selected_plan_ids": [],
+     "source": "backup.ListProtectedResources",
+     "state": "unknown"
+    },
+    "m10q_backup_evidence_gap": false,
+    "m10q_s3_entrypoint_count": 0,
+    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoints": [],
+    "m10q_s3_public_access_point_count": 0,
+    "name": "Name-12",
+    "object_lock_default_days": null,
+    "object_lock_default_mode": null,
+    "object_lock_default_retention_status": "not_applicable",
+    "object_lock_requirement": "not_applicable",
+    "object_lock_status": "not_applicable",
+    "object_ownership": "ObjectWriter",
+    "object_read_logging_status": "unknown",
+    "object_read_logging_trails": [],
+    "object_write_logging_status": "unknown",
+    "object_write_logging_trails": [],
+    "policy": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject"
+       ],
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "true"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111111111111:root"
+       },
+       "Resource": [
+        "arn:aws:s3:::reports/*"
+       ],
+       "Sid": "Read"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "policy_collection_status": "success",
+    "policy_is_public": false,
+    "public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": false
+    },
+    "public_exposure_reasons": [],
+    "public_exposure_status": "no_bucket_level_exposure_detected",
+    "region": "eu-west-1",
+    "secure_transport_enabled": false,
+    "tag_collection_status": "complete",
+    "tags": {
+     "Key-11-78": "Value-11-463",
+     "Key-12-78": "Value-12-463"
+    },
+    "version_mfa_delete_enabled": false,
+    "versioning_status_enabled": true,
+    "web_hosting_enabled": true
+   },
+   "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+    "BucketArn": "arn:aws:iam::111111111111:bucket/11",
+    "BucketRegion": "BucketRegion-11-253",
+    "CreationDate": "2020-02-16 03:04:05+00:00",
+    "acl_collection_status": "success",
+    "arn": "arn:aws:s3:::Name-11/*",
+    "bucket_public_access_block_configuration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": true
+    },
+    "default_encryption_algorithm": "aws:kms",
+    "default_encryption_enabled": true,
+    "default_encryption_key": "KMSMasterKeyID-11",
+    "effective_bpa_review": "missing",
+    "encryption_evidence": "api",
+    "grantees": {
+     "ID-11": {
+      "DisplayName": "DisplayName-11",
+      "URI": "URI-11-298",
+      "permissions": {
+       "read": false,
+       "read_acp": true,
+       "write": false,
+       "write_acp": false
+      }
+     },
+     "ID-12": {
+      "DisplayName": "DisplayName-12",
+      "URI": "URI-12-298",
+      "permissions": {
+       "read": false,
+       "read_acp": true,
+       "write": false,
+       "write_acp": false
+      }
+     }
+    },
+    "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+    "logging": "TargetBucket-1-500/TargetPrefix-1-988",
+    "m10q_backup": {
+     "canonical_bucket_arn": "arn:aws:s3:::Name-11",
+     "completed_job_ids": [],
+     "conditional_plan_ids": [],
+     "cross_region_evidence_regions": [],
+     "job_history_status": "unknown",
+     "last_completed_job_at": null,
+     "ongoing_schedule_verified": false,
+     "operational_rpo": null,
+     "plan_selection_status": "unknown",
+     "reasons": [
+      "backup_region_not_collected"
+     ],
+     "recovery_point_arns": [],
+     "recovery_point_freshness_verified": false,
+     "region": "eu-west-1",
+     "restore_test_jobs_observed": [],
+     "restore_test_success_verified": false,
+     "selected_plan_ids": [],
+     "source": "backup.ListProtectedResources",
+     "state": "unknown"
+    },
+    "m10q_backup_evidence_gap": false,
+    "m10q_s3_entrypoint_count": 0,
+    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoints": [],
+    "m10q_s3_public_access_point_count": 0,
+    "name": "Name-11",
+    "object_lock_default_days": null,
+    "object_lock_default_mode": null,
+    "object_lock_default_retention_status": "not_applicable",
+    "object_lock_requirement": "not_applicable",
+    "object_lock_status": "not_applicable",
+    "object_ownership": "BucketOwnerPreferred",
+    "object_read_logging_status": "unknown",
+    "object_read_logging_trails": [],
+    "object_write_logging_status": "unknown",
+    "object_write_logging_trails": [],
+    "policy": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject"
+       ],
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "true"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111111111111:root"
+       },
+       "Resource": [
+        "arn:aws:s3:::reports/*"
+       ],
+       "Sid": "Read"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "policy_collection_status": "success",
+    "policy_is_public": false,
+    "public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": true
+    },
+    "public_exposure_reasons": [],
+    "public_exposure_status": "no_bucket_level_exposure_detected",
+    "region": "eu-west-1",
+    "secure_transport_enabled": false,
+    "tag_collection_status": "complete",
+    "tags": {
+     "Key-11-232": "Value-11-932",
+     "Key-12-232": "Value-12-932"
+    },
+    "version_mfa_delete_enabled": false,
+    "versioning_status_enabled": false,
+    "web_hosting_enabled": true
+   },
+   "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52": {
+    "BucketArn": "arn:aws:iam::111111111111:bucket/21",
+    "BucketRegion": "BucketRegion-21-253",
+    "CreationDate": "2020-09-20 03:04:05+00:00",
+    "acl_collection_status": "success",
+    "arn": "arn:aws:s3:::Name-21/*",
+    "bucket_public_access_block_configuration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "default_encryption_algorithm": "aws:kms",
+    "default_encryption_enabled": true,
+    "default_encryption_key": "KMSMasterKeyID-11",
+    "effective_bpa_review": "complete",
+    "encryption_evidence": "api",
+    "grantees": {
+     "ID-11": {
+      "DisplayName": "DisplayName-11",
+      "URI": "URI-11-959",
+      "permissions": {
+       "read": false,
+       "read_acp": false,
+       "write": false,
+       "write_acp": true
+      }
+     },
+     "ID-12": {
+      "DisplayName": "DisplayName-12",
+      "URI": "URI-12-959",
+      "permissions": {
+       "read": true,
+       "read_acp": false,
+       "write": false,
+       "write_acp": false
+      }
+     }
+    },
+    "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+    "logging": "TargetBucket-1-342/TargetPrefix-1-190",
+    "m10q_backup": {
+     "canonical_bucket_arn": "arn:aws:s3:::Name-21",
+     "completed_job_ids": [],
+     "conditional_plan_ids": [],
+     "cross_region_evidence_regions": [],
+     "job_history_status": "unknown",
+     "last_completed_job_at": null,
+     "ongoing_schedule_verified": false,
+     "operational_rpo": null,
+     "plan_selection_status": "unknown",
+     "reasons": [
+      "backup_region_not_collected"
+     ],
+     "recovery_point_arns": [],
+     "recovery_point_freshness_verified": false,
+     "region": "eu-west-1",
+     "restore_test_jobs_observed": [],
+     "restore_test_success_verified": false,
+     "selected_plan_ids": [],
+     "source": "backup.ListProtectedResources",
+     "state": "unknown"
+    },
+    "m10q_backup_evidence_gap": false,
+    "m10q_s3_entrypoint_count": 0,
+    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoints": [],
+    "m10q_s3_public_access_point_count": 0,
+    "name": "Name-21",
+    "object_lock_default_days": null,
+    "object_lock_default_mode": null,
+    "object_lock_default_retention_status": "not_applicable",
+    "object_lock_requirement": "not_applicable",
+    "object_lock_status": "not_applicable",
+    "object_ownership": "BucketOwnerEnforced",
+    "object_read_logging_status": "unknown",
+    "object_read_logging_trails": [],
+    "object_write_logging_status": "unknown",
+    "object_write_logging_trails": [],
+    "policy": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject"
+       ],
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "true"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111111111111:root"
+       },
+       "Resource": [
+        "arn:aws:s3:::reports/*"
+       ],
+       "Sid": "Read"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "policy_collection_status": "success",
+    "policy_is_public": false,
+    "public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "public_exposure_reasons": [],
+    "public_exposure_status": "no_bucket_level_exposure_detected",
+    "region": "eu-west-1",
+    "secure_transport_enabled": false,
+    "tag_collection_status": "complete",
+    "tags": {
+     "Key-11-149": "Value-11-273",
+     "Key-12-149": "Value-12-273"
+    },
+    "version_mfa_delete_enabled": true,
+    "versioning_status_enabled": true,
+    "web_hosting_enabled": true
+   },
+   "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc": {
+    "BucketArn": "arn:aws:iam::111111111111:bucket/22",
+    "BucketRegion": "BucketRegion-22-253",
+    "CreationDate": "2020-07-20 03:04:05+00:00",
+    "acl_collection_status": "success",
+    "arn": "arn:aws:s3:::Name-22/*",
+    "bucket_public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": false
+    },
+    "default_encryption_algorithm": "aws:kms",
+    "default_encryption_enabled": true,
+    "default_encryption_key": "KMSMasterKeyID-11",
+    "effective_bpa_review": "missing",
+    "encryption_evidence": "api",
+    "grantees": {
+     "ID-11": {
+      "DisplayName": "DisplayName-11",
+      "URI": "URI-11-377",
+      "permissions": {
+       "read": false,
+       "read_acp": false,
+       "write": true,
+       "write_acp": false
+      }
+     },
+     "ID-12": {
+      "DisplayName": "DisplayName-12",
+      "URI": "URI-12-377",
+      "permissions": {
+       "read": true,
+       "read_acp": true,
+       "write": true,
+       "write_acp": true
+      }
+     }
+    },
+    "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+    "logging": "TargetBucket-1-951/TargetPrefix-1-7",
+    "m10q_backup": {
+     "canonical_bucket_arn": "arn:aws:s3:::Name-22",
+     "completed_job_ids": [],
+     "conditional_plan_ids": [],
+     "cross_region_evidence_regions": [],
+     "job_history_status": "unknown",
+     "last_completed_job_at": null,
+     "ongoing_schedule_verified": false,
+     "operational_rpo": null,
+     "plan_selection_status": "unknown",
+     "reasons": [
+      "backup_region_not_collected"
+     ],
+     "recovery_point_arns": [],
+     "recovery_point_freshness_verified": false,
+     "region": "eu-west-1",
+     "restore_test_jobs_observed": [],
+     "restore_test_success_verified": false,
+     "selected_plan_ids": [],
+     "source": "backup.ListProtectedResources",
+     "state": "unknown"
+    },
+    "m10q_backup_evidence_gap": false,
+    "m10q_s3_entrypoint_count": 0,
+    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoints": [],
+    "m10q_s3_public_access_point_count": 0,
+    "name": "Name-22",
+    "object_lock_default_days": null,
+    "object_lock_default_mode": null,
+    "object_lock_default_retention_status": "not_applicable",
+    "object_lock_requirement": "not_applicable",
+    "object_lock_status": "not_applicable",
+    "object_ownership": "ObjectWriter",
+    "object_read_logging_status": "unknown",
+    "object_read_logging_trails": [],
+    "object_write_logging_status": "unknown",
+    "object_write_logging_trails": [],
+    "policy": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetObject"
+       ],
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "true"
+        }
+       },
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::111111111111:root"
+       },
+       "Resource": [
+        "arn:aws:s3:::reports/*"
+       ],
+       "Sid": "Read"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "policy_collection_status": "success",
+    "policy_is_public": false,
+    "public_access_block_configuration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": false
+    },
+    "public_exposure_reasons": [],
+    "public_exposure_status": "no_bucket_level_exposure_detected",
+    "region": "eu-west-1",
+    "secure_transport_enabled": false,
+    "tag_collection_status": "complete",
+    "tags": {
+     "Key-11-131": "Value-11-498",
+     "Key-12-131": "Value-12-498"
+    },
+    "version_mfa_delete_enabled": true,
+    "versioning_status_enabled": false,
+    "web_hosting_enabled": true
+   }
+  },
+  "buckets_count": 4,
+  "m10q_reconciliation": {
+   "api_calls": 0,
+   "backup_schedule_verified": false,
+   "deep": {
+    "inspector_waf": {
+     "inspector_account_conflicts": 0,
+     "stopped_ec2_not_flagged": 0,
+     "waf_association_target_conflicts": 0
+    },
+    "no_additional_api_calls": true,
+    "p1_ec2_rds_backup": {
+     "not_applicable": 0,
+     "not_reported": 0,
+     "observed_resources": 0,
+     "protected_record_observed": 0,
+     "unknown": 0
+    },
+    "s3_advanced": {
+     "advanced_inventory_status": "incomplete",
+     "bucket_listing_status": "complete",
+     "counts": {
+      "access_grants": 2,
+      "access_grants_locations": 2,
+      "access_points": 2,
+      "directory_access_points": 4,
+      "directory_buckets": 4,
+      "multi_region_access_points": 2
+     },
+     "same_account_reference_gaps": [],
+     "status": "partial"
+    },
+    "s3_backup_plans": {
+     "count": 4
+    },
+    "version": 2
+   },
+   "image_level_scans_verified": false,
+   "mode": "report_postprocessing_only",
+   "negative_findings_are_evidence_gaps_not_proof_of_unprotected_resource": true,
+   "resource_counts": {
+    "ec2_inspector": 0,
+    "ecr_scanning": 0,
+    "s3_backup": 4,
+    "waf_targets": 0
+   },
+   "selected_sources": [
+    "s3"
+   ],
+   "version": 2,
+   "waf_request_traffic_verified": false
+  },
+  "public_access_block_configuration": {
+   "BlockPublicAcls": true,
+   "BlockPublicPolicy": true,
+   "IgnorePublicAcls": false,
+   "RestrictPublicBuckets": false
+  }
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "s3",
+    "failed",
+    "ListBuckets",
+    null
+   ],
+   [
+    "s3",
+    "failed",
+    "ListDirectoryBuckets-ThrottlingException-eu-west-1",
+    null
+   ],
+   [
+    "s3",
+    "partial",
+    "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+    null
+   ]
+  ],
+  "resources": "fbf5fa497a7d301f"
+ }
+}

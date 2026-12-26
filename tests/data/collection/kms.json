@@ -1,0 +1,1166 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "keys_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "keys": {
+      "KeyId-11": {
+       "aliases": [
+        {
+         "arn": "arn:aws:iam::111111111111:alias/11",
+         "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+         "key_id": "TargetKeyId-11",
+         "name": "AliasName-11"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/12",
+         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+         "key_id": "TargetKeyId-12",
+         "name": "AliasName-12"
+        }
+       ],
+       "arn": "arn:aws:iam::111111111111:key/11",
+       "creation_date": null,
+       "description": null,
+       "grants": {
+        "GrantId-11": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-11",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-11",
+         "name": "Name-11",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-12": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-12",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-11",
+         "name": "Name-12",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-21": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-21",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-11",
+         "name": "Name-21",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-22": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-22",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-11",
+         "name": "Name-22",
+         "operations": null,
+         "retiring_principal": null
+        }
+       },
+       "grants_collection_status": "complete",
+       "grants_count": 4,
+       "id": "KeyId-11",
+       "key_enabled": null,
+       "key_manager": null,
+       "key_spec": null,
+       "key_state": null,
+       "key_usage": null,
+       "multi_region": null,
+       "multi_region_key_type": null,
+       "name": "KeyId-11",
+       "next_rotation_date": null,
+       "origin": null,
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_collection_status": "complete",
+       "rotation_enabled": null,
+       "rotation_period_days": null,
+       "rotation_status": "unknown"
+      },
+      "KeyId-12": {
+       "aliases": [
+        {
+         "arn": "arn:aws:iam::111111111111:alias/11",
+         "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+         "key_id": "TargetKeyId-11",
+         "name": "AliasName-11"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/12",
+         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+         "key_id": "TargetKeyId-12",
+         "name": "AliasName-12"
+        }
+       ],
+       "arn": "arn:aws:iam::111111111111:key/12",
+       "creation_date": null,
+       "description": null,
+       "grants": {
+        "GrantId-11": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-11",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-12",
+         "name": "Name-11",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-12": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-12",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-12",
+         "name": "Name-12",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-21": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-21",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-12",
+         "name": "Name-21",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-22": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-22",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-12",
+         "name": "Name-22",
+         "operations": null,
+         "retiring_principal": null
+        }
+       },
+       "grants_collection_status": "complete",
+       "grants_count": 4,
+       "id": "KeyId-12",
+       "key_enabled": null,
+       "key_manager": null,
+       "key_spec": null,
+       "key_state": null,
+       "key_usage": null,
+       "multi_region": null,
+       "multi_region_key_type": null,
+       "name": "KeyId-12",
+       "next_rotation_date": null,
+       "origin": null,
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_collection_status": "complete",
+       "rotation_enabled": null,
+       "rotation_period_days": null,
+       "rotation_status": "unknown"
+      },
+      "KeyId-21": {
+       "aliases": [
+        {
+         "arn": "arn:aws:iam::111111111111:alias/11",
+         "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+         "key_id": "TargetKeyId-11",
+         "name": "AliasName-11"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/12",
+         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+         "key_id": "TargetKeyId-12",
+         "name": "AliasName-12"
+        }
+       ],
+       "arn": "arn:aws:iam::111111111111:key/21",
+       "creation_date": null,
+       "description": null,
+       "grants": {
+        "GrantId-11": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-11",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-21",
+         "name": "Name-11",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-12": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-12",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-21",
+         "name": "Name-12",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-21": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-21",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-21",
+         "name": "Name-21",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-22": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-22",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-21",
+         "name": "Name-22",
+         "operations": null,
+         "retiring_principal": null
+        }
+       },
+       "grants_collection_status": "complete",
+       "grants_count": 4,
+       "id": "KeyId-21",
+       "key_enabled": null,
+       "key_manager": null,
+       "key_spec": null,
+       "key_state": null,
+       "key_usage": null,
+       "multi_region": null,
+       "multi_region_key_type": null,
+       "name": "KeyId-21",
+       "next_rotation_date": null,
+       "origin": null,
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_collection_status": "complete",
+       "rotation_enabled": null,
+       "rotation_period_days": null,
+       "rotation_status": "unknown"
+      },
+      "KeyId-22": {
+       "aliases": [
+        {
+         "arn": "arn:aws:iam::111111111111:alias/11",
+         "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+         "key_id": "TargetKeyId-11",
+         "name": "AliasName-11"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/12",
+         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+         "key_id": "TargetKeyId-12",
+         "name": "AliasName-12"
+        }
+       ],
+       "arn": "arn:aws:iam::111111111111:key/22",
+       "creation_date": null,
+       "description": null,
+       "grants": {
+        "GrantId-11": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-11",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-22",
+         "name": "Name-11",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-12": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-12",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-22",
+         "name": "Name-12",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-21": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-21",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-22",
+         "name": "Name-21",
+         "operations": null,
+         "retiring_principal": null
+        },
+        "GrantId-22": {
+         "arn": null,
+         "constraints": null,
+         "create_date": null,
+         "grant_id": "GrantId-22",
+         "grantee_principal": null,
+         "issuing_account": null,
+         "key_id": "KeyId-22",
+         "name": "Name-22",
+         "operations": null,
+         "retiring_principal": null
+        }
+       },
+       "grants_collection_status": "complete",
+       "grants_count": 4,
+       "id": "KeyId-22",
+       "key_enabled": null,
+       "key_manager": null,
+       "key_spec": null,
+       "key_state": null,
+       "key_usage": null,
+       "multi_region": null,
+       "multi_region_key_type": null,
+       "name": "KeyId-22",
+       "next_rotation_date": null,
+       "origin": null,
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "policy_collection_status": "complete",
+       "rotation_enabled": null,
+       "rotation_period_days": null,
+       "rotation_status": "unknown"
+      }
+     },
+     "keys_count": 4,
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "0bd850efca7232f9"
+  },
+  "kms:DescribeKey": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "kms",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "51c72191fc652400"
+  },
+  "kms:GetKeyPolicy": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "kms",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "0b61a4c7bdb34aa6"
+  },
+  "kms:ListAliases": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "kms",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "7540574af9b0f11b"
+  },
+  "kms:ListGrants": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "kms",
+     "denied",
+     "ListGrantsAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "5b525580ab107a61"
+  },
+  "kms:ListKeys": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "kms",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "a6689d45cd565477"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "kms:DescribeKey": 4,
+  "kms:GetKeyPolicy": 4,
+  "kms:ListAliases": 4,
+  "kms:ListGrants": 8,
+  "kms:ListKeys": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "keys_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "keys": {
+     "KeyId-11": {
+      "aliases": [
+       {
+        "arn": "arn:aws:iam::111111111111:alias/11",
+        "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+        "key_id": "TargetKeyId-11",
+        "name": "AliasName-11"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/12",
+        "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+        "key_id": "TargetKeyId-12",
+        "name": "AliasName-12"
+       }
+      ],
+      "arn": "arn:aws:iam::111111111111:key/11",
+      "creation_date": "2020-04-02 03:04:05+00:00",
+      "description": "Description-1-745",
+      "grants": {
+       "GrantId-11": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-11": "EncryptionContextEquals-11-888"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-11": "EncryptionContextSubset-11-148"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/11"
+        },
+        "create_date": "2020-05-19 03:04:05+00:00",
+        "grant_id": "GrantId-11",
+        "grantee_principal": "GranteePrincipal-11-620",
+        "issuing_account": "IssuingAccount-11-672",
+        "key_id": "KeyId-11",
+        "name": "Name-11",
+        "operations": [
+         "ReEncryptFrom"
+        ],
+        "retiring_principal": "RetiringPrincipal-11-621"
+       },
+       "GrantId-12": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-12": "EncryptionContextEquals-12-888"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-12": "EncryptionContextSubset-12-148"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/12"
+        },
+        "create_date": "2020-02-03 03:04:05+00:00",
+        "grant_id": "GrantId-12",
+        "grantee_principal": "GranteePrincipal-12-620",
+        "issuing_account": "IssuingAccount-12-672",
+        "key_id": "KeyId-11",
+        "name": "Name-12",
+        "operations": [
+         "GenerateDataKeyPair"
+        ],
+        "retiring_principal": "RetiringPrincipal-12-621"
+       },
+       "GrantId-21": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-21": "EncryptionContextEquals-21-888"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-21": "EncryptionContextSubset-21-148"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/21"
+        },
+        "create_date": "2020-01-27 03:04:05+00:00",
+        "grant_id": "GrantId-21",
+        "grantee_principal": "GranteePrincipal-21-620",
+        "issuing_account": "IssuingAccount-21-672",
+        "key_id": "KeyId-11",
+        "name": "Name-21",
+        "operations": [
+         "GenerateDataKeyPair"
+        ],
+        "retiring_principal": "RetiringPrincipal-21-621"
+       },
+       "GrantId-22": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-22": "EncryptionContextEquals-22-888"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-22": "EncryptionContextSubset-22-148"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/22"
+        },
+        "create_date": "2020-10-03 03:04:05+00:00",
+        "grant_id": "GrantId-22",
+        "grantee_principal": "GranteePrincipal-22-620",
+        "issuing_account": "IssuingAccount-22-672",
+        "key_id": "KeyId-11",
+        "name": "Name-22",
+        "operations": [
+         "VerifyMac"
+        ],
+        "retiring_principal": "RetiringPrincipal-22-621"
+       }
+      },
+      "grants_collection_status": "complete",
+      "grants_count": 4,
+      "id": "KeyId-11",
+      "key_enabled": true,
+      "key_manager": "AWS",
+      "key_spec": "HMAC_256",
+      "key_state": "Enabled",
+      "key_usage": "ENCAPSULATE_DECAPSULATE",
+      "multi_region": false,
+      "multi_region_key_type": "PRIMARY",
+      "name": "KeyId-11",
+      "next_rotation_date": null,
+      "origin": "AWS_CLOUDHSM",
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "policy_collection_status": "complete",
+      "rotation_enabled": null,
+      "rotation_period_days": null,
+      "rotation_status": "not_supported"
+     },
+     "KeyId-12": {
+      "aliases": [
+       {
+        "arn": "arn:aws:iam::111111111111:alias/11",
+        "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+        "key_id": "TargetKeyId-11",
+        "name": "AliasName-11"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/12",
+        "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+        "key_id": "TargetKeyId-12",
+        "name": "AliasName-12"
+       }
+      ],
+      "arn": "arn:aws:iam::111111111111:key/12",
+      "creation_date": "2020-10-09 03:04:05+00:00",
+      "description": "Description-1-866",
+      "grants": {
+       "GrantId-11": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-11": "EncryptionContextEquals-11-728"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-11": "EncryptionContextSubset-11-724"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/11"
+        },
+        "create_date": "2020-09-24 03:04:05+00:00",
+        "grant_id": "GrantId-11",
+        "grantee_principal": "GranteePrincipal-11-957",
+        "issuing_account": "IssuingAccount-11-564",
+        "key_id": "KeyId-12",
+        "name": "Name-11",
+        "operations": [
+         "Decapsulate"
+        ],
+        "retiring_principal": "RetiringPrincipal-11-391"
+       },
+       "GrantId-12": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-12": "EncryptionContextEquals-12-728"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-12": "EncryptionContextSubset-12-724"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/12"
+        },
+        "create_date": "2020-07-16 03:04:05+00:00",
+        "grant_id": "GrantId-12",
+        "grantee_principal": "GranteePrincipal-12-957",
+        "issuing_account": "IssuingAccount-12-564",
+        "key_id": "KeyId-12",
+        "name": "Name-12",
+        "operations": [
+         "Decrypt"
+        ],
+        "retiring_principal": "RetiringPrincipal-12-391"
+       },
+       "GrantId-21": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-21": "EncryptionContextEquals-21-728"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-21": "EncryptionContextSubset-21-724"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/21"
+        },
+        "create_date": "2020-02-08 03:04:05+00:00",
+        "grant_id": "GrantId-21",
+        "grantee_principal": "GranteePrincipal-21-957",
+        "issuing_account": "IssuingAccount-21-564",
+        "key_id": "KeyId-12",
+        "name": "Name-21",
+        "operations": [
+         "Verify"
+        ],
+        "retiring_principal": "RetiringPrincipal-21-391"
+       },
+       "GrantId-22": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-22": "EncryptionContextEquals-22-728"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-22": "EncryptionContextSubset-22-724"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/22"
+        },
+        "create_date": "2020-03-17 03:04:05+00:00",
+        "grant_id": "GrantId-22",
+        "grantee_principal": "GranteePrincipal-22-957",
+        "issuing_account": "IssuingAccount-22-564",
+        "key_id": "KeyId-12",
+        "name": "Name-22",
+        "operations": [
+         "Decapsulate"
+        ],
+        "retiring_principal": "RetiringPrincipal-22-391"
+       }
+      },
+      "grants_collection_status": "complete",
+      "grants_count": 4,
+      "id": "KeyId-12",
+      "key_enabled": true,
+      "key_manager": "CUSTOMER",
+      "key_spec": "ECC_NIST_EDWARDS25519",
+      "key_state": "Enabled",
+      "key_usage": "GENERATE_VERIFY_MAC",
+      "multi_region": true,
+      "multi_region_key_type": "PRIMARY",
+      "name": "KeyId-12",
+      "next_rotation_date": null,
+      "origin": "EXTERNAL",
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "policy_collection_status": "complete",
+      "rotation_enabled": null,
+      "rotation_period_days": null,
+      "rotation_status": "not_supported"
+     },
+     "KeyId-21": {
+      "aliases": [
+       {
+        "arn": "arn:aws:iam::111111111111:alias/11",
+        "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+        "key_id": "TargetKeyId-11",
+        "name": "AliasName-11"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/12",
+        "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+        "key_id": "TargetKeyId-12",
+        "name": "AliasName-12"
+       }
+      ],
+      "arn": "arn:aws:iam::111111111111:key/21",
+      "creation_date": "2020-04-14 03:04:05+00:00",
+      "description": "Description-1-408",
+      "grants": {
+       "GrantId-11": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-11": "EncryptionContextEquals-11-395"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-11": "EncryptionContextSubset-11-343"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/11"
+        },
+        "create_date": "2020-05-01 03:04:05+00:00",
+        "grant_id": "GrantId-11",
+        "grantee_principal": "GranteePrincipal-11-534",
+        "issuing_account": "IssuingAccount-11-578",
+        "key_id": "KeyId-21",
+        "name": "Name-11",
+        "operations": [
+         "Encapsulate"
+        ],
+        "retiring_principal": "RetiringPrincipal-11-814"
+       },
+       "GrantId-12": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-12": "EncryptionContextEquals-12-395"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-12": "EncryptionContextSubset-12-343"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/12"
+        },
+        "create_date": "2020-05-03 03:04:05+00:00",
+        "grant_id": "GrantId-12",
+        "grantee_principal": "GranteePrincipal-12-534",
+        "issuing_account": "IssuingAccount-12-578",
+        "key_id": "KeyId-21",
+        "name": "Name-12",
+        "operations": [
+         "DescribeKey"
+        ],
+        "retiring_principal": "RetiringPrincipal-12-814"
+       },
+       "GrantId-21": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-21": "EncryptionContextEquals-21-395"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-21": "EncryptionContextSubset-21-343"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/21"
+        },
+        "create_date": "2020-07-27 03:04:05+00:00",
+        "grant_id": "GrantId-21",
+        "grantee_principal": "GranteePrincipal-21-534",
+        "issuing_account": "IssuingAccount-21-578",
+        "key_id": "KeyId-21",
+        "name": "Name-21",
+        "operations": [
+         "Decapsulate"
+        ],
+        "retiring_principal": "RetiringPrincipal-21-814"
+       },
+       "GrantId-22": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-22": "EncryptionContextEquals-22-395"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-22": "EncryptionContextSubset-22-343"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/22"
+        },
+        "create_date": "2020-09-27 03:04:05+00:00",
+        "grant_id": "GrantId-22",
+        "grantee_principal": "GranteePrincipal-22-534",
+        "issuing_account": "IssuingAccount-22-578",
+        "key_id": "KeyId-21",
+        "name": "Name-22",
+        "operations": [
+         "DeriveSharedSecret"
+        ],
+        "retiring_principal": "RetiringPrincipal-22-814"
+       }
+      },
+      "grants_collection_status": "complete",
+      "grants_count": 4,
+      "id": "KeyId-21",
+      "key_enabled": false,
+      "key_manager": "CUSTOMER",
+      "key_spec": "ML_KEM_512",
+      "key_state": "Updating",
+      "key_usage": "ENCAPSULATE_DECAPSULATE",
+      "multi_region": false,
+      "multi_region_key_type": "REPLICA",
+      "name": "KeyId-21",
+      "next_rotation_date": null,
+      "origin": "EXTERNAL_KEY_STORE",
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "policy_collection_status": "complete",
+      "rotation_enabled": null,
+      "rotation_period_days": null,
+      "rotation_status": "not_supported"
+     },
+     "KeyId-22": {
+      "aliases": [
+       {
+        "arn": "arn:aws:iam::111111111111:alias/11",
+        "id": "scoutid-de7e6c8c6274f6bd7e8cbe15bcb6800a4eb0b237",
+        "key_id": "TargetKeyId-11",
+        "name": "AliasName-11"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/12",
+        "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
+        "key_id": "TargetKeyId-12",
+        "name": "AliasName-12"
+       }
+      ],
+      "arn": "arn:aws:iam::111111111111:key/22",
+      "creation_date": "2020-05-10 03:04:05+00:00",
+      "description": "Description-1-771",
+      "grants": {
+       "GrantId-11": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-11": "EncryptionContextEquals-11-11"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-11": "EncryptionContextSubset-11-751"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/11"
+        },
+        "create_date": "2020-06-14 03:04:05+00:00",
+        "grant_id": "GrantId-11",
+        "grantee_principal": "GranteePrincipal-11-319",
+        "issuing_account": "IssuingAccount-11-510",
+        "key_id": "KeyId-22",
+        "name": "Name-11",
+        "operations": [
+         "RetireGrant"
+        ],
+        "retiring_principal": "RetiringPrincipal-11-620"
+       },
+       "GrantId-12": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-12": "EncryptionContextEquals-12-11"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-12": "EncryptionContextSubset-12-751"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/12"
+        },
+        "create_date": "2020-05-07 03:04:05+00:00",
+        "grant_id": "GrantId-12",
+        "grantee_principal": "GranteePrincipal-12-319",
+        "issuing_account": "IssuingAccount-12-510",
+        "key_id": "KeyId-22",
+        "name": "Name-12",
+        "operations": [
+         "Sign"
+        ],
+        "retiring_principal": "RetiringPrincipal-12-620"
+       },
+       "GrantId-21": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-21": "EncryptionContextEquals-21-11"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-21": "EncryptionContextSubset-21-751"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/21"
+        },
+        "create_date": "2020-07-07 03:04:05+00:00",
+        "grant_id": "GrantId-21",
+        "grantee_principal": "GranteePrincipal-21-319",
+        "issuing_account": "IssuingAccount-21-510",
+        "key_id": "KeyId-22",
+        "name": "Name-21",
+        "operations": [
+         "Encapsulate"
+        ],
+        "retiring_principal": "RetiringPrincipal-21-620"
+       },
+       "GrantId-22": {
+        "arn": null,
+        "constraints": {
+         "EncryptionContextEquals": {
+          "EncryptionContextEquals-key-22": "EncryptionContextEquals-22-11"
+         },
+         "EncryptionContextSubset": {
+          "EncryptionContextSubset-key-22": "EncryptionContextSubset-22-751"
+         },
+         "SourceArn": "arn:aws:iam::111111111111:source/22"
+        },
+        "create_date": "2020-04-24 03:04:05+00:00",
+        "grant_id": "GrantId-22",
+        "grantee_principal": "GranteePrincipal-22-319",
+        "issuing_account": "IssuingAccount-22-510",
+        "key_id": "KeyId-22",
+        "name": "Name-22",
+        "operations": [
+         "Encrypt"
+        ],
+        "retiring_principal": "RetiringPrincipal-22-620"
+       }
+      },
+      "grants_collection_status": "complete",
+      "grants_count": 4,
+      "id": "KeyId-22",
+      "key_enabled": false,
+      "key_manager": "AWS",
+      "key_spec": "ECC_NIST_EDWARDS25519",
+      "key_state": "Updating",
+      "key_usage": "KEY_AGREEMENT",
+      "multi_region": true,
+      "multi_region_key_type": "REPLICA",
+      "name": "KeyId-22",
+      "next_rotation_date": null,
+      "origin": "AWS_KMS",
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "policy_collection_status": "complete",
+      "rotation_enabled": null,
+      "rotation_period_days": null,
+      "rotation_status": "not_supported"
+     }
+    },
+    "keys_count": 4,
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [
+  "kms:ListAliases"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "kms",
+    "failed",
+    "ListKeysThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "a6689d45cd565477"
+ }
+}

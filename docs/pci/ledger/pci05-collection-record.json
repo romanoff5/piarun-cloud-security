@@ -1,0 +1,44 @@
+{
+  "component": "Record of AWS collection from generated answers",
+  "ticket": ".scratch/pci-01r/issues/104-collection-reference.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/collection/__init__.py",
+    "tests/collection/account.py",
+    "tests/collection/corrections.py",
+    "tests/collection/model_answers.py",
+    "tests/collection/record.py",
+    "tests/collection/speed.py",
+    "tests/test_collection_losses.py",
+    "tests/test_collection_record.py",
+    "tests/test_collection_speed.py"
+  ],
+  "sources": [
+    {
+      "type": "sdk-model",
+      "reference": "Service and paging models of botocore 1.43.123",
+      "used_for": "Fields, values and pages of the answers"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "AWS API references, https://docs.aws.amazon.com/index.html",
+      "used_for": "What the models do not say: texts with JSON, protocols as numbers, names as keys"
+    }
+  ],
+  "decisions": [
+    "Answers are generated and not written by hand, because a sample from memory lacks the field that gets lost",
+    "The recorded values are output of the inherited collectors. They are facts about its behaviour and stay in tests/data"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 104 and the plan of PCI-05"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session has read collectors of ScoutSuite to find out why an answer was refused. It does not write their replacement"
+  },
+  "reviewer": "pending",
+  "limits": "One Region and one account. The record says what is, not what is right"
+}

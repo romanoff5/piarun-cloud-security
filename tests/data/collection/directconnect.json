@@ -1,0 +1,189 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "connections_count": 2,
+   "regions": {
+    "eu-west-1": {
+     "connections": {
+      "connectionId-11": {
+       "arn": "arn:aws:directconnect:eu-west-1:None:connection/connectionId-11",
+       "awsLogicalDeviceId": "awsLogicalDeviceId-11",
+       "id": "connectionId-11",
+       "lagId": "lagId-11",
+       "name": "connectionName-11",
+       "partnerName": "partnerName-11",
+       "providerName": "providerName-11"
+      },
+      "connectionId-12": {
+       "arn": "arn:aws:directconnect:eu-west-1:None:connection/connectionId-12",
+       "awsLogicalDeviceId": "awsLogicalDeviceId-12",
+       "id": "connectionId-12",
+       "lagId": "lagId-12",
+       "name": "connectionName-12",
+       "partnerName": "partnerName-12",
+       "providerName": "providerName-12"
+      }
+     },
+     "connections_count": 2,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "directconnect:DescribeConnections": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "directconnect",
+     "denied",
+     "DescribeConnectionsAccessDenied",
+     null
+    ]
+   ],
+   "resources": "56a8257ecb2f168b"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "01003b3f6180fe0f"
+  }
+ },
+ "requests": {
+  "directconnect:DescribeConnections": 1,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "connections_count": 2,
+  "regions": {
+   "eu-west-1": {
+    "connections": {
+     "connectionId-11": {
+      "arn": "arn:aws:directconnect:eu-west-1:ownerAccount-11-55:connection/connectionId-11",
+      "awsDevice": "awsDevice-11-672",
+      "awsDeviceV2": "awsDeviceV2-11-527",
+      "awsLogicalDeviceId": "awsLogicalDeviceId-11",
+      "bandwidth": "bandwidth-11-162",
+      "billingMode": "PortPairFlatRateTier1",
+      "connectionState": "rejected",
+      "encryptionMode": "encryptionMode-11-976",
+      "hasLogicalRedundancy": "no",
+      "id": "connectionId-11",
+      "jumboFrameCapable": true,
+      "lagId": "lagId-11",
+      "loaIssueTime": "2020-07-18 03:04:05+00:00",
+      "location": "location-11-737",
+      "macSecCapable": true,
+      "macSecKeys": [
+       {
+        "ckn": "ckn-111-72",
+        "secretARN": "arn:aws:iam::111111111111:secret/11",
+        "startOn": "startOn-111-981",
+        "state": "state-111-942"
+       }
+      ],
+      "name": "connectionName-11",
+      "ownerAccount": "ownerAccount-11-55",
+      "partnerInterconnectMacSecCapable": false,
+      "partnerName": "partnerName-11",
+      "portEncryptionStatus": "portEncryptionStatus-11-940",
+      "prefixPoolSizeIpv4": 70,
+      "prefixPoolSizeIpv6": 2,
+      "prefixPoolUnallocatedCountIpv4": 33,
+      "prefixPoolUnallocatedCountIpv6": 57,
+      "providerName": "providerName-11",
+      "rateLimiterStatus": {
+       "inUse": 38,
+       "maxAllowed": 72,
+       "remaining": 79,
+       "totalBandwidth": "totalBandwidth-11-835"
+      },
+      "region": "region-11-793",
+      "tags": [
+       {
+        "key": "key-111-649",
+        "value": "value-111-177"
+       }
+      ],
+      "vlan": 51
+     },
+     "connectionId-12": {
+      "arn": "arn:aws:directconnect:eu-west-1:ownerAccount-12-55:connection/connectionId-12",
+      "awsDevice": "awsDevice-12-672",
+      "awsDeviceV2": "awsDeviceV2-12-527",
+      "awsLogicalDeviceId": "awsLogicalDeviceId-12",
+      "bandwidth": "bandwidth-12-162",
+      "billingMode": "FlatRateTier2",
+      "connectionState": "pending",
+      "encryptionMode": "encryptionMode-12-976",
+      "hasLogicalRedundancy": "yes",
+      "id": "connectionId-12",
+      "jumboFrameCapable": true,
+      "lagId": "lagId-12",
+      "loaIssueTime": "2020-03-02 03:04:05+00:00",
+      "location": "location-12-737",
+      "macSecCapable": true,
+      "macSecKeys": [
+       {
+        "ckn": "ckn-121-72",
+        "secretARN": "arn:aws:iam::111111111111:secret/12",
+        "startOn": "startOn-121-981",
+        "state": "state-121-942"
+       }
+      ],
+      "name": "connectionName-12",
+      "ownerAccount": "ownerAccount-12-55",
+      "partnerInterconnectMacSecCapable": false,
+      "partnerName": "partnerName-12",
+      "portEncryptionStatus": "portEncryptionStatus-12-940",
+      "prefixPoolSizeIpv4": 10,
+      "prefixPoolSizeIpv6": 34,
+      "prefixPoolUnallocatedCountIpv4": 51,
+      "prefixPoolUnallocatedCountIpv6": 33,
+      "providerName": "providerName-12",
+      "rateLimiterStatus": {
+       "inUse": 54,
+       "maxAllowed": 16,
+       "remaining": 21,
+       "totalBandwidth": "totalBandwidth-12-835"
+      },
+      "region": "region-12-793",
+      "tags": [
+       {
+        "key": "key-121-649",
+        "value": "value-121-177"
+       }
+      ],
+      "vlan": 47
+     }
+    },
+    "connections_count": 2,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": "01003b3f6180fe0f"
+ }
+}

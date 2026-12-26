@@ -1,0 +1,459 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "recorders_count": 2,
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "recorders": {
+      "scoutid-dbfb566ed43e7707936ff5ab9b3db8b638ef2fd8": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "enabled": null,
+       "last_start_time": null,
+       "last_status": null,
+       "last_status_change_time": null,
+       "name": "name-11",
+       "recording_group": null,
+       "recording_mode": null,
+       "recording_scope": null,
+       "recording_strategy": null,
+       "region": "eu-west-1",
+       "role_ARN": "arn:aws:iam::111111111111:role/11",
+       "service_principal": null,
+       "status_complete": true
+      },
+      "scoutid-eb593d601b87d0e5c37f1751b4d5fd518e97a6b6": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "enabled": null,
+       "last_start_time": null,
+       "last_status": null,
+       "last_status_change_time": null,
+       "name": "name-12",
+       "recording_group": null,
+       "recording_mode": null,
+       "recording_scope": null,
+       "recording_strategy": null,
+       "region": "eu-west-1",
+       "role_ARN": "arn:aws:iam::111111111111:role/12",
+       "service_principal": null,
+       "status_complete": true
+      }
+     },
+     "recorders_count": 2,
+     "recorders_inventory_status": "complete",
+     "region": "eu-west-1",
+     "rules": {
+      "scoutid-377cf394d740d27c1aa2b60525a7d811f5526661": {
+       "arn": "arn:aws:iam::111111111111:configrule/22",
+       "description": null,
+       "id": "ConfigRuleId-22",
+       "input_parameters": null,
+       "maximum_execution_frequency": null,
+       "name": "ConfigRuleName-22",
+       "scope": null,
+       "source": {
+        "Owner": "CUSTOM_LAMBDA",
+        "SourceIdentifier": "SourceIdentifier-22"
+       },
+       "state": null
+      },
+      "scoutid-47983e87f09f59433f639cbd9b8be66f8107cdac": {
+       "arn": "arn:aws:iam::111111111111:configrule/12",
+       "description": null,
+       "id": "ConfigRuleId-12",
+       "input_parameters": null,
+       "maximum_execution_frequency": null,
+       "name": "ConfigRuleName-12",
+       "scope": null,
+       "source": {
+        "Owner": "AWS",
+        "SourceIdentifier": "SourceIdentifier-12"
+       },
+       "state": null
+      },
+      "scoutid-665b95b47a40af9b1cae47a5ad3c327cab5eac57": {
+       "arn": "arn:aws:iam::111111111111:configrule/21",
+       "description": null,
+       "id": "ConfigRuleId-21",
+       "input_parameters": null,
+       "maximum_execution_frequency": null,
+       "name": "ConfigRuleName-21",
+       "scope": null,
+       "source": {
+        "Owner": "CUSTOM_LAMBDA",
+        "SourceIdentifier": "SourceIdentifier-21"
+       },
+       "state": null
+      },
+      "scoutid-9df0c1c01435a745198d84383b94c1f25b14277b": {
+       "arn": "arn:aws:iam::111111111111:configrule/11",
+       "description": null,
+       "id": "ConfigRuleId-11",
+       "input_parameters": null,
+       "maximum_execution_frequency": null,
+       "name": "ConfigRuleName-11",
+       "scope": null,
+       "source": {
+        "Owner": "AWS",
+        "SourceIdentifier": "SourceIdentifier-11"
+       },
+       "state": null
+      }
+     },
+     "rules_count": 4
+    }
+   },
+   "regions_count": 1,
+   "rules_count": 4
+  }
+ },
+ "refused": {
+  "config:DescribeConfigRules": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "config",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "d9dbba0cd721df64"
+  },
+  "config:DescribeConfigurationRecorderStatus": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "config",
+     "partial",
+     "RecorderStatusUnavailable",
+     null
+    ]
+   ],
+   "resources": "b1a7f73ed10bedd3"
+  },
+  "config:DescribeConfigurationRecorders": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "config",
+     "partial",
+     "RecorderDescribe",
+     null
+    ]
+   ],
+   "resources": "620ff137db7f6dfc"
+  },
+  "config:ListConfigurationRecorders": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "config",
+     "denied",
+     "AccessDenied",
+     null
+    ],
+    [
+     "config",
+     "partial",
+     "RecorderInventoryPartial",
+     null
+    ]
+   ],
+   "resources": "6f3cbd75b0382658"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "e8ad3299b041e230"
+  }
+ },
+ "requests": {
+  "config:DescribeConfigRules": 2,
+  "config:DescribeConfigurationRecorderStatus": 8,
+  "config:DescribeConfigurationRecorders": 4,
+  "config:ListConfigurationRecorders": 2,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "recorders_count": 2,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "recorders": {
+     "scoutid-dbfb566ed43e7707936ff5ab9b3db8b638ef2fd8": {
+      "arn": "arn:aws:iam::111111111111:resource/22",
+      "enabled": true,
+      "last_start_time": "2020-05-28 03:04:05+00:00",
+      "last_status": "NotApplicable",
+      "last_status_change_time": "2020-05-19 03:04:05+00:00",
+      "name": "name-11",
+      "recording_group": {
+       "allSupported": true,
+       "exclusionByResourceTypes": {
+        "resourceTypes": [
+         "AWS::EC2::IPAMPool"
+        ]
+       },
+       "includeGlobalResourceTypes": false,
+       "recordingStrategy": {
+        "useOnly": "EXCLUSION_BY_RESOURCE_TYPES"
+       },
+       "resourceTypes": [
+        "AWS::EC2::IPAMPool"
+       ]
+      },
+      "recording_mode": {
+       "recordingFrequency": "CONTINUOUS",
+       "recordingModeOverrides": [
+        {
+         "description": "description-111-358",
+         "recordingFrequency": "DAILY",
+         "resourceTypes": [
+          "AWS::GroundStation::Config"
+         ]
+        }
+       ]
+      },
+      "recording_scope": "INTERNAL",
+      "recording_strategy": {
+       "useOnly": "EXCLUSION_BY_RESOURCE_TYPES"
+      },
+      "region": "eu-west-1",
+      "role_ARN": "arn:aws:iam::111111111111:role/11",
+      "service_principal": "servicePrincipal-11-23",
+      "status_complete": true
+     },
+     "scoutid-eb593d601b87d0e5c37f1751b4d5fd518e97a6b6": {
+      "arn": "arn:aws:iam::111111111111:resource/22",
+      "enabled": true,
+      "last_start_time": "2020-05-28 03:04:05+00:00",
+      "last_status": "NotApplicable",
+      "last_status_change_time": "2020-05-19 03:04:05+00:00",
+      "name": "name-12",
+      "recording_group": {
+       "allSupported": true,
+       "exclusionByResourceTypes": {
+        "resourceTypes": [
+         "AWS::EC2::LaunchTemplate"
+        ]
+       },
+       "includeGlobalResourceTypes": false,
+       "recordingStrategy": {
+        "useOnly": "INCLUSION_BY_RESOURCE_TYPES"
+       },
+       "resourceTypes": [
+        "AWS::EC2::LaunchTemplate"
+       ]
+      },
+      "recording_mode": {
+       "recordingFrequency": "CONTINUOUS",
+       "recordingModeOverrides": [
+        {
+         "description": "description-121-358",
+         "recordingFrequency": "CONTINUOUS",
+         "resourceTypes": [
+          "AWS::WAFRegional::RateBasedRule"
+         ]
+        }
+       ]
+      },
+      "recording_scope": "INTERNAL",
+      "recording_strategy": {
+       "useOnly": "INCLUSION_BY_RESOURCE_TYPES"
+      },
+      "region": "eu-west-1",
+      "role_ARN": "arn:aws:iam::111111111111:role/12",
+      "service_principal": "servicePrincipal-12-23",
+      "status_complete": true
+     }
+    },
+    "recorders_count": 2,
+    "recorders_inventory_status": "complete",
+    "region": "eu-west-1",
+    "rules": {
+     "scoutid-377cf394d740d27c1aa2b60525a7d811f5526661": {
+      "arn": "arn:aws:iam::111111111111:configrule/22",
+      "description": "Description-22-602",
+      "id": "ConfigRuleId-22",
+      "input_parameters": "InputParameters-22-94",
+      "maximum_execution_frequency": "Three_Hours",
+      "name": "ConfigRuleName-22",
+      "scope": {
+       "ComplianceResourceId": "ComplianceResourceId-22",
+       "ComplianceResourceTypes": [
+        "ComplianceResourceTypes-221-380"
+       ],
+       "ServicePrincipals": [
+        "ServicePrincipals-221-677"
+       ],
+       "TagKey": "TagKey-22-305",
+       "TagValue": "TagValue-22-585"
+      },
+      "source": {
+       "CustomPolicyDetails": {
+        "EnableDebugLogDelivery": true,
+        "PolicyRuntime": "PolicyRuntime-22-805",
+        "PolicyText": "PolicyText-22-233"
+       },
+       "Owner": "CUSTOM_LAMBDA",
+       "SourceDetails": [
+        {
+         "EventSource": "aws.config",
+         "MaximumExecutionFrequency": "TwentyFour_Hours",
+         "MessageType": "ScheduledNotification"
+        }
+       ],
+       "SourceIdentifier": "SourceIdentifier-22"
+      },
+      "state": "ACTIVE"
+     },
+     "scoutid-47983e87f09f59433f639cbd9b8be66f8107cdac": {
+      "arn": "arn:aws:iam::111111111111:configrule/12",
+      "description": "Description-12-602",
+      "id": "ConfigRuleId-12",
+      "input_parameters": "InputParameters-12-94",
+      "maximum_execution_frequency": "Twelve_Hours",
+      "name": "ConfigRuleName-12",
+      "scope": {
+       "ComplianceResourceId": "ComplianceResourceId-12",
+       "ComplianceResourceTypes": [
+        "ComplianceResourceTypes-121-380"
+       ],
+       "ServicePrincipals": [
+        "ServicePrincipals-121-677"
+       ],
+       "TagKey": "TagKey-12-305",
+       "TagValue": "TagValue-12-585"
+      },
+      "source": {
+       "CustomPolicyDetails": {
+        "EnableDebugLogDelivery": false,
+        "PolicyRuntime": "PolicyRuntime-12-805",
+        "PolicyText": "PolicyText-12-233"
+       },
+       "Owner": "AWS",
+       "SourceDetails": [
+        {
+         "EventSource": "aws.config",
+         "MaximumExecutionFrequency": "Twelve_Hours",
+         "MessageType": "OversizedConfigurationItemChangeNotification"
+        }
+       ],
+       "SourceIdentifier": "SourceIdentifier-12"
+      },
+      "state": "EVALUATING"
+     },
+     "scoutid-665b95b47a40af9b1cae47a5ad3c327cab5eac57": {
+      "arn": "arn:aws:iam::111111111111:configrule/21",
+      "description": "Description-21-602",
+      "id": "ConfigRuleId-21",
+      "input_parameters": "InputParameters-21-94",
+      "maximum_execution_frequency": "Three_Hours",
+      "name": "ConfigRuleName-21",
+      "scope": {
+       "ComplianceResourceId": "ComplianceResourceId-21",
+       "ComplianceResourceTypes": [
+        "ComplianceResourceTypes-211-380"
+       ],
+       "ServicePrincipals": [
+        "ServicePrincipals-211-677"
+       ],
+       "TagKey": "TagKey-21-305",
+       "TagValue": "TagValue-21-585"
+      },
+      "source": {
+       "CustomPolicyDetails": {
+        "EnableDebugLogDelivery": true,
+        "PolicyRuntime": "PolicyRuntime-21-805",
+        "PolicyText": "PolicyText-21-233"
+       },
+       "Owner": "CUSTOM_LAMBDA",
+       "SourceDetails": [
+        {
+         "EventSource": "aws.config",
+         "MaximumExecutionFrequency": "Six_Hours",
+         "MessageType": "ConfigurationSnapshotDeliveryCompleted"
+        }
+       ],
+       "SourceIdentifier": "SourceIdentifier-21"
+      },
+      "state": "DELETING_RESULTS"
+     },
+     "scoutid-9df0c1c01435a745198d84383b94c1f25b14277b": {
+      "arn": "arn:aws:iam::111111111111:configrule/11",
+      "description": "Description-11-602",
+      "id": "ConfigRuleId-11",
+      "input_parameters": "InputParameters-11-94",
+      "maximum_execution_frequency": "Three_Hours",
+      "name": "ConfigRuleName-11",
+      "scope": {
+       "ComplianceResourceId": "ComplianceResourceId-11",
+       "ComplianceResourceTypes": [
+        "ComplianceResourceTypes-111-380"
+       ],
+       "ServicePrincipals": [
+        "ServicePrincipals-111-677"
+       ],
+       "TagKey": "TagKey-11-305",
+       "TagValue": "TagValue-11-585"
+      },
+      "source": {
+       "CustomPolicyDetails": {
+        "EnableDebugLogDelivery": false,
+        "PolicyRuntime": "PolicyRuntime-11-805",
+        "PolicyText": "PolicyText-11-233"
+       },
+       "Owner": "AWS",
+       "SourceDetails": [
+        {
+         "EventSource": "aws.config",
+         "MaximumExecutionFrequency": "Six_Hours",
+         "MessageType": "ConfigurationItemChangeNotification"
+        }
+       ],
+       "SourceIdentifier": "SourceIdentifier-11"
+      },
+      "state": "DELETING"
+     }
+    },
+    "rules_count": 4
+   }
+  },
+  "regions_count": 1,
+  "rules_count": 4
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "config",
+    "partial",
+    "ConfigRules",
+    null
+   ],
+   [
+    "config",
+    "partial",
+    "Throttled",
+    null
+   ]
+  ],
+  "resources": "118b606eb014f555"
+ }
+}

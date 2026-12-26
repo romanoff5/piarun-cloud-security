@@ -1,0 +1,587 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "identities_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "identities": {
+      "scoutid-1aaf37e4517eca1eeec864e54ac8c2e6a6804b68": {
+       "DkimEnabled": true,
+       "DkimVerificationStatus": "NotStarted",
+       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-12-111",
+       "name": "Identities-12-111",
+       "policies": {
+        "PolicyNames-11-209": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-209"
+        },
+        "PolicyNames-12-209": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-209"
+        }
+       },
+       "policies_count": 2
+      },
+      "scoutid-8593043f51728edfeed278bc0911cdb6cb06293c": {
+       "DkimEnabled": true,
+       "DkimVerificationStatus": "NotStarted",
+       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-22-111",
+       "name": "Identities-22-111",
+       "policies": {
+        "PolicyNames-11-672": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-672"
+        },
+        "PolicyNames-12-672": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-672"
+        }
+       },
+       "policies_count": 2
+      },
+      "scoutid-c20435715138f835014637fcf65297406e59b8a4": {
+       "DkimEnabled": true,
+       "DkimVerificationStatus": "NotStarted",
+       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-11-111",
+       "name": "Identities-11-111",
+       "policies": {
+        "PolicyNames-11-115": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-115"
+        },
+        "PolicyNames-12-115": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-115"
+        }
+       },
+       "policies_count": 2
+      },
+      "scoutid-cbe9d6e35ec56faefc8508508faa8e95f92ca568": {
+       "DkimEnabled": true,
+       "DkimVerificationStatus": "NotStarted",
+       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-21-111",
+       "name": "Identities-21-111",
+       "policies": {
+        "PolicyNames-11-594": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-594"
+        },
+        "PolicyNames-12-594": {
+         "Statement": [
+          {
+           "Action": [
+            "s3:GetObject"
+           ],
+           "Condition": {
+            "Bool": {
+             "aws:SecureTransport": "true"
+            }
+           },
+           "Effect": "Allow",
+           "Principal": {
+            "AWS": "arn:aws:iam::111111111111:root"
+           },
+           "Resource": [
+            "arn:aws:s3:::reports/*"
+           ],
+           "Sid": "Read"
+          }
+         ],
+         "Version": "2012-10-17",
+         "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-594"
+        }
+       },
+       "policies_count": 2
+      }
+     },
+     "identities_count": 4,
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "61f5ea9d29904d33"
+  },
+  "ses:GetIdentityDkimAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "assessment",
+     "failed",
+     "ChildTaskError",
+     null
+    ],
+    [
+     "ses",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "77085b4396ff474a"
+  },
+  "ses:GetIdentityPolicies": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ses",
+     "denied",
+     "IdentityPoliciesAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "ses",
+     "failed",
+     "ResourceFetchFailed.policies",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "cd50fd0cd74d695a"
+  },
+  "ses:ListIdentities": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ses",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "77085b4396ff474a"
+  },
+  "ses:ListIdentityPolicies": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ses",
+     "denied",
+     "IdentityPoliciesAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "cd50fd0cd74d695a"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "ses:GetIdentityDkimAttributes": 4,
+  "ses:GetIdentityPolicies": 4,
+  "ses:ListIdentities": 2,
+  "ses:ListIdentityPolicies": 4,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "identities_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "identities": {
+     "scoutid-1aaf37e4517eca1eeec864e54ac8c2e6a6804b68": {
+      "DkimEnabled": true,
+      "DkimVerificationStatus": "NotStarted",
+      "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-12-111",
+      "name": "Identities-12-111",
+      "policies": {
+       "PolicyNames-11-209": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-209"
+       },
+       "PolicyNames-12-209": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-209"
+       }
+      },
+      "policies_count": 2
+     },
+     "scoutid-8593043f51728edfeed278bc0911cdb6cb06293c": {
+      "DkimEnabled": true,
+      "DkimVerificationStatus": "NotStarted",
+      "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-22-111",
+      "name": "Identities-22-111",
+      "policies": {
+       "PolicyNames-11-672": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-672"
+       },
+       "PolicyNames-12-672": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-672"
+       }
+      },
+      "policies_count": 2
+     },
+     "scoutid-c20435715138f835014637fcf65297406e59b8a4": {
+      "DkimEnabled": true,
+      "DkimVerificationStatus": "NotStarted",
+      "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-11-111",
+      "name": "Identities-11-111",
+      "policies": {
+       "PolicyNames-11-115": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-115"
+       },
+       "PolicyNames-12-115": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-115"
+       }
+      },
+      "policies_count": 2
+     },
+     "scoutid-cbe9d6e35ec56faefc8508508faa8e95f92ca568": {
+      "DkimEnabled": true,
+      "DkimVerificationStatus": "NotStarted",
+      "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-21-111",
+      "name": "Identities-21-111",
+      "policies": {
+       "PolicyNames-11-594": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-11-594"
+       },
+       "PolicyNames-12-594": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17",
+        "arn": "arn:aws:ses:eu-west-1::identity-policy/PolicyNames-12-594"
+       }
+      },
+      "policies_count": 2
+     }
+    },
+    "identities_count": 4,
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "ses",
+    "failed",
+    "ListIdentitiesThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "77085b4396ff474a"
+ }
+}

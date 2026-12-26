@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = 'docs/pci/ledger'
-GOVERNED = ('tests/contract/*', 'tests/test_pci02a_*.py', 'piarun/*')
+GOVERNED = ('tests/contract/*', 'tests/test_pci02a_*.py', 'tests/collection/*', 'tests/test_collection_*.py', 'piarun/*')
 FIELDS = {'component', 'ticket', 'date', 'kind', 'files', 'sources', 'decisions', 'author', 'exposure', 'reviewer', 'limits'}
 OPEN_SOURCES = {'provider-documentation', 'sdk-model', 'standard', 'law', 'requirement', 'observed-output', 'local-code'}
 KINDS = {'component': OPEN_SOURCES, 'contract-test': OPEN_SOURCES, 'description': OPEN_SOURCES,

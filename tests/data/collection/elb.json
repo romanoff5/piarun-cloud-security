@@ -1,0 +1,416 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "assessment",
+    "failed",
+    "ChildTaskError",
+    null
+   ],
+   [
+    "elb",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "elb_policies_count": 0,
+   "regions": {
+    "eu-west-1": {
+     "elb_policies": {},
+     "elb_policies_count": 0,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "e0dc8b4e79a491de"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "elb",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "2324450bd3770ac0"
+  },
+  "elb:DescribeLoadBalancerAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "f0401da9470fe77d"
+  },
+  "elb:DescribeLoadBalancerPolicies": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elb",
+     "denied",
+     "DescribeLoadBalancerPoliciesAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "d58b84722e1decd6"
+  },
+  "elb:DescribeLoadBalancers": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elb",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "97b3b266c70f0dd4"
+  },
+  "elb:DescribeTags": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "elb",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "f2561bc79fc1a382"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeVpcs": 1,
+  "elb:DescribeLoadBalancerAttributes": 4,
+  "elb:DescribeLoadBalancerPolicies": 4,
+  "elb:DescribeLoadBalancers": 2,
+  "elb:DescribeTags": 4,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "elb_policies_count": 8,
+  "external_attack_surface": {},
+  "regions": {
+   "eu-west-1": {
+    "elb_policies": {
+     "scoutid-11df6e42b46225f17b27e2858fd1d1e55fc943e3": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-11",
+        "AttributeValue": "AttributeValue-111-24"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-11",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-11",
+      "load_balancers": [
+       "LoadBalancerName-21"
+      ],
+      "name": "PolicyName-11",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-1ff0ce2cd07d646364d9601e3877bd471195fb05": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-12",
+        "AttributeValue": "AttributeValue-121-782"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-12",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-12",
+      "load_balancers": [
+       "LoadBalancerName-12"
+      ],
+      "name": "PolicyName-12",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-5b8aeed6306cd9e16a671344c4d6b50d20d228e5": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-11",
+        "AttributeValue": "AttributeValue-111-506"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-11",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-11",
+      "load_balancers": [
+       "LoadBalancerName-11"
+      ],
+      "name": "PolicyName-11",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-61acdcc1743c162dd68db3060b52efff692f9579": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-11",
+        "AttributeValue": "AttributeValue-111-804"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-11",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-11",
+      "load_balancers": [
+       "LoadBalancerName-22"
+      ],
+      "name": "PolicyName-11",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-716ef3f19988884713e02e3a2b5882be47d292cb": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-12",
+        "AttributeValue": "AttributeValue-121-804"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-12",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-12",
+      "load_balancers": [
+       "LoadBalancerName-22"
+      ],
+      "name": "PolicyName-12",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-8deba57c3914436656ea7db247b386c144d318d2": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-11",
+        "AttributeValue": "AttributeValue-111-782"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-11",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-11",
+      "load_balancers": [
+       "LoadBalancerName-12"
+      ],
+      "name": "PolicyName-11",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-9e8c1727edfd7288ba90f593df6b8a2b2e5bc646": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-12",
+        "AttributeValue": "AttributeValue-121-506"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-12",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-12",
+      "load_balancers": [
+       "LoadBalancerName-11"
+      ],
+      "name": "PolicyName-12",
+      "reference_security_policy": "not_applicable"
+     },
+     "scoutid-f1643e0deb918e43f50e9bd3e32aa5ec38bc0245": {
+      "PolicyAttributeDescriptions": [
+       {
+        "AttributeName": "AttributeName-12",
+        "AttributeValue": "AttributeValue-121-24"
+       }
+      ],
+      "PolicyTypeName": "PolicyTypeName-12",
+      "arn": "arn:aws:elb:eu-west-1::policy/PolicyName-12",
+      "load_balancers": [
+       "LoadBalancerName-21"
+      ],
+      "name": "PolicyName-12",
+      "reference_security_policy": "not_applicable"
+     }
+    },
+    "elb_policies_count": 8,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "default": false,
+      "elbs": {
+       "scoutid-21bcc1aa79419fc8e86ef95946a6ab77a6ea64b9": {
+        "AvailabilityZones": [
+         "AvailabilityZones-111-439"
+        ],
+        "CreatedTime": "2020-05-02 03:04:05+00:00",
+        "DNSName": "DNSName-11",
+        "Scheme": "Scheme-11-786",
+        "Subnets": [
+         "subnet-00000011"
+        ],
+        "arn": "arn:aws:elb:eu-west-1:111111111111:load-balancer/LoadBalancerName-11",
+        "attributes": {
+         "AccessLog": {
+          "EmitInterval": 3,
+          "Enabled": true,
+          "S3BucketName": "S3BucketName-11",
+          "S3BucketPrefix": "S3BucketPrefix-1-545"
+         },
+         "AdditionalAttributes": [
+          {
+           "Key": "Key-11-260",
+           "Value": "Value-11-366"
+          }
+         ],
+         "ConnectionDraining": {
+          "Enabled": true,
+          "Timeout": 55
+         },
+         "ConnectionSettings": {
+          "IdleTimeout": 18
+         },
+         "CrossZoneLoadBalancing": {
+          "Enabled": true
+         }
+        },
+        "instances": [
+         "i-00000011"
+        ],
+        "listeners": {
+         "24": {
+          "InstancePort": 15,
+          "InstanceProtocol": "InstanceProtocol-111-870",
+          "LoadBalancerPort": 24,
+          "Protocol": "Protocol-111-808",
+          "SSLCertificateId": "SSLCertificateId-11"
+         }
+        },
+        "name": "LoadBalancerName-11",
+        "security_groups": [
+         {
+          "GroupId": "sg-00000011"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        }
+       }
+      },
+      "elbs_count": 1,
+      "id": "vpc-00000011",
+      "name": "vpc-00000011",
+      "owner_id": "OwnerId-11",
+      "state": "deleting"
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "default": false,
+      "elbs": {
+       "scoutid-e4aa5ea027187df656e5c482c9a398556960635d": {
+        "AvailabilityZones": [
+         "AvailabilityZones-121-439"
+        ],
+        "CreatedTime": "2020-01-29 03:04:05+00:00",
+        "DNSName": "DNSName-12",
+        "Scheme": "Scheme-12-786",
+        "Subnets": [
+         "subnet-00000012"
+        ],
+        "arn": "arn:aws:elb:eu-west-1:111111111111:load-balancer/LoadBalancerName-12",
+        "attributes": {
+         "AccessLog": {
+          "EmitInterval": 65,
+          "Enabled": false,
+          "S3BucketName": "S3BucketName-12",
+          "S3BucketPrefix": "S3BucketPrefix-1-221"
+         },
+         "AdditionalAttributes": [
+          {
+           "Key": "Key-11-282",
+           "Value": "Value-11-421"
+          }
+         ],
+         "ConnectionDraining": {
+          "Enabled": false,
+          "Timeout": 64
+         },
+         "ConnectionSettings": {
+          "IdleTimeout": 41
+         },
+         "CrossZoneLoadBalancing": {
+          "Enabled": false
+         }
+        },
+        "instances": [
+         "i-00000012"
+        ],
+        "listeners": {
+         "55": {
+          "InstancePort": 2,
+          "InstanceProtocol": "InstanceProtocol-121-870",
+          "LoadBalancerPort": 55,
+          "Protocol": "Protocol-121-808",
+          "SSLCertificateId": "SSLCertificateId-12"
+         }
+        },
+        "name": "LoadBalancerName-12",
+        "security_groups": [
+         {
+          "GroupId": "sg-00000012"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        }
+       }
+      },
+      "elbs_count": 1,
+      "id": "vpc-00000012",
+      "name": "vpc-00000012",
+      "owner_id": "OwnerId-12",
+      "state": "deleting"
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "elb",
+    "failed",
+    "DescribeLoadBalancersThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "97b3b266c70f0dd4"
+ }
+}

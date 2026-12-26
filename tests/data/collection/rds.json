@@ -1,0 +1,1536 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "rds",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBParametersIncomplete",
+    null
+   ]
+  ],
+  "resources": {
+   "clusters_count": 4,
+   "instances_count": 0,
+   "parameter_groups_count": 4,
+   "proxies_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "clusters": {
+      "scoutid-36f0d9bb5982ae4cfa5f16c19cca969d882531b7": {
+       "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/21",
+       "DBClusterIdentifier": "DBClusterIdentifier-21",
+       "DBClusterMembers": [],
+       "DeletionProtection": null,
+       "Engine": null,
+       "Status": null,
+       "id": "scoutid-36f0d9bb5982ae4cfa5f16c19cca969d882531b7",
+       "name": "DBClusterIdentifier-21",
+       "p1_backup_evidence": {
+        "actual_restore_success_verified": false,
+        "last_recovery_point_arn": null,
+        "native_snapshot_coverage_evaluated": false,
+        "reason": "backup_region_not_selected_or_collected",
+        "scope": "aws_backup_only",
+        "source": "backup.ListProtectedResources"
+       },
+       "p1_backup_evidence_status": "unknown",
+       "rds_alarm_evidence": [],
+       "rds_alarm_status": "unknown",
+       "rds_event_subscription_evidence": [],
+       "rds_event_subscription_status": "unknown"
+      },
+      "scoutid-b1dcd0192c5aeb3f13022775e65b70b2ad4ab3ac": {
+       "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/22",
+       "DBClusterIdentifier": "DBClusterIdentifier-22",
+       "DBClusterMembers": [],
+       "DeletionProtection": null,
+       "Engine": null,
+       "Status": null,
+       "id": "scoutid-b1dcd0192c5aeb3f13022775e65b70b2ad4ab3ac",
+       "name": "DBClusterIdentifier-22",
+       "p1_backup_evidence": {
+        "actual_restore_success_verified": false,
+        "last_recovery_point_arn": null,
+        "native_snapshot_coverage_evaluated": false,
+        "reason": "backup_region_not_selected_or_collected",
+        "scope": "aws_backup_only",
+        "source": "backup.ListProtectedResources"
+       },
+       "p1_backup_evidence_status": "unknown",
+       "rds_alarm_evidence": [],
+       "rds_alarm_status": "unknown",
+       "rds_event_subscription_evidence": [],
+       "rds_event_subscription_status": "unknown"
+      },
+      "scoutid-d2aac30bf5dabdfaf02b43652fd64880a48fd806": {
+       "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/11",
+       "DBClusterIdentifier": "DBClusterIdentifier-11",
+       "DBClusterMembers": [],
+       "DeletionProtection": null,
+       "Engine": null,
+       "Status": null,
+       "id": "scoutid-d2aac30bf5dabdfaf02b43652fd64880a48fd806",
+       "name": "DBClusterIdentifier-11",
+       "p1_backup_evidence": {
+        "actual_restore_success_verified": false,
+        "last_recovery_point_arn": null,
+        "native_snapshot_coverage_evaluated": false,
+        "reason": "backup_region_not_selected_or_collected",
+        "scope": "aws_backup_only",
+        "source": "backup.ListProtectedResources"
+       },
+       "p1_backup_evidence_status": "unknown",
+       "rds_alarm_evidence": [],
+       "rds_alarm_status": "unknown",
+       "rds_event_subscription_evidence": [],
+       "rds_event_subscription_status": "unknown"
+      },
+      "scoutid-d96897c8488f6f83e6d95c9818545cc422366584": {
+       "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/12",
+       "DBClusterIdentifier": "DBClusterIdentifier-12",
+       "DBClusterMembers": [],
+       "DeletionProtection": null,
+       "Engine": null,
+       "Status": null,
+       "id": "scoutid-d96897c8488f6f83e6d95c9818545cc422366584",
+       "name": "DBClusterIdentifier-12",
+       "p1_backup_evidence": {
+        "actual_restore_success_verified": false,
+        "last_recovery_point_arn": null,
+        "native_snapshot_coverage_evaluated": false,
+        "reason": "backup_region_not_selected_or_collected",
+        "scope": "aws_backup_only",
+        "source": "backup.ListProtectedResources"
+       },
+       "p1_backup_evidence_status": "unknown",
+       "rds_alarm_evidence": [],
+       "rds_alarm_status": "unknown",
+       "rds_event_subscription_evidence": [],
+       "rds_event_subscription_status": "unknown"
+      }
+     },
+     "clusters_count": 4,
+     "event_subscriptions": [
+      {
+       "CustSubscriptionId": "CustSubscriptionId-11",
+       "CustomerAwsId": "CustomerAwsId-11",
+       "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/11",
+       "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/11"
+      },
+      {
+       "CustSubscriptionId": "CustSubscriptionId-12",
+       "CustomerAwsId": "CustomerAwsId-12",
+       "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/12",
+       "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/12"
+      },
+      {
+       "CustSubscriptionId": "CustSubscriptionId-21",
+       "CustomerAwsId": "CustomerAwsId-21",
+       "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/21",
+       "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/21"
+      },
+      {
+       "CustSubscriptionId": "CustSubscriptionId-22",
+       "CustomerAwsId": "CustomerAwsId-22",
+       "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/22",
+       "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/22"
+      }
+     ],
+     "event_subscriptions_inventory_status": "complete",
+     "id": "eu-west-1",
+     "instances_count": 0,
+     "name": "eu-west-1",
+     "parameter_groups": {
+      "scoutid-097b4125cfde24a7a50c81af3675b5ac1003824d": {
+       "arn": "arn:aws:iam::111111111111:dbparametergroup/11",
+       "name": "DBParameterGroupName-11",
+       "parameters": {}
+      },
+      "scoutid-16de48481aac851065803ef244149caec3fe65b9": {
+       "arn": "arn:aws:iam::111111111111:dbparametergroup/21",
+       "name": "DBParameterGroupName-21",
+       "parameters": {}
+      },
+      "scoutid-7582b4b34edbbfe02cd7f835189c6c71aa1d90c4": {
+       "arn": "arn:aws:iam::111111111111:dbparametergroup/12",
+       "name": "DBParameterGroupName-12",
+       "parameters": {}
+      },
+      "scoutid-d0e39554c397c60b31ec82f4c57f961147275b46": {
+       "arn": "arn:aws:iam::111111111111:dbparametergroup/22",
+       "name": "DBParameterGroupName-22",
+       "parameters": {}
+      }
+     },
+     "parameter_groups_count": 4,
+     "proxies": {
+      "scoutid-23ae24aa9e071f2e3e930b55232f013381919327": {
+       "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/12",
+       "DBProxyName": "DBProxyName-12",
+       "EngineFamily": null,
+       "RequireTLS": null,
+       "Status": null,
+       "VpcId": "vpc-00000012",
+       "id": "scoutid-23ae24aa9e071f2e3e930b55232f013381919327",
+       "name": "DBProxyName-12",
+       "region": "eu-west-1",
+       "target_collection_status": "complete",
+       "target_health_status": "unknown",
+       "targets": [],
+       "targets_count": 4,
+       "tls_status": "unknown"
+      },
+      "scoutid-5557e3793c3c2bbc7693ceb7f8258e066986f558": {
+       "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/22",
+       "DBProxyName": "DBProxyName-22",
+       "EngineFamily": null,
+       "RequireTLS": null,
+       "Status": null,
+       "VpcId": "vpc-00000022",
+       "id": "scoutid-5557e3793c3c2bbc7693ceb7f8258e066986f558",
+       "name": "DBProxyName-22",
+       "region": "eu-west-1",
+       "target_collection_status": "complete",
+       "target_health_status": "unknown",
+       "targets": [],
+       "targets_count": 4,
+       "tls_status": "unknown"
+      },
+      "scoutid-b450cc48ac113449bf4f7ff26d73e0f9384a9332": {
+       "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/21",
+       "DBProxyName": "DBProxyName-21",
+       "EngineFamily": null,
+       "RequireTLS": null,
+       "Status": null,
+       "VpcId": "vpc-00000021",
+       "id": "scoutid-b450cc48ac113449bf4f7ff26d73e0f9384a9332",
+       "name": "DBProxyName-21",
+       "region": "eu-west-1",
+       "target_collection_status": "complete",
+       "target_health_status": "unknown",
+       "targets": [],
+       "targets_count": 4,
+       "tls_status": "unknown"
+      },
+      "scoutid-e5d30ff4d5be35b25d1a405be921118e7eeded8b": {
+       "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/11",
+       "DBProxyName": "DBProxyName-11",
+       "EngineFamily": null,
+       "RequireTLS": null,
+       "Status": null,
+       "VpcId": "vpc-00000011",
+       "id": "scoutid-e5d30ff4d5be35b25d1a405be921118e7eeded8b",
+       "name": "DBProxyName-11",
+       "region": "eu-west-1",
+       "target_collection_status": "complete",
+       "target_health_status": "unknown",
+       "targets": [],
+       "targets_count": 4,
+       "tls_status": "unknown"
+      }
+     },
+     "proxies_count": 4,
+     "proxies_inventory_status": "complete",
+     "region": "eu-west-1",
+     "security_groups": {
+      "scoutid-46b01801ae802c102de2d6b2f6e58e9d23a1714b": {
+       "OwnerId": "OwnerId-21",
+       "VpcId": "vpc-00000021",
+       "arn": "arn:aws:iam::111111111111:dbsecuritygroup/21",
+       "name": "DBSecurityGroupName-21"
+      },
+      "scoutid-61e66d4b96765c7c0142a9d55ef32192a8c32516": {
+       "OwnerId": "OwnerId-11",
+       "VpcId": "vpc-00000011",
+       "arn": "arn:aws:iam::111111111111:dbsecuritygroup/11",
+       "name": "DBSecurityGroupName-11"
+      },
+      "scoutid-637c64c5b50993d55012c1e60871fbef574d4c37": {
+       "OwnerId": "OwnerId-22",
+       "VpcId": "vpc-00000022",
+       "arn": "arn:aws:iam::111111111111:dbsecuritygroup/22",
+       "name": "DBSecurityGroupName-22"
+      },
+      "scoutid-98d1a0ded969704f4cd42e60d2d6903d19abd8cc": {
+       "OwnerId": "OwnerId-12",
+       "VpcId": "vpc-00000012",
+       "arn": "arn:aws:iam::111111111111:dbsecuritygroup/12",
+       "name": "DBSecurityGroupName-12"
+      }
+     },
+     "security_groups_count": 4,
+     "snapshots_count": 0,
+     "subnet_groups_count": 0,
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1,
+   "security_groups_count": 4,
+   "snapshots_count": 0,
+   "subnet_groups_count": 0
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "5d7c1faa4a17c467"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "rds",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "63ce11f37f307d5d"
+  },
+  "rds:DescribeDBClusterSnapshotAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "partial",
+     "DescribeClusterSnapshotAttributesIncomplete",
+     null
+    ]
+   ],
+   "resources": "722ac820a804d844"
+  },
+  "rds:DescribeDBClusterSnapshots": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "f53ff641ddc0b562"
+  },
+  "rds:DescribeDBClusters": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "rds",
+     "partial",
+     "DescribeClusterMemberIncomplete",
+     null
+    ]
+   ],
+   "resources": "52db8f9d7411d117"
+  },
+  "rds:DescribeDBInstances": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "f12282ea6ea67659"
+  },
+  "rds:DescribeDBParameterGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "588afda3ea05f929"
+  },
+  "rds:DescribeDBParameters": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "0d0f3a5c2451a63d"
+  },
+  "rds:DescribeDBProxies": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "rds",
+     "partial",
+     "DescribeDBProxiesIncomplete",
+     null
+    ]
+   ],
+   "resources": "e9f7e4354881a0ac"
+  },
+  "rds:DescribeDBProxyTargets": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "DescribeDBProxyTargetsAccessDenied",
+     null
+    ],
+    [
+     "rds",
+     "partial",
+     "DBProxyTargetInventoryIncomplete",
+     null
+    ],
+    [
+     "rds",
+     "partial",
+     "DescribeDBProxyTargetsIncomplete",
+     null
+    ]
+   ],
+   "resources": "c703744a9ead311d"
+  },
+  "rds:DescribeDBSecurityGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "54cb8c4e4779c2ff"
+  },
+  "rds:DescribeDBSnapshotAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "partial",
+     "DescribeSnapshotAttributesIncomplete",
+     null
+    ]
+   ],
+   "resources": "a381f28149767e61"
+  },
+  "rds:DescribeDBSnapshots": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "ce8f13284939a3c1"
+  },
+  "rds:DescribeDBSubnetGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "5a729eb7bab42b7d"
+  },
+  "rds:DescribeEventSubscriptions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "rds",
+     "denied",
+     "DescribeEventSubscriptionsAccessDenied",
+     null
+    ],
+    [
+     "rds",
+     "partial",
+     "DescribeEventSubscriptionsIncomplete",
+     null
+    ]
+   ],
+   "resources": "4c461d2b2b21c31a"
+  },
+  "rds:ListTagsForResource": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "rds",
+     "partial",
+     "ListDBInstanceTagsIncomplete",
+     null
+    ]
+   ],
+   "resources": "a55592cbd0fca6f1"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeVpcs": 1,
+  "rds:DescribeDBClusterSnapshotAttributes": 4,
+  "rds:DescribeDBClusterSnapshots": 2,
+  "rds:DescribeDBClusters": 6,
+  "rds:DescribeDBInstances": 2,
+  "rds:DescribeDBParameterGroups": 2,
+  "rds:DescribeDBParameters": 8,
+  "rds:DescribeDBProxies": 2,
+  "rds:DescribeDBProxyTargets": 8,
+  "rds:DescribeDBSecurityGroups": 2,
+  "rds:DescribeDBSnapshotAttributes": 4,
+  "rds:DescribeDBSnapshots": 2,
+  "rds:DescribeDBSubnetGroups": 2,
+  "rds:DescribeEventSubscriptions": 2,
+  "rds:ListTagsForResource": 4,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "clusters_count": 4,
+  "external_attack_surface": {
+   "Address-11-380": {
+    "protocols": {}
+   },
+   "Address-12-380": {
+    "protocols": {}
+   }
+  },
+  "instances_count": 2,
+  "parameter_groups_count": 4,
+  "proxies_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "clusters": {
+     "scoutid-36f0d9bb5982ae4cfa5f16c19cca969d882531b7": {
+      "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/21",
+      "DBClusterIdentifier": "DBClusterIdentifier-21",
+      "DBClusterMembers": [
+       "DBInstanceIdentifier-21"
+      ],
+      "DeletionProtection": true,
+      "Engine": "Engine-21-228",
+      "Status": "Status-21-437",
+      "id": "scoutid-36f0d9bb5982ae4cfa5f16c19cca969d882531b7",
+      "name": "DBClusterIdentifier-21",
+      "p1_backup_evidence": {
+       "actual_restore_success_verified": false,
+       "last_recovery_point_arn": null,
+       "native_snapshot_coverage_evaluated": false,
+       "reason": "backup_region_not_selected_or_collected",
+       "scope": "aws_backup_only",
+       "source": "backup.ListProtectedResources"
+      },
+      "p1_backup_evidence_status": "unknown",
+      "rds_alarm_evidence": [],
+      "rds_alarm_status": "unknown",
+      "rds_event_subscription_evidence": [],
+      "rds_event_subscription_status": "missing"
+     },
+     "scoutid-b1dcd0192c5aeb3f13022775e65b70b2ad4ab3ac": {
+      "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/22",
+      "DBClusterIdentifier": "DBClusterIdentifier-22",
+      "DBClusterMembers": [
+       "DBInstanceIdentifier-22"
+      ],
+      "DeletionProtection": true,
+      "Engine": "Engine-22-228",
+      "Status": "Status-22-437",
+      "id": "scoutid-b1dcd0192c5aeb3f13022775e65b70b2ad4ab3ac",
+      "name": "DBClusterIdentifier-22",
+      "p1_backup_evidence": {
+       "actual_restore_success_verified": false,
+       "last_recovery_point_arn": null,
+       "native_snapshot_coverage_evaluated": false,
+       "reason": "backup_region_not_selected_or_collected",
+       "scope": "aws_backup_only",
+       "source": "backup.ListProtectedResources"
+      },
+      "p1_backup_evidence_status": "unknown",
+      "rds_alarm_evidence": [],
+      "rds_alarm_status": "unknown",
+      "rds_event_subscription_evidence": [],
+      "rds_event_subscription_status": "missing"
+     },
+     "scoutid-d2aac30bf5dabdfaf02b43652fd64880a48fd806": {
+      "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/11",
+      "DBClusterIdentifier": "DBClusterIdentifier-11",
+      "DBClusterMembers": [
+       "DBInstanceIdentifier-11"
+      ],
+      "DeletionProtection": false,
+      "Engine": "Engine-11-228",
+      "Status": "Status-11-437",
+      "id": "scoutid-d2aac30bf5dabdfaf02b43652fd64880a48fd806",
+      "name": "DBClusterIdentifier-11",
+      "p1_backup_evidence": {
+       "actual_restore_success_verified": false,
+       "last_recovery_point_arn": null,
+       "native_snapshot_coverage_evaluated": false,
+       "reason": "backup_region_not_selected_or_collected",
+       "scope": "aws_backup_only",
+       "source": "backup.ListProtectedResources"
+      },
+      "p1_backup_evidence_status": "unknown",
+      "rds_alarm_evidence": [],
+      "rds_alarm_status": "unknown",
+      "rds_event_subscription_evidence": [],
+      "rds_event_subscription_status": "missing"
+     },
+     "scoutid-d96897c8488f6f83e6d95c9818545cc422366584": {
+      "DBClusterArn": "arn:aws:iam::111111111111:dbcluster/12",
+      "DBClusterIdentifier": "DBClusterIdentifier-12",
+      "DBClusterMembers": [
+       "DBInstanceIdentifier-12"
+      ],
+      "DeletionProtection": false,
+      "Engine": "Engine-12-228",
+      "Status": "Status-12-437",
+      "id": "scoutid-d96897c8488f6f83e6d95c9818545cc422366584",
+      "name": "DBClusterIdentifier-12",
+      "p1_backup_evidence": {
+       "actual_restore_success_verified": false,
+       "last_recovery_point_arn": null,
+       "native_snapshot_coverage_evaluated": false,
+       "reason": "backup_region_not_selected_or_collected",
+       "scope": "aws_backup_only",
+       "source": "backup.ListProtectedResources"
+      },
+      "p1_backup_evidence_status": "unknown",
+      "rds_alarm_evidence": [],
+      "rds_alarm_status": "unknown",
+      "rds_event_subscription_evidence": [],
+      "rds_event_subscription_status": "missing"
+     }
+    },
+    "clusters_count": 4,
+    "event_subscriptions": [
+     {
+      "CustSubscriptionId": "CustSubscriptionId-11",
+      "CustomerAwsId": "CustomerAwsId-11",
+      "Enabled": true,
+      "EventCategoriesList": [
+       "EventCategoriesList-111-883"
+      ],
+      "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/11",
+      "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/11",
+      "SourceIdsList": [
+       "SourceIdsList-111-540"
+      ],
+      "SourceType": "SourceType-11-323",
+      "Status": "Status-11-437",
+      "SubscriptionCreationTime": "SubscriptionCreationTime-11-80"
+     },
+     {
+      "CustSubscriptionId": "CustSubscriptionId-12",
+      "CustomerAwsId": "CustomerAwsId-12",
+      "Enabled": true,
+      "EventCategoriesList": [
+       "EventCategoriesList-121-883"
+      ],
+      "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/12",
+      "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/12",
+      "SourceIdsList": [
+       "SourceIdsList-121-540"
+      ],
+      "SourceType": "SourceType-12-323",
+      "Status": "Status-12-437",
+      "SubscriptionCreationTime": "SubscriptionCreationTime-12-80"
+     },
+     {
+      "CustSubscriptionId": "CustSubscriptionId-21",
+      "CustomerAwsId": "CustomerAwsId-21",
+      "Enabled": false,
+      "EventCategoriesList": [
+       "EventCategoriesList-211-883"
+      ],
+      "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/21",
+      "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/21",
+      "SourceIdsList": [
+       "SourceIdsList-211-540"
+      ],
+      "SourceType": "SourceType-21-323",
+      "Status": "Status-21-437",
+      "SubscriptionCreationTime": "SubscriptionCreationTime-21-80"
+     },
+     {
+      "CustSubscriptionId": "CustSubscriptionId-22",
+      "CustomerAwsId": "CustomerAwsId-22",
+      "Enabled": false,
+      "EventCategoriesList": [
+       "EventCategoriesList-221-883"
+      ],
+      "EventSubscriptionArn": "arn:aws:iam::111111111111:eventsubscription/22",
+      "SnsTopicArn": "arn:aws:iam::111111111111:snstopic/22",
+      "SourceIdsList": [
+       "SourceIdsList-221-540"
+      ],
+      "SourceType": "SourceType-22-323",
+      "Status": "Status-22-437",
+      "SubscriptionCreationTime": "SubscriptionCreationTime-22-80"
+     }
+    ],
+    "event_subscriptions_inventory_status": "complete",
+    "id": "eu-west-1",
+    "instances_count": 2,
+    "name": "eu-west-1",
+    "parameter_groups": {
+     "scoutid-097b4125cfde24a7a50c81af3675b5ac1003824d": {
+      "DBParameterGroupFamily": "DBParameterGroupFamily-11-280",
+      "Description": "Description-11-602",
+      "arn": "arn:aws:iam::111111111111:dbparametergroup/11",
+      "name": "DBParameterGroupName-11",
+      "parameters": {
+       "ParameterName-21": {
+        "AllowedValues": "AllowedValues-21-379",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-21-537",
+        "DataType": "DataType-21-902",
+        "Description": "Description-21-741",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-21-139",
+        "ParameterValue": "ParameterValue-21-301",
+        "Source": "Source-21-157",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-211-194"
+        ]
+       },
+       "ParameterName-22": {
+        "AllowedValues": "AllowedValues-22-379",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-22-537",
+        "DataType": "DataType-22-902",
+        "Description": "Description-22-741",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-22-139",
+        "ParameterValue": "ParameterValue-22-301",
+        "Source": "Source-22-157",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-221-194"
+        ]
+       }
+      }
+     },
+     "scoutid-16de48481aac851065803ef244149caec3fe65b9": {
+      "DBParameterGroupFamily": "DBParameterGroupFamily-21-280",
+      "Description": "Description-21-602",
+      "arn": "arn:aws:iam::111111111111:dbparametergroup/21",
+      "name": "DBParameterGroupName-21",
+      "parameters": {
+       "ParameterName-21": {
+        "AllowedValues": "AllowedValues-21-863",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-21-351",
+        "DataType": "DataType-21-486",
+        "Description": "Description-21-356",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-21-627",
+        "ParameterValue": "ParameterValue-21-927",
+        "Source": "Source-21-150",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-211-850"
+        ]
+       },
+       "ParameterName-22": {
+        "AllowedValues": "AllowedValues-22-863",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-22-351",
+        "DataType": "DataType-22-486",
+        "Description": "Description-22-356",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-22-627",
+        "ParameterValue": "ParameterValue-22-927",
+        "Source": "Source-22-150",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-221-850"
+        ]
+       }
+      }
+     },
+     "scoutid-7582b4b34edbbfe02cd7f835189c6c71aa1d90c4": {
+      "DBParameterGroupFamily": "DBParameterGroupFamily-12-280",
+      "Description": "Description-12-602",
+      "arn": "arn:aws:iam::111111111111:dbparametergroup/12",
+      "name": "DBParameterGroupName-12",
+      "parameters": {
+       "ParameterName-21": {
+        "AllowedValues": "AllowedValues-21-497",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-21-633",
+        "DataType": "DataType-21-871",
+        "Description": "Description-21-790",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-21-942",
+        "ParameterValue": "ParameterValue-21-337",
+        "Source": "Source-21-800",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-211-463"
+        ]
+       },
+       "ParameterName-22": {
+        "AllowedValues": "AllowedValues-22-497",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-22-633",
+        "DataType": "DataType-22-871",
+        "Description": "Description-22-790",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-22-942",
+        "ParameterValue": "ParameterValue-22-337",
+        "Source": "Source-22-800",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-221-463"
+        ]
+       }
+      }
+     },
+     "scoutid-d0e39554c397c60b31ec82f4c57f961147275b46": {
+      "DBParameterGroupFamily": "DBParameterGroupFamily-22-280",
+      "Description": "Description-22-602",
+      "arn": "arn:aws:iam::111111111111:dbparametergroup/22",
+      "name": "DBParameterGroupName-22",
+      "parameters": {
+       "ParameterName-21": {
+        "AllowedValues": "AllowedValues-21-757",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-21-959",
+        "DataType": "DataType-21-647",
+        "Description": "Description-21-751",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-21-742",
+        "ParameterValue": "ParameterValue-21-91",
+        "Source": "Source-21-539",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-211-687"
+        ]
+       },
+       "ParameterName-22": {
+        "AllowedValues": "AllowedValues-22-757",
+        "ApplyMethod": "immediate",
+        "ApplyType": "ApplyType-22-959",
+        "DataType": "DataType-22-647",
+        "Description": "Description-22-751",
+        "IsModifiable": true,
+        "MinimumEngineVersion": "MinimumEngineVersion-22-742",
+        "ParameterValue": "ParameterValue-22-91",
+        "Source": "Source-22-539",
+        "SupportedEngineModes": [
+         "SupportedEngineModes-221-687"
+        ]
+       }
+      }
+     }
+    },
+    "parameter_groups_count": 4,
+    "proxies": {
+     "scoutid-23ae24aa9e071f2e3e930b55232f013381919327": {
+      "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/12",
+      "DBProxyName": "DBProxyName-12",
+      "EngineFamily": "EngineFamily-12-496",
+      "RequireTLS": false,
+      "Status": "available",
+      "VpcId": "vpc-00000012",
+      "id": "scoutid-23ae24aa9e071f2e3e930b55232f013381919327",
+      "name": "DBProxyName-12",
+      "region": "eu-west-1",
+      "target_collection_status": "complete",
+      "target_health_status": "degraded",
+      "targets": [
+       {
+        "health_reason": "UNREACHABLE",
+        "health_state": "UNAVAILABLE",
+        "rds_resource_id": "RdsResourceId-11",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/11",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "INVALID_REPLICATION_STATE",
+        "health_state": "REGISTERING",
+        "rds_resource_id": "RdsResourceId-12",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/12",
+        "type": "RDS_SERVERLESS_ENDPOINT"
+       },
+       {
+        "health_reason": "PROMOTED",
+        "health_state": "AVAILABLE",
+        "rds_resource_id": "RdsResourceId-21",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/21",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "PROMOTED",
+        "health_state": "UNUSED",
+        "rds_resource_id": "RdsResourceId-22",
+        "role": "READ_WRITE",
+        "target_arn": "arn:aws:iam::111111111111:target/22",
+        "type": "RDS_INSTANCE"
+       }
+      ],
+      "targets_count": 4,
+      "tls_status": "disabled"
+     },
+     "scoutid-5557e3793c3c2bbc7693ceb7f8258e066986f558": {
+      "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/22",
+      "DBProxyName": "DBProxyName-22",
+      "EngineFamily": "EngineFamily-22-496",
+      "RequireTLS": true,
+      "Status": "incompatible-network",
+      "VpcId": "vpc-00000022",
+      "id": "scoutid-5557e3793c3c2bbc7693ceb7f8258e066986f558",
+      "name": "DBProxyName-22",
+      "region": "eu-west-1",
+      "target_collection_status": "complete",
+      "target_health_status": "unknown",
+      "targets": [
+       {
+        "health_reason": "UNREACHABLE",
+        "health_state": "UNUSED",
+        "rds_resource_id": "RdsResourceId-11",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/11",
+        "type": "RDS_INSTANCE"
+       },
+       {
+        "health_reason": "INVALID_REPLICATION_STATE",
+        "health_state": "AVAILABLE",
+        "rds_resource_id": "RdsResourceId-12",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/12",
+        "type": "RDS_SERVERLESS_ENDPOINT"
+       },
+       {
+        "health_reason": "PROMOTED",
+        "health_state": "REGISTERING",
+        "rds_resource_id": "RdsResourceId-21",
+        "role": "READ_WRITE",
+        "target_arn": "arn:aws:iam::111111111111:target/21",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "PROMOTED",
+        "health_state": "UNAVAILABLE",
+        "rds_resource_id": "RdsResourceId-22",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/22",
+        "type": "TRACKED_CLUSTER"
+       }
+      ],
+      "targets_count": 4,
+      "tls_status": "enforced"
+     },
+     "scoutid-b450cc48ac113449bf4f7ff26d73e0f9384a9332": {
+      "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/21",
+      "DBProxyName": "DBProxyName-21",
+      "EngineFamily": "EngineFamily-21-496",
+      "RequireTLS": true,
+      "Status": "available",
+      "VpcId": "vpc-00000021",
+      "id": "scoutid-b450cc48ac113449bf4f7ff26d73e0f9384a9332",
+      "name": "DBProxyName-21",
+      "region": "eu-west-1",
+      "target_collection_status": "complete",
+      "target_health_status": "degraded",
+      "targets": [
+       {
+        "health_reason": "PENDING_PROXY_CAPACITY",
+        "health_state": "REGISTERING",
+        "rds_resource_id": "RdsResourceId-11",
+        "role": "READ_WRITE",
+        "target_arn": "arn:aws:iam::111111111111:target/11",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "PROMOTED",
+        "health_state": "UNAVAILABLE",
+        "rds_resource_id": "RdsResourceId-12",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/12",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "UNREACHABLE",
+        "health_state": "UNUSED",
+        "rds_resource_id": "RdsResourceId-21",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/21",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "UNREACHABLE",
+        "health_state": "AVAILABLE",
+        "rds_resource_id": "RdsResourceId-22",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/22",
+        "type": "TRACKED_CLUSTER"
+       }
+      ],
+      "targets_count": 4,
+      "tls_status": "enforced"
+     },
+     "scoutid-e5d30ff4d5be35b25d1a405be921118e7eeded8b": {
+      "DBProxyArn": "arn:aws:iam::111111111111:dbproxy/11",
+      "DBProxyName": "DBProxyName-11",
+      "EngineFamily": "EngineFamily-11-496",
+      "RequireTLS": false,
+      "Status": "deleting",
+      "VpcId": "vpc-00000011",
+      "id": "scoutid-e5d30ff4d5be35b25d1a405be921118e7eeded8b",
+      "name": "DBProxyName-11",
+      "region": "eu-west-1",
+      "target_collection_status": "complete",
+      "target_health_status": "not_applicable",
+      "targets": [
+       {
+        "health_reason": "CONNECTION_FAILED",
+        "health_state": "AVAILABLE",
+        "rds_resource_id": "RdsResourceId-11",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/11",
+        "type": "RDS_SERVERLESS_ENDPOINT"
+       },
+       {
+        "health_reason": "CONNECTION_FAILED",
+        "health_state": "UNUSED",
+        "rds_resource_id": "RdsResourceId-12",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/12",
+        "type": "TRACKED_CLUSTER"
+       },
+       {
+        "health_reason": "UNREACHABLE",
+        "health_state": "UNAVAILABLE",
+        "rds_resource_id": "RdsResourceId-21",
+        "role": "READ_ONLY",
+        "target_arn": "arn:aws:iam::111111111111:target/21",
+        "type": "RDS_INSTANCE"
+       },
+       {
+        "health_reason": "INVALID_REPLICATION_STATE",
+        "health_state": "REGISTERING",
+        "rds_resource_id": "RdsResourceId-22",
+        "role": "UNKNOWN",
+        "target_arn": "arn:aws:iam::111111111111:target/22",
+        "type": "RDS_SERVERLESS_ENDPOINT"
+       }
+      ],
+      "targets_count": 4,
+      "tls_status": "disabled"
+     }
+    },
+    "proxies_count": 4,
+    "proxies_inventory_status": "complete",
+    "region": "eu-west-1",
+    "security_groups": {
+     "scoutid-46b01801ae802c102de2d6b2f6e58e9d23a1714b": {
+      "DBSecurityGroupDescription": "DBSecurityGroupDescription-21-134",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupId": "EC2SecurityGroupId-21",
+        "EC2SecurityGroupName": "EC2SecurityGroupName-21",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-21",
+        "Status": "Status-211-437"
+       }
+      ],
+      "IPRanges": [
+       {
+        "CIDRIP": "CIDRIP-211-218",
+        "Status": "Status-211-437"
+       }
+      ],
+      "OwnerId": "OwnerId-21",
+      "VpcId": "vpc-00000021",
+      "arn": "arn:aws:iam::111111111111:dbsecuritygroup/21",
+      "name": "DBSecurityGroupName-21"
+     },
+     "scoutid-61e66d4b96765c7c0142a9d55ef32192a8c32516": {
+      "DBSecurityGroupDescription": "DBSecurityGroupDescription-11-134",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupId": "EC2SecurityGroupId-11",
+        "EC2SecurityGroupName": "EC2SecurityGroupName-11",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-11",
+        "Status": "Status-111-437"
+       }
+      ],
+      "IPRanges": [
+       {
+        "CIDRIP": "CIDRIP-111-218",
+        "Status": "Status-111-437"
+       }
+      ],
+      "OwnerId": "OwnerId-11",
+      "VpcId": "vpc-00000011",
+      "arn": "arn:aws:iam::111111111111:dbsecuritygroup/11",
+      "name": "DBSecurityGroupName-11"
+     },
+     "scoutid-637c64c5b50993d55012c1e60871fbef574d4c37": {
+      "DBSecurityGroupDescription": "DBSecurityGroupDescription-22-134",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupId": "EC2SecurityGroupId-22",
+        "EC2SecurityGroupName": "EC2SecurityGroupName-22",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-22",
+        "Status": "Status-221-437"
+       }
+      ],
+      "IPRanges": [
+       {
+        "CIDRIP": "CIDRIP-221-218",
+        "Status": "Status-221-437"
+       }
+      ],
+      "OwnerId": "OwnerId-22",
+      "VpcId": "vpc-00000022",
+      "arn": "arn:aws:iam::111111111111:dbsecuritygroup/22",
+      "name": "DBSecurityGroupName-22"
+     },
+     "scoutid-98d1a0ded969704f4cd42e60d2d6903d19abd8cc": {
+      "DBSecurityGroupDescription": "DBSecurityGroupDescription-12-134",
+      "EC2SecurityGroups": [
+       {
+        "EC2SecurityGroupId": "EC2SecurityGroupId-12",
+        "EC2SecurityGroupName": "EC2SecurityGroupName-12",
+        "EC2SecurityGroupOwnerId": "EC2SecurityGroupOwnerId-12",
+        "Status": "Status-121-437"
+       }
+      ],
+      "IPRanges": [
+       {
+        "CIDRIP": "CIDRIP-121-218",
+        "Status": "Status-121-437"
+       }
+      ],
+      "OwnerId": "OwnerId-12",
+      "VpcId": "vpc-00000012",
+      "arn": "arn:aws:iam::111111111111:dbsecuritygroup/12",
+      "name": "DBSecurityGroupName-12"
+     }
+    },
+    "security_groups_count": 4,
+    "snapshots_count": 4,
+    "subnet_groups_count": 2,
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "default": false,
+      "id": "vpc-00000011",
+      "instances": {
+       "scoutid-9dfe76ef996a3d6f27660ed6ad45a48654af494b": {
+        "AutoMinorVersionUpgrade": false,
+        "BackupRetentionPeriod": 11,
+        "CACertificateIdentifier": "CACertificateIdentifier-11",
+        "DBClusterIdentifier": "DBClusterIdentifier-11",
+        "DBInstanceClass": "DBInstanceClass-11-570",
+        "DBInstanceStatus": "DBInstanceStatus-11-138",
+        "DBParameterGroups": [
+         {
+          "DBParameterGroupName": "DBParameterGroupName-11",
+          "ParameterApplyStatus": "ParameterApplyStatus-111-619"
+         }
+        ],
+        "DBSecurityGroups": [
+         {
+          "DBSecurityGroupName": "DBSecurityGroupName-11",
+          "Status": "Status-111-437"
+         }
+        ],
+        "DatabaseInsightsMode": "advanced",
+        "DeletionProtection": false,
+        "Endpoint": {
+         "Address": "Address-11-380",
+         "HostedZoneId": "HostedZoneId-11",
+         "Port": 77
+        },
+        "Engine": "Engine-11-228",
+        "EnhancedMonitoringResourceArn": "arn:aws:iam::111111111111:enhancedmonitoringresource/11",
+        "IAMDatabaseAuthenticationEnabled": true,
+        "InstanceCreateTime": "2020-05-08 03:04:05+00:00",
+        "MonitoringInterval": 77,
+        "MonitoringRoleArn": "arn:aws:iam::111111111111:monitoringrole/11",
+        "MultiAZ": false,
+        "PerformanceInsightsEnabled": true,
+        "PubliclyAccessible": true,
+        "StorageEncrypted": false,
+        "Tags": {
+         "Key-11-282": "Value-11-16",
+         "Key-12-282": "Value-12-16"
+        },
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-111-437",
+          "VpcSecurityGroupId": "sg-00000011"
+         }
+        ],
+        "arn": "arn:aws:iam::111111111111:dbinstance/11",
+        "detailed_query_metrics_status": "unknown",
+        "enhanced_monitoring_status": "unknown",
+        "iam_db_auth_status": "unknown",
+        "is_cluster_member": true,
+        "is_read_replica": true,
+        "monitoring_auth_baseline_status": "unknown",
+        "name": "DBInstanceIdentifier-11",
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "rds_alarm_status": "not_applicable",
+        "rds_event_subscription_status": "not_applicable"
+       }
+      },
+      "instances_count": 1,
+      "name": "vpc-00000011",
+      "owner_id": "OwnerId-11",
+      "snapshots": {
+       "DBClusterSnapshotIdentifier-11": {
+        "DBClusterIdentifier": "DBClusterIdentifier-11",
+        "DBInstanceIdentifier": null,
+        "Encrypted": false,
+        "OptionGroupName": null,
+        "SnapshotCreateTime": "2020-06-23 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbclustersnapshot/11",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-859"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBClusterSnapshotIdentifier-11",
+        "is_cluster": true,
+        "name": "DBClusterSnapshotIdentifier-11",
+        "vpc_id": "vpc-00000011"
+       },
+       "DBSnapshotIdentifier-11": {
+        "DBInstanceIdentifier": "DBInstanceIdentifier-11",
+        "Encrypted": false,
+        "OptionGroupName": "OptionGroupName-11",
+        "SnapshotCreateTime": "2020-06-23 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbsnapshot/11",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-350"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBSnapshotIdentifier-11",
+        "is_cluster": false,
+        "name": "DBSnapshotIdentifier-11",
+        "vpc_id": "vpc-00000011"
+       }
+      },
+      "snapshots_count": 2,
+      "state": "deleting",
+      "subnet_groups": {
+       "scoutid-7207ca7009bfee0b40daf8444ee2e3dbe98e891b": {
+        "ARN": "arn:aws:iam::111111111111:dbsubnetgroup/11",
+        "DBSubnetGroupDescription": "DBSubnetGroupDescription-11-907",
+        "DBSubnetGroupName": "DBSubnetGroupName-11",
+        "SubnetGroupStatus": "SubnetGroupStatus-11-763",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-11"
+          },
+          "SubnetIdentifier": "subnet-00000011",
+          "SubnetOutpost": {
+           "Arn": "arn:aws:iam::111111111111:resource/11"
+          },
+          "SubnetStatus": "SubnetStatus-111-157"
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "SupportedNetworkTypes-111-340"
+        ],
+        "VpcId": "vpc-00000011",
+        "name": "DBSubnetGroupName-11"
+       }
+      },
+      "subnet_groups_count": 1
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "default": false,
+      "id": "vpc-00000012",
+      "instances": {
+       "scoutid-9dbdf0bb3f5ede7d5c5f164aec068ebe66bc2b74": {
+        "AutoMinorVersionUpgrade": false,
+        "BackupRetentionPeriod": 71,
+        "CACertificateIdentifier": "CACertificateIdentifier-12",
+        "DBClusterIdentifier": "DBClusterIdentifier-12",
+        "DBInstanceClass": "DBInstanceClass-12-570",
+        "DBInstanceStatus": "DBInstanceStatus-12-138",
+        "DBParameterGroups": [
+         {
+          "DBParameterGroupName": "DBParameterGroupName-12",
+          "ParameterApplyStatus": "ParameterApplyStatus-121-619"
+         }
+        ],
+        "DBSecurityGroups": [
+         {
+          "DBSecurityGroupName": "DBSecurityGroupName-12",
+          "Status": "Status-121-437"
+         }
+        ],
+        "DatabaseInsightsMode": "advanced",
+        "DeletionProtection": false,
+        "Endpoint": {
+         "Address": "Address-12-380",
+         "HostedZoneId": "HostedZoneId-12",
+         "Port": 61
+        },
+        "Engine": "Engine-12-228",
+        "EnhancedMonitoringResourceArn": "arn:aws:iam::111111111111:enhancedmonitoringresource/12",
+        "IAMDatabaseAuthenticationEnabled": true,
+        "InstanceCreateTime": "2020-05-22 03:04:05+00:00",
+        "MonitoringInterval": 25,
+        "MonitoringRoleArn": "arn:aws:iam::111111111111:monitoringrole/12",
+        "MultiAZ": false,
+        "PerformanceInsightsEnabled": true,
+        "PubliclyAccessible": true,
+        "StorageEncrypted": false,
+        "Tags": {
+         "Key-11-460": "Value-11-291",
+         "Key-12-460": "Value-12-291"
+        },
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-121-437",
+          "VpcSecurityGroupId": "sg-00000012"
+         }
+        ],
+        "arn": "arn:aws:iam::111111111111:dbinstance/12",
+        "detailed_query_metrics_status": "unknown",
+        "enhanced_monitoring_status": "unknown",
+        "iam_db_auth_status": "unknown",
+        "is_cluster_member": true,
+        "is_read_replica": true,
+        "monitoring_auth_baseline_status": "unknown",
+        "name": "DBInstanceIdentifier-12",
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "rds_alarm_status": "not_applicable",
+        "rds_event_subscription_status": "not_applicable"
+       }
+      },
+      "instances_count": 1,
+      "name": "vpc-00000012",
+      "owner_id": "OwnerId-12",
+      "snapshots": {
+       "DBClusterSnapshotIdentifier-12": {
+        "DBClusterIdentifier": "DBClusterIdentifier-12",
+        "DBInstanceIdentifier": null,
+        "Encrypted": false,
+        "OptionGroupName": null,
+        "SnapshotCreateTime": "2020-03-09 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbclustersnapshot/12",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-433"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBClusterSnapshotIdentifier-12",
+        "is_cluster": true,
+        "name": "DBClusterSnapshotIdentifier-12",
+        "vpc_id": "vpc-00000012"
+       },
+       "DBSnapshotIdentifier-12": {
+        "DBInstanceIdentifier": "DBInstanceIdentifier-12",
+        "Encrypted": false,
+        "OptionGroupName": "OptionGroupName-12",
+        "SnapshotCreateTime": "2020-03-09 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbsnapshot/12",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-284"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBSnapshotIdentifier-12",
+        "is_cluster": false,
+        "name": "DBSnapshotIdentifier-12",
+        "vpc_id": "vpc-00000012"
+       }
+      },
+      "snapshots_count": 2,
+      "state": "deleting",
+      "subnet_groups": {
+       "scoutid-7262535bf3c9c53e5a739feab824aa4b9ec8a48e": {
+        "ARN": "arn:aws:iam::111111111111:dbsubnetgroup/12",
+        "DBSubnetGroupDescription": "DBSubnetGroupDescription-12-907",
+        "DBSubnetGroupName": "DBSubnetGroupName-12",
+        "SubnetGroupStatus": "SubnetGroupStatus-12-763",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-12"
+          },
+          "SubnetIdentifier": "subnet-00000012",
+          "SubnetOutpost": {
+           "Arn": "arn:aws:iam::111111111111:resource/12"
+          },
+          "SubnetStatus": "SubnetStatus-121-157"
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "SupportedNetworkTypes-121-340"
+        ],
+        "VpcId": "vpc-00000012",
+        "name": "DBSubnetGroupName-12"
+       }
+      },
+      "subnet_groups_count": 1
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1,
+  "security_groups_count": 4,
+  "snapshots_count": 4,
+  "subnet_groups_count": 2
+ },
+ "second_page_not_read": [
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "rds",
+    "failed",
+    "DescribeDBProxyTargetsThrottlingException",
+    null
+   ],
+   [
+    "rds",
+    "failed",
+    "DescribeEventSubscriptionsThrottlingException",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DBProxyTargetInventoryIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBClustersIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBInstancesIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBParameterGroupsIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBProxiesIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBProxyTargetsIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBSecurityGroupsIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBSnapshotsIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeDBSubnetGroupsIncomplete",
+    null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeEventSubscriptionsIncomplete",
+    null
+   ]
+  ],
+  "resources": "081ece73506e247f"
+ }
+}

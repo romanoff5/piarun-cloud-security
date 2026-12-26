@@ -43,6 +43,10 @@ def test_one_slow_run_does_not_decide(seconds, problems):
     assert len(over_budget({300: {'evaluate': seconds}})) == problems
 
 
+def test_nothing_measured_is_no_success():
+    assert over_budget({300: {'evaluate': [0.0, 0.0, 0.0], 'write': [0.1]}}) == ['300 resources: evaluate was not measured']
+
+
 @pytest.mark.parametrize('largest, problems', [(4, 0), (16, 1)])
 def test_work_that_grows_with_the_square_is_noticed(largest, problems):
     measured = {1500: {'evaluate': [1], 'write': [1]}, 6000: {'evaluate': [largest], 'write': [4]}}

@@ -39,6 +39,21 @@ data take 70%; the new engine of PCI-04 should not need them.
 
 Listing 1,000 items takes 8 s and is the slowest step for a reader. Pages for long lists are part of PCI-07.
 
+## Collection of AWS
+
+Since 2026-12-26 ([ticket 104](../../../.scratch/pci-01r/issues/104-collection-reference.md)), with generated answers that need 50 ms each. `python -B -m tests.collection.speed`, same computer, three runs.
+
+| Measurement | Value | Limit |
+|---|---:|---:|
+| 27 services in one scan, s | 9.4 (9.3-12.1) | 25 |
+| Requests | 703 | 703 |
+| Most requests at once | 10 | 10 |
+| Requests at once on average | 3.7 (2.9-3.8) | |
+
+With ten at once all the time it would take 3.5 s. The services wait for each other's steps, so there is room for PCI-05. Real accounts differ: AWS answers faster or slower and limits requests.
+
+A measurement of 0 fails now. On 2026-12-26 the stopwatch of the evaluation was not connected, and the gate passed with 0.00 s.
+
 ## Limits of the measurement
 
-Collection is not measured, since it depends on the APIs. SQLite reports and the report server were not measured. Windows jobs do not run the gate.
+Collection from AWS itself is not measured, since it depends on the APIs. SQLite reports and the report server were not measured. Windows jobs do not run the gate.

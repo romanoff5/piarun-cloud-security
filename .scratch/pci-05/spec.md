@@ -1,6 +1,6 @@
 # PCI-05 — Provider runtime and AWS adapter
 
-Date: 2026-12-26. Status: **proposed. No code before the owner approves this plan** and answers the [three questions](#decisions-of-the-owner).
+Date: 2026-12-26. Status: **approved by the owner on 2026-12-26 with all three recommendations (E-50).** Ticket 104 is done.
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-05](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-05-provider-runtime-and-aws-adapter---effort-xl).
 
 ## First rule: own code is not written a second time
@@ -70,7 +70,7 @@ The largest pieces of real work are `provider.py`, `metadata.json` and the netwo
 
 ## Decisions of the owner
 
-| ID | Question | Recommendation |
+| ID | Question | Accepted on 2026-12-26 |
 |---|---|---|
 | A | Ten files are the base of **all** providers (859 inherited lines). The six other providers are frozen and need them. What happens to them? | AWS gets its own base. The old files stay unchanged for the other providers, and their lines are counted for PCI-11 as a named adjustment, as in decision A of PCI-04. They can go when the last provider no longer needs them |
 | B | Three known faults are in code that this phase replaces: [X-04](../../docs/pci/PCI-02/DISAGREEMENTS.md) (policies attached to nothing are never collected, so their rule always looks clean), X-07 (a network ACL looks closed after any "deny") and X-17 (a refused second page loses the first). Copy or repair? | Repair, each in its own commit after the replacement, with a list of changed findings. X-04 and X-07 can bring **new findings** in customer reports. None needs a new permission |
@@ -89,8 +89,7 @@ The largest pieces of real work are `provider.py`, `metadata.json` and the netwo
 
 ## Speed
 
-Collection has never been measured; [budgets](../../docs/pci/PCI-02/BUDGETS.md) say so. Ticket 104 measures it with synthetic answers and a fixed delay for each request: total time, requests, and how many run at once.
-Today at most 10 run at once by default. Acceptance is "not slower, not more requests". A faster order of requests is welcome where the record stays equal, but no goal that could cost resources.
+Measured by ticket 104 with a fixed delay of 50 ms for each request ([budgets](../../docs/pci/PCI-02/BUDGETS.md#collection-of-aws)): 703 requests in 9.4 s. Up to 10 run at once, but only 3.7 on average; 3.5 s would be possible. Acceptance is "not slower, not more requests". A faster order of requests is welcome where the record stays equal, but no goal that could cost resources.
 
 ## Not in scope
 

@@ -1,0 +1,1371 @@
+{
+ "exit_code": 200,
+ "gaps": [
+  [
+   "assessment",
+   "partial",
+   "UnclassifiedError",
+   null
+  ]
+ ],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "vpc",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "flow_logs_count": 4,
+   "peering_connections_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "flow_logs": {
+      "FlowLogId-11": {
+       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-11",
+       "creation_time": null,
+       "deliver_logs_error_message": null,
+       "deliver_logs_status": null,
+       "flow_log_status": null,
+       "id": "FlowLogId-11",
+       "log_destination": null,
+       "log_destination_type": null,
+       "log_format": null,
+       "max_aggregation_interval": null,
+       "name": "FlowLogId-11",
+       "resource_id": "ResourceId-11",
+       "tags": null,
+       "traffic_type": null
+      },
+      "FlowLogId-12": {
+       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-12",
+       "creation_time": null,
+       "deliver_logs_error_message": null,
+       "deliver_logs_status": null,
+       "flow_log_status": null,
+       "id": "FlowLogId-12",
+       "log_destination": null,
+       "log_destination_type": null,
+       "log_format": null,
+       "max_aggregation_interval": null,
+       "name": "FlowLogId-12",
+       "resource_id": "ResourceId-12",
+       "tags": null,
+       "traffic_type": null
+      },
+      "FlowLogId-21": {
+       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-21",
+       "creation_time": null,
+       "deliver_logs_error_message": null,
+       "deliver_logs_status": null,
+       "flow_log_status": null,
+       "id": "FlowLogId-21",
+       "log_destination": null,
+       "log_destination_type": null,
+       "log_format": null,
+       "max_aggregation_interval": null,
+       "name": "FlowLogId-21",
+       "resource_id": "ResourceId-21",
+       "tags": null,
+       "traffic_type": null
+      },
+      "FlowLogId-22": {
+       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-22",
+       "creation_time": null,
+       "deliver_logs_error_message": null,
+       "deliver_logs_status": null,
+       "flow_log_status": null,
+       "id": "FlowLogId-22",
+       "log_destination": null,
+       "log_destination_type": null,
+       "log_format": null,
+       "max_aggregation_interval": null,
+       "name": "FlowLogId-22",
+       "resource_id": "ResourceId-22",
+       "tags": null,
+       "traffic_type": null
+      }
+     },
+     "flow_logs_count": 4,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "peering_connections": {
+      "VpcPeeringConnectionId-11": {
+       "VpcPeeringConnectionId": "VpcPeeringConnectionId-11",
+       "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-11",
+       "id": "VpcPeeringConnectionId-11",
+       "name": "VpcPeeringConnectionId-11",
+       "peering_route_status": "none",
+       "peering_routes": [],
+       "route_table_inventory_status": "complete"
+      },
+      "VpcPeeringConnectionId-12": {
+       "VpcPeeringConnectionId": "VpcPeeringConnectionId-12",
+       "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-12",
+       "id": "VpcPeeringConnectionId-12",
+       "name": "VpcPeeringConnectionId-12",
+       "peering_route_status": "none",
+       "peering_routes": [],
+       "route_table_inventory_status": "complete"
+      },
+      "VpcPeeringConnectionId-21": {
+       "VpcPeeringConnectionId": "VpcPeeringConnectionId-21",
+       "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-21",
+       "id": "VpcPeeringConnectionId-21",
+       "name": "VpcPeeringConnectionId-21",
+       "peering_route_status": "none",
+       "peering_routes": [],
+       "route_table_inventory_status": "complete"
+      },
+      "VpcPeeringConnectionId-22": {
+       "VpcPeeringConnectionId": "VpcPeeringConnectionId-22",
+       "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-22",
+       "id": "VpcPeeringConnectionId-22",
+       "name": "VpcPeeringConnectionId-22",
+       "peering_route_status": "none",
+       "peering_routes": [],
+       "route_table_inventory_status": "complete"
+      }
+     },
+     "peering_connections_count": 4,
+     "region": "eu-west-1",
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeFlowLogs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeFlowLogsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "28101bb974b4f9fd"
+  },
+  "ec2:DescribeNetworkAcls": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeNetworkAclsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "0921f0b882551043"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "c540c3f27e180253"
+  },
+  "ec2:DescribeRouteTables": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeRouteTablesIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "3e05c2dffdee5505"
+  },
+  "ec2:DescribeSubnets": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeSubnetsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeSubnetsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "5b3ef601cbd19d7f"
+  },
+  "ec2:DescribeVpcPeeringConnections": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeVpcPeeringConnectionsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "ba14518f9c727b56"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "vpc",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "d2b29082870656fc"
+  }
+ },
+ "requests": {
+  "ec2:DescribeFlowLogs": 2,
+  "ec2:DescribeNetworkAcls": 4,
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeRouteTables": 2,
+  "ec2:DescribeSubnets": 2,
+  "ec2:DescribeVpcPeeringConnections": 2,
+  "ec2:DescribeVpcs": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "flow_logs_count": 4,
+  "peering_connections_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "flow_logs": {
+     "FlowLogId-11": {
+      "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-11",
+      "creation_time": "2020-02-21 03:04:05+00:00",
+      "deliver_logs_error_message": "DeliverLogsErrorMessage-11-381",
+      "deliver_logs_status": "DeliverLogsStatus-11-519",
+      "flow_log_status": "FlowLogStatus-11-229",
+      "id": "FlowLogId-11",
+      "log_destination": "LogDestination-11-240",
+      "log_destination_type": "kinesis-data-firehose",
+      "log_format": "LogFormat-11-998",
+      "max_aggregation_interval": 2,
+      "name": "FlowLogId-11",
+      "resource_id": "ResourceId-11",
+      "tags": [
+       {
+        "Key": "Key-111-937",
+        "Value": "Value-111-589"
+       }
+      ],
+      "traffic_type": "ALL"
+     },
+     "FlowLogId-12": {
+      "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-12",
+      "creation_time": "2020-06-30 03:04:05+00:00",
+      "deliver_logs_error_message": "DeliverLogsErrorMessage-12-381",
+      "deliver_logs_status": "DeliverLogsStatus-12-519",
+      "flow_log_status": "FlowLogStatus-12-229",
+      "id": "FlowLogId-12",
+      "log_destination": "LogDestination-12-240",
+      "log_destination_type": "cloud-watch-logs",
+      "log_format": "LogFormat-12-998",
+      "max_aggregation_interval": 8,
+      "name": "FlowLogId-12",
+      "resource_id": "ResourceId-12",
+      "tags": [
+       {
+        "Key": "Key-121-937",
+        "Value": "Value-121-589"
+       }
+      ],
+      "traffic_type": "REJECT"
+     },
+     "FlowLogId-21": {
+      "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-21",
+      "creation_time": "2020-08-10 03:04:05+00:00",
+      "deliver_logs_error_message": "DeliverLogsErrorMessage-21-381",
+      "deliver_logs_status": "DeliverLogsStatus-21-519",
+      "flow_log_status": "FlowLogStatus-21-229",
+      "id": "FlowLogId-21",
+      "log_destination": "LogDestination-21-240",
+      "log_destination_type": "kinesis-data-firehose",
+      "log_format": "LogFormat-21-998",
+      "max_aggregation_interval": 1,
+      "name": "FlowLogId-21",
+      "resource_id": "ResourceId-21",
+      "tags": [
+       {
+        "Key": "Key-211-937",
+        "Value": "Value-211-589"
+       }
+      ],
+      "traffic_type": "ALL"
+     },
+     "FlowLogId-22": {
+      "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-22",
+      "creation_time": "2020-09-25 03:04:05+00:00",
+      "deliver_logs_error_message": "DeliverLogsErrorMessage-22-381",
+      "deliver_logs_status": "DeliverLogsStatus-22-519",
+      "flow_log_status": "FlowLogStatus-22-229",
+      "id": "FlowLogId-22",
+      "log_destination": "LogDestination-22-240",
+      "log_destination_type": "kinesis-data-firehose",
+      "log_format": "LogFormat-22-998",
+      "max_aggregation_interval": 83,
+      "name": "FlowLogId-22",
+      "resource_id": "ResourceId-22",
+      "tags": [
+       {
+        "Key": "Key-221-937",
+        "Value": "Value-221-589"
+       }
+      ],
+      "traffic_type": "ACCEPT"
+     }
+    },
+    "flow_logs_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "peering_connections": {
+     "VpcPeeringConnectionId-11": {
+      "AccepterVpcInfo": {
+       "CidrBlock": "CidrBlock-11-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-111-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-111-174"
+        }
+       ],
+       "OwnerId": "OwnerId-11",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": false,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": true,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": true
+       },
+       "Region": "Region-11-975",
+       "VpcId": "vpc-00000011"
+      },
+      "ExpirationTime": "2020-02-02 03:04:05+00:00",
+      "RequesterVpcInfo": {
+       "CidrBlock": "CidrBlock-11-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-111-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-111-174"
+        }
+       ],
+       "OwnerId": "OwnerId-11",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": false,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": true,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": true
+       },
+       "Region": "Region-11-975",
+       "VpcId": "vpc-00000011"
+      },
+      "Status": {
+       "Code": "expired",
+       "Message": "Message-11-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-111-937",
+        "Value": "Value-111-589"
+       }
+      ],
+      "VpcPeeringConnectionId": "VpcPeeringConnectionId-11",
+      "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-11",
+      "id": "VpcPeeringConnectionId-11",
+      "name": "VpcPeeringConnectionId-11",
+      "peer_info": {
+       "CidrBlock": "CidrBlock-11-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-111-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-111-174"
+        }
+       ],
+       "OwnerId": "OwnerId-11",
+       "Region": "Region-11-975",
+       "VpcId": "vpc-00000011",
+       "name": "OwnerId-11"
+      },
+      "peering_route_status": "unknown",
+      "peering_routes": [
+       {
+        "destination": "DestinationCidrBlock-111-471",
+        "route_table_id": "RouteTableId-11",
+        "scope": "unknown",
+        "vpc_id": "vpc-00000011"
+       }
+      ],
+      "route_table_inventory_status": "complete"
+     },
+     "VpcPeeringConnectionId-12": {
+      "AccepterVpcInfo": {
+       "CidrBlock": "CidrBlock-12-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-121-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-121-174"
+        }
+       ],
+       "OwnerId": "OwnerId-12",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": false,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": true,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": true
+       },
+       "Region": "Region-12-975",
+       "VpcId": "vpc-00000012"
+      },
+      "ExpirationTime": "2020-01-19 03:04:05+00:00",
+      "RequesterVpcInfo": {
+       "CidrBlock": "CidrBlock-12-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-121-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-121-174"
+        }
+       ],
+       "OwnerId": "OwnerId-12",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": false,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": true,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": true
+       },
+       "Region": "Region-12-975",
+       "VpcId": "vpc-00000012"
+      },
+      "Status": {
+       "Code": "initiating-request",
+       "Message": "Message-12-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-121-937",
+        "Value": "Value-121-589"
+       }
+      ],
+      "VpcPeeringConnectionId": "VpcPeeringConnectionId-12",
+      "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-12",
+      "id": "VpcPeeringConnectionId-12",
+      "name": "VpcPeeringConnectionId-12",
+      "peer_info": {
+       "CidrBlock": "CidrBlock-12-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-121-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-121-174"
+        }
+       ],
+       "OwnerId": "OwnerId-12",
+       "Region": "Region-12-975",
+       "VpcId": "vpc-00000012",
+       "name": "OwnerId-12"
+      },
+      "peering_route_status": "none",
+      "peering_routes": [],
+      "route_table_inventory_status": "complete"
+     },
+     "VpcPeeringConnectionId-21": {
+      "AccepterVpcInfo": {
+       "CidrBlock": "CidrBlock-21-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-211-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-211-174"
+        }
+       ],
+       "OwnerId": "OwnerId-21",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": true,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": false
+       },
+       "Region": "Region-21-975",
+       "VpcId": "vpc-00000021"
+      },
+      "ExpirationTime": "2020-10-16 03:04:05+00:00",
+      "RequesterVpcInfo": {
+       "CidrBlock": "CidrBlock-21-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-211-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-211-174"
+        }
+       ],
+       "OwnerId": "OwnerId-21",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": true,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": false
+       },
+       "Region": "Region-21-975",
+       "VpcId": "vpc-00000021"
+      },
+      "Status": {
+       "Code": "pending-acceptance",
+       "Message": "Message-21-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-211-937",
+        "Value": "Value-211-589"
+       }
+      ],
+      "VpcPeeringConnectionId": "VpcPeeringConnectionId-21",
+      "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-21",
+      "id": "VpcPeeringConnectionId-21",
+      "name": "VpcPeeringConnectionId-21",
+      "peer_info": {
+       "CidrBlock": "CidrBlock-21-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-211-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-211-174"
+        }
+       ],
+       "OwnerId": "OwnerId-21",
+       "Region": "Region-21-975",
+       "VpcId": "vpc-00000021",
+       "name": "OwnerId-21"
+      },
+      "peering_route_status": "unknown",
+      "peering_routes": [
+       {
+        "destination": "DestinationCidrBlock-211-471",
+        "route_table_id": "RouteTableId-21",
+        "scope": "unknown",
+        "vpc_id": "vpc-00000021"
+       }
+      ],
+      "route_table_inventory_status": "complete"
+     },
+     "VpcPeeringConnectionId-22": {
+      "AccepterVpcInfo": {
+       "CidrBlock": "CidrBlock-22-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-221-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-221-174"
+        }
+       ],
+       "OwnerId": "OwnerId-22",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": true,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": false
+       },
+       "Region": "Region-22-975",
+       "VpcId": "vpc-00000022"
+      },
+      "ExpirationTime": "2020-05-07 03:04:05+00:00",
+      "RequesterVpcInfo": {
+       "CidrBlock": "CidrBlock-22-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-221-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-221-174"
+        }
+       ],
+       "OwnerId": "OwnerId-22",
+       "PeeringOptions": {
+        "AllowDnsResolutionFromRemoteVpc": true,
+        "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+        "AllowEgressFromLocalVpcToRemoteClassicLink": false
+       },
+       "Region": "Region-22-975",
+       "VpcId": "vpc-00000022"
+      },
+      "Status": {
+       "Code": "provisioning",
+       "Message": "Message-22-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-221-937",
+        "Value": "Value-221-589"
+       }
+      ],
+      "VpcPeeringConnectionId": "VpcPeeringConnectionId-22",
+      "arn": "arn:aws:vpc:eu-west-1::peering-connection/VpcPeeringConnectionId-22",
+      "id": "VpcPeeringConnectionId-22",
+      "name": "VpcPeeringConnectionId-22",
+      "peer_info": {
+       "CidrBlock": "CidrBlock-22-870",
+       "CidrBlockSet": [
+        {
+         "CidrBlock": "CidrBlock-221-870"
+        }
+       ],
+       "Ipv6CidrBlockSet": [
+        {
+         "Ipv6CidrBlock": "Ipv6CidrBlock-221-174"
+        }
+       ],
+       "OwnerId": "OwnerId-22",
+       "Region": "Region-22-975",
+       "VpcId": "vpc-00000022",
+       "name": "OwnerId-22"
+      },
+      "peering_route_status": "none",
+      "peering_routes": [],
+      "route_table_inventory_status": "complete"
+     }
+    },
+    "peering_connections_count": 4,
+    "region": "eu-west-1",
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "default": false,
+      "default_vpc_eni_count": null,
+      "default_vpc_gateway_inventory_status": "not_applicable",
+      "default_vpc_gateway_status": "not_applicable",
+      "default_vpc_igw_count": null,
+      "flow_log_status": "unknown",
+      "flow_logs_inventory_status": "complete",
+      "id": "vpc-00000011",
+      "name": "vpc-00000011",
+      "network_acls": {
+       "acl-00000011": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-11",
+          "NetworkAclId": "acl-00000011",
+          "SubnetId": "subnet-00000011"
+         }
+        ],
+        "IsDefault": false,
+        "OwnerId": "OwnerId-11",
+        "Tags": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
+        "id": "acl-00000011",
+        "name": "acl-00000011",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-111-870",
+           "RuleAction": "deny",
+           "port_range": "22-4",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-111-870",
+           "RuleAction": "deny",
+           "port_range": "22-4",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000012": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-12",
+          "NetworkAclId": "acl-00000012",
+          "SubnetId": "subnet-00000012"
+         }
+        ],
+        "IsDefault": false,
+        "OwnerId": "OwnerId-12",
+        "Tags": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
+        "id": "acl-00000012",
+        "name": "acl-00000012",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-121-870",
+           "RuleAction": "allow",
+           "port_range": "51-27",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-121-870",
+           "RuleAction": "allow",
+           "port_range": "51-27",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000021": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-21",
+          "NetworkAclId": "acl-00000021",
+          "SubnetId": "subnet-00000021"
+         }
+        ],
+        "IsDefault": true,
+        "OwnerId": "OwnerId-21",
+        "Tags": [
+         {
+          "Key": "Key-211-937",
+          "Value": "Value-211-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
+        "id": "acl-00000021",
+        "name": "acl-00000021",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-211-870",
+           "RuleAction": "allow",
+           "port_range": "69-59",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-211-870",
+           "RuleAction": "allow",
+           "port_range": "69-59",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000022": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-22",
+          "NetworkAclId": "acl-00000022",
+          "SubnetId": "subnet-00000022"
+         }
+        ],
+        "IsDefault": true,
+        "OwnerId": "OwnerId-22",
+        "Tags": [
+         {
+          "Key": "Key-221-937",
+          "Value": "Value-221-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
+        "id": "acl-00000022",
+        "name": "acl-00000022",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-221-870",
+           "RuleAction": "deny",
+           "port_range": "46-22",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-221-870",
+           "RuleAction": "deny",
+           "port_range": "46-22",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       }
+      },
+      "network_acls_count": 4,
+      "owner_id": "OwnerId-11",
+      "peering_connections": [
+       "VpcPeeringConnectionId-11"
+      ],
+      "state": "deleting",
+      "subnets": {
+       "subnet-00000011": {
+        "AssignIpv6AddressOnCreation": true,
+        "AvailabilityZone": "AvailabilityZone-11-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailableIpAddressCount": 24,
+        "BlockPublicAccessStates": {
+         "InternetGatewayBlockMode": "block-bidirectional"
+        },
+        "CidrBlock": "CidrBlock-11-870",
+        "CidrBlockv6": "Ipv6CidrBlock-111-174",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-11-403",
+        "DefaultForAz": true,
+        "EnableDns64": true,
+        "EnableLniAtDeviceIndex": 22,
+        "Ipv6CidrBlockAssociationSet": [
+         {
+          "AssociationId": "AssociationId-11",
+          "IpSource": "amazon",
+          "Ipv6AddressAttribute": "public",
+          "Ipv6CidrBlock": "Ipv6CidrBlock-111-174",
+          "Ipv6CidrBlockState": {
+           "State": "associating",
+           "StatusMessage": "StatusMessage-111-201"
+          }
+         }
+        ],
+        "Ipv6Native": false,
+        "MapCustomerOwnedIpOnLaunch": false,
+        "MapPublicIpOnLaunch": true,
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+        "OwnerId": "OwnerId-11",
+        "PrivateDnsNameOptionsOnLaunch": {
+         "EnableResourceNameDnsAAAARecord": false,
+         "EnableResourceNameDnsARecord": false,
+         "HostnameType": "ip-name"
+        },
+        "State": "unavailable",
+        "Tags": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "Type": "Type-11-932",
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:iam::111111111111:subnet/11",
+        "flow_logs": [],
+        "flow_logs_inventory_status": "complete",
+        "id": "subnet-00000011",
+        "name": "subnet-00000011",
+        "network_acl": "acl-00000011"
+       },
+       "subnet-00000012": {
+        "AssignIpv6AddressOnCreation": true,
+        "AvailabilityZone": "AvailabilityZone-12-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailableIpAddressCount": 24,
+        "BlockPublicAccessStates": {
+         "InternetGatewayBlockMode": "off"
+        },
+        "CidrBlock": "CidrBlock-12-870",
+        "CidrBlockv6": "Ipv6CidrBlock-121-174",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-12-403",
+        "DefaultForAz": true,
+        "EnableDns64": true,
+        "EnableLniAtDeviceIndex": 30,
+        "Ipv6CidrBlockAssociationSet": [
+         {
+          "AssociationId": "AssociationId-12",
+          "IpSource": "byoip",
+          "Ipv6AddressAttribute": "private",
+          "Ipv6CidrBlock": "Ipv6CidrBlock-121-174",
+          "Ipv6CidrBlockState": {
+           "State": "associated",
+           "StatusMessage": "StatusMessage-121-201"
+          }
+         }
+        ],
+        "Ipv6Native": false,
+        "MapCustomerOwnedIpOnLaunch": false,
+        "MapPublicIpOnLaunch": true,
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+        "OwnerId": "OwnerId-12",
+        "PrivateDnsNameOptionsOnLaunch": {
+         "EnableResourceNameDnsAAAARecord": false,
+         "EnableResourceNameDnsARecord": false,
+         "HostnameType": "ip-name"
+        },
+        "State": "available",
+        "Tags": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "Type": "Type-12-932",
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:iam::111111111111:subnet/12",
+        "flow_logs": [],
+        "flow_logs_inventory_status": "complete",
+        "id": "subnet-00000012",
+        "name": "subnet-00000012",
+        "network_acl": "acl-00000012"
+       }
+      },
+      "subnets_count": 2
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "default": false,
+      "default_vpc_eni_count": null,
+      "default_vpc_gateway_inventory_status": "not_applicable",
+      "default_vpc_gateway_status": "not_applicable",
+      "default_vpc_igw_count": null,
+      "flow_log_status": "unknown",
+      "flow_logs_inventory_status": "complete",
+      "id": "vpc-00000012",
+      "name": "vpc-00000012",
+      "network_acls": {
+       "acl-00000011": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-11",
+          "NetworkAclId": "acl-00000011",
+          "SubnetId": "subnet-00000011"
+         }
+        ],
+        "IsDefault": false,
+        "OwnerId": "OwnerId-11",
+        "Tags": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
+        "id": "acl-00000011",
+        "name": "acl-00000011",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-111-870",
+           "RuleAction": "deny",
+           "port_range": "22-4",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-111-870",
+           "RuleAction": "deny",
+           "port_range": "22-4",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000012": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-12",
+          "NetworkAclId": "acl-00000012",
+          "SubnetId": "subnet-00000012"
+         }
+        ],
+        "IsDefault": false,
+        "OwnerId": "OwnerId-12",
+        "Tags": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
+        "id": "acl-00000012",
+        "name": "acl-00000012",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-121-870",
+           "RuleAction": "allow",
+           "port_range": "51-27",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-121-870",
+           "RuleAction": "allow",
+           "port_range": "51-27",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000021": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-21",
+          "NetworkAclId": "acl-00000021",
+          "SubnetId": "subnet-00000021"
+         }
+        ],
+        "IsDefault": true,
+        "OwnerId": "OwnerId-21",
+        "Tags": [
+         {
+          "Key": "Key-211-937",
+          "Value": "Value-211-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
+        "id": "acl-00000021",
+        "name": "acl-00000021",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-211-870",
+           "RuleAction": "allow",
+           "port_range": "69-59",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-211-870",
+           "RuleAction": "allow",
+           "port_range": "69-59",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       },
+       "acl-00000022": {
+        "Associations": [
+         {
+          "NetworkAclAssociationId": "NetworkAclAssociationId-22",
+          "NetworkAclId": "acl-00000022",
+          "SubnetId": "subnet-00000022"
+         }
+        ],
+        "IsDefault": true,
+        "OwnerId": "OwnerId-22",
+        "Tags": [
+         {
+          "Key": "Key-221-937",
+          "Value": "Value-221-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "allow_all_egress_traffic": 0,
+        "allow_all_ingress_traffic": 0,
+        "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
+        "id": "acl-00000022",
+        "name": "acl-00000022",
+        "remote_admin_ingress_status": "unknown",
+        "remote_admin_open_ports": [],
+        "rules": {
+         "egress": {
+          "100": {
+           "CidrBlock": "CidrBlock-221-870",
+           "RuleAction": "deny",
+           "port_range": "46-22",
+           "protocol": "TCP"
+          }
+         },
+         "ingress": {
+          "100": {
+           "CidrBlock": "CidrBlock-221-870",
+           "RuleAction": "deny",
+           "port_range": "46-22",
+           "protocol": "TCP"
+          }
+         }
+        },
+        "use_default_egress_rules": false,
+        "use_default_ingress_rules": false
+       }
+      },
+      "network_acls_count": 4,
+      "owner_id": "OwnerId-12",
+      "peering_connections": [
+       "VpcPeeringConnectionId-12"
+      ],
+      "state": "deleting",
+      "subnets": {
+       "subnet-00000011": {
+        "AssignIpv6AddressOnCreation": true,
+        "AvailabilityZone": "AvailabilityZone-11-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailableIpAddressCount": 24,
+        "BlockPublicAccessStates": {
+         "InternetGatewayBlockMode": "block-bidirectional"
+        },
+        "CidrBlock": "CidrBlock-11-870",
+        "CidrBlockv6": "Ipv6CidrBlock-111-174",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-11-403",
+        "DefaultForAz": true,
+        "EnableDns64": true,
+        "EnableLniAtDeviceIndex": 22,
+        "Ipv6CidrBlockAssociationSet": [
+         {
+          "AssociationId": "AssociationId-11",
+          "IpSource": "amazon",
+          "Ipv6AddressAttribute": "public",
+          "Ipv6CidrBlock": "Ipv6CidrBlock-111-174",
+          "Ipv6CidrBlockState": {
+           "State": "associating",
+           "StatusMessage": "StatusMessage-111-201"
+          }
+         }
+        ],
+        "Ipv6Native": false,
+        "MapCustomerOwnedIpOnLaunch": false,
+        "MapPublicIpOnLaunch": true,
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+        "OwnerId": "OwnerId-11",
+        "PrivateDnsNameOptionsOnLaunch": {
+         "EnableResourceNameDnsAAAARecord": false,
+         "EnableResourceNameDnsARecord": false,
+         "HostnameType": "ip-name"
+        },
+        "State": "unavailable",
+        "Tags": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "Type": "Type-11-932",
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:iam::111111111111:subnet/11",
+        "flow_logs": [],
+        "flow_logs_inventory_status": "complete",
+        "id": "subnet-00000011",
+        "name": "subnet-00000011",
+        "network_acl": "acl-00000011"
+       },
+       "subnet-00000012": {
+        "AssignIpv6AddressOnCreation": true,
+        "AvailabilityZone": "AvailabilityZone-12-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailableIpAddressCount": 24,
+        "BlockPublicAccessStates": {
+         "InternetGatewayBlockMode": "off"
+        },
+        "CidrBlock": "CidrBlock-12-870",
+        "CidrBlockv6": "Ipv6CidrBlock-121-174",
+        "CustomerOwnedIpv4Pool": "CustomerOwnedIpv4Pool-12-403",
+        "DefaultForAz": true,
+        "EnableDns64": true,
+        "EnableLniAtDeviceIndex": 30,
+        "Ipv6CidrBlockAssociationSet": [
+         {
+          "AssociationId": "AssociationId-12",
+          "IpSource": "byoip",
+          "Ipv6AddressAttribute": "private",
+          "Ipv6CidrBlock": "Ipv6CidrBlock-121-174",
+          "Ipv6CidrBlockState": {
+           "State": "associated",
+           "StatusMessage": "StatusMessage-121-201"
+          }
+         }
+        ],
+        "Ipv6Native": false,
+        "MapCustomerOwnedIpOnLaunch": false,
+        "MapPublicIpOnLaunch": true,
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+        "OwnerId": "OwnerId-12",
+        "PrivateDnsNameOptionsOnLaunch": {
+         "EnableResourceNameDnsAAAARecord": false,
+         "EnableResourceNameDnsARecord": false,
+         "HostnameType": "ip-name"
+        },
+        "State": "available",
+        "Tags": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "Type": "Type-12-932",
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:iam::111111111111:subnet/12",
+        "flow_logs": [],
+        "flow_logs_inventory_status": "complete",
+        "id": "subnet-00000012",
+        "name": "subnet-00000012",
+        "network_acl": "acl-00000012"
+       }
+      },
+      "subnets_count": 2
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [
+  "ec2:DescribeSubnets",
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeFlowLogsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeNetworkAclsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "failed",
+    "DescribeVpcPeeringConnectionsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeFlowLogsIncomplete",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeNetworkAclsIncomplete",
+    "eu-west-1"
+   ],
+   [
+    "vpc",
+    "partial",
+    "DescribeVpcPeeringConnectionsIncomplete",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "3d23665628df658e"
+ }
+}

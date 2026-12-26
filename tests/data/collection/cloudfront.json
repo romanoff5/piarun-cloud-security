@@ -1,0 +1,672 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "distributions": {},
+   "distributions_count": 0
+  }
+ },
+ "refused": {
+  "cloudfront:ListDistributions": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudfront",
+     "denied",
+     "AccessDenied",
+     null
+    ]
+   ],
+   "resources": "998997be46d69ba2"
+  }
+ },
+ "requests": {
+  "cloudfront:ListDistributions": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "distributions": {
+   "Id-11": {
+    "aliases": {
+     "Items": [
+      "Items-111-303"
+     ],
+     "Quantity": 14
+    },
+    "arn": "arn:aws:iam::111111111111:resource/11",
+    "cache_behaviors": {
+     "Items": [
+      {
+       "AllowedMethods": {
+        "CachedMethods": {
+         "Items": [
+          "PATCH"
+         ],
+         "Quantity": 37
+        },
+        "Items": [
+         "PATCH"
+        ],
+        "Quantity": 37
+       },
+       "CachePolicyId": "CachePolicyId-11",
+       "Compress": true,
+       "DefaultTTL": 43,
+       "FieldLevelEncryptionId": "FieldLevelEncryptionId-11",
+       "ForwardedValues": {
+        "Cookies": {
+         "Forward": "all",
+         "WhitelistedNames": {
+          "Items": [
+           "Items-1111-303"
+          ],
+          "Quantity": 37
+         }
+        },
+        "Headers": {
+         "Items": [
+          "Items-1111-303"
+         ],
+         "Quantity": 37
+        },
+        "QueryString": false,
+        "QueryStringCacheKeys": {
+         "Items": [
+          "Items-1111-303"
+         ],
+         "Quantity": 37
+        }
+       },
+       "FunctionAssociations": {
+        "Items": [
+         {
+          "EventType": "origin-response",
+          "FunctionARN": "arn:aws:iam::111111111111:function/11"
+         }
+        ],
+        "Quantity": 37
+       },
+       "GrpcConfig": {
+        "Enabled": true
+       },
+       "LambdaFunctionAssociations": {
+        "Items": [
+         {
+          "EventType": "origin-response",
+          "IncludeBody": true,
+          "LambdaFunctionARN": "arn:aws:iam::111111111111:lambdafunction/11"
+         }
+        ],
+        "Quantity": 37
+       },
+       "MaxTTL": 32,
+       "MinTTL": 51,
+       "OriginRequestPolicyId": "OriginRequestPolicyId-11",
+       "PathPattern": "PathPattern-111-127",
+       "RealtimeLogConfigArn": "arn:aws:iam::111111111111:realtimelogconfig/11",
+       "ResponseHeadersPolicyId": "ResponseHeadersPolicyId-11",
+       "SmoothStreaming": true,
+       "TargetOriginId": "TargetOriginId-11",
+       "TrustedKeyGroups": {
+        "Enabled": true,
+        "Items": [
+         "Items-1111-303"
+        ],
+        "Quantity": 37
+       },
+       "TrustedSigners": {
+        "Enabled": true,
+        "Items": [
+         "Items-1111-303"
+        ],
+        "Quantity": 37
+       },
+       "ViewerProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+      }
+     ],
+     "Quantity": 14
+    },
+    "comment": "Comment-11-397",
+    "custom_error_responses": {
+     "Items": [
+      {
+       "ErrorCachingMinTTL": 23,
+       "ErrorCode": 53,
+       "ResponseCode": "ResponseCode-111-307",
+       "ResponsePagePath": "ResponsePagePath-111-706"
+      }
+     ],
+     "Quantity": 14
+    },
+    "default_cache_behavior": {
+     "AllowedMethods": {
+      "CachedMethods": {
+       "Items": [
+        "HEAD"
+       ],
+       "Quantity": 14
+      },
+      "Items": [
+       "HEAD"
+      ],
+      "Quantity": 14
+     },
+     "CachePolicyId": "CachePolicyId-11",
+     "Compress": false,
+     "DefaultTTL": 17,
+     "FieldLevelEncryptionId": "FieldLevelEncryptionId-11",
+     "ForwardedValues": {
+      "Cookies": {
+       "Forward": "whitelist",
+       "WhitelistedNames": {
+        "Items": [
+         "Items-111-303"
+        ],
+        "Quantity": 14
+       }
+      },
+      "Headers": {
+       "Items": [
+        "Items-111-303"
+       ],
+       "Quantity": 14
+      },
+      "QueryString": true,
+      "QueryStringCacheKeys": {
+       "Items": [
+        "Items-111-303"
+       ],
+       "Quantity": 14
+      }
+     },
+     "FunctionAssociations": {
+      "Items": [
+       {
+        "EventType": "origin-response",
+        "FunctionARN": "arn:aws:iam::111111111111:function/11"
+       }
+      ],
+      "Quantity": 14
+     },
+     "GrpcConfig": {
+      "Enabled": false
+     },
+     "LambdaFunctionAssociations": {
+      "Items": [
+       {
+        "EventType": "origin-response",
+        "IncludeBody": false,
+        "LambdaFunctionARN": "arn:aws:iam::111111111111:lambdafunction/11"
+       }
+      ],
+      "Quantity": 14
+     },
+     "MaxTTL": 48,
+     "MinTTL": 75,
+     "OriginRequestPolicyId": "OriginRequestPolicyId-11",
+     "RealtimeLogConfigArn": "arn:aws:iam::111111111111:realtimelogconfig/11",
+     "ResponseHeadersPolicyId": "ResponseHeadersPolicyId-11",
+     "SmoothStreaming": true,
+     "TargetOriginId": "TargetOriginId-11",
+     "TrustedKeyGroups": {
+      "Enabled": false,
+      "Items": [
+       "Items-111-303"
+      ],
+      "Quantity": 14
+     },
+     "TrustedSigners": {
+      "Enabled": false,
+      "Items": [
+       "Items-111-303"
+      ],
+      "Quantity": 14
+     },
+     "ViewerProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+    },
+    "domain_name": "DomainName-11",
+    "enabled": false,
+    "http_version": "http2",
+    "id": "Id-11",
+    "is_ipv6_enabled": true,
+    "last_modified_time": "2020-03-16 03:04:05+00:00",
+    "name": "Id-11",
+    "origin_groups": {
+     "Items": [
+      {
+       "FailoverCriteria": {
+        "StatusCodes": {
+         "Items": [
+          79
+         ],
+         "Quantity": 37
+        }
+       },
+       "Id": "Id-11",
+       "Members": {
+        "Items": [
+         {
+          "OriginId": "OriginId-11"
+         },
+         {
+          "OriginId": "OriginId-11"
+         }
+        ],
+        "Quantity": 37
+       },
+       "SelectionCriteria": "default"
+      }
+     ],
+     "Quantity": 14
+    },
+    "origin_protocol_policies": [
+     "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+    ],
+    "origins": {
+     "Items": [
+      {
+       "ConnectionAttempts": 14,
+       "ConnectionTimeout": 85,
+       "CustomHeaders": {
+        "Items": [
+         {
+          "HeaderName": "HeaderName-11",
+          "HeaderValue": "HeaderValue-1111-443"
+         }
+        ],
+        "Quantity": 37
+       },
+       "CustomOriginConfig": {
+        "HTTPPort": 58,
+        "HTTPSPort": 14,
+        "IpAddressType": "ipv6",
+        "OriginKeepaliveTimeout": 38,
+        "OriginMtlsConfig": {
+         "ClientCertificateArn": "arn:aws:iam::111111111111:clientcertificate/11"
+        },
+        "OriginProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+        "OriginReadTimeout": 3,
+        "OriginSslProtocols": {
+         "Items": [
+          "TLSv1.1"
+         ],
+         "Quantity": 37
+        }
+       },
+       "DomainName": "DomainName-11",
+       "Id": "Id-11",
+       "OriginAccessControlId": "OriginAccessControlId-11",
+       "OriginPath": "OriginPath-111-839",
+       "OriginShield": {
+        "Enabled": true,
+        "OriginShieldRegion": "OriginShieldRegion-111-601"
+       },
+       "ResponseCompletionTimeout": 66,
+       "S3OriginConfig": {
+        "OriginAccessIdentity": "OriginAccessIdentity-111-384",
+        "OriginReadTimeout": 3
+       },
+       "VpcOriginConfig": {
+        "OriginKeepaliveTimeout": 38,
+        "OriginReadTimeout": 3,
+        "OwnerAccountId": "OwnerAccountId-11",
+        "VpcOriginId": "VpcOriginId-11"
+       }
+      }
+     ],
+     "Quantity": 14
+    },
+    "price_class": "PriceClass_All",
+    "restrictions": {
+     "GeoRestriction": {
+      "Items": [
+       "Items-111-303"
+      ],
+      "Quantity": 14,
+      "RestrictionType": "blacklist"
+     }
+    },
+    "status": "Status-11-867",
+    "viewer_certificate": {
+     "ACMCertificateArn": "arn:aws:iam::111111111111:acmcertificate/11",
+     "Certificate": "Certificate-11-831",
+     "CertificateSource": "iam",
+     "CloudFrontDefaultCertificate": true,
+     "IAMCertificateId": "IAMCertificateId-11",
+     "MinimumProtocolVersion": "TLSv1.2_2019",
+     "SSLSupportMethod": "static-ip"
+    },
+    "web_acl_id": "WebACLId-11"
+   },
+   "Id-21": {
+    "aliases": {
+     "Items": [
+      "Items-211-303"
+     ],
+     "Quantity": 39
+    },
+    "arn": "arn:aws:iam::111111111111:resource/21",
+    "cache_behaviors": {
+     "Items": [
+      {
+       "AllowedMethods": {
+        "CachedMethods": {
+         "Items": [
+          "POST"
+         ],
+         "Quantity": 6
+        },
+        "Items": [
+         "POST"
+        ],
+        "Quantity": 6
+       },
+       "CachePolicyId": "CachePolicyId-21",
+       "Compress": false,
+       "DefaultTTL": 80,
+       "FieldLevelEncryptionId": "FieldLevelEncryptionId-21",
+       "ForwardedValues": {
+        "Cookies": {
+         "Forward": "whitelist",
+         "WhitelistedNames": {
+          "Items": [
+           "Items-2111-303"
+          ],
+          "Quantity": 6
+         }
+        },
+        "Headers": {
+         "Items": [
+          "Items-2111-303"
+         ],
+         "Quantity": 6
+        },
+        "QueryString": true,
+        "QueryStringCacheKeys": {
+         "Items": [
+          "Items-2111-303"
+         ],
+         "Quantity": 6
+        }
+       },
+       "FunctionAssociations": {
+        "Items": [
+         {
+          "EventType": "viewer-response",
+          "FunctionARN": "arn:aws:iam::111111111111:function/21"
+         }
+        ],
+        "Quantity": 6
+       },
+       "GrpcConfig": {
+        "Enabled": false
+       },
+       "LambdaFunctionAssociations": {
+        "Items": [
+         {
+          "EventType": "viewer-response",
+          "IncludeBody": true,
+          "LambdaFunctionARN": "arn:aws:iam::111111111111:lambdafunction/21"
+         }
+        ],
+        "Quantity": 6
+       },
+       "MaxTTL": 51,
+       "MinTTL": 30,
+       "OriginRequestPolicyId": "OriginRequestPolicyId-21",
+       "PathPattern": "PathPattern-211-127",
+       "RealtimeLogConfigArn": "arn:aws:iam::111111111111:realtimelogconfig/21",
+       "ResponseHeadersPolicyId": "ResponseHeadersPolicyId-21",
+       "SmoothStreaming": false,
+       "TargetOriginId": "TargetOriginId-21",
+       "TrustedKeyGroups": {
+        "Enabled": false,
+        "Items": [
+         "Items-2111-303"
+        ],
+        "Quantity": 6
+       },
+       "TrustedSigners": {
+        "Enabled": false,
+        "Items": [
+         "Items-2111-303"
+        ],
+        "Quantity": 6
+       },
+       "ViewerProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+      }
+     ],
+     "Quantity": 39
+    },
+    "comment": "Comment-21-397",
+    "custom_error_responses": {
+     "Items": [
+      {
+       "ErrorCachingMinTTL": 12,
+       "ErrorCode": 66,
+       "ResponseCode": "ResponseCode-211-307",
+       "ResponsePagePath": "ResponsePagePath-211-706"
+      }
+     ],
+     "Quantity": 39
+    },
+    "default_cache_behavior": {
+     "AllowedMethods": {
+      "CachedMethods": {
+       "Items": [
+        "PATCH"
+       ],
+       "Quantity": 39
+      },
+      "Items": [
+       "PATCH"
+      ],
+      "Quantity": 39
+     },
+     "CachePolicyId": "CachePolicyId-21",
+     "Compress": true,
+     "DefaultTTL": 4,
+     "FieldLevelEncryptionId": "FieldLevelEncryptionId-21",
+     "ForwardedValues": {
+      "Cookies": {
+       "Forward": "whitelist",
+       "WhitelistedNames": {
+        "Items": [
+         "Items-211-303"
+        ],
+        "Quantity": 39
+       }
+      },
+      "Headers": {
+       "Items": [
+        "Items-211-303"
+       ],
+       "Quantity": 39
+      },
+      "QueryString": false,
+      "QueryStringCacheKeys": {
+       "Items": [
+        "Items-211-303"
+       ],
+       "Quantity": 39
+      }
+     },
+     "FunctionAssociations": {
+      "Items": [
+       {
+        "EventType": "origin-request",
+        "FunctionARN": "arn:aws:iam::111111111111:function/21"
+       }
+      ],
+      "Quantity": 39
+     },
+     "GrpcConfig": {
+      "Enabled": true
+     },
+     "LambdaFunctionAssociations": {
+      "Items": [
+       {
+        "EventType": "origin-request",
+        "IncludeBody": true,
+        "LambdaFunctionARN": "arn:aws:iam::111111111111:lambdafunction/21"
+       }
+      ],
+      "Quantity": 39
+     },
+     "MaxTTL": 17,
+     "MinTTL": 50,
+     "OriginRequestPolicyId": "OriginRequestPolicyId-21",
+     "RealtimeLogConfigArn": "arn:aws:iam::111111111111:realtimelogconfig/21",
+     "ResponseHeadersPolicyId": "ResponseHeadersPolicyId-21",
+     "SmoothStreaming": false,
+     "TargetOriginId": "TargetOriginId-21",
+     "TrustedKeyGroups": {
+      "Enabled": true,
+      "Items": [
+       "Items-211-303"
+      ],
+      "Quantity": 39
+     },
+     "TrustedSigners": {
+      "Enabled": true,
+      "Items": [
+       "Items-211-303"
+      ],
+      "Quantity": 39
+     },
+     "ViewerProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+    },
+    "domain_name": "DomainName-21",
+    "enabled": true,
+    "http_version": "http3",
+    "id": "Id-21",
+    "is_ipv6_enabled": false,
+    "last_modified_time": "2020-06-23 03:04:05+00:00",
+    "name": "Id-21",
+    "origin_groups": {
+     "Items": [
+      {
+       "FailoverCriteria": {
+        "StatusCodes": {
+         "Items": [
+          71
+         ],
+         "Quantity": 6
+        }
+       },
+       "Id": "Id-21",
+       "Members": {
+        "Items": [
+         {
+          "OriginId": "OriginId-21"
+         },
+         {
+          "OriginId": "OriginId-21"
+         }
+        ],
+        "Quantity": 6
+       },
+       "SelectionCriteria": "media-quality-based"
+      }
+     ],
+     "Quantity": 39
+    },
+    "origin_protocol_policies": [
+     "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}"
+    ],
+    "origins": {
+     "Items": [
+      {
+       "ConnectionAttempts": 79,
+       "ConnectionTimeout": 60,
+       "CustomHeaders": {
+        "Items": [
+         {
+          "HeaderName": "HeaderName-21",
+          "HeaderValue": "HeaderValue-2111-443"
+         }
+        ],
+        "Quantity": 6
+       },
+       "CustomOriginConfig": {
+        "HTTPPort": 75,
+        "HTTPSPort": 43,
+        "IpAddressType": "ipv6",
+        "OriginKeepaliveTimeout": 27,
+        "OriginMtlsConfig": {
+         "ClientCertificateArn": "arn:aws:iam::111111111111:clientcertificate/21"
+        },
+        "OriginProtocolPolicy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"Read\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::111111111111:root\"}, \"Action\": [\"s3:GetObject\"], \"Resource\": [\"arn:aws:s3:::reports/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}}]}",
+        "OriginReadTimeout": 6,
+        "OriginSslProtocols": {
+         "Items": [
+          "SSLv3"
+         ],
+         "Quantity": 6
+        }
+       },
+       "DomainName": "DomainName-21",
+       "Id": "Id-21",
+       "OriginAccessControlId": "OriginAccessControlId-21",
+       "OriginPath": "OriginPath-211-839",
+       "OriginShield": {
+        "Enabled": false,
+        "OriginShieldRegion": "OriginShieldRegion-211-601"
+       },
+       "ResponseCompletionTimeout": 65,
+       "S3OriginConfig": {
+        "OriginAccessIdentity": "OriginAccessIdentity-211-384",
+        "OriginReadTimeout": 6
+       },
+       "VpcOriginConfig": {
+        "OriginKeepaliveTimeout": 27,
+        "OriginReadTimeout": 6,
+        "OwnerAccountId": "OwnerAccountId-21",
+        "VpcOriginId": "VpcOriginId-21"
+       }
+      }
+     ],
+     "Quantity": 39
+    },
+    "price_class": "PriceClass_200",
+    "restrictions": {
+     "GeoRestriction": {
+      "Items": [
+       "Items-211-303"
+      ],
+      "Quantity": 39,
+      "RestrictionType": "blacklist"
+     }
+    },
+    "status": "Status-21-867",
+    "viewer_certificate": {
+     "ACMCertificateArn": "arn:aws:iam::111111111111:acmcertificate/21",
+     "Certificate": "Certificate-21-831",
+     "CertificateSource": "iam",
+     "CloudFrontDefaultCertificate": false,
+     "IAMCertificateId": "IAMCertificateId-21",
+     "MinimumProtocolVersion": "TLSv1.2_2019",
+     "SSLSupportMethod": "vip"
+    },
+    "web_acl_id": "WebACLId-21"
+   }
+  },
+  "distributions_count": 2
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "cloudfront",
+    "partial",
+    "Throttled",
+    null
+   ]
+  ],
+  "resources": "58c48a79bf58667c"
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "sns",
+    "failed",
+    "ResourceFetchFailed.subscriptions",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "topics": {
+      "scoutid-6859891222e1cdc4b2d4648a1a56d5255cafbd78": {
+       "DeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 3
+         }
+        }
+       },
+       "DisplayName": "display",
+       "EffectiveDeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 4
+         }
+        }
+       },
+       "KmsMasterKeyId": "alias/topics",
+       "Owner": "owner",
+       "Policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:topic/11",
+       "name": "topic/11",
+       "subscriptions": {
+        "protocol": {}
+       },
+       "subscriptions_count": 0
+      },
+      "scoutid-8f82ad599babf8ae94c8184df71aecad163d8d07": {
+       "DeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 3
+         }
+        }
+       },
+       "DisplayName": "display",
+       "EffectiveDeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 4
+         }
+        }
+       },
+       "KmsMasterKeyId": "alias/topics",
+       "Owner": "owner",
+       "Policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:topic/12",
+       "name": "topic/12",
+       "subscriptions": {
+        "protocol": {}
+       },
+       "subscriptions_count": 0
+      },
+      "scoutid-c7673f68d815e33d7a68277d96dae9783e7f5c23": {
+       "DeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 3
+         }
+        }
+       },
+       "DisplayName": "display",
+       "EffectiveDeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 4
+         }
+        }
+       },
+       "KmsMasterKeyId": "alias/topics",
+       "Owner": "owner",
+       "Policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:topic/21",
+       "name": "topic/21",
+       "subscriptions": {
+        "protocol": {}
+       },
+       "subscriptions_count": 0
+      },
+      "scoutid-e6173f242b19016b6b3c329195c9db7ffe732255": {
+       "DeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 3
+         }
+        }
+       },
+       "DisplayName": "display",
+       "EffectiveDeliveryPolicy": {
+        "http": {
+         "defaultHealthyRetryPolicy": {
+          "numRetries": 4
+         }
+        }
+       },
+       "KmsMasterKeyId": "alias/topics",
+       "Owner": "owner",
+       "Policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:topic/22",
+       "name": "topic/22",
+       "subscriptions": {
+        "protocol": {}
+       },
+       "subscriptions_count": 0
+      }
+     },
+     "topics_count": 4
+    }
+   },
+   "regions_count": 1,
+   "topics_count": 4
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "a426654098c01ff5"
+  },
+  "sns:GetTopicAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "sns",
+     "denied",
+     "GetTopicAttributesAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "9b977f157ab28b80"
+  },
+  "sns:ListSubscriptions": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "sns",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "e31f2978d867944d"
+  },
+  "sns:ListTopics": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "sns",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "8d755ceeeacebde4"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "sns:GetTopicAttributes": 4,
+  "sns:ListSubscriptions": 2,
+  "sns:ListTopics": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "topics": {
+     "scoutid-6859891222e1cdc4b2d4648a1a56d5255cafbd78": {
+      "DeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 3
+        }
+       }
+      },
+      "DisplayName": "display",
+      "EffectiveDeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 4
+        }
+       }
+      },
+      "KmsMasterKeyId": "alias/topics",
+      "Owner": "owner",
+      "Policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:topic/11",
+      "name": "topic/11",
+      "subscriptions": {
+       "protocol": {
+        "Protocol-11-808": [
+         {
+          "Endpoint": "Endpoint-11-183",
+          "Owner": "Owner-11-453",
+          "arn": "arn:aws:iam::111111111111:subscription/11",
+          "topic_name": "topic/11"
+         }
+        ]
+       }
+      },
+      "subscriptions_count": 1
+     },
+     "scoutid-8f82ad599babf8ae94c8184df71aecad163d8d07": {
+      "DeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 3
+        }
+       }
+      },
+      "DisplayName": "display",
+      "EffectiveDeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 4
+        }
+       }
+      },
+      "KmsMasterKeyId": "alias/topics",
+      "Owner": "owner",
+      "Policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:topic/12",
+      "name": "topic/12",
+      "subscriptions": {
+       "protocol": {
+        "Protocol-12-808": [
+         {
+          "Endpoint": "Endpoint-12-183",
+          "Owner": "Owner-12-453",
+          "arn": "arn:aws:iam::111111111111:subscription/12",
+          "topic_name": "topic/12"
+         }
+        ]
+       }
+      },
+      "subscriptions_count": 1
+     },
+     "scoutid-c7673f68d815e33d7a68277d96dae9783e7f5c23": {
+      "DeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 3
+        }
+       }
+      },
+      "DisplayName": "display",
+      "EffectiveDeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 4
+        }
+       }
+      },
+      "KmsMasterKeyId": "alias/topics",
+      "Owner": "owner",
+      "Policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:topic/21",
+      "name": "topic/21",
+      "subscriptions": {
+       "protocol": {
+        "Protocol-21-808": [
+         {
+          "Endpoint": "Endpoint-21-183",
+          "Owner": "Owner-21-453",
+          "arn": "arn:aws:iam::111111111111:subscription/21",
+          "topic_name": "topic/21"
+         }
+        ]
+       }
+      },
+      "subscriptions_count": 1
+     },
+     "scoutid-e6173f242b19016b6b3c329195c9db7ffe732255": {
+      "DeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 3
+        }
+       }
+      },
+      "DisplayName": "display",
+      "EffectiveDeliveryPolicy": {
+       "http": {
+        "defaultHealthyRetryPolicy": {
+         "numRetries": 4
+        }
+       }
+      },
+      "KmsMasterKeyId": "alias/topics",
+      "Owner": "owner",
+      "Policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "arn": "arn:aws:iam::111111111111:topic/22",
+      "name": "topic/22",
+      "subscriptions": {
+       "protocol": {
+        "Protocol-22-808": [
+         {
+          "Endpoint": "Endpoint-22-183",
+          "Owner": "Owner-22-453",
+          "arn": "arn:aws:iam::111111111111:subscription/22",
+          "topic_name": "topic/22"
+         }
+        ]
+       }
+      },
+      "subscriptions_count": 1
+     }
+    },
+    "topics_count": 4
+   }
+  },
+  "regions_count": 1,
+  "topics_count": 4
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "sns",
+    "failed",
+    "ListTopicsThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "8d755ceeeacebde4"
+ }
+}

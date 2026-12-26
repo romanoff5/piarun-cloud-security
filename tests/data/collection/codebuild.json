@@ -1,0 +1,110 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "build_projects_count": 1,
+   "regions": {
+    "eu-west-1": {
+     "build_projects": {
+      "arn:aws:iam::111111111111:resource/11": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "id": "arn:aws:iam::111111111111:resource/11",
+       "name": "projects-22-694"
+      }
+     },
+     "build_projects_count": 1,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "codebuild:BatchGetProjects": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "codebuild",
+     "failed",
+     "ResourceFetchFailed.build_projects",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "819acca8fccf0dc7"
+  },
+  "codebuild:ListProjects": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "codebuild",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "819acca8fccf0dc7"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "7e88ed6c5390d53b"
+  }
+ },
+ "requests": {
+  "codebuild:BatchGetProjects": 4,
+  "codebuild:ListProjects": 2,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "build_projects_count": 1,
+  "regions": {
+   "eu-west-1": {
+    "build_projects": {
+     "arn:aws:iam::111111111111:resource/11": {
+      "arn": "arn:aws:iam::111111111111:resource/11",
+      "id": "arn:aws:iam::111111111111:resource/11",
+      "name": "projects-22-694",
+      "security_groups": [
+       "sg-00000011"
+      ],
+      "subnets": [
+       "subnets-111-369"
+      ],
+      "vpc": "vpc-00000011"
+     }
+    },
+    "build_projects_count": 1,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "codebuild",
+    "failed",
+    "ListProjectsThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "819acca8fccf0dc7"
+ }
+}

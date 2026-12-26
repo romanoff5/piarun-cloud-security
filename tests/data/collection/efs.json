@@ -1,0 +1,903 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "filesystems_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "filesystems": {
+      "FileSystemId-11": {
+       "AvailabilityZoneId": "AvailabilityZoneId-11",
+       "AvailabilityZoneName": "AvailabilityZoneName-11",
+       "CreationTime": "2020-02-21 03:04:05+00:00",
+       "CreationToken": "CreationToken-11-204",
+       "FileSystemArn": "arn:aws:iam::111111111111:filesystem/11",
+       "KmsKeyId": "KmsKeyId-11",
+       "LifeCycleState": "updating",
+       "MountTargets": {
+        "MountTargetId-11": {
+         "AvailabilityZoneId": "AvailabilityZoneId-11",
+         "AvailabilityZoneName": "AvailabilityZoneName-11",
+         "FileSystemId": "FileSystemId-11",
+         "LifeCycleState": "creating",
+         "MountTargetId": "MountTargetId-11",
+         "NetworkInterfaceId": "eni-00000011",
+         "OwnerId": "OwnerId-11",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000011",
+         "VpcId": "vpc-00000011"
+        },
+        "MountTargetId-12": {
+         "AvailabilityZoneId": "AvailabilityZoneId-12",
+         "AvailabilityZoneName": "AvailabilityZoneName-12",
+         "FileSystemId": "FileSystemId-11",
+         "LifeCycleState": "creating",
+         "MountTargetId": "MountTargetId-12",
+         "NetworkInterfaceId": "eni-00000012",
+         "OwnerId": "OwnerId-12",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000012",
+         "VpcId": "vpc-00000012"
+        },
+        "MountTargetId-21": {
+         "AvailabilityZoneId": "AvailabilityZoneId-21",
+         "AvailabilityZoneName": "AvailabilityZoneName-21",
+         "FileSystemId": "FileSystemId-11",
+         "LifeCycleState": "available",
+         "MountTargetId": "MountTargetId-21",
+         "NetworkInterfaceId": "eni-00000021",
+         "OwnerId": "OwnerId-21",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000021",
+         "VpcId": "vpc-00000021"
+        },
+        "MountTargetId-22": {
+         "AvailabilityZoneId": "AvailabilityZoneId-22",
+         "AvailabilityZoneName": "AvailabilityZoneName-22",
+         "FileSystemId": "FileSystemId-11",
+         "LifeCycleState": "error",
+         "MountTargetId": "MountTargetId-22",
+         "NetworkInterfaceId": "eni-00000022",
+         "OwnerId": "OwnerId-22",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000022",
+         "VpcId": "vpc-00000022"
+        }
+       },
+       "NumberOfMountTargets": 20,
+       "OwnerId": "OwnerId-11",
+       "PerformanceMode": "generalPurpose",
+       "SizeInBytes": {
+        "Value": 62
+       },
+       "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-11:file-system/FileSystemId-11",
+       "name": "Name-11",
+       "tags": [
+        {
+         "Key": "Key-11-624",
+         "Value": "Value-11-195"
+        },
+        {
+         "Key": "Key-12-624",
+         "Value": "Value-12-195"
+        }
+       ]
+      },
+      "FileSystemId-12": {
+       "AvailabilityZoneId": "AvailabilityZoneId-12",
+       "AvailabilityZoneName": "AvailabilityZoneName-12",
+       "CreationTime": "2020-06-30 03:04:05+00:00",
+       "CreationToken": "CreationToken-12-204",
+       "FileSystemArn": "arn:aws:iam::111111111111:filesystem/12",
+       "KmsKeyId": "KmsKeyId-12",
+       "LifeCycleState": "deleted",
+       "MountTargets": {
+        "MountTargetId-11": {
+         "AvailabilityZoneId": "AvailabilityZoneId-11",
+         "AvailabilityZoneName": "AvailabilityZoneName-11",
+         "FileSystemId": "FileSystemId-12",
+         "LifeCycleState": "available",
+         "MountTargetId": "MountTargetId-11",
+         "NetworkInterfaceId": "eni-00000011",
+         "OwnerId": "OwnerId-11",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000011",
+         "VpcId": "vpc-00000011"
+        },
+        "MountTargetId-12": {
+         "AvailabilityZoneId": "AvailabilityZoneId-12",
+         "AvailabilityZoneName": "AvailabilityZoneName-12",
+         "FileSystemId": "FileSystemId-12",
+         "LifeCycleState": "available",
+         "MountTargetId": "MountTargetId-12",
+         "NetworkInterfaceId": "eni-00000012",
+         "OwnerId": "OwnerId-12",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000012",
+         "VpcId": "vpc-00000012"
+        },
+        "MountTargetId-21": {
+         "AvailabilityZoneId": "AvailabilityZoneId-21",
+         "AvailabilityZoneName": "AvailabilityZoneName-21",
+         "FileSystemId": "FileSystemId-12",
+         "LifeCycleState": "updating",
+         "MountTargetId": "MountTargetId-21",
+         "NetworkInterfaceId": "eni-00000021",
+         "OwnerId": "OwnerId-21",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000021",
+         "VpcId": "vpc-00000021"
+        },
+        "MountTargetId-22": {
+         "AvailabilityZoneId": "AvailabilityZoneId-22",
+         "AvailabilityZoneName": "AvailabilityZoneName-22",
+         "FileSystemId": "FileSystemId-12",
+         "LifeCycleState": "updating",
+         "MountTargetId": "MountTargetId-22",
+         "NetworkInterfaceId": "eni-00000022",
+         "OwnerId": "OwnerId-22",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000022",
+         "VpcId": "vpc-00000022"
+        }
+       },
+       "NumberOfMountTargets": 72,
+       "OwnerId": "OwnerId-12",
+       "PerformanceMode": "generalPurpose",
+       "SizeInBytes": {
+        "Value": 54
+       },
+       "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-12:file-system/FileSystemId-12",
+       "name": "Name-12",
+       "tags": [
+        {
+         "Key": "Key-11-318",
+         "Value": "Value-11-216"
+        },
+        {
+         "Key": "Key-12-318",
+         "Value": "Value-12-216"
+        }
+       ]
+      },
+      "FileSystemId-21": {
+       "AvailabilityZoneId": "AvailabilityZoneId-21",
+       "AvailabilityZoneName": "AvailabilityZoneName-21",
+       "CreationTime": "2020-08-10 03:04:05+00:00",
+       "CreationToken": "CreationToken-21-204",
+       "FileSystemArn": "arn:aws:iam::111111111111:filesystem/21",
+       "KmsKeyId": "KmsKeyId-21",
+       "LifeCycleState": "deleting",
+       "MountTargets": {
+        "MountTargetId-11": {
+         "AvailabilityZoneId": "AvailabilityZoneId-11",
+         "AvailabilityZoneName": "AvailabilityZoneName-11",
+         "FileSystemId": "FileSystemId-21",
+         "LifeCycleState": "deleted",
+         "MountTargetId": "MountTargetId-11",
+         "NetworkInterfaceId": "eni-00000011",
+         "OwnerId": "OwnerId-11",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000011",
+         "VpcId": "vpc-00000011"
+        },
+        "MountTargetId-12": {
+         "AvailabilityZoneId": "AvailabilityZoneId-12",
+         "AvailabilityZoneName": "AvailabilityZoneName-12",
+         "FileSystemId": "FileSystemId-21",
+         "LifeCycleState": "creating",
+         "MountTargetId": "MountTargetId-12",
+         "NetworkInterfaceId": "eni-00000012",
+         "OwnerId": "OwnerId-12",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000012",
+         "VpcId": "vpc-00000012"
+        },
+        "MountTargetId-21": {
+         "AvailabilityZoneId": "AvailabilityZoneId-21",
+         "AvailabilityZoneName": "AvailabilityZoneName-21",
+         "FileSystemId": "FileSystemId-21",
+         "LifeCycleState": "error",
+         "MountTargetId": "MountTargetId-21",
+         "NetworkInterfaceId": "eni-00000021",
+         "OwnerId": "OwnerId-21",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000021",
+         "VpcId": "vpc-00000021"
+        },
+        "MountTargetId-22": {
+         "AvailabilityZoneId": "AvailabilityZoneId-22",
+         "AvailabilityZoneName": "AvailabilityZoneName-22",
+         "FileSystemId": "FileSystemId-21",
+         "LifeCycleState": "available",
+         "MountTargetId": "MountTargetId-22",
+         "NetworkInterfaceId": "eni-00000022",
+         "OwnerId": "OwnerId-22",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000022",
+         "VpcId": "vpc-00000022"
+        }
+       },
+       "NumberOfMountTargets": 25,
+       "OwnerId": "OwnerId-21",
+       "PerformanceMode": "maxIO",
+       "SizeInBytes": {
+        "Value": 67
+       },
+       "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-21:file-system/FileSystemId-21",
+       "name": "Name-21",
+       "tags": [
+        {
+         "Key": "Key-11-309",
+         "Value": "Value-11-30"
+        },
+        {
+         "Key": "Key-12-309",
+         "Value": "Value-12-30"
+        }
+       ]
+      },
+      "FileSystemId-22": {
+       "AvailabilityZoneId": "AvailabilityZoneId-22",
+       "AvailabilityZoneName": "AvailabilityZoneName-22",
+       "CreationTime": "2020-09-25 03:04:05+00:00",
+       "CreationToken": "CreationToken-22-204",
+       "FileSystemArn": "arn:aws:iam::111111111111:filesystem/22",
+       "KmsKeyId": "KmsKeyId-22",
+       "LifeCycleState": "available",
+       "MountTargets": {
+        "MountTargetId-11": {
+         "AvailabilityZoneId": "AvailabilityZoneId-11",
+         "AvailabilityZoneName": "AvailabilityZoneName-11",
+         "FileSystemId": "FileSystemId-22",
+         "LifeCycleState": "available",
+         "MountTargetId": "MountTargetId-11",
+         "NetworkInterfaceId": "eni-00000011",
+         "OwnerId": "OwnerId-11",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000011",
+         "VpcId": "vpc-00000011"
+        },
+        "MountTargetId-12": {
+         "AvailabilityZoneId": "AvailabilityZoneId-12",
+         "AvailabilityZoneName": "AvailabilityZoneName-12",
+         "FileSystemId": "FileSystemId-22",
+         "LifeCycleState": "error",
+         "MountTargetId": "MountTargetId-12",
+         "NetworkInterfaceId": "eni-00000012",
+         "OwnerId": "OwnerId-12",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000012",
+         "VpcId": "vpc-00000012"
+        },
+        "MountTargetId-21": {
+         "AvailabilityZoneId": "AvailabilityZoneId-21",
+         "AvailabilityZoneName": "AvailabilityZoneName-21",
+         "FileSystemId": "FileSystemId-22",
+         "LifeCycleState": "creating",
+         "MountTargetId": "MountTargetId-21",
+         "NetworkInterfaceId": "eni-00000021",
+         "OwnerId": "OwnerId-21",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000021",
+         "VpcId": "vpc-00000021"
+        },
+        "MountTargetId-22": {
+         "AvailabilityZoneId": "AvailabilityZoneId-22",
+         "AvailabilityZoneName": "AvailabilityZoneName-22",
+         "FileSystemId": "FileSystemId-22",
+         "LifeCycleState": "updating",
+         "MountTargetId": "MountTargetId-22",
+         "NetworkInterfaceId": "eni-00000022",
+         "OwnerId": "OwnerId-22",
+         "SecurityGroups": [
+          "sg-00000011",
+          "sg-00000012"
+         ],
+         "SubnetId": "subnet-00000022",
+         "VpcId": "vpc-00000022"
+        }
+       },
+       "NumberOfMountTargets": 23,
+       "OwnerId": "OwnerId-22",
+       "PerformanceMode": "maxIO",
+       "SizeInBytes": {
+        "Value": 67
+       },
+       "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-22:file-system/FileSystemId-22",
+       "name": "Name-22",
+       "tags": [
+        {
+         "Key": "Key-11-323",
+         "Value": "Value-11-173"
+        },
+        {
+         "Key": "Key-12-323",
+         "Value": "Value-12-173"
+        }
+       ]
+      }
+     },
+     "filesystems_count": 4,
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "3f3de168b45b9dd1"
+  },
+  "efs:DescribeFileSystems": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "efs",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "ac2faa202238fe17"
+  },
+  "efs:DescribeMountTargetSecurityGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "efs",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "cad6a3595cdb95ac"
+  },
+  "efs:DescribeMountTargets": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "efs",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "e3b14d3727cdff4c"
+  },
+  "efs:ListTagsForResource": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "efs",
+     "denied",
+     "AccessDenied",
+     null
+    ]
+   ],
+   "resources": "fb9682ade7e1c3ae"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "efs:DescribeFileSystems": 2,
+  "efs:DescribeMountTargetSecurityGroups": 16,
+  "efs:DescribeMountTargets": 8,
+  "efs:ListTagsForResource": 4,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "filesystems_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "filesystems": {
+     "FileSystemId-11": {
+      "AvailabilityZoneId": "AvailabilityZoneId-11",
+      "AvailabilityZoneName": "AvailabilityZoneName-11",
+      "CreationTime": "2020-02-21 03:04:05+00:00",
+      "CreationToken": "CreationToken-11-204",
+      "Encrypted": false,
+      "FileSystemArn": "arn:aws:iam::111111111111:filesystem/11",
+      "FileSystemProtection": {
+       "ReplicationOverwriteProtection": "ENABLED"
+      },
+      "KmsKeyId": "KmsKeyId-11",
+      "LifeCycleState": "updating",
+      "MountTargets": {
+       "MountTargetId-11": {
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailabilityZoneName": "AvailabilityZoneName-11",
+        "FileSystemId": "FileSystemId-11",
+        "IpAddress": "IpAddress-11-369",
+        "Ipv6Address": "Ipv6Address-11-37",
+        "LifeCycleState": "creating",
+        "MountTargetId": "MountTargetId-11",
+        "NetworkInterfaceId": "eni-00000011",
+        "OwnerId": "OwnerId-11",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000011",
+        "VpcId": "vpc-00000011"
+       },
+       "MountTargetId-12": {
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailabilityZoneName": "AvailabilityZoneName-12",
+        "FileSystemId": "FileSystemId-11",
+        "IpAddress": "IpAddress-12-369",
+        "Ipv6Address": "Ipv6Address-12-37",
+        "LifeCycleState": "creating",
+        "MountTargetId": "MountTargetId-12",
+        "NetworkInterfaceId": "eni-00000012",
+        "OwnerId": "OwnerId-12",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000012",
+        "VpcId": "vpc-00000012"
+       },
+       "MountTargetId-21": {
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "AvailabilityZoneName": "AvailabilityZoneName-21",
+        "FileSystemId": "FileSystemId-11",
+        "IpAddress": "IpAddress-21-369",
+        "Ipv6Address": "Ipv6Address-21-37",
+        "LifeCycleState": "available",
+        "MountTargetId": "MountTargetId-21",
+        "NetworkInterfaceId": "eni-00000021",
+        "OwnerId": "OwnerId-21",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000021",
+        "VpcId": "vpc-00000021"
+       },
+       "MountTargetId-22": {
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "AvailabilityZoneName": "AvailabilityZoneName-22",
+        "FileSystemId": "FileSystemId-11",
+        "IpAddress": "IpAddress-22-369",
+        "Ipv6Address": "Ipv6Address-22-37",
+        "LifeCycleState": "error",
+        "MountTargetId": "MountTargetId-22",
+        "NetworkInterfaceId": "eni-00000022",
+        "OwnerId": "OwnerId-22",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000022",
+        "VpcId": "vpc-00000022"
+       }
+      },
+      "NumberOfMountTargets": 20,
+      "OwnerId": "OwnerId-11",
+      "PerformanceMode": "generalPurpose",
+      "ProvisionedThroughputInMibps": 38.0,
+      "SizeInBytes": {
+       "Timestamp": "2020-07-25 03:04:05+00:00",
+       "Value": 62,
+       "ValueInArchive": 48,
+       "ValueInIA": 26,
+       "ValueInStandard": 25
+      },
+      "ThroughputMode": "bursting",
+      "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-11:file-system/FileSystemId-11",
+      "name": "Name-11",
+      "tags": [
+       {
+        "Key": "Key-11-624",
+        "Value": "Value-11-195"
+       },
+       {
+        "Key": "Key-12-624",
+        "Value": "Value-12-195"
+       }
+      ]
+     },
+     "FileSystemId-12": {
+      "AvailabilityZoneId": "AvailabilityZoneId-12",
+      "AvailabilityZoneName": "AvailabilityZoneName-12",
+      "CreationTime": "2020-06-30 03:04:05+00:00",
+      "CreationToken": "CreationToken-12-204",
+      "Encrypted": false,
+      "FileSystemArn": "arn:aws:iam::111111111111:filesystem/12",
+      "FileSystemProtection": {
+       "ReplicationOverwriteProtection": "ENABLED"
+      },
+      "KmsKeyId": "KmsKeyId-12",
+      "LifeCycleState": "deleted",
+      "MountTargets": {
+       "MountTargetId-11": {
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailabilityZoneName": "AvailabilityZoneName-11",
+        "FileSystemId": "FileSystemId-12",
+        "IpAddress": "IpAddress-11-681",
+        "Ipv6Address": "Ipv6Address-11-862",
+        "LifeCycleState": "available",
+        "MountTargetId": "MountTargetId-11",
+        "NetworkInterfaceId": "eni-00000011",
+        "OwnerId": "OwnerId-11",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000011",
+        "VpcId": "vpc-00000011"
+       },
+       "MountTargetId-12": {
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailabilityZoneName": "AvailabilityZoneName-12",
+        "FileSystemId": "FileSystemId-12",
+        "IpAddress": "IpAddress-12-681",
+        "Ipv6Address": "Ipv6Address-12-862",
+        "LifeCycleState": "available",
+        "MountTargetId": "MountTargetId-12",
+        "NetworkInterfaceId": "eni-00000012",
+        "OwnerId": "OwnerId-12",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000012",
+        "VpcId": "vpc-00000012"
+       },
+       "MountTargetId-21": {
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "AvailabilityZoneName": "AvailabilityZoneName-21",
+        "FileSystemId": "FileSystemId-12",
+        "IpAddress": "IpAddress-21-681",
+        "Ipv6Address": "Ipv6Address-21-862",
+        "LifeCycleState": "updating",
+        "MountTargetId": "MountTargetId-21",
+        "NetworkInterfaceId": "eni-00000021",
+        "OwnerId": "OwnerId-21",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000021",
+        "VpcId": "vpc-00000021"
+       },
+       "MountTargetId-22": {
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "AvailabilityZoneName": "AvailabilityZoneName-22",
+        "FileSystemId": "FileSystemId-12",
+        "IpAddress": "IpAddress-22-681",
+        "Ipv6Address": "Ipv6Address-22-862",
+        "LifeCycleState": "updating",
+        "MountTargetId": "MountTargetId-22",
+        "NetworkInterfaceId": "eni-00000022",
+        "OwnerId": "OwnerId-22",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000022",
+        "VpcId": "vpc-00000022"
+       }
+      },
+      "NumberOfMountTargets": 72,
+      "OwnerId": "OwnerId-12",
+      "PerformanceMode": "generalPurpose",
+      "ProvisionedThroughputInMibps": 64.0,
+      "SizeInBytes": {
+       "Timestamp": "2020-01-29 03:04:05+00:00",
+       "Value": 54,
+       "ValueInArchive": 70,
+       "ValueInIA": 8,
+       "ValueInStandard": 51
+      },
+      "ThroughputMode": "elastic",
+      "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-12:file-system/FileSystemId-12",
+      "name": "Name-12",
+      "tags": [
+       {
+        "Key": "Key-11-318",
+        "Value": "Value-11-216"
+       },
+       {
+        "Key": "Key-12-318",
+        "Value": "Value-12-216"
+       }
+      ]
+     },
+     "FileSystemId-21": {
+      "AvailabilityZoneId": "AvailabilityZoneId-21",
+      "AvailabilityZoneName": "AvailabilityZoneName-21",
+      "CreationTime": "2020-08-10 03:04:05+00:00",
+      "CreationToken": "CreationToken-21-204",
+      "Encrypted": true,
+      "FileSystemArn": "arn:aws:iam::111111111111:filesystem/21",
+      "FileSystemProtection": {
+       "ReplicationOverwriteProtection": "ENABLED"
+      },
+      "KmsKeyId": "KmsKeyId-21",
+      "LifeCycleState": "deleting",
+      "MountTargets": {
+       "MountTargetId-11": {
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailabilityZoneName": "AvailabilityZoneName-11",
+        "FileSystemId": "FileSystemId-21",
+        "IpAddress": "IpAddress-11-791",
+        "Ipv6Address": "Ipv6Address-11-260",
+        "LifeCycleState": "deleted",
+        "MountTargetId": "MountTargetId-11",
+        "NetworkInterfaceId": "eni-00000011",
+        "OwnerId": "OwnerId-11",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000011",
+        "VpcId": "vpc-00000011"
+       },
+       "MountTargetId-12": {
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailabilityZoneName": "AvailabilityZoneName-12",
+        "FileSystemId": "FileSystemId-21",
+        "IpAddress": "IpAddress-12-791",
+        "Ipv6Address": "Ipv6Address-12-260",
+        "LifeCycleState": "creating",
+        "MountTargetId": "MountTargetId-12",
+        "NetworkInterfaceId": "eni-00000012",
+        "OwnerId": "OwnerId-12",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000012",
+        "VpcId": "vpc-00000012"
+       },
+       "MountTargetId-21": {
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "AvailabilityZoneName": "AvailabilityZoneName-21",
+        "FileSystemId": "FileSystemId-21",
+        "IpAddress": "IpAddress-21-791",
+        "Ipv6Address": "Ipv6Address-21-260",
+        "LifeCycleState": "error",
+        "MountTargetId": "MountTargetId-21",
+        "NetworkInterfaceId": "eni-00000021",
+        "OwnerId": "OwnerId-21",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000021",
+        "VpcId": "vpc-00000021"
+       },
+       "MountTargetId-22": {
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "AvailabilityZoneName": "AvailabilityZoneName-22",
+        "FileSystemId": "FileSystemId-21",
+        "IpAddress": "IpAddress-22-791",
+        "Ipv6Address": "Ipv6Address-22-260",
+        "LifeCycleState": "available",
+        "MountTargetId": "MountTargetId-22",
+        "NetworkInterfaceId": "eni-00000022",
+        "OwnerId": "OwnerId-22",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000022",
+        "VpcId": "vpc-00000022"
+       }
+      },
+      "NumberOfMountTargets": 25,
+      "OwnerId": "OwnerId-21",
+      "PerformanceMode": "maxIO",
+      "ProvisionedThroughputInMibps": 55.0,
+      "SizeInBytes": {
+       "Timestamp": "2020-02-05 03:04:05+00:00",
+       "Value": 67,
+       "ValueInArchive": 25,
+       "ValueInIA": 3,
+       "ValueInStandard": 58
+      },
+      "ThroughputMode": "bursting",
+      "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-21:file-system/FileSystemId-21",
+      "name": "Name-21",
+      "tags": [
+       {
+        "Key": "Key-11-309",
+        "Value": "Value-11-30"
+       },
+       {
+        "Key": "Key-12-309",
+        "Value": "Value-12-30"
+       }
+      ]
+     },
+     "FileSystemId-22": {
+      "AvailabilityZoneId": "AvailabilityZoneId-22",
+      "AvailabilityZoneName": "AvailabilityZoneName-22",
+      "CreationTime": "2020-09-25 03:04:05+00:00",
+      "CreationToken": "CreationToken-22-204",
+      "Encrypted": true,
+      "FileSystemArn": "arn:aws:iam::111111111111:filesystem/22",
+      "FileSystemProtection": {
+       "ReplicationOverwriteProtection": "DISABLED"
+      },
+      "KmsKeyId": "KmsKeyId-22",
+      "LifeCycleState": "available",
+      "MountTargets": {
+       "MountTargetId-11": {
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "AvailabilityZoneName": "AvailabilityZoneName-11",
+        "FileSystemId": "FileSystemId-22",
+        "IpAddress": "IpAddress-11-887",
+        "Ipv6Address": "Ipv6Address-11-303",
+        "LifeCycleState": "available",
+        "MountTargetId": "MountTargetId-11",
+        "NetworkInterfaceId": "eni-00000011",
+        "OwnerId": "OwnerId-11",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000011",
+        "VpcId": "vpc-00000011"
+       },
+       "MountTargetId-12": {
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "AvailabilityZoneName": "AvailabilityZoneName-12",
+        "FileSystemId": "FileSystemId-22",
+        "IpAddress": "IpAddress-12-887",
+        "Ipv6Address": "Ipv6Address-12-303",
+        "LifeCycleState": "error",
+        "MountTargetId": "MountTargetId-12",
+        "NetworkInterfaceId": "eni-00000012",
+        "OwnerId": "OwnerId-12",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000012",
+        "VpcId": "vpc-00000012"
+       },
+       "MountTargetId-21": {
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "AvailabilityZoneName": "AvailabilityZoneName-21",
+        "FileSystemId": "FileSystemId-22",
+        "IpAddress": "IpAddress-21-887",
+        "Ipv6Address": "Ipv6Address-21-303",
+        "LifeCycleState": "creating",
+        "MountTargetId": "MountTargetId-21",
+        "NetworkInterfaceId": "eni-00000021",
+        "OwnerId": "OwnerId-21",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000021",
+        "VpcId": "vpc-00000021"
+       },
+       "MountTargetId-22": {
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "AvailabilityZoneName": "AvailabilityZoneName-22",
+        "FileSystemId": "FileSystemId-22",
+        "IpAddress": "IpAddress-22-887",
+        "Ipv6Address": "Ipv6Address-22-303",
+        "LifeCycleState": "updating",
+        "MountTargetId": "MountTargetId-22",
+        "NetworkInterfaceId": "eni-00000022",
+        "OwnerId": "OwnerId-22",
+        "SecurityGroups": [
+         "sg-00000011",
+         "sg-00000012"
+        ],
+        "SubnetId": "subnet-00000022",
+        "VpcId": "vpc-00000022"
+       }
+      },
+      "NumberOfMountTargets": 23,
+      "OwnerId": "OwnerId-22",
+      "PerformanceMode": "maxIO",
+      "ProvisionedThroughputInMibps": 7.0,
+      "SizeInBytes": {
+       "Timestamp": "2020-06-02 03:04:05+00:00",
+       "Value": 67,
+       "ValueInArchive": 27,
+       "ValueInIA": 25,
+       "ValueInStandard": 62
+      },
+      "ThroughputMode": "provisioned",
+      "arn": "arn:aws:elasticfilesystem:eu-west-1:OwnerId-22:file-system/FileSystemId-22",
+      "name": "Name-22",
+      "tags": [
+       {
+        "Key": "Key-11-323",
+        "Value": "Value-11-173"
+       },
+       {
+        "Key": "Key-12-323",
+        "Value": "Value-12-173"
+       }
+      ]
+     }
+    },
+    "filesystems_count": 4,
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "efs",
+    "failed",
+    "DescribeFileSystemsThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "ac2faa202238fe17"
+ }
+}

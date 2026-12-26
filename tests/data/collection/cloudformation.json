@@ -1,0 +1,535 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "cloudformation",
+    "failed",
+    "ResourceFetchFailed.stacks",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "stacks": {},
+     "stacks_count": 0
+    }
+   },
+   "regions_count": 1,
+   "stacks_count": 0
+  }
+ },
+ "refused": {
+  "cloudformation:DescribeStacks": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudformation",
+     "denied",
+     "DescribeStacksAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "a771f638ae7e5b68"
+  },
+  "cloudformation:GetStackPolicy": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudformation",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "9f514577d1a8cee1"
+  },
+  "cloudformation:GetTemplate": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudformation",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "da9db7a8b07a004a"
+  },
+  "cloudformation:ListStacks": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudformation",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "18883f8fa039874a"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "314e93f43ad19610"
+  }
+ },
+ "requests": {
+  "cloudformation:DescribeStacks": 8,
+  "cloudformation:GetStackPolicy": 4,
+  "cloudformation:GetTemplate": 4,
+  "cloudformation:ListStacks": 2,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "stacks": {
+     "scoutid-3a4fb5884bfe97d76b5ea1d0c51bc08f41078a38": {
+      "Capabilities": [
+       "CAPABILITY_IAM"
+      ],
+      "ChangeSetId": "ChangeSetId-11",
+      "CreationTime": "2020-08-16 03:04:05+00:00",
+      "DeletionMode": "FORCE_DELETE_STACK",
+      "DeletionTime": "2020-06-16 03:04:05+00:00",
+      "DeploymentConfig": {
+       "DisableRollback": true,
+       "Mode": "EXPRESS"
+      },
+      "Description": "Description-11-812",
+      "DetailedStatus": "CONFIGURATION_COMPLETE",
+      "DisableRollback": true,
+      "EnableTerminationProtection": false,
+      "LastOperations": [
+       {
+        "OperationId": "OperationId-11",
+        "OperationType": "CONTINUE_ROLLBACK"
+       }
+      ],
+      "LastUpdatedTime": "2020-07-20 03:04:05+00:00",
+      "NotificationARNs": [
+       "NotificationARNs-111-742"
+      ],
+      "Outputs": [
+       {
+        "Description": "Description-111-812",
+        "ExportName": "ExportName-11",
+        "OutputKey": "OutputKey-111-135",
+        "OutputValue": "OutputValue-111-683"
+       }
+      ],
+      "Parameters": [
+       {
+        "ParameterKey": "ParameterKey-111-754",
+        "ParameterValue": "ParameterValue-111-717",
+        "ResolvedValue": "ResolvedValue-111-780",
+        "UsePreviousValue": false
+       }
+      ],
+      "ParentId": "ParentId-11",
+      "RetainExceptOnCreate": false,
+      "RollbackConfiguration": {
+       "MonitoringTimeInMinutes": 7,
+       "RollbackTriggers": [
+        {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Type": "Type-111-19"
+        }
+       ]
+      },
+      "RootId": "RootId-11",
+      "StackStatus": "IMPORT_ROLLBACK_IN_PROGRESS",
+      "StackStatusReason": "StackStatusReason-11-248",
+      "Tags": [
+       {
+        "Key": "Key-111-855",
+        "Value": "Value-111-224"
+       }
+      ],
+      "TemplateDescription": "TemplateDescription-22-315",
+      "TimeoutInMinutes": 60,
+      "arn": "StackId-11",
+      "deletion_policy": false,
+      "description_collection_status": "complete",
+      "drifted": true,
+      "iam_role": {
+       "id": null,
+       "name": null
+      },
+      "id": "StackId-11",
+      "name": "StackName-22",
+      "notificationARNs": [
+       "NotificationARNs-111-742"
+      ],
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "termination_protection": false
+     },
+     "scoutid-4efa2b0dd46e1f2a270d4e0fc9ed1d351e3f1974": {
+      "Capabilities": [
+       "CAPABILITY_IAM"
+      ],
+      "ChangeSetId": "ChangeSetId-11",
+      "CreationTime": "2020-09-11 03:04:05+00:00",
+      "DeletionMode": "FORCE_DELETE_STACK",
+      "DeletionTime": "2020-05-13 03:04:05+00:00",
+      "DeploymentConfig": {
+       "DisableRollback": false,
+       "Mode": "STANDARD"
+      },
+      "Description": "Description-11-501",
+      "DetailedStatus": "CONFIGURATION_COMPLETE",
+      "DisableRollback": false,
+      "EnableTerminationProtection": true,
+      "LastOperations": [
+       {
+        "OperationId": "OperationId-11",
+        "OperationType": "CONTINUE_ROLLBACK"
+       }
+      ],
+      "LastUpdatedTime": "2020-05-16 03:04:05+00:00",
+      "NotificationARNs": [
+       "NotificationARNs-111-788"
+      ],
+      "Outputs": [
+       {
+        "Description": "Description-111-501",
+        "ExportName": "ExportName-11",
+        "OutputKey": "OutputKey-111-425",
+        "OutputValue": "OutputValue-111-834"
+       }
+      ],
+      "Parameters": [
+       {
+        "ParameterKey": "ParameterKey-111-704",
+        "ParameterValue": "ParameterValue-111-103",
+        "ResolvedValue": "ResolvedValue-111-72",
+        "UsePreviousValue": true
+       }
+      ],
+      "ParentId": "ParentId-11",
+      "RetainExceptOnCreate": false,
+      "RollbackConfiguration": {
+       "MonitoringTimeInMinutes": 1,
+       "RollbackTriggers": [
+        {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Type": "Type-111-208"
+        }
+       ]
+      },
+      "RootId": "RootId-11",
+      "StackStatus": "IMPORT_COMPLETE",
+      "StackStatusReason": "StackStatusReason-11-715",
+      "Tags": [
+       {
+        "Key": "Key-111-826",
+        "Value": "Value-111-717"
+       }
+      ],
+      "TemplateDescription": "TemplateDescription-12-315",
+      "TimeoutInMinutes": 20,
+      "arn": "StackId-11",
+      "deletion_policy": false,
+      "description_collection_status": "complete",
+      "drifted": true,
+      "iam_role": {
+       "id": null,
+       "name": null
+      },
+      "id": "StackId-11",
+      "name": "StackName-12",
+      "notificationARNs": [
+       "NotificationARNs-111-788"
+      ],
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "termination_protection": true
+     },
+     "scoutid-8de3e3fda3950a563623b9ea995dc9fd5fa07516": {
+      "Capabilities": [
+       "CAPABILITY_NAMED_IAM"
+      ],
+      "ChangeSetId": "ChangeSetId-11",
+      "CreationTime": "2020-04-02 03:04:05+00:00",
+      "DeletionMode": "FORCE_DELETE_STACK",
+      "DeletionTime": "2020-03-12 03:04:05+00:00",
+      "DeploymentConfig": {
+       "DisableRollback": true,
+       "Mode": "STANDARD"
+      },
+      "Description": "Description-11-351",
+      "DetailedStatus": "VALIDATION_FAILED",
+      "DisableRollback": true,
+      "EnableTerminationProtection": true,
+      "LastOperations": [
+       {
+        "OperationId": "OperationId-11",
+        "OperationType": "CREATE_STACK"
+       }
+      ],
+      "LastUpdatedTime": "2020-05-19 03:04:05+00:00",
+      "NotificationARNs": [
+       "NotificationARNs-111-575"
+      ],
+      "Outputs": [
+       {
+        "Description": "Description-111-351",
+        "ExportName": "ExportName-11",
+        "OutputKey": "OutputKey-111-447",
+        "OutputValue": "OutputValue-111-560"
+       }
+      ],
+      "Parameters": [
+       {
+        "ParameterKey": "ParameterKey-111-771",
+        "ParameterValue": "ParameterValue-111-257",
+        "ResolvedValue": "ResolvedValue-111-966",
+        "UsePreviousValue": false
+       }
+      ],
+      "ParentId": "ParentId-11",
+      "RetainExceptOnCreate": true,
+      "RollbackConfiguration": {
+       "MonitoringTimeInMinutes": 82,
+       "RollbackTriggers": [
+        {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Type": "Type-111-502"
+        }
+       ]
+      },
+      "RootId": "RootId-11",
+      "StackStatus": "DELETE_IN_PROGRESS",
+      "StackStatusReason": "StackStatusReason-11-402",
+      "Tags": [
+       {
+        "Key": "Key-111-329",
+        "Value": "Value-111-395"
+       }
+      ],
+      "TemplateDescription": "TemplateDescription-21-315",
+      "TimeoutInMinutes": 73,
+      "arn": "StackId-11",
+      "deletion_policy": false,
+      "description_collection_status": "complete",
+      "drifted": false,
+      "iam_role": {
+       "id": null,
+       "name": null
+      },
+      "id": "StackId-11",
+      "name": "StackName-21",
+      "notificationARNs": [
+       "NotificationARNs-111-575"
+      ],
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "termination_protection": true
+     },
+     "scoutid-d45fcb98d6651ce29c243cbea5318a9d6ef963e3": {
+      "Capabilities": [
+       "CAPABILITY_AUTO_EXPAND"
+      ],
+      "ChangeSetId": "ChangeSetId-11",
+      "CreationTime": "2020-05-06 03:04:05+00:00",
+      "DeletionMode": "FORCE_DELETE_STACK",
+      "DeletionTime": "2020-01-02 03:04:05+00:00",
+      "DeploymentConfig": {
+       "DisableRollback": false,
+       "Mode": "EXPRESS"
+      },
+      "Description": "Description-11-702",
+      "DetailedStatus": "VALIDATION_FAILED",
+      "DisableRollback": false,
+      "EnableTerminationProtection": false,
+      "LastOperations": [
+       {
+        "OperationId": "OperationId-11",
+        "OperationType": "DELETE_STACK"
+       }
+      ],
+      "LastUpdatedTime": "2020-06-11 03:04:05+00:00",
+      "NotificationARNs": [
+       "NotificationARNs-111-981"
+      ],
+      "Outputs": [
+       {
+        "Description": "Description-111-702",
+        "ExportName": "ExportName-11",
+        "OutputKey": "OutputKey-111-449",
+        "OutputValue": "OutputValue-111-649"
+       }
+      ],
+      "Parameters": [
+       {
+        "ParameterKey": "ParameterKey-111-521",
+        "ParameterValue": "ParameterValue-111-891",
+        "ResolvedValue": "ResolvedValue-111-98",
+        "UsePreviousValue": true
+       }
+      ],
+      "ParentId": "ParentId-11",
+      "RetainExceptOnCreate": true,
+      "RollbackConfiguration": {
+       "MonitoringTimeInMinutes": 62,
+       "RollbackTriggers": [
+        {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Type": "Type-111-285"
+        }
+       ]
+      },
+      "RootId": "RootId-11",
+      "StackStatus": "DELETE_COMPLETE",
+      "StackStatusReason": "StackStatusReason-11-833",
+      "Tags": [
+       {
+        "Key": "Key-111-20",
+        "Value": "Value-111-950"
+       }
+      ],
+      "TemplateDescription": "TemplateDescription-11-315",
+      "TimeoutInMinutes": 33,
+      "arn": "StackId-11",
+      "deletion_policy": false,
+      "description_collection_status": "complete",
+      "drifted": false,
+      "iam_role": {
+       "id": null,
+       "name": null
+      },
+      "id": "StackId-11",
+      "name": "StackName-11",
+      "notificationARNs": [
+       "NotificationARNs-111-981"
+      ],
+      "policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "termination_protection": false
+     }
+    },
+    "stacks_count": 4
+   }
+  },
+  "regions_count": 1,
+  "stacks_count": 4
+ },
+ "second_page_not_read": [
+  "cloudformation:DescribeStacks"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "cloudformation",
+    "failed",
+    "ListStacksThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "18883f8fa039874a"
+ }
+}

@@ -1,0 +1,606 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "cloudtrail",
+    "failed",
+    "ServiceFetchFailed",
+    null
+   ]
+  ],
+  "resources": {
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "root_write_event_history_status": "complete",
+     "root_write_events": {
+      "scoutid-43265afc5c4b4eb22014688535e5dbc5359e0084": {
+       "event_name": "EventName-21",
+       "event_source": null,
+       "event_time": null,
+       "id": "scoutid-43265afc5c4b4eb22014688535e5dbc5359e0084",
+       "management_write_verified": true,
+       "name": "EventName-21",
+       "region": "eu-west-1",
+       "root_identity_verified": true
+      },
+      "scoutid-71b81011097355b96b40731aa8a9c82f622a8cdc": {
+       "event_name": "EventName-22",
+       "event_source": null,
+       "event_time": null,
+       "id": "scoutid-71b81011097355b96b40731aa8a9c82f622a8cdc",
+       "management_write_verified": true,
+       "name": "EventName-22",
+       "region": "eu-west-1",
+       "root_identity_verified": true
+      },
+      "scoutid-a2d48728f5d70a533cbf5b8586a173211a9f9be1": {
+       "event_name": "EventName-12",
+       "event_source": null,
+       "event_time": null,
+       "id": "scoutid-a2d48728f5d70a533cbf5b8586a173211a9f9be1",
+       "management_write_verified": true,
+       "name": "EventName-12",
+       "region": "eu-west-1",
+       "root_identity_verified": true
+      },
+      "scoutid-a834fc3d0d8b4061dbacd6da8e2cd9c6f7146273": {
+       "event_name": "EventName-11",
+       "event_source": null,
+       "event_time": null,
+       "id": "scoutid-a834fc3d0d8b4061dbacd6da8e2cd9c6f7146273",
+       "management_write_verified": true,
+       "name": "EventName-11",
+       "region": "eu-west-1",
+       "root_identity_verified": true
+      }
+     },
+     "root_write_events_count": 4,
+     "trails": {
+      "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+       "AdvancedEventSelectors": [
+        {
+         "FieldSelectors": [
+          {
+           "Field": "Field-111-38"
+          }
+         ],
+         "Name": "Name-11"
+        },
+        {
+         "FieldSelectors": [
+          {
+           "Field": "Field-121-38"
+          }
+         ],
+         "Name": "Name-12"
+        }
+       ],
+       "CloudWatchLogsLogGroupArn": "arn:aws:iam::111111111111:cloudwatchlogsloggroup/12",
+       "CloudWatchLogsRoleArn": "arn:aws:iam::111111111111:cloudwatchlogsrole/12",
+       "DataEventsEnabled": false,
+       "EventSelectors": [
+        {},
+        {}
+       ],
+       "IsLogging": false,
+       "IsMultiRegionTrail": false,
+       "KmsKeyId": "KmsKeyId-12",
+       "LatestCloudWatchLogsDeliveryError": "LatestCloudWatchLogsDeliveryError-1-892",
+       "LatestCloudWatchLogsDeliveryTime": "2020-05-14 03:04:05+00:00",
+       "LatestDeliveryAttemptSucceeded": "LatestDeliveryAttemptSucceeded-1-503",
+       "LatestDeliveryAttemptTime": "LatestDeliveryAttemptTime-1-244",
+       "LatestDeliveryError": "LatestDeliveryError-1-117",
+       "LatestDeliveryTime": "2020-01-30 03:04:05+00:00",
+       "LatestDigestDeliveryError": "LatestDigestDeliveryError-1-107",
+       "LatestDigestDeliveryTime": "2020-10-14 03:04:05+00:00",
+       "LatestNotificationAttemptSucceeded": "LatestNotificationAttemptSucceeded-1-582",
+       "LatestNotificationAttemptTime": "LatestNotificationAttemptTime-1-463",
+       "LatestNotificationError": "LatestNotificationError-1-487",
+       "LatestNotificationTime": "2020-10-18 03:04:05+00:00",
+       "LogFileValidationEnabled": false,
+       "ManagementEventsEnabled": false,
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "SnsTopicARN": "arn:aws:iam::111111111111:snstopic/12",
+       "SnsTopicName": "SnsTopicName-12",
+       "StartLoggingTime": "2020-10-24 03:04:05+00:00",
+       "StopLoggingTime": "2020-03-27 03:04:05+00:00",
+       "TimeLoggingStarted": "TimeLoggingStarted-1-427",
+       "TimeLoggingStopped": "TimeLoggingStopped-1-957",
+       "TrailARN": "arn:aws:iam::111111111111:trail/12",
+       "arn": "arn:aws:iam::111111111111:trail/12",
+       "bucket_id": "scoutid-8a633b967463dbf508a6ab8f98d34c7dde208e10",
+       "home_region": null,
+       "is_organization_trail": null,
+       "name": "Name-12",
+       "selector_collection_status": "success",
+       "wildcard_data_logging": false
+      },
+      "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+       "AdvancedEventSelectors": [
+        {
+         "FieldSelectors": [
+          {
+           "Field": "Field-111-45"
+          }
+         ],
+         "Name": "Name-11"
+        },
+        {
+         "FieldSelectors": [
+          {
+           "Field": "Field-121-45"
+          }
+         ],
+         "Name": "Name-12"
+        }
+       ],
+       "CloudWatchLogsLogGroupArn": "arn:aws:iam::111111111111:cloudwatchlogsloggroup/11",
+       "CloudWatchLogsRoleArn": "arn:aws:iam::111111111111:cloudwatchlogsrole/11",
+       "DataEventsEnabled": false,
+       "EventSelectors": [
+        {},
+        {}
+       ],
+       "IsLogging": false,
+       "IsMultiRegionTrail": false,
+       "KmsKeyId": "KmsKeyId-11",
+       "LatestCloudWatchLogsDeliveryError": "LatestCloudWatchLogsDeliveryError-1-34",
+       "LatestCloudWatchLogsDeliveryTime": "2020-10-15 03:04:05+00:00",
+       "LatestDeliveryAttemptSucceeded": "LatestDeliveryAttemptSucceeded-1-930",
+       "LatestDeliveryAttemptTime": "LatestDeliveryAttemptTime-1-355",
+       "LatestDeliveryError": "LatestDeliveryError-1-21",
+       "LatestDeliveryTime": "2020-09-26 03:04:05+00:00",
+       "LatestDigestDeliveryError": "LatestDigestDeliveryError-1-772",
+       "LatestDigestDeliveryTime": "2020-05-06 03:04:05+00:00",
+       "LatestNotificationAttemptSucceeded": "LatestNotificationAttemptSucceeded-1-990",
+       "LatestNotificationAttemptTime": "LatestNotificationAttemptTime-1-632",
+       "LatestNotificationError": "LatestNotificationError-1-55",
+       "LatestNotificationTime": "2020-05-15 03:04:05+00:00",
+       "LogFileValidationEnabled": false,
+       "ManagementEventsEnabled": false,
+       "ResponseMetadata": {
+        "HTTPStatusCode": 200
+       },
+       "SnsTopicARN": "arn:aws:iam::111111111111:snstopic/11",
+       "SnsTopicName": "SnsTopicName-11",
+       "StartLoggingTime": "2020-06-12 03:04:05+00:00",
+       "StopLoggingTime": "2020-08-13 03:04:05+00:00",
+       "TimeLoggingStarted": "TimeLoggingStarted-1-216",
+       "TimeLoggingStopped": "TimeLoggingStopped-1-54",
+       "TrailARN": "arn:aws:iam::111111111111:trail/11",
+       "arn": "arn:aws:iam::111111111111:trail/11",
+       "bucket_id": "scoutid-ad8914a96f8a282008a4ffd8941f3a227d11b3b9",
+       "home_region": null,
+       "is_organization_trail": null,
+       "name": "Name-11",
+       "selector_collection_status": "success",
+       "wildcard_data_logging": false
+      }
+     },
+     "trails_count": 2,
+     "trails_inventory_status": "complete"
+    }
+   },
+   "regions_count": 1,
+   "root_write_events_count": 4,
+   "trails_count": 2
+  }
+ },
+ "refused": {
+  "cloudtrail:DescribeTrails": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudtrail",
+     "denied",
+     "DescribeTrails",
+     null
+    ]
+   ],
+   "resources": "52a05d94b55caee1"
+  },
+  "cloudtrail:GetEventSelectors": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudtrail",
+     "denied",
+     "EventSelectors",
+     null
+    ]
+   ],
+   "resources": "0de2af8babd2bffe"
+  },
+  "cloudtrail:GetTrailStatus": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudtrail",
+     "denied",
+     "TrailStatus",
+     null
+    ]
+   ],
+   "resources": "e1e4135b29db4f1a"
+  },
+  "cloudtrail:LookupEvents": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "cloudtrail",
+     "denied",
+     "LookupRootEvents",
+     null
+    ]
+   ],
+   "resources": "29818b62d6065f26"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "10bb5c63d8d0dce8"
+  }
+ },
+ "requests": {
+  "cloudtrail:DescribeTrails": 1,
+  "cloudtrail:GetEventSelectors": 2,
+  "cloudtrail:GetTrailStatus": 2,
+  "cloudtrail:LookupEvents": 2,
+  "ec2:DescribeRegions": 1,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "DuplicatedGlobalServiceEvents": false,
+  "IncludeGlobalServiceEvents": false,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "root_write_event_history_status": "complete",
+    "root_write_events": {
+     "scoutid-43265afc5c4b4eb22014688535e5dbc5359e0084": {
+      "event_name": "EventName-21",
+      "event_source": "EventSource-21-89",
+      "event_time": "2020-01-26T03:04:05+00:00",
+      "id": "scoutid-43265afc5c4b4eb22014688535e5dbc5359e0084",
+      "management_write_verified": true,
+      "name": "EventName-21",
+      "region": "eu-west-1",
+      "root_identity_verified": true
+     },
+     "scoutid-71b81011097355b96b40731aa8a9c82f622a8cdc": {
+      "event_name": "EventName-22",
+      "event_source": "EventSource-22-89",
+      "event_time": "2020-08-03T03:04:05+00:00",
+      "id": "scoutid-71b81011097355b96b40731aa8a9c82f622a8cdc",
+      "management_write_verified": true,
+      "name": "EventName-22",
+      "region": "eu-west-1",
+      "root_identity_verified": true
+     },
+     "scoutid-a2d48728f5d70a533cbf5b8586a173211a9f9be1": {
+      "event_name": "EventName-12",
+      "event_source": "EventSource-12-89",
+      "event_time": "2020-07-13T03:04:05+00:00",
+      "id": "scoutid-a2d48728f5d70a533cbf5b8586a173211a9f9be1",
+      "management_write_verified": true,
+      "name": "EventName-12",
+      "region": "eu-west-1",
+      "root_identity_verified": true
+     },
+     "scoutid-a834fc3d0d8b4061dbacd6da8e2cd9c6f7146273": {
+      "event_name": "EventName-11",
+      "event_source": "EventSource-11-89",
+      "event_time": "2020-08-16T03:04:05+00:00",
+      "id": "scoutid-a834fc3d0d8b4061dbacd6da8e2cd9c6f7146273",
+      "management_write_verified": true,
+      "name": "EventName-11",
+      "region": "eu-west-1",
+      "root_identity_verified": true
+     }
+    },
+    "root_write_events_count": 4,
+    "trails": {
+     "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
+      "AdvancedEventSelectors": [
+       {
+        "FieldSelectors": [
+         {
+          "EndsWith": [
+           "EndsWith-1111-583"
+          ],
+          "Equals": [
+           "Equals-1111-694"
+          ],
+          "Field": "Field-111-38",
+          "NotEndsWith": [
+           "NotEndsWith-1111-29"
+          ],
+          "NotEquals": [
+           "NotEquals-1111-958"
+          ],
+          "NotStartsWith": [
+           "NotStartsWith-1111-544"
+          ],
+          "StartsWith": [
+           "StartsWith-1111-677"
+          ]
+         }
+        ],
+        "Name": "Name-11"
+       },
+       {
+        "FieldSelectors": [
+         {
+          "EndsWith": [
+           "EndsWith-1211-583"
+          ],
+          "Equals": [
+           "Equals-1211-694"
+          ],
+          "Field": "Field-121-38",
+          "NotEndsWith": [
+           "NotEndsWith-1211-29"
+          ],
+          "NotEquals": [
+           "NotEquals-1211-958"
+          ],
+          "NotStartsWith": [
+           "NotStartsWith-1211-544"
+          ],
+          "StartsWith": [
+           "StartsWith-1211-677"
+          ]
+         }
+        ],
+        "Name": "Name-12"
+       }
+      ],
+      "CloudWatchLogsLogGroupArn": "arn:aws:iam::111111111111:cloudwatchlogsloggroup/12",
+      "CloudWatchLogsRoleArn": "arn:aws:iam::111111111111:cloudwatchlogsrole/12",
+      "DataEventsEnabled": true,
+      "EventSelectors": [
+       {
+        "DataResources": [
+         {
+          "Type": "Type-111-434",
+          "Values": [
+           "Values-1111-841"
+          ]
+         }
+        ],
+        "ExcludeManagementEventSources": [
+         "ExcludeManagementEventSources-111-670"
+        ],
+        "IncludeManagementEvents": true,
+        "ReadWriteType": "All"
+       },
+       {
+        "DataResources": [
+         {
+          "Type": "Type-121-434",
+          "Values": [
+           "Values-1211-841"
+          ]
+         }
+        ],
+        "ExcludeManagementEventSources": [
+         "ExcludeManagementEventSources-121-670"
+        ],
+        "IncludeManagementEvents": true,
+        "ReadWriteType": "All"
+       }
+      ],
+      "HasCustomEventSelectors": true,
+      "HasInsightSelectors": true,
+      "HomeRegion": "HomeRegion-12-195",
+      "IncludeGlobalServiceEvents": false,
+      "IsLogging": false,
+      "IsMultiRegionTrail": false,
+      "IsOrganizationTrail": false,
+      "KmsKeyId": "KmsKeyId-12",
+      "LatestCloudWatchLogsDeliveryError": "LatestCloudWatchLogsDeliveryError-1-892",
+      "LatestCloudWatchLogsDeliveryTime": "2020-05-14 03:04:05+00:00",
+      "LatestDeliveryAttemptSucceeded": "LatestDeliveryAttemptSucceeded-1-503",
+      "LatestDeliveryAttemptTime": "LatestDeliveryAttemptTime-1-244",
+      "LatestDeliveryError": "LatestDeliveryError-1-117",
+      "LatestDeliveryTime": "2020-01-30 03:04:05+00:00",
+      "LatestDigestDeliveryError": "LatestDigestDeliveryError-1-107",
+      "LatestDigestDeliveryTime": "2020-10-14 03:04:05+00:00",
+      "LatestNotificationAttemptSucceeded": "LatestNotificationAttemptSucceeded-1-582",
+      "LatestNotificationAttemptTime": "LatestNotificationAttemptTime-1-463",
+      "LatestNotificationError": "LatestNotificationError-1-487",
+      "LatestNotificationTime": "2020-10-18 03:04:05+00:00",
+      "LogFileValidationEnabled": false,
+      "ManagementEventsEnabled": true,
+      "RecursiveLogging": false,
+      "ResponseMetadata": {
+       "HTTPStatusCode": 200
+      },
+      "S3KeyPrefix": "S3KeyPrefix-12-967",
+      "SnsTopicARN": "arn:aws:iam::111111111111:snstopic/12",
+      "SnsTopicName": "SnsTopicName-12",
+      "StartLoggingTime": "2020-10-24 03:04:05+00:00",
+      "StopLoggingTime": "2020-03-27 03:04:05+00:00",
+      "TimeLoggingStarted": "TimeLoggingStarted-1-427",
+      "TimeLoggingStopped": "TimeLoggingStopped-1-957",
+      "TrailARN": "arn:aws:iam::111111111111:trail/12",
+      "arn": "arn:aws:iam::111111111111:trail/12",
+      "bucket_id": "scoutid-8a633b967463dbf508a6ab8f98d34c7dde208e10",
+      "home_region": "HomeRegion-12-195",
+      "is_organization_trail": false,
+      "name": "Name-12",
+      "selector_collection_status": "success",
+      "wildcard_data_logging": false
+     },
+     "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7": {
+      "AdvancedEventSelectors": [
+       {
+        "FieldSelectors": [
+         {
+          "EndsWith": [
+           "EndsWith-1111-750"
+          ],
+          "Equals": [
+           "Equals-1111-299"
+          ],
+          "Field": "Field-111-45",
+          "NotEndsWith": [
+           "NotEndsWith-1111-166"
+          ],
+          "NotEquals": [
+           "NotEquals-1111-630"
+          ],
+          "NotStartsWith": [
+           "NotStartsWith-1111-250"
+          ],
+          "StartsWith": [
+           "StartsWith-1111-451"
+          ]
+         }
+        ],
+        "Name": "Name-11"
+       },
+       {
+        "FieldSelectors": [
+         {
+          "EndsWith": [
+           "EndsWith-1211-750"
+          ],
+          "Equals": [
+           "Equals-1211-299"
+          ],
+          "Field": "Field-121-45",
+          "NotEndsWith": [
+           "NotEndsWith-1211-166"
+          ],
+          "NotEquals": [
+           "NotEquals-1211-630"
+          ],
+          "NotStartsWith": [
+           "NotStartsWith-1211-250"
+          ],
+          "StartsWith": [
+           "StartsWith-1211-451"
+          ]
+         }
+        ],
+        "Name": "Name-12"
+       }
+      ],
+      "CloudWatchLogsLogGroupArn": "arn:aws:iam::111111111111:cloudwatchlogsloggroup/11",
+      "CloudWatchLogsRoleArn": "arn:aws:iam::111111111111:cloudwatchlogsrole/11",
+      "DataEventsEnabled": true,
+      "EventSelectors": [
+       {
+        "DataResources": [
+         {
+          "Type": "Type-111-879",
+          "Values": [
+           "Values-1111-468"
+          ]
+         }
+        ],
+        "ExcludeManagementEventSources": [
+         "ExcludeManagementEventSources-111-185"
+        ],
+        "IncludeManagementEvents": false,
+        "ReadWriteType": "WriteOnly"
+       },
+       {
+        "DataResources": [
+         {
+          "Type": "Type-121-879",
+          "Values": [
+           "Values-1211-468"
+          ]
+         }
+        ],
+        "ExcludeManagementEventSources": [
+         "ExcludeManagementEventSources-121-185"
+        ],
+        "IncludeManagementEvents": false,
+        "ReadWriteType": "All"
+       }
+      ],
+      "HasCustomEventSelectors": true,
+      "HasInsightSelectors": true,
+      "HomeRegion": "HomeRegion-11-195",
+      "IncludeGlobalServiceEvents": false,
+      "IsLogging": false,
+      "IsMultiRegionTrail": false,
+      "IsOrganizationTrail": false,
+      "KmsKeyId": "KmsKeyId-11",
+      "LatestCloudWatchLogsDeliveryError": "LatestCloudWatchLogsDeliveryError-1-34",
+      "LatestCloudWatchLogsDeliveryTime": "2020-10-15 03:04:05+00:00",
+      "LatestDeliveryAttemptSucceeded": "LatestDeliveryAttemptSucceeded-1-930",
+      "LatestDeliveryAttemptTime": "LatestDeliveryAttemptTime-1-355",
+      "LatestDeliveryError": "LatestDeliveryError-1-21",
+      "LatestDeliveryTime": "2020-09-26 03:04:05+00:00",
+      "LatestDigestDeliveryError": "LatestDigestDeliveryError-1-772",
+      "LatestDigestDeliveryTime": "2020-05-06 03:04:05+00:00",
+      "LatestNotificationAttemptSucceeded": "LatestNotificationAttemptSucceeded-1-990",
+      "LatestNotificationAttemptTime": "LatestNotificationAttemptTime-1-632",
+      "LatestNotificationError": "LatestNotificationError-1-55",
+      "LatestNotificationTime": "2020-05-15 03:04:05+00:00",
+      "LogFileValidationEnabled": false,
+      "ManagementEventsEnabled": false,
+      "RecursiveLogging": false,
+      "ResponseMetadata": {
+       "HTTPStatusCode": 200
+      },
+      "S3KeyPrefix": "S3KeyPrefix-11-967",
+      "SnsTopicARN": "arn:aws:iam::111111111111:snstopic/11",
+      "SnsTopicName": "SnsTopicName-11",
+      "StartLoggingTime": "2020-06-12 03:04:05+00:00",
+      "StopLoggingTime": "2020-08-13 03:04:05+00:00",
+      "TimeLoggingStarted": "TimeLoggingStarted-1-216",
+      "TimeLoggingStopped": "TimeLoggingStopped-1-54",
+      "TrailARN": "arn:aws:iam::111111111111:trail/11",
+      "arn": "arn:aws:iam::111111111111:trail/11",
+      "bucket_id": "scoutid-ad8914a96f8a282008a4ffd8941f3a227d11b3b9",
+      "home_region": "HomeRegion-11-195",
+      "is_organization_trail": false,
+      "name": "Name-11",
+      "selector_collection_status": "success",
+      "wildcard_data_logging": false
+     }
+    },
+    "trails_count": 2,
+    "trails_inventory_status": "complete"
+   }
+  },
+  "regions_count": 1,
+  "root_write_events_count": 4,
+  "trails_count": 2
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 0,
+  "gaps": [
+   [
+    "cloudtrail",
+    "failed",
+    "LookupRootEvents",
+    null
+   ]
+  ],
+  "resources": "4f8aa362fda82259"
+ }
+}

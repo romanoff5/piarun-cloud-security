@@ -1,0 +1,155 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "queues_count": 1,
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "queues": {
+      "scoutid-3134fe00d30638506d6cf5be280ffc614ebbf8ab": {
+       "CreatedTimestamp": "CreatedTimestamp-1-173",
+       "Policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "QueueUrl": "QueueUrls-22-356",
+       "arn": "arn:aws:iam::111111111111:queue/1",
+       "kms_master_key_id": "KmsMasterKeyId-1",
+       "name": "queue/1",
+       "sqs_managed_sse_enabled": "SqsManagedSseEnabled-1-64"
+      }
+     },
+     "queues_count": 1,
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "8e1b12305dcb2c4b"
+  },
+  "sqs:GetQueueAttributes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "sqs",
+     "partial",
+     "QueueAttributes",
+     null
+    ]
+   ],
+   "resources": "e794da8d4cc14765"
+  },
+  "sqs:ListQueues": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "sqs",
+     "denied",
+     "AccessDenied",
+     null
+    ]
+   ],
+   "resources": "e794da8d4cc14765"
+  }
+ },
+ "requests": {
+  "ec2:DescribeRegions": 1,
+  "sqs:GetQueueAttributes": 4,
+  "sqs:ListQueues": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "queues_count": 1,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "name": "eu-west-1",
+    "queues": {
+     "scoutid-3134fe00d30638506d6cf5be280ffc614ebbf8ab": {
+      "CreatedTimestamp": "CreatedTimestamp-1-173",
+      "Policy": {
+       "Statement": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "QueueUrl": "QueueUrls-22-356",
+      "arn": "arn:aws:iam::111111111111:queue/1",
+      "kms_master_key_id": "KmsMasterKeyId-1",
+      "name": "queue/1",
+      "sqs_managed_sse_enabled": "SqsManagedSseEnabled-1-64"
+     }
+    },
+    "queues_count": 1,
+    "region": "eu-west-1"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "sqs",
+    "partial",
+    "Throttled",
+    null
+   ]
+  ],
+  "resources": "e9e7086f7b47a70c"
+ }
+}

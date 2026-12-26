@@ -1,0 +1,796 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 0,
+  "gaps": [],
+  "resources": {
+   "alarms_count": 4,
+   "log_groups_count": 4,
+   "metric_filters_count": 4,
+   "regions": {
+    "eu-west-1": {
+     "alarms": {
+      "scoutid-833f81ae720f22796941108c0234bfa4c452d64c": {
+       "MetricName": "MetricName-22",
+       "ThresholdMetricId": "ThresholdMetricId-22",
+       "arn": "arn:aws:iam::111111111111:alarm/22",
+       "monitoring_action_status": "unknown",
+       "name": "AlarmName-22"
+      },
+      "scoutid-9f6164119336fdf77c35539294b101712ff333f2": {
+       "MetricName": "MetricName-11",
+       "ThresholdMetricId": "ThresholdMetricId-11",
+       "arn": "arn:aws:iam::111111111111:alarm/11",
+       "monitoring_action_status": "unknown",
+       "name": "AlarmName-11"
+      },
+      "scoutid-a935bd8e4a0b1bb1d3083be597b825f11b7a0991": {
+       "MetricName": "MetricName-12",
+       "ThresholdMetricId": "ThresholdMetricId-12",
+       "arn": "arn:aws:iam::111111111111:alarm/12",
+       "monitoring_action_status": "unknown",
+       "name": "AlarmName-12"
+      },
+      "scoutid-b2451c2033ba647b67b0f283a4a263aea9b63b66": {
+       "MetricName": "MetricName-21",
+       "ThresholdMetricId": "ThresholdMetricId-21",
+       "arn": "arn:aws:iam::111111111111:alarm/21",
+       "monitoring_action_status": "unknown",
+       "name": "AlarmName-21"
+      }
+     },
+     "alarms_count": 4,
+     "id": "eu-west-1",
+     "log_groups": {
+      "scoutid-370345b8d45aa7370ab692d880af645afd4e5869": {
+       "arn": "arn:aws:iam::111111111111:resource/12",
+       "customer_kms_status": "customer_kms",
+       "id": "scoutid-370345b8d45aa7370ab692d880af645afd4e5869",
+       "kms_key_arn": "kmsKeyId-12",
+       "name": "logGroupName-12",
+       "region": "eu-west-1",
+       "retention_days": null,
+       "retention_status": "unlimited"
+      },
+      "scoutid-a4bc19ad76681246351f2e8aac8beb257f1b4c3f": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "customer_kms_status": "customer_kms",
+       "id": "scoutid-a4bc19ad76681246351f2e8aac8beb257f1b4c3f",
+       "kms_key_arn": "kmsKeyId-11",
+       "name": "logGroupName-11",
+       "region": "eu-west-1",
+       "retention_days": null,
+       "retention_status": "unlimited"
+      },
+      "scoutid-d0055e81c71d2cb5aa62c95c6e8cc45521330992": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "customer_kms_status": "customer_kms",
+       "id": "scoutid-d0055e81c71d2cb5aa62c95c6e8cc45521330992",
+       "kms_key_arn": "kmsKeyId-22",
+       "name": "logGroupName-22",
+       "region": "eu-west-1",
+       "retention_days": null,
+       "retention_status": "unlimited"
+      },
+      "scoutid-d47f51e95900a4d4fb249e1f8dc2a135c1067225": {
+       "arn": "arn:aws:iam::111111111111:resource/21",
+       "customer_kms_status": "customer_kms",
+       "id": "scoutid-d47f51e95900a4d4fb249e1f8dc2a135c1067225",
+       "kms_key_arn": "kmsKeyId-21",
+       "name": "logGroupName-21",
+       "region": "eu-west-1",
+       "retention_days": null,
+       "retention_status": "unlimited"
+      }
+     },
+     "log_groups_count": 4,
+     "metric_alarms_collection_status": "complete",
+     "metric_filters": {
+      "scoutid-0b0e9e5f619406741d1ba24235d7eb522c7161ed": {
+       "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-12",
+       "creation_time": null,
+       "id": "scoutid-0b0e9e5f619406741d1ba24235d7eb522c7161ed",
+       "log_group_name": "logGroupName-12",
+       "metric_transformations": null,
+       "name": "filterName-12",
+       "pattern": null
+      },
+      "scoutid-27d717628ec1c711f37f75f09385b78e7e901dc2": {
+       "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-11",
+       "creation_time": null,
+       "id": "scoutid-27d717628ec1c711f37f75f09385b78e7e901dc2",
+       "log_group_name": "logGroupName-11",
+       "metric_transformations": null,
+       "name": "filterName-11",
+       "pattern": null
+      },
+      "scoutid-78dad2c2ad46eae416ea87437e0bb98f41a17130": {
+       "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-21",
+       "creation_time": null,
+       "id": "scoutid-78dad2c2ad46eae416ea87437e0bb98f41a17130",
+       "log_group_name": "logGroupName-21",
+       "metric_transformations": null,
+       "name": "filterName-21",
+       "pattern": null
+      },
+      "scoutid-f9af16c37fd37911fd3f3933980bd56ad9ad2c26": {
+       "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-22",
+       "creation_time": null,
+       "id": "scoutid-f9af16c37fd37911fd3f3933980bd56ad9ad2c26",
+       "log_group_name": "logGroupName-22",
+       "metric_transformations": null,
+       "name": "filterName-22",
+       "pattern": null
+      }
+     },
+     "metric_filters_collection_status": "complete",
+     "metric_filters_count": 4,
+     "metric_filters_pattern_checks": {
+      "aws_configuration_changes": false,
+      "cloudtrail_configuration_changes": false,
+      "cmk_deletion": false,
+      "console_authentication_failures": false,
+      "console_login_mfa": false,
+      "iam_policy_changes": false,
+      "nacl_changes": false,
+      "network_gateways_changes": false,
+      "root_usage": false,
+      "route_table_changes": false,
+      "s3_policy_changes": false,
+      "security_group_changes": false,
+      "unauthorized_api_calls": false,
+      "vpc_changes": false
+     },
+     "name": "eu-west-1",
+     "region": "eu-west-1",
+     "security_metric_alerting_status": "review_required"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "refused": {
+  "cloudwatch:DescribeAlarms": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudwatch",
+     "denied",
+     "describe_alarmsAccessDenied",
+     null
+    ],
+    [
+     "cloudwatch",
+     "partial",
+     "describe_alarmsIncomplete",
+     null
+    ]
+   ],
+   "resources": "44bc3b05876cd097"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "2b33f129cb6a2021"
+  },
+  "logs:DescribeLogGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudwatch",
+     "denied",
+     "describe_log_groupsAccessDenied",
+     null
+    ],
+    [
+     "cloudwatch",
+     "partial",
+     "describe_log_groupsIncomplete",
+     null
+    ]
+   ],
+   "resources": "2d1a55937e6f863f"
+  },
+  "logs:DescribeMetricFilters": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "cloudwatch",
+     "denied",
+     "describe_metric_filtersAccessDenied",
+     null
+    ],
+    [
+     "cloudwatch",
+     "partial",
+     "describe_metric_filtersIncomplete",
+     null
+    ]
+   ],
+   "resources": "031d01531b3979e6"
+  }
+ },
+ "requests": {
+  "cloudwatch:DescribeAlarms": 2,
+  "ec2:DescribeRegions": 1,
+  "logs:DescribeLogGroups": 2,
+  "logs:DescribeMetricFilters": 2,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "alarms_count": 4,
+  "log_groups_count": 4,
+  "metric_filters_count": 4,
+  "regions": {
+   "eu-west-1": {
+    "alarms": {
+     "scoutid-833f81ae720f22796941108c0234bfa4c452d64c": {
+      "ActionConfiguration": {
+       "AlarmTagsPropagation": {
+        "Enabled": false,
+        "ExcludedTagKeys": [
+         "ExcludedTagKeys-221-89"
+        ],
+        "IncludedTagKeys": [
+         "IncludedTagKeys-221-295"
+        ]
+       }
+      },
+      "ActionsEnabled": false,
+      "AlarmActions": [
+       "AlarmActions-221-591"
+      ],
+      "AlarmDescription": "AlarmDescription-22-661",
+      "ComparisonOperator": "GreaterThanUpperThreshold",
+      "DatapointsToAlarm": 22,
+      "Dimensions": [
+       {
+        "Name": "Name-22",
+        "Value": "Value-221-589"
+       }
+      ],
+      "EvaluateLowSampleCountPercentile": "EvaluateLowSampleCountPercentile-22-266",
+      "EvaluationCriteria": {
+       "PromQLCriteria": {
+        "PendingPeriod": 76,
+        "Query": "Query-22-802",
+        "RecoveryPeriod": 49
+       }
+      },
+      "EvaluationInterval": 78,
+      "EvaluationPeriods": 17,
+      "EvaluationState": "EVALUATION_ERROR",
+      "EvaluationWindow": {
+       "WallClockWindow": {
+        "Timezone": "Timezone-22-547"
+       }
+      },
+      "ExtendedStatistic": "ExtendedStatistic-22-747",
+      "InsufficientDataActions": [
+       "InsufficientDataActions-221-832"
+      ],
+      "MetricName": "MetricName-22",
+      "Metrics": [
+       {
+        "AccountId": "AccountId-22",
+        "Expression": "Expression-221-894",
+        "Id": "Id-22",
+        "Label": "Label-221-361",
+        "MetricStat": {
+         "Metric": {
+          "Dimensions": [
+           {
+            "Name": "Name-22",
+            "Value": "Value-2211-589"
+           }
+          ],
+          "MetricName": "MetricName-22",
+          "Namespace": "Namespace-221-24"
+         },
+         "Period": 30,
+         "Stat": "Stat-221-300",
+         "Unit": "Kilobits"
+        },
+        "Period": 30,
+        "ReturnData": true
+       }
+      ],
+      "Namespace": "Namespace-22-24",
+      "OKActions": [
+       "OKActions-221-299"
+      ],
+      "Period": 66,
+      "StateTransitionedTimestamp": "2020-06-03 03:04:05+00:00",
+      "StateValue": "OK",
+      "Statistic": "Sum",
+      "Threshold": 49.0,
+      "ThresholdMetricId": "ThresholdMetricId-22",
+      "TreatMissingData": "TreatMissingData-22-617",
+      "Unit": "Milliseconds",
+      "WarmUpConfiguration": {
+       "OnlyStartEvaluatingAfterWarmUpPeriodEnds": true,
+       "WarmUpPeriodDurationInMinutes": 49
+      },
+      "arn": "arn:aws:iam::111111111111:alarm/22",
+      "monitoring_action_status": "disabled",
+      "name": "AlarmName-22"
+     },
+     "scoutid-9f6164119336fdf77c35539294b101712ff333f2": {
+      "ActionConfiguration": {
+       "AlarmTagsPropagation": {
+        "Enabled": true,
+        "ExcludedTagKeys": [
+         "ExcludedTagKeys-111-89"
+        ],
+        "IncludedTagKeys": [
+         "IncludedTagKeys-111-295"
+        ]
+       }
+      },
+      "ActionsEnabled": true,
+      "AlarmActions": [
+       "AlarmActions-111-591"
+      ],
+      "AlarmDescription": "AlarmDescription-11-661",
+      "ComparisonOperator": "GreaterThanThreshold",
+      "DatapointsToAlarm": 41,
+      "Dimensions": [
+       {
+        "Name": "Name-11",
+        "Value": "Value-111-589"
+       }
+      ],
+      "EvaluateLowSampleCountPercentile": "EvaluateLowSampleCountPercentile-11-266",
+      "EvaluationCriteria": {
+       "PromQLCriteria": {
+        "PendingPeriod": 65,
+        "Query": "Query-11-802",
+        "RecoveryPeriod": 86
+       }
+      },
+      "EvaluationInterval": 33,
+      "EvaluationPeriods": 4,
+      "EvaluationState": "PARTIAL_DATA",
+      "EvaluationWindow": {
+       "WallClockWindow": {
+        "Timezone": "Timezone-11-547"
+       }
+      },
+      "ExtendedStatistic": "ExtendedStatistic-11-747",
+      "InsufficientDataActions": [
+       "InsufficientDataActions-111-832"
+      ],
+      "MetricName": "MetricName-11",
+      "Metrics": [
+       {
+        "AccountId": "AccountId-11",
+        "Expression": "Expression-111-894",
+        "Id": "Id-11",
+        "Label": "Label-111-361",
+        "MetricStat": {
+         "Metric": {
+          "Dimensions": [
+           {
+            "Name": "Name-11",
+            "Value": "Value-1111-589"
+           }
+          ],
+          "MetricName": "MetricName-11",
+          "Namespace": "Namespace-111-24"
+         },
+         "Period": 20,
+         "Stat": "Stat-111-300",
+         "Unit": "Megabytes/Second"
+        },
+        "Period": 20,
+        "ReturnData": true
+       }
+      ],
+      "Namespace": "Namespace-11-24",
+      "OKActions": [
+       "OKActions-111-299"
+      ],
+      "Period": 65,
+      "StateTransitionedTimestamp": "2020-10-16 03:04:05+00:00",
+      "StateValue": "INSUFFICIENT_DATA",
+      "Statistic": "Sum",
+      "Threshold": 68.0,
+      "ThresholdMetricId": "ThresholdMetricId-11",
+      "TreatMissingData": "TreatMissingData-11-617",
+      "Unit": "Count/Second",
+      "WarmUpConfiguration": {
+       "OnlyStartEvaluatingAfterWarmUpPeriodEnds": false,
+       "WarmUpPeriodDurationInMinutes": 4
+      },
+      "arn": "arn:aws:iam::111111111111:alarm/11",
+      "monitoring_action_status": "enabled",
+      "name": "AlarmName-11"
+     },
+     "scoutid-a935bd8e4a0b1bb1d3083be597b825f11b7a0991": {
+      "ActionConfiguration": {
+       "AlarmTagsPropagation": {
+        "Enabled": true,
+        "ExcludedTagKeys": [
+         "ExcludedTagKeys-121-89"
+        ],
+        "IncludedTagKeys": [
+         "IncludedTagKeys-121-295"
+        ]
+       }
+      },
+      "ActionsEnabled": true,
+      "AlarmActions": [
+       "AlarmActions-121-591"
+      ],
+      "AlarmDescription": "AlarmDescription-12-661",
+      "ComparisonOperator": "LessThanOrEqualToThreshold",
+      "DatapointsToAlarm": 59,
+      "Dimensions": [
+       {
+        "Name": "Name-12",
+        "Value": "Value-121-589"
+       }
+      ],
+      "EvaluateLowSampleCountPercentile": "EvaluateLowSampleCountPercentile-12-266",
+      "EvaluationCriteria": {
+       "PromQLCriteria": {
+        "PendingPeriod": 61,
+        "Query": "Query-12-802",
+        "RecoveryPeriod": 88
+       }
+      },
+      "EvaluationInterval": 27,
+      "EvaluationPeriods": 6,
+      "EvaluationState": "EVALUATION_ERROR",
+      "EvaluationWindow": {
+       "WallClockWindow": {
+        "Timezone": "Timezone-12-547"
+       }
+      },
+      "ExtendedStatistic": "ExtendedStatistic-12-747",
+      "InsufficientDataActions": [
+       "InsufficientDataActions-121-832"
+      ],
+      "MetricName": "MetricName-12",
+      "Metrics": [
+       {
+        "AccountId": "AccountId-12",
+        "Expression": "Expression-121-894",
+        "Id": "Id-12",
+        "Label": "Label-121-361",
+        "MetricStat": {
+         "Metric": {
+          "Dimensions": [
+           {
+            "Name": "Name-12",
+            "Value": "Value-1211-589"
+           }
+          ],
+          "MetricName": "MetricName-12",
+          "Namespace": "Namespace-121-24"
+         },
+         "Period": 83,
+         "Stat": "Stat-121-300",
+         "Unit": "Megabits/Second"
+        },
+        "Period": 83,
+        "ReturnData": false
+       }
+      ],
+      "Namespace": "Namespace-12-24",
+      "OKActions": [
+       "OKActions-121-299"
+      ],
+      "Period": 35,
+      "StateTransitionedTimestamp": "2020-04-21 03:04:05+00:00",
+      "StateValue": "INSUFFICIENT_DATA",
+      "Statistic": "Minimum",
+      "Threshold": 4.0,
+      "ThresholdMetricId": "ThresholdMetricId-12",
+      "TreatMissingData": "TreatMissingData-12-617",
+      "Unit": "Terabytes",
+      "WarmUpConfiguration": {
+       "OnlyStartEvaluatingAfterWarmUpPeriodEnds": false,
+       "WarmUpPeriodDurationInMinutes": 24
+      },
+      "arn": "arn:aws:iam::111111111111:alarm/12",
+      "monitoring_action_status": "enabled",
+      "name": "AlarmName-12"
+     },
+     "scoutid-b2451c2033ba647b67b0f283a4a263aea9b63b66": {
+      "ActionConfiguration": {
+       "AlarmTagsPropagation": {
+        "Enabled": false,
+        "ExcludedTagKeys": [
+         "ExcludedTagKeys-211-89"
+        ],
+        "IncludedTagKeys": [
+         "IncludedTagKeys-211-295"
+        ]
+       }
+      },
+      "ActionsEnabled": false,
+      "AlarmActions": [
+       "AlarmActions-211-591"
+      ],
+      "AlarmDescription": "AlarmDescription-21-661",
+      "ComparisonOperator": "GreaterThanThreshold",
+      "DatapointsToAlarm": 74,
+      "Dimensions": [
+       {
+        "Name": "Name-21",
+        "Value": "Value-211-589"
+       }
+      ],
+      "EvaluateLowSampleCountPercentile": "EvaluateLowSampleCountPercentile-21-266",
+      "EvaluationCriteria": {
+       "PromQLCriteria": {
+        "PendingPeriod": 48,
+        "Query": "Query-21-802",
+        "RecoveryPeriod": 81
+       }
+      },
+      "EvaluationInterval": 70,
+      "EvaluationPeriods": 21,
+      "EvaluationState": "EVALUATION_FAILURE",
+      "EvaluationWindow": {
+       "WallClockWindow": {
+        "Timezone": "Timezone-21-547"
+       }
+      },
+      "ExtendedStatistic": "ExtendedStatistic-21-747",
+      "InsufficientDataActions": [
+       "InsufficientDataActions-211-832"
+      ],
+      "MetricName": "MetricName-21",
+      "Metrics": [
+       {
+        "AccountId": "AccountId-21",
+        "Expression": "Expression-211-894",
+        "Id": "Id-21",
+        "Label": "Label-211-361",
+        "MetricStat": {
+         "Metric": {
+          "Dimensions": [
+           {
+            "Name": "Name-21",
+            "Value": "Value-2111-589"
+           }
+          ],
+          "MetricName": "MetricName-21",
+          "Namespace": "Namespace-211-24"
+         },
+         "Period": 1,
+         "Stat": "Stat-211-300",
+         "Unit": "Bits/Second"
+        },
+        "Period": 1,
+        "ReturnData": false
+       }
+      ],
+      "Namespace": "Namespace-21-24",
+      "OKActions": [
+       "OKActions-211-299"
+      ],
+      "Period": 28,
+      "StateTransitionedTimestamp": "2020-04-30 03:04:05+00:00",
+      "StateValue": "INSUFFICIENT_DATA",
+      "Statistic": "SampleCount",
+      "Threshold": 35.0,
+      "ThresholdMetricId": "ThresholdMetricId-21",
+      "TreatMissingData": "TreatMissingData-21-617",
+      "Unit": "None",
+      "WarmUpConfiguration": {
+       "OnlyStartEvaluatingAfterWarmUpPeriodEnds": true,
+       "WarmUpPeriodDurationInMinutes": 29
+      },
+      "arn": "arn:aws:iam::111111111111:alarm/21",
+      "monitoring_action_status": "disabled",
+      "name": "AlarmName-21"
+     }
+    },
+    "alarms_count": 4,
+    "id": "eu-west-1",
+    "log_groups": {
+     "scoutid-370345b8d45aa7370ab692d880af645afd4e5869": {
+      "arn": "arn:aws:iam::111111111111:resource/12",
+      "customer_kms_status": "customer_kms",
+      "id": "scoutid-370345b8d45aa7370ab692d880af645afd4e5869",
+      "kms_key_arn": "kmsKeyId-12",
+      "name": "logGroupName-12",
+      "region": "eu-west-1",
+      "retention_days": 58,
+      "retention_status": "configured"
+     },
+     "scoutid-a4bc19ad76681246351f2e8aac8beb257f1b4c3f": {
+      "arn": "arn:aws:iam::111111111111:resource/11",
+      "customer_kms_status": "customer_kms",
+      "id": "scoutid-a4bc19ad76681246351f2e8aac8beb257f1b4c3f",
+      "kms_key_arn": "kmsKeyId-11",
+      "name": "logGroupName-11",
+      "region": "eu-west-1",
+      "retention_days": 18,
+      "retention_status": "configured"
+     },
+     "scoutid-d0055e81c71d2cb5aa62c95c6e8cc45521330992": {
+      "arn": "arn:aws:iam::111111111111:resource/22",
+      "customer_kms_status": "customer_kms",
+      "id": "scoutid-d0055e81c71d2cb5aa62c95c6e8cc45521330992",
+      "kms_key_arn": "kmsKeyId-22",
+      "name": "logGroupName-22",
+      "region": "eu-west-1",
+      "retention_days": 71,
+      "retention_status": "configured"
+     },
+     "scoutid-d47f51e95900a4d4fb249e1f8dc2a135c1067225": {
+      "arn": "arn:aws:iam::111111111111:resource/21",
+      "customer_kms_status": "customer_kms",
+      "id": "scoutid-d47f51e95900a4d4fb249e1f8dc2a135c1067225",
+      "kms_key_arn": "kmsKeyId-21",
+      "name": "logGroupName-21",
+      "region": "eu-west-1",
+      "retention_days": 71,
+      "retention_status": "configured"
+     }
+    },
+    "log_groups_count": 4,
+    "metric_alarms_collection_status": "complete",
+    "metric_filters": {
+     "scoutid-03e9943db3ae1c649e06f351fa00f19d0ccf3f5c": {
+      "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-12",
+      "creation_time": 14,
+      "id": "scoutid-03e9943db3ae1c649e06f351fa00f19d0ccf3f5c",
+      "log_group_name": "logGroupName-12",
+      "metric_transformations": [
+       {
+        "defaultValue": 60.0,
+        "dimensions": {
+         "dimensions-key-121": "dimensions-121-466"
+        },
+        "metricName": "metricName-12",
+        "metricNamespace": "metricNamespace-121-163",
+        "metricValue": "metricValue-121-151",
+        "unit": "Terabytes"
+       }
+      ],
+      "name": "filterName-12",
+      "pattern": "filterPattern-12-182"
+     },
+     "scoutid-39b3e8e8bd69e29ca4dd77e8c70d202d87cd44a9": {
+      "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-21",
+      "creation_time": 7,
+      "id": "scoutid-39b3e8e8bd69e29ca4dd77e8c70d202d87cd44a9",
+      "log_group_name": "logGroupName-21",
+      "metric_transformations": [
+       {
+        "defaultValue": 24.0,
+        "dimensions": {
+         "dimensions-key-211": "dimensions-211-466"
+        },
+        "metricName": "metricName-21",
+        "metricNamespace": "metricNamespace-211-163",
+        "metricValue": "metricValue-211-151",
+        "unit": "Terabytes"
+       }
+      ],
+      "name": "filterName-21",
+      "pattern": "filterPattern-21-182"
+     },
+     "scoutid-67b5e5f3b228277a4e229fef15a7bbf4769a938f": {
+      "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-11",
+      "creation_time": 52,
+      "id": "scoutid-67b5e5f3b228277a4e229fef15a7bbf4769a938f",
+      "log_group_name": "logGroupName-11",
+      "metric_transformations": [
+       {
+        "defaultValue": 59.0,
+        "dimensions": {
+         "dimensions-key-111": "dimensions-111-466"
+        },
+        "metricName": "metricName-11",
+        "metricNamespace": "metricNamespace-111-163",
+        "metricValue": "metricValue-111-151",
+        "unit": "Terabits/Second"
+       }
+      ],
+      "name": "filterName-11",
+      "pattern": "filterPattern-11-182"
+     },
+     "scoutid-833141b8d61a168582421cb10be6cb648e569d1e": {
+      "arn": "arn:aws:cloudwatch:eu-west-1::metric-filter/filterName-22",
+      "creation_time": 67,
+      "id": "scoutid-833141b8d61a168582421cb10be6cb648e569d1e",
+      "log_group_name": "logGroupName-22",
+      "metric_transformations": [
+       {
+        "defaultValue": 73.0,
+        "dimensions": {
+         "dimensions-key-221": "dimensions-221-466"
+        },
+        "metricName": "metricName-22",
+        "metricNamespace": "metricNamespace-221-163",
+        "metricValue": "metricValue-221-151",
+        "unit": "Bits/Second"
+       }
+      ],
+      "name": "filterName-22",
+      "pattern": "filterPattern-22-182"
+     }
+    },
+    "metric_filters_collection_status": "complete",
+    "metric_filters_count": 4,
+    "metric_filters_pattern_checks": {
+     "aws_configuration_changes": false,
+     "cloudtrail_configuration_changes": false,
+     "cmk_deletion": false,
+     "console_authentication_failures": false,
+     "console_login_mfa": false,
+     "iam_policy_changes": false,
+     "nacl_changes": false,
+     "network_gateways_changes": false,
+     "root_usage": false,
+     "route_table_changes": false,
+     "s3_policy_changes": false,
+     "security_group_changes": false,
+     "unauthorized_api_calls": false,
+     "vpc_changes": false
+    },
+    "name": "eu-west-1",
+    "region": "eu-west-1",
+    "security_metric_alerting_status": "unrecognized_filter_patterns"
+   }
+  },
+  "regions_count": 1
+ },
+ "second_page_not_read": [],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "cloudwatch",
+    "failed",
+    "describe_alarmsThrottlingException",
+    null
+   ],
+   [
+    "cloudwatch",
+    "failed",
+    "describe_log_groupsThrottlingException",
+    null
+   ],
+   [
+    "cloudwatch",
+    "failed",
+    "describe_metric_filtersThrottlingException",
+    null
+   ],
+   [
+    "cloudwatch",
+    "partial",
+    "describe_alarmsIncomplete",
+    null
+   ],
+   [
+    "cloudwatch",
+    "partial",
+    "describe_log_groupsIncomplete",
+    null
+   ],
+   [
+    "cloudwatch",
+    "partial",
+    "describe_metric_filtersIncomplete",
+    null
+   ]
+  ],
+  "resources": "f8916dc1130941ce"
+ }
+}

@@ -1,0 +1,3929 @@
+{
+ "exit_code": 0,
+ "gaps": [],
+ "necessary_fields_only": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "ec2",
+    "failed",
+    "ResourceFetchFailed.vpcs",
+    "eu-west-1"
+   ]
+  ],
+  "resources": {
+   "images_count": 2,
+   "instances_count": 0,
+   "network_interfaces_count": 0,
+   "number_of_regions_with_instances": 0,
+   "regional_settings_count": 1,
+   "regions": {
+    "eu-west-1": {
+     "id": "eu-west-1",
+     "images": {
+      "ami-00000011": {
+       "ImageId": "ami-00000011",
+       "KernelId": "KernelId-11",
+       "Name": "Name-11",
+       "OwnerId": "OwnerId-11",
+       "PublicSsmParameterName": "PublicSsmParameterName-11",
+       "RamdiskId": "RamdiskId-11",
+       "RootDeviceName": "RootDeviceName-11",
+       "SourceImageId": "SourceImageId-11",
+       "SourceInstanceId": "SourceInstanceId-11",
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:amazon-machine-image/ami-00000011",
+       "id": "ami-00000011",
+       "name": "Name-11"
+      },
+      "ami-00000012": {
+       "ImageId": "ami-00000012",
+       "KernelId": "KernelId-12",
+       "Name": "Name-12",
+       "OwnerId": "OwnerId-12",
+       "PublicSsmParameterName": "PublicSsmParameterName-12",
+       "RamdiskId": "RamdiskId-12",
+       "RootDeviceName": "RootDeviceName-12",
+       "SourceImageId": "SourceImageId-12",
+       "SourceInstanceId": "SourceInstanceId-12",
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:amazon-machine-image/ami-00000012",
+       "id": "ami-00000012",
+       "name": "Name-12"
+      }
+     },
+     "images_count": 2,
+     "instances_availability_zones": 0,
+     "instances_count": 0,
+     "name": "eu-west-1",
+     "network_interfaces_count": 0,
+     "region": "eu-west-1",
+     "regional_settings": {
+      "0": {
+       "account_imds_default_status": "unknown",
+       "account_imds_defaults": {
+        "HttpTokens": null,
+        "HttpTokensEnforced": null
+       },
+       "ebs_default_encryption_key_id": "KmsKeyId-1",
+       "ebs_encryption_default": false
+      }
+     },
+     "regional_settings_count": 1,
+     "security_groups_count": 0,
+     "snapshots": {
+      "snap-00000011": {
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:snapshot/snap-00000011",
+       "create_volume_permissions": [
+        {
+         "UserId": "UserId-11"
+        },
+        {
+         "UserId": "UserId-12"
+        }
+       ],
+       "description": null,
+       "encrypted": null,
+       "id": "snap-00000011",
+       "kms_key_id": "KmsKeyId-11",
+       "name": "snap-00000011",
+       "owner_id": "OwnerId-11",
+       "progress": null,
+       "public": false,
+       "start_time": null,
+       "state": null,
+       "volume_id": "vol-00000011",
+       "volume_size": null
+      },
+      "snap-00000012": {
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:snapshot/snap-00000012",
+       "create_volume_permissions": [
+        {
+         "UserId": "UserId-11"
+        },
+        {
+         "UserId": "UserId-12"
+        }
+       ],
+       "description": null,
+       "encrypted": null,
+       "id": "snap-00000012",
+       "kms_key_id": "KmsKeyId-12",
+       "name": "snap-00000012",
+       "owner_id": "OwnerId-12",
+       "progress": null,
+       "public": false,
+       "start_time": null,
+       "state": null,
+       "volume_id": "vol-00000012",
+       "volume_size": null
+      },
+      "snap-00000021": {
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:snapshot/snap-00000021",
+       "create_volume_permissions": [
+        {
+         "UserId": "UserId-11"
+        },
+        {
+         "UserId": "UserId-12"
+        }
+       ],
+       "description": null,
+       "encrypted": null,
+       "id": "snap-00000021",
+       "kms_key_id": "KmsKeyId-21",
+       "name": "snap-00000021",
+       "owner_id": "OwnerId-21",
+       "progress": null,
+       "public": false,
+       "start_time": null,
+       "state": null,
+       "volume_id": "vol-00000021",
+       "volume_size": null
+      },
+      "snap-00000022": {
+       "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:snapshot/snap-00000022",
+       "create_volume_permissions": [
+        {
+         "UserId": "UserId-11"
+        },
+        {
+         "UserId": "UserId-12"
+        }
+       ],
+       "description": null,
+       "encrypted": null,
+       "id": "snap-00000022",
+       "kms_key_id": "KmsKeyId-22",
+       "name": "snap-00000022",
+       "owner_id": "OwnerId-22",
+       "progress": null,
+       "public": false,
+       "start_time": null,
+       "state": null,
+       "volume_id": "vol-00000022",
+       "volume_size": null
+      }
+     },
+     "snapshots_count": 4,
+     "volumes": {
+      "vol-00000011": {
+       "AvailabilityZoneId": "AvailabilityZoneId-11",
+       "KeyManager": null,
+       "KmsKeyId": "KmsKeyId-11",
+       "LastSnapshotDate": null,
+       "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+       "OwnerId": "OwnerId-11",
+       "SnapshotId": "snap-00000011",
+       "SourceVolumeId": "SourceVolumeId-11",
+       "VolumeArn": "arn:aws:iam::111111111111:volume/11",
+       "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000011",
+       "id": "vol-00000011",
+       "name": "vol-00000011"
+      },
+      "vol-00000012": {
+       "AvailabilityZoneId": "AvailabilityZoneId-12",
+       "KeyManager": null,
+       "KmsKeyId": "KmsKeyId-12",
+       "LastSnapshotDate": null,
+       "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+       "OwnerId": "OwnerId-12",
+       "SnapshotId": "snap-00000012",
+       "SourceVolumeId": "SourceVolumeId-12",
+       "VolumeArn": "arn:aws:iam::111111111111:volume/12",
+       "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000012",
+       "id": "vol-00000012",
+       "name": "vol-00000012"
+      },
+      "vol-00000021": {
+       "AvailabilityZoneId": "AvailabilityZoneId-21",
+       "KeyManager": null,
+       "KmsKeyId": "KmsKeyId-21",
+       "LastSnapshotDate": null,
+       "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+       "OwnerId": "OwnerId-21",
+       "SnapshotId": "snap-00000021",
+       "SourceVolumeId": "SourceVolumeId-21",
+       "VolumeArn": "arn:aws:iam::111111111111:volume/21",
+       "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000021",
+       "id": "vol-00000021",
+       "name": "vol-00000021"
+      },
+      "vol-00000022": {
+       "AvailabilityZoneId": "AvailabilityZoneId-22",
+       "KeyManager": null,
+       "KmsKeyId": "KmsKeyId-22",
+       "LastSnapshotDate": null,
+       "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+       "OwnerId": "OwnerId-22",
+       "SnapshotId": "snap-00000022",
+       "SourceVolumeId": "SourceVolumeId-22",
+       "VolumeArn": "arn:aws:iam::111111111111:volume/22",
+       "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000022",
+       "id": "vol-00000022",
+       "name": "vol-00000022"
+      }
+     },
+     "volumes_count": 4,
+     "vpcs": {},
+     "vpcs_count": 0
+    }
+   },
+   "regions_count": 1,
+   "security_groups_count": 0,
+   "snapshots_count": 4,
+   "volumes_count": 4
+  }
+ },
+ "refused": {
+  "ec2:DescribeImages": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeImagesAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "4deb8afd3565265e"
+  },
+  "ec2:DescribeInstanceAttribute": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeInstanceAttributeUserDataAccessDenied",
+     null
+    ]
+   ],
+   "resources": "74e1f231eda18d91"
+  },
+  "ec2:DescribeInstances": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "a4ef5ce2790a0f65"
+  },
+  "ec2:DescribeNetworkInterfaces": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "094617ff2df2c965"
+  },
+  "ec2:DescribeRegions": {
+   "exit_code": 0,
+   "gaps": [
+    [
+     "aws",
+     "partial",
+     "RegionOptInUnverified",
+     null
+    ]
+   ],
+   "resources": "8cb5e17a41ff96c4"
+  },
+  "ec2:DescribeSecurityGroups": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "799bf24eeee893ba"
+  },
+  "ec2:DescribeSnapshotAttribute": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeSnapshotAttributeAccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "e000ff79769d5ba5"
+  },
+  "ec2:DescribeSnapshots": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "d7bd6cb05e5060f6"
+  },
+  "ec2:DescribeVolumes": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "AccessDenied",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "a0c38623b929f0bf"
+  },
+  "ec2:DescribeVpcs": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "DescribeVpcsAccessDenied",
+     "eu-west-1"
+    ],
+    [
+     "ec2",
+     "partial",
+     "DescribeVpcsIncomplete",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "3742d31eb2cdffea"
+  },
+  "ec2:GetEbsDefaultKmsKeyId": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "failed",
+     "ResourceFetchFailed.regional_settings",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "9d1f4e1a89fff26b"
+  },
+  "ec2:GetEbsEncryptionByDefault": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "failed",
+     "ResourceFetchFailed.regional_settings",
+     "eu-west-1"
+    ]
+   ],
+   "resources": "df1060c3cb40d3a1"
+  },
+  "ec2:GetInstanceMetadataDefaults": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "denied",
+     "GetInstanceMetadataDefaultsAccessDenied",
+     null
+    ]
+   ],
+   "resources": "fe06a9ea37731f00"
+  },
+  "kms:DescribeKey": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "ec2",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "c8560a04692227c8"
+  }
+ },
+ "requests": {
+  "ec2:DescribeImages": 1,
+  "ec2:DescribeInstanceAttribute": 8,
+  "ec2:DescribeInstances": 4,
+  "ec2:DescribeNetworkInterfaces": 4,
+  "ec2:DescribeRegions": 1,
+  "ec2:DescribeSecurityGroups": 4,
+  "ec2:DescribeSnapshotAttribute": 4,
+  "ec2:DescribeSnapshots": 2,
+  "ec2:DescribeVolumes": 2,
+  "ec2:DescribeVpcs": 1,
+  "ec2:GetEbsDefaultKmsKeyId": 1,
+  "ec2:GetEbsEncryptionByDefault": 1,
+  "ec2:GetInstanceMetadataDefaults": 1,
+  "kms:DescribeKey": 4,
+  "sts:GetCallerIdentity": 6
+ },
+ "resources": {
+  "external_attack_surface": {
+   "Ipv6Address-11111-979": {
+    "InstanceName": "i-00000011",
+    "PublicDnsName": "PublicDnsName-11",
+    "protocols": {
+     "IPPROTOCOL-111-277": {
+      "ports": {
+       "51-44": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-1111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1111-982"
+         },
+         {
+          "CIDR": "CidrIp-1111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1111-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "Ipv6Address-12111-979": {
+    "InstanceName": "i-00000012",
+    "PublicDnsName": "PublicDnsName-12",
+    "protocols": {
+     "IPPROTOCOL-121-277": {
+      "ports": {
+       "46-59": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-1211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1211-982"
+         },
+         {
+          "CIDR": "CidrIp-1211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1211-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "Ipv6Address-21111-979": {
+    "InstanceName": "i-00000021",
+    "PublicDnsName": "PublicDnsName-21",
+    "protocols": {
+     "IPPROTOCOL-211-277": {
+      "ports": {
+       "86-35": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-2111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2111-982"
+         },
+         {
+          "CIDR": "CidrIp-2111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2111-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "Ipv6Address-22111-979": {
+    "InstanceName": "i-00000022",
+    "PublicDnsName": "PublicDnsName-22",
+    "protocols": {
+     "IPPROTOCOL-221-277": {
+      "ports": {
+       "47-2": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-2211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2211-982"
+         },
+         {
+          "CIDR": "CidrIp-2211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2211-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-1111-876": {
+    "InstanceName": "i-00000011",
+    "PublicDnsName": "PublicDnsName-11",
+    "protocols": {
+     "IPPROTOCOL-111-277": {
+      "ports": {
+       "51-44": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-1111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1111-982"
+         },
+         {
+          "CIDR": "CidrIp-1111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1111-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-1211-876": {
+    "InstanceName": "i-00000012",
+    "PublicDnsName": "PublicDnsName-12",
+    "protocols": {
+     "IPPROTOCOL-121-277": {
+      "ports": {
+       "46-59": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-1211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1211-982"
+         },
+         {
+          "CIDR": "CidrIp-1211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-1211-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-2111-876": {
+    "InstanceName": "i-00000021",
+    "PublicDnsName": "PublicDnsName-21",
+    "protocols": {
+     "IPPROTOCOL-211-277": {
+      "ports": {
+       "86-35": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-2111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2111-982"
+         },
+         {
+          "CIDR": "CidrIp-2111-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2111-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-2211-876": {
+    "InstanceName": "i-00000022",
+    "PublicDnsName": "PublicDnsName-22",
+    "protocols": {
+     "IPPROTOCOL-221-277": {
+      "ports": {
+       "47-2": {
+        "cidrs": [
+         {
+          "CIDR": "CidrIp-2211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2211-982"
+         },
+         {
+          "CIDR": "CidrIp-2211-728"
+         },
+         {
+          "CIDR": "CidrIpv6-2211-982"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "images_count": 2,
+  "instances_count": 8,
+  "network_interfaces_count": 8,
+  "number_of_regions_with_instances": 1,
+  "regional_settings_count": 1,
+  "regions": {
+   "eu-west-1": {
+    "id": "eu-west-1",
+    "images": {
+     "ami-00000011": {
+      "Architecture": "i386",
+      "BlockDeviceMappings": [
+       {
+        "DeviceName": "DeviceName-11",
+        "Ebs": {
+         "AvailabilityZone": "AvailabilityZone-111-395",
+         "AvailabilityZoneId": "AvailabilityZoneId-11",
+         "DeleteOnTermination": true,
+         "EbsCardIndex": 1,
+         "Encrypted": false,
+         "Iops": 73,
+         "KmsKeyId": "KmsKeyId-11",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+         "SnapshotId": "snap-00000011",
+         "Throughput": 12,
+         "VolumeInitializationRate": 19,
+         "VolumeSize": 68,
+         "VolumeType": "sc1"
+        },
+        "NoDevice": "NoDevice-111-403",
+        "VirtualName": "VirtualName-11"
+       }
+      ],
+      "BootMode": "uefi",
+      "CreationDate": "CreationDate-11-491",
+      "DeprecationTime": "DeprecationTime-11-615",
+      "DeregistrationProtection": "DeregistrationProtection-11-309",
+      "Description": "Description-11-602",
+      "EnaSupport": true,
+      "FreeTierEligible": false,
+      "Hypervisor": "ovm",
+      "ImageAllowed": false,
+      "ImageId": "ami-00000011",
+      "ImageLocation": "ImageLocation-11-952",
+      "ImageOwnerAlias": "ImageOwnerAlias-11-951",
+      "ImageType": "ramdisk",
+      "ImageWatermarks": [
+       {
+        "SourceImageCreationTime": "2020-01-19 03:04:05+00:00",
+        "SourceImageId": "SourceImageId-11",
+        "SourceImageRegion": "SourceImageRegion-111-687",
+        "WatermarkCreationTime": "2020-10-22 03:04:05+00:00",
+        "WatermarkKey": "WatermarkKey-111-438"
+       }
+      ],
+      "ImdsSupport": "v2.0",
+      "InstanceTypeSpecification": {
+       "SupportedInstanceTypes": [
+        {
+         "InstanceType": "InstanceType-111-295"
+        }
+       ],
+       "UnsupportedInstanceTypes": [
+        {
+         "InstanceType": "InstanceType-111-295"
+        }
+       ]
+      },
+      "KernelId": "KernelId-11",
+      "LastLaunchedTime": "LastLaunchedTime-11-701",
+      "Name": "Name-11",
+      "OwnerId": "OwnerId-11",
+      "Platform": "Windows",
+      "PlatformDetails": "PlatformDetails-11-45",
+      "ProductCodes": [
+       {
+        "ProductCodeId": "ProductCodeId-11",
+        "ProductCodeType": "devpay"
+       }
+      ],
+      "Public": false,
+      "PublicSsmParameterName": "PublicSsmParameterName-11",
+      "RamdiskId": "RamdiskId-11",
+      "RootDeviceName": "RootDeviceName-11",
+      "RootDeviceType": "instance-store",
+      "ScanResults": {
+       "CriticalFixAvailableSince": "2020-09-09 03:04:05+00:00",
+       "FindingScanDate": "2020-04-15 03:04:05+00:00",
+       "HighFixAvailableSince": "2020-10-02 03:04:05+00:00",
+       "HighestFindingSeverityLabel": "critical",
+       "InformationalFixAvailableSince": "2020-10-01 03:04:05+00:00",
+       "LowFixAvailableSince": "2020-10-16 03:04:05+00:00",
+       "MediumFixAvailableSince": "2020-06-12 03:04:05+00:00"
+      },
+      "SourceImageId": "SourceImageId-11",
+      "SourceImageRegion": "SourceImageRegion-11-687",
+      "SourceInstanceId": "SourceInstanceId-11",
+      "SriovNetSupport": "SriovNetSupport-11-597",
+      "State": "disabled",
+      "StateReason": {
+       "Code": "Code-11-77",
+       "Message": "Message-11-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-111-937",
+        "Value": "Value-111-589"
+       }
+      ],
+      "TpmSupport": "v2.0",
+      "UsageOperation": "UsageOperation-11-427",
+      "VirtualizationType": "hvm",
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:amazon-machine-image/ami-00000011",
+      "id": "ami-00000011",
+      "name": "Name-11"
+     },
+     "ami-00000012": {
+      "Architecture": "i386",
+      "BlockDeviceMappings": [
+       {
+        "DeviceName": "DeviceName-12",
+        "Ebs": {
+         "AvailabilityZone": "AvailabilityZone-121-395",
+         "AvailabilityZoneId": "AvailabilityZoneId-12",
+         "DeleteOnTermination": false,
+         "EbsCardIndex": 70,
+         "Encrypted": true,
+         "Iops": 6,
+         "KmsKeyId": "KmsKeyId-12",
+         "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+         "SnapshotId": "snap-00000012",
+         "Throughput": 89,
+         "VolumeInitializationRate": 90,
+         "VolumeSize": 71,
+         "VolumeType": "sc1"
+        },
+        "NoDevice": "NoDevice-121-403",
+        "VirtualName": "VirtualName-12"
+       }
+      ],
+      "BootMode": "legacy-bios",
+      "CreationDate": "CreationDate-12-491",
+      "DeprecationTime": "DeprecationTime-12-615",
+      "DeregistrationProtection": "DeregistrationProtection-12-309",
+      "Description": "Description-12-602",
+      "EnaSupport": true,
+      "FreeTierEligible": false,
+      "Hypervisor": "ovm",
+      "ImageAllowed": false,
+      "ImageId": "ami-00000012",
+      "ImageLocation": "ImageLocation-12-952",
+      "ImageOwnerAlias": "ImageOwnerAlias-12-951",
+      "ImageType": "ramdisk",
+      "ImageWatermarks": [
+       {
+        "SourceImageCreationTime": "2020-08-07 03:04:05+00:00",
+        "SourceImageId": "SourceImageId-12",
+        "SourceImageRegion": "SourceImageRegion-121-687",
+        "WatermarkCreationTime": "2020-07-21 03:04:05+00:00",
+        "WatermarkKey": "WatermarkKey-121-438"
+       }
+      ],
+      "ImdsSupport": "v2.0",
+      "InstanceTypeSpecification": {
+       "SupportedInstanceTypes": [
+        {
+         "InstanceType": "InstanceType-121-295"
+        }
+       ],
+       "UnsupportedInstanceTypes": [
+        {
+         "InstanceType": "InstanceType-121-295"
+        }
+       ]
+      },
+      "KernelId": "KernelId-12",
+      "LastLaunchedTime": "LastLaunchedTime-12-701",
+      "Name": "Name-12",
+      "OwnerId": "OwnerId-12",
+      "Platform": "Windows",
+      "PlatformDetails": "PlatformDetails-12-45",
+      "ProductCodes": [
+       {
+        "ProductCodeId": "ProductCodeId-12",
+        "ProductCodeType": "marketplace"
+       }
+      ],
+      "Public": false,
+      "PublicSsmParameterName": "PublicSsmParameterName-12",
+      "RamdiskId": "RamdiskId-12",
+      "RootDeviceName": "RootDeviceName-12",
+      "RootDeviceType": "instance-store",
+      "ScanResults": {
+       "CriticalFixAvailableSince": "2020-07-09 03:04:05+00:00",
+       "FindingScanDate": "2020-03-20 03:04:05+00:00",
+       "HighFixAvailableSince": "2020-08-29 03:04:05+00:00",
+       "HighestFindingSeverityLabel": "high",
+       "InformationalFixAvailableSince": "2020-09-21 03:04:05+00:00",
+       "LowFixAvailableSince": "2020-02-05 03:04:05+00:00",
+       "MediumFixAvailableSince": "2020-01-06 03:04:05+00:00"
+      },
+      "SourceImageId": "SourceImageId-12",
+      "SourceImageRegion": "SourceImageRegion-12-687",
+      "SourceInstanceId": "SourceInstanceId-12",
+      "SriovNetSupport": "SriovNetSupport-12-597",
+      "State": "failed",
+      "StateReason": {
+       "Code": "Code-12-77",
+       "Message": "Message-12-498"
+      },
+      "Tags": [
+       {
+        "Key": "Key-121-937",
+        "Value": "Value-121-589"
+       }
+      ],
+      "TpmSupport": "v2.0",
+      "UsageOperation": "UsageOperation-12-427",
+      "VirtualizationType": "hvm",
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:amazon-machine-image/ami-00000012",
+      "id": "ami-00000012",
+      "name": "Name-12"
+     }
+    },
+    "images_count": 2,
+    "instances_availability_zones": 4,
+    "instances_count": 8,
+    "name": "eu-west-1",
+    "network_interfaces_count": 8,
+    "region": "eu-west-1",
+    "regional_settings": {
+     "0": {
+      "account_imds_default_status": "required",
+      "account_imds_defaults": {
+       "HttpTokens": "required",
+       "HttpTokensEnforced": "enabled"
+      },
+      "ebs_default_encryption_key_id": "KmsKeyId-1",
+      "ebs_encryption_default": false
+     }
+    },
+    "regional_settings_count": 1,
+    "security_groups_count": 8,
+    "snapshots": {
+     "snap-00000011": {
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:snapshot/snap-00000011",
+      "create_volume_permissions": [
+       {
+        "Group": "all",
+        "UserId": "UserId-11"
+       },
+       {
+        "Group": "all",
+        "UserId": "UserId-12"
+       }
+      ],
+      "description": "Description-11-602",
+      "encrypted": false,
+      "id": "snap-00000011",
+      "kms_key_id": "KmsKeyId-11",
+      "name": "snap-00000011",
+      "owner_id": "OwnerId-11",
+      "progress": "Progress-11-482",
+      "public": true,
+      "start_time": "2020-07-02 03:04:05+00:00",
+      "state": "error",
+      "volume_id": "vol-00000011",
+      "volume_size": 50
+     },
+     "snap-00000012": {
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:snapshot/snap-00000012",
+      "create_volume_permissions": [
+       {
+        "Group": "all",
+        "UserId": "UserId-11"
+       },
+       {
+        "Group": "all",
+        "UserId": "UserId-12"
+       }
+      ],
+      "description": "Description-12-602",
+      "encrypted": false,
+      "id": "snap-00000012",
+      "kms_key_id": "KmsKeyId-12",
+      "name": "snap-00000012",
+      "owner_id": "OwnerId-12",
+      "progress": "Progress-12-482",
+      "public": true,
+      "start_time": "2020-07-16 03:04:05+00:00",
+      "state": "completed",
+      "volume_id": "vol-00000012",
+      "volume_size": 26
+     },
+     "snap-00000021": {
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:snapshot/snap-00000021",
+      "create_volume_permissions": [
+       {
+        "Group": "all",
+        "UserId": "UserId-11"
+       },
+       {
+        "Group": "all",
+        "UserId": "UserId-12"
+       }
+      ],
+      "description": "Description-21-602",
+      "encrypted": true,
+      "id": "snap-00000021",
+      "kms_key_id": "KmsKeyId-21",
+      "name": "snap-00000021",
+      "owner_id": "OwnerId-21",
+      "progress": "Progress-21-482",
+      "public": true,
+      "start_time": "2020-06-15 03:04:05+00:00",
+      "state": "completed",
+      "volume_id": "vol-00000021",
+      "volume_size": 25
+     },
+     "snap-00000022": {
+      "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:snapshot/snap-00000022",
+      "create_volume_permissions": [
+       {
+        "Group": "all",
+        "UserId": "UserId-11"
+       },
+       {
+        "Group": "all",
+        "UserId": "UserId-12"
+       }
+      ],
+      "description": "Description-22-602",
+      "encrypted": true,
+      "id": "snap-00000022",
+      "kms_key_id": "KmsKeyId-22",
+      "name": "snap-00000022",
+      "owner_id": "OwnerId-22",
+      "progress": "Progress-22-482",
+      "public": true,
+      "start_time": "2020-08-04 03:04:05+00:00",
+      "state": "completed",
+      "volume_id": "vol-00000022",
+      "volume_size": 79
+     }
+    },
+    "snapshots_count": 4,
+    "volumes": {
+     "vol-00000011": {
+      "Attachments": [
+       {
+        "AssociatedResource": "AssociatedResource-111-328",
+        "AttachTime": "2020-06-28 03:04:05+00:00",
+        "DeleteOnTermination": true,
+        "Device": "Device-111-927",
+        "EbsCardIndex": 1,
+        "InstanceId": "i-00000011",
+        "InstanceOwningService": "InstanceOwningService-111-862",
+        "State": "detaching",
+        "VolumeId": "vol-00000011"
+       }
+      ],
+      "AvailabilityZone": "AvailabilityZone-11-395",
+      "AvailabilityZoneId": "AvailabilityZoneId-11",
+      "CreateTime": "2020-03-26 03:04:05+00:00",
+      "Encrypted": false,
+      "FastRestored": false,
+      "Iops": 30,
+      "KeyManager": "CUSTOMER",
+      "KmsKeyId": "KmsKeyId-11",
+      "LastSnapshotDate": null,
+      "MultiAttachEnabled": false,
+      "Operator": {
+       "HiddenByDefault": false,
+       "Managed": true,
+       "Principal": "Principal-11-117"
+      },
+      "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+      "OwnerId": "OwnerId-11",
+      "Size": 7,
+      "SnapshotId": "snap-00000011",
+      "SourceVolumeId": "SourceVolumeId-11",
+      "SseType": "sse-kms",
+      "State": "error",
+      "Tags": [
+       {
+        "Key": "Key-111-937",
+        "Value": "Value-111-589"
+       }
+      ],
+      "Throughput": 7,
+      "VolumeArn": "arn:aws:iam::111111111111:volume/11",
+      "VolumeInitializationRate": 69,
+      "VolumeType": "gp3",
+      "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000011",
+      "id": "vol-00000011",
+      "name": "vol-00000011"
+     },
+     "vol-00000012": {
+      "Attachments": [
+       {
+        "AssociatedResource": "AssociatedResource-121-328",
+        "AttachTime": "2020-02-16 03:04:05+00:00",
+        "DeleteOnTermination": false,
+        "Device": "Device-121-927",
+        "EbsCardIndex": 70,
+        "InstanceId": "i-00000012",
+        "InstanceOwningService": "InstanceOwningService-121-862",
+        "State": "detaching",
+        "VolumeId": "vol-00000012"
+       }
+      ],
+      "AvailabilityZone": "AvailabilityZone-12-395",
+      "AvailabilityZoneId": "AvailabilityZoneId-12",
+      "CreateTime": "2020-06-20 03:04:05+00:00",
+      "Encrypted": false,
+      "FastRestored": false,
+      "Iops": 14,
+      "KeyManager": "AWS",
+      "KmsKeyId": "KmsKeyId-12",
+      "LastSnapshotDate": "2020-07-16 03:04:05+00:00",
+      "MultiAttachEnabled": false,
+      "Operator": {
+       "HiddenByDefault": false,
+       "Managed": true,
+       "Principal": "Principal-12-117"
+      },
+      "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+      "OwnerId": "OwnerId-12",
+      "Size": 41,
+      "SnapshotId": "snap-00000012",
+      "SourceVolumeId": "SourceVolumeId-12",
+      "SseType": "sse-kms",
+      "State": "error",
+      "Tags": [
+       {
+        "Key": "Key-121-937",
+        "Value": "Value-121-589"
+       }
+      ],
+      "Throughput": 59,
+      "VolumeArn": "arn:aws:iam::111111111111:volume/12",
+      "VolumeInitializationRate": 57,
+      "VolumeType": "sc1",
+      "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000012",
+      "id": "vol-00000012",
+      "name": "vol-00000012"
+     },
+     "vol-00000021": {
+      "Attachments": [
+       {
+        "AssociatedResource": "AssociatedResource-211-328",
+        "AttachTime": "2020-07-15 03:04:05+00:00",
+        "DeleteOnTermination": false,
+        "Device": "Device-211-927",
+        "EbsCardIndex": 12,
+        "InstanceId": "i-00000021",
+        "InstanceOwningService": "InstanceOwningService-211-862",
+        "State": "attached",
+        "VolumeId": "vol-00000021"
+       }
+      ],
+      "AvailabilityZone": "AvailabilityZone-21-395",
+      "AvailabilityZoneId": "AvailabilityZoneId-21",
+      "CreateTime": "2020-03-09 03:04:05+00:00",
+      "Encrypted": true,
+      "FastRestored": true,
+      "Iops": 21,
+      "KeyManager": "AWS",
+      "KmsKeyId": "KmsKeyId-21",
+      "LastSnapshotDate": "2020-06-15 03:04:05+00:00",
+      "MultiAttachEnabled": true,
+      "Operator": {
+       "HiddenByDefault": true,
+       "Managed": false,
+       "Principal": "Principal-21-117"
+      },
+      "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+      "OwnerId": "OwnerId-21",
+      "Size": 66,
+      "SnapshotId": "snap-00000021",
+      "SourceVolumeId": "SourceVolumeId-21",
+      "SseType": "sse-ebs",
+      "State": "deleted",
+      "Tags": [
+       {
+        "Key": "Key-211-937",
+        "Value": "Value-211-589"
+       }
+      ],
+      "Throughput": 36,
+      "VolumeArn": "arn:aws:iam::111111111111:volume/21",
+      "VolumeInitializationRate": 64,
+      "VolumeType": "io2",
+      "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000021",
+      "id": "vol-00000021",
+      "name": "vol-00000021"
+     },
+     "vol-00000022": {
+      "Attachments": [
+       {
+        "AssociatedResource": "AssociatedResource-221-328",
+        "AttachTime": "2020-05-21 03:04:05+00:00",
+        "DeleteOnTermination": true,
+        "Device": "Device-221-927",
+        "EbsCardIndex": 29,
+        "InstanceId": "i-00000022",
+        "InstanceOwningService": "InstanceOwningService-221-862",
+        "State": "attaching",
+        "VolumeId": "vol-00000022"
+       }
+      ],
+      "AvailabilityZone": "AvailabilityZone-22-395",
+      "AvailabilityZoneId": "AvailabilityZoneId-22",
+      "CreateTime": "2020-07-09 03:04:05+00:00",
+      "Encrypted": true,
+      "FastRestored": true,
+      "Iops": 67,
+      "KeyManager": "CUSTOMER",
+      "KmsKeyId": "KmsKeyId-22",
+      "LastSnapshotDate": "2020-08-04 03:04:05+00:00",
+      "MultiAttachEnabled": true,
+      "Operator": {
+       "HiddenByDefault": true,
+       "Managed": false,
+       "Principal": "Principal-22-117"
+      },
+      "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+      "OwnerId": "OwnerId-22",
+      "Size": 30,
+      "SnapshotId": "snap-00000022",
+      "SourceVolumeId": "SourceVolumeId-22",
+      "SseType": "sse-kms",
+      "State": "deleted",
+      "Tags": [
+       {
+        "Key": "Key-221-937",
+        "Value": "Value-221-589"
+       }
+      ],
+      "Throughput": 24,
+      "VolumeArn": "arn:aws:iam::111111111111:volume/22",
+      "VolumeInitializationRate": 20,
+      "VolumeType": "standard",
+      "arn": "arn:aws:ec2:eu-west-1:111111111111:volume/vol-00000022",
+      "id": "vol-00000022",
+      "name": "vol-00000022"
+     }
+    },
+    "volumes_count": 4,
+    "vpcs": {
+     "vpc-00000011": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
+      "cidr_block": "CidrBlock-11-870",
+      "default": false,
+      "id": "vpc-00000011",
+      "instances": {
+       "i-00000011": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Id": "Id-11"
+        },
+        "InstanceType": "m8id.24xlarge",
+        "KeyName": "KeyName-11",
+        "LaunchTime": "2020-03-03 03:04:05+00:00",
+        "State": {
+         "Code": 24,
+         "Name": "pending"
+        },
+        "SubnetId": "subnet-00000011",
+        "Tags": [
+         {
+          "Key": "Key-1111-937",
+          "Value": "Value-1111-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:instance/i-00000011",
+        "availability_zone": "AvailabilityZone-111-395",
+        "detailed_monitoring_status": "unknown",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/11",
+        "iam_instance_profile_id": "Id-11",
+        "iam_role": "11",
+        "id": "i-00000011",
+        "imds_v2_status": "unknown",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "disabled",
+         "HttpProtocolIpv6": "disabled",
+         "HttpPutResponseHopLimit": 9,
+         "HttpTokens": "required",
+         "InstanceMetadataTags": "disabled",
+         "State": "pending"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000011",
+        "network_interfaces": {
+         "eni-00000011": {
+          "Association": {
+           "CarrierIp": "CarrierIp-1111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-1111-273",
+           "IpOwnerId": "IpOwnerId-11",
+           "PublicDnsName": "PublicDnsName-11",
+           "PublicIp": "PublicIp-1111-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000011",
+            "GroupName": "GroupName-11"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-11111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-11111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-11111-273",
+             "IpOwnerId": "IpOwnerId-11",
+             "PublicDnsName": "PublicDnsName-11",
+             "PublicIp": "PublicIp-11111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-11",
+            "PrivateIpAddress": "PrivateIpAddress-11111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000011"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "reason": "backup_region_not_selected_or_collected",
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "unknown",
+        "public_https_status": "unknown",
+        "reservation_id": "ReservationId-11",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "unknown",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000012": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/12",
+         "Id": "Id-12"
+        },
+        "InstanceType": "c5d.4xlarge",
+        "KeyName": "KeyName-12",
+        "LaunchTime": "2020-04-13 03:04:05+00:00",
+        "State": {
+         "Code": 49,
+         "Name": "running"
+        },
+        "SubnetId": "subnet-00000012",
+        "Tags": [
+         {
+          "Key": "Key-1211-937",
+          "Value": "Value-1211-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:instance/i-00000012",
+        "availability_zone": "AvailabilityZone-121-395",
+        "detailed_monitoring_status": "unknown",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/12",
+        "iam_instance_profile_id": "Id-12",
+        "iam_role": "12",
+        "id": "i-00000012",
+        "imds_v2_status": "optional",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "enabled",
+         "HttpProtocolIpv6": "enabled",
+         "HttpPutResponseHopLimit": 56,
+         "HttpTokens": "optional",
+         "InstanceMetadataTags": "enabled",
+         "State": "applied"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000012",
+        "network_interfaces": {
+         "eni-00000012": {
+          "Association": {
+           "CarrierIp": "CarrierIp-1211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-1211-273",
+           "IpOwnerId": "IpOwnerId-12",
+           "PublicDnsName": "PublicDnsName-12",
+           "PublicIp": "PublicIp-1211-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000012",
+            "GroupName": "GroupName-12"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-12111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-12111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-12111-273",
+             "IpOwnerId": "IpOwnerId-12",
+             "PublicDnsName": "PublicDnsName-12",
+             "PublicIp": "PublicIp-12111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-12",
+            "PrivateIpAddress": "PrivateIpAddress-12111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000012"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "reason": "backup_region_not_selected_or_collected",
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "unknown",
+        "public_https_status": "unknown",
+        "reservation_id": "ReservationId-12",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "unknown",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": 2,
+        "ssh_key_reuse_status": "reused",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000021": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/21",
+         "Id": "Id-21"
+        },
+        "InstanceType": "im4gn.xlarge",
+        "KeyName": "KeyName-21",
+        "LaunchTime": "2020-01-30 03:04:05+00:00",
+        "State": {
+         "Code": 81,
+         "Name": "stopped"
+        },
+        "SubnetId": "subnet-00000021",
+        "Tags": [
+         {
+          "Key": "Key-2111-937",
+          "Value": "Value-2111-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:instance/i-00000021",
+        "availability_zone": "AvailabilityZone-211-395",
+        "detailed_monitoring_status": "not_applicable",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/21",
+        "iam_instance_profile_id": "Id-21",
+        "iam_role": "21",
+        "id": "i-00000021",
+        "imds_v2_status": "optional",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "enabled",
+         "HttpProtocolIpv6": "enabled",
+         "HttpPutResponseHopLimit": 42,
+         "HttpTokens": "optional",
+         "InstanceMetadataTags": "enabled",
+         "State": "applied"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000021",
+        "network_interfaces": {
+         "eni-00000021": {
+          "Association": {
+           "CarrierIp": "CarrierIp-2111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-2111-273",
+           "IpOwnerId": "IpOwnerId-21",
+           "PublicDnsName": "PublicDnsName-21",
+           "PublicIp": "PublicIp-2111-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000021",
+            "GroupName": "GroupName-21"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-21111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-21111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-21111-273",
+             "IpOwnerId": "IpOwnerId-21",
+             "PublicDnsName": "PublicDnsName-21",
+             "PublicIp": "PublicIp-21111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-21",
+            "PrivateIpAddress": "PrivateIpAddress-21111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000021"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "public_https_status": "not_applicable",
+        "reservation_id": "ReservationId-21",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "not_applicable",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000022": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/22",
+         "Id": "Id-22"
+        },
+        "InstanceType": "m5ad.24xlarge",
+        "KeyName": "KeyName-22",
+        "LaunchTime": "2020-03-09 03:04:05+00:00",
+        "State": {
+         "Code": 82,
+         "Name": "shutting-down"
+        },
+        "SubnetId": "subnet-00000022",
+        "Tags": [
+         {
+          "Key": "Key-2211-937",
+          "Value": "Value-2211-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:instance/i-00000022",
+        "availability_zone": "AvailabilityZone-221-395",
+        "detailed_monitoring_status": "not_applicable",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/22",
+        "iam_instance_profile_id": "Id-22",
+        "iam_role": "22",
+        "id": "i-00000022",
+        "imds_v2_status": "unknown",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "instance_terminated"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "not_applicable"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "disabled",
+         "HttpProtocolIpv6": "disabled",
+         "HttpPutResponseHopLimit": 51,
+         "HttpTokens": "required",
+         "InstanceMetadataTags": "disabled",
+         "State": "pending"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000022",
+        "network_interfaces": {
+         "eni-00000022": {
+          "Association": {
+           "CarrierIp": "CarrierIp-2211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-2211-273",
+           "IpOwnerId": "IpOwnerId-22",
+           "PublicDnsName": "PublicDnsName-22",
+           "PublicIp": "PublicIp-2211-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000022",
+            "GroupName": "GroupName-22"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-22111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-22111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-22111-273",
+             "IpOwnerId": "IpOwnerId-22",
+             "PublicDnsName": "PublicDnsName-22",
+             "PublicIp": "PublicIp-22111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-22",
+            "PrivateIpAddress": "PrivateIpAddress-22111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000022"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "public_https_status": "not_applicable",
+        "reservation_id": "ReservationId-22",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "not_applicable",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       }
+      },
+      "instances_count": 4,
+      "instances_inventory_status": "complete",
+      "name": "vpc-00000011",
+      "network_interfaces": {
+       "eni-00000011": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-111-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-11",
+         "AssociationId": "AssociationId-11",
+         "CarrierIp": "CarrierIp-11-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-11-273",
+         "IpOwnerId": "IpOwnerId-11",
+         "PublicDnsName": "PublicDnsName-11",
+         "PublicIp": "PublicIp-11-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-02-27 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-11",
+         "DeleteOnTermination": false,
+         "DeviceIndex": 81,
+         "EnaQueueCount": 24,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": false,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": false
+          }
+         },
+         "InstanceId": "i-00000011",
+         "InstanceOwnerId": "InstanceOwnerId-11",
+         "NetworkCardIndex": 64,
+         "Status": "attached"
+        },
+        "AvailabilityZone": "AvailabilityZone-11-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 74,
+         "UdpStreamTimeout": 6,
+         "UdpTimeout": 62
+        },
+        "DenyAllIgwTraffic": true,
+        "Description": "Description-11-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000011",
+          "GroupName": "GroupName-11"
+         }
+        ],
+        "InterfaceType": "natGateway",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-111-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-11-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-111-979",
+          "IsPrimaryIpv6": true,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-11"
+         }
+        ],
+        "Ipv6Native": false,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-111-794"
+         }
+        ],
+        "MacAddress": "MacAddress-11-677",
+        "NetworkInterfaceId": "eni-00000011",
+        "Operator": {
+         "HiddenByDefault": false,
+         "Managed": true,
+         "Principal": "Principal-11-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+        "OwnerId": "OwnerId-11",
+        "PrivateDnsName": "PrivateDnsName-11",
+        "PrivateIpAddress": "PrivateIpAddress-11-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-11",
+           "AssociationId": "AssociationId-11",
+           "CarrierIp": "CarrierIp-111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-111-273",
+           "IpOwnerId": "IpOwnerId-11",
+           "PublicDnsName": "PublicDnsName-11",
+           "PublicIp": "PublicIp-111-876"
+          },
+          "Primary": false,
+          "PrivateDnsName": "PrivateDnsName-11",
+          "PrivateIpAddress": "PrivateIpAddress-111-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-11",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-11-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-11",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-11",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-11"
+        },
+        "RequesterId": "RequesterId-11",
+        "RequesterManaged": false,
+        "SourceDestCheck": false,
+        "Status": "available",
+        "SubnetId": "subnet-00000011",
+        "TagSet": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:network-interface/eni-00000011",
+        "name": "eni-00000011"
+       },
+       "eni-00000012": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-121-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-12",
+         "AssociationId": "AssociationId-12",
+         "CarrierIp": "CarrierIp-12-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-12-273",
+         "IpOwnerId": "IpOwnerId-12",
+         "PublicDnsName": "PublicDnsName-12",
+         "PublicIp": "PublicIp-12-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-07-02 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-12",
+         "DeleteOnTermination": false,
+         "DeviceIndex": 67,
+         "EnaQueueCount": 62,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": false,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": false
+          }
+         },
+         "InstanceId": "i-00000012",
+         "InstanceOwnerId": "InstanceOwnerId-12",
+         "NetworkCardIndex": 48,
+         "Status": "detached"
+        },
+        "AvailabilityZone": "AvailabilityZone-12-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 62,
+         "UdpStreamTimeout": 50,
+         "UdpTimeout": 2
+        },
+        "DenyAllIgwTraffic": true,
+        "Description": "Description-12-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000012",
+          "GroupName": "GroupName-12"
+         }
+        ],
+        "InterfaceType": "aws_codestar_connections_managed",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-121-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-12-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-121-979",
+          "IsPrimaryIpv6": false,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-12"
+         }
+        ],
+        "Ipv6Native": false,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-121-794"
+         }
+        ],
+        "MacAddress": "MacAddress-12-677",
+        "NetworkInterfaceId": "eni-00000012",
+        "Operator": {
+         "HiddenByDefault": false,
+         "Managed": true,
+         "Principal": "Principal-12-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+        "OwnerId": "OwnerId-12",
+        "PrivateDnsName": "PrivateDnsName-12",
+        "PrivateIpAddress": "PrivateIpAddress-12-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-12",
+           "AssociationId": "AssociationId-12",
+           "CarrierIp": "CarrierIp-121-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-121-273",
+           "IpOwnerId": "IpOwnerId-12",
+           "PublicDnsName": "PublicDnsName-12",
+           "PublicIp": "PublicIp-121-876"
+          },
+          "Primary": true,
+          "PrivateDnsName": "PrivateDnsName-12",
+          "PrivateIpAddress": "PrivateIpAddress-121-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-12",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-12-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-12",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-12",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-12"
+        },
+        "RequesterId": "RequesterId-12",
+        "RequesterManaged": false,
+        "SourceDestCheck": false,
+        "Status": "in-use",
+        "SubnetId": "subnet-00000012",
+        "TagSet": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:network-interface/eni-00000012",
+        "name": "eni-00000012"
+       },
+       "eni-00000021": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-211-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-21",
+         "AssociationId": "AssociationId-21",
+         "CarrierIp": "CarrierIp-21-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-21-273",
+         "IpOwnerId": "IpOwnerId-21",
+         "PublicDnsName": "PublicDnsName-21",
+         "PublicIp": "PublicIp-21-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-02-18 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-21",
+         "DeleteOnTermination": true,
+         "DeviceIndex": 12,
+         "EnaQueueCount": 75,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": true,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": true
+          }
+         },
+         "InstanceId": "i-00000021",
+         "InstanceOwnerId": "InstanceOwnerId-21",
+         "NetworkCardIndex": 53,
+         "Status": "detaching"
+        },
+        "AvailabilityZone": "AvailabilityZone-21-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 63,
+         "UdpStreamTimeout": 55,
+         "UdpTimeout": 83
+        },
+        "DenyAllIgwTraffic": false,
+        "Description": "Description-21-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000021",
+          "GroupName": "GroupName-21"
+         }
+        ],
+        "InterfaceType": "trunk",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-211-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-21-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-211-979",
+          "IsPrimaryIpv6": false,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-21"
+         }
+        ],
+        "Ipv6Native": true,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-211-794"
+         }
+        ],
+        "MacAddress": "MacAddress-21-677",
+        "NetworkInterfaceId": "eni-00000021",
+        "Operator": {
+         "HiddenByDefault": true,
+         "Managed": false,
+         "Principal": "Principal-21-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+        "OwnerId": "OwnerId-21",
+        "PrivateDnsName": "PrivateDnsName-21",
+        "PrivateIpAddress": "PrivateIpAddress-21-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-21",
+           "AssociationId": "AssociationId-21",
+           "CarrierIp": "CarrierIp-211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-211-273",
+           "IpOwnerId": "IpOwnerId-21",
+           "PublicDnsName": "PublicDnsName-21",
+           "PublicIp": "PublicIp-211-876"
+          },
+          "Primary": true,
+          "PrivateDnsName": "PrivateDnsName-21",
+          "PrivateIpAddress": "PrivateIpAddress-211-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-21",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-21-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-21",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-21",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-21"
+        },
+        "RequesterId": "RequesterId-21",
+        "RequesterManaged": true,
+        "SourceDestCheck": true,
+        "Status": "detaching",
+        "SubnetId": "subnet-00000021",
+        "TagSet": [
+         {
+          "Key": "Key-211-937",
+          "Value": "Value-211-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:network-interface/eni-00000021",
+        "name": "eni-00000021"
+       },
+       "eni-00000022": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-221-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-22",
+         "AssociationId": "AssociationId-22",
+         "CarrierIp": "CarrierIp-22-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-22-273",
+         "IpOwnerId": "IpOwnerId-22",
+         "PublicDnsName": "PublicDnsName-22",
+         "PublicIp": "PublicIp-22-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-01-15 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-22",
+         "DeleteOnTermination": true,
+         "DeviceIndex": 54,
+         "EnaQueueCount": 39,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": true,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": true
+          }
+         },
+         "InstanceId": "i-00000022",
+         "InstanceOwnerId": "InstanceOwnerId-22",
+         "NetworkCardIndex": 3,
+         "Status": "attaching"
+        },
+        "AvailabilityZone": "AvailabilityZone-22-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 71,
+         "UdpStreamTimeout": 7,
+         "UdpTimeout": 77
+        },
+        "DenyAllIgwTraffic": false,
+        "Description": "Description-22-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000022",
+          "GroupName": "GroupName-22"
+         }
+        ],
+        "InterfaceType": "trunk",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-221-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-22-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-221-979",
+          "IsPrimaryIpv6": true,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-22"
+         }
+        ],
+        "Ipv6Native": true,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-221-794"
+         }
+        ],
+        "MacAddress": "MacAddress-22-677",
+        "NetworkInterfaceId": "eni-00000022",
+        "Operator": {
+         "HiddenByDefault": true,
+         "Managed": false,
+         "Principal": "Principal-22-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+        "OwnerId": "OwnerId-22",
+        "PrivateDnsName": "PrivateDnsName-22",
+        "PrivateIpAddress": "PrivateIpAddress-22-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-22",
+           "AssociationId": "AssociationId-22",
+           "CarrierIp": "CarrierIp-221-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-221-273",
+           "IpOwnerId": "IpOwnerId-22",
+           "PublicDnsName": "PublicDnsName-22",
+           "PublicIp": "PublicIp-221-876"
+          },
+          "Primary": false,
+          "PrivateDnsName": "PrivateDnsName-22",
+          "PrivateIpAddress": "PrivateIpAddress-221-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-22",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-22-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-22",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-22",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-22"
+        },
+        "RequesterId": "RequesterId-22",
+        "RequesterManaged": true,
+        "SourceDestCheck": true,
+        "Status": "associated",
+        "SubnetId": "subnet-00000022",
+        "TagSet": [
+         {
+          "Key": "Key-221-937",
+          "Value": "Value-221-589"
+         }
+        ],
+        "VpcId": "vpc-00000011",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:network-interface/eni-00000022",
+        "name": "eni-00000022"
+       }
+      },
+      "network_interfaces_count": 4,
+      "owner_id": "OwnerId-11",
+      "security_groups": {
+       "sg-00000011": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:security-group/sg-00000011",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-11-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000011",
+        "is_default_configuration": false,
+        "name": "GroupName-11",
+        "owner_id": "OwnerId-11",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-111-277": {
+            "ports": {
+             "51-44": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1111-602",
+                "PrefixListId": "PrefixListId-11"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1111-602",
+                "GroupId": "sg-00000011",
+                "GroupName": "GroupName-11",
+                "PeeringStatus": "PeeringStatus-1111-441",
+                "UserId": "UserId-11",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-11"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-111-277": {
+            "ports": {
+             "51-44": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1111-602",
+                "PrefixListId": "PrefixListId-11"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1111-602",
+                "GroupId": "sg-00000011",
+                "GroupName": "GroupName-11",
+                "PeeringStatus": "PeeringStatus-1111-441",
+                "UserId": "UserId-11",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-11"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000011",
+             "name": "eni-00000011"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000012": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:security-group/sg-00000012",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-12-602",
+        "egress_active_instance_association": true,
+        "egress_world_all_protocols_status": "restricted",
+        "id": "sg-00000012",
+        "is_default_configuration": false,
+        "name": "GroupName-12",
+        "owner_id": "OwnerId-12",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-121-277": {
+            "ports": {
+             "46-59": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1211-602",
+                "PrefixListId": "PrefixListId-12"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1211-602",
+                "GroupId": "sg-00000012",
+                "GroupName": "GroupName-12",
+                "PeeringStatus": "PeeringStatus-1211-441",
+                "UserId": "UserId-12",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-12"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-121-277": {
+            "ports": {
+             "46-59": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1211-602",
+                "PrefixListId": "PrefixListId-12"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1211-602",
+                "GroupId": "sg-00000012",
+                "GroupName": "GroupName-12",
+                "PeeringStatus": "PeeringStatus-1211-441",
+                "UserId": "UserId-12",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-12"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-121-937": "Value-121-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000012",
+             "name": "eni-00000012"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000021": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:security-group/sg-00000021",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-21-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000021",
+        "is_default_configuration": false,
+        "name": "GroupName-21",
+        "owner_id": "OwnerId-21",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-211-277": {
+            "ports": {
+             "86-35": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2111-602",
+                "PrefixListId": "PrefixListId-21"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2111-602",
+                "GroupId": "sg-00000021",
+                "GroupName": "GroupName-21",
+                "PeeringStatus": "PeeringStatus-2111-441",
+                "UserId": "UserId-21",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-21"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-211-277": {
+            "ports": {
+             "86-35": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2111-602",
+                "PrefixListId": "PrefixListId-21"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2111-602",
+                "GroupId": "sg-00000021",
+                "GroupName": "GroupName-21",
+                "PeeringStatus": "PeeringStatus-2111-441",
+                "UserId": "UserId-21",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-21"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-211-937": "Value-211-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000021",
+             "name": "eni-00000021"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000022": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:security-group/sg-00000022",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-22-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000022",
+        "is_default_configuration": false,
+        "name": "GroupName-22",
+        "owner_id": "OwnerId-22",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-221-277": {
+            "ports": {
+             "47-2": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2211-602",
+                "PrefixListId": "PrefixListId-22"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2211-602",
+                "GroupId": "sg-00000022",
+                "GroupName": "GroupName-22",
+                "PeeringStatus": "PeeringStatus-2211-441",
+                "UserId": "UserId-22",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-22"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-221-277": {
+            "ports": {
+             "47-2": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2211-602",
+                "PrefixListId": "PrefixListId-22"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2211-602",
+                "GroupId": "sg-00000022",
+                "GroupName": "GroupName-22",
+                "PeeringStatus": "PeeringStatus-2211-441",
+                "UserId": "UserId-22",
+                "VpcId": "vpc-00000011",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-22"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-221-937": "Value-221-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000022",
+             "name": "eni-00000022"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      "security_groups_count": 4,
+      "state": "deleting"
+     },
+     "vpc-00000012": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:virtual-private-cloud/vpc-00000012",
+      "cidr_block": "CidrBlock-12-870",
+      "default": false,
+      "id": "vpc-00000012",
+      "instances": {
+       "i-00000011": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/11",
+         "Id": "Id-11"
+        },
+        "InstanceType": "m8id.24xlarge",
+        "KeyName": "KeyName-11",
+        "LaunchTime": "2020-03-03 03:04:05+00:00",
+        "State": {
+         "Code": 24,
+         "Name": "pending"
+        },
+        "SubnetId": "subnet-00000011",
+        "Tags": [
+         {
+          "Key": "Key-1111-937",
+          "Value": "Value-1111-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:instance/i-00000011",
+        "availability_zone": "AvailabilityZone-111-395",
+        "detailed_monitoring_status": "unknown",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/11",
+        "iam_instance_profile_id": "Id-11",
+        "iam_role": "11",
+        "id": "i-00000011",
+        "imds_v2_status": "unknown",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "disabled",
+         "HttpProtocolIpv6": "disabled",
+         "HttpPutResponseHopLimit": 9,
+         "HttpTokens": "required",
+         "InstanceMetadataTags": "disabled",
+         "State": "pending"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000011",
+        "network_interfaces": {
+         "eni-00000011": {
+          "Association": {
+           "CarrierIp": "CarrierIp-1111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-1111-273",
+           "IpOwnerId": "IpOwnerId-11",
+           "PublicDnsName": "PublicDnsName-11",
+           "PublicIp": "PublicIp-1111-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000011",
+            "GroupName": "GroupName-11"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-11111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-11111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-11111-273",
+             "IpOwnerId": "IpOwnerId-11",
+             "PublicDnsName": "PublicDnsName-11",
+             "PublicIp": "PublicIp-11111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-11",
+            "PrivateIpAddress": "PrivateIpAddress-11111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000011"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "reason": "backup_region_not_selected_or_collected",
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "unknown",
+        "public_https_status": "unknown",
+        "reservation_id": "ReservationId-11",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "unknown",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000012": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/12",
+         "Id": "Id-12"
+        },
+        "InstanceType": "c5d.4xlarge",
+        "KeyName": "KeyName-12",
+        "LaunchTime": "2020-04-13 03:04:05+00:00",
+        "State": {
+         "Code": 49,
+         "Name": "running"
+        },
+        "SubnetId": "subnet-00000012",
+        "Tags": [
+         {
+          "Key": "Key-1211-937",
+          "Value": "Value-1211-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:instance/i-00000012",
+        "availability_zone": "AvailabilityZone-121-395",
+        "detailed_monitoring_status": "unknown",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/12",
+        "iam_instance_profile_id": "Id-12",
+        "iam_role": "12",
+        "id": "i-00000012",
+        "imds_v2_status": "optional",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "enabled",
+         "HttpProtocolIpv6": "enabled",
+         "HttpPutResponseHopLimit": 56,
+         "HttpTokens": "optional",
+         "InstanceMetadataTags": "enabled",
+         "State": "applied"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000012",
+        "network_interfaces": {
+         "eni-00000012": {
+          "Association": {
+           "CarrierIp": "CarrierIp-1211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-1211-273",
+           "IpOwnerId": "IpOwnerId-12",
+           "PublicDnsName": "PublicDnsName-12",
+           "PublicIp": "PublicIp-1211-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000012",
+            "GroupName": "GroupName-12"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-12111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-12111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-12111-273",
+             "IpOwnerId": "IpOwnerId-12",
+             "PublicDnsName": "PublicDnsName-12",
+             "PublicIp": "PublicIp-12111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-12",
+            "PrivateIpAddress": "PrivateIpAddress-12111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000012"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "reason": "backup_region_not_selected_or_collected",
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "unknown",
+        "public_https_status": "unknown",
+        "reservation_id": "ReservationId-12",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "unknown",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": 2,
+        "ssh_key_reuse_status": "reused",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000021": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/21",
+         "Id": "Id-21"
+        },
+        "InstanceType": "im4gn.xlarge",
+        "KeyName": "KeyName-21",
+        "LaunchTime": "2020-01-30 03:04:05+00:00",
+        "State": {
+         "Code": 81,
+         "Name": "stopped"
+        },
+        "SubnetId": "subnet-00000021",
+        "Tags": [
+         {
+          "Key": "Key-2111-937",
+          "Value": "Value-2111-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:instance/i-00000021",
+        "availability_zone": "AvailabilityZone-211-395",
+        "detailed_monitoring_status": "not_applicable",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/21",
+        "iam_instance_profile_id": "Id-21",
+        "iam_role": "21",
+        "id": "i-00000021",
+        "imds_v2_status": "optional",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "inspector_region_not_collected"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "unknown"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "enabled",
+         "HttpProtocolIpv6": "enabled",
+         "HttpPutResponseHopLimit": 42,
+         "HttpTokens": "optional",
+         "InstanceMetadataTags": "enabled",
+         "State": "applied"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000021",
+        "network_interfaces": {
+         "eni-00000021": {
+          "Association": {
+           "CarrierIp": "CarrierIp-2111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-2111-273",
+           "IpOwnerId": "IpOwnerId-21",
+           "PublicDnsName": "PublicDnsName-21",
+           "PublicIp": "PublicIp-2111-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000021",
+            "GroupName": "GroupName-21"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-21111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-21111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-21111-273",
+             "IpOwnerId": "IpOwnerId-21",
+             "PublicDnsName": "PublicDnsName-21",
+             "PublicIp": "PublicIp-21111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-21",
+            "PrivateIpAddress": "PrivateIpAddress-21111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000021"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "public_https_status": "not_applicable",
+        "reservation_id": "ReservationId-21",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "not_applicable",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       },
+       "i-00000022": {
+        "IamInstanceProfile": {
+         "Arn": "arn:aws:iam::111111111111:resource/22",
+         "Id": "Id-22"
+        },
+        "InstanceType": "m5ad.24xlarge",
+        "KeyName": "KeyName-22",
+        "LaunchTime": "2020-03-09 03:04:05+00:00",
+        "State": {
+         "Code": 82,
+         "Name": "shutting-down"
+        },
+        "SubnetId": "subnet-00000022",
+        "Tags": [
+         {
+          "Key": "Key-2211-937",
+          "Value": "Value-2211-589"
+         }
+        ],
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:instance/i-00000022",
+        "availability_zone": "AvailabilityZone-221-395",
+        "detailed_monitoring_status": "not_applicable",
+        "iam_instance_profile_arn": "arn:aws:iam::111111111111:resource/22",
+        "iam_instance_profile_id": "Id-22",
+        "iam_role": "22",
+        "id": "i-00000022",
+        "imds_v2_status": "unknown",
+        "m10q_inspector": {
+         "coverage_record_ids": [],
+         "independent_scan_execution_verified": false,
+         "reasons": [
+          "instance_terminated"
+         ],
+         "scan_types": [],
+         "source": "inspector2.ListCoverage",
+         "state": "not_applicable"
+        },
+        "m10q_inspector_not_reported": false,
+        "metadata_options": {
+         "HttpEndpoint": "disabled",
+         "HttpProtocolIpv6": "disabled",
+         "HttpPutResponseHopLimit": 51,
+         "HttpTokens": "required",
+         "InstanceMetadataTags": "disabled",
+         "State": "pending"
+        },
+        "monitoring_enabled": false,
+        "name": "i-00000022",
+        "network_interfaces": {
+         "eni-00000022": {
+          "Association": {
+           "CarrierIp": "CarrierIp-2211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-2211-273",
+           "IpOwnerId": "IpOwnerId-22",
+           "PublicDnsName": "PublicDnsName-22",
+           "PublicIp": "PublicIp-2211-876"
+          },
+          "Groups": [
+           {
+            "GroupId": "sg-00000022",
+            "GroupName": "GroupName-22"
+           }
+          ],
+          "Ipv6Addresses": [
+           {
+            "Ipv6Address": "Ipv6Address-22111-979",
+            "IsPrimaryIpv6": true
+           }
+          ],
+          "PrivateIpAddresses": [
+           {
+            "Association": {
+             "CarrierIp": "CarrierIp-22111-127",
+             "CustomerOwnedIp": "CustomerOwnedIp-22111-273",
+             "IpOwnerId": "IpOwnerId-22",
+             "PublicDnsName": "PublicDnsName-22",
+             "PublicIp": "PublicIp-22111-876"
+            },
+            "Primary": true,
+            "PrivateDnsName": "PrivateDnsName-22",
+            "PrivateIpAddress": "PrivateIpAddress-22111-126"
+           }
+          ],
+          "SubnetId": "subnet-00000022"
+         }
+        },
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "public_https_status": "not_applicable",
+        "reservation_id": "ReservationId-22",
+        "s3_wildcard_read_evidence": [],
+        "s3_wildcard_read_role_arns": [],
+        "s3_wildcard_read_status": "not_applicable",
+        "secret_detector_version": "rc9-secret-detection-v2",
+        "ssh_key_reuse_count": null,
+        "ssh_key_reuse_status": "not_applicable",
+        "user_data_format": "shell-script",
+        "user_data_line_count": 2,
+        "user_data_secret_status": "none",
+        "user_data_secrets": [],
+        "user_data_size_bytes": 23,
+        "user_data_status": "present"
+       }
+      },
+      "instances_count": 4,
+      "instances_inventory_status": "complete",
+      "name": "vpc-00000012",
+      "network_interfaces": {
+       "eni-00000011": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-111-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-11",
+         "AssociationId": "AssociationId-11",
+         "CarrierIp": "CarrierIp-11-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-11-273",
+         "IpOwnerId": "IpOwnerId-11",
+         "PublicDnsName": "PublicDnsName-11",
+         "PublicIp": "PublicIp-11-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-02-27 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-11",
+         "DeleteOnTermination": false,
+         "DeviceIndex": 81,
+         "EnaQueueCount": 24,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": false,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": false
+          }
+         },
+         "InstanceId": "i-00000011",
+         "InstanceOwnerId": "InstanceOwnerId-11",
+         "NetworkCardIndex": 64,
+         "Status": "attached"
+        },
+        "AvailabilityZone": "AvailabilityZone-11-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-11",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 74,
+         "UdpStreamTimeout": 6,
+         "UdpTimeout": 62
+        },
+        "DenyAllIgwTraffic": true,
+        "Description": "Description-11-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000011",
+          "GroupName": "GroupName-11"
+         }
+        ],
+        "InterfaceType": "natGateway",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-111-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-11-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-111-979",
+          "IsPrimaryIpv6": true,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-11"
+         }
+        ],
+        "Ipv6Native": false,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-111-794"
+         }
+        ],
+        "MacAddress": "MacAddress-11-677",
+        "NetworkInterfaceId": "eni-00000011",
+        "Operator": {
+         "HiddenByDefault": false,
+         "Managed": true,
+         "Principal": "Principal-11-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/11",
+        "OwnerId": "OwnerId-11",
+        "PrivateDnsName": "PrivateDnsName-11",
+        "PrivateIpAddress": "PrivateIpAddress-11-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-11",
+           "AssociationId": "AssociationId-11",
+           "CarrierIp": "CarrierIp-111-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-111-273",
+           "IpOwnerId": "IpOwnerId-11",
+           "PublicDnsName": "PublicDnsName-11",
+           "PublicIp": "PublicIp-111-876"
+          },
+          "Primary": false,
+          "PrivateDnsName": "PrivateDnsName-11",
+          "PrivateIpAddress": "PrivateIpAddress-111-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-11",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-11-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-11",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-11",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-11"
+        },
+        "RequesterId": "RequesterId-11",
+        "RequesterManaged": false,
+        "SourceDestCheck": false,
+        "Status": "available",
+        "SubnetId": "subnet-00000011",
+        "TagSet": [
+         {
+          "Key": "Key-111-937",
+          "Value": "Value-111-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:network-interface/eni-00000011",
+        "name": "eni-00000011"
+       },
+       "eni-00000012": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-121-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-12",
+         "AssociationId": "AssociationId-12",
+         "CarrierIp": "CarrierIp-12-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-12-273",
+         "IpOwnerId": "IpOwnerId-12",
+         "PublicDnsName": "PublicDnsName-12",
+         "PublicIp": "PublicIp-12-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-07-02 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-12",
+         "DeleteOnTermination": false,
+         "DeviceIndex": 67,
+         "EnaQueueCount": 62,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": false,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": false
+          }
+         },
+         "InstanceId": "i-00000012",
+         "InstanceOwnerId": "InstanceOwnerId-12",
+         "NetworkCardIndex": 48,
+         "Status": "detached"
+        },
+        "AvailabilityZone": "AvailabilityZone-12-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-12",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 62,
+         "UdpStreamTimeout": 50,
+         "UdpTimeout": 2
+        },
+        "DenyAllIgwTraffic": true,
+        "Description": "Description-12-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000012",
+          "GroupName": "GroupName-12"
+         }
+        ],
+        "InterfaceType": "aws_codestar_connections_managed",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-121-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-12-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-121-979",
+          "IsPrimaryIpv6": false,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-12"
+         }
+        ],
+        "Ipv6Native": false,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-121-794"
+         }
+        ],
+        "MacAddress": "MacAddress-12-677",
+        "NetworkInterfaceId": "eni-00000012",
+        "Operator": {
+         "HiddenByDefault": false,
+         "Managed": true,
+         "Principal": "Principal-12-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/12",
+        "OwnerId": "OwnerId-12",
+        "PrivateDnsName": "PrivateDnsName-12",
+        "PrivateIpAddress": "PrivateIpAddress-12-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-12",
+           "AssociationId": "AssociationId-12",
+           "CarrierIp": "CarrierIp-121-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-121-273",
+           "IpOwnerId": "IpOwnerId-12",
+           "PublicDnsName": "PublicDnsName-12",
+           "PublicIp": "PublicIp-121-876"
+          },
+          "Primary": true,
+          "PrivateDnsName": "PrivateDnsName-12",
+          "PrivateIpAddress": "PrivateIpAddress-121-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-12",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-12-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-12",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-12",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-12"
+        },
+        "RequesterId": "RequesterId-12",
+        "RequesterManaged": false,
+        "SourceDestCheck": false,
+        "Status": "in-use",
+        "SubnetId": "subnet-00000012",
+        "TagSet": [
+         {
+          "Key": "Key-121-937",
+          "Value": "Value-121-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:network-interface/eni-00000012",
+        "name": "eni-00000012"
+       },
+       "eni-00000021": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-211-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-21",
+         "AssociationId": "AssociationId-21",
+         "CarrierIp": "CarrierIp-21-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-21-273",
+         "IpOwnerId": "IpOwnerId-21",
+         "PublicDnsName": "PublicDnsName-21",
+         "PublicIp": "PublicIp-21-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-02-18 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-21",
+         "DeleteOnTermination": true,
+         "DeviceIndex": 12,
+         "EnaQueueCount": 75,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": true,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": true
+          }
+         },
+         "InstanceId": "i-00000021",
+         "InstanceOwnerId": "InstanceOwnerId-21",
+         "NetworkCardIndex": 53,
+         "Status": "detaching"
+        },
+        "AvailabilityZone": "AvailabilityZone-21-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-21",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 63,
+         "UdpStreamTimeout": 55,
+         "UdpTimeout": 83
+        },
+        "DenyAllIgwTraffic": false,
+        "Description": "Description-21-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000021",
+          "GroupName": "GroupName-21"
+         }
+        ],
+        "InterfaceType": "trunk",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-211-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-21-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-211-979",
+          "IsPrimaryIpv6": false,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-21"
+         }
+        ],
+        "Ipv6Native": true,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-211-794"
+         }
+        ],
+        "MacAddress": "MacAddress-21-677",
+        "NetworkInterfaceId": "eni-00000021",
+        "Operator": {
+         "HiddenByDefault": true,
+         "Managed": false,
+         "Principal": "Principal-21-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/21",
+        "OwnerId": "OwnerId-21",
+        "PrivateDnsName": "PrivateDnsName-21",
+        "PrivateIpAddress": "PrivateIpAddress-21-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-21",
+           "AssociationId": "AssociationId-21",
+           "CarrierIp": "CarrierIp-211-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-211-273",
+           "IpOwnerId": "IpOwnerId-21",
+           "PublicDnsName": "PublicDnsName-21",
+           "PublicIp": "PublicIp-211-876"
+          },
+          "Primary": true,
+          "PrivateDnsName": "PrivateDnsName-21",
+          "PrivateIpAddress": "PrivateIpAddress-211-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-21",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-21-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-21",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-21",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-21"
+        },
+        "RequesterId": "RequesterId-21",
+        "RequesterManaged": true,
+        "SourceDestCheck": true,
+        "Status": "detaching",
+        "SubnetId": "subnet-00000021",
+        "TagSet": [
+         {
+          "Key": "Key-211-937",
+          "Value": "Value-211-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:network-interface/eni-00000021",
+        "name": "eni-00000021"
+       },
+       "eni-00000022": {
+        "AssociatedSubnets": [
+         "AssociatedSubnets-221-371"
+        ],
+        "Association": {
+         "AllocationId": "AllocationId-22",
+         "AssociationId": "AssociationId-22",
+         "CarrierIp": "CarrierIp-22-127",
+         "CustomerOwnedIp": "CustomerOwnedIp-22-273",
+         "IpOwnerId": "IpOwnerId-22",
+         "PublicDnsName": "PublicDnsName-22",
+         "PublicIp": "PublicIp-22-876"
+        },
+        "Attachment": {
+         "AttachTime": "2020-01-15 03:04:05+00:00",
+         "AttachmentId": "AttachmentId-22",
+         "DeleteOnTermination": true,
+         "DeviceIndex": 54,
+         "EnaQueueCount": 39,
+         "EnaSrdSpecification": {
+          "EnaSrdEnabled": true,
+          "EnaSrdUdpSpecification": {
+           "EnaSrdUdpEnabled": true
+          }
+         },
+         "InstanceId": "i-00000022",
+         "InstanceOwnerId": "InstanceOwnerId-22",
+         "NetworkCardIndex": 3,
+         "Status": "attaching"
+        },
+        "AvailabilityZone": "AvailabilityZone-22-395",
+        "AvailabilityZoneId": "AvailabilityZoneId-22",
+        "ConnectionTrackingConfiguration": {
+         "TcpEstablishedTimeout": 71,
+         "UdpStreamTimeout": 7,
+         "UdpTimeout": 77
+        },
+        "DenyAllIgwTraffic": false,
+        "Description": "Description-22-602",
+        "Groups": [
+         {
+          "GroupId": "sg-00000022",
+          "GroupName": "GroupName-22"
+         }
+        ],
+        "InterfaceType": "trunk",
+        "Ipv4Prefixes": [
+         {
+          "Ipv4Prefix": "Ipv4Prefix-221-579"
+         }
+        ],
+        "Ipv6Address": "Ipv6Address-22-979",
+        "Ipv6Addresses": [
+         {
+          "Ipv6Address": "Ipv6Address-221-979",
+          "IsPrimaryIpv6": true,
+          "PublicIpv6DnsName": "PublicIpv6DnsName-22"
+         }
+        ],
+        "Ipv6Native": true,
+        "Ipv6Prefixes": [
+         {
+          "Ipv6Prefix": "Ipv6Prefix-221-794"
+         }
+        ],
+        "MacAddress": "MacAddress-22-677",
+        "NetworkInterfaceId": "eni-00000022",
+        "Operator": {
+         "HiddenByDefault": true,
+         "Managed": false,
+         "Principal": "Principal-22-117"
+        },
+        "OutpostArn": "arn:aws:iam::111111111111:outpost/22",
+        "OwnerId": "OwnerId-22",
+        "PrivateDnsName": "PrivateDnsName-22",
+        "PrivateIpAddress": "PrivateIpAddress-22-126",
+        "PrivateIpAddresses": [
+         {
+          "Association": {
+           "AllocationId": "AllocationId-22",
+           "AssociationId": "AssociationId-22",
+           "CarrierIp": "CarrierIp-221-127",
+           "CustomerOwnedIp": "CustomerOwnedIp-221-273",
+           "IpOwnerId": "IpOwnerId-22",
+           "PublicDnsName": "PublicDnsName-22",
+           "PublicIp": "PublicIp-221-876"
+          },
+          "Primary": false,
+          "PrivateDnsName": "PrivateDnsName-22",
+          "PrivateIpAddress": "PrivateIpAddress-221-126"
+         }
+        ],
+        "PublicDnsName": "PublicDnsName-22",
+        "PublicIpDnsNameOptions": {
+         "DnsHostnameType": "DnsHostnameType-22-193",
+         "PublicDualStackDnsName": "PublicDualStackDnsName-22",
+         "PublicIpv4DnsName": "PublicIpv4DnsName-22",
+         "PublicIpv6DnsName": "PublicIpv6DnsName-22"
+        },
+        "RequesterId": "RequesterId-22",
+        "RequesterManaged": true,
+        "SourceDestCheck": true,
+        "Status": "associated",
+        "SubnetId": "subnet-00000022",
+        "TagSet": [
+         {
+          "Key": "Key-221-937",
+          "Value": "Value-221-589"
+         }
+        ],
+        "VpcId": "vpc-00000012",
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:network-interface/eni-00000022",
+        "name": "eni-00000022"
+       }
+      },
+      "network_interfaces_count": 4,
+      "owner_id": "OwnerId-12",
+      "security_groups": {
+       "sg-00000011": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-11:security-group/sg-00000011",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-11-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000011",
+        "is_default_configuration": false,
+        "name": "GroupName-11",
+        "owner_id": "OwnerId-11",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-111-277": {
+            "ports": {
+             "51-44": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1111-602",
+                "PrefixListId": "PrefixListId-11"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1111-602",
+                "GroupId": "sg-00000011",
+                "GroupName": "GroupName-11",
+                "PeeringStatus": "PeeringStatus-1111-441",
+                "UserId": "UserId-11",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-11"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-111-277": {
+            "ports": {
+             "51-44": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1111-602",
+                "PrefixListId": "PrefixListId-11"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1111-602",
+                "GroupId": "sg-00000011",
+                "GroupName": "GroupName-11",
+                "PeeringStatus": "PeeringStatus-1111-441",
+                "UserId": "UserId-11",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-11"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000011",
+             "name": "eni-00000011"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000012": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-12:security-group/sg-00000012",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-12-602",
+        "egress_active_instance_association": true,
+        "egress_world_all_protocols_status": "restricted",
+        "id": "sg-00000012",
+        "is_default_configuration": false,
+        "name": "GroupName-12",
+        "owner_id": "OwnerId-12",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-121-277": {
+            "ports": {
+             "46-59": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1211-602",
+                "PrefixListId": "PrefixListId-12"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1211-602",
+                "GroupId": "sg-00000012",
+                "GroupName": "GroupName-12",
+                "PeeringStatus": "PeeringStatus-1211-441",
+                "UserId": "UserId-12",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-12"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-121-277": {
+            "ports": {
+             "46-59": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-1211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-1211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-1211-602",
+                "PrefixListId": "PrefixListId-12"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-1211-602",
+                "GroupId": "sg-00000012",
+                "GroupName": "GroupName-12",
+                "PeeringStatus": "PeeringStatus-1211-441",
+                "UserId": "UserId-12",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-12"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-121-937": "Value-121-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000012",
+             "name": "eni-00000012"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000021": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-21:security-group/sg-00000021",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-21-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000021",
+        "is_default_configuration": false,
+        "name": "GroupName-21",
+        "owner_id": "OwnerId-21",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-211-277": {
+            "ports": {
+             "86-35": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2111-602",
+                "PrefixListId": "PrefixListId-21"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2111-602",
+                "GroupId": "sg-00000021",
+                "GroupName": "GroupName-21",
+                "PeeringStatus": "PeeringStatus-2111-441",
+                "UserId": "UserId-21",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-21"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-211-277": {
+            "ports": {
+             "86-35": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2111-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2111-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2111-602",
+                "PrefixListId": "PrefixListId-21"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2111-602",
+                "GroupId": "sg-00000021",
+                "GroupName": "GroupName-21",
+                "PeeringStatus": "PeeringStatus-2111-441",
+                "UserId": "UserId-21",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-21"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-211-937": "Value-211-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000021",
+             "name": "eni-00000021"
+            }
+           ]
+          }
+         }
+        }
+       },
+       "sg-00000022": {
+        "arn": "arn:aws:ec2:eu-west-1:OwnerId-22:security-group/sg-00000022",
+        "cifs_ipv4_open_ports": [],
+        "cifs_ipv4_status": "closed",
+        "cifs_ipv6_open_ports": [],
+        "cifs_ipv6_status": "closed",
+        "description": "Description-22-602",
+        "egress_active_instance_association": false,
+        "egress_world_all_protocols_status": "not_applicable",
+        "id": "sg-00000022",
+        "is_default_configuration": false,
+        "name": "GroupName-22",
+        "owner_id": "OwnerId-22",
+        "remote_admin_ipv4_open_ports": [],
+        "remote_admin_ipv4_status": "closed",
+        "remote_admin_ipv6_open_ports": [],
+        "remote_admin_ipv6_status": "closed",
+        "rules": {
+         "egress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-221-277": {
+            "ports": {
+             "47-2": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2211-602",
+                "PrefixListId": "PrefixListId-22"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2211-602",
+                "GroupId": "sg-00000022",
+                "GroupName": "GroupName-22",
+                "PeeringStatus": "PeeringStatus-2211-441",
+                "UserId": "UserId-22",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-22"
+               }
+              ]
+             }
+            }
+           }
+          }
+         },
+         "ingress": {
+          "count": 3,
+          "protocols": {
+           "IPPROTOCOL-221-277": {
+            "ports": {
+             "47-2": {
+              "cidrs": [
+               {
+                "CIDR": "CidrIp-2211-728"
+               },
+               {
+                "CIDR": "CidrIpv6-2211-982"
+               }
+              ],
+              "prefix_lists": [
+               {
+                "Description": "Description-2211-602",
+                "PrefixListId": "PrefixListId-22"
+               }
+              ],
+              "security_groups": [
+               {
+                "Description": "Description-2211-602",
+                "GroupId": "sg-00000022",
+                "GroupName": "GroupName-22",
+                "PeeringStatus": "PeeringStatus-2211-441",
+                "UserId": "UserId-22",
+                "VpcId": "vpc-00000012",
+                "VpcPeeringConnectionId": "VpcPeeringConnectionId-22"
+               }
+              ]
+             }
+            }
+           }
+          }
+         }
+        },
+        "tags": {
+         "Key-221-937": "Value-221-589"
+        },
+        "usage_inventory_status": "complete",
+        "used_by": {
+         "ec2": {
+          "resource_type": {
+           "network_interfaces": [
+            {
+             "id": "eni-00000022",
+             "name": "eni-00000022"
+            }
+           ]
+          }
+         }
+        }
+       }
+      },
+      "security_groups_count": 4,
+      "state": "deleting"
+     }
+    },
+    "vpcs_count": 2
+   }
+  },
+  "regions_count": 1,
+  "security_groups_count": 8,
+  "snapshots_count": 4,
+  "volumes_count": 4
+ },
+ "second_page_not_read": [
+  "ec2:DescribeImages",
+  "ec2:DescribeVpcs"
+ ],
+ "second_page_throttled": {
+  "exit_code": 200,
+  "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeInstancesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeNetworkInterfacesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeSecurityGroupsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeSnapshotsThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "ec2",
+    "failed",
+    "DescribeVolumesThrottlingException",
+    "eu-west-1"
+   ]
+  ],
+  "resources": "5efa6e199282771b"
+ }
+}

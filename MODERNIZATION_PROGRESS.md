@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-05 has started: a record of today's AWS collection (2026-12-26)
+
+- [Plan](.scratch/pci-05/spec.md) approved (E-50): own code is moved and not written again. [Ticket 104](.scratch/pci-01r/issues/104-collection-reference.md) is done. **Before:** a resource that a collector loses could go unnoticed. **After:** 27 services have a record of resources, gaps, requests and refusals,
+  made from generated answers with every field of the SDK. No production code changed.
+- Found: four faults, two of which end a scan without a report ([X-40 to X-43](docs/pci/PCI-02/DISAGREEMENTS.md)). Open, for the owner.
+- Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.
+
 ## PCI-04 is done: the engine of Scout Suite is gone (2026-12-26)
 
 - Tickets [99](.scratch/pci-01r/issues/99-new-engine-is-the-default.md), [100](.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) and [101](.scratch/pci-01r/issues/101-remove-the-old-rule-loading.md). **Before:** the engine of Scout Suite evaluated the rules, and `--engine piarun` selected the new one. **After:** `piarun` evaluates the rules and the display
