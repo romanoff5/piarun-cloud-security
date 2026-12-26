@@ -11,35 +11,7 @@ from ScoutSuite.core.evidence.walk import _walk_resources, evaluate_rule_evidenc
 # accessanalyzer
 from ScoutSuite.core.evidence.accessanalyzer import classify_accessanalyzer_region, classify_access_analyzer
 # acm
-from ScoutSuite.core.evidence import acm
-
-def classify_acm_expiring_cert(cert):
-    """In-use certificate expiry evidence: missing NotAfter is UNKNOWN."""
-    if not isinstance(cert, dict):
-        return 'unknown'
-    usage = cert.get('InUseBy')
-    if not isinstance(usage, list):
-        return 'unknown'
-    if not usage:
-        return 'not_applicable'
-    return {'expiring_soon': 'insecure', 'expired': 'insecure',
-            'valid': 'secure'}.get(cert.get('expiry_status'), 'unknown')
-
-
-def classify_acm_imported_renewal(cert):
-    """Imported ACM certificates are not automatically renewed by ACM."""
-    if not isinstance(cert, dict):
-        return 'unknown'
-    return {'review_due': 'insecure', 'not_due': 'secure',
-            'not_applicable': 'not_applicable'}.get(
-                cert.get('renewal_review_status'), 'unknown')
-
-
-acm.POLICIES.update({
-    'acm-expiry-45d-v1': classify_acm_expiring_cert,
-    'acm-imported-renewal-90d-v1': classify_acm_imported_renewal,
-})
-
+from ScoutSuite.core.evidence.acm import classify_acm_expiring_cert, classify_acm_imported_renewal
 # athena
 from ScoutSuite.core.evidence import athena
 from ScoutSuite.core.evidence.states import _classify_p2
