@@ -1,6 +1,6 @@
 # 97 — Evidence: one module for each service
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-04. Size: L, one commit for each service. Blocked by: [96](96-evidence-walk.md). Session: any; own code of category P4.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -61,7 +61,7 @@ high confidence, unless a table of names stayed as well. So files of users stay 
 
 ## Result (2026-12-26)
 
-Done on local `main`, not pushed. The status changes to done after the full Offline CI.
+Done. The [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51927845016) for `addce3ad4` passed on Linux and Windows (6,662 tests each, with Google Cloud and the installed packages).
 
 | Acceptance | State |
 |---|---|
@@ -86,4 +86,4 @@ Between the service commits the ratchet reports that the list of exemptions is o
 - `accessanalyzer` needs `git revert -X ours f7002aba5`. Its commit also touched two lines of a comment in the part of Inspector, which are now in `inspector2.py`.
 - With `iam`, `rds`, `s3` or `ssm` reverted, `rule_evidence.py` has 224, 253, 218 or 206 lines, and with `elb` it holds the function with the exemption again. The ratchet reports that until the list of exemptions is corrected in the same change.
 
-**Not done:** full CI, Linux, Google Cloud, installed packages. Four helpers in `states.py` do nearly the same and were not joined.
+**Not done:** four helpers in `states.py` do nearly the same and were not joined.

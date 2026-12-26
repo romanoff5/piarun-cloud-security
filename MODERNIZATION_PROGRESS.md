@@ -10,7 +10,7 @@ Older documents may still name the former repository, its branch `master`, or co
   The old names go on working.
 - Affected: AWS only. No rule, outcome, ID, wording, confidence or permission changes, and rule files of users mean the same.
 - Checks on Windows: syntax trees before and after, recorded evidence and confidence of every rule, rule cases and reports with both engines, the gate of ticket 95 without Google Cloud, ratchet, boundaries, ledger, inherited lines (57,708), flake8.
-  The full Offline CI is still to come. Rollback: revert the commit of one service; the ticket names the limits.
+- [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51927845016) for `addce3ad4`: passed on Linux and Windows (6,662 tests each). Rollback: revert the commit of one service; the ticket names the limits.
 
 ## PCI-04: the new engine gathers the evidence (2026-12-26)
 
