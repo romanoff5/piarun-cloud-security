@@ -104,18 +104,7 @@ from ScoutSuite.core.evidence.ssm import (
     classify_ssm_unmanaged, classify_ssm_offline, classify_ssm_scan_unverified, classify_ssm_security_noncompliant,
     classify_ssm_missing_patches, classify_p2_ssm_public, classify_p4a_ssm_sharing_setting)
 # vpc
-from ScoutSuite.core.evidence import vpc
-from ScoutSuite.core.evidence.states import _p4a_state
-
-def classify_p4a_default_vpc(resource):
-    return _p4a_state(resource, 'default_vpc_gateway_status',
-                       ('unused_candidate',), ('in_use',), ('not_applicable',))
-
-
-vpc.POLICIES.update({
-    'p4a-default-vpc-igw-v1': classify_p4a_default_vpc,
-})
-
+from ScoutSuite.core.evidence.vpc import classify_p4a_default_vpc
 # wafv2
 from ScoutSuite.core.evidence import wafv2
 
