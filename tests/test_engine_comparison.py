@@ -11,6 +11,7 @@ import pytest
 
 from piarun.model import Outcome
 from piarun.rules import declared
+from piarun.rules.files import RuleFolder
 from tests.engine_comparison import rule_by_rule
 from tests.engine_comparison.differences import NOTHING, differences, kind_of
 from tests.engine_comparison.everything import Result, compare_provider
@@ -55,6 +56,12 @@ def test_rules_were_really_decided(provider):
 
 def test_every_rule_file_of_every_provider_is_compared():
     assert set(NUMBERS) == set(PROVIDERS) and sum(numbers[0] for numbers in NUMBERS.values()) == 769
+
+
+def test_the_order_of_the_files_is_the_same_on_every_system():
+    with patch.object(RuleFolder, 'names', lambda self: tuple(sorted(self._files))):  # As on Linux.
+        linux = all_rules('aws').names
+    assert linux == all_rules('aws').names and linux != sorted(linux)
 
 
 RULE = 's3-bucket-no-versioning'

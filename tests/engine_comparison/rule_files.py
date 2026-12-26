@@ -47,8 +47,11 @@ def _flat(ruleset):
 
 def _entries(files):
     """{rule file: entries with different arguments}. A file that no ruleset names has no arguments."""
-    found = {name.split('/')[1]: {} for name in files.names() if name.startswith('findings/')}
-    for name in (name for name in files.names() if name.startswith('rulesets/') and name != 'rulesets/filters.json'):
+    # The first rule with a long included file asks its questions, so the order decides the data. Linux sorts names with capital
+    # letters first, and Windows does not.
+    names = sorted(files.names(), key=str.lower)
+    found = {name.split('/')[1]: {} for name in names if name.startswith('findings/')}
+    for name in (name for name in names if name.startswith('rulesets/') and name != 'rulesets/filters.json'):
         for rule, entries in files.read(name)['rules'].items():
             for entry in entries if rule in found else ():
                 arguments = entry.get('args') or []
