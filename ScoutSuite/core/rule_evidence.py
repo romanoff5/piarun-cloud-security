@@ -94,48 +94,9 @@ from ScoutSuite.core.evidence.s3 import (
     classify_m10q_s3_backup, classify_m10q_s3_target_reference, classify_p3b_object_lock,
     classify_p3b_object_lock_default_retention, classify_p5d_cross_account)
 # secretsmanager
-from ScoutSuite.core.evidence import secretsmanager
-
-def _secret_field(secret, field, verdicts):
-    if not isinstance(secret, dict):
-        return 'unknown'
-    return verdicts.get(secret.get(field), 'unknown')
-
-
-def classify_secret_rotation(secret):
-    """Rotation of a live secret; undescribed secrets stay UNKNOWN."""
-    return _secret_field(secret, 'rotation_status', {
-        'enabled': 'secure', 'disabled': 'insecure', 'scheduled_for_deletion': 'not_applicable'})
-
-
-def classify_secret_unused(secret):
-    """No retrieval within the threshold, or never retrieved since creation beyond it."""
-    return _secret_field(secret, 'unused_status', {
-        'unused': 'insecure', 'in_use': 'secure', 'recently_created': 'secure',
-        'scheduled_for_deletion': 'not_applicable'})
-
-
-def classify_secret_policy_public(secret):
-    """Allow to '*' (or NotPrincipal) without a caller-binding condition; unreadable policy is UNKNOWN."""
-    return _secret_field(secret, 'policy_exposure', {
-        'public': 'insecure', 'cross_account': 'secure', 'conditional': 'secure',
-        'private': 'secure', 'none': 'secure'})
-
-
-def classify_secret_policy_cross_account(secret):
-    """Named principals outside the owning account; public policies have their own rule."""
-    return _secret_field(secret, 'policy_exposure', {
-        'cross_account': 'insecure', 'public': 'not_applicable', 'conditional': 'secure',
-        'private': 'secure', 'none': 'secure'})
-
-
-secretsmanager.POLICIES.update({
-    'secretsmanager-rotation-v1': classify_secret_rotation,
-    'secretsmanager-unused-v1': classify_secret_unused,
-    'secretsmanager-policy-public-v1': classify_secret_policy_public,
-    'secretsmanager-policy-cross-account-v1': classify_secret_policy_cross_account,
-})
-
+from ScoutSuite.core.evidence.secretsmanager import (
+    classify_secret_rotation, classify_secret_unused, classify_secret_policy_public,
+    classify_secret_policy_cross_account)
 # securityhub
 from ScoutSuite.core.evidence import securityhub
 
