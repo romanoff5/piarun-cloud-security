@@ -55,25 +55,7 @@ from ScoutSuite.core.evidence.elbv2 import (
     classify_alb_listener_tls, classify_alb_waf_protection, classify_p3b_backend_bypass, classify_p3b_hostname_cert,
     classify_p3d_alb_mismatch, classify_p3d_other_unhealthy)
 # glue
-from ScoutSuite.core.evidence import glue
-from ScoutSuite.core.evidence.states import _classify_p2
-
-def classify_p2_glue_catalog(resource):
-    return _classify_p2(resource, 'catalog_encryption_status',
-                        ('kms_not_configured',), ('kms_configured',), ('not_applicable',))
-
-
-def classify_p2_glue_password(resource):
-    return _classify_p2(resource, 'connection_password_status',
-                        ('unencrypted_response',), ('encrypted_response',),
-                        ('not_applicable',))
-
-
-glue.POLICIES.update({
-    'p2-glue-catalog-kms-v1': classify_p2_glue_catalog,
-    'p2-glue-password-response-v1': classify_p2_glue_password,
-})
-
+from ScoutSuite.core.evidence.glue import classify_p2_glue_catalog, classify_p2_glue_password
 # guardduty
 from ScoutSuite.core.evidence import guardduty
 
