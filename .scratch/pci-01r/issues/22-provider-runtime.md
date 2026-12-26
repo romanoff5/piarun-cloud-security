@@ -1,7 +1,8 @@
 # 22 — Provider runtime
 
-Status: needs-triage
-Phase: PCI-05. Size: L. Blocked by: phase PCI-03.
+Status: ready-for-agent
+Phase: PCI-05. Size: L. Blocked by: none.
+Requirement: [what the new AWS base has to do](../../pci-05/base-requirement.md). The code is written in a session that has not read the inherited base.
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 

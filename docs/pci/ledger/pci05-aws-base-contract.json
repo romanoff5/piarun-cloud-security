@@ -1,0 +1,32 @@
+{
+  "component": "Contract of the base of AWS modules",
+  "ticket": ".scratch/pci-01r/issues/22-provider-runtime.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_base.py",
+    "tests/contract/test_aws_base_tree.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "Service and paging models and retry settings of botocore 1.43.123",
+      "used_for": "Pages, errors and settings of a client"
+    }
+  ],
+  "decisions": [
+    "The tests take the implementation as a parameter, so that the old and the new one answer the same questions",
+    "Only what AWS modules use is part of the contract"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Uses of the base in the own AWS modules, and the plan of PCI-05"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The author has read the inherited base and does not write the new one. Names, results and gap codes are facts that own modules and reports depend on"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic. Closing the clients of a run is tested by test_m04_client_isolation.py"
+}
