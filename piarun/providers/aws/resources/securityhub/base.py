@@ -1,5 +1,5 @@
 """Region-scoped Security Hub inventory."""
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import Regions
 
 from .hubs import Hubs
 

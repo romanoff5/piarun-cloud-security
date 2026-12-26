@@ -1,11 +1,7 @@
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class StateMachines(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class StateMachines(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.stepfunctions.get_state_machines(self.region):
             key, machine = self._parse_state_machine(raw)

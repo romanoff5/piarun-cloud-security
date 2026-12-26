@@ -1,11 +1,9 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
     AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, ECRPublic, EKSPublic,
-    GlueAudit, GuardDutyPublic, IdentityCenter, Inspector2, NetworkFirewallPublic, OpenSearch, Organizations)
+    GlueAudit, GuardDutyPublic, IdentityCenter, Inspector2, NetworkFirewallPublic, OpenSearch, Organizations,
+    SecurityHubPublic, SSMPublic, StepFunctions, WAFv2Public)
 from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
-from ScoutSuite.providers.aws.resources.securityhub.base import SecurityHubPublic
-from ScoutSuite.providers.aws.resources.wafv2.base import WAFv2Public
-from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
 from ScoutSuite.providers.aws.resources.acm.base import Certificates
 from ScoutSuite.providers.aws.resources.awslambda.base import Lambdas
@@ -34,7 +32,6 @@ from ScoutSuite.providers.aws.resources.sns.base import SNS
 from ScoutSuite.providers.aws.resources.sqs.base import SQS
 from ScoutSuite.providers.aws.resources.vpc.base import VPC
 from ScoutSuite.providers.aws.resources.secretsmanager.base import SecretsManager
-from ScoutSuite.providers.aws.resources.stepfunctions.base import StepFunctions
 from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis
 from ScoutSuite.providers.aws.resources.msk.base import MSK

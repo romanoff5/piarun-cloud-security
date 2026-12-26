@@ -1,13 +1,9 @@
 """Normalized Web ACL metadata without request bodies or raw rule statements."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class WebACLs(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class WebACLs(RegionResources):
     @staticmethod
     def issue(reason):
         ctx = get_current_run_context()

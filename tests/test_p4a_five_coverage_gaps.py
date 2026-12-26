@@ -15,7 +15,7 @@ from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from piarun.providers.aws.resources.rds.p4a_controls import classify_rds_instance_controls
-from ScoutSuite.providers.aws.resources.vpc.p4a_default_vpc import classify_default_vpc_gateway
+from piarun.providers.aws.resources.vpc.p4a_default_vpc import classify_default_vpc_gateway
 
 
 RULES = Path(__file__).resolve().parents[1] / "ScoutSuite/providers/aws/rules/findings"

@@ -16,8 +16,8 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.securityhub.base import SecurityHubPublic
-from ScoutSuite.providers.aws.resources.securityhub.hubs import Hubs
+from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
+from piarun.providers.aws.resources.securityhub.hubs import Hubs
 
 
 ROOT = Path(__file__).resolve().parents[1]

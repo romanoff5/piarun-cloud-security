@@ -23,7 +23,7 @@ def check_rule(name, services):
     return hits, evidence
 
 from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
-from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic
+from piarun.providers.aws.resources.ssm.base import SSMPublic
 
 
 def _ssm_client():

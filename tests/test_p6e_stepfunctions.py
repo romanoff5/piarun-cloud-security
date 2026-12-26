@@ -4,7 +4,7 @@ import json
 import pytest
 
 from piarun.providers.aws.facade.stepfunctions import StepFunctionsFacade
-from ScoutSuite.providers.aws.resources.stepfunctions.state_machines import StateMachines
+from piarun.providers.aws.resources.stepfunctions.state_machines import StateMachines
 from tests.aws_collect import (
     ACCOUNT, REGION, check_partial, check_rule, check_unknown, collect, denied, gaps, only, regional)
 

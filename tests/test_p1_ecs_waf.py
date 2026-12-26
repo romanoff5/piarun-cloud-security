@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
-from ScoutSuite.providers.aws.resources.wafv2.web_acls import WebACLs
+from piarun.providers.aws.resources.wafv2.web_acls import WebACLs
 from tests.rule_runs import evidence_of, flagged
 
 ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'

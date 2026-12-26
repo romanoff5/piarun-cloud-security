@@ -706,13 +706,6 @@
     "cyclomatic": 17
    }
   },
-  "ScoutSuite/providers/aws/resources/ssm/base.py": {
-   "SSMPublic.fetch_all": {
-    "cognitive": 41,
-    "cyclomatic": 14,
-    "function_lines": 74
-   }
-  },
   "ScoutSuite/providers/aws/resources/vpc/network_acls.py": {
    "NetworkACLs._parse_network_acl_entries": {
     "cognitive": 25
@@ -721,16 +714,6 @@
   "ScoutSuite/providers/aws/resources/vpc/peering_connections.py": {
    "PeeringConnections._peering_routes": {
     "cognitive": 25
-   }
-  },
-  "ScoutSuite/providers/aws/resources/wafv2/web_acls.py": {
-   "WebACLs": {
-    "class_lines": 158
-   },
-   "WebACLs._normalize": {
-    "cognitive": 71,
-    "cyclomatic": 18,
-    "function_lines": 105
    }
   },
   "ScoutSuite/providers/aws/services.py": {
@@ -1856,6 +1839,23 @@
    "classify_bucket_exposure": {
     "cognitive": 19,
     "cyclomatic": 14
+   }
+  },
+  "piarun/providers/aws/resources/ssm/base.py": {
+   "SSMPublic.fetch_all": {
+    "cognitive": 41,
+    "cyclomatic": 14,
+    "function_lines": 74
+   }
+  },
+  "piarun/providers/aws/resources/wafv2/web_acls.py": {
+   "WebACLs": {
+    "class_lines": 154
+   },
+   "WebACLs._normalize": {
+    "cognitive": 71,
+    "cyclomatic": 18,
+    "function_lines": 105
    }
   },
   "piarun/providers/run_context.py": {

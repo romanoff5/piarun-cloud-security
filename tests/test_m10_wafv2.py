@@ -17,8 +17,8 @@ from piarun.providers.aws.facade.wafv2 import (
     WAFv2PublicFacade, MAX_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.wafv2.base import WAFv2Public
-from ScoutSuite.providers.aws.resources.wafv2.web_acls import WebACLs
+from piarun.providers.aws.resources.wafv2.base import WAFv2Public
+from piarun.providers.aws.resources.wafv2.web_acls import WebACLs
 
 
 ROOT = Path(__file__).resolve().parents[1]

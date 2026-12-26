@@ -18,7 +18,7 @@ from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.organizations.base import Organizations
 from piarun.providers.aws.resources.guardduty.detectors import Detectors
 from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
-from ScoutSuite.providers.aws.resources.securityhub.hubs import Hubs
+from piarun.providers.aws.resources.securityhub.hubs import Hubs
 
 
 ROOT = Path(__file__).resolve().parents[1]

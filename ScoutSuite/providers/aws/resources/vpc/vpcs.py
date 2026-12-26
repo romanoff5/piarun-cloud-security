@@ -3,7 +3,7 @@ from ScoutSuite.providers.aws.resources.vpcs import Vpcs
 
 from .network_acls import NetworkACLs
 from .subnets import Subnets
-from .p4a_default_vpc import classify_default_vpc_gateway
+from ScoutSuite.bridge.aws_collectors import classify_default_vpc_gateway
 
 
 class RegionalVpcs(Vpcs):
