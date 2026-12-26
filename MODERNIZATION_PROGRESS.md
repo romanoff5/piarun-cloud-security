@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## The CI runs the tests in four processes (2026-12-26)
 
-- **Before:** one pytest process used one of four processors; full runs took 7 to 10.7 minutes. **After:** four processes, and the longest gates start first: 5.6 and 6.1 minutes, with 63 more tests. No test, gate or guard was removed, and there is no new dependency.
+- **Before:** one pytest process used one of four processors; full runs took 7 to 10.7 minutes. **After:** four processes, and the longest gates start first: 4.8 to 7.9 minutes in the first five green runs, with 63 to 161 more tests. Windows decides the time, and its runners vary. No test, gate or guard was removed, and there is no new dependency.
   The gate proves that every collected test ran exactly once ([how](tests/README.md)). All providers are affected alike; no permissions change.
 - Repaired in the gate of ticket 95: it failed on Linux, because rule files with capital letters in their names have another order there. The list of differences is unchanged.
 - The time budgets of the reports share the runner with the tests. They held; the smallest margin was 2.7 times (the new engine with 6,000 resources: 6.6 of 18 seconds).
@@ -20,7 +20,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - Of [17 reasons for differences](docs/pci/PCI-04/ENGINE-DIFFERENCES.md) the owner approved 11, and 6 are repaired in rule files and rulesets (E-44 to E-46). No difference is open.
 - **The repairs also change scans without the option:** Kubernetes network policies that limit ports or pods are no longer reported as unrestricted, and the optional Azure ruleset `cis-1.2.0` evaluates eight more entries, and the optional Google Cloud ruleset `cis-1.1.0` two more checks (weak DNSSEC keys). The IDs, items and exceptions of the other repaired rules are the same.
 - Repaired in the new engine and the bridge: a principal of a wrong type looked secure, and a strange name of a Region ended the scan. No provider needs more permissions.
-- Checks: targeted tests, ratchet, boundaries, ledger, inherited lines (57,708), flake8; 600 repeated scans on GitHub. The Offline CI for `bf0991005` passed on Windows and failed on Linux, in this gate only, because the generated data depended on the order of file names; repaired. **Not run:** Offline CI for the repair. Rollback: revert the commits.
+- Checks: targeted tests, ratchet, boundaries, ledger, inherited lines (57,708), flake8; 600 repeated scans on GitHub. The Offline CI for `bf0991005` passed on Windows and failed on Linux, in this gate only, because the generated data depended on the order of file names; repaired. The [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51919006359) for `2928beb17`, with all repairs, passed on Linux and Windows (6,564 tests). Rollback: revert the commits.
 
 ## PCI-04: the new engine can be selected (2026-12-26)
 
