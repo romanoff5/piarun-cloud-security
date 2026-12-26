@@ -4,7 +4,8 @@
 [integration contract v1](../.scratch/cloud-report-integration/contract-v1.md) with its [schema](../.scratch/cloud-report-integration/schema-v1.json).
 The receiver makes **drafts** in the assessment that you name. It approves and publishes nothing.
 
-**State: not ready for production.** Both products were tested apart from each other. A joint test with a disposable database and certificates is still to be done.
+**State: the joint test of both products passed on 2026-12-26**, with synthetic results on one computer. A real installation needs a Security Report from that day or later, its own certificates,
+and the permission for each account and assessment there. A Google Cloud file was not sent in that test. [Results](../.scratch/cloud-report-integration/sender-handover.md#joint-test-2026-12-26).
 
 **The file has account IDs, resource names and configuration. Treat it as confidentially as the report.** Nothing is ever sent by a scan or an export.
 
@@ -60,7 +61,7 @@ There is no option to turn off a check of TLS, and no redirect, proxy, cookie or
 | 0 | Imported, or imported before | |
 | 2 | Nothing was sent, or the file is wrong | Read the message |
 | 3 | The server refused the file and imported nothing | Read the code. After `rate_limited` or `unavailable`, send the same file later |
-| 4 | **Nobody knows** whether it was imported, for example after a timeout | Send **the same file** to **the same assessment** again |
+| 4 | **Nobody knows** whether it was imported, for example after a timeout | Send **the same file** to **the same assessment** again. If it happens at once and every time, check whether the client certificate is expired or revoked |
 
 A second transfer of the same file is safe: its batch ID is the idempotency key, and the receiver answers with its first receipt. Do not export again for that, because a new
 file is a new batch. The receiver then keeps existing findings and counts them, but it has no memory of the first attempt under this ID.
@@ -86,12 +87,15 @@ icacls client.key /inheritance:r /grant:r "${env:USERNAME}:R"
 | `scan_id` | SHA-256 of the results file. The `.js` and the `.db` file of one scan therefore differ |
 | `completed_at` | Time of the report in UTC, `null` if it has none. A time without a zone fails the export |
 | `external_id` | SHA-256 of provider, account and rule: the same in every scan of the account |
-| `title`, `description`, `remediation` | Description, rationale and remediation of the rule, unchanged. **Some rules have HTML tags in them**; the receiver must show them as text |
+| `title`, `description`, `remediation` | Description, rationale and remediation of the rule, unchanged. **Some rules have HTML tags in them.** Security Report makes plain lists and lines of them in the draft, and keeps the text that was sent in its import record |
 | `impact` | Always `null`. The rules do not state it |
 | `classification` | Benchmark controls that the rule names, one in each line. "candidate" means that the rule gives evidence for the control. It proves no compliance |
 | `references` | Addresses with `https://`. Others are left out, and their number is shown |
 | `resource_id` | ARN, ID or name from the provider. The path in the report, if the resource is a part of another one, if two resources have the same name, or for a setting of the account or Region |
 | `observed` | Name, path in the report, flagged settings with single values, and the recorded evidence. Lists and objects stay in the report |
+
+**A draft is not ready for a report.** Before the export of a report, somebody has to add the impact, the CVSS score (not for Informational), and a classification if the rule has none, and to select
+"Include in report" and "Client-visible". A finding without both is not in the report. Security Report does not show `observed` on the page of the finding, so keep this file for that work.
 
 **Risk is provisional.** The receiver makes High of `danger`, Medium of `warning` and Informational of `review`. The scanner knows the configuration and not what it means for the
 business, so a person has to judge every draft.

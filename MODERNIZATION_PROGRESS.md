@@ -9,7 +9,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - PCRI-01, [specification](.scratch/cloud-report-integration/spec.md), apart from the PCI phases. **Before:** findings went to other systems as CSV, JSON Lines, SARIF or OCSF. **After:** `scout-report export-security-report` writes a
   file of [contract v1](.scratch/cloud-report-integration/contract-v1.md) offline, and `send-security-report` sends it over TLS with a client certificate, after a confirmation. [Use](docs/security-report-integration.md), [handover](.scratch/cloud-report-integration/sender-handover.md).
 - Not changed: scans, rules, results schema 1, other exports, permissions, dependencies, the contract. All providers can be exported. A scan or an export never sends anything.
-- **Not ready for production:** the receiver was not there. A joint test with a disposable database and certificates is open.
+- **Joint test with the receiver passed on 2026-12-26**, on one computer, with synthetic results and a disposable database and certificates: [results](.scratch/cloud-report-integration/sender-handover.md#joint-test-2026-12-26).
+  The first run found faults in the receiver only; they are repaired there. The sender and the contract did not change. **Not in use yet:** no real installation was set up, and a Google Cloud file was not sent.
 - The separate review found and repaired six faults: a pattern whose time grew with the square of a hostile text, a value that was lost if a resource has dots in its name, no message after an interrupted transfer, messages without the
   rule, results that count more unknown items than they name, and an output file in OneDrive that was taken for a link.
 - Checks on Windows (Python 3.14.4, OpenSSL 3.0.19): 706 related tests, all 25 synthetic accounts of three providers, nine groups of real TLS, wheel and source distribution, ratchet, boundaries, ledger, inherited lines (no new ones), flake8.

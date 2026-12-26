@@ -1,6 +1,6 @@
 # PCRI-01 — handover of the sender
 
-Date: 2026-12-26. State: implemented and tested apart from the receiver. **Not accepted for production**; the joint test below is still to be done.
+Date: 2026-12-26. State: implemented, and the [joint test](#joint-test-2026-12-26) with the receiver passed. No real installation is set up yet.
 [Specification](spec.md), [contract v1](contract-v1.md), [charter of the PCI programme](../pci-programme/spec.md), [use of the commands](../../docs/security-report-integration.md).
 
 ## Files that both sides share
@@ -35,12 +35,26 @@ These follow from contract v1. They are no changes to it.
 - Everything else, such as a redirect, another status or HTML, leaves the outcome open (exit code 4). The operator may send the same file again.
 - With TLS 1.3 a refused client certificate can look like a broken connection. Then the outcome is open as well, although the server has imported nothing.
 
-## Joint test, to be arranged
+## Joint test, 2026-12-26
 
-With a disposable database, a disposable certificate authority and no real data:
+The sender at `79e5f37b4` with Security Report at `198015d6`, on one computer: its own proxy with client certificates, PostgreSQL, a new certificate authority and synthetic results only.
 
-1. Upload `sender-output-v1.json` by hand: 5 drafts, of which 3 High, 1 Medium and 1 Informational; the scan is incomplete.
-2. Send it with `scout-report send-security-report` to another assessment: 201, 5 created. Send it again: 200 and the same receipt.
-3. Export the same results again and send: a new batch, 0 created, 5 existing, and no draft has changed.
-4. Change one byte and keep the batch ID: 409. Another account or assessment, and a revoked, an expired and a disabled certificate: refused, and nothing is stored.
-5. Stop the receiver after the commit and before the answer: exit code 4. Send again: 200.
+| Step | Result |
+|---|---|
+| Upload `sender-output-v1.json` as staff | 5 drafts: 3 High, 1 Medium, 1 Informational. The scan is incomplete. Done with the requests of the upload window, not by hand in the browser |
+| Send it, and send it again | 201 with 5 created, then 200 with the first receipt |
+| The same findings under a new batch ID | 0 created, 5 existing. No draft changed |
+| One byte changed under the same batch ID | 409, exit code 3 |
+| Another account, another assessment, a certificate withdrawn in Security Report, a disabled principal | 403, exit code 3 |
+| A certificate that is expired or revoked by the authority | **Exit code 4**, although nothing was imported: the proxy answers 400 before the application |
+| The answer is lost after the commit | Exit code 4. The same file again: 200 and no second draft |
+| 24 of the 25 synthetic accounts | All accepted, 166 drafts. Text, references, risk and resources are the ones that were sent |
+| Hostile text in title, description and remediation | Shown as text in the list, the finding, the editor and the workbench. No script ran |
+| 60 drafts completed, approved and exported | All are in the DOCX and the PDF, without HTML tags |
+
+The last three rows ran on earlier commits of the repair. Since then the draft shows lists and lines in place of HTML tags; the import record keeps the text that was sent.
+
+The first run accepted only 4 of the 24 accounts. The receiver refused HTML tags, the ARN of a secret, `[redacted]` after the name of a secret, and scans with more unknown rules than unknown items.
+The contract allows all of them, so the receiver was repaired and neither the contract nor the sender changed.
+
+**Not tested:** the Google Cloud account, a click through the upload window, another computer or network, and real data.
