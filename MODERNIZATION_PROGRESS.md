@@ -13,7 +13,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - The separate review found and repaired six faults: a pattern whose time grew with the square of a hostile text, a value that was lost if a resource has dots in its name, no message after an interrupted transfer, messages without the
   rule, results that count more unknown items than they name, and an output file in OneDrive that was taken for a link.
 - Checks on Windows (Python 3.14.4, OpenSSL 3.0.19): 706 related tests, all 25 synthetic accounts of three providers, nine groups of real TLS, wheel and source distribution, ratchet, boundaries, ledger, inherited lines (no new ones), flake8.
-  On Linux (WSL, Python 3.14.10, OpenSSL 3.5.10): the new tests and the TLS groups. The Google Cloud account needs `pkg_resources`, which the local environment lacks, so it ran with setuptools 80.9.0. **The full Offline CI has not run.**
+  On Linux (WSL, Python 3.14.10, OpenSSL 3.5.10): the new tests and the TLS groups. The Google Cloud account needs `pkg_resources`, which the local environment lacks, so it ran with setuptools 80.9.0. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51953290867) at `2b1f0843e`:
+  every gate passed on Linux and Windows, with 6,195 tests each, the TLS groups on Linux, and the Google Cloud account without a workaround.
 - Commit: `8c29c6741`. Rollback: revert it; no saved data depends on it.
 
 ## PCI-05 has started: a record of today's AWS collection (2026-12-26)
