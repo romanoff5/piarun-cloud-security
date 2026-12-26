@@ -5,7 +5,8 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/network_collection.py",
-    "tests/contract/test_aws_direct_connect.py"
+    "tests/contract/test_aws_direct_connect.py",
+    "tests/contract/test_aws_route53.py"
   ],
   "sources": [
     {

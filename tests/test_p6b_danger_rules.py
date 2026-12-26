@@ -40,7 +40,7 @@ from ScoutSuite.providers.aws.resources.redshift.cluster_parameter_groups import
 from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import ClusterParameters
 from ScoutSuite.providers.aws.resources.redshift.cluster_security_groups import ClusterSecurityGroups
 from ScoutSuite.providers.aws.resources.redshift.clusters import Clusters
-from ScoutSuite.providers.aws.resources.route53.domains import Domains
+from piarun.providers.aws.resources.route53.domains import Domains
 from ScoutSuite.providers.aws.resources.ses.identity_policies import IdentityPolicies
 from ScoutSuite.providers.aws.resources.sns.topics import Topics
 from ScoutSuite.providers.aws.resources.sqs.queues import Queues

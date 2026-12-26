@@ -27,6 +27,7 @@ from piarun.providers.aws.facade.networkfirewall import NetworkFirewallFacade
 from piarun.providers.aws.facade.opensearch import OpenSearchFacade
 from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from piarun.providers.aws.facade.route53 import Route53Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
@@ -81,6 +82,7 @@ from piarun.providers.aws.resources.rds.clusters import RDSClusters
 from piarun.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
 from piarun.providers.aws.resources.rds.p4a_controls import classify_rds_instance_controls
 from piarun.providers.aws.resources.rds.proxies import RDSProxies
+from piarun.providers.aws.resources.route53.base import Route53
 from piarun.providers.aws.resources.s3.exposure import annotate_bucket_exposure, combine_public_access_blocks
 from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
 from piarun.providers.aws.resources.ssm.base import SSMPublic
@@ -96,10 +98,10 @@ __all__ = [
     'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade',
     'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade',
     'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade',
-    'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents',
-    'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade',
-    'StepFunctions', 'StepFunctionsFacade', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog',
-    'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
+    'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents', 'Route53',
+    'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecurityHubPublic',
+    'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6',
+    'active_catalog', 'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
     'annotate_instance_s3_grants', 'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths',
     'annotate_ssh_key_reuse', 'assess_account_imds_defaults', 'assess_security_metric_alerting',
     'build_aws_coverage_matrix', 'build_relationship_graph', 'cdn_catalog', 'check_domains',

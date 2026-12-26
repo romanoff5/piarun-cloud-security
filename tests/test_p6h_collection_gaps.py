@@ -8,10 +8,10 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
-from ScoutSuite.bridge.aws_collectors import IAMFacade, KMSFacade
+from ScoutSuite.bridge.aws_collectors import IAMFacade, KMSFacade, Route53Facade
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
-    acm, cloudformation, ec2, efs, elasticache, elb, elbv2, redshift, route53, s3, ses, sns)
+    acm, cloudformation, ec2, efs, elasticache, elb, elbv2, redshift, s3, ses, sns)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -37,8 +37,8 @@ LISTINGS = [
     (IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),
     (redshift.RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']),
     (redshift.RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
-    (redshift.RedshiftFacade, 'get_cluster_security_groups', [REGION]), (route53.Route53Facade, 'get_domains', [REGION]),
-    (route53.Route53Facade, 'get_hosted_zones', []), (route53.Route53Facade, 'get_resource_records', ['Z1']),
+    (redshift.RedshiftFacade, 'get_cluster_security_groups', [REGION]), (Route53Facade, 'get_domains', [REGION]),
+    (Route53Facade, 'get_hosted_zones', []), (Route53Facade, 'get_resource_records', ['Z1']),
     (s3.S3Facade, 'get_buckets', []), (ses.SESFacade, 'get_identities', [REGION]), (sns.SNSFacade, 'get_topics', [REGION])]
 
 

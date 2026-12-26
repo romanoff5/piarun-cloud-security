@@ -5,10 +5,15 @@
   "kind": "component",
   "files": [
     "piarun/providers/aws/facade/directconnect.py",
+    "piarun/providers/aws/facade/route53.py",
     "piarun/providers/aws/resources/directconnect/__init__.py",
     "piarun/providers/aws/resources/directconnect/base.py",
     "piarun/providers/aws/resources/directconnect/connections.py",
-    "piarun/providers/aws/resources/listed.py"
+    "piarun/providers/aws/resources/listed.py",
+    "piarun/providers/aws/resources/route53/__init__.py",
+    "piarun/providers/aws/resources/route53/base.py",
+    "piarun/providers/aws/resources/route53/domains.py",
+    "piarun/providers/aws/resources/route53/hosted_zones.py"
   ],
   "sources": [
     {
