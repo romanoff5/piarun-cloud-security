@@ -52,7 +52,7 @@ they do not prove that a rule is wrong or that it has no indirect coverage.
 | --- | --- | --- | --- |
 | setuptools 80.9.0 | all sets and build | CVE-2026-59890, GHSA-xmj3-9gf7-h52w | Move to >= 84.1.0; also update `pyproject.toml` and `docker/Dockerfile-base` |
 | oauthlib 4.0.0 | combined | CVE-2026-49272 | Move to 4.0.1 |
-| azure-identity 1.5.0 | combined | CVE-2024-35255 | Needs >= 1.16.1; blocked by the Azure deferral, see decision 1 |
+| azure-identity 1.5.0 | combined | CVE-2024-35255 | **Fixed 2026-12-26** with 1.27.1 |
 | sqlitedict 2.1.0 | all sets | CVE-2024-35515, no fix | Reads already use the data-only decoder; also store JSON instead of pickle, keeping old reports readable |
 
 Also replace `eval()` in `tools/process_raw_response.py:66,72` with `ast.literal_eval`. It runs pasted API output as code.
@@ -140,7 +140,7 @@ The SARIF output was not validated against the official JSON schema.
 
 ## Decisions for the owner
 
-1. **Azure/GCP.** Keep deferred (then drop or clearly mark the affected Azure dependency), or fund M07. Suggested: make AWS
+1. **Azure/GCP.** Decided on 2026-12-26 (E-56): no longer deferred. The question was: Keep deferred (then drop or clearly mark the affected Azure dependency), or fund M07. Suggested: make AWS
    the default install and Azure/GCP opt-in extras. This removes the vulnerable package from AWS users without a migration.
 2. **Upstream `develop`.** `8f93db3c6` adds GCP rules and a dependency; skip it while GCP is deferred. `a5a1f5ee6` is a small
    report link fix to review.

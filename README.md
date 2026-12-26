@@ -11,7 +11,7 @@ not change the account.
 | Provider | State in this project |
 |---|---|
 | Amazon Web Services | Actively developed |
-| Microsoft Azure, Google Cloud Platform | Kept working; SDK and rule updates are deferred |
+| Microsoft Azure, Google Cloud Platform | Kept working; security updates of SDKs are made, larger updates of SDKs and rules are planned |
 | Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha |
 
 Python 3.14 is tested on Windows and Linux. Python 3.11 to 3.13 are accepted, but not tested any more.

@@ -84,6 +84,7 @@ Further instructions of the same day:
 | E-53 | Owner, 2026-12-26: half of an AWS key stops the scan with an error, and does not select the default credentials (X-44) | [Ticket 23](../../../.scratch/pci-01r/issues/23-aws-authentication.md) |
 | E-54 | Owner, 2026-12-26: X-45 is repaired for IAM in ticket 25. Users, roles and policies stay in the report if AWS refuses their tags or content | [Ticket 25](../../../.scratch/pci-01r/issues/25-aws-collectors-iam-kms.md) |
 | E-55 | Owner, 2026-12-26: the count of inherited lines ignores plain import lines and the signature of `fetch_all`. Applied to `piarun` only, where 0 is allowed, so that no number of the old packages gets smaller by it | [Ticket 24](../../../.scratch/pci-01r/issues/24-move-local-aws-modules.md) |
+| E-56 | Owner, 2026-12-26: Azure and Google Cloud are no longer frozen. SDKs, collectors and security rules may be updated, and those of other providers where needed. `azure-identity` is updated now | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md), tickets 50 to 57 |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
@@ -92,7 +93,7 @@ Still open, not needed for these phases: **A-10**, which questions a lawyer shou
 | ID | Question | Needed for | How to answer |
 |---|---|---|---|
 | Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; note in a release |
-| Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md); the owner decides before that date |
+| Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | **Answered 2026-12-26 (E-56):** fixed by an update, [ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md) |
 | Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | [Measured](../PCI-02/BUDGETS.md) up to 6,000 resources; the owner names a typical account size |
 | Q-04 | Are the 36 inherited AWS rules that are not enabled by default still wanted? | PCI-06 | Owner, with the list in the ticket |
 | Q-05 | How much evidence of independent work is enough for a single maintainer with AI tools? | PCI-12 | Practice in PCI-02 and PCI-03; legal review where doubt remains |

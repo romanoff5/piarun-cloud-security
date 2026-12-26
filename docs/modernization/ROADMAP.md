@@ -24,13 +24,13 @@ Priorities: **P0** makes subsequent work safe and measurable; **P1** prevents in
 | M04 | P1 / L | Assessment completeness states, bounded collection, per-run caches, retries and cancellation | M01; runtime lifecycle from M03 | Full/empty/denied/partial/error states, finite work, isolated client contexts |
 | M05 | P1 / M | AWS API/pagination/response corrections for existing services | M01, tested AWS SDK constraints from M02; M04 error contract | Strict AWS request/response fixtures, pagination/error boundaries |
 | M06 | P1 / M | Legacy/deprecated AWS surface adapters and dated metadata | M05 | Legacy snapshots, explicit unsupported states, report compatibility |
-| M07 | Deferred / L | Azure/GCP modernization is out of scope; preserve existing SDKs, collectors and rules | Not a dependency of the assigned AWS batch | Lightweight existing-interface/assets preservation only |
+| M07 | Allowed since 2026-12-26 (E-56) / L | Azure/GCP modernization, now in tickets 50 to 57 of the PCI programme | Not a dependency of the assigned AWS batch | Lightweight existing-interface/assets preservation only |
 | M08 | P1 / L | Current rule semantics and versioned policy profiles | M04, relevant M05/M06 data contracts | Secure/insecure/unknown/NA cases, stable findings, licensed reference catalogs |
 | M09 | P1 / L | Versioned reports, safe deterministic serialization, reproducible local viewer assets | M01 report fixtures, M02 build inputs; M04 completeness contract | Deterministic round trips, exceptions, escaping, offline viewer, preserved templates |
 | M10 | P2 / L | Public current-service AWS coverage in small vertical slices | M04, M05, relevant M08/M09 interfaces | API/region/partition/permission manifests, bounded synthetic service tests |
 | M11 | P1 / M | Fork release gates, compatibility/scale evidence and staged rollout | M03-M06, M08-M09; only completed M10 services included | Installed artifacts, hashes/SBOM, supported AWS matrix, stable-install rollback |
 
-M07 is deferred and is not an approval/dependency gate for AWS-only slices. M09 preparation can proceed alongside bounded AWS work once its prerequisites pass. Do not change the same shared dependency or schema independently in competing migrations. A release may ship a completed subset of M10; it must not advertise planned services as supported.
+M07 is not an approval/dependency gate for AWS-only slices. M09 preparation can proceed alongside bounded AWS work once its prerequisites pass. Do not change the same shared dependency or schema independently in competing migrations. A release may ship a completed subset of M10; it must not advertise planned services as supported.
 
 ## Phase 0 — baseline and development boundaries (this deliverable)
 
@@ -119,7 +119,9 @@ Acceptance criteria:
 
 Regression/rollback: each service correction is a separate change with old/new normalized snapshots and a permissions diff. Keep stable rule/resource IDs. Avoid simultaneously changing collection and severity so differences are attributable.
 
-## Phase 5 — Azure/GCP migration (M07, deferred)
+## Phase 5 — Azure/GCP migration (M07)
+
+**Update 2026-12-26 (E-56):** the owner ended the freeze. The next paragraph describes the state before.
 
 This phase is not assigned and must not run in the AWS batch. Its original future design below is retained for context, not authorization. Freeze Azure/GCP SDKs, collectors and security rules; run preservation checks only where shared changes affect their existing contracts. Legacy foreign-provider limitations do not block an independently passing AWS-only slice.
 

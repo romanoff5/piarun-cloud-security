@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Azure and Google Cloud are no longer frozen (2026-12-26)
+
+- Decision E-56: SDKs, collectors and rules of these providers may be updated. The larger work is in tickets 50 to 57.
+- [Ticket 62](.scratch/pci-01r/issues/62-azure-identity-advisory.md): `azure-identity` 1.27.1 instead of 1.5.0 closes CVE-2024-35255. All ways to sign in work as before with made-up answers; no real Azure account was used. Rollback: revert.
+
 ## Findings for Piarun Security Report, sender side (2026-12-26)
 
 - PCRI-01, [specification](.scratch/cloud-report-integration/spec.md), apart from the PCI phases. **Before:** findings went to other systems as CSV, JSON Lines, SARIF or OCSF. **After:** `scout-report export-security-report` writes a

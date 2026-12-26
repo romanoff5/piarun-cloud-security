@@ -2,7 +2,7 @@
 
 Status: needs-triage
 Phase: PCI-09A. Size: L. Blocked by: [49](49-aws-gate.md).
-Approval: The owner ends the deferral for this provider.
+Approval: The owner ended the deferral on 2026-12-26 (E-56).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
