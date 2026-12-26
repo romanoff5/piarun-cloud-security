@@ -10,8 +10,8 @@ Older documents may still name the former repository, its branch `master`, or co
   and files are the same. All providers have the option; no provider needs more permissions.
 - Both engines leave the same results for 19 synthetic scans and two profiles. Errors and missing inventories that the inherited engine loses (X-30, X-33) make the findings incomplete with the new one.
 - For the owner: X-35 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), `versions` in the ruleset `detailed.json`.
-- Checks on Windows, before the push: tests of the option, of all kinds of gaps and of today's output, tests of the inherited engine, all PCI gates. Inherited lines 57,751 (before 57,791).
-  **Not done yet:** the full Offline CI with the installed packages on Linux and Windows. Rollback: revert the commit, or leave out the option.
+- Checks: [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51878750192) for `e89129cb5` (6,403 tests on Linux and Windows, with the installed wheel and source distribution). Inherited lines 57,751 (before 57,791).
+  Not tested: real accounts, and providers other than AWS, Azure and Google Cloud with data. Rollback: revert the commit, or leave out the option.
 
 ## Google Cloud without projects is a gap (2026-12-26)
 

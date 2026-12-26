@@ -1,6 +1,6 @@
 # 94 — Bridge, option and package
 
-Status: needs-triage
+Status: done
 Phase: PCI-04. Size: M. Blocked by: [93](93-engine.md). Session: any; the bridge belongs to the old side.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -54,6 +54,8 @@ Remove the option; the bridge has no other user.
 | All 25 kinds of gaps arrive, also G-21 to G-24, which the inherited engine loses. A gap with a name or status that nobody knows makes the services incomplete | [`test_bridge_gaps.py`](../../../tests/test_bridge_gaps.py) |
 | An error in the new engine, or a ruleset that cannot be read, ends with exit code 106 and no report | `test_engine_option.py` |
 | The installed package evaluates the default rulesets of AWS, Azure and Google Cloud with the new engine | `tools/verify_distribution.py`, in the CI for wheel and source distribution on Linux and Windows |
+
+[Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51878750192) for `e89129cb5`: 6,403 tests on Linux and on Windows, wheel and source distribution installed on both.
 
 Time for 1,500 resources: 2.1 s with the bridge, 4.6 s with the inherited engine (one computer, two runs each).
 
