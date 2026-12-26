@@ -30,7 +30,7 @@ version = {attr = "ScoutSuite.__version__"}
 dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.packages.find]
-include = ["ScoutSuite*"]
+include = ["ScoutSuite*", "piarun*"]
 namespaces = true
 
 [tool.setuptools.package-data]

@@ -20,6 +20,11 @@ The product name is Piarun Cloud Security. The names Scout Suite and NCC Group r
 
 Any other use is obsolete branding. `tests/test_product_identity.py` checks the visible texts.
 
+## The package `piarun`
+
+The folder `piarun` was written for this project and replaces the inherited program step by step. It is part of this product and has the same license. How each file was made is
+recorded in the folder `docs/pci/ledger` of the [repository](https://github.com/romanoff5/piarun-cloud-security/tree/main/docs/pci/ledger).
+
 ## Parts taken from other projects
 
 | Part | Source | License |

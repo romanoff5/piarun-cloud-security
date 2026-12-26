@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import hashlib
+import importlib
 import importlib.metadata
 import importlib.util
 import io
@@ -21,6 +22,38 @@ def check_metadata(dist, source):
     for name in ('LICENSE', 'NOTICE.md', 'CHANGES.md', 'licenses/Apache-2.0.txt'):
         packaged, = [file for file in dist.files if file.as_posix().endswith('.dist-info/licenses/' + name)]
         assert packaged.locate().read_bytes() == (source / name).read_bytes(), name
+
+
+def check_files(source, package):
+    """The installed package has every file of the source, byte for byte, and no other module. Returns their number."""
+    installed = Path(importlib.import_module(package).__file__).resolve().parent
+    assert not installed.is_relative_to(source), 'Source checkout shadowed installed artifact'
+    extensions = {'.py', '.json', '.html', '.js', '.css', '.zip', '.ico', '.txt'}
+    expected = {path.relative_to(source / package) for path in (source / package).rglob('*')
+                if path.is_file() and (path.suffix in extensions or path.name in ('.keep', '.gitkeep'))}
+    for relative in expected:
+        actual, original = installed / relative, source / package / relative
+        assert actual.is_file(), f'Missing packaged asset: {package}/{relative}'
+        assert hashlib.sha256(actual.read_bytes()).digest() == hashlib.sha256(original.read_bytes()).digest(), relative
+    unknown = {path.relative_to(installed) for path in installed.rglob('*.py')} - expected
+    assert expected and not unknown, f'Modules that are not in the source: {sorted(map(str, unknown))}'
+    return len(expected)
+
+
+def check_piarun(source):
+    """The independent package works from the installed files alone, without the inherited one. Returns the number of files."""
+    count = check_files(source, 'piarun')
+    for path in sorted((source / 'piarun').rglob('*.py')):
+        importlib.import_module('.'.join(path.relative_to(source).with_suffix('').parts).removesuffix('.__init__'))
+    assert not [name for name in sys.modules if name.partition('.')[0] == 'ScoutSuite'], 'piarun has loaded ScoutSuite'
+    from piarun.contracts import read_javascript, write_javascript
+    from piarun.model import Place, Results, Run
+    results = Results(Place('aws', '111111111111'), Run('2026-12-26 00:00:00+0000', 'synthetic', 'default'), ('sns',))
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / 'results.js'
+        write_javascript(path, results)
+        assert read_javascript(path).results == results
+    return count
 
 
 def main():
@@ -82,18 +115,7 @@ def main():
             client.close()
         result['checks'] += ['credential-denial', 'aws-stubber', 'unstubbed-api-denial']
     if args.profile == 'combined':
-        import ScoutSuite
-        installed = Path(ScoutSuite.__file__).resolve().parent
-        assert not installed.is_relative_to(source), 'Source checkout shadowed installed artifact'
-        extensions = {'.py', '.json', '.html', '.js', '.css', '.zip', '.ico', '.txt'}
-        count = 0
-        for path in (source / 'ScoutSuite').rglob('*'):
-            if path.is_file() and (path.suffix in extensions or path.name in ('.keep', '.gitkeep')):
-                relative = path.relative_to(source / 'ScoutSuite')
-                actual = installed / relative
-                assert actual.is_file(), 'Missing packaged asset: ' + str(relative)
-                assert hashlib.sha256(actual.read_bytes()).digest() == hashlib.sha256(path.read_bytes()).digest(), relative
-                count += 1
+        count = check_piarun(source) + check_files(source, 'ScoutSuite')
         dist = importlib.metadata.distribution('ScoutSuite')
         from packaging.requirements import Requirement
         declared = {Requirement(line.strip()) for line in (source / 'requirements.txt').read_text().splitlines()
@@ -139,7 +161,8 @@ def main():
                       runtime_requirements_verified=len(declared),
                       installed_archive_sha256=origin['archive_info']['hashes']['sha256'])
         result['checks'] += ['all-source-assets-sha256', 'installed-cli-entry',
-                            'aws-azure-gcp-rules-and-reports', 'installed-rule-evidence-policies']
+                            'aws-azure-gcp-rules-and-reports', 'installed-rule-evidence-policies',
+                            'piarun-without-scoutsuite']
     guard.assert_no_violations()
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

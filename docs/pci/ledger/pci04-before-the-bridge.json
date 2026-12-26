@@ -1,0 +1,47 @@
+{
+  "component": "Tests of today's output and of the kinds of collection gaps, before the bridge",
+  "ticket": ".scratch/pci-01r/issues/94-bridge-and-package.md",
+  "date": "2026-12-26",
+  "kind": "regression-test",
+  "files": [
+    "tests/default_output.py",
+    "tests/test_default_output.py",
+    "tests/data/default-output.json",
+    "tests/gap_samples.py",
+    "tests/test_collection_gaps_arrive.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/__main__.py, ScoutSuite/core/ (processingengine.py, run_context.py, undetermined.py, utils.py), ScoutSuite/providers/",
+      "used_for": "Places where a gap is recorded or gets lost, and places where the samples put a fault"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Synthetic scans of commit 398ddac27",
+      "used_for": "Digests of today's reports"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md, decision E-40",
+      "used_for": "What has to stay the same without the option"
+    }
+  ],
+  "decisions": [
+    "The digests describe the output of the inherited engine and say nothing about whether it is right. That is why they are not in tests/contract/",
+    "A digest for each part of a report names the place of a change without a copy of the report",
+    "Every sample of a gap has a control: the same scan without the fault is complete",
+    "Gaps that do not arrive today are tests too, so that a repair changes them knowingly"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 94 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Needed: the bridge and its tests belong to the old side"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic accounts of 19 scans. The digests go with the inherited engine (tickets 99 and 100)"
+}

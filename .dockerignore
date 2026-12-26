@@ -5,10 +5,16 @@
 !requirements*.txt
 !README.md
 !LICENSE
+!NOTICE.md
+!CHANGES.md
+!licenses/
+!licenses/**
 !constraints/
 !constraints/**
 !ScoutSuite/
 !ScoutSuite/**
+!piarun/
+!piarun/**
 !docker/
 !docker/Dockerfile*
 !docker/bin/

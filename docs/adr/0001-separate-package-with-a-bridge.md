@@ -8,5 +8,5 @@ is deleted with it. Editing inherited files step by step would leave a derived w
 `piarun` has the parts `model`, `contracts`, `legacy`, `rules`, `engine`, `providers`, `report` and `scan`. `model` depends on nothing. Cloud SDKs are used in `providers` only. Dependencies
 run in one direction; `tools/pci_boundaries.py` holds the exact list and fails in CI for every other import. A new part, or a new direction, changes this record first.
 
-**Consequences.** Every replacement can be switched back while the old part exists. Code that both sides need is written twice for a time. The package is not part of the wheel until the
-inherited program uses it (PCI-04), so that no release contains code without effect.
+**Consequences.** Every replacement can be switched back while the old part exists. Code that both sides need is written twice for a time. The package came into the wheel and the
+source distribution with PCI-04 ([ticket 94](../../.scratch/pci-01r/issues/94-bridge-and-package.md)), a few commits before the bridge that uses it.

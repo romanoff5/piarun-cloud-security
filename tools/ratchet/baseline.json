@@ -2584,9 +2584,9 @@
   },
   "tools/verify_distribution.py": {
    "main": {
-    "cognitive": 36,
-    "cyclomatic": 18,
-    "function_lines": 120,
+    "cognitive": 29,
+    "cyclomatic": 16,
+    "function_lines": 110,
     "nesting": 5
    }
   },

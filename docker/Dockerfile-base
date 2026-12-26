@@ -10,9 +10,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
        build-essential ca-certificates curl gnupg lsb-release unzip wget \
     && rm -rf /var/lib/apt/lists/*
-COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE NOTICE.md requirements*.txt ./
+COPY pyproject.toml setup.py MANIFEST.in README.md LICENSE NOTICE.md CHANGES.md requirements*.txt ./
 COPY constraints ./constraints
+COPY licenses ./licenses
 COPY ScoutSuite ./ScoutSuite
+COPY piarun ./piarun
 RUN python -m venv /opt/scoutsuite \
     && /opt/scoutsuite/bin/python -m pip install setuptools==84.2.1 wheel==0.48.0 \
     && /opt/scoutsuite/bin/python -m pip install --no-build-isolation \
