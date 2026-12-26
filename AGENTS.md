@@ -17,6 +17,7 @@ This repository (`romanoff5/piarun-cloud-security`, product name Piarun Cloud Se
 ## Development workflow
 
 - Implement and test locally in this checkout and commit to local `main`. Push to `origin` (after confirming it resolves to `romanoff5/piarun-cloud-security`) only when the owner asks; the owner batches pushes (2026-11-03). Keep the stable scanner installation and unrelated workspaces unchanged.
+- The local hook `.git/hooks/pre-push` (owner, 2026-12-26) allows `main` and branches named `ticket-NUMBER`, only to `romanoff5/piarun-cloud-security`, and only if they contain the current `origin/main` and not the old unsanitised history. It refuses tags, other branches and the deletion of `main`. A ticket branch is for a CI run before the merge; delete it on GitHub afterwards. Do not skip the hook with `--no-verify`. Git does not copy hooks, so a new clone does not have it.
 - Experiments with shallow clones, history, destructive Git operations or deliberately invalid repository states happen in disposable clones only (owner, 2026-12-25). Never change the history or the shallow state of the working repository for a test; `git fetch --depth` does that too.
 - Slow checks and tests run on GitHub, not on the owner's computer (owner, 2026-12-25): start `.github/workflows/targeted.yml` by hand for the checks that a change needs.
 - Do not create pull requests or push changes to `nccgroup/ScoutSuite`. Upstream is a read-only reference.
