@@ -14,7 +14,7 @@ from pathlib import Path
 import sys
 
 from ScoutSuite.bridge import run as bridge
-from ScoutSuite.core import run_context
+from piarun.providers import run_context
 from ScoutSuite.core.run_context import RunContext
 from tests.default_output import _masked, digest
 from tests.rule_data.accounts import SCANS, collected, variants

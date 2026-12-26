@@ -45,8 +45,10 @@ Not needed: retries of `run_concurrently`, since the SDK repeats throttled reque
 ## Place
 
 - Code: `piarun/providers/aws/`, in modules by responsibility: identifiers, concurrency, clients and pages, gaps, resources. It imports nothing from `ScoutSuite`.
-- The run (limits, threads, gaps, clients) is `ScoutSuite/core/run_context.py`. That is own code: it **moves** with `git mv` to `piarun/providers/run_context.py`, and the old path hands the same names on through `ScoutSuite/bridge/`.
-- Messages go to `logging`. A logged failure still has to reach `errors` of the run, or a scan with a failure ends with exit code 0.
+- The run (limits, threads, gaps, clients) is `piarun/providers/run_context.py`. That is own code; it moved there from `ScoutSuite/core`, where the old import path still works.
+- `piarun` cannot call the console of ScoutSuite. The base has one place for messages, `report_failure(message)`: it logs with `logging.getLogger('scout')`, level error, and appends to `errors` of the active run
+  a dictionary with `service` (value of `current_service`), `file` and `line` of the exception that is handled, `exception` (the message as text), `traceback` (text) and `additional_details` (`None`).
+  This list stays on the computer of the user, so the message may name the resource.
 - AWS modules get the new base through `ScoutSuite/bridge/aws_base.py` until ticket 24 moves them. In this ticket only their imports change. The old base stays for the frozen providers.
 
 ## Done when

@@ -5,7 +5,7 @@ per run, avoiding shared state and caller-loop interference.
 """
 
 import asyncio
-from concurrent.futures import ThreadPoolExecutor
+from concurrent import futures
 from contextvars import ContextVar, Token
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -58,7 +58,7 @@ class RunContext:
     max_workers: int = 10
     max_rate: Optional[int] = None
     _loop: Optional[asyncio.AbstractEventLoop] = field(default=None, init=False, repr=False)
-    _executor: Optional[ThreadPoolExecutor] = field(default=None, init=False, repr=False)
+    _executor: Optional[futures.ThreadPoolExecutor] = field(default=None, init=False, repr=False)
     _throttler: Optional[Throttler] = field(default=None, init=False, repr=False)
     _owns_loop: bool = field(default=False, init=False, repr=False)
     _token: Optional[Token] = field(default=None, init=False, repr=False)
@@ -97,10 +97,10 @@ class RunContext:
         return self._loop
 
     @property
-    def executor(self) -> ThreadPoolExecutor:
+    def executor(self) -> futures.ThreadPoolExecutor:
         """Get or create the thread pool executor for this run."""
         if self._executor is None:
-            self._executor = ThreadPoolExecutor(max_workers=self.max_workers)
+            self._executor = futures.ThreadPoolExecutor(max_workers=self.max_workers)
         return self._executor
     
     @property

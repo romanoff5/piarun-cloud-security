@@ -1,0 +1,31 @@
+{
+  "component": "Run context: limits, threads, gaps and clients of one run",
+  "ticket": ".scratch/pci-01r/issues/22-provider-runtime.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/run_context.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/core/run_context.py, added on 2026-11-01 by the owner of this repository",
+      "used_for": "The file moved with git mv. One import has another form"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "The class has four tasks and keeps its recorded size. It is not split only because it moved"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 22"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The moving session has read inherited code. It wrote nothing new here"
+  },
+  "reviewer": "pending",
+  "limits": "The name and the import path of ScoutSuite stay until its users move"
+}
