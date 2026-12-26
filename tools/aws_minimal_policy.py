@@ -29,7 +29,7 @@ POLICY_LIMIT = 6144
 
 # Files whose client is created from a variable or passed in, so its service is not a literal.
 FILE_SERVICES = {
-    'facade/cloudwatch.py': ('cloudwatch', 'logs'),
+    'facade/cloudwatch.py': ('cloudwatch', 'logs'), 'facade/elbv2_details.py': ('ec2', 'elbv2', 'wafv2'),
     'facade/iam_inline.py': ('iam',), 'facade/inspector2_organization.py': ('inspector2',),
     'facade/secretsmanager.py': ('secretsmanager',),
     'facade/wafv2_associations.py': ('cloudfront', 'wafv2'),

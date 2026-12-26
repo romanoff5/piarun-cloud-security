@@ -6,6 +6,7 @@
   "files": [
     "piarun/providers/aws/facade/directconnect.py",
     "piarun/providers/aws/facade/elb.py",
+    "piarun/providers/aws/facade/elbv2.py",
     "piarun/providers/aws/facade/load_balancers.py",
     "piarun/providers/aws/facade/route53.py",
     "piarun/providers/aws/resources/cloudfront/__init__.py",
@@ -19,6 +20,10 @@
     "piarun/providers/aws/resources/elb/load_balancers.py",
     "piarun/providers/aws/resources/elb/policies.py",
     "piarun/providers/aws/resources/elb/vpcs.py",
+    "piarun/providers/aws/resources/elbv2/base.py",
+    "piarun/providers/aws/resources/elbv2/listeners.py",
+    "piarun/providers/aws/resources/elbv2/load_balancers.py",
+    "piarun/providers/aws/resources/elbv2/vpcs.py",
     "piarun/providers/aws/resources/listed.py",
     "piarun/providers/aws/resources/route53/__init__.py",
     "piarun/providers/aws/resources/route53/base.py",

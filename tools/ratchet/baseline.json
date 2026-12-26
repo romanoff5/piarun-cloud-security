@@ -296,31 +296,6 @@
     "cognitive": 18
    }
   },
-  "ScoutSuite/providers/aws/facade/elbv2.py": {
-   "": {
-    "file_lines": 215
-   },
-   "ELBv2Facade": {
-    "class_lines": 208
-   },
-   "ELBv2Facade.get_listener_certificate_inventory": {
-    "cognitive": 36,
-    "cyclomatic": 13
-   },
-   "ELBv2Facade.get_listener_certificate_inventory.collect": {
-    "cognitive": 24
-   },
-   "ELBv2Facade.get_target_group_inventory": {
-    "cognitive": 47,
-    "cyclomatic": 17,
-    "function_lines": 71
-   },
-   "ELBv2Facade.get_target_group_inventory.collect": {
-    "cognitive": 31,
-    "cyclomatic": 13,
-    "function_lines": 59
-   }
-  },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
     "file_lines": 325
@@ -486,11 +461,6 @@
    "TaskDefinitions.fetch_all": {
     "cognitive": 61,
     "function_lines": 112
-   }
-  },
-  "ScoutSuite/providers/aws/resources/elbv2/load_balancers.py": {
-   "LoadBalancers.fetch_all": {
-    "cognitive": 19
    }
   },
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {

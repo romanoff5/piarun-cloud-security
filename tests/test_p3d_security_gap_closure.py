@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
+from piarun.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health

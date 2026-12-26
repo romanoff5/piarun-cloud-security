@@ -8,16 +8,16 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
-from ScoutSuite.bridge.aws_collectors import ELBFacade, IAMFacade, KMSFacade, Route53Facade
+from ScoutSuite.bridge.aws_collectors import ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
-    acm, cloudformation, ec2, efs, elasticache, elbv2, redshift, s3, ses, sns)
+    acm, cloudformation, ec2, efs, elasticache, redshift, s3, ses, sns)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
 from ScoutSuite.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs
 from piarun.providers.aws.resources.elb.vpcs import ELBVpcs
-from ScoutSuite.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
+from piarun.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
 from ScoutSuite.providers.aws.resources.rds.vpcs import RDSVpcs
 from ScoutSuite.providers.aws.resources.redshift.vpcs import RedshiftVpcs
 from ScoutSuite.providers.aws.resources.vpc.vpcs import RegionalVpcs
@@ -33,7 +33,7 @@ LISTINGS = [
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],
     (efs.EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
     (elasticache.ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
-    (ELBFacade, 'get_policies', [REGION]), (elbv2.ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
+    (ELBFacade, 'get_policies', [REGION]), (ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
     (IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),
     (redshift.RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']),
     (redshift.RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
@@ -240,7 +240,7 @@ def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, 
 # --- Isolation between scans ---
 
 @pytest.mark.parametrize('facade', [
-    ec2.EC2Facade, elasticache.ElastiCacheFacade, ELBFacade, elbv2.ELBv2Facade, redshift.RedshiftFacade, sns.SNSFacade])
+    ec2.EC2Facade, elasticache.ElastiCacheFacade, ELBFacade, ELBv2Facade, redshift.RedshiftFacade, sns.SNSFacade])
 def test_caches_belong_to_one_scan(facade):
     first, second = (facade(None, '1') if facade is ec2.EC2Facade else facade(None) for _ in range(2))
     caches = [name for name in vars(first) if 'cache' in name]

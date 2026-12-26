@@ -6,8 +6,10 @@
   "files": [
     "piarun/model/classic_tls.py",
     "piarun/providers/aws/facade/cloudfront.py",
+    "piarun/providers/aws/facade/elbv2_details.py",
     "piarun/providers/aws/resources/cloudfront/origins.py",
     "piarun/providers/aws/resources/elb/tls_policies.py",
+    "piarun/providers/aws/resources/elbv2/details.py",
     "piarun/providers/aws/rules/catalogs/classic-elb-tls-2026-11.json"
   ],
   "sources": [

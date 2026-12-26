@@ -12,7 +12,7 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
+from piarun.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.elbv2.p3b_correlation import (
