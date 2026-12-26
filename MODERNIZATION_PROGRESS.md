@@ -4,6 +4,18 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Findings for Piarun Security Report, sender side (2026-12-26)
+
+- PCRI-01, [specification](.scratch/cloud-report-integration/spec.md), apart from the PCI phases. **Before:** findings went to other systems as CSV, JSON Lines, SARIF or OCSF. **After:** `scout-report export-security-report` writes a
+  file of [contract v1](.scratch/cloud-report-integration/contract-v1.md) offline, and `send-security-report` sends it over TLS with a client certificate, after a confirmation. [Use](docs/security-report-integration.md), [handover](.scratch/cloud-report-integration/sender-handover.md).
+- Not changed: scans, rules, results schema 1, other exports, permissions, dependencies, the contract. All providers can be exported. A scan or an export never sends anything.
+- **Not ready for production:** the receiver was not there. A joint test with a disposable database and certificates is open.
+- The separate review found and repaired six faults: a pattern whose time grew with the square of a hostile text, a value that was lost if a resource has dots in its name, no message after an interrupted transfer, messages without the
+  rule, results that count more unknown items than they name, and an output file in OneDrive that was taken for a link.
+- Checks on Windows (Python 3.14.4, OpenSSL 3.0.19): 706 related tests, all 25 synthetic accounts of three providers, nine groups of real TLS, wheel and source distribution, ratchet, boundaries, ledger, inherited lines (no new ones), flake8.
+  On Linux (WSL, Python 3.14.10, OpenSSL 3.5.10): the new tests and the TLS groups. The Google Cloud account needs `pkg_resources`, which the local environment lacks, so it ran with setuptools 80.9.0. **The full Offline CI has not run.**
+- Commit: `8c29c6741`. Rollback: revert it; no saved data depends on it.
+
 ## PCI-05 has started: a record of today's AWS collection (2026-12-26)
 
 - [Plan](.scratch/pci-05/spec.md) approved (E-50): own code is moved and not written again. [Ticket 104](.scratch/pci-01r/issues/104-collection-reference.md) is done. **Before:** a resource that a collector loses could go unnoticed. **After:** 27 services have a record of resources, gaps, requests and refusals,
