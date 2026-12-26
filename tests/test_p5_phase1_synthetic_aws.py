@@ -15,7 +15,7 @@ from unittest.mock import patch
 import pytest
 
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
 

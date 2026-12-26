@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
+from piarun.providers.aws.resources.iam.relationship_graph import (
     build_relationship_graph, _oidc_scope, _permission,
 )
 
@@ -212,7 +212,7 @@ def test_privileged_federated_role_is_review_only_and_boundary_unknown():
 
 
 def test_graph_edges_bounded_and_nonempty_coverage_does_not_imply_pass(monkeypatch):
-    from ScoutSuite.providers.aws.resources.iam import relationship_graph as engine
+    from piarun.providers.aws.resources.iam import relationship_graph as engine
     roles, policies = make_inventory()
     monkeypatch.setattr(engine, 'MAX_EDGES', 0)
     graph = build_relationship_graph(roles, policies)

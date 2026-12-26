@@ -8,16 +8,11 @@ import fnmatch
 import hashlib
 import re
 
-from ScoutSuite.providers.aws.resources.iam.policy_accuracy import (
-    identity_permission, creation_permission, _statement_scope, _scope,
-    _regions as creation_regions, _suffixes as creation_suffixes,
-)
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
-    _role_documents, _service_trust, _statements, _matches_action,
-)
-from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import (
-    _entity_documents, _policy_index,
-)
+from piarun.providers.aws.resources.iam.policy_accuracy import (
+    _regions as creation_regions, _scope, _statement_scope, _suffixes as creation_suffixes, creation_permission,
+    identity_permission)
+from piarun.providers.aws.resources.iam.relationship_graph import _matches_action, _role_documents, _service_trust, _statements
+from piarun.providers.aws.resources.iam.relationship_graph_b2 import _entity_documents, _policy_index
 
 MAX_SOURCES = 1200
 MAX_TARGETS = 1200

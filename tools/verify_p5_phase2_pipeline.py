@@ -31,8 +31,8 @@ from ScoutSuite.output.result_encoder import SqlLiteEncoder, prepare_results
 from ScoutSuite.output.utils import get_filename
 from ScoutSuite.core.server import Server, MAX_RESPONSE_BYTES
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
+from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
+from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
 from tests.test_p5_phase1_synthetic_aws import (
     CASES, CATALOG, _p5_fixture, assert_p5_graph_goldens,
 )

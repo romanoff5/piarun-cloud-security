@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
+from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
 from ScoutSuite.core.finding_cards import build_observation_checks, build_resource_cards
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 

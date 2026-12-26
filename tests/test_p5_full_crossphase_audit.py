@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from ScoutSuite.core.finding_cards import build_resource_cards, build_observation_checks
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 from ScoutSuite.core.semantic_replay import ADAPTERS, export_semantic_facts, replay_semantic_facts
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
+from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
 from tests.test_p5d_attack_paths import (
     ACCOUNT, allow, edges, role, scan, trust_service,
 )
@@ -80,7 +80,7 @@ def test_ecs_task_role_candidate_is_distinct_from_execution_role_review():
 
 
 def test_p5d_regional_inventory_truncation_is_not_complete(monkeypatch):
-    from ScoutSuite.providers.aws.resources.iam import attack_paths_p5d
+    from piarun.providers.aws.resources.iam import attack_paths_p5d
     monkeypatch.setattr(attack_paths_p5d, 'MAX_RESOURCES', 1)
     ecs = {'regions': {'eu-central-1': {'task_definitions': {
         'one': {}, 'two': {}}}}}

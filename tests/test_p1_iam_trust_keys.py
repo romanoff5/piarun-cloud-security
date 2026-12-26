@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.resources.iam.trust_review import review_trust
+from piarun.providers.aws.resources.iam.trust_review import review_trust
 from ScoutSuite.providers.aws.resources.iam.users import Users
 ROOT=Path(__file__).resolve().parents[1]/'ScoutSuite/providers/aws/rules'
 

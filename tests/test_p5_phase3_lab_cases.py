@@ -9,10 +9,10 @@ import copy
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
+from piarun.providers.aws.resources.iam.relationship_graph import (
     build_relationship_graph,
 )
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
 from tests.rule_runs import run_rules

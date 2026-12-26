@@ -3,7 +3,7 @@ import copy
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.iam.data_paths_p6d import annotate_p6d_data_paths, classify_data_access
+from piarun.providers.aws.resources.iam.data_paths_p6d import annotate_p6d_data_paths, classify_data_access
 from tests.test_p5d_attack_paths import ACCOUNT, OTHER, allow, role, scan, trust_service
 from tests.test_p6b_danger_rules import evaluate
 
@@ -162,7 +162,7 @@ def test_findings_carry_the_exact_edge_as_evidence(tmp_path):
 
 
 def test_limits_mark_the_graph_partial(monkeypatch):
-    from ScoutSuite.providers.aws.resources.iam import data_paths_p6d
+    from piarun.providers.aws.resources.iam import data_paths_p6d
     monkeypatch.setattr(data_paths_p6d, 'MAX_EDGES', 1)
     target = role('Reader', [allow('s3:*')], trust=[trust_service(LAMBDA)])
     roles = {'target': target, 'a': operator(target), 'b': {**operator(target), 'arn': f'arn:aws:iam::{ACCOUNT}:role/B'}}

@@ -9,9 +9,7 @@ import fnmatch
 import hashlib
 import json
 
-from ScoutSuite.providers.aws.resources.iam.policy_accuracy import (
-    identity_permission, creation_permission,
-)
+from piarun.providers.aws.resources.iam.policy_accuracy import creation_permission, identity_permission
 
 
 MAX_ROLES = 2500

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
 from tests.test_p5_phase1_synthetic_aws import (

@@ -54,6 +54,13 @@ from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from piarun.providers.aws.resources.elbv2.waf_exposure import cdn_catalog, classify_load_balancer
 from piarun.providers.aws.resources.glue_audit import GlueAudit
 from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
+from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
+from piarun.providers.aws.resources.iam.collection_completeness import iam_identity_inventory
+from piarun.providers.aws.resources.iam.data_paths_p6d import annotate_p6d_data_paths, SCHEMA
+from piarun.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
+from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
+from piarun.providers.aws.resources.iam.relationship_graph_b2 import extend_relationship_graph_b2
+from piarun.providers.aws.resources.iam.trust_review import review_trust
 from piarun.providers.aws.resources.identitycenter.base import IdentityCenter
 from piarun.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 from piarun.providers.aws.statement_limits import ALL_CALLERS, denied_callers, SOME_CALLERS
@@ -65,11 +72,13 @@ __all__ = [
     'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IdentityCenter',
     'IdentityCenterFacade', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade',
     'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearchFacade', 'PaginationError', 'RootWriteEvents',
-    'S3AdvancedFacade', 'SCAN_TYPES', 'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade',
+    'S3AdvancedFacade', 'SCAN_TYPES', 'SCHEMA', 'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade',
     'StepFunctionsFacade', 'VALID_SCAN_STATES', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'age_days',
-    'annotate_alb_health', 'annotate_cis_evidence', 'annotate_egress', 'annotate_load_balancers', 'annotate_ssh_key_reuse',
-    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix', 'cdn_catalog',
-    'check_domains', 'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer',
-    'collect_token_pages', 'correlate_p3b', 'denied_callers', 'disabled_catalog', 'disabled_result', 'every_page',
-    'exit_code', 'format_report', 'https_sources', 'read_pages', 'refresh_cdn_catalog', 'run_preflight', 'statement_limits',
-    'status_of', 'whole_internet', 'world_ranges']
+    'annotate_alb_health', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
+    'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
+    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
+    'build_relationship_graph', 'cdn_catalog', 'check_domains', 'classify_detailed_monitoring',
+    'classify_direct_public_https', 'classify_load_balancer', 'collect_token_pages', 'correlate_p3b', 'denied_callers',
+    'disabled_catalog', 'disabled_result', 'every_page', 'exit_code', 'extend_relationship_graph_b2', 'format_report',
+    'https_sources', 'iam_identity_inventory', 'read_pages', 'refresh_cdn_catalog', 'review_trust', 'run_preflight',
+    'statement_limits', 'status_of', 'whole_internet', 'world_ranges']

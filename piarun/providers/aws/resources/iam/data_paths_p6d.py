@@ -5,13 +5,11 @@ sts:AssumeRole, when they end at a role that can read data across the whole acco
 policies only: SCPs, RCPs, resource policies, session policies and runtime are not evaluated, so
 every path is POTENTIAL and a role without a complete policy inventory is unknown.
 """
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
-    MAX_DETAILS_PER_RESOURCE, MAX_EDGES, MAX_PAIRS, MAX_TARGETS,
-    _arn_account, _node_id, _sources, _workload_routes,
-)
-from ScoutSuite.providers.aws.resources.iam.policy_accuracy import _regions as granted_regions
-from ScoutSuite.providers.aws.resources.iam.policy_accuracy import identity_permission
-from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import _trust_principal
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
+    _arn_account, _node_id, _sources, _workload_routes, MAX_DETAILS_PER_RESOURCE, MAX_EDGES, MAX_PAIRS, MAX_TARGETS)
+from piarun.providers.aws.resources.iam.policy_accuracy import _regions as granted_regions
+from piarun.providers.aws.resources.iam.policy_accuracy import identity_permission
+from piarun.providers.aws.resources.iam.relationship_graph_b2 import _trust_principal
 
 SCHEMA = 'aws-data-paths-p6d-v1'
 # Class: (service, actions, resources that no policy would name). Any one action is enough, and it

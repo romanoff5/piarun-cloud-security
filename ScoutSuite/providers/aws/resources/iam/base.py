@@ -5,9 +5,7 @@ from ScoutSuite.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.iam.users import Users
 from ScoutSuite.providers.aws.resources.iam.roles import Roles
 from ScoutSuite.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
-from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import extend_relationship_graph_b2
-from ScoutSuite.providers.aws.resources.iam.collection_completeness import iam_identity_inventory
+from ScoutSuite.bridge.aws_collectors import build_relationship_graph, extend_relationship_graph_b2, iam_identity_inventory
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.core.console import print_exception

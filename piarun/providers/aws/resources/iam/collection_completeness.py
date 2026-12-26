@@ -4,7 +4,7 @@ Only the AWS SDK final-response telemetry can prove that an empty IAM list was
 successfully enumerated. Paginator failures after earlier successful pages
 must not be reported as a complete empty IAM attack graph.
 """
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
 
 IDENTITY_LISTS = {

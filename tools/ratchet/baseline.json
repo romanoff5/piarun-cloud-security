@@ -652,63 +652,9 @@
     "cognitive": 19
    }
   },
-  "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py": {
-   "": {
-    "file_lines": 939
-   },
-   "_eks_routes": {
-    "cognitive": 123,
-    "cyclomatic": 28,
-    "function_lines": 102,
-    "nesting": 6
-   },
-   "_external_principals": {
-    "cognitive": 20
-   },
-   "_kms_inventory_scope": {
-    "cognitive": 16
-   },
-   "_resource_routes": {
-    "cognitive": 167,
-    "cyclomatic": 41,
-    "function_lines": 137,
-    "nesting": 5
-   },
-   "_s3_inventory_scope": {
-    "cognitive": 32,
-    "cyclomatic": 14
-   },
-   "_s3_object_witnesses": {
-    "cognitive": 27,
-    "cyclomatic": 12
-   },
-   "_sources": {
-    "cognitive": 36,
-    "cyclomatic": 11,
-    "nesting": 6
-   },
-   "_trust_blocked": {
-    "cognitive": 17
-   },
-   "_workload_routes": {
-    "cognitive": 169,
-    "cyclomatic": 42,
-    "function_lines": 151,
-    "nesting": 7
-   },
-   "annotate_p5d_attack_paths": {
-    "cognitive": 104,
-    "cyclomatic": 30,
-    "function_lines": 165
-   },
-   "annotate_p5d_attack_paths.emit": {
-    "cognitive": 19,
-    "parameters": 8
-   }
-  },
   "ScoutSuite/providers/aws/resources/iam/base.py": {
    "": {
-    "file_lines": 215
+    "file_lines": 213
    },
    "IAM": {
     "class_lines": 200
@@ -734,101 +680,6 @@
     "cognitive": 23,
     "cyclomatic": 11,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/data_paths_p6d.py": {
-   "_access": {
-    "cognitive": 17
-   },
-   "annotate_p6d_data_paths": {
-    "cognitive": 44,
-    "cyclomatic": 15,
-    "function_lines": 71
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/p3d_s3_grants.py": {
-   "_inspect_policy": {
-    "cognitive": 31,
-    "cyclomatic": 14
-   },
-   "annotate_instance_s3_grants": {
-    "cognitive": 54,
-    "cyclomatic": 15,
-    "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/policy_accuracy.py": {
-   "": {
-    "file_lines": 219
-   },
-   "_suffixes": {
-    "cognitive": 37,
-    "nesting": 6
-   },
-   "creation_permission": {
-    "cognitive": 27
-   },
-   "identity_permission": {
-    "cognitive": 23
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/relationship_graph.py": {
-   "": {
-    "file_lines": 431
-   },
-   "_oidc_scope": {
-    "cognitive": 34,
-    "cyclomatic": 15
-   },
-   "_oidc_trust": {
-    "cognitive": 28,
-    "cyclomatic": 15
-   },
-   "_role_documents": {
-    "cognitive": 30
-   },
-   "_service_trust": {
-    "cognitive": 31,
-    "cyclomatic": 11
-   },
-   "build_relationship_graph": {
-    "cognitive": 79,
-    "cyclomatic": 28,
-    "function_lines": 123
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/relationship_graph_b2.py": {
-   "": {
-    "file_lines": 323
-   },
-   "_candidate_actions": {
-    "parameters": 6
-   },
-   "_oidc_audience_and_subject": {
-    "cognitive": 66,
-    "cyclomatic": 22,
-    "function_lines": 69,
-    "nesting": 6
-   },
-   "_trust_principal": {
-    "cognitive": 33,
-    "cyclomatic": 12
-   },
-   "extend_relationship_graph_b2": {
-    "cognitive": 108,
-    "cyclomatic": 39,
-    "function_lines": 141,
-    "nesting": 6
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/trust_review.py": {
-   "_source_binding": {
-    "cognitive": 38,
-    "cyclomatic": 12
-   },
-   "review_trust": {
-    "cognitive": 49,
-    "cyclomatic": 20
    }
   },
   "ScoutSuite/providers/aws/resources/inspector2/base.py": {
@@ -1831,6 +1682,155 @@
   "piarun/providers/aws/resources/guardduty/base.py": {
    "GuardDutyPublic.fetch_all": {
     "cognitive": 16
+   }
+  },
+  "piarun/providers/aws/resources/iam/attack_paths_p5d.py": {
+   "": {
+    "file_lines": 934
+   },
+   "_eks_routes": {
+    "cognitive": 123,
+    "cyclomatic": 28,
+    "function_lines": 102,
+    "nesting": 6
+   },
+   "_external_principals": {
+    "cognitive": 20
+   },
+   "_kms_inventory_scope": {
+    "cognitive": 16
+   },
+   "_resource_routes": {
+    "cognitive": 167,
+    "cyclomatic": 41,
+    "function_lines": 137,
+    "nesting": 5
+   },
+   "_s3_inventory_scope": {
+    "cognitive": 32,
+    "cyclomatic": 14
+   },
+   "_s3_object_witnesses": {
+    "cognitive": 27,
+    "cyclomatic": 12
+   },
+   "_sources": {
+    "cognitive": 36,
+    "cyclomatic": 11,
+    "nesting": 6
+   },
+   "_trust_blocked": {
+    "cognitive": 17
+   },
+   "_workload_routes": {
+    "cognitive": 169,
+    "cyclomatic": 42,
+    "function_lines": 151,
+    "nesting": 7
+   },
+   "annotate_p5d_attack_paths": {
+    "cognitive": 104,
+    "cyclomatic": 30,
+    "function_lines": 165
+   },
+   "annotate_p5d_attack_paths.emit": {
+    "cognitive": 19,
+    "parameters": 8
+   }
+  },
+  "piarun/providers/aws/resources/iam/data_paths_p6d.py": {
+   "_access": {
+    "cognitive": 17
+   },
+   "annotate_p6d_data_paths": {
+    "cognitive": 44,
+    "cyclomatic": 15,
+    "function_lines": 71
+   }
+  },
+  "piarun/providers/aws/resources/iam/p3d_s3_grants.py": {
+   "_inspect_policy": {
+    "cognitive": 31,
+    "cyclomatic": 14
+   },
+   "annotate_instance_s3_grants": {
+    "cognitive": 54,
+    "cyclomatic": 15,
+    "nesting": 5
+   }
+  },
+  "piarun/providers/aws/resources/iam/policy_accuracy.py": {
+   "": {
+    "file_lines": 219
+   },
+   "_suffixes": {
+    "cognitive": 37,
+    "nesting": 6
+   },
+   "creation_permission": {
+    "cognitive": 27
+   },
+   "identity_permission": {
+    "cognitive": 23
+   }
+  },
+  "piarun/providers/aws/resources/iam/relationship_graph.py": {
+   "": {
+    "file_lines": 429
+   },
+   "_oidc_scope": {
+    "cognitive": 34,
+    "cyclomatic": 15
+   },
+   "_oidc_trust": {
+    "cognitive": 28,
+    "cyclomatic": 15
+   },
+   "_role_documents": {
+    "cognitive": 30
+   },
+   "_service_trust": {
+    "cognitive": 31,
+    "cyclomatic": 11
+   },
+   "build_relationship_graph": {
+    "cognitive": 79,
+    "cyclomatic": 28,
+    "function_lines": 123
+   }
+  },
+  "piarun/providers/aws/resources/iam/relationship_graph_b2.py": {
+   "": {
+    "file_lines": 319
+   },
+   "_candidate_actions": {
+    "parameters": 6
+   },
+   "_oidc_audience_and_subject": {
+    "cognitive": 66,
+    "cyclomatic": 22,
+    "function_lines": 69,
+    "nesting": 6
+   },
+   "_trust_principal": {
+    "cognitive": 33,
+    "cyclomatic": 12
+   },
+   "extend_relationship_graph_b2": {
+    "cognitive": 108,
+    "cyclomatic": 39,
+    "function_lines": 141,
+    "nesting": 6
+   }
+  },
+  "piarun/providers/aws/resources/iam/trust_review.py": {
+   "_source_binding": {
+    "cognitive": 38,
+    "cyclomatic": 12
+   },
+   "review_trust": {
+    "cognitive": 49,
+    "cyclomatic": 20
    }
   },
   "piarun/providers/aws/resources/identitycenter/base.py": {

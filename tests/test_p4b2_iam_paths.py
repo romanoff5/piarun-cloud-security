@@ -10,8 +10,8 @@ import pytest
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
-from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import (
+from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
+from piarun.providers.aws.resources.iam.relationship_graph_b2 import (
     extend_relationship_graph_b2, _oidc_audience_and_subject,
 )
 
@@ -243,7 +243,7 @@ def test_access_analyzer_denied_and_validated_policy_never_pass_effective_privil
 
 
 def test_bounded_graph_does_not_publish_candidate_on_truncation(monkeypatch):
-    from ScoutSuite.providers.aws.resources.iam import relationship_graph_b2
+    from piarun.providers.aws.resources.iam import relationship_graph_b2
     monkeypatch.setattr(relationship_graph_b2, "MAX_PAIRS", 0)
     target = role("Admin", [grant("*")], service="lambda.amazonaws.com")
     u = user("Builder", [grant("iam:PassRole", target["arn"]),

@@ -3,7 +3,7 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths, _resource_permission,
 )
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade

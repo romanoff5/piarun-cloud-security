@@ -3,13 +3,13 @@ import copy
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.iam.policy_accuracy import (
+from piarun.providers.aws.resources.iam.policy_accuracy import (
     creation_permission, identity_permission,
 )
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import (
+from piarun.providers.aws.resources.iam.relationship_graph import (
     _service_trust, build_relationship_graph,
 )
-from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import (
+from piarun.providers.aws.resources.iam.relationship_graph_b2 import (
     extend_relationship_graph_b2,
 )
 

@@ -6,7 +6,7 @@ https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3
 """
 import pytest
 
-from ScoutSuite.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
+from piarun.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
 from tests.test_p3d_security_gap_closure import _iam_inventory, actual
 
 RULE = 'ec2-running-instance-role-broad-s3-read-candidate.json'

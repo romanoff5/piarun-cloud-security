@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORRELATOR = ROOT / "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py"
+CORRELATOR = ROOT / "piarun/providers/aws/resources/iam/attack_paths_p5d.py"
 CATALOG = ROOT / "tests/data/p5_phase1_synthetic_aws.json"
 MATRIX = ROOT / "tests/data/p5_detector_coverage.json"
 METAMORPHIC = ROOT / "tests/data/p5_metamorphic_transitions.json"

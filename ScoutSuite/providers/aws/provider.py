@@ -142,7 +142,7 @@ class AWSProvider(BaseProvider):
             from ScoutSuite.bridge.aws_collectors import annotate_alb_health
             annotate_alb_health(self.services)
         if 'ec2' in self.service_list:
-            from ScoutSuite.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
+            from ScoutSuite.bridge.aws_collectors import annotate_instance_s3_grants
             annotate_instance_s3_grants(self.services, self.service_list)
         if 'rds' in self.service_list:
             from ScoutSuite.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
@@ -157,7 +157,7 @@ class AWSProvider(BaseProvider):
         # TODO - this should be moved to the `finalize` method of the base resource, as it's not cross-service
         # P5-D cross-service, read-only attack path correlation.
         if 'iam' in self.service_list:
-            from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
+            from ScoutSuite.bridge.aws_collectors import annotate_p5d_attack_paths
             try:
                 annotate_p5d_attack_paths(self.services, self.service_list, self.account_id)
             except Exception as exc:
@@ -165,7 +165,7 @@ class AWSProvider(BaseProvider):
                 self.services['iam']['attack_paths_p5d'] = {
                     'schema': 'aws-attack-paths-p5d-v1', 'status': 'unknown',
                     'nodes': {}, 'edges': {}, 'nodes_count': 0, 'edges_count': 0}
-            from ScoutSuite.providers.aws.resources.iam.data_paths_p6d import SCHEMA, annotate_p6d_data_paths
+            from ScoutSuite.bridge.aws_collectors import annotate_p6d_data_paths, SCHEMA
             try:
                 annotate_p6d_data_paths(self.services, self.service_list, self.account_id)
             except Exception as exc:

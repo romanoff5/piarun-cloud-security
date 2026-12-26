@@ -9,7 +9,7 @@ import pytest
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.iam.roles import Roles
-from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
+from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
 
 
 ACCOUNT = "123456789012"
@@ -170,7 +170,7 @@ def test_boundary_from_getrole_is_preserved_and_attached_list_has_correct_arns()
 
 
 def test_partial_graph_is_not_a_verified_oidc_candidate(monkeypatch):
-    from ScoutSuite.providers.aws.resources.iam import relationship_graph
+    from piarun.providers.aws.resources.iam import relationship_graph
     target = role("OIDCAdmin", [allow("*")], oidc=True)
     monkeypatch.setattr(relationship_graph, "MAX_EDGES", 0)
     graph = build_relationship_graph({"a": target}, {})

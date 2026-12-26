@@ -10,10 +10,10 @@ import pytest
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from ScoutSuite.providers.aws.resources.iam.base import IAM
-from ScoutSuite.providers.aws.resources.iam.collection_completeness import (
+from piarun.providers.aws.resources.iam.collection_completeness import (
     IDENTITY_LISTS, iam_identity_inventory,
 )
-from ScoutSuite.providers.aws.resources.iam.attack_paths_p5d import (
+from piarun.providers.aws.resources.iam.attack_paths_p5d import (
     annotate_p5d_attack_paths,
 )
 
