@@ -1,5 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
+    IAM,
     KMS,
     AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, ECRPublic, EKSPublic,
     GlueAudit, GuardDutyPublic, IdentityCenter, Inspector2, MaciePublic, NetworkFirewallPublic, OpenSearch, Organizations,
@@ -21,7 +22,6 @@ from ScoutSuite.providers.aws.resources.elasticache.base import ElastiCache
 from ScoutSuite.providers.aws.resources.elb.base import ELB
 from ScoutSuite.providers.aws.resources.elbv2.base import ELBv2
 from ScoutSuite.providers.aws.resources.emr.base import EMR
-from ScoutSuite.providers.aws.resources.iam.base import IAM
 from ScoutSuite.providers.aws.resources.rds.base import RDS
 from ScoutSuite.providers.aws.resources.redshift.base import Redshift
 from ScoutSuite.providers.aws.resources.route53.base import Route53

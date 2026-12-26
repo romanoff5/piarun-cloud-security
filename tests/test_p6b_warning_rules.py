@@ -11,7 +11,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 
-from ScoutSuite.providers.aws.facade.iam import IAMFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
@@ -26,10 +26,10 @@ from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
 from ScoutSuite.providers.aws.resources.ec2.volumes import Volumes
 from ScoutSuite.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
-from ScoutSuite.providers.aws.resources.iam.groups import Groups
-from ScoutSuite.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
-from ScoutSuite.providers.aws.resources.iam.policies import Policies
-from ScoutSuite.providers.aws.resources.iam.users import Users
+from piarun.providers.aws.resources.iam.groups import Groups
+from piarun.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
+from piarun.providers.aws.resources.iam.policies import Policies
+from piarun.providers.aws.resources.iam.users import Users
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from ScoutSuite.providers.aws.resources.redshift.cluster_parameter_groups import ClusterParameterGroups
 from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import ClusterParameters
@@ -122,7 +122,7 @@ def inline_policies(names):
         getattr(client, f'list_{kind}_policies').return_value = {'PolicyNames': names}
         getattr(client, f'get_{kind}_policy').return_value = {
             'PolicyDocument': {'Statement': [{'Effect': 'Allow', 'Action': 's3:GetObject', 'Resource': '*'}]}}
-        aws_call(IAMFacade(Mock())._get_and_set_inline_policies, client, resource, kind)
+        aws_call(IAMFacade(Mock())._add_inline_policies, client, resource, kind)
         services['iam'][kind + 's'] = {'ID1': resource}
     return services
 

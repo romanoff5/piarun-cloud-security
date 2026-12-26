@@ -16,7 +16,7 @@ from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
 from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
-from ScoutSuite.providers.aws.resources.iam.policies import Policies
+from piarun.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.s3.buckets import Buckets
 from ScoutSuite.providers.aws.resources.vpc.flow_logs import FlowLogs
 from ScoutSuite.providers.aws.resources.vpc.network_acls import NetworkACLs

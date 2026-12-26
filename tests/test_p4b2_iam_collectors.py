@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from ScoutSuite.providers.aws.facade.iam import IAMFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
@@ -98,7 +98,7 @@ def test_inline_policy_census_tracks_multichunk_list_and_deny():
                           get_user_policy=get_policy)
     raw = {"UserName": "Alice"}
     with patch.object(AWSFacadeUtils, "get_client", return_value=cli):
-        asyncio.run(facade._get_and_set_inline_policies(raw, "user"))
+        asyncio.run(facade._add_inline_policies(raw, "user"))
     assert raw["inline_policy_collection_status"] == "complete"
     assert raw["inline_policies_count"] == 2
     assert calls[1]["Marker"] == "next"
@@ -108,7 +108,7 @@ def test_inline_policy_census_tracks_multichunk_list_and_deny():
         get_user_policy=get_policy)
     raw = {"UserName": "Alice"}
     with patch.object(AWSFacadeUtils, "get_client", return_value=cli):
-        asyncio.run(facade._get_and_set_inline_policies(raw, "user"))
+        asyncio.run(facade._add_inline_policies(raw, "user"))
     assert raw["inline_policy_collection_status"] == "unknown"
 
 

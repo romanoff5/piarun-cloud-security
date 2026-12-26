@@ -18,7 +18,7 @@ from ScoutSuite import ERRORS_LIST
 from tests.rule_runs import nothing_of, run_rules
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
-from ScoutSuite.providers.aws.facade.iam import IAMFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
@@ -31,8 +31,8 @@ from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
 from ScoutSuite.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from ScoutSuite.providers.aws.resources.elbv2.listeners import Listeners
 from ScoutSuite.providers.aws.resources.elbv2.load_balancers import LoadBalancers
-from ScoutSuite.providers.aws.resources.iam.credentialreports import CredentialReports
-from ScoutSuite.providers.aws.resources.iam.policies import Policies
+from piarun.providers.aws.resources.iam.credentialreports import CredentialReports
+from piarun.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from ScoutSuite.providers.aws.resources.rds.securitygroups import SecurityGroups as RDSSecurityGroups
 from ScoutSuite.providers.aws.resources.rds.snapshots import Snapshots as RDSSnapshots
@@ -168,7 +168,7 @@ def role(*statements):
 
 def trust(raw):
     with patch.object(AWSFacadeUtils, 'get_all_pages', AsyncMock(return_value=[raw])), \
-            patch('ScoutSuite.providers.aws.facade.iam.get_and_set_concurrently', AsyncMock()):
+            patch('piarun.providers.aws.facade.iam.get_and_set_concurrently', AsyncMock()):
         item, = asyncio.run(IAMFacade(Mock()).get_roles())
     return {'iam': {'roles': {'AROA1': item}}}
 
@@ -187,7 +187,7 @@ def managed(statement, arn='arn:aws:iam::%s:policy/demo' % ACCOUNT):
 
 def inline(statement):
     """The same inline policy on a group, a role and a user, matching the rule's three entity types."""
-    document = {'PolicyDocument': IAMFacade(Mock())._normalize_statements({'Statement': [statement]}), 'name': 'demo'}
+    document = {'PolicyDocument': {'Statement': [statement]}, 'name': 'demo'}
     return {'iam': {kind: {'ID1': {'name': 'demo', 'inline_policy_collection_status': 'complete',
                                    'inline_policies': {'p1': copy.deepcopy(document)}}}
                     for kind in ('groups', 'roles', 'users')}}

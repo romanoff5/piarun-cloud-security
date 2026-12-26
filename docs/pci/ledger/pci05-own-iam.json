@@ -1,0 +1,34 @@
+{
+  "component": "Own parts of the IAM collector: account checks, details of identities, relationships",
+  "ticket": ".scratch/pci-01r/issues/25-aws-collectors-iam-kms.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/iam_account.py",
+    "piarun/providers/aws/facade/iam_principals.py",
+    "piarun/providers/aws/resources/iam/relationships.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Own lines of ScoutSuite/providers/aws/facade/iam.py and resources/iam/base.py, according to git blame against the audited upstream revision",
+      "used_for": "Moved code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "Functions above the limits of the ratchet are split, and three loops over pages became one. Limits and reasons of gaps are the same",
+    "A permissions boundary with an empty ARN is malformed for users too, as it was for roles"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 25"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0"
+}

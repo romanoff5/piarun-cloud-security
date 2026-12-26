@@ -30,7 +30,7 @@ POLICY_LIMIT = 6144
 # Files whose client is created from a variable or passed in, so its service is not a literal.
 FILE_SERVICES = {
     'facade/cloudwatch.py': ('cloudwatch', 'logs'),
-    'facade/inspector2_organization.py': ('inspector2',),
+    'facade/iam_inline.py': ('iam',), 'facade/inspector2_organization.py': ('inspector2',),
     'facade/secretsmanager.py': ('secretsmanager',),
     'facade/wafv2_associations.py': ('cloudfront', 'wafv2'),
 }
@@ -38,8 +38,8 @@ FILE_SERVICES = {
 PLUMBING = {'facade/utils.py', 'clients.py', 'pages.py', 'preflight.py'}
 # Operations whose method name is assembled at run time.
 DYNAMIC = {
-    'facade/iam.py': tuple('iam:' + name for name in (
-        'GetGroupPolicy', 'GetRolePolicy', 'GetUserPolicy', 'ListAttachedGroupPolicies', 'ListAttachedUserPolicies',
+    'facade/iam_inline.py': tuple('iam:' + name for name in (
+        'GetGroupPolicy', 'GetRolePolicy', 'GetUserPolicy',
         'ListGroupPolicies', 'ListRolePolicies', 'ListUserPolicies')),
 }
 CLIENT_FACTORIES = {'client', 'get_client', 'get_all_pages', 'get_multiple_entities_from_all_pages'}

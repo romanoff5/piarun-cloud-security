@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.facade.iam import IAMFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.iam.relationship_graph import build_relationship_graph
 from piarun.providers.aws.resources.iam.relationship_graph_b2 import (

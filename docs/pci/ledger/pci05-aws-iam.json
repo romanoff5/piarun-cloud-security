@@ -1,0 +1,49 @@
+{
+  "component": "Collector of IAM",
+  "ticket": ".scratch/pci-01r/issues/25-aws-collectors-iam-kms.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/iam.py",
+    "piarun/providers/aws/facade/iam_inline.py",
+    "piarun/providers/aws/facade/iam_report.py",
+    "piarun/providers/aws/resources/iam/base.py",
+    "piarun/providers/aws/resources/iam/credentialreports.py",
+    "piarun/providers/aws/resources/iam/groups.py",
+    "piarun/providers/aws/resources/iam/listed.py",
+    "piarun/providers/aws/resources/iam/passwordpolicy.py",
+    "piarun/providers/aws/resources/iam/permissions.py",
+    "piarun/providers/aws/resources/iam/policies.py",
+    "piarun/providers/aws/resources/iam/roles.py",
+    "piarun/providers/aws/resources/iam/users.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/iam-kms-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_iam.py, test_aws_iam_report.py and test_aws_iam_permissions.py",
+      "used_for": "Expected behaviour"
+    }
+  ],
+  "decisions": [
+    "_policy_names, _document and _key_review are own code of the owner that was moved into these files before",
+    "Identities of a policy are found by a table of names and no longer by a search through all of them",
+    "Statement, Action and Resource are lists in the report for every policy. The inherited collector left them as AWS returned them if the policy is attached to an identity that was not listed",
+    "A document that cannot be used leaves a message and no longer ends the joining of all other policies"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "iam-kms-requirement.md, base-requirement.md, the tests named here and iam_collection.py"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author has not read the inherited files that the requirement names, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

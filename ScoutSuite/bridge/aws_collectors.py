@@ -13,6 +13,7 @@ from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from piarun.providers.aws.facade.eventbridge import EventBridgeFacade
 from piarun.providers.aws.facade.glue_audit import GlueAuditFacade
 from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.identitycenter import IdentityCenterFacade
 from piarun.providers.aws.facade.inspector2 import Inspector2Facade
 from piarun.providers.aws.facade.kinesis import KinesisFacade
@@ -57,6 +58,7 @@ from piarun.providers.aws.resources.elbv2.waf_exposure import cdn_catalog, class
 from piarun.providers.aws.resources.glue_audit import GlueAudit
 from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
 from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_attack_paths
+from piarun.providers.aws.resources.iam.base import IAM
 from piarun.providers.aws.resources.iam.collection_completeness import iam_identity_inventory
 from piarun.providers.aws.resources.iam.data_paths_p6d import annotate_p6d_data_paths, SCHEMA
 from piarun.providers.aws.resources.iam.p3d_s3_grants import annotate_instance_s3_grants
@@ -89,8 +91,8 @@ __all__ = [
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CognitoPublic', 'CognitoPublicFacade',
     'DocDBPublic', 'DocDBPublicFacade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic',
     'EKSPublicFacade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade',
-    'IdentityCenter', 'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade',
-    'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
+    'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade',
+    'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
     'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade',
     'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
     'SSMPublicFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade',

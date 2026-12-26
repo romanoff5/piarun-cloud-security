@@ -326,48 +326,6 @@
     "function_lines": 59
    }
   },
-  "ScoutSuite/providers/aws/facade/iam.py": {
-   "": {
-    "file_lines": 556
-   },
-   "IAMFacade": {
-    "class_lines": 543
-   },
-   "IAMFacade._get_and_set_inline_policies": {
-    "cognitive": 28,
-    "cyclomatic": 13,
-    "function_lines": 52
-   },
-   "IAMFacade._get_and_set_p4b2_managed_attachments": {
-    "cognitive": 31,
-    "cyclomatic": 12
-   },
-   "IAMFacade._get_and_set_p4b2_managed_attachments.collect": {
-    "cognitive": 19
-   },
-   "IAMFacade._get_and_set_p4b2_user_groups": {
-    "cognitive": 29,
-    "cyclomatic": 11
-   },
-   "IAMFacade._get_and_set_p4b2_user_groups.collect": {
-    "cognitive": 19
-   },
-   "IAMFacade._get_and_set_p4b_attached_policies": {
-    "cognitive": 33,
-    "cyclomatic": 12
-   },
-   "IAMFacade._get_and_set_p4b_attached_policies.fetch": {
-    "cognitive": 22
-   },
-   "IAMFacade.get_credential_reports": {
-    "cyclomatic": 11
-   },
-   "IAMFacade.validate_p4b2_role_trusts": {
-    "cognitive": 34,
-    "cyclomatic": 13,
-    "function_lines": 66
-   }
-  },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
     "file_lines": 325
@@ -538,36 +496,6 @@
   "ScoutSuite/providers/aws/resources/elbv2/load_balancers.py": {
    "LoadBalancers.fetch_all": {
     "cognitive": 19
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/base.py": {
-   "": {
-    "file_lines": 213
-   },
-   "IAM": {
-    "class_lines": 200
-   },
-   "IAM._parse_action": {
-    "parameters": 10
-   },
-   "IAM._parse_actions": {
-    "parameters": 10
-   },
-   "IAM._parse_resource": {
-    "parameters": 10
-   },
-   "IAM.finalize": {
-    "cognitive": 67,
-    "cyclomatic": 28,
-    "function_lines": 92,
-    "nesting": 7
-   }
-  },
-  "ScoutSuite/providers/aws/resources/iam/credentialreports.py": {
-   "CredentialReports._user_has_hardware_mfa_devices": {
-    "cognitive": 23,
-    "cyclomatic": 11,
-    "nesting": 5
    }
   },
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {

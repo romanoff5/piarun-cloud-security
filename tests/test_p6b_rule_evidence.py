@@ -19,11 +19,11 @@ from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
 from ScoutSuite.providers.aws.facade.config import ConfigFacade
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
-from ScoutSuite.providers.aws.facade.iam import IAMFacade
+from piarun.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade
 from ScoutSuite.providers.aws.resources.config.base import Config
-from ScoutSuite.providers.aws.resources.iam.credentialreports import CredentialReports
+from piarun.providers.aws.resources.iam.credentialreports import CredentialReports
 from tests import rule_runs, test_p6b_danger_rules as danger, test_p6b_warning_rules as warning
 from tests.test_p6b_danger_rules import DEFAULT, REGION, ROOT, aws_call, evaluate, flagged, in_vpc, regional
 from tests import test_p6e_api_gateway as api_gateway, test_p6e_cis_evidence as cis, test_p6e_opensearch as opensearch
@@ -242,10 +242,10 @@ def test_denied_reads_leave_a_marker_and_an_issue():
     stack, topic, disk = {'StackName': 'demo'}, {'TopicArn': 'arn:topic'}, {'SnapshotId': 'snap-1'}
     iam, rds = IAMFacade(Mock()), RDSFacade(Mock())
     for function, client, args in (
-            (iam._get_and_set_user_login_profile, failing_client('get_login_profile'), (user,)),
-            (iam._get_and_set_user_access_keys, failing_client('list_access_keys'), (user,)),
-            (iam._get_and_set_user_mfa_devices, failing_client('list_mfa_devices'), (user,)),
-            (iam._get_and_set_group_users, failing_client('get_group'), (group,)),
+            (iam._add_user_login_profile, failing_client('get_login_profile'), (user,)),
+            (iam._add_user_access_keys, failing_client('list_access_keys'), (user,)),
+            (iam._add_user_mfa_devices, failing_client('list_mfa_devices'), (user,)),
+            (iam._add_group_users, failing_client('get_group'), (group,)),
             (rds._get_and_set_snapshot_attributes, failing_client('describe_db_snapshot_attributes'), (snapshot, REGION)),
             (rds._get_and_set_cluster_snapshot_attributes,
              failing_client('describe_db_cluster_snapshot_attributes'), (cluster, REGION)),
