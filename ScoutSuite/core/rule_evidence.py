@@ -45,59 +45,9 @@ from ScoutSuite.core.evidence.ecs import (
 # efs
 from ScoutSuite.core.evidence.efs import classify_efs_encryption
 # eks
-from ScoutSuite.core.address_ranges import whole_internet
-from ScoutSuite.core.evidence import eks
-from ScoutSuite.core.evidence.states import _p3a_status, _p5d_state
-
-def classify_eks_control_plane_audit(cluster):
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    status = cluster.get('audit_logging_enabled')
-    if status is True:
-        return 'secure'
-    if status is False:
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_eks_api_endpoint(cluster):
-    """Public endpoint exposure requires explicit CIDR evidence."""
-    if not isinstance(cluster, dict):
-        return 'unknown'
-    public = cluster.get('public_endpoint_access')
-    if public is False:
-        return 'secure'
-    if public is not True:
-        return 'unknown'
-    cidrs = cluster.get('public_access_cidrs')
-    if not isinstance(cidrs, list) or not cidrs or any(
-            not isinstance(value, str) for value in cidrs):
-        return 'unknown'
-    return 'insecure' if whole_internet(cidrs) else 'secure'
-
-
-def classify_p3a_eks_cluster_admin(resource):
-    return _p3a_status(resource, 'admin_grant_status', ('cluster_admin',),
-                       (), ('not_detected', 'admin'))
-
-
-def classify_p3a_eks_admin(resource):
-    return _p3a_status(resource, 'admin_grant_status', ('admin',),
-                       (), ('not_detected', 'cluster_admin'))
-
-
-def classify_p5d_eks_cluster(resource):
-    return _p5d_state(resource, 'p5d_workload_identity_status')
-
-
-eks.POLICIES.update({
-    'p5d-eks-cluster-v1': classify_p5d_eks_cluster,
-    'eks-api-cluster-admin-v1': classify_p3a_eks_cluster_admin,
-    'eks-api-wide-admin-v1': classify_p3a_eks_admin,
-    'eks-api-endpoint-v1': classify_eks_api_endpoint,
-    'eks-control-plane-audit-v1': classify_eks_control_plane_audit,
-})
-
+from ScoutSuite.core.evidence.eks import (
+    classify_eks_control_plane_audit, classify_eks_api_endpoint, classify_p3a_eks_cluster_admin, classify_p3a_eks_admin,
+    classify_p5d_eks_cluster)
 # elb
 import json
 from functools import lru_cache
