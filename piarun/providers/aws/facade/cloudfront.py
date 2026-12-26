@@ -1,16 +1,17 @@
-from ScoutSuite.core.console import print_exception
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
-from ScoutSuite.bridge.aws_collectors import collect_token_pages, PaginationError
+"""Distributions of CloudFront, which has no Region."""
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, report_failure
+from piarun.providers.aws.facade.pagination import collect_token_pages, PaginationError
 
 
-class CloudFront(AWSBaseFacade):
+class CloudFrontFacade(AWSBaseFacade):
     async def get_distributions(self):
-        client = AWSFacadeUtils.get_client('cloudfront', self.session)
-        if client is None:
+        """Every distribution of the account, or those that were read before a failure."""
+        cloudfront_client = AWSFacadeUtils.get_client('cloudfront', self.session)
+        if cloudfront_client is None:
             return []
         try:
             return await collect_token_pages(
-                client.list_distributions,
+                cloudfront_client.list_distributions,
                 items_path=('DistributionList', 'Items'),
                 input_token='Marker',
                 output_token=('DistributionList', 'NextMarker'),
@@ -19,7 +20,7 @@ class CloudFront(AWSBaseFacade):
                 scope='cloudfront'
             )
         except PaginationError as error:
-            print_exception(
+            report_failure(
                 'Unable to retrieve complete CloudFront distribution list '
                 f'({error.reason_code})'
             )

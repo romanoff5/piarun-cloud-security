@@ -15,7 +15,7 @@ SERVICES = {
     'backup': ('backup', 'BackupPublicFacade', ACCOUNT),
     'bedrock': ('bedrock', 'BedrockFacade', ()),
     'cloudformation': ('cloudformation', 'CloudFormation', ()),
-    'cloudfront': ('cloudfront', 'CloudFront', ()),
+    'cloudfront': ('cloudfront', 'CloudFrontFacade', ()),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade', ()),
     'cloudwatch': ('cloudwatch', 'CloudWatch', ()),
     'codebuild': ('codebuild', 'CodeBuild', ()),

@@ -7,7 +7,7 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.cloudfront import CloudFront
+from piarun.providers.aws.facade.cloudfront import CloudFrontFacade
 from ScoutSuite.providers.aws.facade.sqs import SQSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
@@ -29,7 +29,7 @@ class TestCloudFrontPagination(TestCase):
                     'Items': [{'Id': 'A'}]}},
                 {'DistributionList': {'IsTruncated': False, 'Items': [{'Id': 'B'}]}}
             ]
-            facade = CloudFront.__new__(CloudFront)
+            facade = CloudFrontFacade.__new__(CloudFrontFacade)
             facade.session = Mock()
             with patch.object(AWSFacadeUtils, 'get_client', return_value=client):
                 result = await facade.get_distributions()
@@ -49,7 +49,7 @@ class TestCloudFrontPagination(TestCase):
     def test_missing_next_marker_is_incomplete_not_silent_empty(self):
         async def scenario():
             context = RunContext('aws').setup()
-            facade = CloudFront.__new__(CloudFront)
+            facade = CloudFrontFacade.__new__(CloudFrontFacade)
             facade.session = Mock()
             client = Mock()
             client.list_distributions.return_value = {

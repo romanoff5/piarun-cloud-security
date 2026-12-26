@@ -6,6 +6,9 @@
   "files": [
     "piarun/providers/aws/facade/directconnect.py",
     "piarun/providers/aws/facade/route53.py",
+    "piarun/providers/aws/resources/cloudfront/__init__.py",
+    "piarun/providers/aws/resources/cloudfront/base.py",
+    "piarun/providers/aws/resources/cloudfront/distributions.py",
     "piarun/providers/aws/resources/directconnect/__init__.py",
     "piarun/providers/aws/resources/directconnect/base.py",
     "piarun/providers/aws/resources/directconnect/connections.py",

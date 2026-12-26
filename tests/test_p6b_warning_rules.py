@@ -16,7 +16,8 @@ from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
-from ScoutSuite.providers.aws.resources.cloudfront.distributions import Distributions
+from piarun.providers.aws.resources.cloudfront.distributions import Distributions
+from piarun.providers.aws.resources.cloudfront.origins import origin_protocol_policies
 from ScoutSuite.providers.aws.resources.cloudtrail.base import CloudTrail
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
@@ -467,5 +468,4 @@ def test_an_earlier_deny_still_hides_a_later_allow_all():
 
 
 def test_missing_origins_are_unknown_not_an_empty_list():
-    assert Distributions._origin_protocol_policies(None) is None
-    assert Distributions._origin_protocol_policies({'Quantity': 0, 'Items': []}) == []
+    assert [origin_protocol_policies(origins) for origins in (None, {'Quantity': 0, 'Items': []})] == [None, []]
