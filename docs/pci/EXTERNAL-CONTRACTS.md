@@ -70,6 +70,8 @@ follows the content of list elements. Rows in JSONL have the additional field `r
 
 `scout PROVIDER` with the flags of `--help`, and `scout-report`. Python: `ScoutSuite.__main__.run` and `run_async` with their present keyword arguments, until PCI-11.
 
+`--engine inherited|piarun` selects the engine during PCI-04 and goes with [ticket 100](../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md). If it was given, `last_run.run_parameters.engine` names the engine.
+
 | Exit code | Meaning |
 |---|---|
 | 0 | Finished; no error was logged |

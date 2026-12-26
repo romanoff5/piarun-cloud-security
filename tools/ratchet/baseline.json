@@ -11,27 +11,20 @@
  "violations": {
   "ScoutSuite/__main__.py": {
    "": {
-    "file_lines": 918
-   },
-   "_extract_run_args": {
-    "function_lines": 68
+    "file_lines": 743
    },
    "_run_impl": {
     "cognitive": 120,
     "cyclomatic": 63,
-    "function_lines": 407,
+    "function_lines": 395,
     "parameters": 63
-   },
-   "_run_sync": {
-    "function_lines": 144,
-    "parameters": 64
    },
    "run": {
     "function_lines": 71,
     "parameters": 63
    },
    "run_async": {
-    "function_lines": 157,
+    "function_lines": 156,
     "parameters": 64
    }
   },
@@ -174,14 +167,10 @@
    }
   },
   "ScoutSuite/core/processingengine.py": {
-   "ProcessingEngine": {
-    "class_lines": 156
-   },
    "ProcessingEngine.run": {
-    "cognitive": 89,
-    "cyclomatic": 20,
-    "function_lines": 118,
-    "nesting": 7
+    "cognitive": 52,
+    "cyclomatic": 14,
+    "function_lines": 78
    }
   },
   "ScoutSuite/core/rule.py": {

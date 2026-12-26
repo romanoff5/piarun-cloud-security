@@ -1,0 +1,46 @@
+{
+  "component": "Bridge between the scanner and the new engine, with its tests",
+  "ticket": ".scratch/pci-01r/issues/94-bridge-and-package.md",
+  "date": "2026-12-26",
+  "kind": "adapter",
+  "files": [
+    "ScoutSuite/bridge/*.py",
+    "tests/engine_choice.py",
+    "tests/test_engine_option.py",
+    "tests/test_bridge_gaps.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/__main__.py, ScoutSuite/core/ (processingengine.py, ruleset.py, rule.py, fs.py, run_context.py, rule_evidence.py, finding_confidence.py, finding_cards.py), ScoutSuite/providers/aws/ (preflight.py, coverage_matrix.py)",
+      "used_for": "Places where the bridge connects, and fields of a finding that only the scanner knows"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun: contracts, engine, model, rules",
+      "used_for": "Interface of the new engine"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/94-bridge-and-package.md, docs/pci/EXTERNAL-CONTRACTS.md, decision E-40",
+      "used_for": "Option, gaps, unchanged output"
+    }
+  ],
+  "decisions": [
+    "The bridge has no judgement of its own: the engine decides about items, and the evidence of the scanner can only add that data is missing",
+    "A gap whose name is no service of the provider concerns the whole account",
+    "An error never leads to the other engine, so a report cannot have findings of an engine that nobody chose",
+    "It belongs to the old side and goes with it (docs/adr/0001)"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 94, notes of the engine session, and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Needed: the bridge and its tests belong to the old side"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic data of AWS, Azure storage accounts and Google Cloud storage. Ticket 95 compares all rules of all providers"
+}

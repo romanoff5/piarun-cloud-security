@@ -56,6 +56,20 @@ def check_piarun(source):
     return count
 
 
+def check_bridge(provider, ruleset):
+    """The new engine evaluates the installed default ruleset. Nothing was collected, so every finding has to say so."""
+    import ScoutSuite
+    from ScoutSuite.bridge.run import evaluate
+    from ScoutSuite.core.run_context import RunContext
+    enabled = [rule for rules in ruleset.rules.values() for rule in rules if rule.enabled]
+    metadata = Path(ScoutSuite.__file__).parent / 'providers' / provider / 'metadata.json'
+    scan = SimpleNamespace(provider_code=provider, account_id='000000000000', services={}, metadata_path=metadata,
+                           service_list=sorted({rule.path.split('.')[0] for rule in enabled}))
+    evaluate(scan, RunContext(provider=provider), ruleset, [], [])
+    statuses = [finding['assessment_status'] for data in scan.services.values() for finding in data['findings'].values()]
+    assert statuses and statuses == ['incomplete'] * len(enabled), provider
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, required=True)
@@ -144,7 +158,7 @@ def main():
         ERRORS_LIST.clear()
         for provider in ('aws', 'azure', 'gcp'):
             rules = Ruleset(cloud_provider=provider, filename='default.json')
-            assert rules.rules
+            check_bridge(provider, rules)
             for definitions in rules.rules.values():
                 for rule in definitions:
                     if getattr(rule, 'evidence_policy', None):
@@ -162,7 +176,7 @@ def main():
                       installed_archive_sha256=origin['archive_info']['hashes']['sha256'])
         result['checks'] += ['all-source-assets-sha256', 'installed-cli-entry',
                             'aws-azure-gcp-rules-and-reports', 'installed-rule-evidence-policies',
-                            'piarun-without-scoutsuite']
+                            'piarun-without-scoutsuite', 'default-rulesets-with-piarun']
     guard.assert_no_violations()
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

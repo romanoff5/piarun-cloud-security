@@ -43,6 +43,38 @@ Remove the option; the bridge has no other user.
   parameters of the Python functions. Left out: times, item keys (they can contain a time), the order of gaps, and the paths and line numbers of errors.
 - [`test_collection_gaps_arrive.py`](../../../tests/test_collection_gaps_arrive.py) holds the list below.
 
+## Part 2, bridge and option (2026-12-26)
+
+`scout PROVIDER --engine inherited|piarun`. Without it, nothing of `piarun` is loaded, and the report has no new field.
+
+| Check | Where |
+|---|---|
+| All 19 synthetic scans, a policy profile and a benchmark profile leave the same exit code, files and results with both engines. That includes exceptions, `--update`, `--local`, JSON, SQLite and `--strict-completeness`. Only the order of items in a list may differ | [`test_engine_option.py`](../../../tests/test_engine_option.py) |
+| Exports and the comparison of two reports see no change between the engines | Same file |
+| All 25 kinds of gaps arrive, also G-21 to G-24, which the inherited engine loses. A gap with a name or status that nobody knows makes the services incomplete | [`test_bridge_gaps.py`](../../../tests/test_bridge_gaps.py) |
+| An error in the new engine, or a ruleset that cannot be read, ends with exit code 106 and no report | `test_engine_option.py` |
+| The installed package evaluates the default rulesets of AWS, Azure and Google Cloud with the new engine | `tools/verify_distribution.py`, in the CI for wheel and source distribution on Linux and Windows |
+
+Time for 1,500 resources: 2.1 s with the bridge, 4.6 s with the inherited engine (one computer, two runs each).
+
+**What differs from the design below**
+
+- G-18 to G-20 still come from the coverage matrix, which runs after the rules for both engines. In the inventory as well, they would mark flagged findings as incomplete, which today's report does not.
+- Names of the SDK are translated by the table of the permission preflight. It also knows that `vpc` is read through `ec2`.
+- `run()` and `run_async()` have no parameter for the engine: only the command line has the option. Both functions are at the limit of the architecture ratchet, and another parameter needs an exception by the owner.
+- If the scanner could not read a rule that `piarun` can read, nobody checks its evidence, so its finding is incomplete.
+- The fields of policy profiles moved from the loop of the inherited engine to a function that both engines use. The inherited engine judges as before.
+
+**For the owner**
+
+| Question | What happens now |
+|---|---|
+| X-35: `detailed.json` for AWS has one entry with `versions`. The inherited engine makes `ec2-security-group-opens-SSH-port-to-all-in_use` (danger) and `-not_used` (warning) of it | `piarun` makes one rule `ec2-security-group-opens-SSH-port-to-all` with level danger. No insecure item is lost, but the IDs and one level change, and exceptions for the two IDs have no effect. [RULE-FORMAT.md](../../../docs/pci/RULE-FORMAT.md) calls `versions` a note. A change belongs into `piarun` or the ruleset |
+| `cis-1.1.0` for Google Cloud names two rule files without `.json` (X-25) | With the new engine **every** finding of such a scan is incomplete, because nobody knows the service of the two files |
+| Is an option for Python programs needed before the new engine becomes the default (ticket 99)? | They could not go back |
+
+Not tested: Kubernetes, DigitalOcean, Aliyun and Oracle Cloud with the bridge ([ticket 95](95-compare-both-engines.md) compares all rules), and real accounts.
+
 ## Kinds of collection gaps
 
 "Sample" is the name in [`gap_samples.py`](../../../tests/gap_samples.py), or an older test. Ways into a finding today:
@@ -77,7 +109,7 @@ Remove the option; the bridge has no other user.
 | G-19 | No request succeeded in a selected Region, or no evidence was checked | `aws/coverage_matrix.py` | No gap; row `UNKNOWN` or `NOT_ASSESSED` | Matrix only | G-19 |
 | G-20 | A Region has a field that says "partial", "denied" or similar, such as `trails_inventory_status` | `aws/coverage_matrix.py`, from the data | No gap; row `PARTIAL` with `collector_gaps` | Matrix only | `test_aws_coverage_matrix.py`, `test_explicit_collector_partial_page_...` |
 
-### Gaps that do not arrive today
+### Gaps that do not arrive with the inherited engine
 
 The findings look clean. [X-30 and X-33](../../../docs/pci/PCI-02/DISAGREEMENTS.md). Without the option this stays as it is.
 
@@ -151,8 +183,3 @@ G-25 could not be repaired by a bridge, because the collector told nobody about 
 ### Cost
 
 6,000 resources: 0.7 s to the model and 0.2 s back, against 13 s that the inherited engine needs for the rules.
-
-### Open for part 2
-
-- The option, the bridge and the tests with the option.
-- Each sample above runs with `--engine piarun`. G-01 to G-24 have to arrive.

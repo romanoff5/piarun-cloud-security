@@ -4,7 +4,7 @@ from ScoutSuite.core.item_identity import add_item_keys
 from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 from ScoutSuite.core.finding_cards import build_resource_cards
-from ScoutSuite.core.policy_profiles import COMPLIANCE_PROFILE_ID, policy_requirement_for
+from ScoutSuite.core.policy_profiles import add_policy_fields
 from ScoutSuite.utils import manage_dictionary
 
 from ScoutSuite.core.undetermined import apply_evidence
@@ -88,47 +88,7 @@ class ProcessingEngine:
                         apply_evidence(rule, finding, evaluate_rule_evidence(
                             rule, cloud_provider.services, finding['items']))
                         add_item_keys(finding, cloud_provider.services)
-                        requirement = policy_requirement_for(rule)
-                        if requirement:
-                            policy_values = getattr(self.ruleset, 'policy_thresholds', {}) or {}
-                            explicit = (getattr(self.ruleset, 'profile_id', None)
-                                        == COMPLIANCE_PROFILE_ID
-                                        and requirement in policy_values
-                                        and rule.level in ('warning', 'danger'))
-                            finding['finding_category'] = 'policy_dependent'
-                            finding['policy_requirement'] = requirement
-                            finding['severity_assigned'] = bool(explicit)
-                            if explicit:
-                                finding['finding_disposition'] = (
-                                    'POLICY_VIOLATION' if finding['flagged_items']
-                                    else 'POLICY_CHECK')
-                                finding['policy_threshold'] = policy_values[requirement]
-                            else:
-                                # A custom legacy ruleset cannot silently promote
-                                # policy-dependent observations to warning/danger.
-                                finding['level'] = 'review'
-                                finding['finding_disposition'] = 'REVIEW'
-                                if finding.get('assessment_status') != 'incomplete':
-                                    finding['assessment_status'] = 'review'
-                        profile_id = getattr(self.ruleset, 'profile_id', None)
-                        if profile_id:
-                            finding['policy_profile'] = {
-                                'id': profile_id,
-                                'version': self.ruleset.profile_version
-                            }
-                        benchmark = getattr(self.ruleset, 'benchmark', None)
-                        if benchmark:
-                            mappings = getattr(self.ruleset, 'control_mappings', {})
-                            entries = mappings.get(rule.filename, [])
-                            if entries:
-                                finding['standard_mappings'] = [{
-                                    'benchmark_id': benchmark['id'],
-                                    'benchmark_version': benchmark['version'],
-                                    'control_id': entry['control_id'],
-                                    'coverage': 'candidate',
-                                    'compliance_verified': False,
-                                } for entry in entries]
-
+                        add_policy_fields(finding, rule, self.ruleset)
                 except Exception as e:
                     print_exception(f'Failed to process rule defined in {rule.filename}: {e}')
                     # Never encode a failed evaluation as an empty compliant result.

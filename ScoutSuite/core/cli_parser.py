@@ -381,11 +381,11 @@ class ScoutSuiteArgumentParser:
                             action='store',
                             nargs='?',
                             help='Additional output to the specified file')
-        # parser.add_argument('--resume',
-        #                     dest='resume',
-        #                     default=False,
-        #                     action='store_true',
-        #                     help='Complete a partial (throttled) run')
+        parser.add_argument('--engine',
+                            dest='engine',
+                            default=None,
+                            choices=['inherited', 'piarun'],
+                            help='Engine that evaluates the rules: inherited (the default) or piarun, the new one.')
         parser.add_argument('--update',
                             dest='update',
                             default=False,

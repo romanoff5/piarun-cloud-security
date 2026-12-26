@@ -206,7 +206,6 @@ async def run_async(provider: str,
             force_write=force_write,
             debug=debug,
             quiet=quiet,
-            log_file=log_file,
             no_browser=no_browser,
             programmatic_execution=programmatic_execution,
             strict_completeness=strict_completeness,
@@ -219,150 +218,40 @@ async def run_async(provider: str,
         await context.aclose()
 
 
-async def _run_sync(provider: str,
-                    profile: Optional[str] = None,
-                    aws_access_key_id: Optional[str] = None,
-                    aws_secret_access_key: Optional[str] = None,
-                    aws_session_token: Optional[str] = None,
-                    cli: bool = False,
-                    user_account: bool = False,
-                    user_account_browser: bool = False,
-                    msi: bool = False,
-                    service_principal: bool = False,
-                    file_auth: Optional[str] = None,
-                    client_id: Optional[str] = None,
-                    client_secret: Optional[str] = None,
-                    username: Optional[str] = None,
-                    password: Optional[str] = None,
-                    tenant_id: Optional[str] = None,
-                    subscription_ids: Optional[List[str]] = None,
-                    all_subscriptions: bool = False,
-                    service_account: Optional[str] = None,
-                    project_id: Optional[str] = None,
-                    folder_id: Optional[str] = None,
-                    organization_id: Optional[str] = None,
-                    all_projects: bool = False,
-                    access_key_id: Optional[str] = None,
-                    access_key_secret: Optional[str] = None,
-                    kubernetes_cluster_provider: Optional[str] = None,
-                    kubernetes_config_file: Optional[str] = None,
-                    kubernetes_context: Optional[str] = None,
-                    kubernetes_persist_config: bool = True,
-                    kubernetes_azure_subscription_id: Optional[str] = None,
-                    token: Optional[str] = None,
-                    access_key: Optional[str] = None,
-                    access_secret: Optional[str] = None,
-                    report_name: Optional[str] = None,
-                    report_dir: Optional[str] = None,
-                    timestamp: bool = False,
-                    services: Optional[List[str]] = None,
-                    skipped_services: Optional[List[str]] = None,
-                    list_services: Optional[bool] = None,
-                    result_format: str = 'json',
-                    database_name: Optional[str] = None,
-                    host_ip: str = '127.0.0.1',
-                    host_port: int = 8000,
-                    max_workers: int = 10,
-                    regions: Optional[List[str]] = None,
-                    excluded_regions: Optional[List[str]] = None,
-                    fetch_local: bool = False,
-                    update: bool = False,
-                    max_rate: Optional[int] = None,
-                    ip_ranges: Optional[List[str]] = None,
-                    ip_ranges_name_key: str = 'name',
-                    ruleset: str = 'default.json',
-                    exceptions: Optional[str] = None,
-                    force_write: bool = False,
-                    debug: bool = False,
-                    quiet: bool = False,
-                    log_file: Optional[str] = None,
-                    no_browser: bool = False,
-                    programmatic_execution: bool = False,
-                    strict_completeness: bool = False,
-                    cdn_ranges_update: bool = True,
-                    external_waf_dns: bool = False,
-                    waf_domains: Optional[List[str]] = None,
-                    preflight: bool = False) -> int:
-    """Internal synchronous entry point that creates and manages its own loop.
-    
-    This is called by run_from_cli() after parsing arguments.
-    It creates a fresh event loop and manages its lifecycle completely.
-    """
-    context = RunContext(
-        provider=provider,
-        max_workers=max_workers,
-        max_rate=max_rate
-    )
-    
+async def _run_sync(provider: str, max_workers: int = 10, max_rate: Optional[int] = None, **options: Any) -> int:
+    """Run one scan for the command line. options: the other parameters of _run_impl()."""
+    context = RunContext(provider=provider, max_workers=max_workers, max_rate=max_rate)
     context.setup()
     try:
-        try:
-            return await _run_impl(
-                context=context,
-                provider=provider,
-                profile=profile,
-                aws_access_key_id=aws_access_key_id,
-                aws_secret_access_key=aws_secret_access_key,
-                aws_session_token=aws_session_token,
-                cli=cli, user_account=user_account,
-                user_account_browser=user_account_browser,
-                msi=msi, service_principal=service_principal,
-                file_auth=file_auth,
-                tenant_id=tenant_id,
-                subscription_ids=subscription_ids,
-                all_subscriptions=all_subscriptions,
-                client_id=client_id, client_secret=client_secret,
-                username=username, password=password,
-                service_account=service_account,
-                project_id=project_id,
-                folder_id=folder_id,
-                organization_id=organization_id,
-                all_projects=all_projects,
-                access_key_id=access_key_id,
-                access_key_secret=access_key_secret,
-                kubernetes_cluster_provider=kubernetes_cluster_provider,
-                kubernetes_config_file=kubernetes_config_file,
-                kubernetes_context=kubernetes_context,
-                kubernetes_persist_config=kubernetes_persist_config,
-                kubernetes_azure_subscription_id=kubernetes_azure_subscription_id,
-                token=token,
-                access_key=access_key,
-                access_secret=access_secret,
-                report_name=report_name,
-                report_dir=report_dir,
-                timestamp=timestamp,
-                services=services or [],
-                skipped_services=skipped_services or [],
-                list_services=list_services,
-                result_format=result_format,
-                database_name=database_name,
-                host_ip=host_ip,
-                host_port=host_port,
-                regions=regions or [],
-                excluded_regions=excluded_regions or [],
-                fetch_local=fetch_local,
-                update=update,
-                ip_ranges=ip_ranges or [],
-                ip_ranges_name_key=ip_ranges_name_key,
-                ruleset=ruleset,
-                exceptions=exceptions,
-                force_write=force_write,
-                debug=debug,
-                quiet=quiet,
-                log_file=log_file,
-                no_browser=no_browser,
-                programmatic_execution=programmatic_execution,
-                strict_completeness=strict_completeness,
-            cdn_ranges_update=cdn_ranges_update,
-            external_waf_dns=external_waf_dns,
-            waf_domains=waf_domains,
-            preflight=preflight
-            )
-        except (KeyboardInterrupt, SystemExit):
-            print_info('Exiting')
-            return 130
+        return await _run_impl(context=context, provider=provider, **options)
+    except (KeyboardInterrupt, SystemExit):
+        print_info('Exiting')
+        return 130
     finally:
         await context.aclose()
+
+
+def _assess(cloud_provider, context, engine, ruleset, ip_ranges):
+    """Evaluate the rules with the chosen engine. Returns the ruleset."""
+    collection_errors = list(context.errors)
+    finding_rules = Ruleset(
+        cloud_provider=cloud_provider.provider_code,
+        environment_name=cloud_provider.environment,
+        filename=ruleset,
+        ip_ranges=ip_ranges,
+        account_id=cloud_provider.account_id
+    )
+    if engine == 'piarun':
+        from ScoutSuite.bridge.run import evaluate  # Without the option, nothing of piarun is loaded.
+        evaluate(cloud_provider, context, finding_rules, ip_ranges, collection_errors)
+    else:
+        ProcessingEngine(finding_rules).run(cloud_provider)
+    return finding_rules
+
+
+def _run_parameters(engine, **selection):
+    """What the report says about the run. The engine only if somebody chose it, so that other reports stay the same."""
+    return {**selection, 'engine': engine} if engine else selection
 
 
 async def _run_impl(context: RunContext,
@@ -420,7 +309,7 @@ async def _run_impl(context: RunContext,
                     force_write: bool = False,
                     debug: bool = False,
                     quiet: bool = False,
-                    log_file: Optional[str] = None,
+                    engine: Optional[str] = None,
                     no_browser: bool = False,
                     programmatic_execution: bool = False,
                     strict_completeness: bool = False,
@@ -630,15 +519,7 @@ async def _run_impl(context: RunContext,
     # Analyze config
     try:
         print_info('Running rule engine')
-        finding_rules = Ruleset(
-            cloud_provider=cloud_provider.provider_code,
-            environment_name=cloud_provider.environment,
-            filename=ruleset,
-            ip_ranges=ip_ranges,
-            account_id=cloud_provider.account_id
-        )
-        processing_engine = ProcessingEngine(finding_rules)
-        processing_engine.run(cloud_provider)
+        finding_rules = _assess(cloud_provider, context, engine, ruleset, ip_ranges)
     except Exception as e:
         print_exception('Failure while running rule engine: {}'.format(e))
         return 106
@@ -697,12 +578,8 @@ async def _run_impl(context: RunContext,
     # Finalize
     try:
         print_info('Running post-processing engine')
-        run_parameters = {
-            'services': services,
-            'skipped_services': skipped_services,
-            'regions': regions,
-            'excluded_regions': excluded_regions,
-        }
+        run_parameters = _run_parameters(
+            engine, services=services, skipped_services=skipped_services, regions=regions, excluded_regions=excluded_regions)
         cloud_provider.postprocessing(report.current_time, finding_rules, run_parameters)
     except Exception as e:
         print_exception('Failure while running post-processing engine: {}'.format(e))
@@ -849,70 +726,18 @@ def run(provider,
 
 
 def _extract_run_args(args: dict) -> dict:
-    """Extract run arguments from parsed CLI args dict."""
-    return {
-        'provider': args.get('provider'),
-        'profile': args.get('profile'),
-        'aws_access_key_id': args.get('aws_access_key_id'),
-        'aws_secret_access_key': args.get('aws_secret_access_key'),
-        'aws_session_token': args.get('aws_session_token'),
-        'cli': args.get('cli'),
-        'user_account': args.get('user_account'),
-        'user_account_browser': args.get('user_account_browser'),
-        'msi': args.get('msi'),
-        'service_principal': args.get('service_principal'),
-        'file_auth': args.get('file_auth'),
-        'client_id': args.get('client_id'),
-        'client_secret': args.get('client_secret'),
-        'username': args.get('username'),
-        'password': args.get('password'),
-        'tenant_id': args.get('tenant_id'),
-        'subscription_ids': args.get('subscription_ids'),
-        'all_subscriptions': args.get('all_subscriptions'),
-        'service_account': args.get('service_account'),
-        'folder_id': args.get('folder_id'),
-        'organization_id': args.get('organization_id'),
-        'all_projects': args.get('all_projects'),
-        'access_key_id': args.get('access_key_id'),
-        'access_key_secret': args.get('access_key_secret'),
-        'project_id': args.get('project_id'),
-        'kubernetes_cluster_provider': args.get('kubernetes_cluster_provider'),
-        'kubernetes_config_file': args.get('kubernetes_config_file'),
-        'kubernetes_context': args.get('kubernetes_context'),
-        'kubernetes_persist_config': args.get('kubernetes_persist_config'),
-        'kubernetes_azure_subscription_id': args.get('kubernetes_azure_subscription_id'),
-        'token': args.get('token'),
-        'access_key': args.get('access_key'),
-        'access_secret': args.get('access_secret'),
-        'report_name': args.get('report_name'),
-        'report_dir': args.get('report_dir'),
-        'timestamp': args.get('timestamp'),
-        'services': args.get('services'),
-        'skipped_services': args.get('skipped_services'),
-        'list_services': args.get('list_services'),
-        'preflight': args.get('preflight', False),
-        'result_format': args.get('result_format'),
-        'database_name': args.get('database_name'),
-        'host_ip': args.get('host_ip'),
-        'host_port': args.get('host_port'),
-        'max_workers': args.get('max_workers'),
-        'regions': args.get('regions'),
-        'excluded_regions': args.get('excluded_regions'),
-        'fetch_local': args.get('fetch_local'),
-        'update': args.get('update'),
-        'max_rate': args.get('max_rate'),
-        'ip_ranges': args.get('ip_ranges'),
-        'ip_ranges_name_key': args.get('ip_ranges_name_key'),
-        'ruleset': args.get('ruleset'),
-        'exceptions': args.get('exceptions'),
-        'force_write': args.get('force_write'),
-        'debug': args.get('debug'),
-        'quiet': args.get('quiet'),
-        'log_file': args.get('log_file'),
-        'no_browser': args.get('no_browser'),
-        'programmatic_execution': False,
-        'strict_completeness': args.get('strict_completeness', False),
-        'cdn_ranges_update': args.get('cdn_ranges_update', True),
-        'external_waf_dns': args.get('external_waf_dns', False),
-        'waf_domains': args.get('waf_domains'),
-    }
+    """Arguments of _run_sync() from the parsed command line."""
+    taken = """
+        provider profile aws_access_key_id aws_secret_access_key aws_session_token cli user_account
+        user_account_browser msi service_principal file_auth client_id client_secret username password
+        tenant_id subscription_ids all_subscriptions service_account folder_id organization_id all_projects
+        access_key_id access_key_secret project_id kubernetes_cluster_provider kubernetes_config_file
+        kubernetes_context kubernetes_persist_config kubernetes_azure_subscription_id token access_key
+        access_secret report_name report_dir timestamp services skipped_services list_services result_format
+        database_name host_ip host_port max_workers regions excluded_regions fetch_local update max_rate
+        ip_ranges ip_ranges_name_key ruleset exceptions force_write debug quiet no_browser waf_domains
+        engine
+    """.split()
+    defaults = {'preflight': False, 'strict_completeness': False, 'cdn_ranges_update': True, 'external_waf_dns': False}
+    return {**{name: args.get(name) for name in taken}, **{name: args.get(name, value) for name, value in defaults.items()},
+            'programmatic_execution': False}

@@ -54,3 +54,33 @@ def policy_requirement_for(rule):
     if getattr(rule, "finding_category", None) != "policy_dependent":
         return None
     return getattr(rule, "policy_requirement", None)
+
+
+def add_policy_fields(finding, rule, ruleset):
+    """What a policy profile and a benchmark add to a finding. Without an explicit requirement it is only for review."""
+    requirement = policy_requirement_for(rule)
+    if requirement:
+        policy_values = getattr(ruleset, 'policy_thresholds', {}) or {}
+        explicit = (getattr(ruleset, 'profile_id', None) == COMPLIANCE_PROFILE_ID and requirement in policy_values
+                    and rule.level in ('warning', 'danger'))
+        finding.update(finding_category='policy_dependent', policy_requirement=requirement, severity_assigned=explicit)
+        if explicit:
+            finding['finding_disposition'] = 'POLICY_VIOLATION' if finding['flagged_items'] else 'POLICY_CHECK'
+            finding['policy_threshold'] = policy_values[requirement]
+        else:
+            # A custom legacy ruleset cannot silently promote policy-dependent observations to warning/danger.
+            finding.update(level='review', finding_disposition='REVIEW')
+            if finding.get('assessment_status') != 'incomplete':
+                finding['assessment_status'] = 'review'
+    _add_profile(finding, rule, ruleset)
+
+
+def _add_profile(finding, rule, ruleset):
+    if getattr(ruleset, 'profile_id', None):
+        finding['policy_profile'] = {'id': ruleset.profile_id, 'version': ruleset.profile_version}
+    benchmark = getattr(ruleset, 'benchmark', None)
+    entries = getattr(ruleset, 'control_mappings', {}).get(rule.filename, []) if benchmark else []
+    if entries:
+        finding['standard_mappings'] = [{
+            'benchmark_id': benchmark['id'], 'benchmark_version': benchmark['version'], 'control_id': entry['control_id'],
+            'coverage': 'candidate', 'compliance_verified': False} for entry in entries]

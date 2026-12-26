@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04: the new engine can be selected (2026-12-26)
+
+- [Ticket 94](.scratch/pci-01r/issues/94-bridge-and-package.md), part 2. **Before:** the scanner could not use the new engine. **After:** `--engine piarun` evaluates the rules with it. Without the option, results, exit codes
+  and files are the same. All providers have the option; no provider needs more permissions.
+- Both engines leave the same results for 19 synthetic scans and two profiles. Errors and missing inventories that the inherited engine loses (X-30, X-33) make the findings incomplete with the new one.
+- For the owner: X-35 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), `versions` in the ruleset `detailed.json`.
+- Checks on Windows, before the push: tests of the option, of all kinds of gaps and of today's output, tests of the inherited engine, all PCI gates. Inherited lines 57,751 (before 57,791).
+  **Not done yet:** the full Offline CI with the installed packages on Linux and Windows. Rollback: revert the commit, or leave out the option.
+
 ## Google Cloud without projects is a gap (2026-12-26)
 
 - [Ticket 103](.scratch/pci-01r/issues/103-d27-no-projects-is-a-gap.md) (X-34, E-43): when Google cannot list the projects at the moment, the report is incomplete and the exit code 200. Before, it was
