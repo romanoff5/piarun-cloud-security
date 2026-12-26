@@ -9,13 +9,13 @@ The owner decided on 2026-12-26 (E-44, E-45): eleven reasons are approved, five 
 | Provider | Rule files | With arguments | Decided alike as secure and insecure | Conditions | Not both met and not met | Cases | Differences |
 |---|---|---|---|---|---|---|---|
 | Aliyun | 18 | 18 | 15 | 14 | 1 | 206 | 40 |
-| AWS | 340 | 392 | 391 | 620 | 8 | 7,436 | 978 |
+| AWS | 340 | 392 | 391 | 620 | 8 | 7,443 | 978 |
 | Azure | 81 | 87 | 87 | 114 | 0 | 1,449 | 95 |
 | DigitalOcean | 29 | 29 | 29 | 31 | 0 | 343 | 29 |
 | Google Cloud | 119 | 125 | 124 | 163 | 0 | 2,085 | 153 |
 | Kubernetes | 174 | 179 | 146 | 381 | 3 | 3,861 | 428 |
 | OCI | 10 | 10 | 10 | 8 | 0 | 117 | 20 |
-| **All** | **771** | **840** | **802** | **1,331** | **12** | **15,497** | **1,743** |
+| **All** | **771** | **840** | **802** | **1,331** | **12** | **15,504** | **1,743** |
 
 Two of the 771 files came with the repair of DIFF-08. Before the repairs there were 769 files and 1,782 differences.
 
