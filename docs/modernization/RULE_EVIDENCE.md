@@ -36,3 +36,23 @@ Collection status fields added for this purpose:
 
 A report saved before these fields existed has no proof that the data was read. When it is evaluated again with
 `--local`, its findings stay visible and the affected rules are marked `incomplete`.
+
+## Policies with a classifier
+
+Other policies have a classifier: a function that says for one resource whether it is secure, insecure, unknown or not
+applicable. Each policy belongs to one service, in `ScoutSuite/core/evidence/SERVICE.py`. The module has these tables:
+
+| Table | Content |
+|---|---|
+| `POLICIES` | Policy and classifier |
+| `BOUND` | Policies whose classifier depends on the rule file or its arguments |
+| `AROUND` | Policies of rules that point at one value, whose classifier needs the object around it |
+| `CLAIMS` | What a finding claims, for example `POTENTIAL_ATTACK_PATH`. It limits how sure a finding can be |
+| `FACTS` | Attributes of a resource that a report may show. Never add one that can hold a secret |
+
+To add a policy, write the classifier and its entry in the module of the service that the `path` of the rule begins with.
+`ScoutSuite/core/evidence/owners.py` lists the services and refuses a policy that two of them own. A policy without an entry
+in `CLAIMS` claims an observed configuration, which can reach the confidence `HIGH`. **Name a claim if the evidence only
+correlates collected data and does not observe the risk itself.**
+
+A rule file of a user can name every policy that exists here. It needs no other field: the claim comes with the policy.

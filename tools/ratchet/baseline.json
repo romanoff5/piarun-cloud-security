@@ -76,6 +76,11 @@
     "parameters": 14
    }
   },
+  "ScoutSuite/core/evidence/elb.py": {
+   "classify_classic_elb_policy": {
+    "cyclomatic": 11
+   }
+  },
   "ScoutSuite/core/evidence_snapshot.py": {
    "": {
     "file_lines": 434
@@ -185,14 +190,6 @@
    "RuleDefinition.load": {
     "cognitive": 27,
     "cyclomatic": 15
-   }
-  },
-  "ScoutSuite/core/rule_evidence.py": {
-   "": {
-    "file_lines": 1705
-   },
-   "classify_classic_elb_policy": {
-    "cyclomatic": 11
    }
   },
   "ScoutSuite/core/ruleset.py": {

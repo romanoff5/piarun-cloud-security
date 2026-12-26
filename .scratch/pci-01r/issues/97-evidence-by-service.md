@@ -58,3 +58,32 @@ high confidence, unless a table of names stayed as well. So files of users stay 
 4. One commit for each service, in alphabetical order. 5. Documents and ledger.
 
 **Proof for each service:** the syntax trees of the functions before and after are equal (the only change: catalog files are one folder further away); the table of all policies leads to the same functions; recorded evidence of the rules, rule cases and reports of the service, with both engines. **At the end:** all of it for everything, the gate of ticket 95, and each service commit reverted alone in a disposable clone.
+
+## Result (2026-12-26)
+
+Done on local `main`, not pushed. The status changes to done after the full Offline CI.
+
+| Acceptance | State |
+|---|---|
+| `rule_evidence.py` is gone or a list of modules | A list: 113 lines (before 1,734), with the old names |
+| No new file above 200 lines | The largest is `rds.py` with 146 lines |
+| Each policy has exactly one owner, with a check | 128 policies. Two owners are an error at import; `tests/test_evidence_owners.py` checks that every policy of a rule has one |
+| One commit for each service | 31 commits, `f7002aba5` to `01e59005e` |
+
+**Moved and not rewritten.** The syntax trees of 140 functions are the same as at `b171bccec`. Differences: four functions that open a catalog file, because the folder is one level deeper; the choice of the classifier, as planned; and the function that Network Firewall and Bedrock shared, which is now two.
+Both were compared with the old one for 88,704 combinations of the values that they read. The tables of policies, fields and claims are the same.
+
+**Confidence.** A claim belongs to the evidence policy, in the module of its service, and a rule names its policy. So it is a property of the rule without a new field in rule files (reason: see the plan). `tests/test_rule_confidence.py` holds the confidence of every rule from before the change.
+
+**Checks on Windows, at the end:** 1,199 tests of all files that use evidence or confidence, with the recorded evidence of all AWS rules; 3,118 contract, report and engine tests with the gate of ticket 95, without Google Cloud. `evidence.json`, `default-output.json` and the list of approved differences are unchanged.
+Ratchet, boundaries, ledger, inherited lines (57,708) and flake8 have no problems. The commit of each service was also checked alone in a disposable clone: owners, confidence, recorded evidence, rule cases and reports, with both engines.
+
+**Ratchet.** No exemption is larger. `classify_classic_elb_policy` keeps its cyclomatic complexity of 11 under its new path. The exemptions for the shared review function and for the length of `rule_evidence.py` are gone.
+Between the service commits the ratchet reports that the list of exemptions is out of date; the last commit corrects it.
+
+**Rollback of one service.** Each of the 31 commits was reverted alone in a disposable clone; afterwards the tests of owners and confidence pass. Limits:
+
+- `accessanalyzer` needs `git revert -X ours f7002aba5`. Its commit also touched two lines of a comment in the part of Inspector, which are now in `inspector2.py`.
+- With `iam`, `rds`, `s3` or `ssm` reverted, `rule_evidence.py` has 224, 253, 218 or 206 lines, and with `elb` it holds the function with the exemption again. The ratchet reports that until the list of exemptions is corrected in the same change.
+
+**Not done:** full CI, Linux, Google Cloud, installed packages. Four helpers in `states.py` do nearly the same and were not joined.

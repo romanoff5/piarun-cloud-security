@@ -27,7 +27,7 @@ One JSON object. Its name without `.json` is the rule ID, unless `key` gives ano
 | `display_path` | Which object the report shows for an item. Does not change the item |
 | `keys` | Paths of the values that a list of items shows |
 | `references`, `compliance` | Addresses; entries with `name`, `version` and `reference` of a benchmark |
-| `evidence_policy`, `evidence` | How the proof of a finding is made. `evidence` names the `resource`, the `fields` with their type or permitted values, and in `applies` when it applies. Own addition of this product, described with ticket 97 |
+| `evidence_policy`, `evidence` | How the proof of a finding is made. `evidence` names the `resource`, the `fields` with their type or permitted values, and in `applies` when it applies. Own addition of this product, described in [rule evidence](../modernization/RULE_EVIDENCE.md) |
 | `finding_category`, `policy_requirement` | Marks a rule that depends on a requirement of the organization, and which one |
 
 Required: `description`, `dashboard_name`, `path`, `conditions`.

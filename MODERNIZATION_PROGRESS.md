@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04: one evidence module for each service (2026-12-26)
+
+- [Ticket 97](.scratch/pci-01r/issues/97-evidence-by-service.md). **Before:** the classifiers of 31 AWS services were in one file of 1,734 lines, and what a finding claims was in lists of names in another. **After:** each service has a module with its policies, claims and report fields, and each of the 128 policies has exactly one owner.
+  The old names go on working.
+- Affected: AWS only. No rule, outcome, ID, wording, confidence or permission changes, and rule files of users mean the same.
+- Checks on Windows: syntax trees before and after, recorded evidence and confidence of every rule, rule cases and reports with both engines, the gate of ticket 95 without Google Cloud, ratchet, boundaries, ledger, inherited lines (57,708), flake8.
+  The full Offline CI is still to come. Rollback: revert the commit of one service; the ticket names the limits.
+
 ## PCI-04: the new engine gathers the evidence (2026-12-26)
 
 - [Ticket 96](.scratch/pci-01r/issues/96-evidence-walk.md). **Before:** one function of the scanner walked through the resources, chose the classifier, counted and wrote the evidence, for both engines. **After:** with `--engine piarun`, `piarun` walks

@@ -12,7 +12,7 @@
   "sources": [
     {
       "type": "inherited-source",
-      "reference": "ScoutSuite/core/ (processingengine.py, run_context.py, rule_evidence.py, evidence_report.py), rule files of AWS",
+      "reference": "ScoutSuite/core/ (processingengine.py, run_context.py, evidence/, evidence_report.py), rule files of AWS",
       "used_for": "To ask both engines for the evidence of the same data"
     },
     {

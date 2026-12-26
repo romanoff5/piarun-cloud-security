@@ -1,0 +1,47 @@
+{
+  "component": "Evidence policies by service, on the old side",
+  "ticket": ".scratch/pci-01r/issues/97-evidence-by-service.md",
+  "date": "2026-12-26",
+  "kind": "adapter",
+  "files": [
+    "ScoutSuite/core/evidence/*.py",
+    "ScoutSuite/core/evidence_report.py",
+    "tests/test_evidence_owners.py",
+    "tests/test_rule_confidence.py",
+    "tests/data/confidence.json"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/core/rule_evidence.py and finding_confidence.py at b171bccec, category P4",
+      "used_for": "All classifiers, moved without a change"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/97-evidence-by-service.md, docs/pci/PCI-03/LOCAL-MODULES.md (P6-G)",
+      "used_for": "One module for each service, one owner for each policy, claims with their policy"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Confidence of every rule at b171bccec",
+      "used_for": "Recorded values, to notice a change. They do not say what is right"
+    }
+  ],
+  "decisions": [
+    "Moved and not rewritten: the syntax trees of the functions are the same, except for the folder of four catalog files",
+    "The function that Network Firewall and Bedrock shared is cut in two; both halves were compared with it over 88,704 combinations of the values they read",
+    "A claim belongs to the evidence policy and not to the rule file, because a copy of a rule in the folder of a user would not have a new field and would claim too much",
+    "The old names stay in rule_evidence.py and finding_confidence.py"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 97 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code. The package belongs to the old side and is no part of piarun"
+  },
+  "reviewer": "pending",
+  "limits": "No statement about whether a classifier is right. Four helpers in states.py do nearly the same and were not joined"
+}
