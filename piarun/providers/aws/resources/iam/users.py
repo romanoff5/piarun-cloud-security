@@ -1,5 +1,5 @@
 """The users of an account."""
-from piarun.providers.aws.resources.iam.listed import IAMList
+from piarun.providers.aws.resources.iam.listed import IAMList, shown_tags
 
 RENAMED = (('UserId', 'id'), ('UserName', 'name'), ('Arn', 'arn'))
 
@@ -22,6 +22,5 @@ class Users(IAMList):
     def _parse_user(self, raw_user):
         user = {**raw_user, 'persistent_key_review_status': _key_review(raw_user.get('AccessKeys'))}
         user.update({target: user.pop(source) for source, target in RENAMED})
-        if user['tags']['Tags']:
-            user['Tags'] = user['tags']['Tags']
+        user.update(shown_tags(raw_user))
         return user['id'], user

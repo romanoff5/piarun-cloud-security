@@ -143,3 +143,17 @@ An `AWSCompositeResources` with the children `credential_reports`, `groups`, `po
   If one policy names the same action and resource twice, the first condition stays.
 - A document gets lists for `Statement`, `Action` or `NotAction`, and `Resource` or `NotResource`, in the report too, also for a policy without a known identity. Such a policy makes only an empty branch `Action` or `NotAction`.
 - A malformed document leaves a message and stops neither the other policies nor the other steps.
+
+## 3. Repairs of IAM, one after the other
+
+### X-45: one refused detail costs nothing else (E-54)
+
+`tests/contract/test_aws_iam_refused_details.py`.
+
+- **Tags** of a user or role are a detail like the others: after a failure the gap `ListUserTags` or `ListRoleTags` and a message, `tags` is not set, and `tags_collection_status` is `failed`; otherwise `complete`. The resource has
+  `tags_collection_status` and stays, without `Tags`.
+- **The document of a policy:** after a failure the gap `GetPolicyVersion` and a message, and `PolicyDocument` is `None`. What it is attached to is read all the same. The policy stays.
+  It is joined with its identities, but gives no permission: what it allows is unknown. That is no message of its own, because the gap is there.
+- **A role without a trust policy** in the answer of `ListRoles`: `{'PolicyDocument': None}`, and the gap `partial`, `iam`, `RoleTrustPolicyMissing` (`record_gap`).
+- `review_trust` and the relationships must take `None` for a document without an error. They are own code; report it if they do not.
+- Rules that need a document must say for this policy that they lack data. That comes from the rules and not from this code; if a test about it fails, report it and change no rule.

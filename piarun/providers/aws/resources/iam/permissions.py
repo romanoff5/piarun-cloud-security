@@ -36,6 +36,8 @@ def _attached(policy):
 
 def _add_policy(tree, policy, source, holders):
     try:
+        if policy['PolicyDocument'] is None:  # AWS refused it. That is a gap already, and what the policy allows is unknown.
+            return
         for statement in _as_list(policy['PolicyDocument'], 'Statement'):
             _add_statement(tree, statement, source, holders)
     except Exception as error:

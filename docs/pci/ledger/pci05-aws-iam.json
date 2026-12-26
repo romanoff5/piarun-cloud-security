@@ -33,7 +33,8 @@
     "_policy_names, _document and _key_review are own code of the owner that was moved into these files before",
     "Identities of a policy are found by a table of names and no longer by a search through all of them",
     "Statement, Action and Resource are lists in the report for every policy. The inherited collector left them as AWS returned them if the policy is attached to an identity that was not listed",
-    "A document that cannot be used leaves a message and no longer ends the joining of all other policies"
+    "A document that cannot be used leaves a message and no longer ends the joining of all other policies",
+    "X-45 repaired with approval of the owner (E-54): refused tags, a refused document or a missing trust policy leave a gap and a status, and the resource stays"
   ],
   "author": {
     "responsible": "Repository owner",

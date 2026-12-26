@@ -67,6 +67,7 @@
         </div>
         {{> services.iam.inline_policies resource_type = 'roles' resource_id = id}}
         {{> services.iam.policies_list resource_type = 'roles' resource_id = id}}
+        {{#ifEqual tags_collection_status 'failed'}}<div class="list-group-item">Tags: AWS did not return them.</div>{{/ifEqual}}
         {{#if Tags}}
         <div class="list-group-item">
           <h4>Tags</h4>

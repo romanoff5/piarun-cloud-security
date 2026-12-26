@@ -2,12 +2,11 @@
 from functools import partial
 
 from piarun.providers.aws import (
-    AWSFacadeUtils, IncompleteList, get_and_set_concurrently, normalize_policy_statements, report_failure, run_concurrently)
+    AWSFacadeUtils, IncompleteList, get_and_set_concurrently, normalize_policy_statements, run_concurrently)
 from piarun.providers.aws.facade.iam_account import IAMAccountFacade
 from piarun.providers.aws.facade.iam_inline import IAMInlineFacade
 from piarun.providers.aws.facade.iam_report import IAMReportFacade
-from piarun.providers.aws.facade.listings import every_page
-from piarun.providers.aws.gaps import error_code
+from piarun.providers.aws.gaps import error_code, record_gap
 
 # key of ListEntitiesForPolicy: name in the report, and how the fields of an entry begin
 ENTITIES = {'PolicyGroups': ('groups', 'Group'), 'PolicyRoles': ('roles', 'Role'), 'PolicyUsers': ('users', 'User')}
@@ -21,7 +20,7 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
             self._get_and_set_p4b2_user_groups,
             self._get_and_set_p4b2_user_details,
             partial(self._get_and_set_p4b2_managed_attachments, entity_type='user'),
-            self._add_user_tags,
+            partial(self._add_tags, operation='ListUserTags', method='list_user_tags', name_field='UserName'),
             self._add_user_login_profile,
             self._add_user_access_keys,
             self._add_user_mfa_devices], users)
@@ -38,12 +37,14 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
     async def get_roles(self) -> list[dict]:
         roles = await self._pages('list_roles', 'Roles')
         for role in roles:
-            trust = normalize_policy_statements(role.pop('AssumeRolePolicyDocument'))
+            trust = normalize_policy_statements(role.pop('AssumeRolePolicyDocument', None))
+            if trust is None:
+                record_gap('partial', 'iam', 'RoleTrustPolicyMissing')
             role.update(assume_role_policy={'PolicyDocument': trust}, instances_count='N/A')  # EC2 sets the count later.
         await get_and_set_concurrently([
             partial(self._add_inline_policies, iam_resource_type='role'),
             self._add_instance_profiles,
-            self._add_role_tags,
+            partial(self._add_tags, operation='ListRoleTags', method='list_role_tags', name_field='RoleName'),
             self._get_and_set_p4b_role_details,
             self._get_and_set_p4b_attached_policies], roles)
         return roles
@@ -68,15 +69,13 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
         client = self._client()
         return await run_concurrently(lambda: getattr(client, method)(**parameters))
 
-    async def _add_user_tags(self, user):
-        user['tags'] = await self._tags('list_user_tags', UserName=user['UserName'])
-
-    async def _add_role_tags(self, role):
-        role['tags'] = await self._tags('list_role_tags', RoleName=role['RoleName'])
-
-    async def _tags(self, method, **owner):
-        """A failure is for the caller: the base makes the gap from it."""
-        return {'Tags': await every_page(self._client(), method, 'Tags', **owner), 'IsTruncated': False}
+    async def _add_tags(self, resource, operation, method, name_field):
+        """Without the status, refused tags would look like a user or role without tags."""
+        tags = await self._detail(operation, method, 'Tags', **{name_field: resource[name_field]})
+        if tags is None:
+            resource['tags_collection_status'] = 'failed'
+        else:
+            resource.update(tags={'Tags': tags, 'IsTruncated': False}, tags_collection_status='complete')
 
     async def _add_user_login_profile(self, user):
         status = 'complete'
@@ -94,7 +93,7 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
             user['AccessKeys'] = keys
 
     async def _add_user_mfa_devices(self, user):
-        user['MFADevices'] = await self.get_user_mfa_devices(user['UserName'])
+        user.update(MFADevices=await self.get_user_mfa_devices(user['UserName']))
 
     async def _add_group_users(self, group):
         members = await self._detail('GetGroup', 'get_group', 'Users', GroupName=group['GroupName'])
@@ -110,12 +109,13 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
         role['instance_profiles_inventory_status'] = 'failed' if isinstance(profiles, IncompleteList) else 'complete'
 
     async def _add_document_and_entities(self, policy):
+        """A document that is None is unknown. What the policy is attached to is worth knowing all the same."""
+        policy['PolicyDocument'] = None
         try:
             answer = await self._ask('get_policy_version', PolicyArn=policy['Arn'], VersionId=policy['DefaultVersionId'])
             policy['PolicyDocument'] = normalize_policy_statements(answer['PolicyVersion']['Document'])
         except Exception as error:
-            report_failure(f'IAM GetPolicyVersion failed for {policy.get("Arn")}: {type(error).__name__}: {error}')
-            return
+            self._failed('GetPolicyVersion', error, PolicyArn=policy.get('Arn'))
         policy['attached_to'] = await self._entities(policy['Arn'])
 
     async def _entities(self, arn):

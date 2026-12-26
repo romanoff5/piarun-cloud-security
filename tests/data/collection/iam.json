@@ -7,13 +7,13 @@
    [
     "iam",
     "failed",
-    "ResourceFetchFailed.policies",
+    "GetPolicyVersionError",
     null
    ],
    [
     "iam",
-    "failed",
-    "ResourceFetchFailed.roles",
+    "partial",
+    "RoleTrustPolicyMissing",
     null
    ]
   ],
@@ -273,6 +273,13 @@
       "arn:aws:iam::111111111111:policy/22"
      ],
      "p4b2_managed_status": "complete",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "users": [
       "UserId-11xxxxxxx",
       "UserId-12xxxxxxx",
@@ -402,6 +409,13 @@
       "arn:aws:iam::111111111111:policy/22"
      ],
      "p4b2_managed_status": "complete",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "users": [
       "UserId-11xxxxxxx",
       "UserId-12xxxxxxx",
@@ -531,6 +545,13 @@
       "arn:aws:iam::111111111111:policy/22"
      ],
      "p4b2_managed_status": "complete",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "users": [
       "UserId-11xxxxxxx",
       "UserId-12xxxxxxx",
@@ -660,6 +681,13 @@
       "arn:aws:iam::111111111111:policy/22"
      ],
      "p4b2_managed_status": "complete",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "users": [
       "UserId-11xxxxxxx",
       "UserId-12xxxxxxx",
@@ -838,6 +866,154 @@
         }
        }
       },
+      "roles": {
+       "Allow": {
+        "RoleId-11xxxxxxx": {
+         "Resource": {
+          "arn:aws:s3:::reports/*": {
+           "inline_policies": {
+            "scoutid-40554200ba23dc299d008ca03b997423f528f6fe": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-90adbfec21d0e6e244d7ce2bbc69760dbcd59a8a": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-90f9e3a35038c797c06017936cf3a3dfa39dcbf0": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-9a1555d1bbb83b4dd84e3fecca8b44352ae734d9": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "RoleId-12xxxxxxx": {
+         "Resource": {
+          "arn:aws:s3:::reports/*": {
+           "inline_policies": {
+            "scoutid-051fb31889f995c4476e44a3f5d71472aecba254": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-18f5cfde410aa2844f4005123e5d42849934698b": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-19467c331c2d1fb8ba81fab446a1ce7238885e59": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-b8cfbe5fc7673e17f88f7f7b26ea5a658415e7fc": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "RoleId-21xxxxxxx": {
+         "Resource": {
+          "arn:aws:s3:::reports/*": {
+           "inline_policies": {
+            "scoutid-27e55456da5b144e7c6e63fbe3f73e3c7350e470": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-5a398050bb089424b891699e88058ce7ea2272a8": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-5fec0dd39abd4b5a4410777b2ba8fcb152925bc7": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-d4288d1aa0caa89aee9698bf6253809bb0592e58": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "RoleId-22xxxxxxx": {
+         "Resource": {
+          "arn:aws:s3:::reports/*": {
+           "inline_policies": {
+            "scoutid-28f0d0b533dc8fed3c40fe11cd9bc077a3a97ce8": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-2c5c8b1d1e62bc950912a1b927f1c5f8bd015acf": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-80e310b6af6558f1aa152b3c850a1efdfdaf7bc4": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            },
+            "scoutid-e686dfc956d92ab0634e87bb48f8b7b41d97cb88": {
+             "condition": {
+              "Bool": {
+               "aws:SecureTransport": "true"
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
       "users": {
        "Allow": {
         "UserId-11xxxxxxx": {
@@ -989,8 +1165,261 @@
      }
     }
    },
-   "policies": {},
-   "policies_count": 0,
+   "policies": {
+    "PolicyId-11xxxxx": {
+     "PolicyDocument": null,
+     "arn": "arn:aws:iam::111111111111:policy/11",
+     "attached_to": {
+      "groups": [
+       {
+        "id": "sg-0000000000011",
+        "name": "GroupName-11"
+       },
+       {
+        "id": "sg-0000000000012",
+        "name": "GroupName-12"
+       },
+       {
+        "id": "sg-0000000000021",
+        "name": "GroupName-21"
+       },
+       {
+        "id": "sg-0000000000022",
+        "name": "GroupName-22"
+       }
+      ],
+      "roles": [
+       {
+        "id": "RoleId-11xxxxxxx",
+        "name": "RoleName-11"
+       },
+       {
+        "id": "RoleId-12xxxxxxx",
+        "name": "RoleName-12"
+       },
+       {
+        "id": "RoleId-21xxxxxxx",
+        "name": "RoleName-21"
+       },
+       {
+        "id": "RoleId-22xxxxxxx",
+        "name": "RoleName-22"
+       }
+      ],
+      "users": [
+       {
+        "id": "UserId-11xxxxxxx",
+        "name": "UserName-11"
+       },
+       {
+        "id": "UserId-12xxxxxxx",
+        "name": "UserName-12"
+       },
+       {
+        "id": "UserId-21xxxxxxx",
+        "name": "UserName-21"
+       },
+       {
+        "id": "UserId-22xxxxxxx",
+        "name": "UserName-22"
+       }
+      ]
+     },
+     "id": "PolicyId-11xxxxx",
+     "management": "Customer",
+     "name": "PolicyName-11"
+    },
+    "PolicyId-12xxxxx": {
+     "PolicyDocument": null,
+     "arn": "arn:aws:iam::111111111111:policy/12",
+     "attached_to": {
+      "groups": [
+       {
+        "id": "sg-0000000000011",
+        "name": "GroupName-11"
+       },
+       {
+        "id": "sg-0000000000012",
+        "name": "GroupName-12"
+       },
+       {
+        "id": "sg-0000000000021",
+        "name": "GroupName-21"
+       },
+       {
+        "id": "sg-0000000000022",
+        "name": "GroupName-22"
+       }
+      ],
+      "roles": [
+       {
+        "id": "RoleId-11xxxxxxx",
+        "name": "RoleName-11"
+       },
+       {
+        "id": "RoleId-12xxxxxxx",
+        "name": "RoleName-12"
+       },
+       {
+        "id": "RoleId-21xxxxxxx",
+        "name": "RoleName-21"
+       },
+       {
+        "id": "RoleId-22xxxxxxx",
+        "name": "RoleName-22"
+       }
+      ],
+      "users": [
+       {
+        "id": "UserId-11xxxxxxx",
+        "name": "UserName-11"
+       },
+       {
+        "id": "UserId-12xxxxxxx",
+        "name": "UserName-12"
+       },
+       {
+        "id": "UserId-21xxxxxxx",
+        "name": "UserName-21"
+       },
+       {
+        "id": "UserId-22xxxxxxx",
+        "name": "UserName-22"
+       }
+      ]
+     },
+     "id": "PolicyId-12xxxxx",
+     "management": "Customer",
+     "name": "PolicyName-12"
+    },
+    "PolicyId-21xxxxx": {
+     "PolicyDocument": null,
+     "arn": "arn:aws:iam::111111111111:policy/21",
+     "attached_to": {
+      "groups": [
+       {
+        "id": "sg-0000000000011",
+        "name": "GroupName-11"
+       },
+       {
+        "id": "sg-0000000000012",
+        "name": "GroupName-12"
+       },
+       {
+        "id": "sg-0000000000021",
+        "name": "GroupName-21"
+       },
+       {
+        "id": "sg-0000000000022",
+        "name": "GroupName-22"
+       }
+      ],
+      "roles": [
+       {
+        "id": "RoleId-11xxxxxxx",
+        "name": "RoleName-11"
+       },
+       {
+        "id": "RoleId-12xxxxxxx",
+        "name": "RoleName-12"
+       },
+       {
+        "id": "RoleId-21xxxxxxx",
+        "name": "RoleName-21"
+       },
+       {
+        "id": "RoleId-22xxxxxxx",
+        "name": "RoleName-22"
+       }
+      ],
+      "users": [
+       {
+        "id": "UserId-11xxxxxxx",
+        "name": "UserName-11"
+       },
+       {
+        "id": "UserId-12xxxxxxx",
+        "name": "UserName-12"
+       },
+       {
+        "id": "UserId-21xxxxxxx",
+        "name": "UserName-21"
+       },
+       {
+        "id": "UserId-22xxxxxxx",
+        "name": "UserName-22"
+       }
+      ]
+     },
+     "id": "PolicyId-21xxxxx",
+     "management": "Customer",
+     "name": "PolicyName-21"
+    },
+    "PolicyId-22xxxxx": {
+     "PolicyDocument": null,
+     "arn": "arn:aws:iam::111111111111:policy/22",
+     "attached_to": {
+      "groups": [
+       {
+        "id": "sg-0000000000011",
+        "name": "GroupName-11"
+       },
+       {
+        "id": "sg-0000000000012",
+        "name": "GroupName-12"
+       },
+       {
+        "id": "sg-0000000000021",
+        "name": "GroupName-21"
+       },
+       {
+        "id": "sg-0000000000022",
+        "name": "GroupName-22"
+       }
+      ],
+      "roles": [
+       {
+        "id": "RoleId-11xxxxxxx",
+        "name": "RoleName-11"
+       },
+       {
+        "id": "RoleId-12xxxxxxx",
+        "name": "RoleName-12"
+       },
+       {
+        "id": "RoleId-21xxxxxxx",
+        "name": "RoleName-21"
+       },
+       {
+        "id": "RoleId-22xxxxxxx",
+        "name": "RoleName-22"
+       }
+      ],
+      "users": [
+       {
+        "id": "UserId-11xxxxxxx",
+        "name": "UserName-11"
+       },
+       {
+        "id": "UserId-12xxxxxxx",
+        "name": "UserName-12"
+       },
+       {
+        "id": "UserId-21xxxxxxx",
+        "name": "UserName-21"
+       },
+       {
+        "id": "UserId-22xxxxxxx",
+        "name": "UserName-22"
+       }
+      ]
+     },
+     "id": "PolicyId-22xxxxx",
+     "management": "Customer",
+     "name": "PolicyName-22"
+    }
+   },
+   "policies_count": 4,
    "relationship_graph": {
     "edges": {
      "0aa45b35ebc31e0d9cd2d9bb": {
@@ -1152,6 +1581,30 @@
       "name": "GroupName-22",
       "type": "group"
      },
+     "arn:aws:iam::111111111111:role/11": {
+      "admin_hint": "unknown",
+      "id": "arn:aws:iam::111111111111:role/11",
+      "name": "RoleName-11",
+      "type": "role"
+     },
+     "arn:aws:iam::111111111111:role/12": {
+      "admin_hint": "unknown",
+      "id": "arn:aws:iam::111111111111:role/12",
+      "name": "RoleName-12",
+      "type": "role"
+     },
+     "arn:aws:iam::111111111111:role/21": {
+      "admin_hint": "unknown",
+      "id": "arn:aws:iam::111111111111:role/21",
+      "name": "RoleName-21",
+      "type": "role"
+     },
+     "arn:aws:iam::111111111111:role/22": {
+      "admin_hint": "unknown",
+      "id": "arn:aws:iam::111111111111:role/22",
+      "name": "RoleName-22",
+      "type": "role"
+     },
      "arn:aws:iam::111111111111:user/11": {
       "id": "arn:aws:iam::111111111111:user/11",
       "name": "UserName-11",
@@ -1173,12 +1626,793 @@
       "type": "user"
      }
     },
-    "nodes_count": 8,
+    "nodes_count": 12,
     "schema": "iam-relationships-p4b2-v1",
     "status": "complete"
    },
-   "roles": {},
-   "roles_count": 0,
+   "roles": {
+    "RoleId-11xxxxxxx": {
+     "Tags": [
+      {
+       "Key": "Key-11-766",
+       "Value": "Value-11-965"
+      },
+      {
+       "Key": "Key-12-766",
+       "Value": "Value-12-965"
+      },
+      {
+       "Key": "Key-21-766",
+       "Value": "Value-21-965"
+      },
+      {
+       "Key": "Key-22-766",
+       "Value": "Value-22-965"
+      }
+     ],
+     "arn": "arn:aws:iam::111111111111:role/11",
+     "assume_role_policy": {
+      "PolicyDocument": null
+     },
+     "attached_managed_policy_arns": [
+      "arn:aws:iam::111111111111:policy/11",
+      "arn:aws:iam::111111111111:policy/12",
+      "arn:aws:iam::111111111111:policy/21",
+      "arn:aws:iam::111111111111:policy/22"
+     ],
+     "attached_managed_policy_collection_status": "complete",
+     "create_date": "2020-01-17 03:04:05+00:00",
+     "description": null,
+     "id": "RoleId-11xxxxxxx",
+     "inline_policies": {
+      "scoutid-40554200ba23dc299d008ca03b997423f528f6fe": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-12-266"
+      },
+      "scoutid-90adbfec21d0e6e244d7ce2bbc69760dbcd59a8a": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-21-266"
+      },
+      "scoutid-90f9e3a35038c797c06017936cf3a3dfa39dcbf0": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-11-266"
+      },
+      "scoutid-9a1555d1bbb83b4dd84e3fecca8b44352ae734d9": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-22-266"
+      }
+     },
+     "inline_policies_count": 4,
+     "inline_policy_collection_status": "complete",
+     "instance_profiles": {
+      "InstanceProfileId-11": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "name": "InstanceProfileName-11"
+      },
+      "InstanceProfileId-12": {
+       "arn": "arn:aws:iam::111111111111:resource/12",
+       "name": "InstanceProfileName-12"
+      },
+      "InstanceProfileId-21": {
+       "arn": "arn:aws:iam::111111111111:resource/21",
+       "name": "InstanceProfileName-21"
+      },
+      "InstanceProfileId-22": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "name": "InstanceProfileName-22"
+      }
+     },
+     "instance_profiles_inventory_status": "complete",
+     "instances_count": "N/A",
+     "max_session_duration": null,
+     "name": "RoleName-11",
+     "p4b2_access_analyzer_issue_codes": [],
+     "p4b2_access_analyzer_status": "unknown",
+     "p4b2_oidc_audience_status": "unknown",
+     "p4b2_oidc_claims_status": "unknown",
+     "p4b2_oidc_subject_status": "unknown",
+     "p4b2_role_assumerole_status": "unknown",
+     "p4b_admin_policy_status": "unknown",
+     "p4b_oidc_scope_status": "unknown",
+     "p4b_passrole_path_status": "unknown",
+     "p4b_passrole_target_arns": [],
+     "p4b_privileged_oidc_status": "unknown",
+     "p5d_attack_path_details": [],
+     "p5d_ecs_execution_review_status": "unknown",
+     "p5d_service_delegation_edges": [],
+     "p5d_service_delegation_status": "unknown",
+     "p6d_data_access_classes": [],
+     "p6d_data_access_status": "unknown",
+     "p6d_data_path_details": [],
+     "p6d_data_path_status": "unknown",
+     "path": "Path-11-490",
+     "permissions_boundary": null,
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
+     "role_boundary_collection_status": "complete",
+     "service_trust_scope_status": "unknown",
+     "tags_collection_status": "complete"
+    },
+    "RoleId-12xxxxxxx": {
+     "Tags": [
+      {
+       "Key": "Key-11-744",
+       "Value": "Value-11-542"
+      },
+      {
+       "Key": "Key-12-744",
+       "Value": "Value-12-542"
+      },
+      {
+       "Key": "Key-21-744",
+       "Value": "Value-21-542"
+      },
+      {
+       "Key": "Key-22-744",
+       "Value": "Value-22-542"
+      }
+     ],
+     "arn": "arn:aws:iam::111111111111:role/12",
+     "assume_role_policy": {
+      "PolicyDocument": null
+     },
+     "attached_managed_policy_arns": [
+      "arn:aws:iam::111111111111:policy/11",
+      "arn:aws:iam::111111111111:policy/12",
+      "arn:aws:iam::111111111111:policy/21",
+      "arn:aws:iam::111111111111:policy/22"
+     ],
+     "attached_managed_policy_collection_status": "complete",
+     "create_date": "2020-10-05 03:04:05+00:00",
+     "description": null,
+     "id": "RoleId-12xxxxxxx",
+     "inline_policies": {
+      "scoutid-051fb31889f995c4476e44a3f5d71472aecba254": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-11-489"
+      },
+      "scoutid-18f5cfde410aa2844f4005123e5d42849934698b": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-21-489"
+      },
+      "scoutid-19467c331c2d1fb8ba81fab446a1ce7238885e59": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-12-489"
+      },
+      "scoutid-b8cfbe5fc7673e17f88f7f7b26ea5a658415e7fc": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-22-489"
+      }
+     },
+     "inline_policies_count": 4,
+     "inline_policy_collection_status": "complete",
+     "instance_profiles": {
+      "InstanceProfileId-11": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "name": "InstanceProfileName-11"
+      },
+      "InstanceProfileId-12": {
+       "arn": "arn:aws:iam::111111111111:resource/12",
+       "name": "InstanceProfileName-12"
+      },
+      "InstanceProfileId-21": {
+       "arn": "arn:aws:iam::111111111111:resource/21",
+       "name": "InstanceProfileName-21"
+      },
+      "InstanceProfileId-22": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "name": "InstanceProfileName-22"
+      }
+     },
+     "instance_profiles_inventory_status": "complete",
+     "instances_count": "N/A",
+     "max_session_duration": null,
+     "name": "RoleName-12",
+     "p4b2_access_analyzer_issue_codes": [],
+     "p4b2_access_analyzer_status": "unknown",
+     "p4b2_oidc_audience_status": "unknown",
+     "p4b2_oidc_claims_status": "unknown",
+     "p4b2_oidc_subject_status": "unknown",
+     "p4b2_role_assumerole_status": "unknown",
+     "p4b_admin_policy_status": "unknown",
+     "p4b_oidc_scope_status": "unknown",
+     "p4b_passrole_path_status": "unknown",
+     "p4b_passrole_target_arns": [],
+     "p4b_privileged_oidc_status": "unknown",
+     "p5d_attack_path_details": [],
+     "p5d_ecs_execution_review_status": "unknown",
+     "p5d_service_delegation_edges": [],
+     "p5d_service_delegation_status": "unknown",
+     "p6d_data_access_classes": [],
+     "p6d_data_access_status": "unknown",
+     "p6d_data_path_details": [],
+     "p6d_data_path_status": "unknown",
+     "path": "Path-12-490",
+     "permissions_boundary": null,
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
+     "role_boundary_collection_status": "complete",
+     "service_trust_scope_status": "unknown",
+     "tags_collection_status": "complete"
+    },
+    "RoleId-21xxxxxxx": {
+     "Tags": [
+      {
+       "Key": "Key-11-563",
+       "Value": "Value-11-944"
+      },
+      {
+       "Key": "Key-12-563",
+       "Value": "Value-12-944"
+      },
+      {
+       "Key": "Key-21-563",
+       "Value": "Value-21-944"
+      },
+      {
+       "Key": "Key-22-563",
+       "Value": "Value-22-944"
+      }
+     ],
+     "arn": "arn:aws:iam::111111111111:role/21",
+     "assume_role_policy": {
+      "PolicyDocument": null
+     },
+     "attached_managed_policy_arns": [
+      "arn:aws:iam::111111111111:policy/11",
+      "arn:aws:iam::111111111111:policy/12",
+      "arn:aws:iam::111111111111:policy/21",
+      "arn:aws:iam::111111111111:policy/22"
+     ],
+     "attached_managed_policy_collection_status": "complete",
+     "create_date": "2020-10-24 03:04:05+00:00",
+     "description": null,
+     "id": "RoleId-21xxxxxxx",
+     "inline_policies": {
+      "scoutid-27e55456da5b144e7c6e63fbe3f73e3c7350e470": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-21-411"
+      },
+      "scoutid-5a398050bb089424b891699e88058ce7ea2272a8": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-12-411"
+      },
+      "scoutid-5fec0dd39abd4b5a4410777b2ba8fcb152925bc7": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-11-411"
+      },
+      "scoutid-d4288d1aa0caa89aee9698bf6253809bb0592e58": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-22-411"
+      }
+     },
+     "inline_policies_count": 4,
+     "inline_policy_collection_status": "complete",
+     "instance_profiles": {
+      "InstanceProfileId-11": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "name": "InstanceProfileName-11"
+      },
+      "InstanceProfileId-12": {
+       "arn": "arn:aws:iam::111111111111:resource/12",
+       "name": "InstanceProfileName-12"
+      },
+      "InstanceProfileId-21": {
+       "arn": "arn:aws:iam::111111111111:resource/21",
+       "name": "InstanceProfileName-21"
+      },
+      "InstanceProfileId-22": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "name": "InstanceProfileName-22"
+      }
+     },
+     "instance_profiles_inventory_status": "complete",
+     "instances_count": "N/A",
+     "max_session_duration": null,
+     "name": "RoleName-21",
+     "p4b2_access_analyzer_issue_codes": [],
+     "p4b2_access_analyzer_status": "unknown",
+     "p4b2_oidc_audience_status": "unknown",
+     "p4b2_oidc_claims_status": "unknown",
+     "p4b2_oidc_subject_status": "unknown",
+     "p4b2_role_assumerole_status": "unknown",
+     "p4b_admin_policy_status": "unknown",
+     "p4b_oidc_scope_status": "unknown",
+     "p4b_passrole_path_status": "unknown",
+     "p4b_passrole_target_arns": [],
+     "p4b_privileged_oidc_status": "unknown",
+     "p5d_attack_path_details": [],
+     "p5d_ecs_execution_review_status": "unknown",
+     "p5d_service_delegation_edges": [],
+     "p5d_service_delegation_status": "unknown",
+     "p6d_data_access_classes": [],
+     "p6d_data_access_status": "unknown",
+     "p6d_data_path_details": [],
+     "p6d_data_path_status": "unknown",
+     "path": "Path-21-490",
+     "permissions_boundary": null,
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
+     "role_boundary_collection_status": "complete",
+     "service_trust_scope_status": "unknown",
+     "tags_collection_status": "complete"
+    },
+    "RoleId-22xxxxxxx": {
+     "Tags": [
+      {
+       "Key": "Key-11-893",
+       "Value": "Value-11-379"
+      },
+      {
+       "Key": "Key-12-893",
+       "Value": "Value-12-379"
+      },
+      {
+       "Key": "Key-21-893",
+       "Value": "Value-21-379"
+      },
+      {
+       "Key": "Key-22-893",
+       "Value": "Value-22-379"
+      }
+     ],
+     "arn": "arn:aws:iam::111111111111:role/22",
+     "assume_role_policy": {
+      "PolicyDocument": null
+     },
+     "attached_managed_policy_arns": [
+      "arn:aws:iam::111111111111:policy/11",
+      "arn:aws:iam::111111111111:policy/12",
+      "arn:aws:iam::111111111111:policy/21",
+      "arn:aws:iam::111111111111:policy/22"
+     ],
+     "attached_managed_policy_collection_status": "complete",
+     "create_date": "2020-04-09 03:04:05+00:00",
+     "description": null,
+     "id": "RoleId-22xxxxxxx",
+     "inline_policies": {
+      "scoutid-28f0d0b533dc8fed3c40fe11cd9bc077a3a97ce8": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-22-688"
+      },
+      "scoutid-2c5c8b1d1e62bc950912a1b927f1c5f8bd015acf": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-11-688"
+      },
+      "scoutid-80e310b6af6558f1aa152b3c850a1efdfdaf7bc4": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-12-688"
+      },
+      "scoutid-e686dfc956d92ab0634e87bb48f8b7b41d97cb88": {
+       "PolicyDocument": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "name": "PolicyNames-21-688"
+      }
+     },
+     "inline_policies_count": 4,
+     "inline_policy_collection_status": "complete",
+     "instance_profiles": {
+      "InstanceProfileId-11": {
+       "arn": "arn:aws:iam::111111111111:resource/11",
+       "name": "InstanceProfileName-11"
+      },
+      "InstanceProfileId-12": {
+       "arn": "arn:aws:iam::111111111111:resource/12",
+       "name": "InstanceProfileName-12"
+      },
+      "InstanceProfileId-21": {
+       "arn": "arn:aws:iam::111111111111:resource/21",
+       "name": "InstanceProfileName-21"
+      },
+      "InstanceProfileId-22": {
+       "arn": "arn:aws:iam::111111111111:resource/22",
+       "name": "InstanceProfileName-22"
+      }
+     },
+     "instance_profiles_inventory_status": "complete",
+     "instances_count": "N/A",
+     "max_session_duration": null,
+     "name": "RoleName-22",
+     "p4b2_access_analyzer_issue_codes": [],
+     "p4b2_access_analyzer_status": "unknown",
+     "p4b2_oidc_audience_status": "unknown",
+     "p4b2_oidc_claims_status": "unknown",
+     "p4b2_oidc_subject_status": "unknown",
+     "p4b2_role_assumerole_status": "unknown",
+     "p4b_admin_policy_status": "unknown",
+     "p4b_oidc_scope_status": "unknown",
+     "p4b_passrole_path_status": "unknown",
+     "p4b_passrole_target_arns": [],
+     "p4b_privileged_oidc_status": "unknown",
+     "p5d_attack_path_details": [],
+     "p5d_ecs_execution_review_status": "unknown",
+     "p5d_service_delegation_edges": [],
+     "p5d_service_delegation_status": "unknown",
+     "p6d_data_access_classes": [],
+     "p6d_data_access_status": "unknown",
+     "p6d_data_path_details": [],
+     "p6d_data_path_status": "unknown",
+     "path": "Path-22-490",
+     "permissions_boundary": null,
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
+     "role_boundary_collection_status": "complete",
+     "service_trust_scope_status": "unknown",
+     "tags_collection_status": "complete"
+    }
+   },
+   "roles_count": 4,
    "security_contacts": {
     "security": {
      "id": "security",
@@ -1400,6 +2634,13 @@
      "p6d_data_path_details": [],
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "tags": {
       "IsTruncated": false,
       "Tags": [
@@ -1420,7 +2661,8 @@
         "Value": "Value-22-766"
        }
       ]
-     }
+     },
+     "tags_collection_status": "complete"
     },
     "UserId-12xxxxxxx": {
      "AccessKeys": [
@@ -1627,6 +2869,13 @@
      "p6d_data_path_details": [],
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "tags": {
       "IsTruncated": false,
       "Tags": [
@@ -1647,7 +2896,8 @@
         "Value": "Value-22-901"
        }
       ]
-     }
+     },
+     "tags_collection_status": "complete"
     },
     "UserId-21xxxxxxx": {
      "AccessKeys": [
@@ -1854,6 +3104,13 @@
      "p6d_data_path_details": [],
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "tags": {
       "IsTruncated": false,
       "Tags": [
@@ -1874,7 +3131,8 @@
         "Value": "Value-22-107"
        }
       ]
-     }
+     },
+     "tags_collection_status": "complete"
     },
     "UserId-22xxxxxxx": {
      "AccessKeys": [
@@ -2081,6 +3339,13 @@
      "p6d_data_path_details": [],
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
+     "policies": [
+      "PolicyId-11xxxxx",
+      "PolicyId-12xxxxx",
+      "PolicyId-21xxxxx",
+      "PolicyId-22xxxxx"
+     ],
+     "policies_counts": 4,
      "tags": {
       "IsTruncated": false,
       "Tags": [
@@ -2101,7 +3366,8 @@
         "Value": "Value-22-784"
        }
       ]
-     }
+     },
+     "tags_collection_status": "complete"
     }
    },
    "users_count": 4
@@ -2124,7 +3390,7 @@
      null
     ]
    ],
-   "resources": "dcac6c76c1b1af02"
+   "resources": "d4b53ed445413061"
   },
   "iam:GenerateCredentialReport": {
    "exit_code": 200,
@@ -2136,7 +3402,7 @@
      null
     ]
    ],
-   "resources": "bbd99c1eabc86b64"
+   "resources": "e05deecfefd24409"
   },
   "iam:GetAccountPasswordPolicy": {
    "exit_code": 200,
@@ -2148,7 +3414,7 @@
      null
     ]
    ],
-   "resources": "8808470401724987"
+   "resources": "3b860a657242bdd1"
   },
   "iam:GetCredentialReport": {
    "exit_code": 200,
@@ -2160,7 +3426,7 @@
      null
     ]
    ],
-   "resources": "bbd99c1eabc86b64"
+   "resources": "e05deecfefd24409"
   },
   "iam:GetGroup": {
    "exit_code": 200,
@@ -2172,7 +3438,7 @@
      null
     ]
    ],
-   "resources": "d52ea1050207a2ba"
+   "resources": "7082e546a52247a3"
   },
   "iam:GetGroupPolicy": {
    "exit_code": 0,
@@ -2184,7 +3450,7 @@
      null
     ]
    ],
-   "resources": "6fb01ea1ec85f672"
+   "resources": "488a366f00bd0e96"
   },
   "iam:GetLoginProfile": {
    "exit_code": 200,
@@ -2196,19 +3462,19 @@
      null
     ]
    ],
-   "resources": "1ec99a98f6c48f97"
+   "resources": "95c16fd75a0ad6af"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
    "gaps": [
     [
      "iam",
-     "failed",
-     "ResourceFetchFailed.policies",
+     "denied",
+     "GetPolicyVersionAccessDenied",
      null
     ]
    ],
-   "resources": "a68e914fbd4f8501"
+   "resources": "20cacba3348ecc7e"
   },
   "iam:GetRole": {
    "exit_code": 0,
@@ -2220,7 +3486,7 @@
      null
     ]
    ],
-   "resources": "5702bc514be5d3b6"
+   "resources": "2fbd60f86a3ea511"
   },
   "iam:GetRolePolicy": {
    "exit_code": 0,
@@ -2232,7 +3498,7 @@
      null
     ]
    ],
-   "resources": "0dfc864ee615f553"
+   "resources": "1bb1bc5e6e58ce8a"
   },
   "iam:GetUser": {
    "exit_code": 0,
@@ -2244,7 +3510,7 @@
      null
     ]
    ],
-   "resources": "1b781a1066458588"
+   "resources": "3409beccbd40df0d"
   },
   "iam:GetUserPolicy": {
    "exit_code": 0,
@@ -2256,7 +3522,7 @@
      null
     ]
    ],
-   "resources": "c2247330c3a9f82c"
+   "resources": "316df8908540b776"
   },
   "iam:ListAccessKeys": {
    "exit_code": 200,
@@ -2268,7 +3534,7 @@
      null
     ]
    ],
-   "resources": "cf65596eb327572f"
+   "resources": "f2450cabaa6fb50d"
   },
   "iam:ListAttachedGroupPolicies": {
    "exit_code": 0,
@@ -2280,7 +3546,7 @@
      null
     ]
    ],
-   "resources": "481dd035a596a009"
+   "resources": "ca37010f551f0096"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 0,
@@ -2292,7 +3558,7 @@
      null
     ]
    ],
-   "resources": "985a8cb1b9cdae07"
+   "resources": "b41900fbb63fe29e"
   },
   "iam:ListAttachedUserPolicies": {
    "exit_code": 0,
@@ -2304,7 +3570,7 @@
      null
     ]
    ],
-   "resources": "c78b475aaea731a7"
+   "resources": "53e13eb7f9032646"
   },
   "iam:ListEntitiesForPolicy": {
    "exit_code": 200,
@@ -2316,7 +3582,7 @@
      null
     ]
    ],
-   "resources": "837abed74f20d176"
+   "resources": "23895fbd33e08738"
   },
   "iam:ListGroupPolicies": {
    "exit_code": 0,
@@ -2328,7 +3594,7 @@
      null
     ]
    ],
-   "resources": "6fb01ea1ec85f672"
+   "resources": "488a366f00bd0e96"
   },
   "iam:ListGroups": {
    "exit_code": 200,
@@ -2340,7 +3606,7 @@
      null
     ]
    ],
-   "resources": "08b00e09b850727c"
+   "resources": "9f27d9da1253b60e"
   },
   "iam:ListGroupsForUser": {
    "exit_code": 0,
@@ -2352,7 +3618,7 @@
      null
     ]
    ],
-   "resources": "c8c6aa8ddeb526c9"
+   "resources": "599f3c87e46f8e69"
   },
   "iam:ListInstanceProfilesForRole": {
    "exit_code": 200,
@@ -2364,7 +3630,7 @@
      null
     ]
    ],
-   "resources": "4077a2f92c423cfc"
+   "resources": "506e0992e63b66b5"
   },
   "iam:ListMFADevices": {
    "exit_code": 200,
@@ -2376,7 +3642,7 @@
      null
     ]
    ],
-   "resources": "ad902ab3b2f7e4e2"
+   "resources": "531ac8c4143b6015"
   },
   "iam:ListPolicies": {
    "exit_code": 200,
@@ -2388,7 +3654,7 @@
      null
     ]
    ],
-   "resources": "f90ffd0c959ea869"
+   "resources": "7ac4038857957773"
   },
   "iam:ListRolePolicies": {
    "exit_code": 0,
@@ -2400,25 +3666,19 @@
      null
     ]
    ],
-   "resources": "0dfc864ee615f553"
+   "resources": "1bb1bc5e6e58ce8a"
   },
   "iam:ListRoleTags": {
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "iam",
-     "failed",
-     "ResourceFetchFailed.roles",
+     "denied",
+     "ListRoleTagsAccessDenied",
      null
     ]
    ],
-   "resources": "b4a58c565ad16bcc"
+   "resources": "28aaf2a2b4e5208e"
   },
   "iam:ListRoles": {
    "exit_code": 200,
@@ -2430,7 +3690,7 @@
      null
     ]
    ],
-   "resources": "43970cc0cbd743fe"
+   "resources": "1a850b3db6f269ea"
   },
   "iam:ListUserPolicies": {
    "exit_code": 0,
@@ -2442,25 +3702,19 @@
      null
     ]
    ],
-   "resources": "c2247330c3a9f82c"
+   "resources": "316df8908540b776"
   },
   "iam:ListUserTags": {
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "iam",
-     "failed",
-     "ResourceFetchFailed.users",
+     "denied",
+     "ListUserTagsAccessDenied",
      null
     ]
    ],
-   "resources": "59213ca10b878e0d"
+   "resources": "084361db344f21e7"
   },
   "iam:ListUsers": {
    "exit_code": 200,
@@ -2472,7 +3726,7 @@
      null
     ]
    ],
-   "resources": "9d339467f7f72bfc"
+   "resources": "c1c165cdbd517c1b"
   }
  },
  "requests": {
@@ -4796,7 +6050,8 @@
     ],
     "policies_counts": 4,
     "role_boundary_collection_status": "complete",
-    "service_trust_scope_status": "not_applicable"
+    "service_trust_scope_status": "not_applicable",
+    "tags_collection_status": "complete"
    },
    "RoleId-12xxxxxxx": {
     "Tags": [
@@ -5015,7 +6270,8 @@
     ],
     "policies_counts": 4,
     "role_boundary_collection_status": "complete",
-    "service_trust_scope_status": "not_applicable"
+    "service_trust_scope_status": "not_applicable",
+    "tags_collection_status": "complete"
    },
    "RoleId-21xxxxxxx": {
     "Tags": [
@@ -5234,7 +6490,8 @@
     ],
     "policies_counts": 4,
     "role_boundary_collection_status": "complete",
-    "service_trust_scope_status": "not_applicable"
+    "service_trust_scope_status": "not_applicable",
+    "tags_collection_status": "complete"
    },
    "RoleId-22xxxxxxx": {
     "Tags": [
@@ -5453,7 +6710,8 @@
     ],
     "policies_counts": 4,
     "role_boundary_collection_status": "complete",
-    "service_trust_scope_status": "not_applicable"
+    "service_trust_scope_status": "not_applicable",
+    "tags_collection_status": "complete"
    }
   },
   "roles_count": 4,
@@ -5722,7 +6980,8 @@
        "Value": "Value-22-766"
       }
      ]
-    }
+    },
+    "tags_collection_status": "complete"
    },
    "UserId-12xxxxxxx": {
     "AccessKeys": [
@@ -5973,7 +7232,8 @@
        "Value": "Value-22-901"
       }
      ]
-    }
+    },
+    "tags_collection_status": "complete"
    },
    "UserId-21xxxxxxx": {
     "AccessKeys": [
@@ -6224,7 +7484,8 @@
        "Value": "Value-22-107"
       }
      ]
-    }
+    },
+    "tags_collection_status": "complete"
    },
    "UserId-22xxxxxxx": {
     "AccessKeys": [
@@ -6475,7 +7736,8 @@
        "Value": "Value-22-784"
       }
      ]
-    }
+    },
+    "tags_collection_status": "complete"
    }
   },
   "users_count": 4

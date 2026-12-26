@@ -12,4 +12,4 @@ class Policies(IAMList):
         return raw_policy['PolicyId'], {
             'id': raw_policy['PolicyId'], 'name': raw_policy['PolicyName'], 'arn': arn,
             'management': 'AWS' if of_aws else 'Customer',
-            'PolicyDocument': raw_policy['PolicyDocument'], 'attached_to': raw_policy['attached_to']}
+            'PolicyDocument': raw_policy.get('PolicyDocument'), 'attached_to': raw_policy.get('attached_to')}  # None: unknown.
