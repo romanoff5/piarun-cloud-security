@@ -7,9 +7,9 @@ import asyncio
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_collectors import as_policy, multi_region_policies
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, get_non_provider_id, run_concurrently
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws.facade.s3_policies import as_policy, multi_region_policies
+from piarun.providers.aws import AWSFacadeUtils, get_non_provider_id, run_concurrently
 
 ABSENT = object()
 DENIED_CODES = {'AccessDenied', 'AccessDeniedException', 'UnauthorizedOperation',

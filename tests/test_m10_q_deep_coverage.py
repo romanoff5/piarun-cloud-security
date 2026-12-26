@@ -9,8 +9,8 @@ from unittest.mock import AsyncMock, patch
 from ScoutSuite.core.rule_evidence import (
     CLASSIFIERS, classify_m10q_s3_target_reference)
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
-from ScoutSuite.providers.aws.facade.s3_advanced import S3AdvancedFacade
-from ScoutSuite.providers.aws.facade import s3_advanced as advanced_module
+from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
+from piarun.providers.aws.facade import s3_advanced as advanced_module
 from ScoutSuite.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage)
 from ScoutSuite.providers.aws.resources.coverage_reconciliation_deep import (

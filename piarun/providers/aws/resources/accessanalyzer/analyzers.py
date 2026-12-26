@@ -1,13 +1,9 @@
 """Normalize visible Access Analyzer configurations; never collect findings."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class Analyzers(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Analyzers(RegionResources):
     async def fetch_all(self):
         for row in await self.facade.accessanalyzer.get_analyzers(self.region):
             entry = self._parse_analyzer(row)

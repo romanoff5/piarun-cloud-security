@@ -13,9 +13,11 @@ from botocore.exceptions import ClientError, EndpointConnectionError
 
 import ScoutSuite.__main__ as main
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
+from ScoutSuite.bridge import aws_collectors
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws import preflight
-from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
+from ScoutSuite.providers.aws import services
+from piarun.providers.aws import preflight
+from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from piarun.providers.aws.policy_actions import actions_for, load_operations
 
 
@@ -131,7 +133,7 @@ def test_service_and_region_selection():
 
 
 def test_every_operation_belongs_to_a_real_scoutsuite_service():
-    source = (Path(preflight.__file__).parent / 'services.py').read_text(encoding='utf-8')
+    source = Path(services.__file__).read_text(encoding='utf-8')
     known = set(re.findall(r'self\.([a-z0-9]+) = ', source))
     orphans = {name for name in load_operations() if not preflight.scout_services(name) & known}
     assert orphans == {'sts:GetCallerIdentity'}
@@ -155,7 +157,7 @@ def test_preflight_run_does_not_collect_or_write_a_report(tmp_path):
     outcome = {'results': [preflight.Result('sqs', 'ListQueues', 'eu-west-1', 'denied')], 'not_checked': {}}
     with patch.object(main, 'get_provider', return_value=provider), \
             patch.object(main, 'get_authentication_strategy') as strategy, \
-            patch.object(preflight, 'run_preflight', AsyncMock(return_value=outcome)) as check:
+            patch.object(aws_collectors, 'run_preflight', AsyncMock(return_value=outcome)) as check:
         strategy.return_value.authenticate.return_value = provider.credentials
         code = main.run(provider='aws', preflight=True, report_dir=str(tmp_path), no_browser=True,
                         regions=['eu-west-1', 'us-east-2'], excluded_regions=['us-east-2'])

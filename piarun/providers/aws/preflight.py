@@ -11,9 +11,11 @@ from collections import Counter, namedtuple
 from botocore import xform_name
 from botocore.exceptions import ClientError
 
-from ScoutSuite.providers.aws.coverage_matrix import SCOPE_ALIASES
-from ScoutSuite.bridge.aws_collectors import actions_for, is_hub_not_subscribed, is_macie_disabled_message, load_operations
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, DENIED_CODES, run_concurrently
+from piarun.providers.aws.coverage_matrix import SCOPE_ALIASES
+from piarun.providers.aws.policy_actions import actions_for, load_operations
+from piarun.providers.aws.facade.securityhub import is_hub_not_subscribed
+from piarun.providers.aws.facade.macie import is_macie_disabled_message
+from piarun.providers.aws import AWSFacadeUtils, DENIED_CODES, run_concurrently
 
 Probe = namedtuple('Probe', 'service operation region parameters')
 Result = namedtuple('Result', 'service operation region status')

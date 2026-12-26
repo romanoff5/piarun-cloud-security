@@ -13,7 +13,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_wafv2_empty_allow
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.wafv2 import (
+from piarun.providers.aws.facade.wafv2 import (
     WAFv2PublicFacade, MAX_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
@@ -108,7 +108,7 @@ def test_both_scopes_and_normalized_resources_with_stubbed_sdk():
                                 get_metric_data=lambda **_: {'MetricDataResults': [
                                     {'Id': 'm' + str(i), 'StatusCode': 'Complete',
                                      'Values': [1.0 if i == 0 else 0.0]} for i in range(5)]}))) as get, \
-                         patch('ScoutSuite.providers.aws.facade.wafv2.discover_associations',
+                         patch('piarun.providers.aws.facade.wafv2.discover_associations',
                                new_callable=AsyncMock) as associations:
                         associations.return_value = {
                             'association_status': 'unknown',

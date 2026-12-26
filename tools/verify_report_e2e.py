@@ -27,7 +27,7 @@ from ScoutSuite.bridge.rulesets import Ruleset  # noqa: E402
 from ScoutSuite.core.run_context import RunContext  # noqa: E402
 from ScoutSuite.output.html import ScoutReport  # noqa: E402
 from ScoutSuite.providers.aws.provider import AWSProvider  # noqa: E402
-from ScoutSuite.providers.aws.resources.accessanalyzer.base import AccessAnalyzer  # noqa: E402
+from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer  # noqa: E402
 from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic  # noqa: E402
 
 SERVICES = ('guardduty', 'accessanalyzer', 'securityhub', 'eks', 'secretsmanager', 'awslambda', 'elbv2')

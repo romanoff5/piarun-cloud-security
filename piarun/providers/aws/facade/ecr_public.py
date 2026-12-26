@@ -3,8 +3,8 @@ import re
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 
 MAX_PAGES = 100
@@ -26,7 +26,7 @@ class ECRPublicFacade(AWSBaseFacade):
             context.record_collection_issue(status, 'ecr', reason)
 
     async def get_image_scan_evidence(self, region, repository_name):
-        from ScoutSuite.bridge.aws_collectors import collect_ecr_images
+        from piarun.providers.aws.facade.operational_evidence import collect_ecr_images
         return await collect_ecr_images(self, region, repository_name)
 
     async def get_registry_scanning(self, region):

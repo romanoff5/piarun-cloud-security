@@ -9,7 +9,7 @@ from botocore.session import get_session
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.s3_advanced import S3AdvancedFacade
+from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 REGION = 'us-east-1'
@@ -162,7 +162,7 @@ def test_metadata_templates_no_html_sinks_or_object_reads():
         html = (root / 'ScoutSuite/output/data/html/partials/aws' / name).read_text()
         assert 'Handlebars.registerPartial' in html
         assert '{{{' not in html and 'javascript:' not in html and 'onclick=' not in html
-    source = (root / 'ScoutSuite/providers/aws/facade/s3_advanced.py').read_text()
+    source = (root / 'piarun/providers/aws/facade/s3_advanced.py').read_text()
     for forbidden in ('get_object(', 'list_objects(', 'get_access_grants_credentials(',
                       'get_caller_access_grants('):
         assert forbidden not in source

@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.facade.backup import BoundedResults
+from piarun.providers.aws.facade.backup import BoundedResults
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 from ScoutSuite.providers.aws.resources.backup.restore_assurance import (
     assess_restore_testing_plan)

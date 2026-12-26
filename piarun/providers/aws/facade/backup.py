@@ -1,8 +1,8 @@
 """M10-K/M10-N: bounded, read-only regional AWS Backup evidence."""
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 PAGE_SIZE = 100
 MAX_PAGES = 1000
@@ -272,7 +272,7 @@ class BackupPublicFacade(AWSBaseFacade):
         return result
 
     async def get_rpo_evidence(self, region, resource_arns, jobs):
-        from ScoutSuite.bridge.aws_collectors import collect_backup_rpo
+        from piarun.providers.aws.facade.operational_evidence import collect_backup_rpo
         return await collect_backup_rpo(self, region, resource_arns, jobs)
 
     async def get_protected_resources(self, region):

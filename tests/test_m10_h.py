@@ -15,7 +15,7 @@ from ScoutSuite.core.rule_evidence import (
     classify_eks_control_plane_audit)
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.ecr_public import ECRPublicFacade
+from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
 from piarun.providers.aws.facade.ecs_public import ECSPublicFacade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider

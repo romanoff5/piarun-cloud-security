@@ -17,7 +17,7 @@ from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.organizations.base import Organizations
 from ScoutSuite.providers.aws.resources.guardduty.detectors import Detectors
-from ScoutSuite.providers.aws.resources.accessanalyzer.analyzers import Analyzers
+from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
 from ScoutSuite.providers.aws.resources.securityhub.hubs import Hubs
 
 

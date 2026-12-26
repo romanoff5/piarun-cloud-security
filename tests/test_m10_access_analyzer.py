@@ -17,8 +17,8 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.accessanalyzer.analyzers import Analyzers
-from ScoutSuite.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
+from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
+from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -24,7 +24,7 @@ def _scopes(name, provider, known):
     """Services that a gap concerns. Collectors use the name of the SDK, and one SDK service can fill several services."""
     names = {getattr(provider, 'COLLECTION_SCOPE_ALIASES', {}).get(name, name)}
     if provider.provider_code == 'aws':
-        from ScoutSuite.providers.aws.preflight import scout_services
+        from piarun.providers.aws.preflight import scout_services
         names = scout_services(*names)
     return sorted(names) if names <= known else [WHOLE_ACCOUNT]
 

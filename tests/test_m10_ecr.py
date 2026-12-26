@@ -14,7 +14,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_ecr_tag_mutability
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.ecr_public import (
+from piarun.providers.aws.facade.ecr_public import (
     ECRPublicFacade, MAX_PAGES, PAGE_SIZE, MAX_REPOSITORIES)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider

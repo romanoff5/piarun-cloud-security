@@ -34,7 +34,7 @@ and exits without scanning. Without `--regions` it checks the session's default 
 
 ## Changing a collector
 
-`tests/test_aws_minimal_policy.py` fails when a collector gains a call that `ScoutSuite/providers/aws/policy_actions.json` does not list.
+`tests/test_aws_minimal_policy.py` fails when a collector gains a call that `piarun/providers/aws/policy_actions.json` does not list.
 Add the operation with the IAM action and access level from the
 [Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html),
 then run `python tools/aws_minimal_policy.py --write`.

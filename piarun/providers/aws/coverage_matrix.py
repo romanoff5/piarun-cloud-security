@@ -7,7 +7,7 @@ these issues to all Region rows of their service, rather than inventing scope.
 """
 from collections import defaultdict
 
-from ScoutSuite.bridge.aws_collectors import actions_for
+from piarun.providers.aws.policy_actions import actions_for
 
 SCOPE_ALIASES = {
     'lambda': 'awslambda',

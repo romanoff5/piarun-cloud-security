@@ -84,7 +84,7 @@ COMPONENTS = (
     ('ScoutSuite/providers/*/authentication_strategy*.py', 'C04', 'RETAIN'),
     ('ScoutSuite/providers/base/*', 'C03', 'REFACTOR'), ('ScoutSuite/providers/*/rules/*', None, None),
     ('ScoutSuite/providers/aws/provider.py', 'C06', 'REFACTOR'),
-    ('ScoutSuite/providers/aws/coverage_matrix.py', 'C13', 'RETAIN'),
+    ('piarun/providers/aws/coverage_matrix.py', 'C13', 'RETAIN'),
     ('ScoutSuite/providers/aws/resources/coverage_reconciliation*.py', 'C13', 'RETAIN'),
     ('ScoutSuite/providers/aws/resources/iam/attack_paths*.py', 'C13', 'RETAIN'),
     ('ScoutSuite/providers/aws/resources/iam/relationship_graph*.py', 'C13', 'RETAIN'),

@@ -1,5 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
+from ScoutSuite.bridge.aws_collectors import AccessAnalyzer, AthenaAudit
 from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
 from ScoutSuite.providers.aws.resources.ecr_public.base import ECRPublic
 from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
@@ -14,7 +14,6 @@ from ScoutSuite.providers.aws.resources.bedrock.base import BedrockPublic
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
 from ScoutSuite.providers.aws.resources.identitycenter.base import IdentityCenter
 from ScoutSuite.providers.aws.resources.organizations.base import Organizations
-from ScoutSuite.providers.aws.resources.athena_audit import AthenaAudit
 from ScoutSuite.providers.aws.resources.glue_audit import GlueAudit
 from ScoutSuite.providers.aws.resources.acm.base import Certificates
 from ScoutSuite.providers.aws.resources.awslambda.base import Lambdas

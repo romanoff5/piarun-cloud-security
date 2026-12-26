@@ -3,7 +3,7 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
-from ScoutSuite.providers.aws.facade.backup import BoundedResults
+from piarun.providers.aws.facade.backup import BoundedResults
 from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
@@ -158,7 +158,7 @@ def test_backup_incomplete_or_nonempty_census_still_queries_deep_history():
 
 
 def test_s3_directory_access_points_resume_when_directory_bucket_exists():
-    from ScoutSuite.providers.aws.facade.s3_advanced import S3AdvancedFacade
+    from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 
     async def scenario():
         facade = S3AdvancedFacade(object(), '000000000000')

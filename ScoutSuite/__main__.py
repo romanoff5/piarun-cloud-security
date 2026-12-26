@@ -411,7 +411,7 @@ async def _run_impl(context: RunContext,
         if provider != 'aws' or fetch_local:
             print_exception('The permission preflight needs a live AWS session')
             return 104
-        from ScoutSuite.providers.aws.preflight import exit_code, format_report, run_preflight
+        from ScoutSuite.bridge.aws_collectors import exit_code, format_report, run_preflight
         print_info('Checking AWS permissions')
         try:
             outcome = await run_preflight(
@@ -574,7 +574,7 @@ async def _run_impl(context: RunContext,
     # Build AWS evidence coverage AFTER all collection and rule evaluation issues
     # have been recorded. A saved report keeps its own matrix.
     if provider == 'aws' and not fetch_local:
-        from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
+        from ScoutSuite.bridge.aws_collectors import build_aws_coverage_matrix
         enabled_rule_counts = collections.Counter(rule.service for rule in finding_rules.rules)
         matrix = build_aws_coverage_matrix(
             cloud_provider.service_list, cloud_provider.services, context,

@@ -269,53 +269,6 @@
     "cognitive": 17
    }
   },
-  "ScoutSuite/providers/aws/coverage_matrix.py": {
-   "": {
-    "file_lines": 263
-   },
-   "_collector_gaps": {
-    "cognitive": 25,
-    "cyclomatic": 11
-   },
-   "build_aws_coverage_matrix": {
-    "cognitive": 95,
-    "cyclomatic": 22,
-    "function_lines": 145,
-    "parameters": 8
-   }
-  },
-  "ScoutSuite/providers/aws/facade/backup.py": {
-   "": {
-    "file_lines": 456
-   },
-   "BackupPublicFacade": {
-    "class_lines": 421
-   },
-   "BackupPublicFacade._paginate": {
-    "cognitive": 17
-   },
-   "BackupPublicFacade.get_plans": {
-    "cognitive": 27,
-    "cyclomatic": 13,
-    "function_lines": 78
-   },
-   "BackupPublicFacade.get_resource_tags": {
-    "cognitive": 24,
-    "cyclomatic": 12,
-    "function_lines": 56
-   },
-   "BackupPublicFacade.get_tagged_resource_candidates": {
-    "cognitive": 50,
-    "cyclomatic": 17,
-    "function_lines": 76,
-    "nesting": 5
-   },
-   "BackupPublicFacade.get_vaults": {
-    "cognitive": 25,
-    "cyclomatic": 13,
-    "function_lines": 69
-   }
-  },
   "ScoutSuite/providers/aws/facade/cloudtrail.py": {
    "CloudTrailFacade": {
     "class_lines": 168
@@ -346,13 +299,6 @@
    },
    "EC2Facade.get_default_vpc_usage.collect": {
     "cognitive": 18
-   }
-  },
-  "ScoutSuite/providers/aws/facade/ecr_public.py": {
-   "ECRPublicFacade.get_repositories": {
-    "cognitive": 57,
-    "cyclomatic": 18,
-    "function_lines": 74
    }
   },
   "ScoutSuite/providers/aws/facade/elbv2.py": {
@@ -501,29 +447,6 @@
     "function_lines": 67
    }
   },
-  "ScoutSuite/providers/aws/facade/s3_advanced.py": {
-   "": {
-    "file_lines": 377
-   },
-   "S3AdvancedFacade": {
-    "class_lines": 350
-   },
-   "S3AdvancedFacade._access_point": {
-    "cognitive": 18
-   },
-   "S3AdvancedFacade._mrap": {
-    "cognitive": 23
-   },
-   "S3AdvancedFacade._pages": {
-    "cognitive": 16,
-    "parameters": 7
-   },
-   "S3AdvancedFacade._scan_region": {
-    "cognitive": 53,
-    "cyclomatic": 18,
-    "function_lines": 111
-   }
-  },
   "ScoutSuite/providers/aws/facade/secretsmanager.py": {
    "SecretsManagerFacade.get_secrets": {
     "cognitive": 33,
@@ -551,21 +474,6 @@
     "cognitive": 20,
     "cyclomatic": 13,
     "function_lines": 52
-   }
-  },
-  "ScoutSuite/providers/aws/facade/wafv2.py": {
-   "WAFv2PublicFacade": {
-    "class_lines": 167
-   },
-   "WAFv2PublicFacade.get_web_acls": {
-    "cognitive": 89,
-    "cyclomatic": 27,
-    "function_lines": 130
-   }
-  },
-  "ScoutSuite/providers/aws/preflight.py": {
-   "build_probes": {
-    "cognitive": 29
    }
   },
   "ScoutSuite/providers/aws/provider.py": {
@@ -630,11 +538,6 @@
     "cognitive": 32,
     "cyclomatic": 13,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/accessanalyzer/base.py": {
-   "AccessAnalyzer.fetch_all": {
-    "cognitive": 16
    }
   },
   "ScoutSuite/providers/aws/resources/backup/base.py": {
@@ -1563,6 +1466,21 @@
     "nesting": 5
    }
   },
+  "piarun/providers/aws/coverage_matrix.py": {
+   "": {
+    "file_lines": 263
+   },
+   "_collector_gaps": {
+    "cognitive": 25,
+    "cyclomatic": 11
+   },
+   "build_aws_coverage_matrix": {
+    "cognitive": 95,
+    "cyclomatic": 22,
+    "function_lines": 145,
+    "parameters": 8
+   }
+  },
   "piarun/providers/aws/facade/accessanalyzer.py": {
    "AccessAnalyzerFacade.get_analyzers": {
     "cognitive": 45,
@@ -1583,6 +1501,38 @@
     "nesting": 5
    }
   },
+  "piarun/providers/aws/facade/backup.py": {
+   "": {
+    "file_lines": 456
+   },
+   "BackupPublicFacade": {
+    "class_lines": 421
+   },
+   "BackupPublicFacade._paginate": {
+    "cognitive": 17
+   },
+   "BackupPublicFacade.get_plans": {
+    "cognitive": 27,
+    "cyclomatic": 13,
+    "function_lines": 78
+   },
+   "BackupPublicFacade.get_resource_tags": {
+    "cognitive": 24,
+    "cyclomatic": 12,
+    "function_lines": 56
+   },
+   "BackupPublicFacade.get_tagged_resource_candidates": {
+    "cognitive": 50,
+    "cyclomatic": 17,
+    "function_lines": 76,
+    "nesting": 5
+   },
+   "BackupPublicFacade.get_vaults": {
+    "cognitive": 25,
+    "cyclomatic": 13,
+    "function_lines": 69
+   }
+  },
   "piarun/providers/aws/facade/bedrock.py": {
    "": {
     "file_lines": 340
@@ -1597,6 +1547,13 @@
    },
    "BedrockFacade.pages": {
     "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/facade/ecr_public.py": {
+   "ECRPublicFacade.get_repositories": {
+    "cognitive": 57,
+    "cyclomatic": 18,
+    "function_lines": 74
    }
   },
   "piarun/providers/aws/facade/ecs_public.py": {
@@ -1805,6 +1762,29 @@
     "parameters": 9
    }
   },
+  "piarun/providers/aws/facade/s3_advanced.py": {
+   "": {
+    "file_lines": 377
+   },
+   "S3AdvancedFacade": {
+    "class_lines": 350
+   },
+   "S3AdvancedFacade._access_point": {
+    "cognitive": 18
+   },
+   "S3AdvancedFacade._mrap": {
+    "cognitive": 23
+   },
+   "S3AdvancedFacade._pages": {
+    "cognitive": 16,
+    "parameters": 7
+   },
+   "S3AdvancedFacade._scan_region": {
+    "cognitive": 53,
+    "cyclomatic": 18,
+    "function_lines": 111
+   }
+  },
   "piarun/providers/aws/facade/securityhub.py": {
    "SecurityHubPublicFacade.get_hub": {
     "cognitive": 60,
@@ -1848,6 +1828,16 @@
     "function_lines": 74
    }
   },
+  "piarun/providers/aws/facade/wafv2.py": {
+   "WAFv2PublicFacade": {
+    "class_lines": 167
+   },
+   "WAFv2PublicFacade.get_web_acls": {
+    "cognitive": 89,
+    "cyclomatic": 27,
+    "function_lines": 130
+   }
+  },
   "piarun/providers/aws/facade/wafv2_associations.py": {
    "_cloudfront": {
     "cognitive": 31,
@@ -1856,6 +1846,16 @@
    },
    "_regional": {
     "cognitive": 19
+   }
+  },
+  "piarun/providers/aws/preflight.py": {
+   "build_probes": {
+    "cognitive": 29
+   }
+  },
+  "piarun/providers/aws/resources/accessanalyzer/base.py": {
+   "AccessAnalyzer.fetch_all": {
+    "cognitive": 16
    }
   },
   "piarun/providers/run_context.py": {

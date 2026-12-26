@@ -34,12 +34,12 @@
   }
  ],
  "rollbacks": [],
- "rules": "99044de477350f86af2ce03f9ca16f9be3fce4eb1cb779337dc8ae3160762510",
+ "rules": "26a93eb1576e0f838aa63416efb788b01d26bb2d1db6b777b2c72a577ed6d870",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-05": 6439,
+  "PCI-05": 6436,
   "PCI-06": 9640,
   "PCI-07": 5969,
   "PCI-08": 963,
