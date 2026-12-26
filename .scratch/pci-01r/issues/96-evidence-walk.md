@@ -1,6 +1,6 @@
 # 96 — Evidence: walk and counts on the model
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-04. Size: M. Blocked by: [94](94-bridge-and-package.md). Session: any; own code of category P4.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -48,12 +48,12 @@ condition, and for 21 synthetic scans, with both engines ([evidence_record.py](.
 
 ## Result (2026-12-26)
 
-Built and tested on Windows. **Still to come: the full Offline CI on Linux and Windows.** The ticket is `done` when it has passed.
+Done. The [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51923630577) for `b171bccec` passed on Linux and Windows (6,624 tests each, with Google Cloud).
 
 | Acceptance | Evidence |
 |---|---|
 | Evidence is equal before and after | [`test_evidence_record.py`](../../../tests/test_evidence_record.py): 1,388 recorded values for 304 rule files of AWS (353 with their arguments) and 21 synthetic scans, with both engines. Also equal with other hash seeds and other times of the scan. Other providers have no rule with an evidence policy |
-| Reports are equal | `test_default_output.py` and `test_engine_option.py` pass with unchanged records. The gate of ticket 95 passes with its list unchanged; Google Cloud was left out, because its module does not load on this computer |
+| Reports are equal | `test_default_output.py` and `test_engine_option.py` pass with unchanged records. The gate of ticket 95 passes with its list unchanged, for all providers |
 | No evidence calls insecure what no rule flags | The existing test passes. For the new engine it looked at findings without evidence, so it could not fail; [`test_bridge_evidence.py`](../../../tests/test_bridge_evidence.py) now asks the reports of the bridge |
 | Large functions leave the baseline | `evaluate_rule_evidence` (113 lines, cognitive 53) is gone from it; the file has 1,734 lines instead of 1,796. Two classifiers stay there until ticket 97 |
 

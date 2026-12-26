@@ -10,7 +10,7 @@ Older documents may still name the former repository, its branch `master`, or co
   through the typed inventory and counts, and the bridge asks the classifiers. The inherited engine keeps its walk, cut into small functions, until ticket 100. Reports are the same with both engines and without the option.
 - Affected: AWS, the only provider with evidence policies. No rule, outcome, ID or permission changes.
 - Checks on Windows: recorded evidence of 353 AWS rules and 21 synthetic scans with both engines, default output, the gate of ticket 95 without Google Cloud, rule cases, all test files that use the evidence, ratchet, boundaries, ledger, inherited lines (57,708), flake8. Time and memory for 6,000 resources are as before.
-- **Not done:** the full Offline CI, and with it Linux and Google Cloud. Rollback: revert the commit; the old walk is still there.
+- [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51923630577) for `b171bccec`: passed on Linux and Windows (6,624 tests each). Rollback: revert the commit; the old walk is still there.
 
 ## The CI runs the tests in four processes (2026-12-26)
 
