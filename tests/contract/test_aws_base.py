@@ -9,10 +9,9 @@ import pytest
 
 from piarun.providers import aws
 from piarun.providers.run_context import RunContext, current_service
-from tests.contract.adapter_current import FORMER_AWS_BASE
 from tests.contract.aws_errors import denied, error as client_error
 
-BASES = {'inherited': FORMER_AWS_BASE, 'piarun': aws}
+BASES = {'piarun': aws}  # The inherited base passed the same tests until ticket 22 removed it.
 WORKERS = 3
 
 

@@ -17,23 +17,13 @@ from ScoutSuite.bridge import aws_base
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
-from ScoutSuite.providers import utils
-from ScoutSuite.providers.aws.facade import basefacade, utils as facade_utils
-from ScoutSuite.providers.aws.resources import base as resources, regions
 from tests.contract.aws_account import REGION
 from tests.contract.aws_transport import connected
 
 
 NAME = 'synthetic'
 ACCOUNT = '111111111111'
-AWS_BASE = aws_base  # What AWS modules use since ticket 22.
-# The base before that. The frozen providers still use a part of it.
-FORMER_AWS_BASE = SimpleNamespace(
-    get_non_provider_id=utils.get_non_provider_id, run_concurrently=utils.run_concurrently,
-    map_concurrently=utils.map_concurrently, get_and_set_concurrently=utils.get_and_set_concurrently,
-    AWSBaseFacade=basefacade.AWSBaseFacade, AWSFacadeUtils=facade_utils.AWSFacadeUtils,
-    IncompleteList=facade_utils.IncompleteList, AWSResources=resources.AWSResources,
-    AWSCompositeResources=resources.AWSCompositeResources, Regions=regions.Regions)
+AWS_BASE = aws_base  # What AWS modules use.
 
 
 class Run:

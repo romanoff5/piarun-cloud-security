@@ -33,7 +33,7 @@ Switch back to the inherited implementation through the bridge; it stays for one
 
 ## Result (2026-12-26)
 
-- **New base:** `piarun/providers/aws/`, seven modules with 400 lines, written from the [requirement](../../pci-05/base-requirement.md) by an agent that has not read the inherited files ([ledger](../../../docs/pci/ledger/pci05-aws-base.json)).
+- **New base:** `piarun/providers/aws/`, seven modules with 413 lines, written from the [requirement](../../pci-05/base-requirement.md) by an agent that has not read the inherited files ([ledger](../../../docs/pci/ledger/pci05-aws-base.json)).
 - **Switched:** all 208 AWS modules get it through `ScoutSuite/bridge/aws_base.py`. Only their imports changed, apart from `facade/cloudwatch.py`, which reads its pages with `every_page` and no longer with a private helper.
 - **Same results:** the records of 27 services, the joint scan and the default outputs are equal, and no record was written again. The contract tests passed for the old and the new base in the commit of the switch.
 - **Same speed:** 810 requests in 10.7 s with both.
