@@ -43,24 +43,7 @@ from ScoutSuite.core.evidence.ecs import (
     classify_ecs_environment_secrets, classify_ecs_writable_root, classify_ecs_task_privilege,
     classify_ecs_container_insights)
 # efs
-from ScoutSuite.core.evidence import efs
-
-def classify_efs_encryption(filesystem):
-    """AWS EFS DescribeFileSystems Encrypted state; missing is not clean."""
-    if not isinstance(filesystem, dict):
-        return 'unknown'
-    value = filesystem.get('Encrypted')
-    if value is True:
-        return 'secure'
-    if value is False:
-        return 'insecure'
-    return 'unknown'
-
-
-efs.POLICIES.update({
-    'cis71-efs-encryption-v1': classify_efs_encryption,
-})
-
+from ScoutSuite.core.evidence.efs import classify_efs_encryption
 # eks
 from ScoutSuite.core.address_ranges import whole_internet
 from ScoutSuite.core.evidence import eks
