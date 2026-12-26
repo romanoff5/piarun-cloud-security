@@ -5,7 +5,7 @@ handshake success: routing, NACLs, host firewall, SNI traffic and DNS outside
 the visible account need independent testing. Missing data is UNKNOWN.
 """
 from ipaddress import ip_address
-from ScoutSuite.core.address_ranges import sources_of_everyone
+from ScoutSuite.bridge.aws_collectors import sources_of_everyone
 
 
 def _dns(value):

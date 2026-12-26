@@ -2,8 +2,7 @@
 import json
 import re
 
-from ScoutSuite.core import statement_limits
-from ScoutSuite.core.statement_limits import ALL_CALLERS, SOME_CALLERS, denied_callers
+from ScoutSuite.bridge.aws_collectors import ALL_CALLERS, denied_callers, SOME_CALLERS, statement_limits
 
 
 def load_policy(text):

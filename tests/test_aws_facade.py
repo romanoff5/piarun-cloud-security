@@ -55,7 +55,8 @@ def test_every_service_has_its_facade(facade, group, extra):
     services = facade()
     for name, (module, kind) in group.items():
         found = getattr(services, name)
-        assert (type(found).__module__, type(found).__name__) == (f'ScoutSuite.providers.aws.facade.{module}', kind)
+        place = type(found).__module__.partition('.')[2]  # In ScoutSuite, or in the same folder of piarun.
+        assert (place, type(found).__name__) == (f'providers.aws.facade.{module}', kind)
         assert found.session is services.session
         assert extra <= {value for value in vars(found).values() if isinstance(value, str)}, name
 

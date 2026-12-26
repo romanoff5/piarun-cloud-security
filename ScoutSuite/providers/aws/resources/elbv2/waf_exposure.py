@@ -13,7 +13,7 @@ waf_protection_status:
 """
 import ipaddress
 
-from ScoutSuite.core.address_ranges import whole_internet
+from ScoutSuite.bridge.aws_collectors import whole_internet
 
 from .cdn_ranges import active_catalog
 

@@ -1,10 +1,11 @@
 """The services of an AWS account, each with the facade that asks for its resources."""
 from importlib import import_module
 
+from ScoutSuite.bridge import aws_collectors
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, build_region_list, get_aws_account_id, get_partition_name
 
 ACCOUNT = ('owner_id',)
-# service: module in this folder, class, and the attributes of AWSFacade that it gets after the session.
+# service: module in this folder or the same one of piarun, class, and the attributes of AWSFacade after the session.
 SERVICES = {
     'accessanalyzer': ('accessanalyzer', 'AccessAnalyzerFacade', ()),
     'acm': ('acm', 'AcmFacade', ()),
@@ -76,11 +77,16 @@ def _private_class(service):
     return getattr(module, PRIVATE[service])
 
 
+def _public_class(module, name):
+    """The class from piarun, or from this folder as long as its module has not moved."""
+    return getattr(aws_collectors, name, None) or getattr(import_module(f'{__package__}.{module}'), name)
+
+
 def _facades():
     """The class of every service, and the attributes that it gets after the session."""
     private = {service: _private_class(service) for service in PRIVATE}
     return {service: (private[service], ()) if private.get(service)
-            else (getattr(import_module(f'{__package__}.{module}'), name), arguments)
+            else (_public_class(module, name), arguments)
             for service, (module, name, arguments) in SERVICES.items()}
 
 

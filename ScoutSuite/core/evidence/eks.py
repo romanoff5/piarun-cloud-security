@@ -1,5 +1,5 @@
 """Evidence about EKS clusters and who may use them."""
-from ScoutSuite.core.address_ranges import whole_internet
+from ScoutSuite.bridge.aws_collectors import whole_internet
 from ScoutSuite.core.evidence.states import _p3a_status, _p5d_state
 
 

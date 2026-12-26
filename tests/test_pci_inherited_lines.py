@@ -8,7 +8,7 @@ from tools import ci, pci_git, pci_inherited_lines
 from tools.pci_provenance import UPSTREAM
 from tools.ratchet import inherited
 
-ENGINE, IAM, OWN = 'ScoutSuite/core/rule.py', 'ScoutSuite/providers/aws/facade/iam.py', 'ScoutSuite/core/address_ranges.py'
+ENGINE, IAM, OWN = 'ScoutSuite/core/rule.py', 'ScoutSuite/providers/aws/facade/iam.py', 'ScoutSuite/core/evidence/eks.py'
 OLD = b'def f():\n    return 1\n\n\ndef g():\n    return 2\n'
 
 
