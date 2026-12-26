@@ -85,3 +85,15 @@ def test_only_positions_in_lists_may_differ(tmp_path):
     finding = evaluate(ruleset, inventory, AssessmentEngine(lambda item, _: 'k1:same'))['example']
     found, = accept([finding], {'svc': {'example': ['svc.groups.7.ports.443.cidrs.0 k1:same']}}, inventory)
     assert [path_of(item) for item in found.excepted] == ['svc.groups.7.ports.443.cidrs.1'] and len(found.flagged) == 3
+
+
+@pytest.mark.parametrize('suffix, saved', [
+    ('grants.0.port', 'grants.7.port'), ('grants.0', 'grants.7'), ('grants.1', 'grants.0'), ('grants.open', 'grants.open')])
+def test_a_place_below_an_item(tmp_path, suffix, saved):
+    """The last name can be an entry beside others, a position that does not exist, or a name where a list is."""
+    rule = {'path': 'ec2.groups.id', 'conditions': ['name', 'notNull', ''], 'id_suffix': suffix}
+    inventory = inventory_of({'ec2': {'groups': {'sg': {'name': 'web', 'grants': [{'port': 1, 'portrange': 2}]}}}})
+    finding = evaluate(ruleset_of(tmp_path, rule), inventory, AssessmentEngine(lambda item, _: 'k1:same'))['example']
+    for path, left in ((saved, 0), (saved + '.more', 1), ('other', 1)):
+        found, = accept([finding], {'ec2': {'example': [f'ec2.groups.sg.{path} k1:same']}}, inventory)
+        assert len(found.flagged) == left, path

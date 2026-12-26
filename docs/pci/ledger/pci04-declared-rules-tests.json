@@ -9,7 +9,8 @@
     "tests/contract/test_declared_rules.py",
     "tests/contract/test_rule_reading.py",
     "tests/contract/test_range_files.py",
-    "tests/contract/test_all_rule_files.py"
+    "tests/contract/test_all_rule_files.py",
+    "tests/contract/test_rule_parts.py"
   ],
   "sources": [
     {

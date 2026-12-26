@@ -23,6 +23,7 @@ LIMITS = [
     {'ForAnyValue:StringLike': {'aws:PrincipalOrgPaths': ['o-abc123/*']}},
     {'ArnLike': {'aws:PrincipalArn': f'arn:aws:iam::{ACCOUNT}:role/*'}}, {'StringEquals': {'aws:SourceAccount': ACCOUNT}},
     {'IpAddress': {'aws:SourceIp': '198.51.100.0/24'}}, {'IpAddress': {'aws:SourceIp': ['10.0.0.0/8', '2001:db8::/32']}},
+    {'IpAddress': {'aws:SourceIp': ['8.8.8.0/24', '8.0.0.0/8', '2600::/32']}}, {'IpAddress': {'aws:SourceIp': 'fc00::/7'}},
     {'Bool': {'aws:SecureTransport': 'true'}, 'StringEquals': {'aws:SourceVpc': 'vpc-1'}},
     {'Unreadable': 'x', 'StringEquals': {'aws:SourceVpc': 'vpc-1'}}]
 OPEN = [
@@ -36,7 +37,7 @@ OPEN = [
     {'ForAllValues:StringEquals': {'aws:PrincipalOrgID': 'o-abc123'}}, {'NotIpAddress': {'aws:SourceIp': '198.51.100.0/24'}},
     {'IpAddress': {'aws:SourceIp': '0.0.0.0/0'}}, {'IpAddress': {'aws:SourceIp': '0.0.0.0/1'}},
     {'IpAddress': {'aws:SourceIp': ['198.51.100.0/24', '::/0']}}, {'IpAddress': {'aws:VpcSourceIp': '10.0.0.0/8'}},
-    {'IpAddress': {'aws:SourceIp': '64.0.0.0/7'}}, {'IpAddress': {'aws:SourceIp': []}}]
+    {'IpAddress': {'aws:SourceIp': '64.0.0.0/7'}}, {'IpAddress': {'aws:SourceIp': '2600::/31'}}, {'IpAddress': {'aws:SourceIp': []}}]
 
 
 @pytest.mark.parametrize('condition', LIMITS, ids=str)

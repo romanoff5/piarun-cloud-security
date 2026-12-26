@@ -115,7 +115,7 @@ def _principals(value: Any) -> list[Any]:
         value = value['Principal']
     if isinstance(value, Mapping):
         value = value.get('AWS')
-    if is_missing(value) or not isinstance(value, (str, tuple, list)):
+    if not isinstance(value, (str, tuple, list)):
         raise Undecided('no principal of AWS')
     return _elements(value)
 

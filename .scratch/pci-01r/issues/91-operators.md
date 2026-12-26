@@ -35,10 +35,14 @@ Revert the commit; nobody uses it yet.
 
 ## Comments
 
-2026-12-26: done. Open: test strength for each module runs on GitHub after the push.
+2026-12-26: done.
 
 - `piarun.rules`: `answers` (three answers, "and", "or", "not"), `reading`, `plain`, `texts`, `dates`, `addresses`, `policies`, `public`, and `operators` with the table of names.
 - An operator that cannot decide raises `Undecided` with a reason, and the reason is part of the evidence. No operator can return "unknown" by mistake as "not met".
 - All cases of ticket 89 have the documented answer. Pairs of opposite operators, nested conditions and unknown at each place are generated.
 - An expected action with a wildcard, such as `s3:Get*`, is met if both patterns can mean one common action. The document does not say this; four shipped rules need it.
 - Which condition keys limit a policy for everyone comes from [ticket 76](76-d20-public-statements-with-a-condition.md). The pages of AWS are cited, and were not opened in this session.
+- Test strength on GitHub for `24efefb44`: 304 faults in the eight modules of operators, 289 noticed. Of the other 15:
+  - Six led to better tests or simpler code. In the tests for public statements, for example, all networks had been private ones.
+  - One is behind a cache (`_parsed` in `addresses.py`), where the tool cannot put it. Tried by hand, the cases notice it.
+  - Eight change no answer: nothing instead of `False` or of an empty text, and numbers that have no effect.

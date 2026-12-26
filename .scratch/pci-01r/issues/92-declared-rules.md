@@ -42,6 +42,8 @@ Revert the commit; nobody uses it yet.
 - The rulesets that ship have the known problems of X-25, and one more: two rules in `cis-1.2.0` of Azure have the ID `logging-monitoring-log-alert-not-exist-security-solution`.
 - A file that cannot be read, an unknown field or operator, and a rule outside of `rules` give a message, and a finding that is incomplete.
 - The ten questions of ticket 89 were answered from the text alone, all correctly.
+- Test strength was also tried for `items`, `decisions`, `macros`, and for `evaluation` and `exceptions` of ticket 93: 139 faults, 121 noticed. Thirteen of the other 18 led to better tests;
+  five change no answer that a test of sensible size can show.
 
 ### Unclear in the document
 

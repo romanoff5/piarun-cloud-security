@@ -114,6 +114,12 @@ def test_entries_and_ports_that_cannot_be_read():
     check('portsInPortList', '3000-3010', '3306', NOT_MET)
 
 
+def test_the_smallest_range_has_two_addresses():
+    check('inSubnets', '10.0.0.1/8', '10.0.0.0/8', MET)  # Written with an address inside of the range.
+    check('isSubnetRange', '192.0.2.0/31', '', MET)
+    check('isSubnetRange', '192.0.2.1/32', '', NOT_MET)
+
+
 def test_wildcards_of_actions():
     def slowly(pattern, name):
         if not pattern:
