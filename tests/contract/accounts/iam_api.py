@@ -34,6 +34,12 @@ def document(*statements):
     return json.dumps({'Version': '2012-10-17', 'Statement': parts})
 
 
+def one_statement(statement):
+    """As document, but the statement is an object and not a list. AWS accepts and returns both."""
+    policy = json.loads(document(statement))
+    return json.dumps({**policy, 'Statement': policy['Statement'][0]})
+
+
 def trust(principal, **more):
     return document({'Effect': 'Allow', 'Principal': principal, 'Action': 'sts:AssumeRole', **more})
 

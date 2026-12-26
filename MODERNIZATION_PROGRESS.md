@@ -8,7 +8,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 - The owner accepted PCI-03 and the [plan for PCI-04](.scratch/pci-04/spec.md) (E-38 to E-41).
 - [Ticket 89](.scratch/pci-01r/issues/89-meaning-of-rule-files.md): [RULE-FORMAT.md](docs/pci/RULE-FORMAT.md) and 348 cases that both engines can run. No change of the product.
-- Nine new [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), X-24 to X-32. **X-31 and X-32 are false clean results of level "danger" in the default ruleset for AWS. They are open and wait for the owner's decision.**
+- Nine new [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), X-24 to X-32. X-31 and X-32 were false clean results of level "danger"; [ticket 102](.scratch/pci-01r/issues/102-d26-other-forms-of-a-policy.md) repaired them on the same day (E-42) and corrects their extent: managed policies only, and only in some situations.
 - Checks: full Offline CI for `86ff85133` (4,703 tests on Linux and Windows); test strength on GitHub for `f8813eda1`. Rollback: revert the commits.
 
 ## PCI-03: inherited lines only go down, acceptance of the phase (2026-12-25)

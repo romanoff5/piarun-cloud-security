@@ -1,5 +1,5 @@
 """IAM and KMS: one careful account, and the same account with one resource for each mistake."""
-from tests.contract.accounts.iam_api import arn, credential_report, document, iam_answers, trust, unique_id
+from tests.contract.accounts.iam_api import arn, credential_report, document, iam_answers, one_statement, trust, unique_id
 from tests.contract.aws_account import ACCOUNT, OTHER_ACCOUNT, days_ago
 
 
@@ -10,6 +10,7 @@ PARTNER = {'AWS': f'arn:aws:iam::{OTHER_ACCOUNT}:root'}
 NARROW = {'Resource': arn('role', 'batch')}
 ANY_ROLE = {'Action': 'sts:AssumeRole', 'Resource': '*'}
 PASS_ANY_ROLE = {'Action': 'iam:PassRole', 'Resource': '*'}
+PASS_ROLES_BY_PATTERN = {'Action': 'iam:PassRole', 'Resource': arn('role', '*')}  # A text, not a list.
 ALL_BUT_IAM = {'NotAction': 'iam:*', 'Resource': '*'}
 
 GOOD_USERS = {
@@ -50,7 +51,7 @@ BAD_ROLES = {
     'roleinline': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'read': document({})}},
     'rolenot': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(ALL_BUT_IAM)}},
     'roleassume': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(ANY_ROLE)}},
-    'rolepass': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(PASS_ANY_ROLE)}},
+    'rolepass': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(PASS_ROLES_BY_PATTERN)}},
 }
 GOOD_POLICIES = {
     'reader': {'document': document({})},
@@ -62,6 +63,8 @@ BAD_POLICIES = {
     'allbut': {'document': document(ALL_BUT_IAM)},
     'assumeany': {'document': document(ANY_ROLE)},
     'passany': {'document': document(PASS_ANY_ROLE)},
+    'passpattern': {'document': document(PASS_ROLES_BY_PATTERN)},
+    'passalone': {'document': one_statement(PASS_ROLES_BY_PATTERN)},
     'uselessdeny': {'document': document({'Effect': 'Deny', 'Action': 'iam:DeleteUser', 'Resource': arn('group', 'staff')})},
     'forgotten': {'document': document({}), 'attached': False},
 }

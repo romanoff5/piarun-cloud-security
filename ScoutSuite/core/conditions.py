@@ -157,11 +157,8 @@ def pass_condition(b, test, a):
                 result = False
                 break
     elif test == 'containAtLeastOneMatching':
-        result = False
-        for item in b:
-            if re.match(a, item):
-                result = True
-                break
+        items = [b] if isinstance(b, str) else b  # A policy may name one resource as a text.
+        result = any(re.match(a, item) for item in items)
 
     # Regex tests
     elif test == 'match':

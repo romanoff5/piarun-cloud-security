@@ -66,7 +66,7 @@ _TEXTS_AND_LISTS = {
     ('notMatch', 'ab.*'): [('abc', NOT_MET), ('xab', MET), (MISSING, MET)],
     ('matchInList', 'ab.*'): [(['x', 'abc'], MET), ('abc', MET), (['x'], NOT_MET), ([], NOT_MET), (7, UNKNOWN),
                               (MISSING, UNKNOWN)],
-    ('containAtLeastOneMatching', 'ab.*'): [(['x', 'abc'], MET), ('abc', Other(MET, NOT_MET, 'X-31')),
+    ('containAtLeastOneMatching', 'ab.*'): [(['x', 'abc'], MET), ('abc', MET),
                                             (['xab'], NOT_MET), ([], NOT_MET), (7, UNKNOWN),
                                             (MISSING, UNKNOWN)],
     ('containAtLeastOneOf', ('a', 'b')): [(['x', 'b'], MET), ('a', MET), (['x'], NOT_MET), ([], NOT_MET),

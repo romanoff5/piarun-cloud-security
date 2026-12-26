@@ -108,7 +108,7 @@ class IAMFacade(AWSBaseFacade):
         try:
             policy_version = await run_concurrently(
                 lambda: client.get_policy_version(PolicyArn=policy['Arn'], VersionId=policy['DefaultVersionId']))
-            policy['PolicyDocument'] = policy_version['PolicyVersion']['Document']
+            policy['PolicyDocument'] = normalize_policy_statements(policy_version['PolicyVersion']['Document'])
         except Exception as e:
             print_exception(f'Failed to get policy version: {e}')
         else:

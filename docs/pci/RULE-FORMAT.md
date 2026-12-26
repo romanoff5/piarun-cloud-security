@@ -98,7 +98,7 @@ Names joined by `.`. The first is the service.
 |---|---|
 | `containString`, `notContainString` | The text of the value contains the expected text, or does not |
 | `match`, `notMatch` | The text of the value **begins** with a match for the regular expression, or for one of several; or does not. [Syntax](https://docs.python.org/3/library/re.html) of Python; `.` does not match a line break |
-| `matchInList`, `containAtLeastOneMatching` | The same for at least one element of a list. A single text is a list with one element (X-31) |
+| `matchInList`, `containAtLeastOneMatching` | The same for at least one element of a list. A single text is a list with one element |
 | `containAtLeastOneOf`, `containNoneOf` | At least one element is among the expected ones, or none is |
 | `containAtLeastOneDifferentFrom` | At least one element is not among the expected ones. Empty elements do not count |
 | `withKey`, `withoutKey` | The object has an entry with this name, or a list has this element; or does not. A text has no entries |

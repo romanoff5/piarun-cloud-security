@@ -70,6 +70,7 @@ Further instructions of the same day:
 | E-39 | Owner, 2026-12-26: console, file, helper and exception modules move from PCI-04 to PCI-08. A named adjustment of 390 lines between phases; the total stays | [Ticket 101](../../../.scratch/pci-01r/issues/101-remove-the-old-rule-loading.md) |
 | E-40 | Owner, 2026-12-26: a new option `--engine` selects the engine during the transition | [Ticket 94](../../../.scratch/pci-01r/issues/94-bridge-and-package.md) |
 | E-41 | Owner, 2026-12-26: the inherited engine is deleted only after the owner has used the new one and confirms | [Ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) |
+| E-42 | Owner, 2026-12-26: X-31 and X-32 are repaired in the inherited engine now, not only in the new one | [Ticket 102](../../../.scratch/pci-01r/issues/102-d26-other-forms-of-a-policy.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
