@@ -79,49 +79,7 @@ from ScoutSuite.core.evidence.macie import (
     classify_macie_session, classify_macie_configuration, classify_macie_bucket, classify_macie_recency,
     classify_macie_execution)
 # networkfirewall
-from ScoutSuite.core.evidence import networkfirewall
-from ScoutSuite.core.evidence.states import by_rule_file
-
-def _classify_routing(resource, field):
-    state = resource.get('routing_status')
-    if state not in ('endpoint_referenced', 'inactive_or_unready', 'no_endpoint_routes'):
-        return 'unknown'
-    bad = 'no_endpoint_routes' if field == 'no_endpoint_routes' else 'inactive_or_unready'
-    return 'insecure' if state == bad else 'secure'  # Routing references only.
-
-
-def _classify_default_actions(actions):
-    if isinstance(actions, list) and actions and all(isinstance(x, str) for x in actions):
-        return 'insecure' if 'aws:pass' in actions else 'secure'
-    return 'unknown'
-
-
-def _classify_firewall_review(resource, field):
-    if not isinstance(resource, dict):
-        return 'unknown'
-    if field in ('no_endpoint_routes', 'routing_not_ready'):
-        return _classify_routing(resource, field)
-    if resource.get('logging_complete' if field == 'logging_disabled' else 'detail_complete') is not True:
-        return 'unknown'
-    if resource.get(field) is True:
-        return 'insecure'
-    if field == 'logging_disabled':
-        destinations = resource.get('logging_destinations')
-        return 'secure' if isinstance(destinations, list) and destinations else 'unknown'
-    if field in ('stateless_default_pass', 'stateless_fragment_default_pass'):
-        return _classify_default_actions(resource.get(field.replace('_pass', '_actions')))
-    # A negative heuristic (e.g. no broad signature) is not verified protection.
-    return 'unknown'
-
-
-def _firewall_classifier(rule):
-    return by_rule_file(rule, 'networkfirewall', networkfirewall.FILES, _classify_firewall_review)
-
-
-networkfirewall.BOUND.update({
-    'networkfirewall-m10-m-v1': _firewall_classifier,
-})
-
+# Without public names; SCOPED_POLICIES has its rule files.
 # organizations
 from ScoutSuite.core.evidence import organizations
 
