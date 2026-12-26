@@ -1,0 +1,571 @@
+{
+ "rules": {
+  "UNCLASSIFIED_LEGACY_RULE": 467,
+  "OBSERVED_CONFIGURATION": 277,
+  "RESOURCE_POLICY_REVIEW": [
+   "aws awslambda-p5d-external-privileged-invoke-review"
+  ],
+  "BACKUP_RESTORE_OBSERVATION": [
+   "aws backup-restore-testing-latest-job-failed",
+   "aws backup-restore-testing-latest-validation-failed",
+   "aws backup-restore-testing-stale-execution",
+   "aws ec2-instance-without-aws-backup-resource-record",
+   "aws m10q-s3-backup-evidence-gap",
+   "aws rds-cluster-without-aws-backup-resource-record",
+   "aws rds-instance-without-aws-backup-resource-record"
+  ],
+  "LOCAL_MONITORING_CONFIGURATION": [
+   "aws cloudwatch-security-metric-alerting-missing"
+  ],
+  "POTENTIAL_NETWORK_EXPOSURE": [
+   "aws ec2-public-instance-https-open-to-world",
+   "aws elbv2-waf-backend-public-bypass-candidate"
+  ],
+  "POTENTIAL_ATTACK_PATH": [
+   "aws eks-p5d-workload-identity",
+   "aws iam-p4b-passrole-privileged-delegation",
+   "aws iam-p4b-privileged-oidc-role",
+   "aws iam-p4b2-group-contributed-passrole",
+   "aws iam-p4b2-role-assumerole-privileged",
+   "aws iam-p4b2-user-assumerole-privileged",
+   "aws iam-p4b2-user-passrole-to-privileged-role",
+   "aws iam-p5d-eks-role-identity",
+   "aws iam-p5d-role-workload-delegation",
+   "aws iam-p5d-user-workload-delegation",
+   "aws iam-p6d-role-data-path",
+   "aws iam-p6d-user-data-path",
+   "aws kms-p5d-cross-account-key",
+   "aws s3-p5d-cross-account-access-point",
+   "aws s3-p5d-cross-account-bucket"
+  ],
+  "VISIBLE_HOSTNAME_CORRELATION": [
+   "aws elbv2-https-hostname-not-in-listener-certificate"
+  ]
+ },
+ "policies": {
+  "None": [
+   "UNCLASSIFIED_LEGACY_RULE",
+   "d6ac9be1f4937350"
+  ],
+  "access-analyzer-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "accessanalyzer-region-configured-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "acm-expiry-45d-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "acm-imported-renewal-90d-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "alb-listener-tls-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "alb-waf-protection-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "aws-observed-fields-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "aws-policy-log-retention-max-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "backup-latest-restore-failure-v1": [
+   "BACKUP_RESTORE_OBSERVATION",
+   "b2ba7b19c7a5ac28"
+  ],
+  "backup-latest-validation-failure-v1": [
+   "BACKUP_RESTORE_OBSERVATION",
+   "b2ba7b19c7a5ac28"
+  ],
+  "backup-restore-testing-freshness-v1": [
+   "BACKUP_RESTORE_OBSERVATION",
+   "b2ba7b19c7a5ac28"
+  ],
+  "backup-vault-lock-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "backup-workload-arn-evidence-v1": [
+   "BACKUP_RESTORE_OBSERVATION",
+   "b2ba7b19c7a5ac28"
+  ],
+  "bedrock-m10-r-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cis71-efs-encryption-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cis71-rds-cluster-deletion-protection-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cis71-rds-deletion-protection-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cis71-s3-bpa-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cis71-securityhub-subscription-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "classic-elb-tls-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cloudtrail-data-coverage-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cloudtrail-data-events-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cloudtrail-root-write-history-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "cloudwatch-security-metric-alerting-v1": [
+   "LOCAL_MONITORING_CONFIGURATION",
+   "60a4be38bf1eb03d"
+  ],
+  "ec2-direct-public-https-v1": [
+   "POTENTIAL_NETWORK_EXPOSURE",
+   "cc9909130d73c997"
+  ],
+  "ec2-imds-v2-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ec2-user-data-secrets-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecr-registry-scanning-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecr-tag-mutability-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecs-container-insights-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecs-environment-secrets-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecs-readonly-root-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ecs-task-privileged-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "eks-api-cluster-admin-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "eks-api-endpoint-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "eks-api-wide-admin-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "eks-control-plane-audit-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "guardduty-detector-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "guardduty-region-enablement-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-p4b-oidc-subject-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-p4b-passrole-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-p4b-privileged-oidc-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-p4b2-analyzer-warning-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-p4b2-group-passrole-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-p4b2-oidc-audience-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-p4b2-oidc-subject-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-p4b2-role-assumerole-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-p4b2-user-assumerole-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-p4b2-user-passrole-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "iam-persistent-key-review-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "iam-service-trust-scope-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "identitycenter-admin-assignment-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "identitycenter-admin-managed-policy-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "identitycenter-broad-assignment-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "identitycenter-cross-account-admin-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "inspector2-account-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "inspector2-coverage-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "inspector2-member-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "inspector2-scan-type-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "kms-automatic-rotation-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "lambda-environment-secrets-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "lambda-managed-runtime-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "m10q-ec2-inspector-coverage-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "m10q-ecr-image-scan-evidence-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "m10q-s3-backup-evidence-v1": [
+   "BACKUP_RESTORE_OBSERVATION",
+   "b2ba7b19c7a5ac28"
+  ],
+  "m10q-s3-target-reference-v2": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "macie-bucket-coverage-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "macie-job-execution-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "macie-job-recency-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "macie-no-classification-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "macie-session-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "networkfirewall-m10-m-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "no such policy": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "organizations-features-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "organizations-root-scp-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-athena-workgroup-enforcement-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-athena-workgroup-kms-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-cloudwatch-alarm-actions-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-cloudwatch-customer-kms-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-cloudwatch-log-retention-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-ec2-imds-account-default-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-ec2-sg-egress-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-ec2-ssh-key-reuse-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-glue-catalog-kms-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-glue-password-response-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p2-ssm-public-sharing-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3b-alb-backend-bypass-v1": [
+   "POTENTIAL_NETWORK_EXPOSURE",
+   "cc9909130d73c997"
+  ],
+  "p3b-alb-hostname-cert-v1": [
+   "VISIBLE_HOSTNAME_CORRELATION",
+   "0c7c314ad32885cb"
+  ],
+  "p3b-s3-object-lock-retention-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3b-s3-object-lock-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3d-alb-health-mismatch-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3d-alb-other-unhealthy-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3d-ec2-s3-broad-read-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3d-rds-event-subscription-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p3d-rds-metric-alarm-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-default-vpc-igw-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-ec2-detailed-monitoring-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-rds-all-disabled-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-rds-detailed-query-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-rds-enhanced-monitoring-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-rds-iam-db-auth-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-security-contact-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p4a-ssm-public-sharing-setting-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "p5d-cross-account-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "p5d-eks-cluster-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "p5d-eks-role-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "p5d-external-invoke-review-v1": [
+   "RESOURCE_POLICY_REVIEW",
+   "d2bc87d713e5d992"
+  ],
+  "p5d-iam-delegation-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "p6d-iam-data-path-v1": [
+   "POTENTIAL_ATTACK_PATH",
+   "ee3626025ef142b8"
+  ],
+  "rds-ca-lifecycle-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "rds-proxy-require-tls-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "rds-proxy-targets-degraded-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "rds-proxy-targets-empty-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "rds-proxy-targets-unavailable-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "s3-bucket-level-exposure-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "s3-new-write-encryption-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "s3-secure-transport-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "secretsmanager-policy-cross-account-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "secretsmanager-policy-public-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "secretsmanager-rotation-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "secretsmanager-unused-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "securityhub-standard-state-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ssm-missing-patches-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ssm-offline-agent-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ssm-scan-unverified-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ssm-security-patches-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "ssm-unmanaged-ec2-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "wafv2-association-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "wafv2-empty-allow-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ],
+  "wafv2-explicit-rate-v1": [
+   "OBSERVED_CONFIGURATION",
+   "5f08c7cf85193533"
+  ]
+ }
+}
