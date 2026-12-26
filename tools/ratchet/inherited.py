@@ -17,6 +17,9 @@ RULES = ('tools/pci_exclusions.py', 'tools/pci_git.py', 'tools/pci_inherited_lin
          'tools/ratchet/inherited.py')
 # Folders without production files. A new folder must be sorted into one of the two groups.
 OTHER = ('.github', '.scratch', 'constraints', 'docker', 'docs', 'licenses', 'scripts', 'tests', 'tools')
+# Decision A of PCI-04 (E-39): text output, reading files and exception types are no part of the rule engine. They are replaced
+# with the application. The inventory of the audit still names the phase from before the decision.
+MOVED = {f'ScoutSuite/core/{name}.py': 'PCI-08' for name in ('console', 'fs', 'exceptions')}
 WORKERS = min(8, (os.cpu_count() or 1) + 2)
 
 
@@ -54,7 +57,7 @@ def by_phase(lines):
     phases = collections.Counter()
     for path, number in lines.items():
         new = path.split('/')[0] == NEW_PACKAGE
-        phases[NEW_PACKAGE if new else phase_of(path, assessed_as(path)[0])] += number
+        phases[NEW_PACKAGE if new else MOVED.get(path) or phase_of(path, assessed_as(path)[0])] += number
     return phases
 
 

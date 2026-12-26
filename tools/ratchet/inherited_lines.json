@@ -21,19 +21,29 @@
    "lines": {
     "PCI-07": -236
    }
+  },
+  {
+   "date": "2026-12-26",
+   "ticket": ".scratch/pci-01r/issues/101-remove-the-old-rule-loading.md",
+   "approval": "Owner, 2026-12-26 (decision A of PCI-04, E-39)",
+   "reason": "console.py, fs.py and exceptions.py in ScoutSuite/core are no rule engine: they write text, read files and name errors for the whole application, and 96 provider files use them. They go to PCI-08. Nothing is replaced by this",
+   "lines": {
+    "PCI-04": -325,
+    "PCI-08": 325
+   }
   }
  ],
  "rollbacks": [],
- "rules": "6631b23f41d07b1445114ac16f4872db78e0d69ff0b67da8b1bbb237999a00c3",
+ "rules": "99044de477350f86af2ce03f9ca16f9be3fce4eb1cb779337dc8ae3160762510",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-04": 1151,
+  "PCI-04": 826,
   "PCI-05": 7175,
   "PCI-06": 9640,
   "PCI-07": 5969,
-  "PCI-08": 652,
+  "PCI-08": 977,
   "PCI-09A": 8646,
   "PCI-09B": 9102,
   "PCI-10A": 10568,
