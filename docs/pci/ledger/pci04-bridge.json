@@ -31,7 +31,8 @@
     "A gap whose name is no service of the provider concerns the whole account",
     "An error never leads to the other engine, so a report cannot have findings of an engine that nobody chose",
     "It belongs to the old side and goes with it (docs/adr/0001)",
-    "2026-12-26, ticket 95: the name of a Region comes from collected data, so a strange one is left out of the gap and does not end the scan"
+    "2026-12-26, ticket 95: the name of a Region comes from collected data, so a strange one is left out of the gap and does not end the scan",
+    "2026-12-26, ticket 96: piarun walks and counts for the evidence. A classifier gets the object as it was collected, and the observations keep the order of the collection"
   ],
   "author": {
     "responsible": "Repository owner",

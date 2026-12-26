@@ -1,0 +1,39 @@
+{
+  "component": "Walk through the inventory that gathers and counts evidence",
+  "ticket": ".scratch/pci-01r/issues/96-evidence-walk.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/engine/evidence.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/96-evidence-walk.md, docs/pci/PCI-03/LOCAL-MODULES.md (P6-G), GLOSSARY.md",
+      "used_for": "Scope, boundary for ticket 97, meaning of outcome and evidence"
+    },
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/core/rule_evidence.py, piarun/model, piarun/rules/paths.py",
+      "used_for": "Behaviour that has to stay: which objects a path means, what is counted, what is named"
+    }
+  ],
+  "decisions": [
+    "The judge is a function that the caller gives, so the engine knows no policy and no field of a service",
+    "Everything at a path is judged, also what is no object, because a collector can leave a text or null there",
+    "An error of the judge is passed on. A part of the evidence would look like all of it",
+    "Each path is walked once, however many rules ask for it",
+    "No status: the words of the report belong to whoever writes it"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 96 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code of the scanner. The walk it replaces is local code of category P4 (rule_evidence.py), and nothing was taken from an inherited file"
+  },
+  "reviewer": "pending",
+  "limits": "It cannot tell an empty inventory from one that was not collected. The finding of the engine says that"
+}

@@ -27,7 +27,7 @@ def _broken_rule(folder):
 NEW = {
     'G-17 error in a rule': Sample('storageaccounts', _broken_rule,
                                    ('partial', 'storageaccounts', 'RuleEvidenceUnknown'), CLEAR_TEXT),
-    'G-17 error in the evidence': Sample('sns', _broken('ScoutSuite.bridge.findings.evaluate_rule_evidence', CONTROLS['sns']),
+    'G-17 error in the evidence': Sample('sns', _broken('ScoutSuite.bridge.evidence.evidence_policy_of', CONTROLS['sns']),
                                          ('failed', 'sns', 'RuleEvaluation')),
 }
 PATH, FILE = ('partial', 'storageaccounts', 'RulePathNotCollected'), ('failed', 'assessment', 'RuleNotEvaluated')

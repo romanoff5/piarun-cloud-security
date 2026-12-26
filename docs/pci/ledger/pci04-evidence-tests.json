@@ -1,0 +1,35 @@
+{
+  "component": "Tests of the walk that gathers evidence",
+  "ticket": ".scratch/pci-01r/issues/96-evidence-walk.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_evidence.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/96-evidence-walk.md, docs/pci/PCI-03/LOCAL-MODULES.md (P6-G), GLOSSARY.md",
+      "used_for": "Scope, boundary for ticket 97, meaning of outcome and evidence"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/contract/declared.py, piarun/engine/evidence.py",
+      "used_for": "Inventories, interface"
+    }
+  ],
+  "decisions": [
+    "Expected numbers and names are written by hand and not taken from the scanner"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 96 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read inherited code of the scanner. The walk it replaces is local code of category P4 (rule_evidence.py), and nothing was taken from an inherited file"
+  },
+  "reviewer": "pending",
+  "limits": "Small inventories. Whole reports are compared in tests/test_evidence_record.py"
+}

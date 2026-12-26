@@ -189,7 +189,7 @@
   },
   "ScoutSuite/core/rule_evidence.py": {
    "": {
-    "file_lines": 1796
+    "file_lines": 1734
    },
    "_classify_scoped_review": {
     "cognitive": 27,
@@ -197,11 +197,6 @@
    },
    "classify_classic_elb_policy": {
     "cyclomatic": 11
-   },
-   "evaluate_rule_evidence": {
-    "cognitive": 53,
-    "cyclomatic": 24,
-    "function_lines": 113
    }
   },
   "ScoutSuite/core/ruleset.py": {

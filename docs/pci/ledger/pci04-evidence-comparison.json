@@ -6,12 +6,13 @@
   "files": [
     "tests/evidence_record.py",
     "tests/test_evidence_record.py",
-    "tests/data/evidence.json"
+    "tests/data/evidence.json",
+    "tests/test_bridge_evidence.py"
   ],
   "sources": [
     {
       "type": "inherited-source",
-      "reference": "ScoutSuite/core/ (processingengine.py, run_context.py, rule_evidence.py), rule files of AWS",
+      "reference": "ScoutSuite/core/ (processingengine.py, run_context.py, rule_evidence.py, evidence_report.py), rule files of AWS",
       "used_for": "To ask both engines for the evidence of the same data"
     },
     {
@@ -27,7 +28,8 @@
   ],
   "decisions": [
     "Recorded before the first change of the code, through the entry points of both engines and not through the replaced function",
-    "Gaps and the count of checked resources belong to the record, because the coverage matrix is made of them"
+    "Gaps and the count of checked resources belong to the record, because the coverage matrix is made of them",
+    "The bridge is also compared with the inherited walk directly, on data that no collector should leave"
   ],
   "author": {
     "responsible": "Repository owner",

@@ -8,10 +8,11 @@ from bisect import bisect_left
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+from typing import Callable, NamedTuple
 
 from ScoutSuite.core.address_ranges import whole_internet
+from ScoutSuite.core.evidence_report import OUTCOMES, note_checked, observation_of, summary_of
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.core.finding_cards import build_observation_checks, resource_identity
 
 
 OBSERVED_FIELDS_POLICY = 'aws-observed-fields-v1'
@@ -1636,161 +1637,98 @@ def classify_policy_log_retention(resource, maximum_days):
     return 'insecure' if days > maximum_days else 'secure'
 
 
-
-
-# An explicit allowlist of normalized, non-secret diagnostic attributes.
-# Original IDs/ARNs are retained in local reports, never in public P4-F snapshots.
-P5B_EVIDENCE_FIELDS = {
-    'iam': ('arn', 'name', 'p4b_passrole_path_status', 'p4b_passrole_target_arns',
-            'p4b_privileged_oidc_status', 'p4b2_user_passrole_status',
-            'p4b2_user_assumerole_status', 'p4b2_role_assumerole_status',
-            'p4b2_group_passrole_status', 'p4b2_oidc_audience_status',
-            'p4b2_oidc_subject_status', 'p4b2_access_analyzer_status',
-            'p5d_service_delegation_status', 'p5d_service_delegation_edges',
-            'p5d_ecs_execution_review_status', 'p5d_eks_identity_status',
-            'p6d_data_path_status', 'p6d_data_access_status', 'p6d_data_access_classes'),
-    's3': ('name', 'arn', 'p5d_cross_account_status', 'p5d_cross_account_edges'),
-    'kms': ('arn', 'p5d_cross_account_status', 'key_enabled',
-            'policy_collection_status', 'grants_collection_status'),
-    'eks': ('cluster_arn', 'oidc_issuer', 'p5d_workload_identity_status',
-            'pod_identity_inventory_status'),
-    'awslambda': ('arn', 'role_arn', 'p5d_resource_policy_review'),
-    'cloudwatch': ('security_metric_alerting_status', 'metric_filters_collection_status',
-                   'metric_alarms_collection_status', 'retention_status',
-                   'retention_days', 'customer_kms_status'),
-    'ec2': ('public_https_status', 'backend_bypass_status'),
-    'elbv2': ('backend_bypass_status', 'https_hostname_coverage_status',
-              'https_hostnames_checked', 'https_hostname_mismatches'),
-    'backup': ('latest_restore_job_status', 'latest_validation_status',
-               'restore_testing_schedule_status', 'last_observed_restore_job_id',
-               'last_observed_restore_duration_minutes', 'rto_assessment_status'),
-    'acm': ('arn', 'DomainName', 'SubjectAlternativeNames', 'expiry_status',
-            'renewal_review_status'),
+RETENTION_POLICY = 'aws-policy-log-retention-max-v1'
+# These rules point at one value, and their classifiers need the object around it. For example, only the protocol
+# of a listener tells whether it needs an SSL policy.
+JUDGED_WITH_THE_OBJECT_AROUND = {
+    'alb-listener-tls-v1': 'SslPolicy',
+    'ec2-imds-v2-v1': 'imds_v2_status',
+    'lambda-managed-runtime-v1': 'runtime_lifecycle_status',
+    'classic-elb-tls-v1': 'reference_security_policy',
 }
 
 
-def _p5b_facts(resource, service):
-    """Only approved simple values; never copy arbitrary source objects or secrets."""
-    if not isinstance(resource, dict):
-        return {}
-    result = {}
-    for field in P5B_EVIDENCE_FIELDS.get(service, ()):
-        value = resource.get(field)
-        if type(value) in (str, bool, int, float) or (
-                isinstance(value, list) and all(type(item) is str for item in value)):
-            result[field] = value
-    return result
+class EvidencePolicy(NamedTuple):
+    """The evidence policy of one rule, for whoever walks through the resources.
 
-def evaluate_rule_evidence(rule, services, items=()):
-    """Evaluate optional status metadata without changing flagged item IDs."""
+    path: names that lead to the resources; "id" stands for every name.
+    classify: (resource, its path in the report) -> (outcome, number of items).
+    """
+
+    name: str
+    path: tuple
+    classify: Callable
+
+
+def _retention_classifier(rule):
+    if getattr(rule, 'filename', None) != 'cloudwatch-log-group-retention-exceeds-policy.json':
+        raise ValueError('Unexpected retention policy filename')
+    args = getattr(rule, 'args', [])
+    if (not isinstance(args, list) or len(args) != 1
+            or not isinstance(args[0], str) or not args[0].isdecimal()
+            or not 1 <= int(args[0]) <= 3650):
+        # Without a configured maximum nobody can judge a log group. An account
+        # without log groups is still not applicable, not a failed rule. An
+        # approved policy profile fails validation before reaching here.
+        return lambda resource: 'unknown'
+    maximum = int(args[0])
+    return lambda resource: classify_policy_log_retention(resource, maximum)
+
+
+def _scoped_classifier(policy, rule):
+    binding = SCOPED_POLICIES[policy].get(getattr(rule, 'filename', None))
+    if binding is None:
+        raise ValueError('Unexpected scoped rule evidence filename')
+    kind, field = binding
+    service = 'networkfirewall' if policy == 'networkfirewall-m10-m-v1' else 'bedrock'
+    if rule.path != service + '.regions.id' + ('.' + kind + '.id' if kind else ''):
+        raise ValueError('Unexpected rule evidence path')
+    return lambda resource: _classify_scoped_review(resource, field)
+
+
+def _classifier_of(policy, rule):
+    if policy == RETENTION_POLICY:
+        return _retention_classifier(rule)
+    if policy in SCOPED_POLICIES:
+        return _scoped_classifier(policy, rule)
+    if policy in CLASSIFIERS:
+        return CLASSIFIERS[policy]
+    raise ValueError('Unsupported rule evidence policy: ' + str(policy))
+
+
+def evidence_policy_of(rule, items=()):
+    """The policy of a rule, or None if it has none. items: paths that the rule flagged.
+
+    The only way from a rule to its classifier, for the inherited engine and for the bridge.
+    """
     policy = getattr(rule, 'evidence_policy', None)
     if policy is None:
         return None
-    if policy == 'aws-policy-log-retention-max-v1':
-        if getattr(rule, 'filename', None) != 'cloudwatch-log-group-retention-exceeds-policy.json':
-            raise ValueError('Unexpected retention policy filename')
-        args = getattr(rule, 'args', [])
-        if (not isinstance(args, list) or len(args) != 1
-                or not isinstance(args[0], str) or not args[0].isdecimal()
-                or not 1 <= int(args[0]) <= 3650):
-            # An unconfigured rule cannot evaluate resources, but a completely
-            # empty inventory is NOT_APPLICABLE, not a rule-engine failure.
-            # If resources do exist, mark each as UNKNOWN / incomplete. An
-            # approved policy profile fails validation before reaching here.
-            def classifier(resource):
-                return 'unknown'
-        else:
-            maximum = int(args[0])
-            def classifier(resource):
-                return classify_policy_log_retention(resource, maximum)
-    elif policy in SCOPED_POLICIES:
-        binding = SCOPED_POLICIES[policy].get(getattr(rule, 'filename', None))
-        if binding is None:
-            raise ValueError('Unexpected scoped rule evidence filename')
-        kind, field = binding
-        service = 'networkfirewall' if policy == 'networkfirewall-m10-m-v1' else 'bedrock'
-        expected_path = service + '.regions.id' + ('.' + kind + '.id' if kind else '')
-        if rule.path != expected_path:
+    if policy == OBSERVED_FIELDS_POLICY:
+        classify = _observed_fields_outcomes(rule, items)
+        return EvidencePolicy(policy, tuple(rule.evidence['resource'].split('.')), classify)
+    classifier, path = _classifier_of(policy, rule), tuple(rule.path.split('.'))
+    if policy in JUDGED_WITH_THE_OBJECT_AROUND:
+        if path[-1] != JUDGED_WITH_THE_OBJECT_AROUND[policy]:
             raise ValueError('Unexpected rule evidence path')
+        path = path[:-1]
+    return EvidencePolicy(policy, path, lambda resource, _: (classifier(resource), 1))
 
-        def classifier(resource):
-            return _classify_scoped_review(resource, field)
-    elif policy == OBSERVED_FIELDS_POLICY:
-        classifier = None
-        outcome_of = _observed_fields_outcomes(rule, items)
-    elif policy in CLASSIFIERS:
-        classifier = CLASSIFIERS[policy]
-    else:
-        raise ValueError('Unsupported rule evidence policy: ' + str(policy))
 
-    counts = {key: 0 for key in ('secure', 'insecure', 'unknown', 'not_applicable')}
-    unknown_paths = []
-    observations = []
-    parts = (rule.path if classifier else rule.evidence['resource']).split('.')
-    # SSL policy is a scalar; classification needs the parent listener
-    # Protocol to distinguish HTTP/not-applicable from HTTPS/unknown.
-    if policy in ('alb-listener-tls-v1', 'ec2-imds-v2-v1',
-                  'lambda-managed-runtime-v1', 'classic-elb-tls-v1'):
-        expected_field = {
-            'alb-listener-tls-v1': 'SslPolicy',
-            'ec2-imds-v2-v1': 'imds_v2_status',
-            'lambda-managed-runtime-v1': 'runtime_lifecycle_status',
-            'classic-elb-tls-v1': 'reference_security_policy',
-        }[policy]
-        if not parts or parts[-1] != expected_field:
-            raise ValueError('Unexpected rule evidence path')
-        parts = parts[:-1]
-    for path, resource in _walk_resources(services, parts):
-        status, number = (classifier(resource), 1) if classifier else outcome_of(resource, path)
-        counts[status] += number
-        context = get_current_run_context()
-        if context is not None and context.provider == 'aws':
-            # Region comes from the *evaluated* resource path. This is more
-            # precise than associating a global issue with all AWS Regions.
-            segments = path.split('.')
-            region = segments[2] if len(segments) > 2 and segments[1] == 'regions' else 'global'
-            context.record_evidence_observation(segments[0], region, path, status)
-        if status in ('insecure', 'unknown'):
-            observations.append({
-                'resource_path': path,
-                'outcome': status,
-                'evidence_policy': policy,
-                'observed_attributes': _p5b_facts(resource, path.split('.')[0]),
-                'resource_identity': resource_identity(resource, path),
-                'predicate_checks': build_observation_checks(
-                    policy, resource, services, path, status),
-            })
-        if status == 'unknown':
-            unknown_paths.append(path)
+def evaluate_rule_evidence(rule, services, items=()):
+    """Evaluate optional status metadata without changing flagged item IDs.
 
-    total = sum(counts.values())
-    if counts['unknown']:
-        status = 'incomplete'
-        context = get_current_run_context()
-        if context is not None:
-            scope = rule.path.split('.')[0]
-            # Attribute unknown evidence to its actual region. Legacy
-            # collection errors without a region remain conservatively broad.
-            for path in unknown_paths:
-                parts = path.split('.')
-                region = (parts[2] if len(parts) > 2 and parts[1] == 'regions'
-                          else 'global')
-                context.record_collection_issue(
-                    'partial', scope, 'RuleEvidenceUnknown', region=region)
-    elif not total:
-        status = 'not_applicable'  # No applicable resources, not a compliance pass.
-    elif counts['secure'] + counts['insecure'] == 0:
-        status = 'not_applicable'
-    else:
-        status = 'evaluated'
-
-    return {
-        'version': 1,
-        'policy': policy,
-        'assessment_status': status,
-        'counts': counts,
-        'unknown_resources': unknown_paths,
-        'observations': observations,
-        'evaluated_resources': counts['secure'] + counts['insecure'],
-        'compliance_verified': False,
-    }
+    For the inherited engine, until ticket 100 removes it. With piarun, ScoutSuite/bridge/evidence.py does this.
+    """
+    policy = evidence_policy_of(rule, items)
+    if policy is None:
+        return None
+    context = get_current_run_context()
+    counts, observations = dict.fromkeys(OUTCOMES, 0), []
+    for path, resource in _walk_resources(services, policy.path):
+        outcome, number = policy.classify(resource, path)
+        counts[outcome] += number
+        note_checked(context, path, outcome)
+        if outcome in ('insecure', 'unknown'):
+            observations.append(observation_of(policy.name, resource, services, path, outcome))
+    return summary_of(rule, policy.name, counts, observations, context)

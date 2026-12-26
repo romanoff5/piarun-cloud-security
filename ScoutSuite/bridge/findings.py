@@ -1,6 +1,6 @@
 """Findings of piarun in the results of the scanner, with the fields that only the scanner knows.
 
-Until tickets 96 to 98, evidence, confidence and cards come from the scanner. A finding is incomplete if the engine or the
+Until tickets 97 and 98, classifiers, confidence and cards come from the scanner. A finding is incomplete if the engine or the
 evidence says so.
 """
 import collections
@@ -11,11 +11,11 @@ from piarun.contracts import to_schema_1
 from piarun.engine import path_of
 from piarun.model import GLOBAL, Outcome, Place, Results
 from ScoutSuite.bridge.collected import NO_RUN
+from ScoutSuite.bridge.evidence import EvidenceReader
 from ScoutSuite.core import console
 from ScoutSuite.core.finding_cards import build_resource_cards
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 from ScoutSuite.core.policy_profiles import add_policy_fields
-from ScoutSuite.core.rule_evidence import evaluate_rule_evidence
 
 
 OF_THE_ENGINE = ('description', 'level', 'items', 'checked_items', 'flagged_items')
@@ -46,7 +46,7 @@ class FindingWriter:
 
     def __init__(self, provider, ruleset, inventory, context):
         self.services, self.ruleset, self.inventory, self.context = provider.services, ruleset, inventory, context
-        self.rules = _rules_by_id(ruleset)
+        self.rules, self.evidence = _rules_by_id(ruleset), EvidenceReader(provider.services, inventory, context)
 
     def write(self, account, findings):
         for data in self.services.values():
@@ -73,7 +73,7 @@ class FindingWriter:
 
     def _add_status(self, fields, finding, rule):
         try:
-            evidence = evaluate_rule_evidence(rule, self.services, fields['items'])
+            evidence = self.evidence.read(rule, fields['items'])
         except Exception as error:
             console.print_exception(f'Failed to evaluate the evidence of {rule.filename}: {error}')
             self.context.record_collection_issue('failed', finding.service, 'RuleEvaluation')

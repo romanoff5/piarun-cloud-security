@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04: the new engine gathers the evidence (2026-12-26)
+
+- [Ticket 96](.scratch/pci-01r/issues/96-evidence-walk.md). **Before:** one function of the scanner walked through the resources, chose the classifier, counted and wrote the evidence, for both engines. **After:** with `--engine piarun`, `piarun` walks
+  through the typed inventory and counts, and the bridge asks the classifiers. The inherited engine keeps its walk, cut into small functions, until ticket 100. Reports are the same with both engines and without the option.
+- Affected: AWS, the only provider with evidence policies. No rule, outcome, ID or permission changes.
+- Checks on Windows: recorded evidence of 353 AWS rules and 21 synthetic scans with both engines, default output, the gate of ticket 95 without Google Cloud, rule cases, all test files that use the evidence, ratchet, boundaries, ledger, inherited lines (57,708), flake8. Time and memory for 6,000 resources are as before.
+- **Not done:** the full Offline CI, and with it Linux and Google Cloud. Rollback: revert the commit; the old walk is still there.
+
 ## The CI runs the tests in four processes (2026-12-26)
 
 - **Before:** one pytest process used one of four processors; full runs took 7 to 10.7 minutes. **After:** four processes, and the longest gates start first: 4.8 to 7.9 minutes in the first five green runs, with 63 to 161 more tests. Windows decides the time, and its runners vary. No test, gate or guard was removed, and there is no new dependency.
