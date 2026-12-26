@@ -1,7 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
-    IAM,
-    KMS,
+    DirectConnect, IAM, KMS,
     AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, ECRPublic, EKSPublic,
     GlueAudit, GuardDutyPublic, IdentityCenter, Inspector2, MaciePublic, NetworkFirewallPublic, OpenSearch, Organizations,
     SecurityHubPublic, SSMPublic, StepFunctions, WAFv2Public)
@@ -14,7 +13,6 @@ from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
 from ScoutSuite.providers.aws.resources.cloudfront.base import CloudFront
 from ScoutSuite.providers.aws.resources.codebuild.base import CodeBuild
 from ScoutSuite.providers.aws.resources.config.base import Config
-from ScoutSuite.providers.aws.resources.directconnect.base import DirectConnect
 from ScoutSuite.providers.aws.resources.dynamodb.base import DynamoDB
 from ScoutSuite.providers.aws.resources.ec2.base import EC2
 from ScoutSuite.providers.aws.resources.efs.base import EFS

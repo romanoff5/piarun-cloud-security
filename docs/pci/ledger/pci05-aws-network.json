@@ -1,0 +1,41 @@
+{
+  "component": "Collectors of the network services",
+  "ticket": ".scratch/pci-01r/issues/26-aws-collectors-network.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/directconnect.py",
+    "piarun/providers/aws/resources/directconnect/__init__.py",
+    "piarun/providers/aws/resources/directconnect/base.py",
+    "piarun/providers/aws/resources/directconnect/connections.py",
+    "piarun/providers/aws/resources/listed.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/network-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_*.py of the network services",
+      "used_for": "Expected behaviour"
+    }
+  ],
+  "decisions": [
+    "Requests, resources, gaps and findings are as recorded for every service",
+    "Load balancers of both services share one facade class, and resources one small base for lists",
+    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and chose clearer names"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "network-requirement.md, base-requirement.md and the tests named here"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author has not read the inherited files that the requirement names, nor their history, nor the upstream project. The author knows which of its own lines were equal to an upstream line"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

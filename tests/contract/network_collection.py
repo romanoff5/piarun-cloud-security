@@ -1,0 +1,86 @@
+"""Collects one network service of AWS from answers that a test describes by hand."""
+from importlib import import_module
+from types import SimpleNamespace
+
+import boto3
+
+from piarun.providers.run_context import get_current_run_context
+from tests.contract.aws_account import ACCOUNT, REGION, SyntheticAccount
+from tests.contract.aws_transport import connected
+from tests.contract.test_aws_base import in_run
+
+PACKAGE = 'piarun.providers.aws'
+# service: class of the facade, its arguments after the session, and class of the resources
+SERVICES = {
+    'directconnect': ('DirectConnectFacade', (), 'DirectConnect'),
+    'route53': ('Route53Facade', (), 'Route53'),
+    'cloudfront': ('CloudFrontFacade', (), 'CloudFront'),
+    'elb': ('ELBFacade', (), 'ELB'),
+    'elbv2': ('ELBv2Facade', (), 'ELBv2'),
+}
+
+
+def vpc(name, **change):
+    return {'VpcId': name, 'CidrBlock': '10.0.0.0/16', 'IsDefault': False, 'State': 'available', 'OwnerId': ACCOUNT, **change}
+
+
+class OnlyVPCs:
+    """The part of EC2 that every service with resources in VPCs asks for."""
+
+    def __init__(self, vpcs):
+        self.vpcs = vpcs
+
+    async def get_vpcs(self, _):
+        return self.vpcs
+
+
+def facade_of(service):
+    """The facade of a service with a synthetic session, as AWSFacade makes it."""
+    name, arguments, _ = SERVICES[service]
+    session = boto3.Session('synthetic', 'synthetic', region_name=REGION)
+    return getattr(import_module(f'{PACKAGE}.facade.{service}'), name)(session, *arguments)
+
+
+def paged(place, token, *contents, truncated=None):
+    """An operation with one page for each list. place: name of the list. token: its names in the request and in the answer."""
+    asked, answered = token
+
+    def answer(request):
+        number = int(request.get(asked) or 0)
+        last = number + 1 == len(contents)
+        return {place: contents[number], **({} if last else {answered: str(number + 1)}),
+                **({truncated: not last} if truncated else {})}
+    return answer
+
+
+def broken_later(answer, token, problem):
+    """The same operation, but only its first page can be read."""
+    def limited(request):
+        if request.get(token):
+            raise problem
+        return answer(request)
+    return limited
+
+
+def collect(service, answers, region=REGION, vpcs=()):
+    """(resources of the service, gaps, account). answers: {service:Operation: answer} for everything that the test needs.
+
+    vpcs: those of the account, for a service that only asks for them.
+    """
+    account = SyntheticAccount(answers)
+
+    async def regions(*_, **__):
+        return [region]
+
+    async def action():
+        facade = SimpleNamespace(partition='aws', owner_id=ACCOUNT, build_region_list=regions, ec2=OnlyVPCs(vpcs))
+        setattr(facade, service, facade_of(service))
+        resources = getattr(import_module(f'{PACKAGE}.resources.{service}.base'), SERVICES[service][2])(facade)
+        await resources.fetch_all()
+        account.messages = len(get_current_run_context().errors)  # A scan makes a gap from a message without one.
+        return resources
+
+    with connected(account):
+        found, gaps = in_run(action, service)
+    assert account.mistakes == []
+    return found, gaps, account
