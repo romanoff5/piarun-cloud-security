@@ -5,6 +5,8 @@ Phase: PCI-05. Size: M. Blocked by: [30](30-aws-preprocessing.md), [28](28-aws-c
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** 757 of 1,251 lines of the service list and `metadata.json` are inherited. Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 The new adapter becomes the default.

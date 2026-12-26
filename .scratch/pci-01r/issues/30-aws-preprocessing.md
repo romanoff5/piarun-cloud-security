@@ -5,6 +5,8 @@ Phase: PCI-05. Size: L. Blocked by: [25](25-aws-collectors-iam-kms.md), [26](26-
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** 767 of 981 lines of `provider.py` are inherited. Attack paths, relationship graph and coverage matrix are own code: they move. Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 Named steps replace the class that joins services in a fixed order.

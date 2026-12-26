@@ -5,6 +5,8 @@ Phase: PCI-05. Size: L. Blocked by: [22](22-provider-runtime.md), [23](23-aws-au
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** Only the inherited part: 1,003 of 1,889 lines in 37 files. Own modules of these services move with ticket 24. Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 Independent collectors for S3, EFS, RDS, Redshift, ElastiCache, DynamoDB.

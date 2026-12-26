@@ -5,6 +5,8 @@ Phase: PCI-05. Size: L. Blocked by: phase PCI-03.
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** The new base keeps the names and signatures that own modules use. The old files stay for the frozen providers (decision A of the plan). Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 An independent base for collectors replaces the five modules that most local AWS code needs.

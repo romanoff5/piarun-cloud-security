@@ -5,6 +5,8 @@ Phase: PCI-05. Size: M. Blocked by: [22](22-provider-runtime.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** 80 of 106 lines are inherited. Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 Credentials are obtained by independent code with the same options.

@@ -73,6 +73,7 @@ that follows the evaluations of PCI-10. They get them with their own specificati
 | 62 | Deadline 2027-03-31 | [Accepted azure-identity advisory](issues/62-azure-identity-advisory.md) |
 | 102 | PCI-02A, owner's decision | [D-26: other forms of a policy](issues/102-d26-other-forms-of-a-policy.md) |
 | 103 | PCI-02A, owner's decision | [D-27: Google Cloud without projects is a gap](issues/103-d27-no-projects-is-a-gap.md) |
+| 104 | PCI-05 | [Record of today's AWS collection](issues/104-collection-reference.md); [plan](../pci-05/spec.md) for tickets 22-31 and 104 |
 
 ## Review
 

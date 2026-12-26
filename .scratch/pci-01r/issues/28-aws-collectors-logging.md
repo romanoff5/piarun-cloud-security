@@ -5,6 +5,8 @@ Phase: PCI-05. Size: M. Blocked by: [22](22-provider-runtime.md), [23](23-aws-au
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+**Since the [plan of 2026-12-26](../../pci-05/spec.md) (E-47):** Only the inherited part: 440 of 1,002 lines in 22 files. Own modules of these services move with ticket 24. Where this ticket says otherwise, the plan applies, also for the way back.
+
 ## Goal
 
 Independent collectors for CloudTrail, CloudWatch, Config, CloudFormation, CodeBuild.
