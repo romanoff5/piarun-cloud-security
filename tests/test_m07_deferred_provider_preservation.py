@@ -1,4 +1,6 @@
-"""M07 deferred-provider preservation: exact offline source and SDK drift gate.
+"""Azure/GCP drift gate: no file and no SDK of these providers changes by accident.
+
+The owner ended the freeze on 2026-12-26 (E-56). Every change is still named here, with its reason.
 
 Checks the committed pre-M07 Azure/GCP provider trees without importing SDKs,
 discovering credentials, starting processes or accessing the network.
@@ -77,6 +79,9 @@ M11_DEPENDENCIES = {
     'azure-mgmt-sql==1.0.0': 'azure-mgmt-sql==4.0.0',
 }
 
+# E-56: CVE-2024-35255 (ticket 62).
+SECURITY_DEPENDENCIES = {'azure-identity==1.5.0': 'azure-identity==1.27.1'}
+REVIEWED_DEPENDENCIES = {**M11_DEPENDENCIES, **SECURITY_DEPENDENCIES}
 
 
 def _expected():
@@ -125,8 +130,8 @@ def test_deferred_provider_source_rules_and_assets_are_unchanged(provider):
     )
     assert not changed, (
         f'{provider} SDK/collector/rule content drift: {changed[:12]}. '
-        'A deliberate Azure/GCP migration requires its own reviewed scope '
-        'and a new preservation baseline; do not regenerate golden hashes to pass.'
+        'A deliberate change needs a ticket and an entry with its reason in this file; '
+        'do not regenerate golden hashes to pass.'
     )
 
     assert M11_ALLOWED[provider] <= set(expected)
@@ -149,9 +154,9 @@ def test_deferred_azure_gcp_dependency_constraints_are_unchanged():
         line.strip() for line in lines[begin + 1:end]
         if line.strip() and not line.lstrip().startswith('#')
     ]
-    approved_lines = [M11_DEPENDENCIES.get(line, line)
+    approved_lines = [REVIEWED_DEPENDENCIES.get(line, line)
                       for line in snapshot['dependency_lines']]
     assert actual == approved_lines, (
         'M07 preservation: declared Azure/GCP dependencies changed. '
-        'Review the migration scope and record new compatibility evidence.'
+        'Name the change and its reason in this file, and record new compatibility evidence.'
     )

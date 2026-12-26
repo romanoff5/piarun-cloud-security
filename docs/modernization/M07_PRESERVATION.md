@@ -2,6 +2,9 @@
 
 Date: 2026-11-01. Baseline source: `b41f1f96169b90e98014504f5b4320964831914d`.
 
+**Update 2026-12-26 (E-56):** the owner ended the freeze of Azure and GCP. The test stays as a record: every changed file or dependency is
+named in it. First change: `azure-identity` 1.27.1 ([ticket 62](../../.scratch/pci-01r/issues/62-azure-identity-advisory.md)).
+
 ## Scope decision
 
 M07 is **deferred**, not an Azure/GCP modernization milestone in this

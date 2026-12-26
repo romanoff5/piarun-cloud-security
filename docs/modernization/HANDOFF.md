@@ -26,7 +26,7 @@ branches remain available for provenance/rollback. Working checkout is left on
   circumvent it. This does not invalidate tested AWS/core packaging.
 - Current limitations: 128 AWS / 80 Azure / 118 GCP rule keys untested; Python
   beyond 3.11, full browser coverage and real-cloud behavior not certified.
-- Azure/GCP SDKs, collectors and security rules are frozen; shared changes need
+- Azure/GCP SDKs, collectors and security rules were frozen until 2026-12-26 (E-56); shared changes need
   preservation smoke. Never use cloud credentials, customer data, cloud CLIs or
   live APIs in tests. Default pytest installs the M01 isolation guard.
 - Stable scanner installations and unrelated workspaces were not changed.
