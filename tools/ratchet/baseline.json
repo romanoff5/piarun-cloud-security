@@ -374,38 +374,6 @@
     "cyclomatic": 11
    }
   },
-  "ScoutSuite/providers/aws/facade/organizations.py": {
-   "": {
-    "file_lines": 397
-   },
-   "OrganizationsFacade": {
-    "class_lines": 366
-   },
-   "OrganizationsFacade._list": {
-    "cognitive": 35,
-    "cyclomatic": 14,
-    "function_lines": 61
-   },
-   "OrganizationsFacade.get_account_region_inventory": {
-    "cognitive": 45,
-    "cyclomatic": 20,
-    "function_lines": 93
-   },
-   "OrganizationsFacade.get_account_region_inventory.one": {
-    "cognitive": 26,
-    "cyclomatic": 13,
-    "function_lines": 57
-   },
-   "OrganizationsFacade.get_scp_context": {
-    "cognitive": 94,
-    "cyclomatic": 36,
-    "function_lines": 144,
-    "nesting": 5
-   },
-   "OrganizationsFacade.get_scp_context.policies": {
-    "cognitive": 26
-   }
-  },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
     "file_lines": 325
@@ -612,13 +580,6 @@
    "Keys._parse_key": {
     "cognitive": 29,
     "function_lines": 72
-   }
-  },
-  "ScoutSuite/providers/aws/resources/macie/base.py": {
-   "MaciePublic.fetch_all": {
-    "cognitive": 57,
-    "cyclomatic": 11,
-    "function_lines": 116
    }
   },
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {
@@ -1229,6 +1190,38 @@
     "function_lines": 65
    }
   },
+  "piarun/providers/aws/facade/organizations.py": {
+   "": {
+    "file_lines": 397
+   },
+   "OrganizationsFacade": {
+    "class_lines": 366
+   },
+   "OrganizationsFacade._list": {
+    "cognitive": 35,
+    "cyclomatic": 14,
+    "function_lines": 61
+   },
+   "OrganizationsFacade.get_account_region_inventory": {
+    "cognitive": 45,
+    "cyclomatic": 20,
+    "function_lines": 93
+   },
+   "OrganizationsFacade.get_account_region_inventory.one": {
+    "cognitive": 26,
+    "cyclomatic": 13,
+    "function_lines": 57
+   },
+   "OrganizationsFacade.get_scp_context": {
+    "cognitive": 94,
+    "cyclomatic": 36,
+    "function_lines": 144,
+    "nesting": 5
+   },
+   "OrganizationsFacade.get_scp_context.policies": {
+    "cognitive": 26
+   }
+  },
   "piarun/providers/aws/facade/pagination.py": {
    "collect_token_pages": {
     "cognitive": 45,
@@ -1772,6 +1765,13 @@
     "cognitive": 36,
     "cyclomatic": 13,
     "function_lines": 74
+   }
+  },
+  "piarun/providers/aws/resources/macie/base.py": {
+   "MaciePublic.fetch_all": {
+    "cognitive": 57,
+    "cyclomatic": 11,
+    "function_lines": 116
    }
   },
   "piarun/providers/aws/resources/networkfirewall/base.py": {

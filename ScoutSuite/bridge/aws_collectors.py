@@ -18,10 +18,11 @@ from piarun.providers.aws.facade.inspector2 import Inspector2Facade
 from piarun.providers.aws.facade.kinesis import KinesisFacade
 from piarun.providers.aws.facade.listing import ListingFacade, status_of
 from piarun.providers.aws.facade.listings import every_page, read_pages
-from piarun.providers.aws.facade.macie import age_days, MacieFacade, STALE_DAYS
+from piarun.providers.aws.facade.macie import MacieFacade
 from piarun.providers.aws.facade.msk import MSKFacade
 from piarun.providers.aws.facade.networkfirewall import NetworkFirewallFacade
 from piarun.providers.aws.facade.opensearch import OpenSearchFacade
+from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.pagination import collect_token_pages, PaginationError
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
@@ -64,6 +65,7 @@ from piarun.providers.aws.resources.iam.trust_review import review_trust
 from piarun.providers.aws.resources.identitycenter.base import IdentityCenter
 from piarun.providers.aws.resources.inspector2.base import Inspector2
 from piarun.providers.aws.resources.inspector2.reconciliation import reconcile_inspector_inventory
+from piarun.providers.aws.resources.macie.base import MaciePublic
 from piarun.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 from piarun.providers.aws.resources.opensearch.base import OpenSearch
 from piarun.providers.aws.resources.organization_cloudtrail_coverage import reconcile_cloudtrail_organization_coverage
@@ -86,13 +88,13 @@ __all__ = [
     'DocDBPublic', 'DocDBPublicFacade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic', 'EKSPublicFacade',
     'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IdentityCenter',
     'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade',
-    'MacieFacade', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations',
-    'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
-    'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade',
-    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'age_days', 'annotate_alb_health',
-    'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
-    'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
-    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
+    'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade',
+    'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents',
+    'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade',
+    'StepFunctions', 'StepFunctionsFacade', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog',
+    'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
+    'annotate_instance_s3_grants', 'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths',
+    'annotate_ssh_key_reuse', 'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
     'build_relationship_graph', 'cdn_catalog', 'check_domains', 'classify_default_vpc_gateway',
     'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer',
     'classify_rds_instance_controls', 'collect_token_pages', 'combine_public_access_blocks', 'correlate_p3b',

@@ -6,12 +6,12 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
+from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.backup import BackupPublicFacade
 from piarun.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.backup.base import _selection_decision
-from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
+from piarun.providers.aws.resources.macie.base import MaciePublic
 
 
 ACCOUNT = '222222222222'

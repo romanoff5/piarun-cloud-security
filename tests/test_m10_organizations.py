@@ -15,7 +15,7 @@ from ScoutSuite.core.rule_evidence import (
     classify_organizations_features, classify_organizations_scp)
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.organizations import (
+from piarun.providers.aws.facade.organizations import (
     OrganizationsFacade, HOME_REGIONS, MAX_ACCOUNT_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider

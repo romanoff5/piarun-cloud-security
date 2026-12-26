@@ -1,7 +1,7 @@
 """M10-P Macie region inventory with explicit completeness and no object contents."""
 import asyncio
 
-from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
+from piarun.providers.aws import get_non_provider_id, Regions
 
 
 class MaciePublic(Regions):
@@ -17,7 +17,7 @@ class MaciePublic(Regions):
         items = await asyncio.gather(
             *(self.facade.macie.get_region(region) for region in available),
             return_exceptions=True)
-        from ScoutSuite.core.run_context import get_current_run_context
+        from piarun.providers.run_context import get_current_run_context
         for region, raw in zip(available, items):
             if isinstance(raw, BaseException) or not isinstance(raw, dict):
                 ctx = get_current_run_context()
@@ -54,7 +54,7 @@ class MaciePublic(Regions):
                     data['jobs_complete'] = False
                     continue
                 item = dict(job)
-                from ScoutSuite.bridge.aws_collectors import age_days, STALE_DAYS
+                from piarun.providers.aws.facade.macie import age_days, STALE_DAYS
                 age = age_days(item.get('last_run_at'))
                 created_age = age_days(item.get('created_at'))
                 item.update({

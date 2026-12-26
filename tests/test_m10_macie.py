@@ -15,7 +15,7 @@ from piarun.providers.aws.facade.macie import (
     MacieFacade, PAGE_SIZE, PageRows, STALE_DAYS, bucket_coverage,
     is_macie_session_not_enabled)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
+from piarun.providers.aws.resources.macie.base import MaciePublic
 
 REGION = 'us-east-1'
 ACCOUNT = '000000000000'

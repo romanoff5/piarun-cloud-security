@@ -12,7 +12,7 @@ import boto3
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
+from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.organization_cloudtrail_coverage import (
     reconcile_cloudtrail_organization_coverage,

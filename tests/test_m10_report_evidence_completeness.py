@@ -10,7 +10,7 @@ from sqlitedict import SqliteDict
 
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
+from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
