@@ -21,7 +21,7 @@ def slowed(seconds):
 
 def test_a_small_report_is_within_its_budget(tmp_path):
     measured = measure(300, tmp_path)
-    assert set(measured) == {'evaluate', 'write', 'results', 'memory'}
+    assert set(measured) == {'evaluate', 'assess', 'write', 'results', 'memory'}
     assert len(measured['evaluate']) == 3 and min(measured['evaluate']) > 0 and min(measured['write']) > 0
     assert measured['results'][0] > 1 and measured['memory'][0] > 50
     measured.pop('memory')  # The test process has run other tests before.
@@ -47,6 +47,11 @@ def test_one_slow_run_does_not_decide(seconds, problems):
 def test_work_that_grows_with_the_square_is_noticed(largest, problems):
     measured = {1500: {'evaluate': [1], 'write': [1]}, 6000: {'evaluate': [largest], 'write': [4]}}
     assert len(over_budget(measured)) == problems
+
+
+@pytest.mark.parametrize('assess, problems', [(1, 0), (1.1, 1)])
+def test_a_new_engine_that_is_slower_than_the_inherited_one_is_noticed(assess, problems):
+    assert len(over_budget({300: {'evaluate': [1], 'assess': [assess]}})) == problems
 
 
 def test_every_size_has_every_budget():

@@ -51,7 +51,8 @@
   "decisions": [
     "One careful account, one with a resource for each mistake, and one that refuses access",
     "A case names every resource that must be flagged. Any other flagged item fails it",
-    "A disagreement with the product is recorded and marked. The expectation is not adjusted"
+    "A disagreement with the product is recorded and marked. The expectation is not adjusted",
+    "2026-12-26, ticket 93: both engines answer the same cases"
   ],
   "author": {
     "responsible": "Repository owner",

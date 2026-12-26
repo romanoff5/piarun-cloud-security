@@ -1,0 +1,44 @@
+{
+  "component": "Engine and exceptions of users",
+  "ticket": ".scratch/pci-01r/issues/93-engine.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/engine/evaluation.py",
+    "piarun/engine/exceptions.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/93-engine.md",
+      "used_for": "Scope"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Exceptions: path, key and what decides"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md",
+      "used_for": "Errors and gaps"
+    }
+  ],
+  "decisions": [
+    "Resources are grouped by kind once, and rules get the frozen objects, so nothing is copied",
+    "An error drops everything that the rule said about this one resource, because half of an answer can look clean",
+    "How a key is made comes from outside, because the published algorithm belongs to the old formats and so to the bridge",
+    "Only positions in lists may differ between an exception with a key and its item; every other name must be the same"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
+  },
+  "reviewer": "pending",
+  "limits": "The new engine is not used by the scanner. The bridge is ticket 94"
+}

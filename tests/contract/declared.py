@@ -5,9 +5,9 @@ import json
 
 from piarun.contracts import from_schema_1
 from piarun.contracts.paths import item_path
+from piarun.engine import AssessmentEngine
 from piarun.model import Inventory, Outcome
 from piarun.rules import RangeFiles, RuleFolder, RulesetReader
-from tests.contract.fakes import FakeEngine
 from tests.contract.mapping import report
 from tests.contract.model_samples import ACCOUNT
 from tests.contract.rule_file_cases import ON, RULE
@@ -47,7 +47,7 @@ def ruleset_of(folder, rule, entries=ON, **files):
     return reader.read({'rules': {'example.json': list(entries)}}, 'own')
 
 
-def evaluate(ruleset, inventory, engine=FakeEngine()):
+def evaluate(ruleset, inventory, engine=AssessmentEngine()):
     return {found.rule_id: found for found in engine.evaluate(ACCOUNT, inventory, ruleset.rules)}
 
 

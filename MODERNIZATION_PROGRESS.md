@@ -4,6 +4,21 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04: settings, operators, rule files and engine (2026-12-26)
+
+- **Before:** `piarun` had a model and contracts, and no way to judge anything. **After:** it reads all 769 rule files and their rulesets, and judges collected data (tickets [90](.scratch/pci-01r/issues/90-service-settings-in-the-model.md) to [93](.scratch/pci-01r/issues/93-engine.md)). The scanner does not use it yet.
+- A missing value, a wrong type, an unreadable rule or an error is unknown, and never a clean result. No provider needs more permissions.
+- Both engines answer the 158 rule cases. One difference is named, for the root user in `iam-unused-credentials-not-disabled`. The budgets now also fail if the new engine is slower than the inherited one.
+- Written in a session that opened no inherited code. Tests ran in parts on the owner's computer; test strength and the full Offline CI belong to the push. Rollback: revert the commits, nothing uses this code.
+
+## PCI-04: preparation of the bridge between both engines (2026-12-26)
+
+- [Ticket 94](.scratch/pci-01r/issues/94-bridge-and-package.md), part 1. **Before:** `piarun` was not in the wheel. **After:** it is in the wheel, the source distribution and the container, and the
+  check of installed packages covers it. No scan uses it; scan results, options, permissions and exit codes are the same.
+- 19 synthetic scans hold today's output, so that every change without the option `--engine` is noticed. 25 kinds of collection gaps are listed, 22 of them with a new synthetic sample or more.
+- Found: X-33 and X-34 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md). X-34 is a false clean report of Google Cloud and waits for the owner. The container build copied `NOTICE.md`, which `.dockerignore` held back, so it could not work; repaired by reading only.
+- Not done: the bridge and the option, which wait for the engine (ticket 93). The container was not built. Rollback: revert the commit.
+
 ## PCI-04 started: the meaning of rule files (2026-12-26)
 
 - The owner accepted PCI-03 and the [plan for PCI-04](.scratch/pci-04/spec.md) (E-38 to E-41).

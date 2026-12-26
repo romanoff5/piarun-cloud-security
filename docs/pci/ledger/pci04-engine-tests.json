@@ -1,0 +1,38 @@
+{
+  "component": "Tests of the engine",
+  "ticket": ".scratch/pci-01r/issues/93-engine.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_engine.py",
+    "tests/contract/test_exceptions.py",
+    "tests/contract/new_findings.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/93-engine.md",
+      "used_for": "Order, budgets, rule cases"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Exceptions"
+    }
+  ],
+  "decisions": [
+    "The rule cases of PCI-02 judge both engines with the same collected data",
+    "The budgets compare both engines on the same computer in the same run"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
+  },
+  "reviewer": "pending",
+  "limits": "The one known difference in the rule cases is named in test_rules.py: the password of the root user"
+}
