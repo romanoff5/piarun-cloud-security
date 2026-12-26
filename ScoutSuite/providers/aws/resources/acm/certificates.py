@@ -2,9 +2,8 @@ from datetime import datetime, timedelta, timezone
 from dateutil.parser import parse as parse_date
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 
-from ScoutSuite.providers.utils import get_non_provider_id
 
 
 class Certificates(AWSResources):

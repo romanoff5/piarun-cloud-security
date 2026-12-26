@@ -52,14 +52,17 @@ def acl_entries(answer, request):
 
 def users_report(answer, request):
     """The credential report is a CSV file."""
-    dates = {column: MOMENT.isoformat() for column in REPORT_COLUMNS if column.endswith(('_time', '_used', '_changed', '_rotated'))}
+    dates = {column: MOMENT.isoformat() for column in REPORT_COLUMNS
+             if column.endswith(('_time', '_used', '_changed', '_rotated'))}
     used = {'password_enabled': 'true', 'mfa_active': 'true', 'access_key_1_active': 'true', **dates}
-    return {**answer, 'Content': credential_report({'<root_account>': dates, 'UserName-11': used, 'UserName-22': dates})['Content']}
+    report = credential_report({'<root_account>': dates, 'UserName-11': used, 'UserName-22': dates})
+    return {**answer, 'Content': report['Content']}
 
 
 def root_event(answer, request):
     """The event itself is a text with JSON: a change that the root user made."""
-    text = json.dumps({'userIdentity': {'type': 'Root'}, 'readOnly': False, 'eventType': 'AwsApiCall', 'managementEvent': True})
+    text = json.dumps({
+        'userIdentity': {'type': 'Root'}, 'readOnly': False, 'eventType': 'AwsApiCall', 'managementEvent': True})
     return {**answer, 'Events': [{**event, 'CloudTrailEvent': text} for event in answer['Events']]}
 
 
@@ -74,7 +77,8 @@ def topic_settings(answer, request):
 def encrypted(answer, request):
     """One rule with one of the three algorithms for buckets; the model has one more."""
     for rule in answer['ServerSideEncryptionConfiguration']['Rules']:
-        rule['ApplyServerSideEncryptionByDefault'] = {**rule.get('ApplyServerSideEncryptionByDefault', {}), 'SSEAlgorithm': 'aws:kms'}
+        rule['ApplyServerSideEncryptionByDefault'] = {
+            **rule.get('ApplyServerSideEncryptionByDefault', {}), 'SSEAlgorithm': 'aws:kms'}
     return answer
 
 

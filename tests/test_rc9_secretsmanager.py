@@ -19,7 +19,7 @@ from ScoutSuite.core.rule_evidence import (classify_secret_policy_cross_account,
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.secretsmanager import SecretsManagerFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.secretsmanager.secrets import Secrets, analyze_policy
 
 ROOT = Path(__file__).resolve().parents[1]

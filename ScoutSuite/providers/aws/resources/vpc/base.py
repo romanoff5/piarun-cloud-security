@@ -2,7 +2,7 @@ import netaddr
 
 from ScoutSuite.core.fs import read_ip_ranges
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .flow_logs import FlowLogs
 from .vpcs import RegionalVpcs

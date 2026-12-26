@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class Paginator:

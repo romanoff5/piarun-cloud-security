@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
+from ScoutSuite.bridge.aws_base import AWSCompositeResources
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.providers.aws.resources.cloudfront.distributions import Distributions
 

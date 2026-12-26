@@ -1,5 +1,5 @@
 """Opt-in ECR repository inventory by region."""
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .repositories import Repositories
 from .registry_scanning import RegistryScanning

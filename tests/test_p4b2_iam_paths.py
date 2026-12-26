@@ -9,7 +9,7 @@ import pytest
 
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
 from ScoutSuite.providers.aws.resources.iam.relationship_graph_b2 import (
     extend_relationship_graph_b2, _oidc_audience_and_subject,

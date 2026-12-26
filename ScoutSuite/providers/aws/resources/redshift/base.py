@@ -1,5 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .cluster_parameter_groups import ClusterParameterGroups
 from .cluster_security_groups import ClusterSecurityGroups

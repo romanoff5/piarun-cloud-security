@@ -14,7 +14,7 @@ from ScoutSuite.core.rule_evidence import (
 from ScoutSuite.providers.aws.facade.ssm_public import (
     assessment, SSMPublicFacade, PATCH_DETAIL_MAX_ITEMS,
     PATCH_DETAIL_MAX_PAGES)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 REGION = 'eu-central-1'

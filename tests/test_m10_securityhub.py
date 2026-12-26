@@ -14,7 +14,7 @@ from ScoutSuite.core.rule_evidence import classify_securityhub_standard
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.securityhub.base import SecurityHubPublic
 from ScoutSuite.providers.aws.resources.securityhub.hubs import Hubs

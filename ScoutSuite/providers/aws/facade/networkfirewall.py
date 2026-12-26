@@ -2,9 +2,7 @@
 import re
 from botocore.exceptions import ClientError
 from ScoutSuite.core.run_context import get_current_run_context, safe_collection_issue_code
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 PAGE_SIZE, MAX_PAGES, MAX_ITEMS = 100, 1000, 100000
 DENIED = {'AccessDenied', 'AccessDeniedException', 'UnauthorizedOperation'}

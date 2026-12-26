@@ -6,10 +6,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import get_and_set_concurrently
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, get_and_set_concurrently, run_concurrently
 
 
 class CloudTrailFacade(AWSBaseFacade):

@@ -17,7 +17,7 @@ from ScoutSuite.core.rule_evidence import (
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, MAX_PAGES, PAGE_SIZE
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
 from ScoutSuite.providers.aws.resources.inspector2.accounts import InspectorAccounts

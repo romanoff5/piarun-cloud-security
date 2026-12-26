@@ -20,7 +20,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
 from ScoutSuite.providers.aws.resources.cloudformation.stacks import Stacks

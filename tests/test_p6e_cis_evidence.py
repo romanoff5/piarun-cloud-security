@@ -11,7 +11,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.resources.accessanalyzer.analyzers import Analyzers
 from ScoutSuite.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails

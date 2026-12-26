@@ -1,8 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 
 
 class Trails(AWSResources):

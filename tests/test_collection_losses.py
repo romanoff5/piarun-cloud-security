@@ -2,7 +2,7 @@
 import pytest
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from tests.collection import record
 
 

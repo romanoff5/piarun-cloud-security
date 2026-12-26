@@ -17,7 +17,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.organizations import (
     OrganizationsFacade, HOME_REGIONS, MAX_ACCOUNT_PAGES, PAGE_SIZE)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.organizations.base import Organizations
 

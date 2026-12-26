@@ -8,7 +8,8 @@ from tests.contract.aws_account import SyntheticAccount
 from tests.contract.aws_errors import error
 
 
-FIXED = ('sts:GetCallerIdentity', 'ec2:DescribeRegions')  # Who asks, and which Regions are switched off, is the same in every account.
+# Who asks, and which Regions are switched off, is the same in every account.
+FIXED = ('sts:GetCallerIdentity', 'ec2:DescribeRegions')
 
 
 class GeneratedAccount(SyntheticAccount):

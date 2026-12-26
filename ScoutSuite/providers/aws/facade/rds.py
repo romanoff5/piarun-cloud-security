@@ -4,10 +4,8 @@ from ScoutSuite.core.run_context import get_current_run_context
 
 from botocore.exceptions import ClientError
 from ScoutSuite.core.console import print_exception, print_warning
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, get_and_set_concurrently, run_concurrently
 from ScoutSuite.providers.aws.utils import ec2_classic
-from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
 
 class RDSFacade(AWSBaseFacade):

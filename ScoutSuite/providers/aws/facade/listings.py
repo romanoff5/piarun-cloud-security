@@ -1,5 +1,5 @@
 """Listings of one resource, read to the last page (ticket 105)."""
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import run_concurrently
 
 
 def read_pages(client, operation: str, key: str, **parameters) -> list:

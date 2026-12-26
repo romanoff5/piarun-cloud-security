@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 
 SWITCH = {True: 'enabled', False: 'disabled'}
 # Threshold of the AWS Foundational Security Best Practices control DocumentDB.2.

@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
+from ScoutSuite.bridge.aws_base import AWSCompositeResources
 from ScoutSuite.providers.aws.resources.iam.credentialreports import CredentialReports
 from ScoutSuite.providers.aws.resources.iam.groups import Groups
 from ScoutSuite.providers.aws.resources.iam.policies import Policies

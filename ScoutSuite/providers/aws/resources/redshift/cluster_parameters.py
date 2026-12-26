@@ -1,5 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 from ScoutSuite.providers.aws.utils import format_arn
 
 

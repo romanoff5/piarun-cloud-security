@@ -1,6 +1,5 @@
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
 from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
 
 

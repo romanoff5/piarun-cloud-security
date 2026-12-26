@@ -1,7 +1,6 @@
 """Normalize visible Access Analyzer configurations; never collect findings."""
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 
 
 class Analyzers(AWSResources):

@@ -11,7 +11,7 @@ import re
 import socket
 from concurrent.futures import ThreadPoolExecutor, wait
 
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import get_non_provider_id
 
 from .cdn_ranges import active_catalog, bundled_document
 

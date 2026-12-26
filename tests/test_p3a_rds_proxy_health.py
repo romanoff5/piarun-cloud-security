@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
 REGION = 'eu-central-1'

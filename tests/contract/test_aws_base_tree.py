@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 from tests.contract.aws_errors import denied, error as client_error
 from tests.contract.test_aws_base import BASES, in_run
 
@@ -147,7 +147,8 @@ def test_every_answer_is_counted_by_operation(base):
         base.AWSFacadeUtils.get_client('s3', session, 'r')
         observe = events.register.call_args.args[1]
         for status, parsed in ((200, {}), (403, {'Error': {'Code': 'AccessDenied'}}), (500, {'Error': {'Code': 'Oops'}}),
-                               (404, {'Error': {'Code': 'NoSuchPublicAccessBlockConfiguration'}}), (400, {'Error': {'Code': 'InvalidAction'}})):
+                               (404, {'Error': {'Code': 'NoSuchPublicAccessBlockConfiguration'}}),
+                               (400, {'Error': {'Code': 'InvalidAction'}})):
             observe(http_response=Mock(status_code=status), parsed=parsed, event_name='after-call.s3.GetPublicAccessBlock')
         return get_current_run_context().aws_telemetry_snapshot()['api']['s3', 'r']['operations']['GetPublicAccessBlock']
 

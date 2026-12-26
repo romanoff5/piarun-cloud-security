@@ -11,7 +11,7 @@ from ScoutSuite.core.console import print_exception
 from ScoutSuite.bridge.rulesets import Ruleset
 from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class TestCollectionIntegrity(TestCase):

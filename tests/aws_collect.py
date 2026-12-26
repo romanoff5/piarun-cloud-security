@@ -7,7 +7,7 @@ from botocore.exceptions import ClientError, ParamValidationError
 from botocore.validate import validate_parameters
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from tests.fixtures import ROOT
 from tests.test_p6b_danger_rules import ACCOUNT, REGION, evaluate, regional
 

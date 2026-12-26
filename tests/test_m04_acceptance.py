@@ -9,7 +9,7 @@ from botocore.exceptions import ClientError, ReadTimeoutError
 from ScoutSuite import __main__ as main
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class TestM04ReportSerialization(TestCase):

@@ -7,7 +7,7 @@ from botocore.exceptions import ClientError
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.facade.operational_evidence import collect_waf_traffic
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 

@@ -21,7 +21,7 @@ def check_rule(name, services):
     return matches, summary
 
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ec2.p2_checks import (
     assess_account_imds_defaults, annotate_egress, annotate_ssh_key_reuse)
 from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings

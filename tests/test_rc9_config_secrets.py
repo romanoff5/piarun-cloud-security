@@ -20,7 +20,7 @@ from ScoutSuite.core.rule_evidence import (classify_ec2_user_data_secrets, class
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
 from ScoutSuite.providers.aws.resources.ec2.instances import EC2Instances
 from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions

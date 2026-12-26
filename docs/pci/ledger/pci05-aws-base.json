@@ -1,0 +1,75 @@
+{
+  "component": "Base of AWS modules: requests, clients, pages, gaps and the inventory tree",
+  "ticket": ".scratch/pci-01r/issues/22-provider-runtime.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/__init__.py",
+    "piarun/providers/aws/clients.py",
+    "piarun/providers/aws/concurrency.py",
+    "piarun/providers/aws/gaps.py",
+    "piarun/providers/aws/identifiers.py",
+    "piarun/providers/aws/pages.py",
+    "piarun/providers/aws/resources.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/base-requirement.md",
+      "used_for": "Names, parameters, rules and codes of gaps"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_base.py and tests/contract/test_aws_base_tree.py",
+      "used_for": "Expected behaviour"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/asyncio-task.html and https://docs.python.org/3/library/asyncio-eventloop.html",
+      "used_for": "gather, cancellation and work in threads"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/contextvars.html",
+      "used_for": "Context variables in threads"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/boto3/latest/guide/events.html and https://docs.aws.amazon.com/boto3/latest/guide/paginators.html",
+      "used_for": "The event after-call and pages"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/botocore/latest/reference/config.html",
+      "used_for": "Timeouts and attempts of a client"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "Installed source of botocore 1.43.123 (client.py, exceptions.py)",
+      "used_for": "When after-call is sent, and classes of errors"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/run_context.py",
+      "used_for": "Limits, threads, gaps and clients of the run"
+    }
+  ],
+  "decisions": [
+    "One function starts all bounded work, for items and for children, so cancellation is handled in one place",
+    "Answers of a client without a Region are counted as global",
+    "A client that cannot be made and a list that was not read also leave a message: their gap belongs to the service that was asked, the message to the one that needs the answer",
+    "A child without a name is reported with the name of its class",
+    "Answers are counted, requests without an answer are not: a timeout is a gap of the list"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 22, base-requirement.md, facts in the task from the session that wrote the requirement, contract tests, run_context.py, and parts of the tests test_m04_*, test_pci02a_*, test_aws_coverage_matrix.py and tests/collection"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "A new session. The author has not read the inherited files that the requirement names, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "X-17 stays: a refused second page loses the first. The gaps of pages do not name the operation"
+}

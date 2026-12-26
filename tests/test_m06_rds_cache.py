@@ -4,7 +4,7 @@ from unittest import TestCase
 from unittest.mock import AsyncMock, Mock, patch
 
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class TestRDSIsolation(TestCase):

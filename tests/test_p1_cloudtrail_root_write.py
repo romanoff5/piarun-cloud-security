@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from ScoutSuite.providers.aws.facade.cloudtrail import CloudTrailFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.resources.cloudtrail.root_write_events import RootWriteEvents
 

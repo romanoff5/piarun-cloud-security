@@ -9,7 +9,7 @@ from botocore.session import get_session
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.cloudfront import CloudFront
 from ScoutSuite.providers.aws.facade.sqs import SQSFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class TestCloudFrontPagination(TestCase):

@@ -5,9 +5,8 @@ and paginator timeouts and return [], indistinguishable from an empty inventory.
 """
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
+from ScoutSuite.providers.aws.facade.listings import every_page
 
 
 class CloudWatch(AWSBaseFacade):
@@ -29,10 +28,7 @@ class CloudWatch(AWSBaseFacade):
             self._issue(operation + 'ClientUnavailable')
             return None
         try:
-            def collect():
-                pages = client.get_paginator(operation).paginate()
-                return AWSFacadeUtils._get_all_pages_from_paginator(pages, [field])[field]
-            result = await run_concurrently(collect)
+            result = await every_page(client, operation, field)
             if not isinstance(result, list) or not all(isinstance(x, dict) for x in result):
                 raise ValueError('MalformedCloudWatchInventory')
             return result

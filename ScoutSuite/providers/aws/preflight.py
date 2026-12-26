@@ -14,9 +14,8 @@ from botocore.exceptions import ClientError
 from ScoutSuite.providers.aws.coverage_matrix import SCOPE_ALIASES
 from ScoutSuite.providers.aws.facade.macie import is_macie_disabled_message
 from ScoutSuite.providers.aws.facade.securityhub import is_hub_not_subscribed
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, DENIED_CODES
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, DENIED_CODES, run_concurrently
 from ScoutSuite.providers.aws.policy_actions import actions_for, load_operations
-from ScoutSuite.providers.utils import run_concurrently
 
 Probe = namedtuple('Probe', 'service operation region parameters')
 Result = namedtuple('Result', 'service operation region status')

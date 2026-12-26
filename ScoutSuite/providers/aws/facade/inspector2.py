@@ -1,10 +1,8 @@
 """Bounded, read-only Amazon Inspector2 status and coverage (M10-D)."""
 from botocore.exceptions import ClientError
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 from ScoutSuite.providers.aws.facade.inspector2_organization import Inspector2OrganizationMixin
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import run_concurrently
 
 # EC2/ECR are required by the Inspector2 ResourceState response model.
 # Remaining resource categories are optional and absent means UNKNOWN, not DISABLED.

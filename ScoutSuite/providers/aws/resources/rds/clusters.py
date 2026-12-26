@@ -4,9 +4,7 @@ Read-only DescribeDBClusters inventory. Customer identifiers remain in the
 private report for remediation; CI uses only synthetic identifiers.
 """
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, AWSResources, get_non_provider_id
 
 
 class RDSClusters(AWSResources):

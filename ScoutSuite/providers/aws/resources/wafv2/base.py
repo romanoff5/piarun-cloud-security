@@ -1,5 +1,5 @@
 """AWS WAFv2 regional Web ACLs and CloudFront global scope."""
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .web_acls import WebACLs
 

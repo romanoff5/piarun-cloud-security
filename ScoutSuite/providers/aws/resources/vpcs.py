@@ -1,5 +1,4 @@
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
+from ScoutSuite.bridge.aws_base import AWSCompositeResources, AWSFacadeUtils
 from ScoutSuite.providers.aws.utils import format_arn
 
 class Vpcs(AWSCompositeResources):

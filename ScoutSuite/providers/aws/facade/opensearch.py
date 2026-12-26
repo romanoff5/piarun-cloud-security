@@ -1,6 +1,6 @@
 """Read-only configuration of OpenSearch Service domains (Elasticsearch versions included)."""
 from ScoutSuite.providers.aws.facade.listing import ListingFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 
 # DescribeDomains accepts five names in one request.
 BATCH = 5

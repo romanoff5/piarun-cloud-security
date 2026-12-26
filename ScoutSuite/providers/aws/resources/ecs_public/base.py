@@ -1,5 +1,5 @@
 """Region-scoped ECS inventory."""
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .clusters import Clusters
 from .task_definitions import TaskDefinitions

@@ -8,7 +8,7 @@ from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 def api_error(code, operation):

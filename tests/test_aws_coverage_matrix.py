@@ -8,7 +8,7 @@ from botocore.hooks import HierarchicalEmitter
 from ScoutSuite.core.run_context import RunContext
 from tests.rule_runs import evidence_of
 from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 

@@ -19,7 +19,7 @@ from ScoutSuite.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.providers.aws.facade.identitycenter import IdentityCenterFacade
 from ScoutSuite.providers.aws.facade.organizations import OrganizationsFacade
 from ScoutSuite.providers.aws.facade.awslambda import LambdaFacade
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, run_concurrently
 from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
 from ScoutSuite.providers.aws.facade.cloudtrail import CloudTrailFacade
 from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch
@@ -55,7 +55,6 @@ from ScoutSuite.providers.aws.facade.sagemaker import SageMakerFacade
 from ScoutSuite.providers.aws.facade.cognito import CognitoPublicFacade
 from ScoutSuite.providers.aws.facade.docdb import DocDBPublicFacade
 from ScoutSuite.providers.aws.utils import get_aws_account_id, get_partition_name
-from ScoutSuite.providers.utils import run_concurrently
 
 
 # Try to import proprietary facades

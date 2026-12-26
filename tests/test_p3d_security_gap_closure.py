@@ -10,7 +10,7 @@ import pytest
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from ScoutSuite.providers.aws.resources.iam.p3d_s3_grants import (
     _inspect_policy, annotate_instance_s3_grants)

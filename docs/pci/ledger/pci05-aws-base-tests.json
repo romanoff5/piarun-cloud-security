@@ -1,0 +1,37 @@
+{
+  "component": "Tests of the AWS base of piarun beyond the common contract",
+  "ticket": ".scratch/pci-01r/issues/22-provider-runtime.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_piarun_aws_base.py",
+    "tests/contract/test_piarun_aws_answers.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/base-requirement.md",
+      "used_for": "Limits, cancellation, messages and counted answers"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/botocore/latest/reference/stubber.html",
+      "used_for": "Answers for a real client without the network"
+    }
+  ],
+  "decisions": [
+    "Pages are read with a real client of the SDK and synthetic answers",
+    "The known fault X-17 has a test, so that its repair is visible"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 22, base-requirement.md, facts in the task from the session that wrote the requirement, contract tests, run_context.py, and parts of the tests test_m04_*, test_pci02a_*, test_aws_coverage_matrix.py and tests/collection"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "A new session. The author has not read the inherited files that the requirement names, nor their history, nor the upstream project"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

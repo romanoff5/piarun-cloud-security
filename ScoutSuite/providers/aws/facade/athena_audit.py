@@ -1,8 +1,6 @@
 """P2 bounded, read-only Athena workgroup configuration evidence."""
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 
 class AthenaAuditFacade(AWSBaseFacade):

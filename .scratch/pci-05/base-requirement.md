@@ -22,6 +22,7 @@ Requirement for [ticket 22](../pci-01r/issues/22-provider-runtime.md), written o
 | `AWSFacadeUtils.record_listing_failure(service, error, operation, region=None)` | 76 | The gap of a failure that the caller caught |
 | `AWSFacadeUtils.record_incomplete(service, items, operation, region=None)` | 7 | The gap of a service that uses an incomplete list of another one |
 | `IncompleteList` | 18 | A `list` that says: not everything was read |
+| `DENIED_CODES` | 1 | The codes of a refused request, see below |
 | `AWSBaseFacade(session=None)` | 44 | Keeps `session` |
 | `AWSResources(facade)` | 86 | A `dict` with `facade` and an async `fetch_all` |
 | `AWSCompositeResources(facade)` | 11 | The same, with `_children`: pairs of class and name |
@@ -40,6 +41,9 @@ Not needed: retries of `run_concurrently`, since the SDK repeats throttled reque
 - **Telemetry:** the final answer of every request is counted by service, Region, operation and outcome. An expected absence is no failure: `s3:GetPublicAccessBlock` with `NoSuchPublicAccessBlockConfiguration`,
   `s3:GetBucketEncryption` with `ServerSideEncryptionConfigurationNotFoundError`, `backup:GetBackupVaultAccessPolicy` with `ResourceNotFoundException`. Parameters and contents are never kept.
 - **Denied** are `AccessDenied`, `AccessDeniedException`, `UnauthorizedOperation`, `AuthorizationError`, `AccessDeniedFault`; **unsupported** are `UnsupportedOperation`, `UnknownOperationException`, `InvalidAction`.
+- **An unread list also leaves a message**, not only a gap. The run turns a message of a service without a gap of its own into one. If `elbv2` asks for a list of `ec2`, the gap belongs to `ec2`; without the message `elbv2` would look complete.
+- **Outcomes:** HTTP 401 and 403 are denied whatever the code is. An answer with an error code is never a success, even with status 200. Counting never raises, since that would break the request.
+- A `None` that the parent holds under the name of a child counts as absent.
 - **X-17 stays for now:** a refused second page loses the first. Its repair is a commit of its own, with the list of changed findings (decision B).
 
 ## Place

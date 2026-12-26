@@ -10,7 +10,7 @@ from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.s3_advanced import S3AdvancedFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 REGION = 'us-east-1'
 ACCOUNT = '000000000000'

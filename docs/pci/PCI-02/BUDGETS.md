@@ -45,12 +45,14 @@ Since 2026-12-26 ([ticket 104](../../../.scratch/pci-01r/issues/104-collection-r
 
 | Measurement | Value | Limit |
 |---|---:|---:|
-| 27 services in one scan, s | 9.4 (9.3-12.1) | 25 |
-| Requests | 703 | 703 |
+| 27 services in one scan, s | 10.7 (10.6-10.8) | 25 |
+| Requests | 810 | as recorded |
 | Most requests at once | 10 | 10 |
-| Requests at once on average | 3.7 (2.9-3.8) | |
+| Requests at once on average | 3.8 | |
 
-With ten at once all the time it would take 3.5 s. The services wait for each other's steps, so there is room for PCI-05. Real accounts differ: AWS answers faster or slower and limits requests.
+These are the values after tickets 105 and 22. The old and the new base need the same time. Before ticket 105 it was 9.4 s for 703 requests: 107 requests more, because second pages are read now.
+
+With ten at once all the time it would take 4.1 s. The services wait for each other's steps, so there is room for PCI-05. Real accounts differ: AWS answers faster or slower and limits requests.
 
 A measurement of 0 fails now. On 2026-12-26 the stopwatch of the evaluation was not connected, and the gate passed with 0.00 s.
 

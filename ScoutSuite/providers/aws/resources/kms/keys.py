@@ -1,6 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSCompositeResources, get_non_provider_id
 from .grants import Grants
 
 

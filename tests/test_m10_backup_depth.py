@@ -12,7 +12,7 @@ from botocore.stub import Stubber
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.backup import (
     BackupPublicFacade, BoundedResults, PAGE_SIZE)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 
 REGION = 'us-east-1'

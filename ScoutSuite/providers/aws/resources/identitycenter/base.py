@@ -2,8 +2,7 @@
 from collections import defaultdict
 
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import AWSResources, Regions
 
 
 def _risk(permission_set):

@@ -1,8 +1,5 @@
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
-from ScoutSuite.providers.utils import map_concurrently
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList, map_concurrently, run_concurrently
 
 
 class SESFacade(AWSBaseFacade):

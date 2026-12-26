@@ -1,6 +1,6 @@
 """Inspector2 region-scoped resources with independently verified collection scope."""
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 from .accounts import InspectorAccounts
 from .coverage import InspectorCoverage
 

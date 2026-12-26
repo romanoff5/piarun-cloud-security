@@ -6,7 +6,7 @@ No SDK session, credentials or network access are created here.
 from botocore.exceptions import ClientError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError
 
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import run_concurrently
 
 
 class PaginationError(RuntimeError):

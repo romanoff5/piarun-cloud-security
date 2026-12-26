@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, Mock, patch
 from botocore.session import get_session
 
 from ScoutSuite.providers.aws.facade.acm import AcmFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
 class TestACMFilters(TestCase):

@@ -15,7 +15,7 @@ from ScoutSuite.core.rule_evidence import classify_eks_api_endpoint
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.eks_public import EKSPublicFacade, MAX_PAGES, PAGE_SIZE
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.eks_public.base import EKSPublic
 from ScoutSuite.providers.aws.resources.eks_public.clusters import Clusters

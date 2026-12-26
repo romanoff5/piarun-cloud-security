@@ -1,9 +1,8 @@
 import json
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
-from ScoutSuite.providers.utils import get_non_provider_id
 
 
 class Queues(AWSResources):

@@ -16,7 +16,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ecr_public import (
     ECRPublicFacade, MAX_PAGES, PAGE_SIZE, MAX_REPOSITORIES)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ecr_public.base import ECRPublic
 

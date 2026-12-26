@@ -11,9 +11,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import map_concurrently, run_concurrently
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, map_concurrently, run_concurrently
 
 # The default per-Region secret quota is 500,000; 100 per page covers it.
 MAX_PAGES = 5000

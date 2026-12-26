@@ -1,8 +1,7 @@
 """REST, HTTP and WebSocket APIs in one shape, with the statuses that the rules read."""
 from ScoutSuite.providers.aws.facade.listing import status_of
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 from ScoutSuite.providers.aws.resources.public_policy import allows_everyone, load_policy
-from ScoutSuite.providers.utils import get_non_provider_id
 
 
 def open_routes(api):

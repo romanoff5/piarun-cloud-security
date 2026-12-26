@@ -4,7 +4,7 @@ from ScoutSuite.providers.aws.resources.rds.proxies import RDSProxies
 from ScoutSuite.providers.aws.resources.rds.parametergroups import ParameterGroups
 from ScoutSuite.providers.aws.resources.rds.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.rds.vpcs import RDSVpcs
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 
 class RDS(Regions):

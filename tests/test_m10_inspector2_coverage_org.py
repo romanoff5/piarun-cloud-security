@@ -16,7 +16,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.providers.aws.facade.inspector2 import Inspector2Facade, PAGE_SIZE
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
 
 

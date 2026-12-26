@@ -1,26 +1,18 @@
-"""What AWS modules expect of their base, .scratch/pci-05/base-requirement.md. Every implementation in BASES has to do the same."""
+"""What AWS modules expect of their base, .scratch/pci-05/base-requirement.md. All implementations in BASES do the same."""
 import asyncio
 import threading
 import time
-from types import SimpleNamespace
 from unittest.mock import Mock
 
 from botocore.exceptions import ReadTimeoutError
 import pytest
 
-from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers import utils
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources, AWSResources
-from ScoutSuite.providers.aws.resources.regions import Regions
+from piarun.providers import aws
+from piarun.providers.run_context import RunContext, current_service
+from tests.contract.adapter_current import FORMER_AWS_BASE
 from tests.contract.aws_errors import denied, error as client_error
 
-INHERITED = SimpleNamespace(
-    get_non_provider_id=utils.get_non_provider_id, run_concurrently=utils.run_concurrently, map_concurrently=utils.map_concurrently,
-    get_and_set_concurrently=utils.get_and_set_concurrently, AWSBaseFacade=AWSBaseFacade, AWSFacadeUtils=AWSFacadeUtils,
-    IncompleteList=IncompleteList, AWSResources=AWSResources, AWSCompositeResources=AWSCompositeResources, Regions=Regions)
-BASES = {'inherited': INHERITED}
+BASES = {'inherited': FORMER_AWS_BASE, 'piarun': aws}
 WORKERS = 3
 
 
@@ -35,7 +27,8 @@ def in_run(action, service='ec2'):
     token = current_service.set(service)
     try:
         result = context.loop.run_until_complete(action())
-        return result, [(gap['status'], gap['scope'], gap['reason_code'], gap.get('region')) for gap in context.collection_issues]
+        issues = context.collection_issues
+        return result, [(gap['status'], gap['scope'], gap['reason_code'], gap.get('region')) for gap in issues]
     finally:
         current_service.reset(token)
         context.cleanup()

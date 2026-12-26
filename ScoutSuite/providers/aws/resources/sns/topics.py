@@ -1,9 +1,8 @@
 import json
 
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.base import AWSCompositeResources
+from ScoutSuite.bridge.aws_base import AWSCompositeResources, get_non_provider_id
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
-from ScoutSuite.providers.utils import get_non_provider_id
 
 from .subscriptions import Subscriptions
 

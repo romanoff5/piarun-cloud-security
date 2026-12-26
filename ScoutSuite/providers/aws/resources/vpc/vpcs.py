@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.facade.utils import IncompleteList
+from ScoutSuite.bridge.aws_base import IncompleteList
 from ScoutSuite.providers.aws.resources.vpcs import Vpcs
 
 from .network_acls import NetworkACLs

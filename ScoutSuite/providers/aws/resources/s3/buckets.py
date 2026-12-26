@@ -1,6 +1,5 @@
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 from ScoutSuite.providers.aws.utils import format_arn, get_partition_name
-from ScoutSuite.providers.utils import get_non_provider_id
 
 
 class Buckets(AWSResources):

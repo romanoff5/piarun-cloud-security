@@ -13,7 +13,7 @@ import pytest
 
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
 from ScoutSuite.providers.aws.resources.cloudfront.distributions import Distributions

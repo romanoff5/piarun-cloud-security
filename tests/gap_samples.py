@@ -70,7 +70,7 @@ def _second_page_refused(request):
 
 def _not_recorded(scan):
     """A refused request whose collector neither records a gap nor logs an error. Only the counter of requests knows."""
-    silent = _broken('providers.aws.facade.utils.print_exception', scan, lambda *_: None)
+    silent = _broken('piarun.providers.aws.pages.report_failure', scan, lambda *_: None)
     return _broken('core.run_context.RunContext.record_collection_issue', silent, lambda *_, **__: None)
 
 
@@ -117,7 +117,7 @@ SAMPLES = {
     'G-04 malformed': Sample(SQS, _aws(SQS, {'sqs:GetQueueAttributes': {}}), ('partial', SQS, 'MalformedAttributes')),
     'G-05 other list': Sample(REDSHIFT, _aws(REDSHIFT, {'ec2:DescribeVpcs': denied()}),
                               ('partial', REDSHIFT, 'DescribeVpcsIncomplete')),
-    'G-06 service': Sample(SNS, _broken('providers.aws.resources.regions.Regions.fetch_all', _aws(SNS)),
+    'G-06 service': Sample(SNS, _broken('piarun.providers.aws.resources.Regions.fetch_all', _aws(SNS)),
                            ('failed', SNS, 'ServiceFetchFailed')),
     'G-07 child': Sample(SNS, _broken('providers.aws.resources.sns.topics.Topics.__init__', _aws(SNS)),
                          ('failed', SNS, 'ResourceFetchFailed.topics')),

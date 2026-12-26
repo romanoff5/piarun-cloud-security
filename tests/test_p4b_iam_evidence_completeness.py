@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pytest
 
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.iam.roles import Roles
 from ScoutSuite.providers.aws.resources.iam.relationship_graph import build_relationship_graph
 

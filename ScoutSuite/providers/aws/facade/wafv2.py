@@ -2,10 +2,8 @@
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 from ScoutSuite.providers.aws.facade.wafv2_associations import discover_associations
-from ScoutSuite.providers.utils import run_concurrently
 
 MAX_PAGES = 20
 PAGE_SIZE = 100

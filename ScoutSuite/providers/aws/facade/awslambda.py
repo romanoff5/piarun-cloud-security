@@ -1,9 +1,8 @@
 import json
 
 from ScoutSuite.core.console import print_exception, print_warning
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
 from ScoutSuite.providers.aws.facade.listings import read_pages
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 
 
 class LambdaFacade(AWSBaseFacade):

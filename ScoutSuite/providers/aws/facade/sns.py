@@ -1,9 +1,8 @@
 import asyncio
 
 from ScoutSuite.core.console import print_exception, print_warning
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
-from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
+from ScoutSuite.bridge.aws_base import (
+    AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, run_concurrently)
 
 
 class SNSFacade(AWSBaseFacade):

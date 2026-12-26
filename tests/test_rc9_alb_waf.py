@@ -17,7 +17,7 @@ from ScoutSuite.core.rule_evidence import classify_alb_waf_protection
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.elbv2 import ELBv2Facade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.elbv2 import cdn_ranges
 from ScoutSuite.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer

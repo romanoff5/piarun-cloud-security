@@ -12,7 +12,7 @@ from botocore.stub import Stubber
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.networkfirewall import (
     NetworkFirewallFacade, PAGE_SIZE, broad_pass, reconcile_group_references)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 
 REGION = 'us-east-1'

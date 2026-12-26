@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 
 # Thresholds of the AWS Foundational Security Best Practices control Cognito.3.
 MINIMUM_LENGTH = 8

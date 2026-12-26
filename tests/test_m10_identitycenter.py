@@ -18,7 +18,7 @@ from ScoutSuite.core.rule_evidence import (
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.identitycenter import IdentityCenterFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.identitycenter.base import IdentityCenter, _risk
 
 

@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 from ScoutSuite.providers.aws.resources.public_policy import load_policy
 from ScoutSuite.providers.aws.resources.secretsmanager.secrets import analyze_policy
 

@@ -4,7 +4,7 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.utils import run_function_concurrently
 
 

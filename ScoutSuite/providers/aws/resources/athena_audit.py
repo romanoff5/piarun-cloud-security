@@ -1,8 +1,7 @@
 """P2 regional Athena workgroup policy evidence, bounded collector."""
 import asyncio
 
-from ScoutSuite.providers.aws.resources.regions import Regions
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
 
 
 class AthenaAudit(Regions):

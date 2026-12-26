@@ -4,8 +4,7 @@ API keys and client certificates are never requested. Stage variables are return
 calls and can hold secrets, so only their names leave this module.
 """
 from ScoutSuite.providers.aws.facade.listing import ListingFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import map_concurrently
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
 
 
 class APIGatewayFacade(ListingFacade):

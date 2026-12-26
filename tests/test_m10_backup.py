@@ -14,7 +14,7 @@ from ScoutSuite.core.rule_evidence import classify_backup_vault_lock
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.backup import BackupPublicFacade, PAGE_SIZE
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 
 ROOT = Path(__file__).resolve().parents[1]

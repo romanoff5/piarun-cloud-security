@@ -13,7 +13,7 @@ from botocore.stub import Stubber
 
 from ScoutSuite.providers.aws.facade.ssm_public import (
     SSMPublicFacade, assessment, json_safe, SCAN_MAX_AGE_DAYS)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic
 
 ROOT = Path(__file__).resolve().parents[1]

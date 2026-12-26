@@ -12,7 +12,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import (
     acm, cloudformation, ec2, efs, elasticache, elb, elbv2, iam, kms, redshift, route53, s3, ses, sns)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
 from ScoutSuite.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs

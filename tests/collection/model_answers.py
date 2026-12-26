@@ -17,12 +17,14 @@ from tests.contract.aws_account import ACCOUNT
 MOMENT = datetime.datetime(2020, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc)  # Old enough for every limit in days.
 IDS = {'InstanceId': 'i-', 'VpcId': 'vpc-', 'SubnetId': 'subnet-', 'GroupId': 'sg-', 'VolumeId': 'vol-', 'SnapshotId': 'snap-',
        'ImageId': 'ami-', 'NetworkInterfaceId': 'eni-', 'NetworkAclId': 'acl-',
-       'SecurityGroupId': 'sg-', 'SecurityGroups': 'sg-', 'SecurityGroupIds': 'sg-', 'securityGroupIds': 'sg-', 'VpcSecurityGroupId': 'sg-',
+       'SecurityGroupId': 'sg-', 'SecurityGroups': 'sg-', 'SecurityGroupIds': 'sg-', 'securityGroupIds': 'sg-',
+       'VpcSecurityGroupId': 'sg-',
        'Subnets': 'subnet-', 'SubnetIds': 'subnet-', 'SubnetIdentifier': 'subnet-', 'vpcId': 'vpc-', 'VPCId': 'vpc-'}
 POLICY = json.dumps({'Version': '2012-10-17', 'Statement': [
     {'Sid': 'Read', 'Effect': 'Allow', 'Principal': {'AWS': f'arn:aws:iam::{ACCOUNT}:root'}, 'Action': ['s3:GetObject'],
      'Resource': ['arn:aws:s3:::reports/*'], 'Condition': {'Bool': {'aws:SecureTransport': 'true'}}}]})
-POLICIES = ('policy', 'policydocument', 'document', 'stackpolicybody', 'resourcepolicy', 'policies')  # Texts with JSON in them.
+# Texts with JSON in them.
+POLICIES = ('policy', 'policydocument', 'document', 'stackpolicybody', 'resourcepolicy', 'policies')
 NAMING = ('name', 'arn', 'id', 'url', 'identifier')  # Ends of member names that say which resource it is.
 
 
@@ -56,7 +58,7 @@ def put(answer, path, value):
 
 
 class Answer:
-    """Builds one answer. given: what the request named; the answer is about the same resource. sparse: only what must be there."""
+    """Builds one answer. given: what the request named, and the answer is about it. sparse: only what must be there."""
 
     def __init__(self, given, sparse=False):
         self.given = {name.lower(): value for name, value in given.items() if isinstance(value, str)}
@@ -144,7 +146,8 @@ def answer(model, operation, parameters, sparse=False):
         return {}
     tokens = names_in(pages and pages['input_token'])
     page = page_of(model, operation, parameters) or 1
-    result = Answer({name: value for name, value in parameters.items() if name not in tokens}, sparse).value(shape, '', str(page))
+    given = {name: value for name, value in parameters.items() if name not in tokens}
+    result = Answer(given, sparse).value(shape, '', str(page))
     _one_page_only(result, shape)
     if pages:
         for token in names_in(pages['output_token']):

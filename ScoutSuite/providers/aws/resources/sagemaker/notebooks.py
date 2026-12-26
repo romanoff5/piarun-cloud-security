@@ -1,6 +1,6 @@
 import re
 
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 
 
 def without_credentials(url):

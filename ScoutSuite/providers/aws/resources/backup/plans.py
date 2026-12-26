@@ -1,7 +1,6 @@
 """Backup plan schedules and retention lifecycle evidence (read-only)."""
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.resources.base import AWSResources
-from ScoutSuite.providers.utils import get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
 
 
 class Plans(AWSResources):

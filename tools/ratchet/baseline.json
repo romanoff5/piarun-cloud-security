@@ -306,7 +306,7 @@
   },
   "ScoutSuite/providers/aws/facade/backup.py": {
    "": {
-    "file_lines": 458
+    "file_lines": 456
    },
    "BackupPublicFacade": {
     "class_lines": 421
@@ -338,7 +338,7 @@
   },
   "ScoutSuite/providers/aws/facade/base.py": {
    "": {
-    "file_lines": 252
+    "file_lines": 251
    },
    "AWSFacade": {
     "class_lines": 165
@@ -355,7 +355,7 @@
   },
   "ScoutSuite/providers/aws/facade/bedrock.py": {
    "": {
-    "file_lines": 342
+    "file_lines": 340
    },
    "BedrockFacade": {
     "class_lines": 291
@@ -388,7 +388,7 @@
   },
   "ScoutSuite/providers/aws/facade/ec2.py": {
    "": {
-    "file_lines": 349
+    "file_lines": 347
    },
    "EC2Facade": {
     "class_lines": 336
@@ -428,7 +428,7 @@
   },
   "ScoutSuite/providers/aws/facade/eks_public.py": {
    "": {
-    "file_lines": 348
+    "file_lines": 346
    },
    "EKSPublicFacade": {
     "class_lines": 330
@@ -451,7 +451,7 @@
   },
   "ScoutSuite/providers/aws/facade/elbv2.py": {
    "": {
-    "file_lines": 217
+    "file_lines": 216
    },
    "ELBv2Facade": {
     "class_lines": 208
@@ -495,7 +495,7 @@
   },
   "ScoutSuite/providers/aws/facade/iam.py": {
    "": {
-    "file_lines": 557
+    "file_lines": 556
    },
    "IAMFacade": {
     "class_lines": 543
@@ -537,7 +537,7 @@
   },
   "ScoutSuite/providers/aws/facade/identitycenter.py": {
    "": {
-    "file_lines": 339
+    "file_lines": 337
    },
    "IdentityCenterFacade": {
     "class_lines": 301
@@ -561,7 +561,7 @@
   },
   "ScoutSuite/providers/aws/facade/inspector2.py": {
    "": {
-    "file_lines": 284
+    "file_lines": 282
    },
    "Inspector2Facade": {
     "class_lines": 247
@@ -619,7 +619,7 @@
   },
   "ScoutSuite/providers/aws/facade/macie.py": {
    "": {
-    "file_lines": 352
+    "file_lines": 350
    },
    "MacieFacade": {
     "class_lines": 242
@@ -635,7 +635,7 @@
   },
   "ScoutSuite/providers/aws/facade/networkfirewall.py": {
    "": {
-    "file_lines": 303
+    "file_lines": 301
    },
    "NetworkFirewallFacade": {
     "class_lines": 240
@@ -660,7 +660,7 @@
   },
   "ScoutSuite/providers/aws/facade/operational_evidence.py": {
    "": {
-    "file_lines": 332
+    "file_lines": 331
    },
    "collect_backup_rpo": {
     "cognitive": 63,
@@ -681,7 +681,7 @@
   },
   "ScoutSuite/providers/aws/facade/organizations.py": {
    "": {
-    "file_lines": 399
+    "file_lines": 397
    },
    "OrganizationsFacade": {
     "class_lines": 366
@@ -721,7 +721,7 @@
   },
   "ScoutSuite/providers/aws/facade/rds.py": {
    "": {
-    "file_lines": 328
+    "file_lines": 326
    },
    "RDSFacade": {
     "class_lines": 316
@@ -738,7 +738,7 @@
   },
   "ScoutSuite/providers/aws/facade/s3.py": {
    "": {
-    "file_lines": 594
+    "file_lines": 593
    },
    "S3Facade": {
     "class_lines": 581
@@ -762,7 +762,7 @@
   },
   "ScoutSuite/providers/aws/facade/s3_advanced.py": {
    "": {
-    "file_lines": 379
+    "file_lines": 377
    },
    "S3AdvancedFacade": {
     "class_lines": 350
@@ -798,7 +798,7 @@
   },
   "ScoutSuite/providers/aws/facade/ssm_public.py": {
    "": {
-    "file_lines": 576
+    "file_lines": 574
    },
    "SSMPublicFacade": {
     "class_lines": 452
@@ -951,7 +951,7 @@
   },
   "ScoutSuite/providers/aws/resources/backup/base.py": {
    "": {
-    "file_lines": 373
+    "file_lines": 372
    },
    "BackupPublic": {
     "class_lines": 249
@@ -1427,7 +1427,7 @@
   },
   "ScoutSuite/providers/aws/resources/identitycenter/base.py": {
    "": {
-    "file_lines": 247
+    "file_lines": 246
    },
    "IdentityCenter.fetch_all": {
     "cognitive": 85,

@@ -1,7 +1,6 @@
 """Read-only configuration of Step Functions state machines, without their definitions."""
 from ScoutSuite.providers.aws.facade.listing import ListingFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
-from ScoutSuite.providers.utils import map_concurrently
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
 
 
 class StepFunctionsFacade(ListingFacade):

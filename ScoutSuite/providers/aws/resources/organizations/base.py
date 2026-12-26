@@ -2,7 +2,7 @@
 from datetime import datetime
 
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.aws.resources.base import AWSResources
+from ScoutSuite.bridge.aws_base import AWSResources
 
 
 class Organizations(AWSResources):

@@ -1,5 +1,5 @@
 """IAM Access Analyzer regional inventory."""
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 from .analyzers import Analyzers
 

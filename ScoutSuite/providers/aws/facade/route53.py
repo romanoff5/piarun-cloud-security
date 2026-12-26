@@ -1,6 +1,5 @@
 from ScoutSuite.core.console import print_exception
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
+from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, IncompleteList
 
 
 class Route53Facade(AWSBaseFacade):

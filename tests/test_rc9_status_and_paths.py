@@ -15,7 +15,7 @@ from botocore.stub import Stubber
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.codebuild import CodeBuild
 from ScoutSuite.providers.aws.facade.directconnect import DirectConnectFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.base.provider import BaseProvider
 

@@ -3,12 +3,11 @@ import json
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception, print_debug, print_warning
-from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
+from ScoutSuite.bridge.aws_base import (
+    AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, run_concurrently)
 from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
-from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 
 
 class S3Facade(AWSBaseFacade):

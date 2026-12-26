@@ -9,7 +9,7 @@ from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.apigateway import APIGatewayFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.apigateway.apis import Apis
 from ScoutSuite.providers.aws.resources.apigateway.domains import Domains, tls_status
 from tests.fixtures import ROOT

@@ -1,7 +1,7 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.providers.aws.resources.config.recorders import Recorders
 from ScoutSuite.providers.aws.resources.config.rules import Rules
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions
 
 
 class Config(Regions):

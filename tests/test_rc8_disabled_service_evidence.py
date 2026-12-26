@@ -17,7 +17,7 @@ from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.bedrock import PAGE_SIZE, BedrockFacade
 from ScoutSuite.providers.aws.facade.macie import MacieFacade
 from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 REGION = 'eu-central-1'
 ACCOUNT = '000000000000'

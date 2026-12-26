@@ -17,7 +17,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.ecr_public import ECRPublicFacade
 from ScoutSuite.providers.aws.facade.ecs_public import ECSPublicFacade, PAGE_SIZE
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
 from ScoutSuite.providers.aws.resources.eks_public.clusters import Clusters

@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from ScoutSuite.providers.aws.facade.backup import BoundedResults
 from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 
 REGION = 'eu-central-1'

@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 from tests.rule_runs import run_rules
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.bridge.rulesets import Ruleset
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.rds.clusters import RDSClusters
 
 

@@ -32,7 +32,8 @@ def test_load_balancers_without_the_list_of_security_groups_leave_a_report():
 
 
 @pytest.mark.parametrize('services, reason', [
-    ({'ec2': {'regions': {'eu-west-1': {'vpcs': {'vpc-1': {'instances': {'x': {'id': None}}}}}}}}, 'EC2InstanceIdentityUnknown'),
+    ({'ec2': {'regions': {'eu-west-1': {'vpcs': {'vpc-1': {'instances': {'x': {'id': None}}}}}}}},
+     'EC2InstanceIdentityUnknown'),
     ({'ecr': {'regions': {'eu-west-1': {'repositories': {'x': {'repository_arn': None}}}}}}, 'RepositoryIdentityUnknown')])
 def test_a_resource_without_an_identity_is_a_gap(services, reason):
     context = RunContext('aws').setup()

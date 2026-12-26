@@ -80,6 +80,7 @@ Further instructions of the same day:
 | E-49 | Owner, 2026-12-26: tickets 99, 100 and 101 are done on one branch, followed by one full CI and the merge. This replaces E-41: the inherited engine is deleted before the owner has used the new default. The commit of ticket 99 is the last one with both engines | [Ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) |
 | E-50 | Owner, 2026-12-26: the [plan for PCI-05](../../../.scratch/pci-05/spec.md) is approved with its three recommendations. A: AWS gets its own base; the old one stays unchanged for the other providers and is counted for PCI-11. B: X-04, X-07 and X-17 are repaired, not copied. C: an old collector is deleted in the ticket that replaces it | [Ticket 104](../../../.scratch/pci-01r/issues/104-collection-reference.md) |
 | E-51 | Owner, 2026-12-26: X-40 to X-43 are repaired before ticket 22 starts | [Ticket 105](../../../.scratch/pci-01r/issues/105-collection-repairs.md) |
+| E-52 | Owner, 2026-12-26: a separate agent that has not read the inherited base writes the code of ticket 22 in this repository | [Ticket 22](../../../.scratch/pci-01r/issues/22-provider-runtime.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

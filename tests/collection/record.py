@@ -3,7 +3,7 @@
 `tests/data/collection/SERVICE.json` holds the values from before PCI-05 replaced a collector. They say what is, not what is
 right. When a change is intended:
 
-    python -B -m tests.collection.record FOLDER [SERVICE ...]     # write what a scan delivers now, to compare it with a diff tool
+    python -B -m tests.collection.record FOLDER [SERVICE ...]     # write what a scan delivers now, to compare it
     python -B -m tests.collection.record --record [SERVICE ...]   # write new values and name the reason in the commit
 
 A new version of the SDK knows more fields. Compare the collector with the old version first, then record with the new one.
@@ -23,7 +23,8 @@ from tests.contract.aws_errors import denied
 
 
 RECORDS = Path(__file__).parents[1] / 'data/collection'
-SERVICES = ('acm', 'awslambda', 'cloudformation', 'cloudfront', 'cloudtrail', 'cloudwatch', 'codebuild', 'config', 'directconnect',
+SERVICES = ('acm', 'awslambda', 'cloudformation', 'cloudfront', 'cloudtrail', 'cloudwatch', 'codebuild', 'config',
+            'directconnect',
             'dynamodb', 'ec2', 'efs', 'elasticache', 'elb', 'elbv2', 'emr', 'iam', 'kms', 'rds', 'redshift', 'route53', 's3',
             'secretsmanager', 'ses', 'sns', 'sqs', 'vpc')  # Those of tickets 25 to 29.
 TOGETHER = 'together'
@@ -61,7 +62,7 @@ def scan(services, account):
     """(exit code, {service: resources}, gaps)"""
     options = OPTIONS.get(services[0], {}) if len(services) == 1 else {}
     with tempfile.TemporaryDirectory() as folder:
-        ruleset = Path(folder) / 'one-rule.json'  # Rules see what was collected and do not change it. Reading all takes longest.
+        ruleset = Path(folder) / 'one-rule.json'  # Rules do not change what was collected, and reading all takes long.
         ruleset.write_text(ONE_RULE, encoding='utf-8')
         run = scanner.scan_aws(account, services, Path(folder), ruleset=str(ruleset), **options)
         if not run.results_file():
@@ -142,7 +143,8 @@ def differences(old, new, path=''):
 def write(service, folder):
     folder.mkdir(parents=True, exist_ok=True)
     complete = service == TOGETHER and folder != RECORDS  # For a comparison with a diff tool, every value counts.
-    text = json.dumps(together(lambda resources: resources) if complete else record(service), sort_keys=True, ensure_ascii=False, indent=1) + '\n'
+    found = together(lambda resources: resources) if complete else record(service)
+    text = json.dumps(found, sort_keys=True, ensure_ascii=False, indent=1) + '\n'
     (folder / f'{service}.json').write_text(text, encoding='utf-8', newline='\n')
 
 

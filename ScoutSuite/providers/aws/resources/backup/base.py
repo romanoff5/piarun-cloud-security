@@ -3,8 +3,7 @@ import asyncio
 from fnmatch import fnmatchcase
 
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.providers.utils import get_non_provider_id
-from ScoutSuite.providers.aws.resources.regions import Regions
+from ScoutSuite.bridge.aws_base import Regions, get_non_provider_id
 
 from .vaults import Vaults
 from .plans import Plans

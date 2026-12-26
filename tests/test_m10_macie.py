@@ -14,7 +14,7 @@ from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws.facade.macie import (
     MacieFacade, PAGE_SIZE, PageRows, STALE_DAYS, bucket_coverage,
     is_macie_session_not_enabled)
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
+from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
 
 REGION = 'us-east-1'

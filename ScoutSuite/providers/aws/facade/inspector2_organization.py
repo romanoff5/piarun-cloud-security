@@ -6,7 +6,7 @@ member relationships and account scan states can be verified here.
 from datetime import datetime
 
 from botocore.exceptions import ClientError
-from ScoutSuite.providers.utils import run_concurrently
+from ScoutSuite.bridge.aws_base import run_concurrently
 
 
 MEMBER_PAGE_SIZE = 50

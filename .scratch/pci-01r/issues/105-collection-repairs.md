@@ -24,6 +24,7 @@ The four faults that the [record of collection](104-collection-reference.md) sho
   The records of eleven services were written again; the comparison showed additions only, apart from the two transport fields. Mock clients of two test files learned to answer in pages; no expectation changed.
 - `tests/data/default-output.json`: the digest of IAM is new. Compared field by field with the commit before: only `ResponseMetadata` of the tags of users is gone.
 - **Structure:** reading pages is `facade/listings.py`, the policies of S3 Control are `facade/s3_policies.py`. Every changed file is shorter than before, and the recorded limits went down.
+- **Requests:** one more for each further page. In the generated account, where every list has two pages, that is 810 and not 703.
 - **Permissions:** the same operations. **Rollback:** revert.
 
 `DescribeStacks` is still asked once: the request names one stack, so there is no second page.
