@@ -1,0 +1,61 @@
+{
+  "component": "Operators of rule files",
+  "ticket": ".scratch/pci-01r/issues/91-operators.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/rules/answers.py",
+    "piarun/rules/reading.py",
+    "piarun/rules/plain.py",
+    "piarun/rules/texts.py",
+    "piarun/rules/dates.py",
+    "piarun/rules/addresses.py",
+    "piarun/rules/policies.py",
+    "piarun/rules/public.py",
+    "piarun/rules/operators.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/RULE-FORMAT.md",
+      "used_for": "Meaning of every operator"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/76-d20-public-statements-with-a-condition.md",
+      "used_for": "Which condition keys limit a policy that names everyone"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html",
+      "used_for": "Principal, Action, NotAction and wildcards. Cited from earlier knowledge; not opened in this session"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "used_for": "The meaning of public. Cited from ticket 76; not opened in this session"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 4632 and RFC 4291, https://www.rfc-editor.org/",
+      "used_for": "Address ranges"
+    }
+  ],
+  "decisions": [
+    "An operator raises Undecided with a reason instead of guessing, so no operator can forget the unknown answer",
+    "Ranges are sorted and searched by halves, because lists of a cloud provider have thousands of ranges",
+    "The time comes from the caller, so the same input gives the same answer",
+    "An expected action with a wildcard is met if the two patterns can mean one common action"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "AGENTS.md, plan of PCI-04, tickets 89 to 93, RULE-FORMAT.md, decision records, external contracts, glossary, piarun, tests/contract, rule files"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
+  },
+  "reviewer": "pending",
+  "limits": "The pages of AWS are cited and were not opened in this session. The reviewer should compare them with policies.py and public.py"
+}
