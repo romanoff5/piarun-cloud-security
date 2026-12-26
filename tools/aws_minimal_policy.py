@@ -21,7 +21,7 @@ from botocore import xform_name
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVIDER, SHARED = ROOT / 'ScoutSuite/providers/aws', ROOT / 'piarun/providers/aws'  # The collectors, and what they share.
-ACTIONS = PROVIDER / 'policy_actions.json'
+ACTIONS = SHARED / 'policy_actions.json'
 POLICY_DIR = ROOT / 'docs/aws-policy'
 POLICY_NAME = 'scoutsuite-read-only-{}.json'
 # IAM limit for one customer managed policy, counted without whitespace.

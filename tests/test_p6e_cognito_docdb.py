@@ -5,7 +5,7 @@ import pytest
 
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
 from piarun.providers.aws.facade.docdb import DocDBPublicFacade
-from ScoutSuite.providers.aws.policy_actions import load_operations
+from piarun.providers.aws.policy_actions import load_operations
 from ScoutSuite.providers.aws.resources.cognito.identity_pools import IdentityPools
 from ScoutSuite.providers.aws.resources.cognito.user_pools import UserPools
 from ScoutSuite.providers.aws.resources.docdb.clusters import Clusters

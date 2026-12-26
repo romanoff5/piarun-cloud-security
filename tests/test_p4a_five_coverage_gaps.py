@@ -10,7 +10,7 @@ from botocore.exceptions import ClientError
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
+from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances

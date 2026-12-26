@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock, Mock, patch
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
+from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.facade.operational_evidence import collect_waf_traffic
+from piarun.providers.aws.facade.operational_evidence import collect_waf_traffic
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 
 
@@ -136,7 +136,7 @@ def test_waf_nonfinite_metric_cannot_verify_processed_requests():
         client = Mock()
         client.get_metric_data.side_effect = lambda **kwargs: query()
         with patch.object(AWSFacadeUtils, 'get_client', return_value=client), \
-             patch('ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+             patch('piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
             result = await collect_waf_traffic(facade, 'eu-west-1', {
                 'scope': 'REGIONAL',
                 'visibility_config': {'CloudWatchMetricsEnabled': True, 'MetricName': 'synthetic'}})

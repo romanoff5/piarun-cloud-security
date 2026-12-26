@@ -11,7 +11,7 @@ from ScoutSuite.core.rule_evidence import (
     CLASSIFIERS, classify_ssm_offline, classify_ssm_scan_unverified,
     classify_ssm_unmanaged, classify_ssm_security_noncompliant,
     classify_ssm_missing_patches)
-from ScoutSuite.providers.aws.facade.ssm_public import (
+from piarun.providers.aws.facade.ssm_public import (
     assessment, SSMPublicFacade, PATCH_DETAIL_MAX_ITEMS,
     PATCH_DETAIL_MAX_PAGES)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils

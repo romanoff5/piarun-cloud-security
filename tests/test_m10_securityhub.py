@@ -13,7 +13,7 @@ from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_securityhub_standard
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
+from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.securityhub.base import SecurityHubPublic
@@ -157,7 +157,7 @@ def test_malformed_duplicate_limit_and_looped_pages_fail_closed():
             ctx = RunContext('aws').setup()
             try:
                 with patch.object(AWSFacadeUtils, 'get_client', return_value=sdk), \
-                     patch('ScoutSuite.providers.aws.facade.securityhub.MAX_PAGES', 8):
+                     patch('piarun.providers.aws.facade.securityhub.MAX_PAGES', 8):
                     output = await SecurityHubPublicFacade(object()).get_hub(REGION)
                 assert output['standards_inventory_complete'] is False
                 assert sdk.get_enabled_standards.call_count <= 8
@@ -171,7 +171,7 @@ def test_malformed_duplicate_limit_and_looped_pages_fail_closed():
         ctx = RunContext('aws').setup()
         try:
             with patch.object(AWSFacadeUtils, 'get_client', return_value=sdk), \
-                 patch('ScoutSuite.providers.aws.facade.securityhub.MAX_STANDARDS', 5):
+                 patch('piarun.providers.aws.facade.securityhub.MAX_STANDARDS', 5):
                 result = await SecurityHubPublicFacade(object()).get_hub(REGION)
             assert len(result['standards']) == 5
             assert not result['standards_inventory_complete']

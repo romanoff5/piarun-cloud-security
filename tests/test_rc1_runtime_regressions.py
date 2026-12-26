@@ -13,7 +13,7 @@ from ScoutSuite.core.rule_evidence import SCOPED_POLICIES
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, safe_collection_issue_code
 from piarun.providers.aws.facade.networkfirewall import NetworkFirewallFacade
-from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
+from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -7,8 +7,8 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 
 from botocore.exceptions import ClientError
-from ScoutSuite.core.run_context import get_current_run_context, safe_collection_issue_code
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
+from piarun.providers.run_context import get_current_run_context, safe_collection_issue_code
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, run_concurrently
 
 MAX_PAGES = 1000
 MAX_ITEMS = 100000

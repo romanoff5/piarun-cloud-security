@@ -16,7 +16,7 @@ from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.providers.aws import preflight
 from ScoutSuite.providers.aws.coverage_matrix import build_aws_coverage_matrix
-from ScoutSuite.providers.aws.policy_actions import actions_for, load_operations
+from piarun.providers.aws.policy_actions import actions_for, load_operations
 
 
 ACCOUNT = '111111111111'

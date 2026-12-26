@@ -8,7 +8,7 @@ import pytest
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.opensearch import OpenSearchFacade
+from piarun.providers.aws.facade.opensearch import OpenSearchFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.opensearch.domains import Domains, tls_status
 from tests.fixtures import ROOT

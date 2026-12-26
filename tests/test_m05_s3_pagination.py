@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, Mock, patch
 from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.pagination import PaginationError
+from piarun.providers.aws.facade.pagination import PaginationError
 from ScoutSuite.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 

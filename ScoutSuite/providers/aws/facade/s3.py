@@ -5,7 +5,7 @@ from botocore.exceptions import ClientError
 from ScoutSuite.core.console import print_exception, print_debug, print_warning
 from ScoutSuite.bridge.aws_base import (
     AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, normalize_policy_statements, run_concurrently)
-from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from ScoutSuite.bridge.aws_collectors import collect_token_pages, PaginationError
 from ScoutSuite.core.run_context import get_current_run_context
 
 

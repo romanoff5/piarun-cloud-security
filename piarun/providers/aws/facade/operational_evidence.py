@@ -3,7 +3,7 @@ import os
 from math import isfinite
 from datetime import datetime, timedelta, timezone
 
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, run_concurrently
+from piarun.providers.aws import AWSFacadeUtils, run_concurrently
 
 ECR_PAGE = 100
 ECR_MAX_PAGES = 100

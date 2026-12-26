@@ -6,7 +6,7 @@ unknown, never a zero-association finding.
 """
 from botocore.exceptions import ClientError
 
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, run_concurrently
+from piarun.providers.aws import AWSFacadeUtils, run_concurrently
 
 
 # Exactly the resource types supported by the pinned Botocore WAFv2 model.

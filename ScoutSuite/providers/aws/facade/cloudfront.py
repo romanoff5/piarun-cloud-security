@@ -1,6 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
-from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from ScoutSuite.bridge.aws_collectors import collect_token_pages, PaginationError
 
 
 class CloudFront(AWSBaseFacade):

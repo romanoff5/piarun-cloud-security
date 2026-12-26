@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 from ScoutSuite.providers.aws.facade.backup import BoundedResults
-from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
+from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.backup.base import BackupPublic
 

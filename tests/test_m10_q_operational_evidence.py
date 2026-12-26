@@ -3,7 +3,7 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from ScoutSuite.providers.aws.facade.operational_evidence import (
+from piarun.providers.aws.facade.operational_evidence import (
     collect_ecr_images, collect_backup_rpo, collect_waf_traffic
 )
 
@@ -51,9 +51,9 @@ class ECRClient:
 
 def test_each_ecr_digest_has_individual_successful_scan_evidence():
     facade, client = Facade(), ECRClient()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=client), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         evidence = asyncio.run(collect_ecr_images(facade, 'eu-west-1', 'app'))
     assert evidence['status'] == 'verified'
     assert evidence['image_level_scan_execution_verified']
@@ -67,9 +67,9 @@ def test_failed_or_denied_scan_is_never_success():
     for client in (ECRClient(status='FAILED'), ECRClient(denied=True),
                    ECRClient(scanned=False)):
         facade = Facade()
-        with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+        with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                    return_value=client), patch(
-                   'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+                   'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
             evidence = asyncio.run(collect_ecr_images(facade, 'eu-west-1', 'app'))
         assert not evidence['image_level_scan_execution_verified']
         assert evidence['status'] in ('gap_observed', 'unknown')
@@ -80,9 +80,9 @@ def test_ecr_pagination_cycle_never_reports_complete_census():
         def describe_images(self, **kwargs):
             return {'imageDetails': [], 'nextToken': 'cycle'}
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=Cyclic()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         evidence = asyncio.run(collect_ecr_images(facade, 'eu-west-1', 'app'))
     assert not evidence['census_complete']
     assert evidence['status'] == 'unknown'
@@ -104,9 +104,9 @@ class CloudWatchClient:
 def test_waf_metrics_verify_observed_requests_not_full_routing():
     for count in (0, 12):
         client, facade = CloudWatchClient(count), Facade()
-        with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+        with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                    return_value=client), patch(
-                   'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+                   'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
             evidence = asyncio.run(collect_waf_traffic(facade, 'eu-central-1', {
                 'scope': 'REGIONAL', 'visibility_config': {
                     'CloudWatchMetricsEnabled': True, 'MetricName': 'web-acl'}}))
@@ -132,9 +132,9 @@ def test_backup_rpo_requires_configured_objective_and_never_claims_continuous(mo
     arn = 'arn:aws:s3:::my-bucket'
     facade = Facade()
     monkeypatch.delenv('SCOUTSUITE_BACKUP_RPO_MINUTES', raising=False)
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=BackupClient()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         no_target = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
         monkeypatch.setenv('SCOUTSUITE_BACKUP_RPO_MINUTES', '30')
         observed = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
@@ -146,17 +146,17 @@ def test_backup_rpo_requires_configured_objective_and_never_claims_continuous(mo
 def test_stopped_backup_and_denied_recovery_history():
     arn = 'arn:aws:s3:::my-bucket'
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=BackupClient(status='STOPPED')), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         output = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
     assert output['resources'][arn]['state'] == 'gap_observed'
     class Denied:
         def list_recovery_points_by_resource(self, **kwargs):
             raise RuntimeError('AccessDenied')
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=Denied()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         failed = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
     assert failed['resources'][arn]['state'] == 'unknown'
     assert not failed['resources'][arn]['census_complete']
@@ -165,7 +165,7 @@ def test_stopped_backup_and_denied_recovery_history():
 def test_customer_incomplete_operational_api_results_raise_collection_issues():
     """An incomplete per-service result must be visible to strict completeness."""
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=None):
         ecr = asyncio.run(collect_ecr_images(facade, 'eu-west-1', 'app'))
         waf = asyncio.run(collect_waf_traffic(facade, 'eu-west-1', {
@@ -179,9 +179,9 @@ def test_customer_incomplete_operational_api_results_raise_collection_issues():
         def get_metric_data(self, **kwargs):
             return {'MetricDataResults': [], 'NextToken': 'more'}
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=TruncatedMetrics()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         waf = asyncio.run(collect_waf_traffic(facade, 'eu-west-1', {
             'scope': 'REGIONAL', 'visibility_config': {
                 'CloudWatchMetricsEnabled': True, 'MetricName': 'web-acl'}}))
@@ -193,9 +193,9 @@ def test_customer_incomplete_operational_api_results_raise_collection_issues():
             return {'RecoveryPoints': 'malformed'}
     arn = 'arn:aws:s3:::synthetic-bucket'
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=MalformedBackup()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         backup = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
     assert backup['status'] == 'partial'
     assert backup['resources'][arn]['census_complete'] is False
@@ -207,9 +207,9 @@ def test_customer_partial_waf_series_and_backup_pagination_are_not_silent():
         def get_metric_data(self, **kwargs):
             return {'MetricDataResults': [{'Id': 'm0', 'StatusCode': 'PartialData', 'Values': [100]}]}
     facade = Facade()
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=PartialMetrics()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         result = asyncio.run(collect_waf_traffic(facade, 'eu-central-1', {
             'scope': 'REGIONAL', 'visibility_config': {
                 'CloudWatchMetricsEnabled': True, 'MetricName': 'web-acl'}}))
@@ -222,9 +222,9 @@ def test_customer_partial_waf_series_and_backup_pagination_are_not_silent():
             return {'RecoveryPoints': [], 'NextToken': 'cycle'}
     facade = Facade()
     arn = 'arn:aws:s3:::synthetic-bucket'
-    with patch('ScoutSuite.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
+    with patch('piarun.providers.aws.facade.operational_evidence.AWSFacadeUtils.get_client',
                return_value=CyclicBackup()), patch(
-               'ScoutSuite.providers.aws.facade.operational_evidence.run_concurrently', immediate):
+               'piarun.providers.aws.facade.operational_evidence.run_concurrently', immediate):
         result = asyncio.run(collect_backup_rpo(facade, 'eu-west-1', [arn], []))
     assert result['status'] == 'partial'
     assert ('partial', 'InvalidRecoveryPointPagination') in facade.issues

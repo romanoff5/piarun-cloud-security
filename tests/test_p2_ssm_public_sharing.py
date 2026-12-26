@@ -22,7 +22,7 @@ def check_rule(name, services):
     evidence = evidence_of(cfg, services)
     return hits, evidence
 
-from ScoutSuite.providers.aws.facade.ssm_public import SSMPublicFacade
+from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic
 
 

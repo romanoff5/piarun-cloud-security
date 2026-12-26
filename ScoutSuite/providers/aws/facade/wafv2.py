@@ -3,7 +3,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
-from ScoutSuite.providers.aws.facade.wafv2_associations import discover_associations
+from ScoutSuite.bridge.aws_collectors import discover_associations
 
 MAX_PAGES = 20
 PAGE_SIZE = 100
@@ -48,7 +48,7 @@ class WAFv2PublicFacade(AWSBaseFacade):
                 and len(pieces[5].split('/')) == 4)
 
     async def get_traffic_evidence(self, region, acl):
-        from ScoutSuite.providers.aws.facade.operational_evidence import collect_waf_traffic
+        from ScoutSuite.bridge.aws_collectors import collect_waf_traffic
         return await collect_waf_traffic(self, region, acl)
 
     async def get_web_acls(self, region):

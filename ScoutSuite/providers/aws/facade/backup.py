@@ -272,7 +272,7 @@ class BackupPublicFacade(AWSBaseFacade):
         return result
 
     async def get_rpo_evidence(self, region, resource_arns, jobs):
-        from ScoutSuite.providers.aws.facade.operational_evidence import collect_backup_rpo
+        from ScoutSuite.bridge.aws_collectors import collect_backup_rpo
         return await collect_backup_rpo(self, region, resource_arns, jobs)
 
     async def get_protected_resources(self, region):

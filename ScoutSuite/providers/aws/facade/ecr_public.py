@@ -26,7 +26,7 @@ class ECRPublicFacade(AWSBaseFacade):
             context.record_collection_issue(status, 'ecr', reason)
 
     async def get_image_scan_evidence(self, region, repository_name):
-        from ScoutSuite.providers.aws.facade.operational_evidence import collect_ecr_images
+        from ScoutSuite.bridge.aws_collectors import collect_ecr_images
         return await collect_ecr_images(self, region, repository_name)
 
     async def get_registry_scanning(self, region):

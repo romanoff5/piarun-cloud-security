@@ -11,7 +11,7 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 from botocore.stub import Stubber
 
-from ScoutSuite.providers.aws.facade.ssm_public import (
+from piarun.providers.aws.facade.ssm_public import (
     SSMPublicFacade, assessment, json_safe, SCAN_MAX_AGE_DAYS)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic

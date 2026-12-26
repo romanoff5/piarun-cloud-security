@@ -16,7 +16,7 @@ from ScoutSuite.core.rule_evidence import classify_macie_session, classify_secur
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.bedrock import PAGE_SIZE, BedrockFacade
 from piarun.providers.aws.facade.macie import MacieFacade
-from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
+from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 REGION = 'eu-central-1'

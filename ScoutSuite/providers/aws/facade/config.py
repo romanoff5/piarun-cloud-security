@@ -1,7 +1,7 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, run_concurrently
-from ScoutSuite.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from ScoutSuite.bridge.aws_collectors import collect_token_pages, PaginationError
 
 
 class ConfigFacade(AWSBaseFacade):

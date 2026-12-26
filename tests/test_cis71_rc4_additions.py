@@ -119,7 +119,7 @@ def test_s3_effective_bpa_and_securityhub_state_fail_closed():
     from ScoutSuite.core.rule_evidence import (
         classify_s3_block_public_access, classify_securityhub_subscription)
     from ScoutSuite.providers.aws.resources.s3.base import S3
-    from ScoutSuite.providers.aws.facade.securityhub import SecurityHubPublicFacade
+    from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
     from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
     flags = ('BlockPublicAcls', 'IgnorePublicAcls',
