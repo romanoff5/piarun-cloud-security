@@ -19,8 +19,8 @@ from piarun.providers.aws.facade.inspector2 import (
     Inspector2Facade, SCAN_TYPES, REQUIRED_SCAN_TYPES,
 )
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.inspector2.accounts import InspectorAccounts
-from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
+from piarun.providers.aws.resources.inspector2.accounts import InspectorAccounts
+from piarun.providers.aws.resources.inspector2.base import Inspector2
 
 
 ACCOUNT = '000000000000'

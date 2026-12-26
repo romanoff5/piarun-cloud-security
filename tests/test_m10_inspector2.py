@@ -19,9 +19,9 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.inspector2 import Inspector2Facade, MAX_PAGES, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2
-from ScoutSuite.providers.aws.resources.inspector2.accounts import InspectorAccounts
-from ScoutSuite.providers.aws.resources.inspector2.coverage import InspectorCoverage
+from piarun.providers.aws.resources.inspector2.base import Inspector2
+from piarun.providers.aws.resources.inspector2.accounts import InspectorAccounts
+from piarun.providers.aws.resources.inspector2.coverage import InspectorCoverage
 
 
 ROOT = Path(__file__).resolve().parents[1]

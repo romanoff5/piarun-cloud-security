@@ -478,7 +478,7 @@
   },
   "ScoutSuite/providers/aws/provider.py": {
    "": {
-    "file_lines": 980
+    "file_lines": 979
    },
    "AWSProvider": {
     "class_lines": 962
@@ -682,19 +682,6 @@
     "nesting": 5
    }
   },
-  "ScoutSuite/providers/aws/resources/inspector2/base.py": {
-   "Inspector2.fetch_all": {
-    "cognitive": 30,
-    "function_lines": 65
-   }
-  },
-  "ScoutSuite/providers/aws/resources/inspector2/reconciliation.py": {
-   "reconcile_inspector_inventory": {
-    "cognitive": 36,
-    "cyclomatic": 13,
-    "function_lines": 74
-   }
-  },
   "ScoutSuite/providers/aws/resources/kms/keys.py": {
    "Keys._parse_key": {
     "cognitive": 29,
@@ -716,22 +703,6 @@
   "ScoutSuite/providers/aws/resources/opensearch/domains.py": {
    "Domains._parse_domain": {
     "cognitive": 17
-   }
-  },
-  "ScoutSuite/providers/aws/resources/organization_cloudtrail_coverage.py": {
-   "": {
-    "file_lines": 263
-   },
-   "_management_events_complete": {
-    "cognitive": 17
-   },
-   "_trail_inventory": {
-    "cognitive": 26
-   },
-   "reconcile_cloudtrail_organization_coverage": {
-    "cognitive": 56,
-    "cyclomatic": 20,
-    "function_lines": 123
    }
   },
   "ScoutSuite/providers/aws/resources/rds/clusters.py": {
@@ -767,12 +738,6 @@
    "classify_proxy_targets": {
     "cognitive": 19,
     "cyclomatic": 11
-   }
-  },
-  "ScoutSuite/providers/aws/resources/s3/exposure.py": {
-   "classify_bucket_exposure": {
-    "cognitive": 19,
-    "cyclomatic": 14
    }
   },
   "ScoutSuite/providers/aws/resources/secretsmanager/secrets.py": {
@@ -1853,9 +1818,44 @@
     "function_lines": 52
    }
   },
+  "piarun/providers/aws/resources/inspector2/base.py": {
+   "Inspector2.fetch_all": {
+    "cognitive": 30,
+    "function_lines": 65
+   }
+  },
+  "piarun/providers/aws/resources/inspector2/reconciliation.py": {
+   "reconcile_inspector_inventory": {
+    "cognitive": 36,
+    "cyclomatic": 13,
+    "function_lines": 74
+   }
+  },
   "piarun/providers/aws/resources/networkfirewall/base.py": {
    "NetworkFirewallPublic.fetch_all": {
     "cognitive": 16
+   }
+  },
+  "piarun/providers/aws/resources/organization_cloudtrail_coverage.py": {
+   "": {
+    "file_lines": 263
+   },
+   "_management_events_complete": {
+    "cognitive": 17
+   },
+   "_trail_inventory": {
+    "cognitive": 26
+   },
+   "reconcile_cloudtrail_organization_coverage": {
+    "cognitive": 56,
+    "cyclomatic": 20,
+    "function_lines": 123
+   }
+  },
+  "piarun/providers/aws/resources/s3/exposure.py": {
+   "classify_bucket_exposure": {
+    "cognitive": 19,
+    "cyclomatic": 14
    }
   },
   "piarun/providers/run_context.py": {

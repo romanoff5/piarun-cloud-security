@@ -3,7 +3,7 @@
 These fields describe *bucket-level observed vectors*, not a global proof
 of public inaccessibility (access points and object ACLs require other APIs).
 """
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
 
 PUBLIC_ACCESS_KEYS = (

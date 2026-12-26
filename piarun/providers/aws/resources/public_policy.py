@@ -2,7 +2,8 @@
 import json
 import re
 
-from ScoutSuite.bridge.aws_collectors import ALL_CALLERS, denied_callers, SOME_CALLERS, statement_limits
+from piarun.providers.aws.statement_limits import ALL_CALLERS, denied_callers, SOME_CALLERS
+from piarun.providers.aws import statement_limits
 
 
 def load_policy(text):

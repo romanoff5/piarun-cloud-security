@@ -1,13 +1,9 @@
 """Normalized Inspector2 scan coverage; no raw vulnerability findings."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class InspectorCoverage(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class InspectorCoverage(RegionResources):
     async def fetch_all(self):
         for item in await self.facade.inspector2.get_coverage(self.region):
             parsed = self._parse_coverage(item)

@@ -19,7 +19,7 @@ from ScoutSuite.providers.aws.facade.organizations import (
     OrganizationsFacade, HOME_REGIONS, MAX_ACCOUNT_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.organizations.base import Organizations
+from piarun.providers.aws.resources.organizations.base import Organizations
 
 
 ROOT = Path(__file__).resolve().parents[1]

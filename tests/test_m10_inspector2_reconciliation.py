@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.resources.inspector2.reconciliation import reconcile_inspector_inventory
+from piarun.providers.aws.resources.inspector2.reconciliation import reconcile_inspector_inventory
 
 
 ACCOUNT = '000000000000'

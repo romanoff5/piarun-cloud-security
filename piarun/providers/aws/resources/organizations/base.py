@@ -1,8 +1,8 @@
 """M10-C global Organizations account and policy diagnostics (no secret values)."""
 from datetime import datetime
 
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import AWSResources
 
 
 class Organizations(AWSResources):

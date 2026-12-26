@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.public_policy import allows_everyone
+from piarun.providers.aws.resources.public_policy import allows_everyone
 from tests import test_p6e_api_gateway as api_gateway, test_p6e_opensearch as opensearch
 from tests.test_p6b_danger_rules import evaluate
 

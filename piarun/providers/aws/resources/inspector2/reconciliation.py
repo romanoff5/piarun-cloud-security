@@ -3,7 +3,7 @@
 No AWS SDK calls. Only resource identifiers already obtained by selected
 AWS services are compared, never assert complete compliance/eligibility.
 """
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
 
 _RESOURCE_TYPES = {

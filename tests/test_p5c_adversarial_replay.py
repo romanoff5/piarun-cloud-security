@@ -18,7 +18,7 @@ from piarun.providers.aws.resources.ec2.direct_https import (
     _ingress_world_https, _port_covers_443,
 )
 from piarun.providers.aws.resources.iam.trust_review import review_trust
-from ScoutSuite.providers.aws.resources.s3.exposure import combine_public_access_blocks
+from piarun.providers.aws.resources.s3.exposure import combine_public_access_blocks
 
 KEY = b"3" * 32
 ROOT = Path(__file__).resolve().parents[1]

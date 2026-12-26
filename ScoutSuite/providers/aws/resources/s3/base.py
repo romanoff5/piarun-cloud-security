@@ -1,7 +1,7 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_base import AWSCompositeResources
 from .buckets import Buckets
-from .exposure import combine_public_access_blocks, annotate_bucket_exposure
+from ScoutSuite.bridge.aws_collectors import annotate_bucket_exposure, combine_public_access_blocks
 
 
 class S3(AWSCompositeResources):

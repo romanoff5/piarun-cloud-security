@@ -3,7 +3,7 @@
 Correlates existing CloudTrail and Organizations inventory. Configuration is
 NOT proof of per-account delivery: no cross-account sessions or S3 object reads.
 """
-from ScoutSuite.core.run_context import get_current_run_context
+from piarun.providers.run_context import get_current_run_context
 
 _VERSION = 1
 _ENABLED = frozenset(('ENABLED', 'ENABLED_BY_DEFAULT'))
