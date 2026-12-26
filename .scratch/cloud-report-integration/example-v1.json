@@ -1,0 +1,71 @@
+{
+  "contract_version": 1,
+  "batch_id": "11111111-1111-4111-8111-111111111111",
+  "scan": {
+    "scan_id": "synthetic-scan-v1",
+    "provider": "aws",
+    "account_id": "synthetic-account",
+    "scanner_version": "0.0.0-test",
+    "completed_at": "2026-01-01T00:00:00Z",
+    "complete": false,
+    "gaps": [
+      {
+        "service": "synthetic-service",
+        "region": "global",
+        "reason": "denied",
+        "rule_id": "example-warning"
+      }
+    ],
+    "excluded": {
+      "omitted_unattributable_count": 0,
+      "excepted_count": 1,
+      "review_only_count": 1,
+      "unknown_only_count": 0,
+      "secure_count": 2,
+      "not_applicable_count": 1,
+      "unknown_item_count": 1
+    }
+  },
+  "findings": [
+    {
+      "external_id": "7442e35bd6933bb329a01ccc2f1219fd740361ef691eb6a3a39530d7ab49c35e",
+      "rule_id": "example-danger",
+      "source_level": "danger",
+      "source_status": "flagged",
+      "title": "Synthetic flagged setting",
+      "description": "Synthetic example rule rationale.",
+      "impact": null,
+      "remediation": "Review the synthetic configuration.",
+      "classification": null,
+      "references": [],
+      "resources": [
+        {
+          "service": "synthetic-service",
+          "region": "global",
+          "resource_id": "synthetic-resource-a",
+          "observed": "Synthetic flag observed."
+        }
+      ]
+    },
+    {
+      "external_id": "44e2a0236cffa0fe9071fa26129711510b9c998f910107be98ea5fe1f16d87b4",
+      "rule_id": "example-warning",
+      "source_level": "warning",
+      "source_status": "incomplete",
+      "title": "Synthetic incomplete check",
+      "description": "Synthetic example rule rationale.",
+      "impact": null,
+      "remediation": "Review the synthetic configuration.",
+      "classification": null,
+      "references": [],
+      "resources": [
+        {
+          "service": "synthetic-service",
+          "region": "global",
+          "resource_id": "synthetic-resource-b",
+          "observed": "Synthetic flag observed; another item unknown."
+        }
+      ]
+    }
+  ]
+}
