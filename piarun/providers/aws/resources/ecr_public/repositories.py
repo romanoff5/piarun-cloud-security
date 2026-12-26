@@ -1,13 +1,9 @@
 """Preserve actionable repository names, ARNs, URIs and encryption evidence."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class Repositories(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Repositories(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.ecr.get_repositories(self.region):
             parsed = self._parse_repository(raw)

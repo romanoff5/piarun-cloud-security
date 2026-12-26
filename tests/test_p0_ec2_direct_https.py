@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from ScoutSuite.providers.aws.resources.ec2.direct_https import classify_direct_public_https
+from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from ScoutSuite.core.rule_evidence import classify_ec2_direct_public_https
 
 

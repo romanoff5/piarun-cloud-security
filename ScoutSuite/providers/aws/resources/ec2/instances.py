@@ -2,7 +2,7 @@ from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_keys, get_n
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 
 from ScoutSuite.core.rule_evidence import classify_imds_v2
-from ScoutSuite.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
+from ScoutSuite.bridge.aws_collectors import classify_detailed_monitoring
 from ScoutSuite.providers.aws.resources.secret_detection import DETECTOR_VERSION, detect_in_text
 
 

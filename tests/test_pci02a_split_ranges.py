@@ -10,7 +10,7 @@ import pytest
 
 from ScoutSuite.core.finding_cards import build_observation_checks
 from ScoutSuite.core.rule_evidence import classify_eks_api_endpoint
-from ScoutSuite.providers.aws.resources.ec2.p2_checks import annotate_egress
+from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress
 from tests import test_m10_eks as eks, test_metamorphic_adversarial as samples, test_rc9_alb_waf as balancer
 from tests.fixtures import ROOT
 from tests.test_p3b_cross_resource import correlate_p3b, inventory

@@ -5,7 +5,7 @@ listener state and application behavior are outside this inventory-based signal.
 """
 from ipaddress import IPv6Address, AddressValueError
 
-from ScoutSuite.bridge.aws_collectors import whole_internet
+from piarun.providers.aws.address_ranges import whole_internet
 
 
 def _port_covers_443(key):

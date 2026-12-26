@@ -10,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from tests.rule_runs import evidence_of, flagged
-from ScoutSuite.providers.aws.resources.ec2.direct_https import classify_direct_public_https
+from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
 from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
 

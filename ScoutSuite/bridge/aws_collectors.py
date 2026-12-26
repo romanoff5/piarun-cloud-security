@@ -41,18 +41,26 @@ from piarun.providers.aws.resources.cloudwatch.log_groups import LogGroups
 from piarun.providers.aws.resources.cloudwatch.security_alerting import assess_security_metric_alerting
 from piarun.providers.aws.resources.cognito.base import CognitoPublic
 from piarun.providers.aws.resources.docdb.base import DocDBPublic
+from piarun.providers.aws.resources.ec2.direct_https import (
+    _public_ipv6, classify_direct_public_https, https_sources, world_ranges)
+from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annotate_ssh_key_reuse, assess_account_imds_defaults
+from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
+from piarun.providers.aws.resources.ecr_public.base import ECRPublic
 from piarun.providers.aws.resources.glue_audit import GlueAudit
+from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
 from piarun.providers.aws.resources.identitycenter.base import IdentityCenter
 from piarun.providers.aws.statement_limits import ALL_CALLERS, denied_callers, SOME_CALLERS
 
 __all__ = [
     'ALL_CALLERS', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CognitoPublic', 'CognitoPublicFacade',
-    'DocDBPublic', 'DocDBPublicFacade', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublicFacade', 'EventBridgeFacade',
-    'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublicFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2Facade',
-    'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade', 'NetworkFirewallFacade', 'OpenSearchFacade',
-    'PaginationError', 'RootWriteEvents', 'S3AdvancedFacade', 'SCAN_TYPES', 'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS',
-    'SecurityHubPublicFacade', 'StepFunctionsFacade', 'VALID_SCAN_STATES', 'WAFv2PublicFacade', 'age_days',
-    'annotate_cis_evidence', 'assess_security_metric_alerting', 'build_aws_coverage_matrix', 'collect_token_pages',
-    'denied_callers', 'every_page', 'exit_code', 'format_report', 'read_pages', 'run_preflight', 'sources_of_everyone',
-    'statement_limits', 'status_of', 'whole_internet']
+    'DocDBPublic', 'DocDBPublicFacade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublicFacade',
+    'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IdentityCenter',
+    'IdentityCenterFacade', 'Inspector2Facade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade',
+    'NetworkFirewallFacade', 'OpenSearchFacade', 'PaginationError', 'RootWriteEvents', 'S3AdvancedFacade', 'SCAN_TYPES',
+    'SOME_CALLERS', 'SSMPublicFacade', 'STALE_DAYS', 'SecurityHubPublicFacade', 'StepFunctionsFacade', 'VALID_SCAN_STATES',
+    'WAFv2PublicFacade', '_public_ipv6', 'age_days', 'annotate_cis_evidence', 'annotate_egress', 'annotate_ssh_key_reuse',
+    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
+    'classify_detailed_monitoring', 'classify_direct_public_https', 'collect_token_pages', 'denied_callers', 'every_page',
+    'exit_code', 'format_report', 'https_sources', 'read_pages', 'run_preflight', 'sources_of_everyone', 'statement_limits',
+    'status_of', 'whole_internet', 'world_ranges']

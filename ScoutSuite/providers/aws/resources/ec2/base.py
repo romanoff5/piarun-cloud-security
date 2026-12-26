@@ -4,8 +4,7 @@ from ScoutSuite.providers.aws.resources.ec2.volumes import Volumes
 from ScoutSuite.providers.aws.resources.ec2.vpcs import Ec2Vpcs
 from ScoutSuite.bridge.aws_base import Regions
 from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSettings
-from ScoutSuite.providers.aws.resources.ec2.direct_https import classify_direct_public_https
-from ScoutSuite.providers.aws.resources.ec2.p2_checks import annotate_egress, annotate_ssh_key_reuse
+from ScoutSuite.bridge.aws_collectors import annotate_egress, annotate_ssh_key_reuse, classify_direct_public_https
 
 
 class EC2(Regions):

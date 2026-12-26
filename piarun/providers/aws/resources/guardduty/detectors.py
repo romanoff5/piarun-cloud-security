@@ -1,13 +1,9 @@
 """Normalized GuardDuty detector state, without findings or sensitive payloads."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
+from piarun.providers.aws import get_non_provider_id, RegionResources
 
 
-class Detectors(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Detectors(RegionResources):
     async def fetch_all(self):
         for item in await self.facade.guardduty.get_detectors(self.region):
             parsed = self._parse_detector(item)

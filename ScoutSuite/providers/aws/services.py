@@ -1,8 +1,7 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
-    AccessAnalyzer, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, GlueAudit, IdentityCenter)
-from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
-from ScoutSuite.providers.aws.resources.ecr_public.base import ECRPublic
+    AccessAnalyzer, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, ECRPublic, GlueAudit,
+    GuardDutyPublic, IdentityCenter)
 from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
 from ScoutSuite.providers.aws.resources.eks_public.base import EKSPublic
 from ScoutSuite.providers.aws.resources.inspector2.base import Inspector2

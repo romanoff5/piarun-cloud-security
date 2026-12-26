@@ -16,8 +16,8 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
-from ScoutSuite.providers.aws.resources.guardduty.detectors import Detectors
+from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
+from piarun.providers.aws.resources.guardduty.detectors import Detectors
 
 
 ROOT = Path(__file__).resolve().parents[1]

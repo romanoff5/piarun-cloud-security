@@ -21,7 +21,7 @@ from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
-from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
+from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic
 
 ROOT = Path(__file__).resolve().parents[1]
 REGION = 'eu-central-1'

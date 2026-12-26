@@ -1,5 +1,5 @@
 """Region-scoped GuardDuty detector inventory."""
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import Regions
 
 from .detectors import Detectors
 

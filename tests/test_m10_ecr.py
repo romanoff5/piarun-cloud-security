@@ -18,7 +18,7 @@ from piarun.providers.aws.facade.ecr_public import (
     ECRPublicFacade, MAX_PAGES, PAGE_SIZE, MAX_REPOSITORIES)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.ecr_public.base import ECRPublic
+from piarun.providers.aws.resources.ecr_public.base import ECRPublic
 
 
 ROOT = Path(__file__).resolve().parents[1]

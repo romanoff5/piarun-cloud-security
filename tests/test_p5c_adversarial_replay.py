@@ -14,7 +14,7 @@ import pytest
 from ScoutSuite.core import semantic_replay as replay
 from types import SimpleNamespace
 from tests.rule_runs import flagged
-from ScoutSuite.providers.aws.resources.ec2.direct_https import (
+from piarun.providers.aws.resources.ec2.direct_https import (
     _ingress_world_https, _port_covers_443,
 )
 from ScoutSuite.providers.aws.resources.iam.trust_review import review_trust

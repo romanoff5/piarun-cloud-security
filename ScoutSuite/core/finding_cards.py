@@ -66,14 +66,14 @@ def _unverified(label, detail, source):
 
 def _ec2_sg_evidence(eni_id, rows, public_v4, public_v6):
     """Return only the exact public 443 rule witnesses, never a generic SG claim. Groups of an interface add up."""
-    from ScoutSuite.providers.aws.resources.ec2.direct_https import world_ranges
+    from ScoutSuite.bridge.aws_collectors import world_ranges
     ranges = world_ranges(rows, public_v4, public_v6)
     return ['{} via {}: {} port {} from {}'.format(eni_id, *row) for row in rows if row[-1] in ranges]
 
 
 def _ec2_direct_checks(instance, services, path):
     """Witness: running EC2 + public ENI + world ingress TCP/443 on that ENI."""
-    from ScoutSuite.providers.aws.resources.ec2.direct_https import _public_ipv6, https_sources
+    from ScoutSuite.bridge.aws_collectors import _public_ipv6, https_sources
 
     parts = path.split('.')
     vpc = None

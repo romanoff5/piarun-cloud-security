@@ -630,36 +630,15 @@
     "nesting": 5
    }
   },
-  "ScoutSuite/providers/aws/resources/ec2/direct_https.py": {
-   "classify_direct_public_https": {
-    "cognitive": 33,
-    "cyclomatic": 14
-   }
-  },
   "ScoutSuite/providers/aws/resources/ec2/instances.py": {
    "EC2Instances._user_data_evidence": {
     "cognitive": 23
-   }
-  },
-  "ScoutSuite/providers/aws/resources/ec2/p2_checks.py": {
-   "annotate_egress": {
-    "cognitive": 64,
-    "cyclomatic": 12,
-    "nesting": 5
-   },
-   "annotate_ssh_key_reuse": {
-    "cognitive": 21
    }
   },
   "ScoutSuite/providers/aws/resources/ec2/securitygroups.py": {
    "SecurityGroups._parse_security_group_rules": {
     "cognitive": 19,
     "function_lines": 55
-   }
-  },
-  "ScoutSuite/providers/aws/resources/ecr_public/repositories.py": {
-   "Repositories.fetch_all": {
-    "cognitive": 20
    }
   },
   "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
@@ -744,11 +723,6 @@
     "cognitive": 51,
     "cyclomatic": 15,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/guardduty/base.py": {
-   "GuardDutyPublic.fetch_all": {
-    "cognitive": 16
    }
   },
   "ScoutSuite/providers/aws/resources/iam/attack_paths_p5d.py": {
@@ -1836,6 +1810,32 @@
   "piarun/providers/aws/resources/cognito/user_pools.py": {
    "UserPools._parse_user_pool": {
     "cognitive": 34
+   }
+  },
+  "piarun/providers/aws/resources/ec2/direct_https.py": {
+   "classify_direct_public_https": {
+    "cognitive": 33,
+    "cyclomatic": 14
+   }
+  },
+  "piarun/providers/aws/resources/ec2/p2_checks.py": {
+   "annotate_egress": {
+    "cognitive": 64,
+    "cyclomatic": 12,
+    "nesting": 5
+   },
+   "annotate_ssh_key_reuse": {
+    "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/resources/ecr_public/repositories.py": {
+   "Repositories.fetch_all": {
+    "cognitive": 20
+   }
+  },
+  "piarun/providers/aws/resources/guardduty/base.py": {
+   "GuardDutyPublic.fetch_all": {
+    "cognitive": 16
    }
   },
   "piarun/providers/aws/resources/identitycenter/base.py": {

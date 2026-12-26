@@ -1,6 +1,6 @@
 from ScoutSuite.bridge.aws_base import AWSResources, format_arn, get_name
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.providers.aws.resources.ec2.p2_checks import assess_account_imds_defaults
+from ScoutSuite.bridge.aws_collectors import assess_account_imds_defaults
 
 
 class RegionalSettings(AWSResources):

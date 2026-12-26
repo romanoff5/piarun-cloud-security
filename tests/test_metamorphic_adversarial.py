@@ -20,7 +20,7 @@ from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
-from ScoutSuite.providers.aws.resources.ec2.direct_https import classify_direct_public_https
+from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from ScoutSuite.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
 from ScoutSuite.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from ScoutSuite.providers.aws.resources.rds.proxy_health import classify_proxy_targets
