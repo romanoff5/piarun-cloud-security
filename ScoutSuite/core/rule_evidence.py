@@ -98,37 +98,7 @@ from ScoutSuite.core.evidence.secretsmanager import (
     classify_secret_rotation, classify_secret_unused, classify_secret_policy_public,
     classify_secret_policy_cross_account)
 # securityhub
-from ScoutSuite.core.evidence import securityhub
-
-def classify_securityhub_subscription(region):
-    """Known subscription or explicit AWS not-subscribed response, not a permissions guess."""
-    if not isinstance(region, dict):
-        return 'unknown'
-    status = region.get('hub_subscription_status')
-    if status == 'enabled':
-        return 'secure'
-    if status == 'not_subscribed':
-        return 'insecure'
-    return 'unknown'
-
-
-def classify_securityhub_standard(standard):
-    """Only READY is healthy; FAILED/INCOMPLETE are confirmed unhealthy."""
-    if not isinstance(standard, dict):
-        return 'unknown'
-    status = standard.get('status')
-    if status == 'READY':
-        return 'secure'
-    if status in ('FAILED', 'INCOMPLETE'):
-        return 'insecure'
-    return 'unknown'
-
-
-securityhub.POLICIES.update({
-    'cis71-securityhub-subscription-v1': classify_securityhub_subscription,
-    'securityhub-standard-state-v1': classify_securityhub_standard,
-})
-
+from ScoutSuite.core.evidence.securityhub import classify_securityhub_subscription, classify_securityhub_standard
 # ssm
 from ScoutSuite.core.evidence import ssm
 from ScoutSuite.core.evidence.states import _classify_p2, _p4a_state
