@@ -159,7 +159,7 @@ def test_open_ssh_keeps_both_rule_ids_and_their_levels():
     assert sorted(found) == [(f'{SSH}-in_use', 'danger'), (f'{SSH}-not_used', 'warning')]
 
 
-@pytest.mark.parametrize('engine', [None, 'piarun'])
+@pytest.mark.parametrize('engine', ['inherited', None])
 def test_exceptions_for_both_rules_about_open_ssh_still_work(tmp_path, engine):
     """The items of BEFORE come from a scan before the repair, when one entry of the ruleset made both rules."""
     accepted = {'ec2': {f'{SSH}-{suffix}': [item] for suffix, item in BEFORE.items()}}

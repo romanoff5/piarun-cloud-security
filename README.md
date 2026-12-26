@@ -45,6 +45,8 @@ Only scan accounts that you are authorized to assess. `scout --help` and `scout 
 - A finding marked *incomplete* or *unknown* means that the data could not be read. It is not a pass. **Execution Details**
   in the report lists denied actions and failed collectors. `--strict-completeness` turns such gaps into exit code 201.
 - Mapped benchmark controls are evidence for a review, not proof of compliance.
+- Since 2026-12-26 a new engine evaluates the rules. Compared with older reports, some findings differ although the account is the same;
+  see [rule-engine.md](docs/rule-engine.md).
 - `scout-report` exports findings to CSV, JSON Lines, SARIF or OCSF, and compares two reports; see
   [report-tools.md](docs/report-tools.md).
 

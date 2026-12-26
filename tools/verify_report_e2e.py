@@ -23,7 +23,7 @@ from unittest.mock import AsyncMock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))  # Exercise this checkout, not an older installed wheel.
 
-from ScoutSuite.core.processingengine import ProcessingEngine  # noqa: E402
+from ScoutSuite.bridge.run import evaluate  # noqa: E402
 from ScoutSuite.core.ruleset import Ruleset  # noqa: E402
 from ScoutSuite.core.run_context import RunContext  # noqa: E402
 from ScoutSuite.output.html import ScoutReport  # noqa: E402
@@ -139,7 +139,7 @@ def build_report(directory):
         # The collector would record this for the unreadable analyzer census.
         context.record_collection_issue('denied', 'accessanalyzer', 'AccessDenied')
         ruleset = Ruleset('aws')
-        ProcessingEngine(ruleset).run(provider)
+        evaluate(provider, context, ruleset, [], [])
         provider.collection_status = context.collection_summary(0)
         provider.postprocessing(context_time(), ruleset, {'services': list(SERVICES)})
         report = ScoutReport('aws', report_name='e2e', report_dir=str(directory), result_format='json')

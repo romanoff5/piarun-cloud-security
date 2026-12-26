@@ -1,4 +1,5 @@
 """The option --engine: what it changes in a scan and its report. Ticket 94 of PCI-04."""
+import asyncio
 import json
 import sys
 from unittest.mock import patch
@@ -29,11 +30,11 @@ def test_both_engines_leave_the_same_report(tmp_path, monkeypatch, scan):
     folders = [tmp_path / name for name in ('inherited', 'piarun')]
     for folder in folders:
         folder.mkdir()
-    code, files, before = outcome(scan, folders[0], None)
-    new_code, new_files, after = outcome(scan, folders[1], 'piarun')
+    code, files, before = outcome(scan, folders[0], 'inherited')
+    new_code, new_files, after = outcome(scan, folders[1], None)
     assert (new_code, new_files) == (code, files)
     if before:
-        assert after['last_run']['run_parameters'].pop('engine') == 'piarun'
+        assert [parts['last_run']['run_parameters'].pop('engine') for parts in (before, after)] == ['inherited', 'piarun']
         assert any(finding['checked_items'] for name in after if name.endswith('.findings') for finding in after[name].values())
     assert {name for name in {**before, **after} if before.get(name) != after.get(name)} == set()
 
@@ -52,52 +53,75 @@ def _rows(run):
     return [{name: value for name, value in row.items() if name != 'scan_time'} for row in scanner.export_rows(run.results())]
 
 
+def _engine(results):
+    return results['last_run']['run_parameters']['engine']
+
+
 def _command_line(folder, *options):
     arguments = ['scout', 'aws', '--local', '--no-browser', '--report-dir', str(folder), '--report-name', scanner.NAME]
     with patch.object(sys, 'argv', [*arguments, *options]):
         return main.run_from_cli()
 
 
-@pytest.mark.parametrize('engine', ['inherited', 'piarun'])
+@pytest.mark.parametrize('engine', [None, 'inherited', 'piarun'])
 @pytest.mark.parametrize('result_format', ['json', 'sqlite'])
 def test_the_command_line_evaluates_a_saved_report_with_the_chosen_engine(tmp_path, engine, result_format):
     before = scanner.scan_aws(SyntheticAccount(databases.bad()), databases.SERVICES, tmp_path, result_format=result_format)
     rows = _rows(before)
     with patch('ScoutSuite.bridge.run.evaluate', side_effect=RuntimeError) if engine == 'inherited' else chosen(None):
-        assert _command_line(tmp_path, '--engine', engine, '--result-format', result_format) == 0
-    assert before.results()['last_run']['run_parameters']['engine'] == engine
+        options = ['--engine', engine] if engine else []
+        assert _command_line(tmp_path, *options, '--result-format', result_format) == 0
+    assert _engine(before.results()) == (engine or 'piarun')
     assert rows and _rows(before) == rows
 
 
-def test_without_the_option_nobody_is_named(tmp_path):
-    databases_scan = scanner.scan_aws(SyntheticAccount(databases.good()), databases.SERVICES, tmp_path)
-    assert 'engine' not in databases_scan.results()['last_run']['run_parameters']
-    assert _command_line(tmp_path) == 0
-    assert 'engine' not in databases_scan.results()['last_run']['run_parameters']
+def test_python_programs_can_go_back(tmp_path):
+    with patch('ScoutSuite.bridge.run.evaluate', side_effect=RuntimeError):
+        saved = scanner.scan_aws(SyntheticAccount(messaging.good()), ['sns'], tmp_path, engine='inherited')
+    assert (saved.exit_code, _engine(saved.results())) == (0, 'inherited')
+    options = {'fetch_local': True, 'report_dir': str(tmp_path), 'report_name': scanner.NAME, 'no_browser': True, 'force_write': True}
+    for engine in ('piarun', 'inherited'):
+        assert main.run('aws', **options, engine=engine) == 0
+        assert _engine(saved.results()) == engine
+    assert main.run('aws', **options) == 0
+    assert _engine(saved.results()) == 'piarun'
+
+
+@pytest.mark.parametrize('name', ['old', '', None])
+def test_an_unknown_engine_ends_the_call_before_anything_is_read(name):
+    with patch.object(main, '_run_impl', side_effect=AssertionError), pytest.raises(ValueError, match='There is no engine'):
+        asyncio.run(main.run_async('aws', engine=name))
 
 
 def test_every_provider_has_the_option_and_no_other_engine():
     providers = ScoutSuiteArgumentParser().subparsers.choices
     for parser in providers.values():
         option, = [action for action in parser._actions if '--engine' in action.option_strings]
-        assert (option.default, option.choices) == (None, ['inherited', 'piarun'])
+        assert (option.default, option.choices) == ('piarun', ['inherited', 'piarun'])
     assert len(providers) == 7
 
 
-def test_without_the_option_the_bridge_is_not_loaded(tmp_path):
+def test_the_inherited_engine_does_not_load_the_bridge(tmp_path):
     """Only the bridge imports the new package; tools/pci_boundaries.py checks that."""
     with patch.dict(sys.modules, {name: None for name in ('ScoutSuite.bridge', 'ScoutSuite.bridge.run')}):
-        assert scanner.scan_aws(SyntheticAccount(messaging.good()), ['sns'], tmp_path).exit_code == 0
-        with chosen('piarun'):
-            assert scanner.scan_aws(SyntheticAccount(messaging.good()), ['sns'], tmp_path).exit_code == 106
+        assert scanner.scan_aws(SyntheticAccount(messaging.good()), ['sns'], tmp_path).exit_code == 106
+        with chosen('inherited'):
+            assert scanner.scan_aws(SyntheticAccount(messaging.good()), ['sns'], tmp_path).exit_code == 0
 
 
 def test_a_report_and_an_update_can_have_different_engines(tmp_path):
-    """The first engine scans two services, the other takes them over. A comparison sees no change."""
-    both = scanner.scan_aws(SyntheticAccount(messaging.bad()), ['sns', 'sqs'], tmp_path).results()
-    with chosen('piarun'):
-        updated = scanner.scan_aws(SyntheticAccount(messaging.bad()), ['ses'], tmp_path, update=True).results()
-    back = scanner.replay(tmp_path).results()
+    """The inherited engine scans two services, the default takes them over, and a user goes back. All findings of a report are
+    of one engine. A comparison sees no change of an item and warns about the other engine, also for a report without a name."""
+    with chosen('inherited'):
+        both = scanner.scan_aws(SyntheticAccount(messaging.bad()), ['sns', 'sqs'], tmp_path).results()
+    updated = scanner.scan_aws(SyntheticAccount(messaging.bad()), ['ses'], tmp_path, update=True).results()
+    with chosen('inherited'):
+        back = scanner.replay(tmp_path).results()
+    assert [_engine(results) for results in (both, updated, back)] == ['inherited', 'piarun', 'inherited']
+    assert scanner.compare_reports(both, updated)['warnings'] == ['Rule engine differs: inherited -> piarun']
+    del both['last_run']['run_parameters']['engine']
+    assert scanner.compare_reports(both, updated)['warnings'] == ['Rule engine differs: inherited -> piarun']
+    assert scanner.compare_reports(both, back)['warnings'] == []
     assert set(updated['service_list']) == {'ses', 'sns', 'sqs'}
     for results in (updated, back):
         for service in ('sns', 'sqs'):

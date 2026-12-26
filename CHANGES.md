@@ -18,5 +18,6 @@ asks for. It starts from Scout Suite revision `7909f2fc6186063e5c9e7ddef8c4d7d10
 | 2026-12-26 | Managed IAM policies are judged in every form that AWS accepts. The package `piarun` is part of the wheel and the source distribution; no scan uses it yet |
 | 2026-12-26 | A scan of Google Cloud that cannot list the projects is incomplete |
 | 2026-12-26 | Option `--engine` for all providers. With `--engine piarun` the new engine evaluates the rules; without the option nothing changes |
+| 2026-12-26 | The new engine evaluates the rules of every scan. The report names the engine, and a comparison of two reports warns if they had different ones |
 
 A release with changed files adds a line.

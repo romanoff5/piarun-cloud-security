@@ -42,7 +42,8 @@ class TestM04ReportSerialization(TestCase):
                               side_effect=AssertionError('authentication forbidden')) as auth, \
                  patch.object(main, 'get_provider', return_value=provider), \
                  patch.object(main, 'ScoutReport', return_value=report), \
-                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'):
+                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'), \
+                 patch('ScoutSuite.bridge.run.evaluate'):
                 code = await main.run_async(
                     provider='aws', fetch_local=True, no_browser=True,
                     strict_completeness=True
@@ -69,7 +70,8 @@ class TestM04ReportSerialization(TestCase):
             with patch.object(main, 'get_authentication_strategy') as auth, \
                  patch.object(main, 'get_provider', return_value=provider), \
                  patch.object(main, 'ScoutReport', return_value=report), \
-                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'):
+                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'), \
+                 patch('ScoutSuite.bridge.run.evaluate'):
                 auth.return_value.authenticate.return_value = object()
                 result = await main.run_async(
                     provider='aws', no_browser=True, strict_completeness=True

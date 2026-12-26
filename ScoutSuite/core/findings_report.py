@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ScoutSuite.core.item_identity import counterpart, item_key, steps
 from ScoutSuite.core.processingengine import RULE_EVALUATION_REASON_CODES
+from ScoutSuite.core.run_differences import warnings_about
 from ScoutSuite.output.result_encoder import SqlLiteEncoder, validate_results
 
 ROW_SCHEMA = 'scoutsuite-finding-row-v1'
@@ -356,11 +357,6 @@ def compare_results(before, after):
                 reason = 'no_longer_matches' if there[1] >= there[0] else 'resource_or_setting_removed'
         rows.append({'change': change, 'reason': reason, 'changes': changes, **(second or first)})
     runs = [results.get('last_run') or {} for results in (before, after)]
-    warnings = [f'{name} differs: {runs[0].get(key)} -> {runs[1].get(key)}'
-                for name, key in (('Scanner version', 'version'), ('Ruleset', 'ruleset_name'))
-                if runs[0].get(key) != runs[1].get(key)]
-    if _text(runs[0].get('time')) > _text(runs[1].get('time')):
-        warnings.append('The first report is newer than the second')
     return {'schema': COMPARISON_SCHEMA, 'provider': after['provider_code'], 'account_id': str(after['account_id']),
-            'before': _text(runs[0].get('time')), 'after': _text(runs[1].get('time')), 'warnings': warnings,
+            'before': _text(runs[0].get('time')), 'after': _text(runs[1].get('time')), 'warnings': warnings_about(before, after),
             'counts': {change: sum(row['change'] == change for row in rows) for change in CHANGES}, 'items': rows}

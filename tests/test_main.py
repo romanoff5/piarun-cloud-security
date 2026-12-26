@@ -30,14 +30,14 @@ class TestMainClass(unittest.TestCase):
         self.provider = MagicMock(provider_code='aws', environment='default', account_id='000000000000')
         self.provider.get_report_name.return_value = 'aws'
         self.provider.fetch = AsyncMock()
-        self.auth = MagicMock()
-        self.report = MagicMock()
+        self.auth, self.report = MagicMock(), MagicMock()
         self.report.save.return_value = 'synthetic-report.html'
         self.mocks = {}
         for name, value in [('get_authentication_strategy', self.auth), ('get_provider', self.provider),
                             ('ScoutReport', self.report), ('Ruleset', MagicMock()),
                             ('ProcessingEngine', MagicMock())]:
             self.mocks[name] = self.enterContext(patch.object(main, name, return_value=value))
+        self.evaluate = self.enterContext(patch('ScoutSuite.bridge.run.evaluate'))
         self.browser = self.enterContext(patch.object(main.webbrowser, 'open'))
 
     def call_cli(self, args):
@@ -53,13 +53,13 @@ class TestMainClass(unittest.TestCase):
         self.assertEqual(code, 0)
         self.mocks['get_authentication_strategy'].assert_called_once_with(provider)
         self.auth.authenticate.assert_called_once()
-        regions = []
-        self.provider.fetch.assert_awaited_once_with(regions=regions, excluded_regions=regions)
+        self.provider.fetch.assert_awaited_once_with(regions=[], excluded_regions=[])
         ip_ranges, name_key = [], 'name' if provider == 'aws' else None
         self.provider.preprocessing.assert_called_once_with(ip_ranges, name_key)
         self.mocks['ScoutReport'].assert_called_once_with(
             provider, provider, None, False, result_format='json')
-        self.assertEqual(self.mocks['ProcessingEngine'].return_value.run.call_count, 2)
+        self.evaluate.assert_called_once()
+        self.mocks['ProcessingEngine'].return_value.run.assert_called_once()  # Display filters.
         self.provider.postprocessing.assert_called_once()
         self.report.save.assert_called_once()
         self.browser.assert_not_called()
@@ -218,7 +218,7 @@ class TestAsyncAPI(unittest.TestCase):
                         with patch.object(main, 'ScoutReport') as mock_report_class:
                             with (patch.object(main.webbrowser, 'open'),
                                   patch.object(main, 'Ruleset'),
-                                  patch.object(main, 'ProcessingEngine') as mock_engine):
+                                  patch.object(main, 'ProcessingEngine'), patch('ScoutSuite.bridge.run.evaluate') as evaluate):
                                 mock_auth.return_value.authenticate.return_value = MagicMock()
                                 mock_provider = MagicMock()
                                 mock_provider.provider_code = 'aws'
@@ -235,7 +235,7 @@ class TestAsyncAPI(unittest.TestCase):
                                     caller_loop = asyncio.get_running_loop()
                                     code = await main.run_async(provider='aws')
                                     self.assertIs(asyncio.get_running_loop(), caller_loop)
-                                    self.assertEqual(mock_engine.return_value.run.call_count, 2)
+                                    evaluate.assert_called_once()
                                     return code
         
         existing_loop = asyncio.new_event_loop()
@@ -257,7 +257,7 @@ class TestAsyncAPI(unittest.TestCase):
                         with patch.object(main, 'ScoutReport') as mock_report_class:
                             with (patch.object(main.webbrowser, 'open'),
                                   patch.object(main, 'Ruleset'),
-                                  patch.object(main, 'ProcessingEngine') as mock_engine):
+                                  patch.object(main, 'ProcessingEngine'), patch('ScoutSuite.bridge.run.evaluate') as evaluate):
                                 mock_auth.return_value.authenticate.return_value = MagicMock()
                                 mock_provider = MagicMock()
                                 mock_provider.provider_code = 'aws'
@@ -274,7 +274,7 @@ class TestAsyncAPI(unittest.TestCase):
                                     caller_loop = asyncio.get_running_loop()
                                     code = await main.run_async(provider='aws')
                                     self.assertIs(asyncio.get_running_loop(), caller_loop)
-                                    self.assertEqual(mock_engine.return_value.run.call_count, 2)
+                                    evaluate.assert_called_once()
                                     return code
         
         result = asyncio.run(call_run_async())
@@ -347,7 +347,7 @@ class TestLocalModeIsolation(unittest.TestCase):
         with patch.object(main, 'get_authentication_strategy', side_effect=AssertionError('auth')) as auth, \
              patch.object(main, 'get_provider', return_value=provider) as factory, \
              patch.object(main, 'ScoutReport', return_value=report), \
-             patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'):
+             patch.object(main, 'Ruleset'), patch('ScoutSuite.bridge.run.evaluate'), patch.object(main, 'ProcessingEngine'):
             result = asyncio.run(main.run_async(provider='aws', fetch_local=True, no_browser=True))
         self.assertEqual(result, 0)
         auth.assert_not_called()
@@ -494,7 +494,7 @@ class TestFreshProcessNoImplicitLoop(unittest.TestCase):
             with patch.object(main, 'get_authentication_strategy') as mock_auth:
                 with patch.object(main, 'get_provider') as mock_get_provider:
                     with patch.object(main, 'ScoutReport') as mock_report:
-                        with patch.object(main.webbrowser, 'open'):
+                        with patch.object(main.webbrowser, 'open'), patch('ScoutSuite.bridge.run.evaluate'):
                             mock_auth.return_value.authenticate.return_value = MagicMock()
                             mock_get_provider.return_value = provider
                             mock_report_instance = MagicMock()

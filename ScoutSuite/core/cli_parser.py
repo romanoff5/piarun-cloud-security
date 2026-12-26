@@ -383,9 +383,9 @@ class ScoutSuiteArgumentParser:
                             help='Additional output to the specified file')
         parser.add_argument('--engine',
                             dest='engine',
-                            default=None,
+                            default='piarun',
                             choices=['inherited', 'piarun'],
-                            help='Engine that evaluates the rules: inherited (the default) or piarun, the new one.')
+                            help='Engine that evaluates the rules: piarun (the default) or inherited, the earlier one.')
         parser.add_argument('--update',
                             dest='update',
                             default=False,

@@ -9,20 +9,20 @@ from tests.contract.budgets import BUDGETS, SIZES, measure, over_budget
 
 
 def slowed(seconds):
-    """Every rule evaluation starts with a pause."""
-    run = scanner.ProcessingEngine.run
+    """Every rule evaluation of the default engine starts with a pause."""
+    evaluate = scanner.bridge.evaluate
 
     def slow(*args, **options):
         time.sleep(seconds)
-        return run(*args, **options)
+        return evaluate(*args, **options)
 
-    return patch.object(scanner.ProcessingEngine, 'run', slow)
+    return patch.object(scanner.bridge, 'evaluate', slow)
 
 
 def test_a_small_report_is_within_its_budget(tmp_path):
     measured = measure(300, tmp_path)
-    assert set(measured) == {'evaluate', 'assess', 'write', 'results', 'memory'}
-    assert len(measured['evaluate']) == 3 and min(measured['evaluate']) > 0 and min(measured['write']) > 0
+    assert set(measured) == {'evaluate', 'inherited', 'write', 'results', 'memory'}
+    assert len(measured['evaluate']) == len(measured['inherited']) == 3 and min(measured['evaluate']) > 0 and min(measured['write']) > 0
     assert measured['results'][0] > 1 and measured['memory'][0] > 50
     measured.pop('memory')  # The test process has run other tests before.
     assert over_budget({300: measured}) == []
@@ -49,9 +49,9 @@ def test_work_that_grows_with_the_square_is_noticed(largest, problems):
     assert len(over_budget(measured)) == problems
 
 
-@pytest.mark.parametrize('assess, problems', [(1, 0), (1.1, 1)])
-def test_a_new_engine_that_is_slower_than_the_inherited_one_is_noticed(assess, problems):
-    assert len(over_budget({300: {'evaluate': [1], 'assess': [assess]}})) == problems
+@pytest.mark.parametrize('evaluate, problems', [(1, 0), (1.1, 1)])
+def test_a_default_engine_that_is_slower_than_the_inherited_one_is_noticed(evaluate, problems):
+    assert len(over_budget({300: {'evaluate': [evaluate], 'inherited': [1]}})) == problems
 
 
 def test_every_size_has_every_budget():

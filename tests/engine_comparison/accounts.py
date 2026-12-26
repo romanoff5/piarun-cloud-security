@@ -34,7 +34,7 @@ SCANS = {
 
 def collected(provider, name):
     """(services without findings, gaps) of a synthetic scan."""
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory() as folder, scanner.chosen('inherited'):  # Its own gaps are no part of the data.
         results = SCANS[provider][name]()(Path(folder)).results()
     services = {service: {field: value for field, value in results['services'][service].items() if field not in OF_RULES}
                 for service in results['service_list']}

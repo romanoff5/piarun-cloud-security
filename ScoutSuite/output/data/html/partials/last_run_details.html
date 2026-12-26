@@ -21,6 +21,9 @@
                     <p><strong>Regions:</strong> {{last_run.run_parameters.regions}}</p>
                     {{/if}}
                     <p><strong>Scanner version:</strong> <samp>{{last_run.version}}</samp></p>
+                    {{#if last_run.run_parameters.engine}}
+                    <p><strong>Rule engine:</strong> <samp>{{last_run.run_parameters.engine}}</samp></p>
+                    {{/if}}
                     <p><strong>Using ruleset</strong> <samp>{{last_run.ruleset_name}}</samp>:
                     <p class="ml-4 mr-4 text-justify"><em>{{last_run.ruleset_about}}</em></p>
                     {{#if collection_status.coverage_matrix}}

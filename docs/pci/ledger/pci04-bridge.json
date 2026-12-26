@@ -5,6 +5,7 @@
   "kind": "adapter",
   "files": [
     "ScoutSuite/bridge/*.py",
+    "ScoutSuite/core/run_differences.py",
     "tests/engine_choice.py",
     "tests/test_engine_option.py",
     "tests/test_bridge_gaps.py"
@@ -32,7 +33,8 @@
     "An error never leads to the other engine, so a report cannot have findings of an engine that nobody chose",
     "It belongs to the old side and goes with it (docs/adr/0001)",
     "2026-12-26, ticket 95: the name of a Region comes from collected data, so a strange one is left out of the gap and does not end the scan",
-    "2026-12-26, ticket 96: piarun walks and counts for the evidence. A classifier gets the object as it was collected, and the observations keep the order of the collection"
+    "2026-12-26, ticket 96: piarun walks and counts for the evidence. A classifier gets the object as it was collected, and the observations keep the order of the collection",
+    "2026-12-26, ticket 99: the new engine is the default. The warnings of a comparison moved from findings_report.py and name the engine as well"
   ],
   "author": {
     "responsible": "Repository owner",

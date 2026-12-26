@@ -1,18 +1,8 @@
 """Synthetic scans with a chosen engine, as if the command line had --engine, and their results in a comparable form."""
-import contextlib
-import functools
 import json
-from unittest.mock import patch
 
-from ScoutSuite import __main__ as main
+from tests.contract.adapter_current import chosen
 from tests.default_output import output_of
-
-
-def chosen(engine):
-    """Every scan inside uses this engine. None: nobody chose one."""
-    if engine is None:
-        return contextlib.nullcontext()
-    return patch.object(main, '_run_impl', functools.partial(main._run_impl, engine=engine))
 
 
 def _in_order(finding):

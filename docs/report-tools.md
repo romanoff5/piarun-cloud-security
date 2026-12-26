@@ -54,5 +54,6 @@ collected without a gap in that Region. `reason` names the first condition that 
 
 `--fail-on-new` exits with 1 when there are `new` or `first_assessed` findings. Errors exit with 2.
 
-A different scanner version or ruleset can change results without any change in the account; the summary warns about it. A
+A different scanner version, ruleset or rule engine can change results without any change in the account; the summary warns about it.
+[Rule engine](rule-engine.md) says what differs between the engines. A
 resource that was deleted and created again under the same name counts as the same resource.

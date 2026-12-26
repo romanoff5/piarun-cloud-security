@@ -9,7 +9,9 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import ScoutSuite
+from ScoutSuite import __main__ as scan
 from ScoutSuite.__main__ import run_async
+from ScoutSuite.bridge import run as bridge
 from ScoutSuite.core import utils as engine_utils
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.core.processingengine import ProcessingEngine
@@ -40,6 +42,14 @@ class Run:
         return SqlLiteEncoder(NAME, str(self.folder)).load_from_file('RESULTS')
 
 
+def chosen(engine):
+    """Every scan inside uses this engine, as if the command line had --engine. None: nobody chose one."""
+    if engine is None:
+        return contextlib.nullcontext()
+    original = scan._run_impl
+    return patch.object(scan, '_run_impl', lambda **options: original(**{**options, 'engine': engine}))
+
+
 def _defaults(folder):
     return {'report_name': NAME, 'report_dir': str(folder), 'no_browser': True, 'force_write': True, 'quiet': True,
             'programmatic_execution': True, 'cdn_ranges_update': False}
@@ -68,11 +78,11 @@ def scan_aws(account, services, folder, **options):
 def cancel_scan(account, services, folder):
     """Stop a scan while it waits for the first answers. Returns what the caller of the entry point sees."""
     async def stopped():
-        scan = asyncio.create_task(run_async('aws', **_aws_options(services), **_defaults(folder)))
+        running = asyncio.create_task(run_async('aws', **_aws_options(services), **_defaults(folder)))
         while not account.requests:
             await asyncio.sleep(0.01)
-        scan.cancel()
-        return (await asyncio.gather(scan, return_exceptions=True))[0]
+        running.cancel()
+        return (await asyncio.gather(running, return_exceptions=True))[0]
 
     with connected(account):
         return asyncio.run(stopped())
@@ -122,8 +132,8 @@ def replay(folder, provider='aws', **options):
 
 @contextlib.contextmanager
 def stopwatch():
-    """Yields a dictionary with the seconds that evaluating the rules and writing the report take."""
-    seconds = {'evaluate': 0.0, 'write': 0.0}
+    """Yields a dictionary with the seconds for the rules, by the new and the inherited engine, and for writing the report."""
+    seconds = {'evaluate': 0.0, 'inherited': 0.0, 'write': 0.0}
 
     def timed(function, name):
         def call(*args, **options):
@@ -135,7 +145,8 @@ def stopwatch():
 
         return call
 
-    with patch.object(ProcessingEngine, 'run', timed(ProcessingEngine.run, 'evaluate')), \
+    with patch.object(bridge, 'evaluate', timed(bridge.evaluate, 'evaluate')), \
+            patch.object(ProcessingEngine, 'run', timed(ProcessingEngine.run, 'inherited')), \
             patch.object(ScoutReport, 'save', timed(ScoutReport.save, 'write')):
         yield seconds
 

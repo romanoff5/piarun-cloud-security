@@ -28,7 +28,8 @@
   "decisions": [
     "A limit is far above the median of three runs, so that another computer or a busy one does not fail by chance",
     "Growth is judged as well, because work that grows with the square stays below a fixed limit for long",
-    "2026-12-26, ticket 93: the new engine is measured beside the inherited one and must not be slower"
+    "2026-12-26, ticket 93: the new engine is measured beside the inherited one and must not be slower",
+    "2026-12-26, ticket 99: the default engine is measured as a scan uses it, with evidence and cards, and not only its own part"
   ],
   "author": {
     "responsible": "Repository owner",

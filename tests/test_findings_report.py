@@ -199,11 +199,11 @@ def test_gaps_recorded_under_another_service_name_count(service, scope):
 
 def test_changed_severity_and_run_differences():
     after = report(finding([VOLUME], level='warning'))
-    after['last_run'].update(version='6', time='2026-12-24 10:00:00+0200')
+    after['last_run'].update(version='6', time='2026-12-24 10:00:00+0200', run_parameters={'engine': 'piarun'})
     comparison = compare_results(FLAGGED, after)
     assert comparison['counts']['changed'] == 1
     assert comparison['items'][0]['changes'] == {'level': ['danger', 'warning']}
-    assert len(comparison['warnings']) == 2
+    assert len(comparison['warnings']) == 3
 
 
 @pytest.mark.parametrize('change', [{'account_id': '222222222222'}, {'provider_code': 'gcp'}, {'account_id': None}])

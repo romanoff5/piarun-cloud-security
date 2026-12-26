@@ -65,8 +65,9 @@ class TestM04NoFalseCleanResults(TestCase):
                               side_effect=AssertionError('auth not permitted')), \
                  patch.object(main, 'get_provider', return_value=provider), \
                  patch.object(main, 'ScoutReport', return_value=report), \
-                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine') as engine:
-                engine.return_value.run.side_effect = lambda _provider: print_exception(
+                 patch.object(main, 'Ruleset'), patch.object(main, 'ProcessingEngine'), \
+                 patch('ScoutSuite.bridge.run.evaluate') as evaluate:
+                evaluate.side_effect = lambda *_: print_exception(
                     'synthetic new evaluation failure'
                 )
                 rc = await main.run_async(

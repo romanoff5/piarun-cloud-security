@@ -1,7 +1,14 @@
-"""Which kinds of collection gaps the findings of today's scanner know about. Ticket 94 of PCI-04 describes the kinds."""
+"""Which kinds of collection gaps the findings of the inherited engine know about. Ticket 94 of PCI-04 describes the kinds."""
 import pytest
 
+from tests.engine_choice import chosen
 from tests.gap_samples import CONTROLS, SAMPLES
+
+
+@pytest.fixture(autouse=True)
+def inherited_engine():
+    with chosen('inherited'):
+        yield
 
 
 def lacking(results, service, rule=''):
@@ -30,8 +37,8 @@ def test_a_gap_arrives_in_the_finding(tmp_path, name):
 
 
 @pytest.mark.parametrize('name', [name for name, sample in SAMPLES.items() if not sample.arrives])
-def test_known_gaps_that_do_not_arrive_today(tmp_path, name):
-    """False clean findings, X-30 and X-33 in docs/pci/PCI-02/DISAGREEMENTS.md. The bridge has to do better."""
+def test_known_gaps_that_do_not_arrive_with_the_inherited_engine(tmp_path, name):
+    """False clean findings, X-30 and X-33 in docs/pci/PCI-02/DISAGREEMENTS.md. tests/test_bridge_gaps.py has the default engine."""
     sample = SAMPLES[name]
     results = sample.scan(tmp_path).results()
     assert recorded(results) == ({sample.gap} if sample.gap else set())

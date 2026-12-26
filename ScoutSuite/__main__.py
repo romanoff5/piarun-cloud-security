@@ -130,7 +130,8 @@ async def run_async(provider: str,
                     cdn_ranges_update: bool = True,
                     external_waf_dns: bool = False,
                     waf_domains: Optional[List[str]] = None,
-                    preflight: bool = False) -> int:
+                    preflight: bool = False,
+                    engine: str = 'piarun') -> int:
     """Run ScoutSuite as an async coroutine.
     
     This is the explicit awaitable programmatic entry point.
@@ -138,6 +139,8 @@ async def run_async(provider: str,
     
     The caller manages their own loop lifecycle - we do not close it.
     """
+    if engine not in ('inherited', 'piarun'):
+        raise ValueError(f'There is no engine {engine!r}')
     # Configure the debug level
     set_logger_configuration(debug, quiet, log_file)
 
@@ -212,7 +215,8 @@ async def run_async(provider: str,
             cdn_ranges_update=cdn_ranges_update,
             external_waf_dns=external_waf_dns,
             waf_domains=waf_domains,
-            preflight=preflight
+            preflight=preflight,
+            engine=engine
         )
     finally:
         await context.aclose()
@@ -241,17 +245,12 @@ def _assess(cloud_provider, context, engine, ruleset, ip_ranges):
         ip_ranges=ip_ranges,
         account_id=cloud_provider.account_id
     )
-    if engine == 'piarun':
-        from ScoutSuite.bridge.run import evaluate  # Without the option, nothing of piarun is loaded.
-        evaluate(cloud_provider, context, finding_rules, ip_ranges, collection_errors)
-    else:
+    if engine == 'inherited':
         ProcessingEngine(finding_rules).run(cloud_provider)
+    else:
+        from ScoutSuite.bridge.run import evaluate  # With the inherited engine, nothing of piarun is loaded.
+        evaluate(cloud_provider, context, finding_rules, ip_ranges, collection_errors)
     return finding_rules
-
-
-def _run_parameters(engine, **selection):
-    """What the report says about the run. The engine only if somebody chose it, so that other reports stay the same."""
-    return {**selection, 'engine': engine} if engine else selection
 
 
 async def _run_impl(context: RunContext,
@@ -309,7 +308,7 @@ async def _run_impl(context: RunContext,
                     force_write: bool = False,
                     debug: bool = False,
                     quiet: bool = False,
-                    engine: Optional[str] = None,
+                    engine: str = 'piarun',
                     no_browser: bool = False,
                     programmatic_execution: bool = False,
                     strict_completeness: bool = False,
@@ -578,8 +577,8 @@ async def _run_impl(context: RunContext,
     # Finalize
     try:
         print_info('Running post-processing engine')
-        run_parameters = _run_parameters(
-            engine, services=services, skipped_services=skipped_services, regions=regions, excluded_regions=excluded_regions)
+        run_parameters = {'services': services, 'skipped_services': skipped_services, 'regions': regions,
+                          'excluded_regions': excluded_regions, 'engine': engine}
         cloud_provider.postprocessing(report.current_time, finding_rules, run_parameters)
     except Exception as e:
         print_exception('Failure while running post-processing engine: {}'.format(e))
@@ -706,7 +705,8 @@ def run(provider,
         cdn_ranges_update=True,
         external_waf_dns=False,
         waf_domains=None,
-        preflight=False):
+        preflight=False,
+        engine='piarun'):
     """
     Run a scout job - backward compatible wrapper.
     

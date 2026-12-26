@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import cherrypy
-from ScoutSuite.core.processingengine import ProcessingEngine
+from ScoutSuite.bridge.run import evaluate
 from ScoutSuite.core.ruleset import Ruleset
+from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import SqlLiteEncoder, prepare_results
 from ScoutSuite.output.utils import get_filename
@@ -92,8 +93,7 @@ def _ruleset():
 def _aws_provider(services):
     selected = sorted(services)
     def fake_config(credentials):
-        return SimpleNamespace(credentials=credentials,
-                               **{name: {} for name in selected})
+        return SimpleNamespace(credentials=credentials, **{name: {} for name in selected})
     with patch('ScoutSuite.providers.aws.provider.AWSServicesConfig',
                fake_config), patch(
                    'ScoutSuite.providers.aws.provider.get_partition_name',
@@ -299,7 +299,7 @@ def _processed_case(case, ruleset):
             services[service][collection + '_count'] = sum(
                 len(region.get(collection, {})) for region in regions.values())
     provider = _aws_provider(services)
-    ProcessingEngine(ruleset).run(provider)
+    evaluate(provider, RunContext('aws'), ruleset, [], [])
     _assert_assembled(case, provider, graph, expected)
     provider.postprocessing(datetime(2026, 11, 15, tzinfo=timezone.utc),
                             ruleset, {'services': provider.service_list,

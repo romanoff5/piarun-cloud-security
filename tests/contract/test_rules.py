@@ -24,7 +24,8 @@ def inherited_report(tmp_path_factory):
         group = GROUPS[name]
         account = RefusingAccount(group.REFUSED) if kind == 'refused' else SyntheticAccount(getattr(group.account, kind)())
         options = getattr(group.account, 'OPTIONS', {})
-        return scanner.scan_aws(account, group.account.SERVICES, tmp_path_factory.mktemp(name), **options).results()
+        with scanner.chosen('inherited'):
+            return scanner.scan_aws(account, group.account.SERVICES, tmp_path_factory.mktemp(name), **options).results()
 
     return scan
 
@@ -41,7 +42,7 @@ def wrong_report(tmp_path_factory):
     @functools.cache
     def scan(name):
         account = GROUPS[name].account
-        with scanner.inverted_conditions():
+        with scanner.inverted_conditions(), scanner.chosen('inherited'):
             return scanner.scan_aws(SyntheticAccount(account.bad()), account.SERVICES, tmp_path_factory.mktemp(name),
                                     **getattr(account, 'OPTIONS', {})).results()
 

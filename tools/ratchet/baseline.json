@@ -142,7 +142,7 @@
   },
   "ScoutSuite/core/findings_report.py": {
    "": {
-    "file_lines": 366
+    "file_lines": 362
    },
    "_finding_rows": {
     "cognitive": 34
@@ -151,7 +151,7 @@
     "cognitive": 18
    },
    "compare_results": {
-    "cognitive": 30
+    "cognitive": 29
    },
    "to_ocsf": {
     "cognitive": 26

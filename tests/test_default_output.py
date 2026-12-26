@@ -1,9 +1,9 @@
-"""Without the option --engine nothing changes: exit codes, files, reports, options and Python functions of the scanner."""
+"""The way back: with --engine inherited, exit codes, files and reports are as before. Options and parameters are only added."""
 import json
 
 import pytest
 
-from tests.default_output import GROUPS, RECORD, SCANS, assets_of, interfaces, output_of, summary_of
+from tests.default_output import GROUPS, RECORD, SCANS, assets_of, inherited_output, interfaces, summary_of
 
 
 BEFORE = json.loads(RECORD.read_text(encoding='utf-8'))
@@ -30,6 +30,6 @@ def test_options_and_parameters_are_only_added(name):
 
 
 def test_times_are_the_only_thing_that_is_left_out(tmp_path):
-    _, _, parts = output_of('refused', tmp_path)
+    _, _, parts = inherited_output('refused', tmp_path)
     assert '"time": "<time>"' in parts['last_run'] and '"reason_code"' in parts['collection_status']
     assert '111111111111' in parts['account_id'] and 'arn:aws:sns:' in parts['services.sns']
