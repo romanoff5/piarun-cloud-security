@@ -52,8 +52,8 @@ PCI02A_BLOBS = {
         'resources/functions/utils.py': 'd30dd4a936edc792b9cb824ef50ff2a9926358d1',
     },
 }
-# PCI-04 (approved by the owner on 2026-12-26, ticket 95): five rules name each port and not the list of ports, and a ruleset
-# has all its entries under "rules". Exactly these files, exactly this content.
+# PCI-04 (approved by the owner on 2026-12-26, ticket 95): five rules name each port and not the list of ports, one ruleset
+# has all its entries under "rules", and another names two files with ".json". Exactly these files, exactly this content.
 PCI04_BLOBS = {
     'azure': {
         'rules/rulesets/cis-1.2.0.json': '43e646281ff41cf4b59701b118105e07412c463b',
@@ -65,6 +65,7 @@ PCI04_BLOBS = {
         'rules/findings/computeengine-firewall-rule-opens-all-ports-to-all.json': 'ff956ddc8a9093c757ae04786e97bad3b2106e65',
         'rules/findings/computeengine-firewall-rule-opens-sensitive-port-to-all.json':
             '5dce06f35d4906c2af8adadca377c7454fadc953',
+        'rules/rulesets/cis-1.1.0.json': 'd49733c5d7dab7ac618ff74701911d6d950cbffa',
     },
 }
 REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider], **PCI04_BLOBS[provider]}

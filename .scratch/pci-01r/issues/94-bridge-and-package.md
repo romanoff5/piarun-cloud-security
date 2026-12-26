@@ -72,7 +72,7 @@ Time for 1,500 resources: 2.1 s with the bridge, 4.6 s with the inherited engine
 | Question | What happens now |
 |---|---|
 | X-35: `detailed.json` for AWS has one entry with `versions`. The inherited engine makes `ec2-security-group-opens-SSH-port-to-all-in_use` (danger) and `-not_used` (warning) of it | `piarun` makes one rule `ec2-security-group-opens-SSH-port-to-all` with level danger. No insecure item is lost, but the IDs and one level change, and exceptions for the two IDs have no effect. [RULE-FORMAT.md](../../../docs/pci/RULE-FORMAT.md) calls `versions` a note. A change belongs into `piarun` or the ruleset |
-| `cis-1.1.0` for Google Cloud names two rule files without `.json` (X-25) | With the new engine **every** finding of such a scan is incomplete, because nobody knows the service of the two files |
+| `cis-1.1.0` for Google Cloud names two rule files without `.json` (X-25) | With the new engine **every** finding of such a scan is incomplete, because nobody knows the service of the two files. Both this and X-35 were decided and repaired in [ticket 95](95-compare-both-engines.md) (E-45, E-46) |
 | Is an option for Python programs needed before the new engine becomes the default (ticket 99)? | They could not go back |
 
 Not tested: Kubernetes, DigitalOcean, Aliyun and Oracle Cloud with the bridge ([ticket 95](95-compare-both-engines.md) compares all rules), and real accounts.

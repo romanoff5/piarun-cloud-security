@@ -39,7 +39,7 @@ Revert the commit; nobody uses it yet.
 2026-12-26: done.
 
 - All 769 rule files and all rulesets of the seven providers can be read. Each rule keeps the contract with data that is generated from its own conditions.
-- The rulesets that ship have the known problems of X-25, and one more: two rules in `cis-1.2.0` of Azure have the ID `logging-monitoring-log-alert-not-exist-security-solution`.
+- The rulesets that ship have the known problems of X-25, and one more: two rules in `cis-1.2.0` of Azure have the ID `logging-monitoring-log-alert-not-exist-security-solution`. [Ticket 95](95-compare-both-engines.md) repaired them, so all rulesets can be read without a message.
 - A file that cannot be read, an unknown field or operator, and a rule outside of `rules` give a message, and a finding that is incomplete.
 - The ten questions of ticket 89 were answered from the text alone, all correctly.
 - Test strength was also tried for `items`, `decisions`, `macros`, and for `evaluation` and `exceptions` of ticket 93: 139 faults, 121 noticed. Thirteen of the other 18 led to better tests;

@@ -2,7 +2,7 @@
 
 [Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md). Both engines judge the same synthetic data, and `tests/test_engine_comparison.py` compares every item.
 The exact list (rule, case, item, both outcomes) is [engine-differences.json](../../../tests/data/engine-differences.json). This page gives each reason once, with its source, a recommendation and the decision of the owner.
-The owner decided on 2026-12-26 (E-44, E-45): eleven reasons are approved, five are repaired, and DIFF-12 is open. The tool, the list and this page were made by one session; it decided nothing.
+The owner decided on 2026-12-26 (E-44 to E-46): eleven reasons are approved, and six are repaired. **No difference is open.** The tool, the list and this page were made by one session; it decided nothing.
 
 ## Numbers
 
@@ -12,10 +12,10 @@ The owner decided on 2026-12-26 (E-44, E-45): eleven reasons are approved, five 
 | AWS | 340 | 392 | 391 | 620 | 8 | 7,443 | 978 |
 | Azure | 81 | 87 | 87 | 114 | 0 | 1,449 | 95 |
 | DigitalOcean | 29 | 29 | 29 | 31 | 0 | 343 | 29 |
-| Google Cloud | 119 | 125 | 124 | 163 | 0 | 2,085 | 153 |
+| Google Cloud | 119 | 125 | 124 | 163 | 0 | 2,085 | 151 |
 | Kubernetes | 174 | 179 | 146 | 381 | 3 | 3,861 | 428 |
 | OCI | 10 | 10 | 10 | 8 | 0 | 117 | 20 |
-| **All** | **771** | **840** | **802** | **1,331** | **12** | **15,504** | **1,743** |
+| **All** | **771** | **840** | **802** | **1,331** | **12** | **15,504** | **1,741** |
 
 Two of the 771 files came with the repair of DIFF-08. Before the repairs there were 769 files and 1,782 differences.
 
@@ -28,7 +28,7 @@ All 21 rulesets of the product are compared too. A rule without data is no match
 | Unknown becomes secure | 10 | DIFF-07 |
 | Newly insecure | 42 | DIFF-09, DIFF-10 |
 | Newly unknown or incomplete | 1,442 | DIFF-04, DIFF-14 to DIFF-17 |
-| Other: a ruleset, or an error becomes secure | 8 | DIFF-10, DIFF-12 |
+| Other: an error becomes secure | 6 | DIFF-10 |
 
 ## Reasons, by risk
 
@@ -43,7 +43,6 @@ All 21 rulesets of the product are compared too. A rule without data is no match
 | DIFF-07 | Kubernetes `daemonset-container-running-as-root-user`, `-group` (10) | A container that is `null` is unknown | Secure | `notNull` always gives an answer ([values](../RULE-FORMAT.md#values)). Only `null` as a whole container does this; Kubernetes refuses that | Approve | Approved by the owner on 2026-12-26 |
 | DIFF-09 | Google Cloud `cloudsql-instance-with-no-backups` (6) | Never insecure | Insecure if there is no backup | As DIFF-05, in the other direction; X-36. **A false clean result today** | Approve | Approved by the owner on 2026-12-26 |
 | DIFF-10 | Six AWS rules about network ACLs and subnets (42) | One item with a missing value ends the rule: it forgets every other item and looks as if there was nothing | Every item is judged | An error in one item ends neither the rule nor another ([evaluation](../RULE-FORMAT.md)); X-39. **A false clean result today** | Approve | Approved by the owner on 2026-12-26 |
-| DIFF-12 | Google Cloud ruleset `cis-1.1.0`, two rules about DNS keys (2) | The two entries are not evaluated, and nothing in the report says so | Every finding of this ruleset is incomplete | The names in the ruleset lack `.json`. **The rule files exist** and are part of the default ruleset; an earlier version of this page said that they are missing. X-25, X-30 | Add `.json` to both names. Taking the names out would drop two checks for weak DNSSEC keys | Open. The owner approved to take the names out, but on the wrong description |
 | DIFF-14 | All 840 rules (984) | "Not applicable" if the path of the rule was not collected | Incomplete | A path that does not exist is a gap ([evaluation](../RULE-FORMAT.md)); X-30 | Approve | Approved by the owner on 2026-12-26 |
 | DIFF-15 | 46 AWS rules with an evidence policy (109) | "Passed" or "not applicable", although an item is unknown | Incomplete | Both engines call the item unknown; today a later step hides it; X-38 | Approve | Approved by the owner on 2026-12-26 |
 | DIFF-16 | 14 rules with `empty` (54) | A missing value is secure | Unknown | For `empty`, no value is unknown; X-27 | Approve | Approved by the owner on 2026-12-26 |
@@ -53,7 +52,7 @@ Threat: DIFF-09 and DIFF-10 hide missing backups and open network ACLs today; th
 
 ## Repaired rule files
 
-Rule files serve both engines, so these repairs also change scans **without** `--engine piarun`. `tests/test_repaired_rule_files.py` has the cases for both engines. The effect was compared with the results of today's engine before the repair.
+Rule files serve both engines, so these repairs also change scans **without** `--engine piarun`. `tests/test_repaired_rule_files.py` and `tests/test_repaired_dns_ruleset.py` have the cases for both engines. The effect was compared with the results of today's engine before the repair.
 
 | Reason | Repair | What changes for scans of today |
 |---|---|---|
@@ -61,6 +60,7 @@ Rule files serve both engines, so these repairs also change scans **without** `-
 | DIFF-02, Kubernetes `networkpolicy-unrestricted-cluster-network-ingress` | One condition looks for a rule for incoming traffic without any limit | **Fewer findings.** A policy that limits ports or pods is no longer reported. Policies with an unlimited rule are reported as before, under the same names. An exception for a policy that is no longer reported has no effect |
 | DIFF-08, AWS ruleset `detailed.json` | Two entries with two rule files, `ec2-security-group-opens-known-port-to-all-in-use.json` and `-not-used.json`, instead of `versions` | The same two rule IDs, levels, items and exceptions, compared for 28 sets of data. **New titles and texts:** they now say whether the security group is in use; before, both findings had the same title. Own rulesets with `versions` work as before in today's engine |
 | DIFF-11, AWS `iam-unused-credentials-not-disabled` | The password state `not_supported` of `<root_account>` is no gap | Findings are the same. Old access keys of the root user are still reported |
+| DIFF-12, Google Cloud ruleset `cis-1.1.0` | `.json` added to two names | **More findings**, only with this optional ruleset: `dns-zones-key-signing-key-using-rsasha1` and `dns-zones-zone-signing-key-using-rsasha1` are evaluated now. Both rule files always existed and are part of the default ruleset. As there, a zone without DNSSEC has no algorithm, so these two findings are incomplete and never clean |
 | DIFF-13, Azure ruleset `cis-1.2.0` | Nine names moved into `rules`; all their files exist | **More findings**, only with this optional ruleset: seven rule files with eight entries are evaluated now. Two entries stay switched off |
 
 ## Not decided in both directions
@@ -95,7 +95,7 @@ Two clear faults against [RULE-FORMAT.md](../RULE-FORMAT.md) were repaired befor
 | Aliyun `ram-user-*`, `networkpolicy-unrestricted-cluster-network-ingress` | The first are the same in both engines (X-37); the other is repaired, DIFF-02 |
 | A gap of `ec2` reaches `vpc` | Works: with that gap, 13 findings of `vpc` are incomplete |
 | `versions` in `detailed.json` | Repaired, DIFF-08 |
-| Missing files of `cis-1.1.0` | DIFF-12. The files exist; their names in the ruleset are wrong |
+| Missing files of `cis-1.1.0` | Repaired, DIFF-12. The files were never missing; their names in the ruleset were wrong |
 | A Google Cloud scan with the new engine once stopped without a visible error | **Did not happen again, cause unknown.** 600 scans (200 each of Google Cloud, Azure and AWS messaging) with the new engine and the real libraries [ended normally on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873), and about 300 before that on the computer of the developer. `tests/engine_comparison/repeated_scans.py` repeats it |
 
 ## How it works

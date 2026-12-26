@@ -15,8 +15,6 @@ from tests.fixtures import ROOT
 PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir() if (path / 'rules').is_dir())
 DOCUMENT = (ROOT / 'docs/pci/RULE-FORMAT.md').read_text(encoding='utf-8')
 WORDS = {True: MET, False: NOT_MET, None: UNKNOWN}
-# X-25: rulesets whose entries are never evaluated. Number of messages.
-KNOWN_RULESET_PROBLEMS = {('gcp', 'cis-1.1.0.json'): 2}
 
 
 def files(provider, folder):
@@ -43,7 +41,7 @@ def test_every_ruleset_names_rules_that_exist(provider):
     names = {folder: {name for name, _ in files(provider, folder)} for folder in ('findings', 'filters')}
     for name, ruleset in files(provider, 'rulesets'):
         problems = list(ruleset_problems(ruleset, names['filters' if name == 'filters.json' else 'findings']))
-        assert len(problems) == KNOWN_RULESET_PROBLEMS.get((provider, name), 0), problems
+        assert problems == [], name
 
 
 def test_the_document_names_every_word():

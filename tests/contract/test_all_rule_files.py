@@ -12,8 +12,6 @@ from tests.contract.rule_suite import RuleCase, decisions, outcome_of, rule_prob
 
 
 PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
-# X-25: two names without ".json", so there is no such file. The owner decides (DIFF-12).
-KNOWN_PROBLEMS = {('gcp', 'cis-1.1.0'): 2}
 # Rules for which the generator finds no data. "id" below the item can mean several objects, which nobody can decide.
 SEVERAL = {'ram-user-unused-api-key', 'ram-user-unused-console-password', 'ram-user-with-old-api-key'}
 # The item is a port, a text in a list, and the generator makes objects. tests/test_repaired_rule_files.py has both answers.
@@ -61,10 +59,9 @@ def test_every_ruleset_can_be_read(provider):
     for name in [name for name in files.names() if name.startswith('rulesets/') and name != 'rulesets/filters.json']:
         content = files.read(name)
         ruleset = reader.read(content, name)
-        assert len(ruleset.problems) == KNOWN_PROBLEMS.get((provider, name[9:-5]), 0), ruleset.problems
+        assert ruleset.problems == (), name
         enabled = [entry for entries in content['rules'].values() for entry in entries if entry['enabled']]
-        named = [rule for rule in ruleset.rules if isinstance(rule, DeclaredRule)]
-        assert len(named) == len(enabled) - sum(1 for problem in ruleset.problems if problem.rule)
+        assert len(enabled) == sum(1 for rule in ruleset.rules if isinstance(rule, DeclaredRule))
         assert len({(rule.service, rule.id) for rule in ruleset.rules}) == len(ruleset.rules)
 
 

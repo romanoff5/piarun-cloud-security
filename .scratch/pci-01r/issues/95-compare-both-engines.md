@@ -1,6 +1,6 @@
 # 95 — Compare both engines
 
-Status: needs-info
+Status: done
 Phase: PCI-04. Size: M. Blocked by: [94](94-bridge-and-package.md). Session: any.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -36,7 +36,7 @@ Revert the commit; the gate goes with it.
 
 ## Result (2026-12-26)
 
-Built and tested. **Not done:** 17 reasons for differences wait for a decision of the owner, so "no open difference" is not met. The list by risk, with sources and recommendations: [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md).
+Built and tested. The 17 reasons for differences waited for the owner at this point; the decisions are below. The list by risk, with sources and recommendations: [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md).
 
 - Tool, data and gate: `tests/engine_comparison/`, `tests/test_engine_comparison.py`; exact list: `tests/data/engine-differences.json`. The gate runs with the other tests in Offline CI until ticket 100 and adds about one minute.
 - 769 rule files, 838 with their arguments, 21 rulesets, 15,393 cases. Both engines called the same item secure and the same item insecure for 795 of 838. Of the other 43, 38 have a listed difference, and 5 cannot be decided by any data here.
@@ -50,10 +50,11 @@ Built and tested. **Not done:** 17 reasons for differences wait for a decision o
 
 ## Decisions and repairs (2026-12-26)
 
-The owner decided about all 17 reasons (E-44, E-45). The numbers above are those before the repairs; the [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md) have the new ones: 771 rule files, 802 of 840 decided alike in both directions, 1,743 differences.
+The owner decided about all 17 reasons (E-44 to E-46), and **no difference is open**. The numbers above are those before the repairs; the [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md) have the new ones: 771 rule files, 802 of 840 decided alike in both directions, 1,741 differences.
 
-- Approved: 11 reasons. Repaired: DIFF-01, 02, 08, 11, 13, with tests for both engines first (`tests/test_repaired_rule_files.py`).
-- For scans without the option: DIFF-02 reports fewer network policies (false alarms), DIFF-13 adds eight entries to an optional Azure ruleset. Rule IDs, items and exceptions of the others are the same.
-- **Not done:** DIFF-12. This ticket called two rule files of Google Cloud missing. They exist, and only their names in the ruleset are wrong. The owner approved to take the names out, which would drop two real checks, so the question goes back.
+- Approved: 11 reasons. Repaired: DIFF-01, 02, 08, 11, 12, 13, with tests for both engines first (`tests/test_repaired_rule_files.py`, `tests/test_repaired_dns_ruleset.py`).
+- For scans without the option: DIFF-02 reports fewer network policies (false alarms), DIFF-13 adds eight entries to an optional Azure ruleset, and DIFF-12 two checks of DNSSEC keys to an optional Google Cloud ruleset. Rule IDs, items and exceptions of the others are the same.
+- DIFF-12: this ticket first called two rule files of Google Cloud missing. They exist, and only their names in the ruleset lacked `.json`. The owner had approved to take the names out, which would have dropped two real checks, and decided again with the right description (E-46).
 - The gate failed on Linux in the [first full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915343142) for `bf0991005`: Windows and Linux sort the names of files differently, and the generated data depended on it. Repaired in the tool with a test (`d742461a3`); the product was not affected. The Offline CI for `2b9d671f4` passed on Linux and Windows. The data of all providers is also the same for five values of `PYTHONHASHSEED`. The cause does not explain the scan that once stopped: a scan reads rule files by name, and the order is always the same on one computer.
 - 600 repeated scans with the new engine [passed on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873). The scan that once stopped is still not explained.
+- **Still to come:** the full Offline CI for the commits of the repairs. Open and not part of this ticket: X-37 for three Aliyun rules and one Kubernetes rule, which are wrong in both engines in the same way.
