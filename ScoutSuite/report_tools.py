@@ -1,16 +1,18 @@
-"""Offline tools for saved reports: export findings and compare two reports.
+"""Tools for saved reports: export findings and compare two reports.
 
     python -m ScoutSuite.report_tools export RESULTS --format csv --output findings.csv
     python -m ScoutSuite.report_tools compare BEFORE AFTER --output comparison.json
+    python -m ScoutSuite.report_tools export-security-report RESULTS --output findings.json
 
-No provider, credentials or network are used. The output contains real identifiers, so treat it as
-confidentially as the report.
+No provider and no cloud credentials are used. Only send-security-report uses the network, for the address that it is given.
+The output contains real identifiers, so treat it as confidentially as the report.
 """
 import argparse
 import json
 import os
 import sys
 
+from ScoutSuite.bridge import security_report
 from ScoutSuite.core.findings_report import (
     CHANGES, FORMATS, NOT_ASSESSABLE, UNCHANGED, compare_results, finding_rows, load_results)
 
@@ -31,6 +33,7 @@ def _parser():
     compare.add_argument('--output', help='Also write the full comparison to this JSON file')
     compare.add_argument('--fail-on-new', action='store_true', help='Exit with 1 if a finding is new or first assessed')
     compare.add_argument('--force', action='store_true', help='Overwrite the output file')
+    security_report.add_commands(commands)
     return parser
 
 
@@ -72,6 +75,8 @@ def main(arguments=None):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     try:
+        if args.command in (security_report.EXPORT, security_report.SEND):
+            return security_report.run(args)
         if args.command == 'export':
             results = load_results(args.results)
             rows = finding_rows(results)

@@ -2,7 +2,7 @@ include LICENSE NOTICE.md CHANGES.md README.md pyproject.toml setup.py
 include requirements*.txt dev-requirements.txt pytest.ini conftest.py .flake8
 recursive-include constraints *.txt *.lock
 recursive-include ScoutSuite *.py *.json *.html *.js *.css *.zip *.ico *.txt .keep .gitkeep
-recursive-include piarun *.py
+recursive-include piarun *.py *.json
 recursive-include tests *.py *.json *.txt *.md *.coveragerc
 include tools/verify_distribution.py
 include tools/ci.py tools/ci_windows_firewall.ps1

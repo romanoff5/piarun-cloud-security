@@ -1,0 +1,66 @@
+{
+  "component": "Export and transfer of findings for Piarun Security Report",
+  "ticket": ".scratch/cloud-report-integration/issues/01-offline-export.md",
+  "date": "2026-12-26",
+  "kind": "component",
+  "files": [
+    "piarun/report/security_report/*"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/contract-v1.md",
+      "used_for": "Fields, categories, limits, transport and answers"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/schema-v1.json",
+      "used_for": "Shape; the packaged copy is this file"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/spec.md",
+      "used_for": "Commands, files, confirmation and errors"
+    },
+    {
+      "type": "observed-output",
+      "reference": "25 results files of synthetic accounts of AWS, Azure and Google Cloud",
+      "used_for": "Which identifiers, paths, evidence and times a report has"
+    },
+    {
+      "type": "standard",
+      "reference": "JSON Schema 2020-12, https://json-schema.org/draft/2020-12/schema",
+      "used_for": "Meaning of the words of the schema"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 8259, RFC 3339, RFC 9110",
+      "used_for": "JSON, times and HTTP"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3.14/library/ssl.html, http.client.html, tempfile.html and os.html#os.mkdir",
+      "used_for": "Checks of TLS, answers of a server, private folders on POSIX and Windows"
+    }
+  ],
+  "decisions": [
+    "It is a report, so it belongs to the part report and uses model and contracts only",
+    "The schema file is the only place with limits and forms. A small checker reads it, and a word that it does not know is an error. No new dependency",
+    "Exact bytes are checked, written, hashed and sent, so nothing can change between the check and the transfer",
+    "A resource has the ARN, ID or name of the provider. An ID that the scanner made from a name is not used. Parts of a resource and equal names have the path of the report",
+    "The observation of a resource holds recorded evidence and single values. Lists and objects of the inventory stay in the report",
+    "A secret in a text is replaced; one in an identifier fails the export, because another identifier would be made up",
+    "An outcome that is not certain is an error of its own. Nothing is sent a second time by itself"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The specification, tickets and contract of PCRI-01, AGENTS.md, piarun, external contracts, glossary, and generated reports of synthetic accounts"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session searched ScoutSuite/providers for identifier fields and read some lines of ScoutSuite/providers/base/provider.py about the time of a run. It used none of their text; the format of the time is that of generated reports"
+  },
+  "reviewer": "pending",
+  "limits": "Forms of secrets are a list and cannot be complete. The receiver was not available: only the contract connects both sides"
+}

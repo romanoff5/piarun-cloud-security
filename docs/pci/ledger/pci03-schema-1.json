@@ -18,7 +18,8 @@
     "What the file claims never makes the model more optimistic: a gap of the service or an undetermined item prevents a pass",
     "Everything of a service beside findings and filters is a resource or a setting, so nothing of the inventory is only carried (ticket 90)",
     "Carried fields are refused for another inventory, because counts and graphs in them would be wrong",
-    "A file above a limit is refused as a whole and never cut"
+    "A file above a limit is refused as a whole and never cut",
+    "2026-12-26, PCRI-01: saved_file.py reads a file once and gives the digest of these bytes, the control mappings and the review status, because the export for Security Report needs them and the model does not have them. The readers of both formats take bytes for this"
   ],
   "author": {"responsible": "Repository owner", "tool": "Claude Code (Claude Opus 5.6)", "input": "As in pci03-model.json"},
   "exposure": {"level": "observed-output", "detail": "The same sessions as pci03-model.json"},

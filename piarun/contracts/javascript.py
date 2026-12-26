@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from piarun.contracts.checks import SchemaError
 from piarun.contracts.files import check_size, replace_file
@@ -13,15 +14,20 @@ from piarun.model import Results
 FIRST_LINE = 'scoutsuite_results ='
 
 
+def javascript_payload(content: bytes, name: str, limits: Limits) -> Any:
+    """The object in the bytes of a file. name: of the file, for messages."""
+    try:
+        head, _, body = content.decode('utf-8').partition('\n')
+    except UnicodeDecodeError:
+        raise SchemaError(name, 'not UTF-8') from None
+    if head.strip() != FIRST_LINE:
+        raise SchemaError(name, 'the first line is not that of a results file')
+    return parse(body, limits, name)
+
+
 def read_javascript(path: Path, limits: Limits = Limits()) -> Saved:
     check_size(path, limits)
-    try:
-        head, _, body = path.read_bytes().decode('utf-8').partition('\n')
-    except UnicodeDecodeError:
-        raise SchemaError(path.name, 'not UTF-8') from None
-    if head.strip() != FIRST_LINE:
-        raise SchemaError(path.name, 'the first line is not that of a results file')
-    return from_schema_1(parse(body, limits, path.name), limits)
+    return from_schema_1(javascript_payload(path.read_bytes(), path.name, limits), limits)
 
 
 def write_javascript(path: Path, results: Results, carried: Carried | None = None) -> None:

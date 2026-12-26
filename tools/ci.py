@@ -373,9 +373,9 @@ class Pipeline:
         external interface and never receives cloud credentials.
         """
         self._run_tool('tools/verify_sqlite_http.py')
-        # P5 phase 2: same loopback-only OS network namespace and pinned
-        # environment, real AWS rule engine + SQLite + HTTP + HTML browser.
-        # A failing P5 case blocks this required gate on every Linux PR/push.
+        self._run_tool('tools/verify_security_report_tls.py')
+        # P5 phase 2: same loopback-only OS network namespace, real AWS rule engine + SQLite + HTTP + HTML
+        # browser. A failing P5 case blocks this required gate on every Linux PR/push.
         self._run_tool('tools/verify_p5_phase2_pipeline.py')
 
     def _run_tool(self, script, *arguments):

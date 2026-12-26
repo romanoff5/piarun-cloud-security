@@ -1,0 +1,45 @@
+{
+  "component": "Commands of scout-report for Piarun Security Report, and their check over TLS",
+  "ticket": ".scratch/cloud-report-integration/issues/02-mtls-send.md",
+  "date": "2026-12-26",
+  "kind": "adapter",
+  "files": [
+    "ScoutSuite/bridge/security_report.py",
+    "tests/test_security_report_commands.py",
+    "tools/local_tls.py",
+    "tools/verify_security_report_tls.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/report_tools.py, piarun/report/security_report",
+      "used_for": "Place of the commands and what they call"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/spec.md",
+      "used_for": "Preview, confirmation, exit codes and cases of TLS"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://cryptography.io/en/latest/x509/",
+      "used_for": "Certificates for one run"
+    }
+  ],
+  "decisions": [
+    "The commands live in the bridge, the only place of the old side that may use piarun",
+    "The code that opens a connection is loaded by the command that sends, and by no other",
+    "The check with a real server runs in the CI gate that has a loopback interface and nothing else"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The specification, tickets and contract of PCRI-01, AGENTS.md, piarun, external contracts, glossary, and generated reports of synthetic accounts"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session searched ScoutSuite/providers for identifier fields and read some lines of ScoutSuite/providers/base/provider.py about the time of a run. It used none of their text; the format of the time is that of generated reports"
+  },
+  "reviewer": "pending",
+  "limits": "The server of the check is a script and not Piarun Security Report"
+}

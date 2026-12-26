@@ -1,3 +1,7 @@
 # Docker executes these scripts in Linux even when the checkout is on Windows.
 docker/*.sh text eol=lf
 docker/bin/*.sh text eol=lf
+# Both products keep byte-identical copies of the integration contract.
+.scratch/cloud-report-integration/*.md text eol=lf
+.scratch/cloud-report-integration/*.json text eol=lf
+piarun/report/security_report/schema-v1.json text eol=lf

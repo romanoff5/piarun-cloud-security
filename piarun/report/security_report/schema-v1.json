@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:piarun:cloud-security:report-integration:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "batch_id", "scan", "findings"],
+  "properties": {
+    "contract_version": {"type": "integer", "const": 1},
+    "batch_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "maxLength": 36
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scan_id", "provider", "account_id", "scanner_version", "completed_at", "complete", "gaps", "excluded"],
+      "properties": {
+        "scan_id": {"type": "string", "minLength": 1, "maxLength": 200},
+        "provider": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$", "maxLength": 32},
+        "account_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "scanner_version": {"type": "string", "minLength": 1, "maxLength": 80},
+        "completed_at": {"anyOf": [{"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$", "maxLength": 40}, {"type": "null"}]},
+        "complete": {"type": "boolean"},
+        "gaps": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["service", "region", "reason", "rule_id"],
+            "properties": {
+              "service": {"type": "string", "minLength": 1, "maxLength": 120},
+              "region": {"type": "string", "minLength": 1, "maxLength": 80},
+              "reason": {
+                "enum": [
+                  "denied",
+                  "unsupported",
+                  "failed",
+                  "partial",
+                  "rule_evaluation_failed",
+                  "missing_identifier",
+                  "unknown_item"
+                ]
+              },
+              "rule_id": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 200}, {"type": "null"}]}
+            }
+          }
+        },
+        "excluded": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "omitted_unattributable_count",
+            "excepted_count",
+            "review_only_count",
+            "unknown_only_count",
+            "secure_count",
+            "not_applicable_count",
+            "unknown_item_count"
+          ],
+          "properties": {
+            "omitted_unattributable_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "excepted_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "review_only_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "unknown_only_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "secure_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "not_applicable_count": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+            "unknown_item_count": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "external_id",
+          "rule_id",
+          "source_level",
+          "source_status",
+          "title",
+          "description",
+          "impact",
+          "remediation",
+          "classification",
+          "references",
+          "resources"
+        ],
+        "properties": {
+          "external_id": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+          "rule_id": {"type": "string", "minLength": 1, "maxLength": 200},
+          "source_level": {"enum": ["danger", "warning", "review"]},
+          "source_status": {"enum": ["flagged", "incomplete", "review"]},
+          "title": {"type": "string", "minLength": 1, "maxLength": 255},
+          "description": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 32768}, {"type": "null"}]},
+          "impact": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 32768}, {"type": "null"}]},
+          "remediation": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 32768}, {"type": "null"}]},
+          "classification": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 8192}, {"type": "null"}]},
+          "references": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 50,
+            "items": {"type": "string", "pattern": "^https://", "maxLength": 2048}
+          },
+          "resources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["service", "region", "resource_id", "observed"],
+              "properties": {
+                "service": {"type": "string", "minLength": 1, "maxLength": 120},
+                "region": {"type": "string", "minLength": 1, "maxLength": 80},
+                "resource_id": {"type": "string", "minLength": 1, "maxLength": 512},
+                "observed": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 16384}, {"type": "null"}]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

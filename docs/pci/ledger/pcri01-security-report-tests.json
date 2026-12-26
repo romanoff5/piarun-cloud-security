@@ -1,0 +1,42 @@
+{
+  "component": "Tests of the export and transfer for Piarun Security Report",
+  "ticket": ".scratch/cloud-report-integration/issues/03-validation-handover.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/security_report_data.py",
+    "tests/contract/test_security_report_*.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/contract-v1.md",
+      "used_for": "Expected results and what must be refused"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/cloud-report-integration/example-v1.json",
+      "used_for": "A valid file and vectors for identities"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Form of a results file"
+    }
+  ],
+  "decisions": [
+    "Expectations are written out from the contract and are not made with the tested code",
+    "The digests of the shared files are in a test, so that one side cannot change them alone"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The specification, tickets and contract of PCRI-01, AGENTS.md, piarun, external contracts, glossary, and generated reports of synthetic accounts"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session searched ScoutSuite/providers for identifier fields and read some lines of ScoutSuite/providers/base/provider.py about the time of a run. It used none of their text; the format of the time is that of generated reports"
+  },
+  "reviewer": "pending",
+  "limits": "Real TLS is tested by tools/verify_security_report_tls.py, because the guard of the tests refuses sockets"
+}

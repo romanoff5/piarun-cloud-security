@@ -53,6 +53,8 @@ def check_piarun(source):
         path = Path(folder) / 'results.js'
         write_javascript(path, results)
         assert read_javascript(path).results == results
+        from piarun.report.security_report import export
+        assert export(path, Path(folder) / 'integration.json').submission.findings == []
     return count
 
 

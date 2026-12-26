@@ -8,6 +8,7 @@ import pytest
 
 from piarun.contracts import from_schema_1, read_javascript, read_sqlite, to_schema_1, write_javascript, write_sqlite
 from piarun.model import FindingStatus
+from piarun.report.security_report import export
 from tests.contract import adapter_current as scanner
 from tests.contract.accounts import databases, network
 from tests.contract.aws_account import SyntheticAccount
@@ -154,3 +155,19 @@ def _named(payload):
 
 def _graph(payload):
     return {row[3] for row in _named(payload) if row[1] in ('nodes', 'edges')}
+
+
+@pytest.mark.parametrize('name', REPORTS)
+def test_every_account_becomes_a_file_for_security_report(report, tmp_path, name):
+    """export() checks the file itself. Here every rule must be in it once: with its flagged items, or as a number."""
+    path = tmp_path / 'results.js'
+    path.write_text('scoutsuite_results =\n' + json.dumps(report(name)), encoding='utf-8')
+    found = export(path, tmp_path / 'out.json').submission
+    flagged = {rule: finding for _, rule, finding in findings_of(report(name)) if finding['items']}
+    assert {row['rule_id'] for row in found.findings} == set(flagged)
+    for row in found.findings:
+        texts = '\n'.join(resource['observed'] for resource in row['resources'])
+        assert all(item.rpartition('.')[2] in texts for item in flagged[row['rule_id']]['items'])
+    numbers = {name: number for name, number in found.scan['excluded'].items() if name != 'unknown_item_count'}
+    assert sum(numbers.values()) + len(flagged) == len(list(findings_of(report(name))))
+    assert found.scan['complete'] is report(name)['collection_status']['complete']

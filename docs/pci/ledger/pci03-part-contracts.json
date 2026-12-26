@@ -10,7 +10,8 @@
     "piarun/engine/contract.py",
     "piarun/providers/__init__.py",
     "piarun/providers/contract.py",
-    "piarun/report/*"
+    "piarun/report/__init__.py",
+    "piarun/report/contract.py"
   ],
   "sources": [
     {
