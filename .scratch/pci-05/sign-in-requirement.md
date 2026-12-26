@@ -31,7 +31,7 @@ read the inherited files; whoever writes the code has not. The [requirement of t
 - **Product name:** requests of the session name the product: `user_agent_name`, `user_agent_version` and `user_agent_extra` of the inner botocore session get the values that the adapter passes in
   (`'Piarun Cloud Security'`, `ScoutSuite.__version__`, `ScoutSuite.utils.get_user_agent()`). boto3 has no public way to change them for an existing session.
 - **Libraries:** the loggers `botocore`, `botocore.auth` and `urllib3` report errors only.
-- **Not decided yet (X-44):** a key ID without a secret, or the other way round, is treated as if neither was given. Keep that in one place, so that it can become an error.
+- **Half of a key (X-44, E-53):** without a profile, a key ID without a secret, the other way round, or a session token without both is an error that names what is missing. No session is made and no request is sent.
 
 ## 3. The services of an account: `ScoutSuite/providers/aws/facade/base.py`
 

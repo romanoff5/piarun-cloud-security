@@ -42,6 +42,9 @@ Revert the commit.
 **Checks:** 56 records of collection, default outputs, failure, mapping and speed tests without a new recording. All other test files ran too. Not passed, for reasons of the local computer: three SDK tests (old local packages),
 one test of symbolic links (rights) and two with names that are too long for Windows.
 
-**Open:** X-44 (half of a key selects the default credentials) and X-45, for the owner.
+**X-44 is repaired** (E-53). Before, half of an AWS key selected the default credentials of the computer, which can belong to another account. Now the scan ends with exit code 101 before any request. The same for a session token without a key.
+A script that gave half of a key by mistake and relied on the default credentials stops now; it has to leave the key out.
+
+**Open:** X-45, for the owner.
 
 **Limits:** Windows and Python 3.14 only, not run on Linux yet.

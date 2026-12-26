@@ -1,4 +1,4 @@
-"""Signing in to AWS with half of a key, errors that quote credentials, and the choice of Regions."""
+"""Signing in to AWS with a part of a key, errors that quote credentials, and the choice of Regions."""
 from unittest.mock import Mock, patch
 
 import boto3
@@ -7,7 +7,7 @@ import pytest
 
 from piarun.providers.aws import Product, signed_in_session
 from piarun.providers.aws.region_list import selected
-from piarun.providers.aws.sign_in import SignInError
+from piarun.providers.aws.sign_in import IncompleteKeyError, SignInError
 from tests.contract.aws_errors import error as client_error
 
 PRODUCT = Product('product', '1.0', 'details')
@@ -23,11 +23,24 @@ def refused(problem, *source):
     return caught.value
 
 
-@pytest.mark.parametrize('key_id, secret', [(KEY_ID, None), (None, SECRET), (KEY_ID, ''), ('', SECRET)])
-def test_half_of_a_key_counts_as_none_until_x_44_is_decided(key_id, secret):
+@pytest.mark.parametrize('key, missing', [
+    ((KEY_ID, None, None), 'secret access key'), ((None, SECRET, None), 'access key ID'),
+    ((KEY_ID, '', TOKEN), 'secret access key'), (('', SECRET, TOKEN), 'access key ID'),
+    ((None, None, TOKEN), 'access key ID and secret access key'), (('', '', TOKEN), 'access key ID and secret access key')])
+def test_a_part_of_a_key_is_an_error_before_any_request(key, missing):
+    with patch.object(boto3, 'Session') as made, pytest.raises(IncompleteKeyError) as caught:
+        signed_in_session(PRODUCT, None, *key)
+    made.assert_not_called()
+    assert str(caught.value) == f'Missing: {missing}. The default credentials are not used instead'
+
+
+@pytest.mark.parametrize('source, expected', [
+    (('demo', KEY_ID), {'profile_name': 'demo'}), (('demo', None, SECRET, TOKEN), {'profile_name': 'demo'}),
+    (('', '', '', ''), {})])
+def test_a_profile_wins_over_a_part_of_a_key_and_nothing_means_the_default_chain(source, expected):
     with patch.object(boto3, 'Session') as made:
-        signed_in_session(PRODUCT, None, key_id, secret, TOKEN)
-    made.assert_called_once_with()
+        signed_in_session(PRODUCT, *source)
+    made.assert_called_once_with(**expected)
 
 
 def test_the_first_request_already_names_the_product():

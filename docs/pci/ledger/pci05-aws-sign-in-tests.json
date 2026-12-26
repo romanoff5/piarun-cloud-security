@@ -10,7 +10,7 @@
     {
       "type": "requirement",
       "reference": ".scratch/pci-05/sign-in-requirement.md",
-      "used_for": "Secrets, half of a key, and the choice of Regions"
+      "used_for": "Secrets, a part of a key, and the choice of Regions"
     },
     {
       "type": "provider-documentation",
@@ -19,7 +19,7 @@
     }
   ],
   "decisions": [
-    "Half of a key has a test, so that a decision of X-44 is visible"
+    "Each missing part of a key has a case, also with a token or a profile (X-44)"
   ],
   "author": {
     "responsible": "Repository owner",

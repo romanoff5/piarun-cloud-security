@@ -11,7 +11,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - Found and repaired by decision of the owner (E-51, [ticket 105](.scratch/pci-01r/issues/105-collection-repairs.md)): eleven AWS listings read one page only, and a refused list of security groups cost the whole report. **Accounts with long lists can have more findings.**
 - [Ticket 22](.scratch/pci-01r/issues/22-provider-runtime.md): AWS modules have an independent base in `piarun/providers/aws`. **Before:** 208 modules used helpers of Scout Suite. **After:** the same results and the same speed with own code, proven by the records. Its author has not read the inherited base.
 - [Ticket 23](.scratch/pci-01r/issues/23-aws-authentication.md): AWS sign-in, names, ARNs and the table of services are own code. Same options and exit codes. **New:** credentials in the text of a sign-in error are replaced by `***`.
-- X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** Two more faults are recorded and open: [X-44 and X-45](docs/pci/PCI-02/DISAGREEMENTS.md).
+- X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** One more fault is recorded and open: [X-45](docs/pci/PCI-02/DISAGREEMENTS.md).
+- X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.
 
 ## PCI-04 is done: the engine of Scout Suite is gone (2026-12-26)

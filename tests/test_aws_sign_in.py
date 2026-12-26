@@ -1,6 +1,7 @@
 """Signing in to AWS: each source of credentials, what a failure says, and what AWS sees. No real credentials or requests."""
 import logging
 import re
+import sys
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -8,6 +9,7 @@ import boto3
 from botocore.exceptions import NoCredentialsError, ProfileNotFound
 import pytest
 
+from ScoutSuite import __main__ as command_line
 from ScoutSuite import __version__
 from ScoutSuite.providers.base.authentication_strategy import AuthenticationException
 from ScoutSuite.providers.base.authentication_strategy_factory import get_authentication_strategy
@@ -53,6 +55,20 @@ def test_requests_name_the_product():
 def test_a_source_that_does_not_work_says_why(failure):
     with pytest.raises(AuthenticationException, match=re.escape(str(failure))):
         sign_in({'profile': 'demo'}, failure=failure)
+
+
+@pytest.mark.parametrize('options, missing', [
+    (['--access-keys', '--access-key-id', 'SYNTHETIC-ID'], 'secret access key'),
+    (['--access-keys', '--secret-access-key', 'SYNTHETIC-SECRET'], 'access key ID'),
+    (['--access-key-id', 'SYNTHETIC-ID'], 'secret access key'), (['--session-token', 'SYNTHETIC-TOKEN'], 'access key ID')])
+def test_half_of_a_key_ends_the_scan_and_uses_no_other_account(options, missing, capsys, caplog):
+    """X-44: the default credentials of the computer can belong to another account."""
+    with patch.object(sys, 'argv', ['scout', 'aws', '--no-browser', *options]), patch.object(boto3, 'Session') as made:
+        assert command_line.run_from_cli() == 101
+    made.assert_not_called()
+    shown = capsys.readouterr()
+    said = shown.out + shown.err + caplog.text
+    assert missing in said and 'SYNTHETIC' not in said
 
 
 def test_refused_credentials_are_no_sign_in_and_stay_secret(caplog):

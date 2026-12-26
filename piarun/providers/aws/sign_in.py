@@ -27,12 +27,19 @@ class SignInError(Exception):
     """An error of signing in whose text contained credentials. This one does not."""
 
 
+class IncompleteKeyError(Exception):
+    """Only a part of an access key was given. The text names the missing part and no given value."""
+
+
 def _source(profile: str | None, key_id: str | None, secret: str | None, token: str | None) -> dict[str, str]:
     """Arguments of the session for the first source that has a value. None of them: the default chain of the SDK."""
     if profile:
         return {'profile_name': profile}
-    if not (key_id and secret):  # One without the other counts as none. X-44: whether that is an error is not decided.
+    if not (key_id or secret or token):
         return {}
+    missing = [name for name, value in (('access key ID', key_id), ('secret access key', secret)) if not value]
+    if missing:  # With the default chain instead, another account than the intended one could be scanned.
+        raise IncompleteKeyError(f'Missing: {" and ".join(missing)}. The default credentials are not used instead')
     return {'aws_access_key_id': key_id, 'aws_secret_access_key': secret, **({'aws_session_token': token} if token else {})}
 
 
@@ -58,8 +65,9 @@ def signed_in_session(product: Product, profile: str | None = None, aws_access_k
     """A session that AWS has accepted, asked once. Raises the error of the step that failed, without any credentials in it."""
     for name in LIBRARIES:  # Their detailed messages contain signed requests.
         logging.getLogger(name).setLevel(logging.ERROR)
+    source = _source(profile, aws_access_key_id, aws_secret_access_key, aws_session_token)
     try:
-        return _accepted_session(product, _source(profile, aws_access_key_id, aws_secret_access_key, aws_session_token))
+        return _accepted_session(product, source)
     except Exception as error:
         text = str(error)
         safe = _without_credentials(text, (aws_access_key_id, aws_secret_access_key, aws_session_token))

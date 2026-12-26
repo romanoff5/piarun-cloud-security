@@ -38,7 +38,7 @@
   "decisions": [
     "The error of the step that failed is passed on unchanged, unless its text quotes credentials. Then a new error without them takes its place",
     "The function is called signed_in_session, because a function sign_in would hide the module of this name",
-    "One function chooses the source of the credentials, so X-44 is decided in one place",
+    "A part of a key is an error before any request, as the owner decided for X-44. With the default credentials instead, another account could be scanned",
     "The adapter ScoutSuite/providers/aws/authentication_strategy.py and the table of services ScoutSuite/providers/aws/facade/base.py were written by the same session"
   ],
   "author": {
@@ -51,5 +51,5 @@
     "detail": "A new session. The author has not read the inherited files that the two requirements name, nor their history, nor the upstream project"
   },
   "reviewer": "pending",
-  "limits": "X-44 is open: half of a key counts as none. Credentials that the SDK finds itself are recognised in an error only by the place where they are quoted"
+  "limits": "Credentials that the SDK finds itself are recognised in an error only by the place where they are quoted"
 }
