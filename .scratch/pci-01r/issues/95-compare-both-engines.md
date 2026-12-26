@@ -46,7 +46,7 @@ Built and tested. The 17 reasons for differences waited for the owner at this po
 - Self-test: each wrong outcome of the new engine is noticed, in all six directions, and so is a fault that spoils the data. New [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md): X-36 to X-39.
 - Not explained: the Google Cloud scan that once stopped without a visible error. About 300 repetitions ended normally, with stand-ins for parts of the Google libraries. `tests/engine_comparison/repeated_scans.py` repeats it on GitHub with the real ones; it has not run.
 - Checks on Windows with Python 3.14: the gate for all providers (Google Cloud with stand-ins), tests of bridge gaps, public statements, ledger and boundaries; ratchet, boundaries, ledger, inherited lines (57,751), flake8.
-  One test of the bridge (G-25) cannot run on this computer, because `pkg_resources` is missing. **Offline CI has not run**; nothing is pushed.
+  One test of the bridge (G-25) cannot run on this computer, because `pkg_resources` is missing. The Offline CI had not run at this point; its result is below.
 
 ## Decisions and repairs (2026-12-26)
 
@@ -57,4 +57,4 @@ The owner decided about all 17 reasons (E-44 to E-46), and **no difference is op
 - DIFF-12: this ticket first called two rule files of Google Cloud missing. They exist, and only their names in the ruleset lacked `.json`. The owner had approved to take the names out, which would have dropped two real checks, and decided again with the right description (E-46).
 - The gate failed on Linux in the [first full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915343142) for `bf0991005`: Windows and Linux sort the names of files differently, and the generated data depended on it. Repaired in the tool with a test (`d742461a3`); the product was not affected. The Offline CI for `2b9d671f4` passed on Linux and Windows. The data of all providers is also the same for five values of `PYTHONHASHSEED`. The cause does not explain the scan that once stopped: a scan reads rule files by name, and the order is always the same on one computer.
 - 600 repeated scans with the new engine [passed on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873). The scan that once stopped is still not explained.
-- **Still to come:** the full Offline CI for the commits of the repairs. Open and not part of this ticket: X-37 for three Aliyun rules and one Kubernetes rule, which are wrong in both engines in the same way.
+- The [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51919006359) for `2928beb17`, with all repairs, passed on Linux and Windows (6,564 tests each). Open and not part of this ticket: X-37 for three Aliyun rules and one Kubernetes rule, which are wrong in both engines in the same way.
