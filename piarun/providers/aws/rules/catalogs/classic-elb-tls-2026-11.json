@@ -7,7 +7,7 @@
     "security_floor": "TLSv1.2",
     "scope": "Classic ELB SSLNegotiationPolicyType only; protocol floor, not cipher or certificate strength",
     "reference_urls": [
-        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-policy-table.html"
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-policy-table.html#tls-protocols"
     ],
     "allows_tls_1_2_or_newer_only": [
         "ELBSecurityPolicy-TLS-1-2-2017-01"

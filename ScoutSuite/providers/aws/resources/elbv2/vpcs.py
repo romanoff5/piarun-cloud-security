@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.vpcs import Vpcs
+from ScoutSuite.bridge.aws_collectors import Vpcs
 from .load_balancers import LoadBalancers
 
 

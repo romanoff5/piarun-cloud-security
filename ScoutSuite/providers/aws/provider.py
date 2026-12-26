@@ -5,10 +5,10 @@ from types import SimpleNamespace
 from ScoutSuite.core.console import print_error, print_exception, print_warning, print_debug
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.providers.aws.services import AWSServicesConfig
-from ScoutSuite.providers.aws.resources.elb.policies import describe_tls_policy
 from ScoutSuite.providers.aws.resources.vpc.base import put_cidr_name
 from ScoutSuite.bridge.aws_collectors import (
-    reconcile_cloudtrail_organization_coverage, reconcile_inspector_inventory, reconcile_m10q_coverage)
+    describe_tls_policy, reconcile_cloudtrail_organization_coverage, reconcile_inspector_inventory,
+    reconcile_m10q_coverage)
 from ScoutSuite.bridge.aws_base import ec2_classic, get_aws_account_id, get_partition_name
 from ScoutSuite.providers.base.configs.browser import combine_paths, get_object_at, get_value_at
 from ScoutSuite.providers.base.provider import BaseProvider

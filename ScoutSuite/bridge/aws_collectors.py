@@ -12,6 +12,7 @@ from piarun.providers.aws.facade.docdb import DocDBPublicFacade
 from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
 from piarun.providers.aws.facade.ecs_public import ECSPublicFacade
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade
+from piarun.providers.aws.facade.elb import ELBFacade
 from piarun.providers.aws.facade.eventbridge import EventBridgeFacade
 from piarun.providers.aws.facade.glue_audit import GlueAuditFacade
 from piarun.providers.aws.facade.guardduty import GuardDutyPublicFacade
@@ -55,6 +56,8 @@ from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annota
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from piarun.providers.aws.resources.ecr_public.base import ECRPublic
 from piarun.providers.aws.resources.eks_public.base import EKSPublic
+from piarun.providers.aws.resources.elb.base import ELB
+from piarun.providers.aws.resources.elb.tls_policies import describe_tls_policy
 from piarun.providers.aws.resources.elbv2.cdn_ranges import active_catalog, disabled_catalog, refresh_cdn_catalog
 from piarun.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains, disabled_result
 from piarun.providers.aws.resources.elbv2.p3b_correlation import correlate_p3b
@@ -90,19 +93,20 @@ from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
 from piarun.providers.aws.resources.ssm.base import SSMPublic
 from piarun.providers.aws.resources.stepfunctions.base import StepFunctions
 from piarun.providers.aws.resources.vpc.p4a_default_vpc import classify_default_vpc_gateway
+from piarun.providers.aws.resources.vpcs import Vpcs
 from piarun.providers.aws.resources.wafv2.base import WAFv2Public
 
 __all__ = [
     'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CloudFront', 'CloudFrontFacade',
     'CognitoPublic', 'CognitoPublicFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade',
-    'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic', 'EKSPublicFacade', 'EventBridgeFacade', 'GlueAudit',
-    'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter',
-    'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade',
-    'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic',
-    'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters',
-    'RDSProxies', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
-    'SSMPublicFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade',
+    'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade',
+    'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade',
+    'IdentityCenter', 'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade',
+    'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
+    'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError',
+    'RDSClusters', 'RDSProxies', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
+    'SSMPublicFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'Vpcs',
     'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
     'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
     'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
@@ -110,7 +114,7 @@ __all__ = [
     'build_relationship_graph', 'cdn_catalog', 'check_domains', 'classify_default_vpc_gateway',
     'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer',
     'classify_rds_instance_controls', 'collect_token_pages', 'combine_public_access_blocks', 'correlate_p3b',
-    'correlate_rds_monitoring', 'disabled_catalog', 'disabled_result', 'every_page', 'exit_code',
+    'correlate_rds_monitoring', 'describe_tls_policy', 'disabled_catalog', 'disabled_result', 'every_page', 'exit_code',
     'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory', 'load_policy',
     'read_pages', 'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory',
     'reconcile_m10q_coverage', 'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges']

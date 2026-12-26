@@ -62,11 +62,6 @@
     "parameters": 14
    }
   },
-  "ScoutSuite/core/evidence/elb.py": {
-   "classify_classic_elb_policy": {
-    "cyclomatic": 11
-   }
-  },
   "ScoutSuite/core/evidence_snapshot.py": {
    "": {
     "file_lines": 434

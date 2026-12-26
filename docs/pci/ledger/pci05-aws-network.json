@@ -5,6 +5,8 @@
   "kind": "component",
   "files": [
     "piarun/providers/aws/facade/directconnect.py",
+    "piarun/providers/aws/facade/elb.py",
+    "piarun/providers/aws/facade/load_balancers.py",
     "piarun/providers/aws/facade/route53.py",
     "piarun/providers/aws/resources/cloudfront/__init__.py",
     "piarun/providers/aws/resources/cloudfront/base.py",
@@ -12,11 +14,17 @@
     "piarun/providers/aws/resources/directconnect/__init__.py",
     "piarun/providers/aws/resources/directconnect/base.py",
     "piarun/providers/aws/resources/directconnect/connections.py",
+    "piarun/providers/aws/resources/elb/__init__.py",
+    "piarun/providers/aws/resources/elb/base.py",
+    "piarun/providers/aws/resources/elb/load_balancers.py",
+    "piarun/providers/aws/resources/elb/policies.py",
+    "piarun/providers/aws/resources/elb/vpcs.py",
     "piarun/providers/aws/resources/listed.py",
     "piarun/providers/aws/resources/route53/__init__.py",
     "piarun/providers/aws/resources/route53/base.py",
     "piarun/providers/aws/resources/route53/domains.py",
-    "piarun/providers/aws/resources/route53/hosted_zones.py"
+    "piarun/providers/aws/resources/route53/hosted_zones.py",
+    "piarun/providers/aws/resources/vpcs.py"
   ],
   "sources": [
     {

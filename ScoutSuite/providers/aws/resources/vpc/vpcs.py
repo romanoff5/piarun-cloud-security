@@ -1,5 +1,5 @@
 from ScoutSuite.bridge.aws_base import IncompleteList
-from ScoutSuite.providers.aws.resources.vpcs import Vpcs
+from ScoutSuite.bridge.aws_collectors import Vpcs
 
 from .network_acls import NetworkACLs
 from .subnets import Subnets

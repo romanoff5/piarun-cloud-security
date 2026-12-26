@@ -28,7 +28,7 @@ from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from ScoutSuite.providers.aws.resources.ec2.ami import AmazonMachineImages
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
-from ScoutSuite.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
+from piarun.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from ScoutSuite.providers.aws.resources.elbv2.listeners import Listeners
 from ScoutSuite.providers.aws.resources.elbv2.load_balancers import LoadBalancers
 from piarun.providers.aws.resources.iam.credentialreports import CredentialReports

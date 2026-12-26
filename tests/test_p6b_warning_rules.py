@@ -26,7 +26,7 @@ from ScoutSuite.providers.aws.resources.ec2.regional_settings import RegionalSet
 from ScoutSuite.providers.aws.resources.ec2.securitygroups import SecurityGroups
 from ScoutSuite.providers.aws.resources.ec2.snapshots import Snapshots
 from ScoutSuite.providers.aws.resources.ec2.volumes import Volumes
-from ScoutSuite.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
+from piarun.providers.aws.resources.elb.load_balancers import LoadBalancers as ClassicLoadBalancers
 from piarun.providers.aws.resources.iam.groups import Groups
 from piarun.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
 from piarun.providers.aws.resources.iam.policies import Policies

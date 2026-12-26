@@ -1,4 +1,4 @@
-from ScoutSuite.providers.aws.resources.vpcs import Vpcs
+from ScoutSuite.bridge.aws_collectors import Vpcs
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from ScoutSuite.providers.aws.resources.rds.snapshots import Snapshots
 from ScoutSuite.providers.aws.resources.rds.subnetgroups import SubnetGroups
