@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
+import re
 
 from tools import pci_git
 from tools.pci_exclusions import unread
@@ -17,6 +18,10 @@ RULES = ('tools/pci_exclusions.py', 'tools/pci_git.py', 'tools/pci_inherited_lin
          'tools/ratchet/inherited.py')
 # Folders without production files. A new folder must be sorted into one of the two groups.
 OTHER = ('.github', '.scratch', 'constraints', 'docker', 'docs', 'licenses', 'scripts', 'tests', 'tools')
+# Owner, 2026-12-26 (E-55): in the new package, where one line is already too much, these are no sign of a copy: a plain import, and
+# the signature of fetch_all, which the interface of the collectors gives. In the old packages they still count.
+COMMON = re.compile(rb"import [\w.]+( as \w+)?|from [\w.]+ import \w+( as \w+)?(, \w+( as \w+)?)*"
+                    rb"|async def fetch_all\(self, regions=None, excluded_regions=None, partition_name='aws', \*\*kwargs\):")
 # Decision A of PCI-04 (E-39): text output, reading files and exception types are no part of the rule engine. They are replaced
 # with the application. The inventory of the audit still names the phase from before the decision.
 MOVED = {f'ScoutSuite/core/{name}.py': 'PCI-08' for name in ('console', 'fs', 'exceptions')}
@@ -45,6 +50,11 @@ def is_counted(path):
 def not_counted(paths):
     """Production files without lines that could be counted. A record names each one with a reason."""
     return {path for path in paths if is_production(path) and not is_external(path) and not is_counted(path)}
+
+
+def common_lines(path):
+    """The pattern of lines that do not count in this file, or None."""
+    return COMMON if path.split('/')[0] == NEW_PACKAGE else None
 
 
 def unsorted(paths):
@@ -94,5 +104,5 @@ class Upstream:
         (old, new), environment = pci_git.comparable_history(
             UPSTREAM, commit, self.environment, lambda path: is_external(path) or path.endswith(BINARY))
         with ThreadPoolExecutor(WORKERS) as pool:
-            found = pool.map(lambda path: pci_git.blame(old, new, path, environment)[0], others)
+            found = pool.map(lambda path: pci_git.blame(old, new, path, environment, common_lines(path))[0], others)
             return {**whole, **dict(zip(others, found))}

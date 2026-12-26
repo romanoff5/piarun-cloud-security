@@ -83,6 +83,7 @@ Further instructions of the same day:
 | E-52 | Owner, 2026-12-26: a separate agent that has not read the inherited base writes the code of ticket 22 in this repository | [Ticket 22](../../../.scratch/pci-01r/issues/22-provider-runtime.md) |
 | E-53 | Owner, 2026-12-26: half of an AWS key stops the scan with an error, and does not select the default credentials (X-44) | [Ticket 23](../../../.scratch/pci-01r/issues/23-aws-authentication.md) |
 | E-54 | Owner, 2026-12-26: X-45 is repaired for IAM in ticket 25. Users, roles and policies stay in the report if AWS refuses their tags or content | [Ticket 25](../../../.scratch/pci-01r/issues/25-aws-collectors-iam-kms.md) |
+| E-55 | Owner, 2026-12-26: the count of inherited lines ignores plain import lines and the signature of `fetch_all`. Applied to `piarun` only, where 0 is allowed, so that no number of the old packages gets smaller by it | [Ticket 24](../../../.scratch/pci-01r/issues/24-move-local-aws-modules.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

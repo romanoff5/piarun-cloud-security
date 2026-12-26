@@ -72,12 +72,13 @@ def read_blobs(blobs, **options):
     return result
 
 
-def blame(upstream, audited, path, environment):
+def blame(upstream, audited, path, environment, common=None):
     """(lines of the audited file that are already in the upstream tree, all lines), blank lines left out.
 
     ``-M`` follows moved lines. ``-C`` three times looks for copied lines in every upstream file; with less, Git looks
     only in files that also changed, or only for new files. ``--no-follow`` ignores which files were deleted. So the
     result depends on this file and on the upstream tree, and on no other file of the audited tree.
+    common: a pattern for whole lines that are not counted as old, because any program has them.
     """
     raw = git('blame', '--no-follow', '--no-textconv', '--porcelain', '-w', '-M', '-C', '-C', '-C',
               upstream + '..' + audited, '--', path, env=environment)
@@ -90,5 +91,5 @@ def blame(upstream, audited, path, environment):
             boundary.add(commit)
         elif line.startswith(b'\t') and line.strip():
             total += 1
-            old += commit in boundary
+            old += commit in boundary and not (common and common.fullmatch(line.strip()))
     return old, total

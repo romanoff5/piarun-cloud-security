@@ -54,6 +54,9 @@ python tools/pci_inherited_lines.py compare   # count both ways and show differe
 already had. The result depends on the file and on the upstream revision, and on no other file. So a check counts the files that changed and adds the difference to the recorded numbers. If the
 counting rules themselves changed, it counts everything.
 
+**Exception for `piarun`** (owner, 2026-12-26, E-55): a plain import line and the signature of `fetch_all` do not count there, because any AWS module has them. A copied file still counts whole. In `ScoutSuite` nothing
+is left out, so the exception makes no number smaller.
+
 **What the record holds**
 
 | Field | Rule |

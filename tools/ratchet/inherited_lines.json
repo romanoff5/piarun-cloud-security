@@ -34,7 +34,7 @@
   }
  ],
  "rollbacks": [],
- "rules": "26a93eb1576e0f838aa63416efb788b01d26bb2d1db6b777b2c72a577ed6d870",
+ "rules": "79200a1cb02cbdc6d884a73b19c5727495e9ecd43677999330f05e23193fa199",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },

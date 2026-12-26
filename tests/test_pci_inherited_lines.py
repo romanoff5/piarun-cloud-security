@@ -20,7 +20,7 @@ def upstream(monkeypatch):
     monkeypatch.setattr(pci_git, 'read_blobs', lambda blobs, **_: {blob: blob for blob in blobs})
     monkeypatch.setattr(pci_git, 'comparable_history', lambda old, new, environment, skip: ((old, new), environment))
 
-    def blame(old, new, path, environment):
+    def blame(old, new, path, environment, common):
         lines = [line for line in trees[new][path].splitlines() if line.strip()]
         return sum(line in trees[old].get(path, b'').splitlines() for line in lines), len(lines)
     monkeypatch.setattr(pci_git, 'blame', blame)
@@ -43,6 +43,27 @@ def test_only_the_lines_that_are_left_count(upstream):
     assert upstream(engine=b'def f():\n    return 7\n') == {ENGINE: 1}
     assert upstream(own=b'y = 1\n') == {OWN: 0}
     assert upstream() == {}
+
+
+SIGNATURE = "    async def fetch_all(self, regions=None, excluded_regions=None, partition_name='aws', **kwargs):"
+
+
+@pytest.mark.parametrize('line, common', [
+    ('import json', True), ('import os.path as p', True), ('    from botocore.exceptions import ClientError', True),
+    ('from a import b, c as d', True), (SIGNATURE, True), (SIGNATURE.replace('kwargs', 'more'), False),
+    ('import json; load()', False), ('from a import (', False), ('import json  # why', False), ('return 1', False),
+    ('    async def fetch_all(self):', False)])
+def test_lines_that_any_program_has_count_only_outside_of_the_new_package(monkeypatch, line, common):
+    raw = f'{"a" * 40} 1 1 1\nboundary\n\t{line}\n{"b" * 40} 2 2 1\n\tnew = 1\n'.encode()
+    monkeypatch.setattr(pci_git, 'git', lambda *_, **__: raw)
+    assert pci_git.blame('old', 'new', 'piarun/a.py', {}, inherited.common_lines('piarun/a.py')) == (0 if common else 1, 2)
+    assert pci_git.blame('old', 'new', IAM, {}, inherited.common_lines(IAM)) == (1, 2)
+
+
+def test_a_whole_copy_in_the_new_package_counts_with_its_imports(upstream, monkeypatch):
+    copy = b'import json\n' + OLD
+    monkeypatch.setattr(pci_git, 'tree', lambda commit, **_: {ENGINE: copy} if commit == UPSTREAM else {'piarun/a.py': copy})
+    assert inherited.Upstream({}).count('now', ['piarun/a.py']) == {'piarun/a.py': 5}
 
 
 def test_two_empty_files_are_not_the_same_file(upstream):
@@ -88,7 +109,7 @@ def two_commits(monkeypatch, upstream):
     trees = {UPSTREAM: {ENGINE: OLD, IAM: OLD + b'x = 3\n'}, 'base': {ENGINE: OLD, OWN: b'y = 1\n'},
              'folder': {OWN: b'y = 1\n', 'ScoutSuite/core/copy.py': OLD, IAM: b'x = 3\n'}}
     monkeypatch.setattr(pci_git, 'tree', lambda commit, **_: trees[commit])
-    monkeypatch.setattr(pci_git, 'blame', lambda old, new, path, environment: (
+    monkeypatch.setattr(pci_git, 'blame', lambda old, new, path, environment, common: (
         sum(line in trees[old].get(path, b'').splitlines() for line in trees[new][path].splitlines()), 0))
     monkeypatch.setattr(pci_inherited_lines, 'snapshot', lambda environment: 'folder')
     return pci_inherited_lines.Count('base', {})
