@@ -10,7 +10,6 @@ subprocesses) under OS network isolation. Uses an installed Chrome/Edge or a
 Chromium on PATH; it never downloads a browser. No credentials, cloud APIs or
 customer data.
 """
-import asyncio
 import json
 import os
 from pathlib import Path
@@ -135,7 +134,7 @@ def build_report(directory):
         provider = AWSProvider(credentials=SimpleNamespace(session=object()), services=list(SERVICES))
     context = RunContext('aws').setup()
     try:
-        provider.services = asyncio.run(_synthetic_services())
+        provider.services = context.run_until_complete(_synthetic_services())
         # The collector would record this for the unreadable analyzer census.
         context.record_collection_issue('denied', 'accessanalyzer', 'AccessDenied')
         ruleset = Ruleset('aws')

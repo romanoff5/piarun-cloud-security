@@ -56,6 +56,8 @@ Switch back to the inherited implementation through the bridge; it stays for one
 **The rest of the ticket** came with [ticket 23](23-aws-authentication.md): names, ARNs and the account are in `piarun/providers/aws`, and `facade/base.py` is a new table of 53 services. `aws/utils.py` keeps only `is_throttled`,
 which the frozen providers use through `providers/utils.py`. This was missing when the ticket was first reported as done.
 
+**Found by the full CI:** `tools/verify_report_e2e.py` collected in another event loop than its run. The new base registers its tasks with the run, which refuses that. A scan has one loop and is not concerned. The tool uses the loop of its run now.
+
 **Open:** `s3control:GetPublicAccessBlock` without a configuration is counted as a failed request and not as absent, as before. The adjustment for the shared files comes with ticket 31.
 
 **Limits:** Windows and Python 3.14 only, not run on Linux yet. **Rollback:** revert.

@@ -2505,7 +2505,7 @@
   },
   "tools/verify_report_e2e.py": {
    "": {
-    "file_lines": 518
+    "file_lines": 517
    },
    "_synthetic_services": {
     "function_lines": 73
