@@ -556,27 +556,6 @@
     "function_lines": 78
    }
   },
-  "ScoutSuite/providers/aws/resources/cloudwatch/log_groups.py": {
-   "LogGroups.fetch_all": {
-    "cognitive": 21
-   }
-  },
-  "ScoutSuite/providers/aws/resources/cloudwatch/security_alerting.py": {
-   "assess_security_metric_alerting": {
-    "cognitive": 34,
-    "cyclomatic": 19
-   }
-  },
-  "ScoutSuite/providers/aws/resources/cognito/identity_pools.py": {
-   "IdentityPools._parse_identity_pool": {
-    "cognitive": 16
-   }
-  },
-  "ScoutSuite/providers/aws/resources/cognito/user_pools.py": {
-   "UserPools._parse_user_pool": {
-    "cognitive": 34
-   }
-  },
   "ScoutSuite/providers/aws/resources/coverage_reconciliation.py": {
    "": {
     "file_lines": 436
@@ -949,26 +928,6 @@
    "review_trust": {
     "cognitive": 49,
     "cyclomatic": 20
-   }
-  },
-  "ScoutSuite/providers/aws/resources/identitycenter/base.py": {
-   "": {
-    "file_lines": 246
-   },
-   "IdentityCenter.fetch_all": {
-    "cognitive": 85,
-    "cyclomatic": 22,
-    "function_lines": 122,
-    "nesting": 5
-   },
-   "Instances.fetch_all": {
-    "cognitive": 31,
-    "nesting": 5
-   },
-   "_risk": {
-    "cognitive": 35,
-    "cyclomatic": 16,
-    "function_lines": 52
    }
   },
   "ScoutSuite/providers/aws/resources/inspector2/base.py": {
@@ -1856,6 +1815,47 @@
     "cognitive": 36,
     "cyclomatic": 12,
     "nesting": 6
+   }
+  },
+  "piarun/providers/aws/resources/cloudwatch/log_groups.py": {
+   "LogGroups.fetch_all": {
+    "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/resources/cloudwatch/security_alerting.py": {
+   "assess_security_metric_alerting": {
+    "cognitive": 34,
+    "cyclomatic": 19
+   }
+  },
+  "piarun/providers/aws/resources/cognito/identity_pools.py": {
+   "IdentityPools._parse_identity_pool": {
+    "cognitive": 16
+   }
+  },
+  "piarun/providers/aws/resources/cognito/user_pools.py": {
+   "UserPools._parse_user_pool": {
+    "cognitive": 34
+   }
+  },
+  "piarun/providers/aws/resources/identitycenter/base.py": {
+   "": {
+    "file_lines": 246
+   },
+   "IdentityCenter.fetch_all": {
+    "cognitive": 85,
+    "cyclomatic": 22,
+    "function_lines": 122,
+    "nesting": 5
+   },
+   "Instances.fetch_all": {
+    "cognitive": 31,
+    "nesting": 5
+   },
+   "_risk": {
+    "cognitive": 35,
+    "cyclomatic": 16,
+    "function_lines": 52
    }
   },
   "piarun/providers/run_context.py": {

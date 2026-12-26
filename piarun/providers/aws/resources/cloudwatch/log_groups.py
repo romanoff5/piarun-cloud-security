@@ -3,15 +3,11 @@
 CloudWatch Logs encrypts data at rest with AWS-managed encryption even when
 kmsKeyId is absent. Therefore this is a CMK governance review, not plaintext.
 """
-from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws import RegionResources
+from piarun.providers.aws import get_non_provider_id
 
 
-class LogGroups(AWSResources):
-    def __init__(self, facade: AWSFacade, region: str):
-        super().__init__(facade)
-        self.region = region
-
+class LogGroups(RegionResources):
     async def fetch_all(self):
         raw = await self.facade.cloudwatch.get_log_groups(self.region)
         for entry in raw:

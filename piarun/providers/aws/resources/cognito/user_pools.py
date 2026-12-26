@@ -1,4 +1,4 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from piarun.providers.aws import RegionResources
 
 # Thresholds of the AWS Foundational Security Best Practices control Cognito.3.
 MINIMUM_LENGTH = 8
@@ -24,11 +24,7 @@ def mfa_status(details, factors):
     return 'passwordless_sign_in' if status == 'off' and set(factors) - {'PASSWORD'} else status
 
 
-class UserPools(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class UserPools(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.cognito.get_user_pools(self.region):
             self[raw['Id']] = self._parse_user_pool(raw)

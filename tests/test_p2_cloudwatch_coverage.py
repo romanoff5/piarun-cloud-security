@@ -22,7 +22,7 @@ def check_rule(name, services):
 
 from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.cloudwatch.log_groups import LogGroups
+from piarun.providers.aws.resources.cloudwatch.log_groups import LogGroups
 from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
 
 

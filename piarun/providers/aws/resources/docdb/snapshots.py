@@ -1,11 +1,7 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from piarun.providers.aws import RegionResources
 
 
-class Snapshots(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Snapshots(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.docdb.get_snapshots(self.region):
             self[raw['DBClusterSnapshotIdentifier']] = self._parse_snapshot(raw)

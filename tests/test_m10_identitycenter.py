@@ -19,7 +19,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.identitycenter import IdentityCenterFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.identitycenter.base import IdentityCenter, _risk
+from piarun.providers.aws.resources.identitycenter.base import IdentityCenter, _risk
 
 
 INSTANCE = 'arn:aws:sso:::instance/ssoins-1111111111111111'

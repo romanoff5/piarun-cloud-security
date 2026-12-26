@@ -3,8 +3,7 @@ from ScoutSuite.bridge.aws_base import Regions
 
 from .alarms import Alarms
 from .metric_filters import MetricFilters
-from .log_groups import LogGroups
-from .security_alerting import assess_security_metric_alerting
+from ScoutSuite.bridge.aws_collectors import assess_security_metric_alerting, LogGroups
 
 
 class CloudWatch(Regions):

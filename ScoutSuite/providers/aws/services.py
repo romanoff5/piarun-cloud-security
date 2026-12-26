@@ -1,5 +1,6 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_collectors import AccessAnalyzer, AthenaAudit, BackupPublic, BedrockPublic, GlueAudit
+from ScoutSuite.bridge.aws_collectors import (
+    AccessAnalyzer, AthenaAudit, BackupPublic, BedrockPublic, CognitoPublic, DocDBPublic, GlueAudit, IdentityCenter)
 from ScoutSuite.providers.aws.resources.guardduty.base import GuardDutyPublic
 from ScoutSuite.providers.aws.resources.ecr_public.base import ECRPublic
 from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
@@ -10,7 +11,6 @@ from ScoutSuite.providers.aws.resources.wafv2.base import WAFv2Public
 from ScoutSuite.providers.aws.resources.networkfirewall.base import NetworkFirewallPublic
 from ScoutSuite.providers.aws.resources.ssm.base import SSMPublic
 from ScoutSuite.providers.aws.resources.macie.base import MaciePublic
-from ScoutSuite.providers.aws.resources.identitycenter.base import IdentityCenter
 from ScoutSuite.providers.aws.resources.organizations.base import Organizations
 from ScoutSuite.providers.aws.resources.acm.base import Certificates
 from ScoutSuite.providers.aws.resources.awslambda.base import Lambdas
@@ -46,8 +46,6 @@ from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis
 from ScoutSuite.providers.aws.resources.msk.base import MSK
 from ScoutSuite.providers.aws.resources.sagemaker.base import SageMaker
-from ScoutSuite.providers.aws.resources.cognito.base import CognitoPublic
-from ScoutSuite.providers.aws.resources.docdb.base import DocDBPublic
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 # Try to import proprietary services

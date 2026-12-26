@@ -1,5 +1,5 @@
-from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import AWSBaseFacade as AWSFacade
+from piarun.providers.aws import Regions
 
 from .identity_pools import IdentityPools
 from .user_pools import UserPools

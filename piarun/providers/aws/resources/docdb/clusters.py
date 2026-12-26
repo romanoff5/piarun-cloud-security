@@ -1,4 +1,4 @@
-from ScoutSuite.bridge.aws_base import AWSResources
+from piarun.providers.aws import RegionResources
 
 SWITCH = {True: 'enabled', False: 'disabled'}
 # Threshold of the AWS Foundational Security Best Practices control DocumentDB.2.
@@ -12,11 +12,7 @@ def audit_log_status(exports, setting):
     return 'enabled' if setting else 'unknown'
 
 
-class Clusters(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Clusters(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.docdb.get_clusters(self.region):
             self[raw['DBClusterIdentifier']] = self._parse_cluster(raw)

@@ -6,10 +6,10 @@ import pytest
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
 from piarun.providers.aws.facade.docdb import DocDBPublicFacade
 from piarun.providers.aws.policy_actions import load_operations
-from ScoutSuite.providers.aws.resources.cognito.identity_pools import IdentityPools
-from ScoutSuite.providers.aws.resources.cognito.user_pools import UserPools
-from ScoutSuite.providers.aws.resources.docdb.clusters import Clusters
-from ScoutSuite.providers.aws.resources.docdb.snapshots import Snapshots
+from piarun.providers.aws.resources.cognito.identity_pools import IdentityPools
+from piarun.providers.aws.resources.cognito.user_pools import UserPools
+from piarun.providers.aws.resources.docdb.clusters import Clusters
+from piarun.providers.aws.resources.docdb.snapshots import Snapshots
 from tests.aws_collect import (
     ACCOUNT, REGION, check_partial, check_rule, check_unknown, collect, denied, gaps, only, regional)
 
