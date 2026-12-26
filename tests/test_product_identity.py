@@ -43,7 +43,7 @@ def test_command_line_uses_the_product_name(capsys):
 def test_requests_identify_this_product_and_not_upstream():
     assert get_user_agent() == 'Piarun Cloud Security/%s (https://github.com/romanoff5/piarun-cloud-security)' % (
         ScoutSuite.__version__)
-    for path in (ROOT / 'ScoutSuite').rglob('*.py'):
+    for path in [path for package in ('ScoutSuite', 'piarun') for path in (ROOT / package).rglob('*.py')]:
         for line in path.read_text(encoding='utf-8').splitlines():
             if re.search(r'user.agent', line, re.IGNORECASE) and 'import' not in line:
                 assert not UPSTREAM.search(line), '%s: %s' % (path.name, line.strip())

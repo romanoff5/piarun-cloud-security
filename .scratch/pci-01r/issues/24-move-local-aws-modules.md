@@ -55,4 +55,7 @@ same as before. Six tests cannot pass on this computer and run in CI only.
 
 `facade/organizations.py` and Macie waited until the count of inherited lines ignored plain import lines and the signature of `fetch_all` in `piarun` (E-55).
 
+**Found afterwards:** three tests that read all files of a folder no longer saw the moved modules: whether a failed list leaves a gap, text files without a named encoding, and the product name in requests. They read both
+packages now. The moved modules pass all three.
+
 **Limits:** no collection record exists for the own services, because ticket 104 recorded the 27 others. For them the proof is the comparison of the code and their tests.

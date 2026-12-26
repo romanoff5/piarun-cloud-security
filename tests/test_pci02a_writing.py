@@ -109,6 +109,7 @@ def opens_text_without_encoding(node):
 
 
 def test_every_text_file_is_opened_with_a_named_encoding():
-    unnamed = [f'{path.relative_to(ROOT).as_posix()}:{node.lineno}' for path in sorted((ROOT / 'ScoutSuite').rglob('*.py'))
+    unnamed = [f'{path.relative_to(ROOT).as_posix()}:{node.lineno}'
+               for package in ('ScoutSuite', 'piarun') for path in sorted((ROOT / package).rglob('*.py'))
                for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))) if opens_text_without_encoding(node)]
     assert unnamed == []
