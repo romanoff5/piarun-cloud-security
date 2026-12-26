@@ -3,7 +3,7 @@
     "rationale": "Firewall rule allows ingress connections for all protocols and ports among instances in the network.",
     "dashboard_name": "Firewall Rule Elements",
     "display_path": "computeengine.projects.id.firewalls.id",
-    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.ports.id",
+    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.id",
     "conditions": [
         "and",
         [
@@ -28,12 +28,12 @@
         ],
         ["or",
             [
-                "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+                "this",
                 "equal",
                 "0-65535"
             ],
             [
-                "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+                "this",
                 "equal",
                 "1-65535"
             ]

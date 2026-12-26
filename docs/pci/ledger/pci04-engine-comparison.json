@@ -1,12 +1,13 @@
 {
-  "component": "Comparison of both engines, with its list of differences",
+  "component": "Comparison of both engines, with its list of differences and the cases of the repaired rule files",
   "ticket": ".scratch/pci-01r/issues/95-compare-both-engines.md",
   "date": "2026-12-26",
   "kind": "adapter",
   "files": [
     "tests/engine_comparison/*.py",
     "tests/test_engine_comparison.py",
-    "tests/data/engine-differences.json"
+    "tests/data/engine-differences.json",
+    "tests/test_repaired_rule_files.py"
   ],
   "sources": [
     {
@@ -28,13 +29,20 @@
       "type": "requirement",
       "reference": ".scratch/pci-01r/issues/95-compare-both-engines.md, docs/pci/RULE-FORMAT.md",
       "used_for": "What is compared, and which engine follows the meaning of rule files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/network-policy-v1/ and https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html. Cited from earlier knowledge; not opened in this session",
+      "used_for": "When a network policy limits nothing, and the password state of the root user"
     }
   ],
   "decisions": [
     "The list says what differs and never which outcome is right; that is in docs/pci/PCI-04/ENGINE-DIFFERENCES.md, with the decision of the owner",
     "A rule counts as compared only if both engines called the same item secure, and the same item insecure",
     "The data is made from the conditions, so forms that only a collector writes are added by hand",
-    "It is outside of tests/contract/, because it describes the inherited engine too, and it goes with that engine"
+    "It is outside of tests/contract/, because it describes the inherited engine too, and it goes with that engine",
+    "Repaired rule files are judged by both engines, with items as in the report, because exceptions name them",
+    "The two rule files for open SSH have their own texts. Their conditions mean the same as in the inherited file ec2-security-group-opens-known-port-to-all.json and come from it, although the count of inherited lines does not see that"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -46,5 +54,5 @@
     "detail": "Needed: the tool runs today's engine. The session wrote no rule and no part of the new engine except the repair named in pci04-operators.json"
   },
   "reviewer": "pending",
-  "limits": "Synthetic data. Google Cloud ran with stand-ins for parts of its libraries on the computer of the developer; the CI runs it with the real ones"
+  "limits": "Synthetic data. On the computer of the developer Google Cloud ran with stand-ins for parts of its libraries; the CI runs it with the real ones"
 }

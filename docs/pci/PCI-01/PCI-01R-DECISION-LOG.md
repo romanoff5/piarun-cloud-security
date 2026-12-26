@@ -72,6 +72,8 @@ Further instructions of the same day:
 | E-41 | Owner, 2026-12-26: the inherited engine is deleted only after the owner has used the new one and confirms | [Ticket 100](../../../.scratch/pci-01r/issues/100-remove-the-old-evaluation.md) |
 | E-42 | Owner, 2026-12-26: X-31 and X-32 are repaired in the inherited engine now, not only in the new one | [Ticket 102](../../../.scratch/pci-01r/issues/102-d26-other-forms-of-a-policy.md) |
 | E-43 | Owner, 2026-12-26: X-34 is repaired in the frozen provider Google Cloud, and nothing else there | [Ticket 103](../../../.scratch/pci-01r/issues/103-d27-no-projects-is-a-gap.md) |
+| E-44 | Owner, 2026-12-26: eleven reasons why the new engine differs are approved: DIFF-03 to DIFF-07, DIFF-09, DIFF-10, DIFF-14 to DIFF-17 | [Differences](../PCI-04/ENGINE-DIFFERENCES.md) |
+| E-45 | Owner, 2026-12-26: the rule files and rulesets of DIFF-01, 02, 08, 11 and 13 are repaired for both engines. This allows changes to five firewall rules of Google Cloud and to the ruleset `cis-1.2.0` of Azure, and nothing else in these frozen providers. DIFF-12 was approved on a wrong description and waits | [Ticket 95](../../../.scratch/pci-01r/issues/95-compare-both-engines.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

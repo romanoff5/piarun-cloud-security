@@ -16,10 +16,11 @@ Older documents may still name the former repository, its branch `master`, or co
 ## PCI-04: both engines are compared (2026-12-26)
 
 - [Ticket 95](.scratch/pci-01r/issues/95-compare-both-engines.md). **Before:** 158 rule cases and 19 scans compared the engines. **After:** a gate compares all 769 rule files of the seven providers, with data for both answers of nearly every condition.
-  795 of 838 rules with their arguments are decided alike in both directions.
-- [17 reasons for differences](docs/pci/PCI-04/ENGINE-DIFFERENCES.md) wait for the owner, so the ticket is not done. Only one loses real findings: five firewall rules of Google Cloud, which become incomplete.
-- Repaired in the new engine and the bridge: a principal of a wrong type looked secure, and a strange name of a Region ended the scan. Without `--engine piarun` nothing changes. No provider needs more permissions.
-- Checks: targeted tests, ratchet, boundaries, ledger, inherited lines (57,751), flake8. **Not run:** Offline CI, and Google Cloud with its real libraries. Rollback: revert the commits.
+  802 of 840 rules with their arguments are decided alike in both directions.
+- Of [17 reasons for differences](docs/pci/PCI-04/ENGINE-DIFFERENCES.md) the owner approved 11, and 5 are repaired in rule files (E-44, E-45). One waits for the owner (DIFF-12: two misspelt names in the Google Cloud ruleset `cis-1.1.0`), so the ticket is not done.
+- **The repairs also change scans without the option:** Kubernetes network policies that limit ports or pods are no longer reported as unrestricted, and the optional Azure ruleset `cis-1.2.0` evaluates eight more entries. The IDs, items and exceptions of the other repaired rules are the same.
+- Repaired in the new engine and the bridge: a principal of a wrong type looked secure, and a strange name of a Region ended the scan. No provider needs more permissions.
+- Checks: targeted tests, ratchet, boundaries, ledger, inherited lines (57,710), flake8; 600 repeated scans on GitHub. The Offline CI for `bf0991005` passed on Windows and failed on Linux, in this gate only, because the generated data depended on the order of file names; repaired. **Not run:** Offline CI for the repair. Rollback: revert the commits.
 
 ## PCI-04: the new engine can be selected (2026-12-26)
 

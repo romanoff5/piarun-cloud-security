@@ -52,7 +52,23 @@ PCI02A_BLOBS = {
         'resources/functions/utils.py': 'd30dd4a936edc792b9cb824ef50ff2a9926358d1',
     },
 }
-REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider]} for provider in PY314_COMPAT_BLOBS}
+# PCI-04 (approved by the owner on 2026-12-26, ticket 95): five rules name each port and not the list of ports, and a ruleset
+# has all its entries under "rules". Exactly these files, exactly this content.
+PCI04_BLOBS = {
+    'azure': {
+        'rules/rulesets/cis-1.2.0.json': '43e646281ff41cf4b59701b118105e07412c463b',
+    },
+    'gcp': {
+        'rules/findings/computeengine-firewall-rule-allows-all-ports.json': '7d1f25c8e0ee2cf86d33f9520f408f1378ae993a',
+        'rules/findings/computeengine-firewall-rule-allows-internal-traffic.json': '489f7548eb4d2ed673c0b0d229cf32ff9e0c122f',
+        'rules/findings/computeengine-firewall-rule-allows-port-range.json': 'ac49c06751a561c027bafefdfbbe40ce87b92db1',
+        'rules/findings/computeengine-firewall-rule-opens-all-ports-to-all.json': 'ff956ddc8a9093c757ae04786e97bad3b2106e65',
+        'rules/findings/computeengine-firewall-rule-opens-sensitive-port-to-all.json':
+            '5dce06f35d4906c2af8adadca377c7454fadc953',
+    },
+}
+REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider], **PCI04_BLOBS[provider]}
+                  for provider in PY314_COMPAT_BLOBS}
 
 M11_DEPENDENCIES = {
     'google-cloud-kms==1.3.0': 'google-cloud-kms==3.17.0',

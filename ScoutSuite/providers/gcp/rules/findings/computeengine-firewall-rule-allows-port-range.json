@@ -3,7 +3,7 @@
     "rationale": "It was found that the firewall rule was using port ranges. Sometimes, ranges could include unintended ports that should not be exposed. As a result, when possible, explicit port lists should be used instead.",
     "dashboard_name": "Firewall Rule Elements",
     "display_path": "computeengine.projects.id.firewalls.id",
-    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.ports.id",
+    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.id",
     "conditions": [
         "and",
         [
@@ -22,17 +22,17 @@
             "INGRESS"
         ],
         [
-            "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+            "this",
             "match",
             "[0-9]+-[0-9]+"
         ],
         [
-            "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+            "this",
             "notEqual",
             "0-65535"
         ],
         [
-            "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+            "this",
             "notEqual",
             "1-65535"
         ]

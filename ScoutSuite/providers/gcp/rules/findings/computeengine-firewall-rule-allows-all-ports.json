@@ -3,7 +3,7 @@
     "rationale": "The firewall rule allows access to all ports. This widens the attack surface of the infrastructure and makes it easier for an attacker to reach potentially sensitive services over the network.",
     "dashboard_name": "Firewall Rule Elements",
     "display_path": "computeengine.projects.id.firewalls.id",
-    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.ports.id",
+    "path": "computeengine.projects.id.firewalls.id.allowed_traffic.id.id",
     "conditions": [
         "and",
         [
@@ -23,12 +23,12 @@
         ],
         ["or",
             [
-                "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+                "this",
                 "equal",
                 "0-65535"
             ],
             [
-                "computeengine.projects.id.firewalls.id.allowed_traffic.id.",
+                "this",
                 "equal",
                 "1-65535"
             ]

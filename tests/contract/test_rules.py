@@ -16,10 +16,6 @@ GROUPS = {name: importlib.import_module('tests.contract.cases.' + name)
           for name in ('iam', 'network', 'edge', 's3', 'databases', 'trails', 'messaging')}
 ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
 
-# AWS writes "not_supported" as password_enabled of the root user. For docs/pci/RULE-FORMAT.md this is neither true nor false.
-# The rule has to say what it means for the root user. Ticket 95 decides this before the scanner uses the new engine.
-UNKNOWN_FOR_NEW = {'iam-unused-credentials-not-disabled': ['1 items unknown', 'evidence is incomplete']}
-
 
 @pytest.fixture(scope='module')
 def inherited_report(tmp_path_factory):
@@ -58,9 +54,8 @@ def test_bad_account(report, group, case):
 
 
 @pytest.mark.parametrize('group, case', ALL)
-def test_careful_account(request, report, group, case):
-    expected = UNKNOWN_FOR_NEW.get(case.rule, []) if NEW in request.node.callspec.id else []
-    assert problems_in_good_account(report(group, 'good'), case) == expected
+def test_careful_account(report, group, case):
+    assert problems_in_good_account(report(group, 'good'), case) == []
 
 
 @pytest.mark.parametrize('group, case', ALL)

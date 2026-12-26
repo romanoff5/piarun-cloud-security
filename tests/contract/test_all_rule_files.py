@@ -12,16 +12,14 @@ from tests.contract.rule_suite import RuleCase, decisions, outcome_of, rule_prob
 
 
 PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
-# X-25, Azure: nine unknown fields, eight entries in them that are switched on, and one ID that two rules have. Google Cloud:
-# two files that do not exist.
-KNOWN_PROBLEMS = {('azure', 'cis-1.2.0'): 18, ('gcp', 'cis-1.1.0'): 2, ('aws', 'detailed'): 1}
-FIREWALL = 'computeengine-firewall-rule-'
+# X-25: two names without ".json", so there is no such file. The owner decides (DIFF-12).
+KNOWN_PROBLEMS = {('gcp', 'cis-1.1.0'): 2}
 # Rules for which the generator finds no data. "id" below the item can mean several objects, which nobody can decide.
 SEVERAL = {'ram-user-unused-api-key', 'ram-user-unused-console-password', 'ram-user-with-old-api-key'}
-# The condition compares the list of ports, and not a port, with a text. So as the document says, they never flag anything.
-NEVER = {FIREWALL + name for name in ('allows-all-ports', 'allows-internal-traffic', 'allows-port-range',
-                                      'opens-all-ports-to-all',
-                                      'opens-sensitive-port-to-all')}
+# The item is a port, a text in a list, and the generator makes objects. tests/test_repaired_rule_files.py has both answers.
+TEXTS = {'computeengine-firewall-rule-' + name for name in (
+    'allows-all-ports', 'allows-internal-traffic', 'allows-port-range', 'opens-all-ports-to-all',
+    'opens-sensitive-port-to-all')}
 # The condition names "daemonset" and the rule "daemon_set", so the value is always absent, and absence is flagged.
 ALWAYS = {'daemonset-container-allowing-privilege-escalation'}
 # They ask for a value at another object, for address ranges of the user, or for an argument that no ruleset gives.
@@ -52,7 +50,7 @@ def rules(request):
 
 def test_every_rule_file_can_be_read():
     read = {provider: rules_of(provider) for provider in PROVIDERS}
-    assert sum(len(ruleset.rules) for ruleset in read.values()) == 769
+    assert sum(len(ruleset.rules) for ruleset in read.values()) == 771
     assert [problem for ruleset in read.values() for problem in ruleset.problems if 'known level' not in problem.message] == []
     assert all(isinstance(rule, DeclaredRule) for ruleset in read.values() for rule in ruleset.rules)
 
@@ -103,7 +101,7 @@ def test_every_rule_keeps_the_contract(rules):
         for outcome in {Outcome.UNKNOWN, Outcome.INSECURE, Outcome.SECURE} - set(found):
             without.setdefault(outcome, set()).add(rule.id)
     assert without.get(Outcome.UNKNOWN, set()) == set()
-    assert without.get(Outcome.INSECURE, set()) <= SEVERAL | NEVER | ELSEWHERE
+    assert without.get(Outcome.INSECURE, set()) <= SEVERAL | TEXTS | ELSEWHERE
     assert without.get(Outcome.SECURE, set()) <= SEVERAL | ALWAYS | ELSEWHERE
 
 

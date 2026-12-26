@@ -16,7 +16,7 @@ PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir
 DOCUMENT = (ROOT / 'docs/pci/RULE-FORMAT.md').read_text(encoding='utf-8')
 WORDS = {True: MET, False: NOT_MET, None: UNKNOWN}
 # X-25: rulesets whose entries are never evaluated. Number of messages.
-KNOWN_RULESET_PROBLEMS = {('azure', 'cis-1.2.0.json'): 9, ('gcp', 'cis-1.1.0.json'): 2}
+KNOWN_RULESET_PROBLEMS = {('gcp', 'cis-1.1.0.json'): 2}
 
 
 def files(provider, folder):
@@ -25,7 +25,8 @@ def files(provider, folder):
 
 
 def test_there_are_as_many_rule_files_as_the_plan_says():
-    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769
+    """The plan names 769. Ticket 95 added two for open SSH, in use and not used."""
+    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769 + 2
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)

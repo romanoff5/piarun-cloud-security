@@ -1,0 +1,28 @@
+{
+    "description": "_ARG_0_ Is Open to Everyone in an Unused Security Group",
+    "rationale": "Nothing uses this security group now, so the _ARG_0_ port is not exposed. It will be as soon as somebody attaches the group to a resource.",
+    "remediation": "Delete the security group, or remove the rule that opens the port.",
+    "compliance": [
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.0.0", "reference": "4.1"},
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.0.0", "reference": "4.2"},
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.1.0", "reference": "4.1"},
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.1.0", "reference": "4.2"},
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.2.0", "reference": "4.1"},
+        {"name": "CIS Amazon Web Services Foundations", "version": "1.2.0", "reference": "4.2"}
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
+    "conditions": [
+        "and",
+        ["_INCLUDE_(conditions/cidr-is-all.json)", "", ""],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id", "equal", "ingress"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "equal", "_ARG_1_"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "equal", "_ARG_2_"],
+        ["_INCLUDE_(conditions/ec2-security-group-not-used.json)", "", ""]
+    ],
+    "key": "ec2-security-group-opens-_ARG_0_-port-to-all-not_used",
+    "arg_names": ["Network protocol name", "Transport protocol name", "Port number"],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {"resource": "ec2.regions.id.vpcs.id.security_groups.id", "fields": {"rules.ingress.protocols": "object", "rules.egress.protocols": "object"}}
+}

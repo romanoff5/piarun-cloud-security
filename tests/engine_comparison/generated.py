@@ -136,7 +136,7 @@ def _in_a_list(rule, tree):
     if last != 'id' or way.count('id') == 0:
         return None
     parent = _parent(tree, tuple(way))
-    if parent is None or not isinstance(parent[way[-1]], dict):
+    if parent is None or not isinstance(parent[_name_in(parent, way[-1])], dict):
         return None
     return _changed(tree, tuple(way), lambda holder, name: holder.update({name: list(holder[name].values())}))
 

@@ -275,36 +275,6 @@
             },
             {
                 "args": [
-                    "SSH",
-                    "TCP",
-                    "22"
-                ],
-                "enabled": true,
-                "versions": {
-                    "in_use": {
-                        "conditions": [
-                            [
-                                "_INCLUDE_(conditions/ec2-security-group-in-use.json)",
-                                "",
-                                ""
-                            ]
-                        ],
-                        "level": "danger"
-                    },
-                    "not_used": {
-                        "conditions": [
-                            [
-                                "_INCLUDE_(conditions/ec2-security-group-not-used.json)",
-                                "",
-                                ""
-                            ]
-                        ],
-                        "level": "warning"
-                    }
-                }
-            },
-            {
-                "args": [
                     "NFS",
                     "TCP",
                     "2049"
@@ -320,6 +290,28 @@
                 ],
                 "enabled": true,
                 "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-known-port-to-all-in-use.json": [
+            {
+                "args": [
+                    "SSH",
+                    "TCP",
+                    "22"
+                ],
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
+        "ec2-security-group-opens-known-port-to-all-not-used.json": [
+            {
+                "args": [
+                    "SSH",
+                    "TCP",
+                    "22"
+                ],
+                "enabled": true,
+                "level": "warning"
             }
         ],
         "ec2-security-group-opens-plaintext-port.json": [

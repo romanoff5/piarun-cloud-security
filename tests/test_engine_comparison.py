@@ -25,8 +25,8 @@ from tests.fixtures import ROOT
 
 # provider: (rule files, with each set of arguments, decided alike as secure and as insecure, conditions, those of them that
 # were not both met and not met). A smaller number means that the comparison looks at less than before.
-NUMBERS = {'aliyun': (18, 18, 15, 14, 1), 'aws': (338, 390, 389, 618, 8), 'azure': (81, 87, 87, 114, 0),
-           'do': (29, 29, 29, 31, 0), 'gcp': (119, 125, 119, 163, 6), 'kubernetes': (174, 179, 146, 382, 5),
+NUMBERS = {'aliyun': (18, 18, 15, 14, 1), 'aws': (340, 392, 391, 620, 8), 'azure': (81, 87, 87, 114, 0),
+           'do': (29, 29, 29, 31, 0), 'gcp': (119, 125, 124, 163, 0), 'kubernetes': (174, 179, 146, 381, 3),
            'oci': (10, 10, 10, 8, 0)}
 # Rules that no data brings to both outcomes in both engines, and that no listed difference explains.
 UNDECIDED = {
@@ -55,7 +55,7 @@ def test_rules_were_really_decided(provider):
 
 
 def test_every_rule_file_of_every_provider_is_compared():
-    assert set(NUMBERS) == set(PROVIDERS) and sum(numbers[0] for numbers in NUMBERS.values()) == 769
+    assert set(NUMBERS) == set(PROVIDERS) and sum(numbers[0] for numbers in NUMBERS.values()) == 771
 
 
 def test_the_order_of_the_files_is_the_same_on_every_system():

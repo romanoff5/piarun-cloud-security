@@ -1,86 +1,6 @@
 {
- "about": "Differences between both engines, read by tests/engine_comparison. Explained in docs/pci/PCI-04/ENGINE-DIFFERENCES.md",
+ "about": "Differences between both engines (tests/engine_comparison). Explained in docs/pci/PCI-04/ENGINE-DIFFERENCES.md",
  "differences": {
-  "DIFF-01": {
-   "gcp": {
-    "computeengine-firewall-rule-allows-all-ports": {
-     "nothing > unknown": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp",
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp"
-     ],
-     "insecure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp.0"
-     ],
-     "secure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0"
-     ]
-    },
-    "computeengine-firewall-rule-allows-internal-traffic": {
-     "nothing > unknown": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp",
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp"
-     ],
-     "insecure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp.0"
-     ],
-     "secure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0"
-     ]
-    },
-    "computeengine-firewall-rule-allows-port-range": {
-     "nothing > unknown": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp",
-      "together | computeengine.projects.ports-range.firewalls.one.allowed_traffic.tcp"
-     ],
-     "secure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0"
-     ],
-     "insecure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-range.firewalls.one.allowed_traffic.tcp.0"
-     ]
-    },
-    "computeengine-firewall-rule-opens-all-ports-to-all": {
-     "nothing > unknown": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp",
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp"
-     ],
-     "insecure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-all.firewalls.one.allowed_traffic.tcp.0"
-     ],
-     "secure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0"
-     ]
-    },
-    "computeengine-firewall-rule-opens-sensitive-port-to-all": {
-     "nothing > unknown": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp",
-      "together | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp",
-      "together-in-turned-order | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp",
-      "together-in-turned-order | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp"
-     ],
-     "secure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0",
-      "together | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp.0",
-      "together-in-turned-order | computeengine.projects.ports-one.firewalls.one.allowed_traffic.tcp.0",
-      "together-in-turned-order | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp.1"
-     ],
-     "insecure > not named, and the finding is incomplete": [
-      "together | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp.1",
-      "together-in-turned-order | computeengine.projects.ports-ssh.firewalls.one.allowed_traffic.tcp.0"
-     ]
-    }
-   }
-  },
-  "DIFF-02": {
-   "kubernetes": {
-    "networkpolicy-unrestricted-cluster-network-ingress": {
-     "insecure > unknown": [
-      "together | network_policy.v1-networking-k8s-io.resources.a-rule-for-everything.data.spec",
-      "together | network_policy.v1-networking-k8s-io.resources.a-rule-with-ports.data.spec"
-     ]
-    }
-   }
-  },
   "DIFF-03": {
    "aws": {
     "iam-ec2-role-without-instances": {
@@ -529,25 +449,6 @@
     }
    }
   },
-  "DIFF-08": {
-   "aws": {
-    "ec2-security-group-opens-SSH-port-to-all": {
-     "nothing > danger": [
-      "ruleset-detailed | "
-     ]
-    },
-    "ec2-security-group-opens-SSH-port-to-all-in_use": {
-     "danger > nothing": [
-      "ruleset-detailed | "
-     ]
-    },
-    "ec2-security-group-opens-SSH-port-to-all-not_used": {
-     "warning > nothing": [
-      "ruleset-detailed | "
-     ]
-    }
-   }
-  },
   "DIFF-09": {
    "gcp": {
     "cloudsql-instance-with-no-backups": {
@@ -632,16 +533,6 @@
     }
    }
   },
-  "DIFF-11": {
-   "aws": {
-    "iam-unused-credentials-not-disabled": {
-     "passed > incomplete": [
-      "iam-good, as collected | ",
-      "iam-good, turned order | "
-     ]
-    }
-   }
-  },
   "DIFF-12": {
    "gcp": {
     "dns-zones-key-signing-key-using-rsasha1": {
@@ -652,50 +543,6 @@
     "dns-zones-zone-signing-key-using-rsasha1": {
      "nothing > every finding is incomplete": [
       "ruleset-cis-1.1.0 | "
-     ]
-    }
-   }
-  },
-  "DIFF-13": {
-   "azure": {
-    "appservice-ftp-deployment-enabled": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "appservice-outdated-version-java": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "appservice-outdated-version-php": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "appservice-outdated-version-python": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "appservice-tls-v1-supported": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "logging-monitoring-log-alert-not-exist-security-solution": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "logging-monitoring-log-alert-not-exist-security-solution-2": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
-     ]
-    },
-    "logging-monitoring-profile-does-not-capture-all-activities": {
-     "nothing > warning": [
-      "ruleset-cis-1.2.0 | "
      ]
     }
    }
@@ -1245,6 +1092,16 @@
      ]
     },
     "ec2-security-group-opens-SSH-port-to-all": {
+     "not_applicable, no items > incomplete, no items": [
+      "nothing-collected | "
+     ]
+    },
+    "ec2-security-group-opens-SSH-port-to-all-in_use": {
+     "not_applicable, no items > incomplete, no items": [
+      "nothing-collected | "
+     ]
+    },
+    "ec2-security-group-opens-SSH-port-to-all-not_used": {
      "not_applicable, no items > incomplete, no items": [
       "nothing-collected | "
      ]

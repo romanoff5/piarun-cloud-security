@@ -36,14 +36,9 @@
                 ""
             ],
             [
-                "network_policy.v1-networking-k8s-io.resources.id.data.spec.ingress.id.ports",
-                "null",
-                ""
-            ],
-            [
-                "network_policy.v1-networking-k8s-io.resources.id.data.spec.ingress.id.from",
-                "null",
-                ""
+                "network_policy.v1-networking-k8s-io.resources.id.data.spec.ingress",
+                "match",
+                "\\[(.*, )?\\{('(ports|from)': (None|\\[\\])(, )?)*\\}(, |\\]$)"
             ]
         ]
     ]

@@ -1,73 +1,5 @@
 {
     "about": "This ruleset covers most of the recommendations from the CIS Microsoft Azure Foundation v1.2.0.",
-    "appservice-ftp-deployment-enabled.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "appservice-outdated-version-java.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "appservice-outdated-version-php.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "appservice-outdated-version-python.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "appservice-tls-v1-supported.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "logging-monitoring-diagnostic-setting-does-not-exist.json": [
-        {
-            "enabled": false,
-            "level": "warning"
-        }
-    ],
-    "logging-monitoring-log-alert-not-exist-security-solution.json": [
-        {
-            "args": [
-                "Create/Update Security Solution",
-                "5.2.6",
-                "create_update_security_solution_exist"
-            ],
-            "enabled": true,
-            "level": "warning"
-        },
-        {
-            "args": [
-                "Delete Security Solution",
-                "5.2.7",
-                "delete_security_solution_exist"
-            ],
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
-    "logging-monitoring-logging-key-vault-disabled.json": [
-        {
-            "enabled": false,
-            "level": "warning"
-        }
-    ],
-    "logging-monitoring-profile-does-not-capture-all-activities.json": [
-        {
-            "enabled": true,
-            "level": "warning"
-        }
-    ],
     "rules": {
         "aad-users-create-security-groups-disabled.json": [
             {
@@ -82,6 +14,12 @@
             }
         ],
         "appservice-client-certificates-disabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "appservice-ftp-deployment-enabled.json": [
             {
                 "enabled": true,
                 "level": "warning"
@@ -111,9 +49,39 @@
                 "level": "warning"
             }
         ],
+        "appservice-outdated-version-java.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "appservice-outdated-version-php.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "appservice-outdated-version-python.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "appservice-tls-v1-supported.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
         "keyvault-not-recoverable.json": [
             {
                 "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "logging-monitoring-diagnostic-setting-does-not-exist.json": [
+            {
+                "enabled": false,
                 "level": "warning"
             }
         ],
@@ -166,6 +134,38 @@
                     "5.2.8",
                     "create_delete_firewall_rule_exist"
                 ],
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "logging-monitoring-log-alert-not-exist-security-solution.json": [
+            {
+                "args": [
+                    "Create/Update Security Solution",
+                    "5.2.6",
+                    "create_update_security_solution_exist"
+                ],
+                "enabled": true,
+                "level": "warning"
+            },
+            {
+                "args": [
+                    "Delete Security Solution",
+                    "5.2.7",
+                    "delete_security_solution_exist"
+                ],
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "logging-monitoring-logging-key-vault-disabled.json": [
+            {
+                "enabled": false,
+                "level": "warning"
+            }
+        ],
+        "logging-monitoring-profile-does-not-capture-all-activities.json": [
+            {
                 "enabled": true,
                 "level": "warning"
             }

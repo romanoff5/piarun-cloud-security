@@ -47,3 +47,13 @@ Built and tested. **Not done:** 17 reasons for differences wait for a decision o
 - Not explained: the Google Cloud scan that once stopped without a visible error. About 300 repetitions ended normally, with stand-ins for parts of the Google libraries. `tests/engine_comparison/repeated_scans.py` repeats it on GitHub with the real ones; it has not run.
 - Checks on Windows with Python 3.14: the gate for all providers (Google Cloud with stand-ins), tests of bridge gaps, public statements, ledger and boundaries; ratchet, boundaries, ledger, inherited lines (57,751), flake8.
   One test of the bridge (G-25) cannot run on this computer, because `pkg_resources` is missing. **Offline CI has not run**; nothing is pushed.
+
+## Decisions and repairs (2026-12-26)
+
+The owner decided about all 17 reasons (E-44, E-45). The numbers above are those before the repairs; the [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md) have the new ones: 771 rule files, 802 of 840 decided alike in both directions, 1,743 differences.
+
+- Approved: 11 reasons. Repaired: DIFF-01, 02, 08, 11, 13, with tests for both engines first (`tests/test_repaired_rule_files.py`).
+- For scans without the option: DIFF-02 reports fewer network policies (false alarms), DIFF-13 adds eight entries to an optional Azure ruleset. Rule IDs, items and exceptions of the others are the same.
+- **Not done:** DIFF-12. This ticket called two rule files of Google Cloud missing. They exist, and only their names in the ruleset are wrong. The owner approved to take the names out, which would drop two real checks, so the question goes back.
+- The gate failed on Linux in the [first full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915343142) for `bf0991005`: Windows and Linux sort the names of files differently, and the generated data depended on it. Repaired in the tool; the product was not affected.
+- 600 repeated scans with the new engine [passed on GitHub](https://github.com/romanoff5/piarun-cloud-security/actions/runs/51915424873). The scan that once stopped is still not explained.

@@ -4,10 +4,10 @@
 FIREWALL = 'computeengine-firewall-rule-'
 
 
-def _firewall(*ports):
+def firewall(*ports, **changes):
     """As ScoutSuite/providers/gcp/resources/gce/firewalls.py writes a rule: allowed traffic has a list of ports."""
     rule = {'action': 'allowed', 'disabled': False, 'direction': 'INGRESS', 'source_ranges': ['0.0.0.0/0', '10.128.0.0/9'],
-            'allowed_traffic': {'tcp': list(ports)}, 'name': 'one'}
+            'allowed_traffic': {'tcp': list(ports)}, 'name': 'one', **changes}
     return {'computeengine': {'projects': {'one': {'firewalls': {'one': rule}, 'name': 'one'}}}}
 
 
@@ -16,9 +16,9 @@ def _users(*keys):
     return {'ram': {'users': {'one': {'name': 'one', 'api_keys': {key: {'id': key, 'status': 'Active'} for key in keys}}}}}
 
 
-def _network_policy(*rules):
-    """Rules for incoming traffic are a list, and what a rule leaves out is null."""
-    spec = {'policy_types': ['Ingress'], 'ingress': list(rules)}
+def network_policy(rules):
+    """As the interface of Kubernetes answers: a list of rules for incoming traffic. What a rule does not limit is absent."""
+    spec = {'policyTypes': ['Ingress'], 'podSelector': {}, 'ingress': rules}
     return {'network_policy': {'v1-networking-k8s-io': {'resources': {'one': {'name': 'one', 'data': {'spec': spec}}}}}}
 
 
@@ -34,17 +34,17 @@ def _group_that_lets_in(group):
         'one': {'id': 'one', 'name': 'one', 'rules': rules}}}}}}}}
 
 
-ALL_PORTS = {'ports-all': _firewall('0-65535'), 'ports-one': _firewall('443')}
+ALL_PORTS = {'ports-all': firewall('0-65535'), 'ports-one': firewall('443')}
 KEYS = {'two-keys': _users('k-1', 'k-2'), 'one-key': _users('k-1'), 'no-key': _users()}
 CASES = {
     'gcp': {
         **{FIREWALL + name: ALL_PORTS for name in ('allows-all-ports', 'allows-internal-traffic', 'opens-all-ports-to-all')},
-        FIREWALL + 'allows-port-range': {'ports-range': _firewall('8000-9000'), 'ports-one': _firewall('443')},
-        FIREWALL + 'opens-sensitive-port-to-all': {'ports-ssh': _firewall('443', '22'), 'ports-one': _firewall('443')}},
+        FIREWALL + 'allows-port-range': {'ports-range': firewall('8000-9000'), 'ports-one': firewall('443')},
+        FIREWALL + 'opens-sensitive-port-to-all': {'ports-ssh': firewall('443', '22'), 'ports-one': firewall('443')}},
     'aliyun': {f'ram-user-{name}': KEYS for name in ('unused-api-key', 'unused-console-password', 'with-old-api-key')},
     'kubernetes': {'networkpolicy-unrestricted-cluster-network-ingress': {
-        'a-rule-for-everything': _network_policy({'ports': None, 'from': None}),
-        'a-rule-with-ports': _network_policy({'ports': [{'port': 443}], 'from': None}), 'no-rule': _network_policy()}},
+        'a-rule-for-everything': network_policy([{}]), 'no-rule': network_policy([]),
+        'a-rule-with-ports': network_policy([{'ports': [{'port': 443}]}])}},
     'aws': {'ec2-instance-in-security-group': {
         'group-is-named': _instance('_LIST_BannedSecurityGroup'), 'group-is-not-named': _instance('web')},
         'ec2-security-group-opens-all-ports-to-self': {
