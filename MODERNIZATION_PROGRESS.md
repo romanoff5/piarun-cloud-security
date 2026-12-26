@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The CI runs the tests in four processes (2026-12-26)
+
+- **Before:** one pytest process used one of four processors; a full run took 10.7 minutes. **After:** four processes, and the longest gates start first. No test, gate or guard was removed, and there is no new dependency.
+  The gate proves that every collected test ran exactly once ([how](tests/README.md)). All providers are affected alike; no permissions change.
+- Repaired in the gate of ticket 95: it failed on Linux, because rule files with capital letters in their names have another order there. The list of differences is unchanged.
+- The time budgets of the reports share the runner with the tests. They held with a margin of at least three times.
+- Rollback: revert the commits. Without `--shard`, pytest runs as before.
+
 ## PCI-04: both engines are compared (2026-12-26)
 
 - [Ticket 95](.scratch/pci-01r/issues/95-compare-both-engines.md). **Before:** 158 rule cases and 19 scans compared the engines. **After:** a gate compares all 769 rule files of the seven providers, with data for both answers of nearly every condition.

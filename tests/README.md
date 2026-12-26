@@ -30,6 +30,12 @@ For repeated WSL sessions, put the private environment on a persistent Linux fil
 
 For historical reproduction, the resolved package versions are recorded in [M01_ENVIRONMENTS.json](../docs/modernization/evidence/M01_ENVIRONMENTS.json). Convert the chosen platform's `requirements` list into a constraints file, then add `-c <constraints-file>` to the setup install command. Use constraints, rather than installing every recorded package: the Windows environment also contains the `uv` setup helper. These are evidence snapshots, not a release lockfile or security recommendation. For fully disconnected setup, acquire wheels/build inputs separately and use `--no-index --find-links <wheelhouse>` during installation. No dependency download belongs inside a test.
 
+## Several processes
+
+The CI runs the suite in four pytest processes (`tools/ci_shards.py`). Each collects every test and runs its part, for example `--shard=2/4`. The gate fails if the parts together are not
+exactly the collected tests, if a selected test left no result, or if one process fails. A test file stays in one process, so tests of a file can share fixtures; tests must not depend on other
+files. `SECONDS` in that module balances the processes. A new file needs no entry; add one if the log lists it as slow. Without `--shard`, pytest runs everything in one process as before.
+
 ## Manifest, coverage and lint
 
 Add `--offline-manifest-report=<absolute-output-path.json>` to emit fixture validity and actual verification results. The parent directory must exist. The report includes each declared case's `valid/missing/invalid` fixture status, `verified/failed/not_run` execution status, warning counts by module, and explicit untested rule keys. A focused test selection correctly leaves unrelated cases `not_run`.

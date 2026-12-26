@@ -14,20 +14,25 @@ import xml.etree.ElementTree as ET
 SHARDS = 4  # The hosted runners have four processors.
 # Files whose tests are divided one by one.
 DIVISIBLE = ('tests/contract/test_failures.py',)
-# Measured seconds. They only balance the processes: a wrong or missing number costs time and never a test.
+# Seconds on Windows with four processes; the log of each run shows new ones. They only balance the processes: a wrong or missing number costs time and never a test.
 SECONDS = {
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[iam]': 36,
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[s3]': 26,
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[messaging]': 19,
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[network]': 13,
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[edge]': 8,
-    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[databases]': 7,
-    'tests/test_engine_comparison.py': 60,
-    'tests/test_engine_option.py': 30,
-    'tests/contract/test_mapping_accounts.py': 25,
-    'tests/contract/test_rules.py': 25,
-    'tests/test_bridge_gaps.py': 20,
-    'tests/contract/test_budgets.py': 13,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[iam]': 62,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[s3]': 55,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[messaging]': 32,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[network]': 22,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[edge]': 14,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[databases]': 12,
+    'tests/contract/test_failures.py::test_each_refused_operation_leaves_a_gap[trails]': 7,
+    'tests/test_engine_comparison.py': 67,
+    'tests/test_engine_option.py': 51,
+    'tests/test_bridge_gaps.py': 37,
+    'tests/contract/test_rules.py': 36,
+    'tests/contract/test_mapping_accounts.py': 31,
+    'tests/contract/test_budgets.py': 18,
+    'tests/test_collection_gaps_arrive.py': 18,
+    'tests/test_default_output.py': 16,
+    'tests/contract/test_all_rule_files.py': 8,
+    'tests/test_aws_preflight.py': 7,
 }
 
 
