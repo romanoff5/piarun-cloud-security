@@ -230,7 +230,7 @@ def test_root_hardware_mfa_needs_the_whole_virtual_device_inventory(tmp_path):
 
 
 def failing_client(*methods):
-    client = Mock()
+    client = Mock(**{'get_paginator.side_effect': lambda operation: Mock(paginate=getattr(client, operation))})
     for method in methods:
         getattr(client, method).side_effect = denied(method)
     return client

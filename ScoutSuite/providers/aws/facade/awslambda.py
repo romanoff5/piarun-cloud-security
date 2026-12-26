@@ -2,6 +2,7 @@ import json
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.providers.aws.facade.listings import read_pages
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 
 
@@ -30,7 +31,7 @@ class LambdaFacade(AWSBaseFacade):
         client = AWSFacadeUtils.get_client('iam', self.session)
         try:
             role = client.get_role(RoleName=role_name)['Role']
-            managed_policies = client.list_attached_role_policies(RoleName=role_name)['AttachedPolicies']
+            managed_policies = read_pages(client, 'list_attached_role_policies', 'AttachedPolicies', RoleName=role_name)
             for policy in managed_policies:
                 policy_version = client.get_policy(PolicyArn=policy['PolicyArn'])
                 if 'Policy' in policy_version and 'DefaultVersionId' in policy_version['Policy']:

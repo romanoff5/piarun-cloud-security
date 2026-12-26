@@ -85,7 +85,7 @@
      null
     ]
    ],
-   "resources": "67a40aa194587ceb"
+   "resources": "a2aec98255fc3353"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -115,7 +115,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "706aa379c070107c"
+   "resources": "ef223f5167f6a3c4"
   },
   "elasticache:DescribeCacheParameterGroups": {
    "exit_code": 200,
@@ -127,7 +127,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "bc8cbea569290794"
+   "resources": "32183409a100ba31"
   },
   "elasticache:DescribeCacheSecurityGroups": {
    "exit_code": 200,
@@ -139,7 +139,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "3bde4874d71d3d09"
+   "resources": "fcce2541fcafd415"
   },
   "elasticache:DescribeCacheSubnetGroups": {
    "exit_code": 200,
@@ -163,12 +163,12 @@
      "eu-west-1"
     ]
    ],
-   "resources": "a0a3fdaabbf3eb70"
+   "resources": "8df135df7a474f8d"
   }
  },
  "requests": {
   "ec2:DescribeRegions": 1,
-  "ec2:DescribeVpcs": 1,
+  "ec2:DescribeVpcs": 2,
   "elasticache:DescribeCacheClusters": 2,
   "elasticache:DescribeCacheParameterGroups": 2,
   "elasticache:DescribeCacheSecurityGroups": 2,
@@ -287,7 +287,7 @@
      }
     },
     "security_groups_count": 4,
-    "subnet_groups_count": 2,
+    "subnet_groups_count": 4,
     "vpcs": {
      "vpc-00000011": {
       "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
@@ -831,20 +831,98 @@
        }
       },
       "subnet_groups_count": 1
+     },
+     "vpc-00000021": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:virtual-private-cloud/vpc-00000021",
+      "cidr_block": "CidrBlock-21-870",
+      "clusters": {},
+      "clusters_count": 0,
+      "default": true,
+      "id": "vpc-00000021",
+      "name": "vpc-00000021",
+      "owner_id": "OwnerId-21",
+      "state": "available",
+      "subnet_groups": {
+       "scoutid-b606dc0696c89673ae0feb1578022c130dd53bca": {
+        "ARN": "arn:aws:iam::111111111111:resource/21",
+        "CacheSubnetGroupDescription": "CacheSubnetGroupDescription-21-638",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-21"
+          },
+          "SubnetIdentifier": "subnet-00000021",
+          "SubnetOutpost": {
+           "SubnetOutpostArn": "arn:aws:iam::111111111111:subnetoutpost/21"
+          },
+          "SupportedNetworkTypes": [
+           "ipv4"
+          ]
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "dual_stack"
+        ],
+        "VpcId": "vpc-00000021",
+        "name": "CacheSubnetGroupName-21"
+       }
+      },
+      "subnet_groups_count": 1
+     },
+     "vpc-00000022": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:virtual-private-cloud/vpc-00000022",
+      "cidr_block": "CidrBlock-22-870",
+      "clusters": {},
+      "clusters_count": 0,
+      "default": true,
+      "id": "vpc-00000022",
+      "name": "vpc-00000022",
+      "owner_id": "OwnerId-22",
+      "state": "available",
+      "subnet_groups": {
+       "scoutid-a30f082e7f500f25b8527a5d0005df1d46822ff5": {
+        "ARN": "arn:aws:iam::111111111111:resource/22",
+        "CacheSubnetGroupDescription": "CacheSubnetGroupDescription-22-638",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-22"
+          },
+          "SubnetIdentifier": "subnet-00000022",
+          "SubnetOutpost": {
+           "SubnetOutpostArn": "arn:aws:iam::111111111111:subnetoutpost/22"
+          },
+          "SupportedNetworkTypes": [
+           "dual_stack"
+          ]
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "dual_stack"
+        ],
+        "VpcId": "vpc-00000022",
+        "name": "CacheSubnetGroupName-22"
+       }
+      },
+      "subnet_groups_count": 1
      }
     },
-    "vpcs_count": 2
+    "vpcs_count": 4
    }
   },
   "regions_count": 1,
   "security_groups_count": 4
  },
- "second_page_not_read": [
-  "ec2:DescribeVpcs"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeVpcsThrottlingException",
+    "eu-west-1"
+   ],
    [
     "elasticache",
     "failed",
@@ -859,17 +937,11 @@
    ],
    [
     "elasticache",
-    "failed",
-    "ResourceFetchFailed.clusters",
-    "eu-west-1"
-   ],
-   [
-    "elasticache",
-    "failed",
-    "ResourceFetchFailed.subnet_groups",
+    "partial",
+    "DescribeVpcsIncomplete",
     "eu-west-1"
    ]
   ],
-  "resources": "117fceac519bf4d1"
+  "resources": "d5ccec49344409b9"
  }
 }

@@ -44,7 +44,7 @@
      null
     ]
    ],
-   "resources": "e0dc8b4e79a491de"
+   "resources": "0f225afa32fc75ca"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -74,7 +74,7 @@
      null
     ]
    ],
-   "resources": "f0401da9470fe77d"
+   "resources": "1caaafb1489b4c7c"
   },
   "elb:DescribeLoadBalancerPolicies": {
    "exit_code": 200,
@@ -86,7 +86,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "d58b84722e1decd6"
+   "resources": "c976ae8fd5f9e5aa"
   },
   "elb:DescribeLoadBalancers": {
    "exit_code": 200,
@@ -98,7 +98,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "97b3b266c70f0dd4"
+   "resources": "4b7a43c69b291990"
   },
   "elb:DescribeTags": {
    "exit_code": 200,
@@ -110,12 +110,12 @@
      null
     ]
    ],
-   "resources": "f2561bc79fc1a382"
+   "resources": "240042cced69f468"
   }
  },
  "requests": {
   "ec2:DescribeRegions": 1,
-  "ec2:DescribeVpcs": 1,
+  "ec2:DescribeVpcs": 2,
   "elb:DescribeLoadBalancerAttributes": 4,
   "elb:DescribeLoadBalancerPolicies": 4,
   "elb:DescribeLoadBalancers": 2,
@@ -391,26 +391,174 @@
       "name": "vpc-00000012",
       "owner_id": "OwnerId-12",
       "state": "deleting"
+     },
+     "vpc-00000021": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:virtual-private-cloud/vpc-00000021",
+      "cidr_block": "CidrBlock-21-870",
+      "default": true,
+      "elbs": {
+       "scoutid-900eb9118377caeb192e9260c894f8289eaf2e85": {
+        "AvailabilityZones": [
+         "AvailabilityZones-211-439"
+        ],
+        "CreatedTime": "2020-03-04 03:04:05+00:00",
+        "DNSName": "DNSName-21",
+        "Scheme": "Scheme-21-786",
+        "Subnets": [
+         "subnet-00000021"
+        ],
+        "arn": "arn:aws:elb:eu-west-1:111111111111:load-balancer/LoadBalancerName-21",
+        "attributes": {
+         "AccessLog": {
+          "EmitInterval": 23,
+          "Enabled": true,
+          "S3BucketName": "S3BucketName-21",
+          "S3BucketPrefix": "S3BucketPrefix-1-123"
+         },
+         "AdditionalAttributes": [
+          {
+           "Key": "Key-11-81",
+           "Value": "Value-11-547"
+          }
+         ],
+         "ConnectionDraining": {
+          "Enabled": true,
+          "Timeout": 13
+         },
+         "ConnectionSettings": {
+          "IdleTimeout": 52
+         },
+         "CrossZoneLoadBalancing": {
+          "Enabled": true
+         }
+        },
+        "instances": [
+         "i-00000021"
+        ],
+        "listeners": {
+         "65": {
+          "InstancePort": 74,
+          "InstanceProtocol": "InstanceProtocol-211-870",
+          "LoadBalancerPort": 65,
+          "Protocol": "Protocol-211-808",
+          "SSLCertificateId": "SSLCertificateId-21"
+         }
+        },
+        "name": "LoadBalancerName-21",
+        "security_groups": [
+         {
+          "GroupId": "sg-00000021"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        }
+       }
+      },
+      "elbs_count": 1,
+      "id": "vpc-00000021",
+      "name": "vpc-00000021",
+      "owner_id": "OwnerId-21",
+      "state": "available"
+     },
+     "vpc-00000022": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:virtual-private-cloud/vpc-00000022",
+      "cidr_block": "CidrBlock-22-870",
+      "default": true,
+      "elbs": {
+       "scoutid-298695b4a0bc6e1330243a5c3e7c1ca33a21f82b": {
+        "AvailabilityZones": [
+         "AvailabilityZones-221-439"
+        ],
+        "CreatedTime": "2020-02-03 03:04:05+00:00",
+        "DNSName": "DNSName-22",
+        "Scheme": "Scheme-22-786",
+        "Subnets": [
+         "subnet-00000022"
+        ],
+        "arn": "arn:aws:elb:eu-west-1:111111111111:load-balancer/LoadBalancerName-22",
+        "attributes": {
+         "AccessLog": {
+          "EmitInterval": 13,
+          "Enabled": false,
+          "S3BucketName": "S3BucketName-22",
+          "S3BucketPrefix": "S3BucketPrefix-1-767"
+         },
+         "AdditionalAttributes": [
+          {
+           "Key": "Key-11-951",
+           "Value": "Value-11-808"
+          }
+         ],
+         "ConnectionDraining": {
+          "Enabled": false,
+          "Timeout": 84
+         },
+         "ConnectionSettings": {
+          "IdleTimeout": 69
+         },
+         "CrossZoneLoadBalancing": {
+          "Enabled": false
+         }
+        },
+        "instances": [
+         "i-00000022"
+        ],
+        "listeners": {
+         "50": {
+          "InstancePort": 37,
+          "InstanceProtocol": "InstanceProtocol-221-870",
+          "LoadBalancerPort": 50,
+          "Protocol": "Protocol-221-808",
+          "SSLCertificateId": "SSLCertificateId-22"
+         }
+        },
+        "name": "LoadBalancerName-22",
+        "security_groups": [
+         {
+          "GroupId": "sg-00000022"
+         }
+        ],
+        "tags": {
+         "Key-111-937": "Value-111-589"
+        }
+       }
+      },
+      "elbs_count": 1,
+      "id": "vpc-00000022",
+      "name": "vpc-00000022",
+      "owner_id": "OwnerId-22",
+      "state": "available"
      }
     },
-    "vpcs_count": 2
+    "vpcs_count": 4
    }
   },
   "regions_count": 1
  },
- "second_page_not_read": [
-  "ec2:DescribeVpcs"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeVpcsThrottlingException",
+    "eu-west-1"
+   ],
    [
     "elb",
     "failed",
     "DescribeLoadBalancersThrottlingException",
     "eu-west-1"
+   ],
+   [
+    "elb",
+    "partial",
+    "DescribeVpcsIncomplete",
+    "eu-west-1"
    ]
   ],
-  "resources": "97b3b266c70f0dd4"
+  "resources": "0910b2697b12fdfd"
  }
 }

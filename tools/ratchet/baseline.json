@@ -399,7 +399,7 @@
     "file_lines": 349
    },
    "EC2Facade": {
-    "class_lines": 337
+    "class_lines": 336
    },
    "EC2Facade.get_default_vpc_usage": {
     "cognitive": 29,
@@ -503,10 +503,10 @@
   },
   "ScoutSuite/providers/aws/facade/iam.py": {
    "": {
-    "file_lines": 558
+    "file_lines": 557
    },
    "IAMFacade": {
-    "class_lines": 545
+    "class_lines": 543
    },
    "IAMFacade._get_and_set_inline_policies": {
     "cognitive": 28,
@@ -770,7 +770,7 @@
   },
   "ScoutSuite/providers/aws/facade/s3_advanced.py": {
    "": {
-    "file_lines": 389
+    "file_lines": 379
    },
    "S3AdvancedFacade": {
     "class_lines": 350
@@ -890,17 +890,17 @@
   },
   "ScoutSuite/providers/aws/provider.py": {
    "": {
-    "file_lines": 981
+    "file_lines": 980
    },
    "AWSProvider": {
-    "class_lines": 963
+    "class_lines": 962
    },
    "AWSProvider.__init__": {
     "parameters": 6
    },
    "AWSProvider._add_security_group_data_to_elbv2": {
-    "cognitive": 35,
-    "cyclomatic": 13,
+    "cognitive": 34,
+    "cyclomatic": 11,
     "nesting": 6
    },
    "AWSProvider._get_ec2_instances_details": {

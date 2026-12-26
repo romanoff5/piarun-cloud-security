@@ -23,6 +23,18 @@
          "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
          "key_id": "TargetKeyId-12",
          "name": "AliasName-12"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/21",
+         "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+         "key_id": "TargetKeyId-21",
+         "name": "AliasName-21"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/22",
+         "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+         "key_id": "TargetKeyId-22",
+         "name": "AliasName-22"
         }
        ],
        "arn": "arn:aws:iam::111111111111:key/11",
@@ -132,6 +144,18 @@
          "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
          "key_id": "TargetKeyId-12",
          "name": "AliasName-12"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/21",
+         "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+         "key_id": "TargetKeyId-21",
+         "name": "AliasName-21"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/22",
+         "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+         "key_id": "TargetKeyId-22",
+         "name": "AliasName-22"
         }
        ],
        "arn": "arn:aws:iam::111111111111:key/12",
@@ -241,6 +265,18 @@
          "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
          "key_id": "TargetKeyId-12",
          "name": "AliasName-12"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/21",
+         "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+         "key_id": "TargetKeyId-21",
+         "name": "AliasName-21"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/22",
+         "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+         "key_id": "TargetKeyId-22",
+         "name": "AliasName-22"
         }
        ],
        "arn": "arn:aws:iam::111111111111:key/21",
@@ -350,6 +386,18 @@
          "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
          "key_id": "TargetKeyId-12",
          "name": "AliasName-12"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/21",
+         "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+         "key_id": "TargetKeyId-21",
+         "name": "AliasName-21"
+        },
+        {
+         "arn": "arn:aws:iam::111111111111:alias/22",
+         "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+         "key_id": "TargetKeyId-22",
+         "name": "AliasName-22"
         }
        ],
        "arn": "arn:aws:iam::111111111111:key/22",
@@ -466,7 +514,7 @@
      null
     ]
    ],
-   "resources": "0bd850efca7232f9"
+   "resources": "0d0cbbaf9e6f1ae9"
   },
   "kms:DescribeKey": {
    "exit_code": 200,
@@ -478,7 +526,7 @@
      null
     ]
    ],
-   "resources": "51c72191fc652400"
+   "resources": "bc28a16e3ed4590b"
   },
   "kms:GetKeyPolicy": {
    "exit_code": 200,
@@ -490,7 +538,7 @@
      null
     ]
    ],
-   "resources": "0b61a4c7bdb34aa6"
+   "resources": "71a2d2f46fe66526"
   },
   "kms:ListAliases": {
    "exit_code": 200,
@@ -514,7 +562,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "5b525580ab107a61"
+   "resources": "33fabf9fc6043999"
   },
   "kms:ListKeys": {
    "exit_code": 200,
@@ -533,7 +581,7 @@
   "ec2:DescribeRegions": 1,
   "kms:DescribeKey": 4,
   "kms:GetKeyPolicy": 4,
-  "kms:ListAliases": 4,
+  "kms:ListAliases": 8,
   "kms:ListGrants": 8,
   "kms:ListKeys": 2,
   "sts:GetCallerIdentity": 6
@@ -557,6 +605,18 @@
         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
         "key_id": "TargetKeyId-12",
         "name": "AliasName-12"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/21",
+        "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+        "key_id": "TargetKeyId-21",
+        "name": "AliasName-21"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/22",
+        "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+        "key_id": "TargetKeyId-22",
+        "name": "AliasName-22"
        }
       ],
       "arn": "arn:aws:iam::111111111111:key/11",
@@ -706,6 +766,18 @@
         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
         "key_id": "TargetKeyId-12",
         "name": "AliasName-12"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/21",
+        "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+        "key_id": "TargetKeyId-21",
+        "name": "AliasName-21"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/22",
+        "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+        "key_id": "TargetKeyId-22",
+        "name": "AliasName-22"
        }
       ],
       "arn": "arn:aws:iam::111111111111:key/12",
@@ -855,6 +927,18 @@
         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
         "key_id": "TargetKeyId-12",
         "name": "AliasName-12"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/21",
+        "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+        "key_id": "TargetKeyId-21",
+        "name": "AliasName-21"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/22",
+        "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+        "key_id": "TargetKeyId-22",
+        "name": "AliasName-22"
        }
       ],
       "arn": "arn:aws:iam::111111111111:key/21",
@@ -1004,6 +1088,18 @@
         "id": "scoutid-aeea610d6f1fbc4dfee12cfbfde0f70d16b21ef4",
         "key_id": "TargetKeyId-12",
         "name": "AliasName-12"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/21",
+        "id": "scoutid-5e35908e08baccbf081192ac4e4c0501322113f1",
+        "key_id": "TargetKeyId-21",
+        "name": "AliasName-21"
+       },
+       {
+        "arn": "arn:aws:iam::111111111111:alias/22",
+        "id": "scoutid-5ad2671fd8259a9e01d55a4f9ae400ab1e8c6d6b",
+        "key_id": "TargetKeyId-22",
+        "name": "AliasName-22"
        }
       ],
       "arn": "arn:aws:iam::111111111111:key/22",
@@ -1148,9 +1244,7 @@
   },
   "regions_count": 1
  },
- "second_page_not_read": [
-  "kms:ListAliases"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [

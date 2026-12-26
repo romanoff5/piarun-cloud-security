@@ -1,0 +1,30 @@
+{
+  "component": "Repairs of collection: every page, and a report in spite of a refused list",
+  "ticket": ".scratch/pci-01r/issues/105-collection-repairs.md",
+  "date": "2026-12-26",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_collection_repairs.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html and the paging and service models of botocore",
+      "used_for": "Which listings have pages, and the form of the policy of a Multi-Region Access Point"
+    }
+  ],
+  "decisions": [
+    "The repair is made in the inherited collectors, because they are in use until PCI-05 replaces them"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 105 and X-40 to X-43"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Needed: the tests call the repaired collectors"
+  },
+  "reviewer": "pending",
+  "limits": "Two pages; one account and one Region"
+}

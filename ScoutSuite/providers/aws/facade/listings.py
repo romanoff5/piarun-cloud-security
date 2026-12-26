@@ -1,0 +1,12 @@
+"""Listings of one resource, read to the last page (ticket 105)."""
+from ScoutSuite.providers.utils import run_concurrently
+
+
+def read_pages(client, operation: str, key: str, **parameters) -> list:
+    """Every item of a listing. Blocks its thread. An error on any page is raised, so that the caller records the gap."""
+    return [item for page in client.get_paginator(operation).paginate(**parameters) for item in page[key]]
+
+
+async def every_page(client, operation: str, key: str, **parameters) -> list:
+    """The same without blocking, within the limits of the run."""
+    return await run_concurrently(lambda: read_pages(client, operation, key, **parameters))

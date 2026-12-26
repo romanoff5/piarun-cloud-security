@@ -291,7 +291,7 @@
      null
     ]
    ],
-   "resources": "5d7c1faa4a17c467"
+   "resources": "9230e5f9e899562f"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -321,7 +321,7 @@
      null
     ]
    ],
-   "resources": "722ac820a804d844"
+   "resources": "cc933eaea665fd35"
   },
   "rds:DescribeDBClusterSnapshots": {
    "exit_code": 200,
@@ -333,7 +333,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "f53ff641ddc0b562"
+   "resources": "25632db4a123a7ff"
   },
   "rds:DescribeDBClusters": {
    "exit_code": 200,
@@ -351,7 +351,7 @@
      null
     ]
    ],
-   "resources": "52db8f9d7411d117"
+   "resources": "9431ea23589cc1ba"
   },
   "rds:DescribeDBInstances": {
    "exit_code": 200,
@@ -363,7 +363,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "f12282ea6ea67659"
+   "resources": "fbecf7292809d13d"
   },
   "rds:DescribeDBParameterGroups": {
    "exit_code": 200,
@@ -375,7 +375,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "588afda3ea05f929"
+   "resources": "0a1e773f2b4a95c3"
   },
   "rds:DescribeDBParameters": {
    "exit_code": 200,
@@ -387,7 +387,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "0d0f3a5c2451a63d"
+   "resources": "a2f9d205cec9a078"
   },
   "rds:DescribeDBProxies": {
    "exit_code": 0,
@@ -399,7 +399,7 @@
      null
     ]
    ],
-   "resources": "e9f7e4354881a0ac"
+   "resources": "9dfcc4352b8d7af7"
   },
   "rds:DescribeDBProxyTargets": {
    "exit_code": 0,
@@ -423,7 +423,7 @@
      null
     ]
    ],
-   "resources": "c703744a9ead311d"
+   "resources": "54029cd208af5712"
   },
   "rds:DescribeDBSecurityGroups": {
    "exit_code": 200,
@@ -435,7 +435,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "54cb8c4e4779c2ff"
+   "resources": "36e14a536bddc1f4"
   },
   "rds:DescribeDBSnapshotAttributes": {
    "exit_code": 200,
@@ -447,7 +447,7 @@
      null
     ]
    ],
-   "resources": "a381f28149767e61"
+   "resources": "2435a9101d452c3d"
   },
   "rds:DescribeDBSnapshots": {
    "exit_code": 200,
@@ -459,7 +459,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "ce8f13284939a3c1"
+   "resources": "21e15129a0589eb6"
   },
   "rds:DescribeDBSubnetGroups": {
    "exit_code": 200,
@@ -471,7 +471,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "5a729eb7bab42b7d"
+   "resources": "05f797ad4930be90"
   },
   "rds:DescribeEventSubscriptions": {
    "exit_code": 0,
@@ -489,7 +489,7 @@
      null
     ]
    ],
-   "resources": "4c461d2b2b21c31a"
+   "resources": "fdfb032383a89bf7"
   },
   "rds:ListTagsForResource": {
    "exit_code": 200,
@@ -501,12 +501,12 @@
      null
     ]
    ],
-   "resources": "a55592cbd0fca6f1"
+   "resources": "70e07b4739af05b5"
   }
  },
  "requests": {
   "ec2:DescribeRegions": 1,
-  "ec2:DescribeVpcs": 1,
+  "ec2:DescribeVpcs": 2,
   "rds:DescribeDBClusterSnapshotAttributes": 4,
   "rds:DescribeDBClusterSnapshots": 2,
   "rds:DescribeDBClusters": 6,
@@ -533,7 +533,7 @@
     "protocols": {}
    }
   },
-  "instances_count": 2,
+  "instances_count": 4,
   "parameter_groups_count": 4,
   "proxies_count": 4,
   "regions": {
@@ -709,7 +709,7 @@
     ],
     "event_subscriptions_inventory_status": "complete",
     "id": "eu-west-1",
-    "instances_count": 2,
+    "instances_count": 4,
     "name": "eu-west-1",
     "parameter_groups": {
      "scoutid-097b4125cfde24a7a50c81af3675b5ac1003824d": {
@@ -1146,8 +1146,8 @@
      }
     },
     "security_groups_count": 4,
-    "snapshots_count": 4,
-    "subnet_groups_count": 2,
+    "snapshots_count": 8,
+    "subnet_groups_count": 4,
     "vpcs": {
      "vpc-00000011": {
       "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:virtual-private-cloud/vpc-00000011",
@@ -1442,22 +1442,320 @@
        }
       },
       "subnet_groups_count": 1
+     },
+     "vpc-00000021": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:virtual-private-cloud/vpc-00000021",
+      "cidr_block": "CidrBlock-21-870",
+      "default": true,
+      "id": "vpc-00000021",
+      "instances": {
+       "scoutid-082450d9dcdb91a37376628b9c2ce800bdd58edd": {
+        "AutoMinorVersionUpgrade": true,
+        "BackupRetentionPeriod": 12,
+        "CACertificateIdentifier": "CACertificateIdentifier-21",
+        "DBClusterIdentifier": "DBClusterIdentifier-21",
+        "DBInstanceClass": "DBInstanceClass-21-570",
+        "DBInstanceStatus": "DBInstanceStatus-21-138",
+        "DBParameterGroups": [
+         {
+          "DBParameterGroupName": "DBParameterGroupName-21",
+          "ParameterApplyStatus": "ParameterApplyStatus-211-619"
+         }
+        ],
+        "DBSecurityGroups": [
+         {
+          "DBSecurityGroupName": "DBSecurityGroupName-21",
+          "Status": "Status-211-437"
+         }
+        ],
+        "DatabaseInsightsMode": "standard",
+        "DeletionProtection": true,
+        "Endpoint": {
+         "Address": "Address-21-380",
+         "HostedZoneId": "HostedZoneId-21",
+         "Port": 38
+        },
+        "Engine": "Engine-21-228",
+        "EnhancedMonitoringResourceArn": "arn:aws:iam::111111111111:enhancedmonitoringresource/21",
+        "IAMDatabaseAuthenticationEnabled": false,
+        "InstanceCreateTime": "2020-05-09 03:04:05+00:00",
+        "MonitoringInterval": 88,
+        "MonitoringRoleArn": "arn:aws:iam::111111111111:monitoringrole/21",
+        "MultiAZ": false,
+        "PerformanceInsightsEnabled": false,
+        "PubliclyAccessible": false,
+        "StorageEncrypted": true,
+        "Tags": {
+         "Key-11-191": "Value-11-645",
+         "Key-12-191": "Value-12-645"
+        },
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-211-437",
+          "VpcSecurityGroupId": "sg-00000021"
+         }
+        ],
+        "arn": "arn:aws:iam::111111111111:dbinstance/21",
+        "detailed_query_metrics_status": "unknown",
+        "enhanced_monitoring_status": "unknown",
+        "iam_db_auth_status": "unknown",
+        "is_cluster_member": true,
+        "is_read_replica": true,
+        "monitoring_auth_baseline_status": "unknown",
+        "name": "DBInstanceIdentifier-21",
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "rds_alarm_status": "not_applicable",
+        "rds_event_subscription_status": "not_applicable"
+       }
+      },
+      "instances_count": 1,
+      "name": "vpc-00000021",
+      "owner_id": "OwnerId-21",
+      "snapshots": {
+       "DBClusterSnapshotIdentifier-21": {
+        "DBClusterIdentifier": "DBClusterIdentifier-21",
+        "DBInstanceIdentifier": null,
+        "Encrypted": true,
+        "OptionGroupName": null,
+        "SnapshotCreateTime": "2020-01-12 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbclustersnapshot/21",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-130"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBClusterSnapshotIdentifier-21",
+        "is_cluster": true,
+        "name": "DBClusterSnapshotIdentifier-21",
+        "vpc_id": "vpc-00000021"
+       },
+       "DBSnapshotIdentifier-21": {
+        "DBInstanceIdentifier": "DBInstanceIdentifier-21",
+        "Encrypted": true,
+        "OptionGroupName": "OptionGroupName-21",
+        "SnapshotCreateTime": "2020-01-12 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbsnapshot/21",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-239"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBSnapshotIdentifier-21",
+        "is_cluster": false,
+        "name": "DBSnapshotIdentifier-21",
+        "vpc_id": "vpc-00000021"
+       }
+      },
+      "snapshots_count": 2,
+      "state": "available",
+      "subnet_groups": {
+       "scoutid-cfa09d39a1435b3fc67fc6ecc47ce5a10cde771c": {
+        "ARN": "arn:aws:iam::111111111111:dbsubnetgroup/21",
+        "DBSubnetGroupDescription": "DBSubnetGroupDescription-21-907",
+        "DBSubnetGroupName": "DBSubnetGroupName-21",
+        "SubnetGroupStatus": "SubnetGroupStatus-21-763",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-21"
+          },
+          "SubnetIdentifier": "subnet-00000021",
+          "SubnetOutpost": {
+           "Arn": "arn:aws:iam::111111111111:resource/21"
+          },
+          "SubnetStatus": "SubnetStatus-211-157"
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "SupportedNetworkTypes-211-340"
+        ],
+        "VpcId": "vpc-00000021",
+        "name": "DBSubnetGroupName-21"
+       }
+      },
+      "subnet_groups_count": 1
+     },
+     "vpc-00000022": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:virtual-private-cloud/vpc-00000022",
+      "cidr_block": "CidrBlock-22-870",
+      "default": true,
+      "id": "vpc-00000022",
+      "instances": {
+       "scoutid-a772a7ea8c67f5f98c10f8f6f85f0b1b43d937d3": {
+        "AutoMinorVersionUpgrade": true,
+        "BackupRetentionPeriod": 34,
+        "CACertificateIdentifier": "CACertificateIdentifier-22",
+        "DBClusterIdentifier": "DBClusterIdentifier-22",
+        "DBInstanceClass": "DBInstanceClass-22-570",
+        "DBInstanceStatus": "DBInstanceStatus-22-138",
+        "DBParameterGroups": [
+         {
+          "DBParameterGroupName": "DBParameterGroupName-22",
+          "ParameterApplyStatus": "ParameterApplyStatus-221-619"
+         }
+        ],
+        "DBSecurityGroups": [
+         {
+          "DBSecurityGroupName": "DBSecurityGroupName-22",
+          "Status": "Status-221-437"
+         }
+        ],
+        "DatabaseInsightsMode": "standard",
+        "DeletionProtection": true,
+        "Endpoint": {
+         "Address": "Address-22-380",
+         "HostedZoneId": "HostedZoneId-22",
+         "Port": 50
+        },
+        "Engine": "Engine-22-228",
+        "EnhancedMonitoringResourceArn": "arn:aws:iam::111111111111:enhancedmonitoringresource/22",
+        "IAMDatabaseAuthenticationEnabled": false,
+        "InstanceCreateTime": "2020-05-27 03:04:05+00:00",
+        "MonitoringInterval": 84,
+        "MonitoringRoleArn": "arn:aws:iam::111111111111:monitoringrole/22",
+        "MultiAZ": false,
+        "PerformanceInsightsEnabled": false,
+        "PubliclyAccessible": false,
+        "StorageEncrypted": true,
+        "Tags": {
+         "Key-11-473": "Value-11-806",
+         "Key-12-473": "Value-12-806"
+        },
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-221-437",
+          "VpcSecurityGroupId": "sg-00000022"
+         }
+        ],
+        "arn": "arn:aws:iam::111111111111:dbinstance/22",
+        "detailed_query_metrics_status": "unknown",
+        "enhanced_monitoring_status": "unknown",
+        "iam_db_auth_status": "unknown",
+        "is_cluster_member": true,
+        "is_read_replica": true,
+        "monitoring_auth_baseline_status": "unknown",
+        "name": "DBInstanceIdentifier-22",
+        "p1_backup_evidence": {
+         "actual_restore_success_verified": false,
+         "last_recovery_point_arn": null,
+         "native_snapshot_coverage_evaluated": false,
+         "scope": "aws_backup_only",
+         "source": "backup.ListProtectedResources"
+        },
+        "p1_backup_evidence_status": "not_applicable",
+        "rds_alarm_status": "not_applicable",
+        "rds_event_subscription_status": "not_applicable"
+       }
+      },
+      "instances_count": 1,
+      "name": "vpc-00000022",
+      "owner_id": "OwnerId-22",
+      "snapshots": {
+       "DBClusterSnapshotIdentifier-22": {
+        "DBClusterIdentifier": "DBClusterIdentifier-22",
+        "DBInstanceIdentifier": null,
+        "Encrypted": true,
+        "OptionGroupName": null,
+        "SnapshotCreateTime": "2020-06-26 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbclustersnapshot/22",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-184"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBClusterSnapshotIdentifier-22",
+        "is_cluster": true,
+        "name": "DBClusterSnapshotIdentifier-22",
+        "vpc_id": "vpc-00000022"
+       },
+       "DBSnapshotIdentifier-22": {
+        "DBInstanceIdentifier": "DBInstanceIdentifier-22",
+        "Encrypted": true,
+        "OptionGroupName": "OptionGroupName-22",
+        "SnapshotCreateTime": "2020-06-26 03:04:05+00:00",
+        "arn": "arn:aws:iam::111111111111:dbsnapshot/22",
+        "attributes": [
+         {
+          "AttributeName": "AttributeName-11",
+          "AttributeValues": [
+           "AttributeValues-111-125"
+          ]
+         }
+        ],
+        "attributes_collection_status": "complete",
+        "id": "DBSnapshotIdentifier-22",
+        "is_cluster": false,
+        "name": "DBSnapshotIdentifier-22",
+        "vpc_id": "vpc-00000022"
+       }
+      },
+      "snapshots_count": 2,
+      "state": "available",
+      "subnet_groups": {
+       "scoutid-e9e8899d97aacd5ef280d28fdc6b269e4114f6ad": {
+        "ARN": "arn:aws:iam::111111111111:dbsubnetgroup/22",
+        "DBSubnetGroupDescription": "DBSubnetGroupDescription-22-907",
+        "DBSubnetGroupName": "DBSubnetGroupName-22",
+        "SubnetGroupStatus": "SubnetGroupStatus-22-763",
+        "Subnets": [
+         {
+          "SubnetAvailabilityZone": {
+           "Name": "Name-22"
+          },
+          "SubnetIdentifier": "subnet-00000022",
+          "SubnetOutpost": {
+           "Arn": "arn:aws:iam::111111111111:resource/22"
+          },
+          "SubnetStatus": "SubnetStatus-221-157"
+         }
+        ],
+        "SupportedNetworkTypes": [
+         "SupportedNetworkTypes-221-340"
+        ],
+        "VpcId": "vpc-00000022",
+        "name": "DBSubnetGroupName-22"
+       }
+      },
+      "subnet_groups_count": 1
      }
     },
-    "vpcs_count": 2
+    "vpcs_count": 4
    }
   },
   "regions_count": 1,
   "security_groups_count": 4,
-  "snapshots_count": 4,
-  "subnet_groups_count": 2
+  "snapshots_count": 8,
+  "subnet_groups_count": 4
  },
- "second_page_not_read": [
-  "ec2:DescribeVpcs"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeVpcsThrottlingException",
+    "eu-west-1"
+   ],
    [
     "rds",
     "failed",
@@ -1480,12 +1778,6 @@
     "rds",
     "partial",
     "DescribeDBClustersIncomplete",
-    null
-   ],
-   [
-    "rds",
-    "partial",
-    "DescribeDBInstancesIncomplete",
     null
    ],
    [
@@ -1515,22 +1807,16 @@
    [
     "rds",
     "partial",
-    "DescribeDBSnapshotsIncomplete",
-    null
-   ],
-   [
-    "rds",
-    "partial",
-    "DescribeDBSubnetGroupsIncomplete",
-    null
-   ],
-   [
-    "rds",
-    "partial",
     "DescribeEventSubscriptionsIncomplete",
     null
+   ],
+   [
+    "rds",
+    "partial",
+    "DescribeVpcsIncomplete",
+    "eu-west-1"
    ]
   ],
-  "resources": "081ece73506e247f"
+  "resources": "1fe9a30bb3e15a4a"
  }
 }

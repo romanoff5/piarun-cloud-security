@@ -1,5 +1,6 @@
 from ScoutSuite.core.console import print_exception
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.providers.aws.facade.listings import every_page
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 import json
@@ -53,10 +54,7 @@ class KMSFacade(AWSBaseFacade):
     async def _get_and_set_key_aliases(self, key: {}, region: str):
         client = AWSFacadeUtils.get_client('kms', self.session, region)
         try:
-            response = await run_concurrently(
-                lambda: client.list_aliases(KeyId=key['KeyId'])
-            )
-            key['aliases'] = response.get('Aliases')
+            key['aliases'] = await every_page(client, 'list_aliases', 'Aliases', KeyId=key['KeyId'])
         except Exception as e:
             print_exception(f'Failed to get KMS aliases: {e}')
 

@@ -275,7 +275,9 @@
      "p4b2_managed_status": "complete",
      "users": [
       "UserId-11xxxxxxx",
-      "UserId-12xxxxxxx"
+      "UserId-12xxxxxxx",
+      "UserId-21xxxxxxx",
+      "UserId-22xxxxxxx"
      ]
     },
     "sg-0000000000012": {
@@ -402,7 +404,9 @@
      "p4b2_managed_status": "complete",
      "users": [
       "UserId-11xxxxxxx",
-      "UserId-12xxxxxxx"
+      "UserId-12xxxxxxx",
+      "UserId-21xxxxxxx",
+      "UserId-22xxxxxxx"
      ]
     },
     "sg-0000000000021": {
@@ -529,7 +533,9 @@
      "p4b2_managed_status": "complete",
      "users": [
       "UserId-11xxxxxxx",
-      "UserId-12xxxxxxx"
+      "UserId-12xxxxxxx",
+      "UserId-21xxxxxxx",
+      "UserId-22xxxxxxx"
      ]
     },
     "sg-0000000000022": {
@@ -656,7 +662,9 @@
      "p4b2_managed_status": "complete",
      "users": [
       "UserId-11xxxxxxx",
-      "UserId-12xxxxxxx"
+      "UserId-12xxxxxxx",
+      "UserId-21xxxxxxx",
+      "UserId-22xxxxxxx"
      ]
     }
    },
@@ -1196,6 +1204,14 @@
       {
        "AccessKeyId": "AccessKeyId-12xx",
        "UserName": "UserName-11"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-21xx",
+       "UserName": "UserName-11"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-22xx",
+       "UserName": "UserName-11"
       }
      ],
      "CreateDate": "2020-01-17 03:04:05+00:00",
@@ -1213,6 +1229,16 @@
        "EnableDate": "2020-03-10 03:04:05+00:00",
        "SerialNumber": "SerialNumber-12-852",
        "UserName": "UserName-11"
+      },
+      {
+       "EnableDate": "2020-02-24 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-21-852",
+       "UserName": "UserName-11"
+      },
+      {
+       "EnableDate": "2020-07-23 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-22-852",
+       "UserName": "UserName-11"
       }
      ],
      "Path": "Path-11-490",
@@ -1224,6 +1250,14 @@
       {
        "Key": "Key-12-390",
        "Value": "Value-12-766"
+      },
+      {
+       "Key": "Key-21-390",
+       "Value": "Value-21-766"
+      },
+      {
+       "Key": "Key-22-390",
+       "Value": "Value-22-766"
       }
      ],
      "arn": "arn:aws:iam::111111111111:user/11",
@@ -1367,11 +1401,7 @@
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
      "tags": {
-      "IsTruncated": true,
-      "Marker": "second-page-----------------------------",
-      "ResponseMetadata": {
-       "HTTPStatusCode": 200
-      },
+      "IsTruncated": false,
       "Tags": [
        {
         "Key": "Key-11-390",
@@ -1380,6 +1410,14 @@
        {
         "Key": "Key-12-390",
         "Value": "Value-12-766"
+       },
+       {
+        "Key": "Key-21-390",
+        "Value": "Value-21-766"
+       },
+       {
+        "Key": "Key-22-390",
+        "Value": "Value-22-766"
        }
       ]
      }
@@ -1392,6 +1430,14 @@
       },
       {
        "AccessKeyId": "AccessKeyId-12xx",
+       "UserName": "UserName-12"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-21xx",
+       "UserName": "UserName-12"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-22xx",
        "UserName": "UserName-12"
       }
      ],
@@ -1410,6 +1456,16 @@
        "EnableDate": "2020-02-04 03:04:05+00:00",
        "SerialNumber": "SerialNumber-12-133",
        "UserName": "UserName-12"
+      },
+      {
+       "EnableDate": "2020-04-03 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-21-133",
+       "UserName": "UserName-12"
+      },
+      {
+       "EnableDate": "2020-01-24 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-22-133",
+       "UserName": "UserName-12"
       }
      ],
      "Path": "Path-12-490",
@@ -1421,6 +1477,14 @@
       {
        "Key": "Key-12-320",
        "Value": "Value-12-901"
+      },
+      {
+       "Key": "Key-21-320",
+       "Value": "Value-21-901"
+      },
+      {
+       "Key": "Key-22-320",
+       "Value": "Value-22-901"
       }
      ],
      "arn": "arn:aws:iam::111111111111:user/12",
@@ -1564,11 +1628,7 @@
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
      "tags": {
-      "IsTruncated": true,
-      "Marker": "second-page-----------------------------",
-      "ResponseMetadata": {
-       "HTTPStatusCode": 200
-      },
+      "IsTruncated": false,
       "Tags": [
        {
         "Key": "Key-11-320",
@@ -1577,6 +1637,14 @@
        {
         "Key": "Key-12-320",
         "Value": "Value-12-901"
+       },
+       {
+        "Key": "Key-21-320",
+        "Value": "Value-21-901"
+       },
+       {
+        "Key": "Key-22-320",
+        "Value": "Value-22-901"
        }
       ]
      }
@@ -1589,6 +1657,14 @@
       },
       {
        "AccessKeyId": "AccessKeyId-12xx",
+       "UserName": "UserName-21"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-21xx",
+       "UserName": "UserName-21"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-22xx",
        "UserName": "UserName-21"
       }
      ],
@@ -1607,6 +1683,16 @@
        "EnableDate": "2020-09-20 03:04:05+00:00",
        "SerialNumber": "SerialNumber-12-294",
        "UserName": "UserName-21"
+      },
+      {
+       "EnableDate": "2020-10-03 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-21-294",
+       "UserName": "UserName-21"
+      },
+      {
+       "EnableDate": "2020-09-11 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-22-294",
+       "UserName": "UserName-21"
       }
      ],
      "Path": "Path-21-490",
@@ -1618,6 +1704,14 @@
       {
        "Key": "Key-12-987",
        "Value": "Value-12-107"
+      },
+      {
+       "Key": "Key-21-987",
+       "Value": "Value-21-107"
+      },
+      {
+       "Key": "Key-22-987",
+       "Value": "Value-22-107"
       }
      ],
      "arn": "arn:aws:iam::111111111111:user/21",
@@ -1761,11 +1855,7 @@
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
      "tags": {
-      "IsTruncated": true,
-      "Marker": "second-page-----------------------------",
-      "ResponseMetadata": {
-       "HTTPStatusCode": 200
-      },
+      "IsTruncated": false,
       "Tags": [
        {
         "Key": "Key-11-987",
@@ -1774,6 +1864,14 @@
        {
         "Key": "Key-12-987",
         "Value": "Value-12-107"
+       },
+       {
+        "Key": "Key-21-987",
+        "Value": "Value-21-107"
+       },
+       {
+        "Key": "Key-22-987",
+        "Value": "Value-22-107"
        }
       ]
      }
@@ -1786,6 +1884,14 @@
       },
       {
        "AccessKeyId": "AccessKeyId-12xx",
+       "UserName": "UserName-22"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-21xx",
+       "UserName": "UserName-22"
+      },
+      {
+       "AccessKeyId": "AccessKeyId-22xx",
        "UserName": "UserName-22"
       }
      ],
@@ -1804,6 +1910,16 @@
        "EnableDate": "2020-07-31 03:04:05+00:00",
        "SerialNumber": "SerialNumber-12-327",
        "UserName": "UserName-22"
+      },
+      {
+       "EnableDate": "2020-07-10 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-21-327",
+       "UserName": "UserName-22"
+      },
+      {
+       "EnableDate": "2020-04-11 03:04:05+00:00",
+       "SerialNumber": "SerialNumber-22-327",
+       "UserName": "UserName-22"
       }
      ],
      "Path": "Path-22-490",
@@ -1815,6 +1931,14 @@
       {
        "Key": "Key-12-733",
        "Value": "Value-12-784"
+      },
+      {
+       "Key": "Key-21-733",
+       "Value": "Value-21-784"
+      },
+      {
+       "Key": "Key-22-733",
+       "Value": "Value-22-784"
       }
      ],
      "arn": "arn:aws:iam::111111111111:user/22",
@@ -1958,11 +2082,7 @@
      "p6d_data_path_status": "unknown",
      "persistent_key_review_status": "unknown",
      "tags": {
-      "IsTruncated": true,
-      "Marker": "second-page-----------------------------",
-      "ResponseMetadata": {
-       "HTTPStatusCode": 200
-      },
+      "IsTruncated": false,
       "Tags": [
        {
         "Key": "Key-11-733",
@@ -1971,6 +2091,14 @@
        {
         "Key": "Key-12-733",
         "Value": "Value-12-784"
+       },
+       {
+        "Key": "Key-21-733",
+        "Value": "Value-21-784"
+       },
+       {
+        "Key": "Key-22-733",
+        "Value": "Value-22-784"
        }
       ]
      }
@@ -1996,7 +2124,7 @@
      null
     ]
    ],
-   "resources": "01eca94e168eef6f"
+   "resources": "dcac6c76c1b1af02"
   },
   "iam:GenerateCredentialReport": {
    "exit_code": 200,
@@ -2008,7 +2136,7 @@
      null
     ]
    ],
-   "resources": "60832e4db899098d"
+   "resources": "bbd99c1eabc86b64"
   },
   "iam:GetAccountPasswordPolicy": {
    "exit_code": 200,
@@ -2020,7 +2148,7 @@
      null
     ]
    ],
-   "resources": "22007df74149c470"
+   "resources": "8808470401724987"
   },
   "iam:GetCredentialReport": {
    "exit_code": 200,
@@ -2032,7 +2160,7 @@
      null
     ]
    ],
-   "resources": "60832e4db899098d"
+   "resources": "bbd99c1eabc86b64"
   },
   "iam:GetGroup": {
    "exit_code": 200,
@@ -2044,7 +2172,7 @@
      null
     ]
    ],
-   "resources": "6bd2aa7ea3eb6ee6"
+   "resources": "d52ea1050207a2ba"
   },
   "iam:GetGroupPolicy": {
    "exit_code": 0,
@@ -2056,7 +2184,7 @@
      null
     ]
    ],
-   "resources": "facf33e0b65bb141"
+   "resources": "6fb01ea1ec85f672"
   },
   "iam:GetLoginProfile": {
    "exit_code": 200,
@@ -2068,7 +2196,7 @@
      null
     ]
    ],
-   "resources": "a9f4c1a16e65a6f0"
+   "resources": "1ec99a98f6c48f97"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
@@ -2080,7 +2208,7 @@
      null
     ]
    ],
-   "resources": "603d129b69451f61"
+   "resources": "a68e914fbd4f8501"
   },
   "iam:GetRole": {
    "exit_code": 0,
@@ -2092,7 +2220,7 @@
      null
     ]
    ],
-   "resources": "00869d7280c0306c"
+   "resources": "5702bc514be5d3b6"
   },
   "iam:GetRolePolicy": {
    "exit_code": 0,
@@ -2104,7 +2232,7 @@
      null
     ]
    ],
-   "resources": "4b02b3455d618d2b"
+   "resources": "0dfc864ee615f553"
   },
   "iam:GetUser": {
    "exit_code": 0,
@@ -2116,7 +2244,7 @@
      null
     ]
    ],
-   "resources": "b4d1e15431b6b49e"
+   "resources": "1b781a1066458588"
   },
   "iam:GetUserPolicy": {
    "exit_code": 0,
@@ -2128,7 +2256,7 @@
      null
     ]
    ],
-   "resources": "8042b6575c797826"
+   "resources": "c2247330c3a9f82c"
   },
   "iam:ListAccessKeys": {
    "exit_code": 200,
@@ -2140,7 +2268,7 @@
      null
     ]
    ],
-   "resources": "5d465612ea46699a"
+   "resources": "cf65596eb327572f"
   },
   "iam:ListAttachedGroupPolicies": {
    "exit_code": 0,
@@ -2152,7 +2280,7 @@
      null
     ]
    ],
-   "resources": "c2c54ab9eeaf40d4"
+   "resources": "481dd035a596a009"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 0,
@@ -2164,7 +2292,7 @@
      null
     ]
    ],
-   "resources": "f576d0434f055700"
+   "resources": "985a8cb1b9cdae07"
   },
   "iam:ListAttachedUserPolicies": {
    "exit_code": 0,
@@ -2176,7 +2304,7 @@
      null
     ]
    ],
-   "resources": "f744e82bd7124c7e"
+   "resources": "c78b475aaea731a7"
   },
   "iam:ListEntitiesForPolicy": {
    "exit_code": 200,
@@ -2188,7 +2316,7 @@
      null
     ]
    ],
-   "resources": "e3bf450cd6c4ebb7"
+   "resources": "837abed74f20d176"
   },
   "iam:ListGroupPolicies": {
    "exit_code": 0,
@@ -2200,7 +2328,7 @@
      null
     ]
    ],
-   "resources": "facf33e0b65bb141"
+   "resources": "6fb01ea1ec85f672"
   },
   "iam:ListGroups": {
    "exit_code": 200,
@@ -2212,7 +2340,7 @@
      null
     ]
    ],
-   "resources": "6e58199bb546f919"
+   "resources": "08b00e09b850727c"
   },
   "iam:ListGroupsForUser": {
    "exit_code": 0,
@@ -2224,7 +2352,7 @@
      null
     ]
    ],
-   "resources": "2d7050229607769a"
+   "resources": "c8c6aa8ddeb526c9"
   },
   "iam:ListInstanceProfilesForRole": {
    "exit_code": 200,
@@ -2236,7 +2364,7 @@
      null
     ]
    ],
-   "resources": "5197861ec9ac62cf"
+   "resources": "4077a2f92c423cfc"
   },
   "iam:ListMFADevices": {
    "exit_code": 200,
@@ -2248,7 +2376,7 @@
      null
     ]
    ],
-   "resources": "ed8b14395a16d9e4"
+   "resources": "ad902ab3b2f7e4e2"
   },
   "iam:ListPolicies": {
    "exit_code": 200,
@@ -2260,7 +2388,7 @@
      null
     ]
    ],
-   "resources": "a89cc9fc1d1dc11c"
+   "resources": "f90ffd0c959ea869"
   },
   "iam:ListRolePolicies": {
    "exit_code": 0,
@@ -2272,7 +2400,7 @@
      null
     ]
    ],
-   "resources": "4b02b3455d618d2b"
+   "resources": "0dfc864ee615f553"
   },
   "iam:ListRoleTags": {
    "exit_code": 200,
@@ -2290,7 +2418,7 @@
      null
     ]
    ],
-   "resources": "54776818bb903156"
+   "resources": "b4a58c565ad16bcc"
   },
   "iam:ListRoles": {
    "exit_code": 200,
@@ -2302,7 +2430,7 @@
      null
     ]
    ],
-   "resources": "f47704db2c0aca35"
+   "resources": "43970cc0cbd743fe"
   },
   "iam:ListUserPolicies": {
    "exit_code": 0,
@@ -2314,7 +2442,7 @@
      null
     ]
    ],
-   "resources": "8042b6575c797826"
+   "resources": "c2247330c3a9f82c"
   },
   "iam:ListUserTags": {
    "exit_code": 200,
@@ -2332,7 +2460,7 @@
      null
     ]
    ],
-   "resources": "f0e1d8cdf50274c6"
+   "resources": "59213ca10b878e0d"
   },
   "iam:ListUsers": {
    "exit_code": 200,
@@ -2344,7 +2472,7 @@
      null
     ]
    ],
-   "resources": "b14a5bfe5c9be7cb"
+   "resources": "9d339467f7f72bfc"
   }
  },
  "requests": {
@@ -2352,7 +2480,7 @@
   "iam:GenerateCredentialReport": 1,
   "iam:GetAccountPasswordPolicy": 1,
   "iam:GetCredentialReport": 1,
-  "iam:GetGroup": 4,
+  "iam:GetGroup": 8,
   "iam:GetGroupPolicy": 16,
   "iam:GetLoginProfile": 4,
   "iam:GetPolicyVersion": 4,
@@ -2360,7 +2488,7 @@
   "iam:GetRolePolicy": 16,
   "iam:GetUser": 4,
   "iam:GetUserPolicy": 16,
-  "iam:ListAccessKeys": 4,
+  "iam:ListAccessKeys": 8,
   "iam:ListAttachedGroupPolicies": 8,
   "iam:ListAttachedRolePolicies": 8,
   "iam:ListAttachedUserPolicies": 8,
@@ -2369,13 +2497,13 @@
   "iam:ListGroups": 2,
   "iam:ListGroupsForUser": 8,
   "iam:ListInstanceProfilesForRole": 8,
-  "iam:ListMFADevices": 5,
+  "iam:ListMFADevices": 10,
   "iam:ListPolicies": 2,
   "iam:ListRolePolicies": 8,
-  "iam:ListRoleTags": 4,
+  "iam:ListRoleTags": 8,
   "iam:ListRoles": 2,
   "iam:ListUserPolicies": 8,
-  "iam:ListUserTags": 4,
+  "iam:ListUserTags": 8,
   "iam:ListUsers": 2,
   "sts:GetCallerIdentity": 5
  },
@@ -2644,7 +2772,9 @@
     "policies_counts": 4,
     "users": [
      "UserId-11xxxxxxx",
-     "UserId-12xxxxxxx"
+     "UserId-12xxxxxxx",
+     "UserId-21xxxxxxx",
+     "UserId-22xxxxxxx"
     ]
    },
    "sg-0000000000012": {
@@ -2778,7 +2908,9 @@
     "policies_counts": 4,
     "users": [
      "UserId-11xxxxxxx",
-     "UserId-12xxxxxxx"
+     "UserId-12xxxxxxx",
+     "UserId-21xxxxxxx",
+     "UserId-22xxxxxxx"
     ]
    },
    "sg-0000000000021": {
@@ -2912,7 +3044,9 @@
     "policies_counts": 4,
     "users": [
      "UserId-11xxxxxxx",
-     "UserId-12xxxxxxx"
+     "UserId-12xxxxxxx",
+     "UserId-21xxxxxxx",
+     "UserId-22xxxxxxx"
     ]
    },
    "sg-0000000000022": {
@@ -3046,7 +3180,9 @@
     "policies_counts": 4,
     "users": [
      "UserId-11xxxxxxx",
-     "UserId-12xxxxxxx"
+     "UserId-12xxxxxxx",
+     "UserId-21xxxxxxx",
+     "UserId-22xxxxxxx"
     ]
    }
   },
@@ -4452,6 +4588,14 @@
      {
       "Key": "Key-12-766",
       "Value": "Value-12-965"
+     },
+     {
+      "Key": "Key-21-766",
+      "Value": "Value-21-965"
+     },
+     {
+      "Key": "Key-22-766",
+      "Value": "Value-22-965"
      }
     ],
     "arn": "arn:aws:iam::111111111111:role/11",
@@ -4663,6 +4807,14 @@
      {
       "Key": "Key-12-744",
       "Value": "Value-12-542"
+     },
+     {
+      "Key": "Key-21-744",
+      "Value": "Value-21-542"
+     },
+     {
+      "Key": "Key-22-744",
+      "Value": "Value-22-542"
      }
     ],
     "arn": "arn:aws:iam::111111111111:role/12",
@@ -4874,6 +5026,14 @@
      {
       "Key": "Key-12-563",
       "Value": "Value-12-944"
+     },
+     {
+      "Key": "Key-21-563",
+      "Value": "Value-21-944"
+     },
+     {
+      "Key": "Key-22-563",
+      "Value": "Value-22-944"
      }
     ],
     "arn": "arn:aws:iam::111111111111:role/21",
@@ -5085,6 +5245,14 @@
      {
       "Key": "Key-12-893",
       "Value": "Value-12-379"
+     },
+     {
+      "Key": "Key-21-893",
+      "Value": "Value-21-379"
+     },
+     {
+      "Key": "Key-22-893",
+      "Value": "Value-22-379"
      }
     ],
     "arn": "arn:aws:iam::111111111111:role/22",
@@ -5318,6 +5486,18 @@
       "CreateDate": "2020-10-25 03:04:05+00:00",
       "Status": "Active",
       "UserName": "UserName-11"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-21xx",
+      "CreateDate": "2020-06-06 03:04:05+00:00",
+      "Status": "Inactive",
+      "UserName": "UserName-11"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-22xx",
+      "CreateDate": "2020-05-27 03:04:05+00:00",
+      "Status": "Active",
+      "UserName": "UserName-11"
      }
     ],
     "CreateDate": "2020-01-17 03:04:05+00:00",
@@ -5336,6 +5516,16 @@
       "EnableDate": "2020-03-10 03:04:05+00:00",
       "SerialNumber": "SerialNumber-12-852",
       "UserName": "UserName-11"
+     },
+     {
+      "EnableDate": "2020-02-24 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-21-852",
+      "UserName": "UserName-11"
+     },
+     {
+      "EnableDate": "2020-07-23 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-22-852",
+      "UserName": "UserName-11"
      }
     ],
     "PasswordLastUsed": "2020-10-20 03:04:05+00:00",
@@ -5352,6 +5542,14 @@
      {
       "Key": "Key-12-390",
       "Value": "Value-12-766"
+     },
+     {
+      "Key": "Key-21-390",
+      "Value": "Value-21-766"
+     },
+     {
+      "Key": "Key-22-390",
+      "Value": "Value-22-766"
      }
     ],
     "arn": "arn:aws:iam::111111111111:user/11",
@@ -5505,11 +5703,7 @@
     ],
     "policies_counts": 4,
     "tags": {
-     "IsTruncated": true,
-     "Marker": "second-page-----------------------------",
-     "ResponseMetadata": {
-      "HTTPStatusCode": 200
-     },
+     "IsTruncated": false,
      "Tags": [
       {
        "Key": "Key-11-390",
@@ -5518,6 +5712,14 @@
       {
        "Key": "Key-12-390",
        "Value": "Value-12-766"
+      },
+      {
+       "Key": "Key-21-390",
+       "Value": "Value-21-766"
+      },
+      {
+       "Key": "Key-22-390",
+       "Value": "Value-22-766"
       }
      ]
     }
@@ -5534,6 +5736,18 @@
       "AccessKeyId": "AccessKeyId-12xx",
       "CreateDate": "2020-05-13 03:04:05+00:00",
       "Status": "Active",
+      "UserName": "UserName-12"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-21xx",
+      "CreateDate": "2020-04-20 03:04:05+00:00",
+      "Status": "Inactive",
+      "UserName": "UserName-12"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-22xx",
+      "CreateDate": "2020-01-21 03:04:05+00:00",
+      "Status": "Expired",
       "UserName": "UserName-12"
      }
     ],
@@ -5553,6 +5767,16 @@
       "EnableDate": "2020-02-04 03:04:05+00:00",
       "SerialNumber": "SerialNumber-12-133",
       "UserName": "UserName-12"
+     },
+     {
+      "EnableDate": "2020-04-03 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-21-133",
+      "UserName": "UserName-12"
+     },
+     {
+      "EnableDate": "2020-01-24 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-22-133",
+      "UserName": "UserName-12"
      }
     ],
     "PasswordLastUsed": "2020-05-23 03:04:05+00:00",
@@ -5569,6 +5793,14 @@
      {
       "Key": "Key-12-320",
       "Value": "Value-12-901"
+     },
+     {
+      "Key": "Key-21-320",
+      "Value": "Value-21-901"
+     },
+     {
+      "Key": "Key-22-320",
+      "Value": "Value-22-901"
      }
     ],
     "arn": "arn:aws:iam::111111111111:user/12",
@@ -5713,7 +5945,7 @@
     "p6d_data_access_status": "unknown",
     "p6d_data_path_details": [],
     "p6d_data_path_status": "unknown",
-    "persistent_key_review_status": "active",
+    "persistent_key_review_status": "unknown",
     "policies": [
      "PolicyId-11xxxxx",
      "PolicyId-12xxxxx",
@@ -5722,11 +5954,7 @@
     ],
     "policies_counts": 4,
     "tags": {
-     "IsTruncated": true,
-     "Marker": "second-page-----------------------------",
-     "ResponseMetadata": {
-      "HTTPStatusCode": 200
-     },
+     "IsTruncated": false,
      "Tags": [
       {
        "Key": "Key-11-320",
@@ -5735,6 +5963,14 @@
       {
        "Key": "Key-12-320",
        "Value": "Value-12-901"
+      },
+      {
+       "Key": "Key-21-320",
+       "Value": "Value-21-901"
+      },
+      {
+       "Key": "Key-22-320",
+       "Value": "Value-22-901"
       }
      ]
     }
@@ -5751,6 +5987,18 @@
       "AccessKeyId": "AccessKeyId-12xx",
       "CreateDate": "2020-03-17 03:04:05+00:00",
       "Status": "Inactive",
+      "UserName": "UserName-21"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-21xx",
+      "CreateDate": "2020-08-07 03:04:05+00:00",
+      "Status": "Inactive",
+      "UserName": "UserName-21"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-22xx",
+      "CreateDate": "2020-04-11 03:04:05+00:00",
+      "Status": "Active",
       "UserName": "UserName-21"
      }
     ],
@@ -5770,6 +6018,16 @@
       "EnableDate": "2020-09-20 03:04:05+00:00",
       "SerialNumber": "SerialNumber-12-294",
       "UserName": "UserName-21"
+     },
+     {
+      "EnableDate": "2020-10-03 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-21-294",
+      "UserName": "UserName-21"
+     },
+     {
+      "EnableDate": "2020-09-11 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-22-294",
+      "UserName": "UserName-21"
      }
     ],
     "PasswordLastUsed": "2020-02-22 03:04:05+00:00",
@@ -5786,6 +6044,14 @@
      {
       "Key": "Key-12-987",
       "Value": "Value-12-107"
+     },
+     {
+      "Key": "Key-21-987",
+      "Value": "Value-21-107"
+     },
+     {
+      "Key": "Key-22-987",
+      "Value": "Value-22-107"
      }
     ],
     "arn": "arn:aws:iam::111111111111:user/21",
@@ -5930,7 +6196,7 @@
     "p6d_data_access_status": "unknown",
     "p6d_data_path_details": [],
     "p6d_data_path_status": "unknown",
-    "persistent_key_review_status": "none",
+    "persistent_key_review_status": "active",
     "policies": [
      "PolicyId-11xxxxx",
      "PolicyId-12xxxxx",
@@ -5939,11 +6205,7 @@
     ],
     "policies_counts": 4,
     "tags": {
-     "IsTruncated": true,
-     "Marker": "second-page-----------------------------",
-     "ResponseMetadata": {
-      "HTTPStatusCode": 200
-     },
+     "IsTruncated": false,
      "Tags": [
       {
        "Key": "Key-11-987",
@@ -5952,6 +6214,14 @@
       {
        "Key": "Key-12-987",
        "Value": "Value-12-107"
+      },
+      {
+       "Key": "Key-21-987",
+       "Value": "Value-21-107"
+      },
+      {
+       "Key": "Key-22-987",
+       "Value": "Value-22-107"
       }
      ]
     }
@@ -5968,6 +6238,18 @@
       "AccessKeyId": "AccessKeyId-12xx",
       "CreateDate": "2020-10-14 03:04:05+00:00",
       "Status": "Active",
+      "UserName": "UserName-22"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-21xx",
+      "CreateDate": "2020-08-16 03:04:05+00:00",
+      "Status": "Active",
+      "UserName": "UserName-22"
+     },
+     {
+      "AccessKeyId": "AccessKeyId-22xx",
+      "CreateDate": "2020-06-27 03:04:05+00:00",
+      "Status": "Inactive",
       "UserName": "UserName-22"
      }
     ],
@@ -5987,6 +6269,16 @@
       "EnableDate": "2020-07-31 03:04:05+00:00",
       "SerialNumber": "SerialNumber-12-327",
       "UserName": "UserName-22"
+     },
+     {
+      "EnableDate": "2020-07-10 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-21-327",
+      "UserName": "UserName-22"
+     },
+     {
+      "EnableDate": "2020-04-11 03:04:05+00:00",
+      "SerialNumber": "SerialNumber-22-327",
+      "UserName": "UserName-22"
      }
     ],
     "PasswordLastUsed": "2020-05-18 03:04:05+00:00",
@@ -6003,6 +6295,14 @@
      {
       "Key": "Key-12-733",
       "Value": "Value-12-784"
+     },
+     {
+      "Key": "Key-21-733",
+      "Value": "Value-21-784"
+     },
+     {
+      "Key": "Key-22-733",
+      "Value": "Value-22-784"
      }
     ],
     "arn": "arn:aws:iam::111111111111:user/22",
@@ -6156,11 +6456,7 @@
     ],
     "policies_counts": 4,
     "tags": {
-     "IsTruncated": true,
-     "Marker": "second-page-----------------------------",
-     "ResponseMetadata": {
-      "HTTPStatusCode": 200
-     },
+     "IsTruncated": false,
      "Tags": [
       {
        "Key": "Key-11-733",
@@ -6169,6 +6465,14 @@
       {
        "Key": "Key-12-733",
        "Value": "Value-12-784"
+      },
+      {
+       "Key": "Key-21-733",
+       "Value": "Value-21-784"
+      },
+      {
+       "Key": "Key-22-733",
+       "Value": "Value-22-784"
       }
      ]
     }
@@ -6176,16 +6480,16 @@
   },
   "users_count": 4
  },
- "second_page_not_read": [
-  "iam:GetGroup",
-  "iam:ListAccessKeys",
-  "iam:ListMFADevices",
-  "iam:ListRoleTags",
-  "iam:ListUserTags"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [
+   [
+    "iam",
+    "failed",
+    "ListMFADevicesThrottlingException",
+    null
+   ],
    [
     "iam",
     "failed",
@@ -6211,6 +6515,6 @@
     null
    ]
   ],
-  "resources": "147f504f3e927ce8"
+  "resources": "b9ad553ac401c807"
  }
 }

@@ -8,7 +8,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 - [Plan](.scratch/pci-05/spec.md) approved (E-50): own code is moved and not written again. [Ticket 104](.scratch/pci-01r/issues/104-collection-reference.md) is done. **Before:** a resource that a collector loses could go unnoticed. **After:** 27 services have a record of resources, gaps, requests and refusals,
   made from generated answers with every field of the SDK. No production code changed.
-- Found: four faults, two of which end a scan without a report ([X-40 to X-43](docs/pci/PCI-02/DISAGREEMENTS.md)). Open, for the owner.
+- Found and repaired by decision of the owner (E-51, [ticket 105](.scratch/pci-01r/issues/105-collection-repairs.md)): eleven AWS listings read one page only, and a refused list of security groups cost the whole report. **Accounts with long lists can have more findings.**
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.
 
 ## PCI-04 is done: the engine of Scout Suite is gone (2026-12-26)

@@ -1,13 +1,6 @@
 {
  "exit_code": 0,
- "gaps": [
-  [
-   "s3",
-   "partial",
-   "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-   null
-  ]
- ],
+ "gaps": [],
  "necessary_fields_only": {
   "exit_code": 200,
   "gaps": [
@@ -1277,15 +1270,9 @@
      "partial",
      "RegionOptInUnverified",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "5c313ba2f5fdcf5e"
+   "resources": "3d5a14e52bf1a125"
   },
   "s3:GetBucketAcl": {
    "exit_code": 200,
@@ -1301,15 +1288,9 @@
      "partial",
      "ExposureEvidenceUnknown",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "62c4a1a268345527"
+   "resources": "ad4ee43bf3ae3250"
   },
   "s3:GetBucketEncryption": {
    "exit_code": 200,
@@ -1325,15 +1306,9 @@
      "partial",
      "BucketEncryption",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "e662cd72bd9f9dc2"
+   "resources": "71cbb68fdd1f02d6"
   },
   "s3:GetBucketLocation": {
    "exit_code": 200,
@@ -1341,11 +1316,11 @@
     [
      "s3",
      "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     "UnclassifiedError",
      null
     ]
    ],
-   "resources": "1fcb7040dedd1c1f"
+   "resources": "dccfac6ec3c837fb"
   },
   "s3:GetBucketLogging": {
    "exit_code": 200,
@@ -1353,11 +1328,11 @@
     [
      "s3",
      "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     "UnclassifiedError",
      null
     ]
    ],
-   "resources": "3a524ecd57d8caa8"
+   "resources": "ed9a236230460143"
   },
   "s3:GetBucketOwnershipControls": {
    "exit_code": 200,
@@ -1367,15 +1342,9 @@
      "partial",
      "BucketOwnership",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "d3cb26b99931b6e3"
+   "resources": "c5499c5796011357"
   },
   "s3:GetBucketPolicy": {
    "exit_code": 200,
@@ -1395,17 +1364,11 @@
     [
      "s3",
      "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
-    ],
-    [
-     "s3",
-     "partial",
      "SecureTransportEvidence",
      null
     ]
    ],
-   "resources": "d3741cb8ccf39a8e"
+   "resources": "edf65ed8f2857793"
   },
   "s3:GetBucketPolicyStatus": {
    "exit_code": 200,
@@ -1421,15 +1384,9 @@
      "partial",
      "ExposureEvidenceUnknown",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "3419cf3dd0a75c16"
+   "resources": "13bb75f5156332ba"
   },
   "s3:GetBucketTagging": {
    "exit_code": 200,
@@ -1439,15 +1396,9 @@
      "partial",
      "BucketTagsUnavailable",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "ff3415bf4330b906"
+   "resources": "8def38a8b590182d"
   },
   "s3:GetBucketVersioning": {
    "exit_code": 200,
@@ -1455,11 +1406,11 @@
     [
      "s3",
      "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     "UnclassifiedError",
      null
     ]
    ],
-   "resources": "f2a9557de5ac46e4"
+   "resources": "dbe38f34e25e3505"
   },
   "s3:GetBucketWebsite": {
    "exit_code": 200,
@@ -1467,11 +1418,11 @@
     [
      "s3",
      "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
+     "UnclassifiedError",
      null
     ]
    ],
-   "resources": "3ce6c7c643b2d7a8"
+   "resources": "59abe5c097a59f60"
   },
   "s3:GetPublicAccessBlock": {
    "exit_code": 200,
@@ -1481,15 +1432,9 @@
      "partial",
      "BucketPublicAccessBlock",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "9b05f9a96c653c1a"
+   "resources": "736214373bba4e4d"
   },
   "s3:ListBuckets": {
    "exit_code": 200,
@@ -1499,15 +1444,9 @@
      "failed",
      "ListBuckets",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "34b5e6afade0c2a1"
+   "resources": "43b03060ba4ec343"
   },
   "s3:ListDirectoryBuckets": {
    "exit_code": 0,
@@ -1517,15 +1456,9 @@
      "denied",
      "ListDirectoryBuckets-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "652736e722ff4bbb"
+   "resources": "23b71dd38426181d"
   },
   "s3control:GetAccessGrantsInstance": {
    "exit_code": 0,
@@ -1535,15 +1468,9 @@
      "denied",
      "GetAccessGrantsInstance-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "1cb1bbfdc541ea2d"
+   "resources": "afef261fb91ff10a"
   },
   "s3control:GetAccessGrantsInstanceResourcePolicy": {
    "exit_code": 0,
@@ -1553,15 +1480,9 @@
      "denied",
      "GetAccessGrantsInstanceResourcePolicy-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "c911a0b2b737aafc"
+   "resources": "22a458da347a96eb"
   },
   "s3control:GetAccessPoint": {
    "exit_code": 0,
@@ -1571,15 +1492,9 @@
      "denied",
      "GetAccessPoint-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "ffb4cc1d8eaf9f36"
+   "resources": "f02ad3579167c772"
   },
   "s3control:GetAccessPointPolicy": {
    "exit_code": 0,
@@ -1589,15 +1504,9 @@
      "denied",
      "GetAccessPointPolicy-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "1a37ac4024d44468"
+   "resources": "40ee31f6e4e18402"
   },
   "s3control:GetAccessPointPolicyStatus": {
    "exit_code": 0,
@@ -1607,15 +1516,9 @@
      "denied",
      "GetAccessPointPolicyStatus-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "909eb0e764365339"
+   "resources": "51edd6c0157e0526"
   },
   "s3control:GetAccessPointScope": {
    "exit_code": 0,
@@ -1625,15 +1528,9 @@
      "denied",
      "GetAccessPointScope-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "8901f27d6fbdd1a8"
+   "resources": "0a9287e933eaf284"
   },
   "s3control:GetMultiRegionAccessPoint": {
    "exit_code": 0,
@@ -1643,15 +1540,9 @@
      "denied",
      "GetMultiRegionAccessPoint-AccessDenied-us-west-2",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "bca1a347ae9658da"
+   "resources": "42d59cb0448523ff"
   },
   "s3control:GetMultiRegionAccessPointPolicy": {
    "exit_code": 0,
@@ -1673,15 +1564,9 @@
      "denied",
      "GetMultiRegionAccessPointPolicyStatus-AccessDenied-us-west-2",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "e0db4cc1d4338a4c"
+   "resources": "be6bcbaf907d08dc"
   },
   "s3control:GetPublicAccessBlock": {
    "exit_code": 200,
@@ -1691,15 +1576,9 @@
      "partial",
      "AccountPublicAccessBlock",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "1446db123dd922c0"
+   "resources": "3a0db75237d4d590"
   },
   "s3control:ListAccessGrants": {
    "exit_code": 0,
@@ -1709,15 +1588,9 @@
      "denied",
      "ListAccessGrants-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "de09ecf221547a0c"
+   "resources": "04bb3743e5d77509"
   },
   "s3control:ListAccessGrantsInstances": {
    "exit_code": 0,
@@ -1727,15 +1600,9 @@
      "denied",
      "ListAccessGrantsInstances-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "4a98d961239d9854"
+   "resources": "1b788b31958e901f"
   },
   "s3control:ListAccessGrantsLocations": {
    "exit_code": 0,
@@ -1745,15 +1612,9 @@
      "denied",
      "ListAccessGrantsLocations-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "be5287b52445570c"
+   "resources": "a4dbe2941bdcab98"
   },
   "s3control:ListAccessPoints": {
    "exit_code": 0,
@@ -1763,15 +1624,9 @@
      "denied",
      "ListAccessPoints-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "1a7d761668a54916"
+   "resources": "a4365f4f8a9d1f33"
   },
   "s3control:ListAccessPointsForDirectoryBuckets": {
    "exit_code": 0,
@@ -1781,15 +1636,9 @@
      "denied",
      "ListAccessPointsForDirectoryBuckets-AccessDenied-eu-west-1",
      null
-    ],
-    [
-     "s3",
-     "partial",
-     "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-     null
     ]
    ],
-   "resources": "f0494ae61724cabf"
+   "resources": "9d31f1dd9547b7d1"
   },
   "s3control:ListMultiRegionAccessPoints": {
    "exit_code": 0,
@@ -1843,10 +1692,10 @@
    "access_grants_instances_count": 2,
    "access_grants_locations_count": 2,
    "access_points_count": 2,
-   "coverage_status": "incomplete",
+   "coverage_status": "complete",
    "directory_access_points_count": 4,
    "directory_buckets_count": 4,
-   "mrap_collection_status": "incomplete",
+   "mrap_collection_status": "complete",
    "multi_region_access_points": {
     "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc": {
      "Alias": "Alias-1-710",
@@ -1866,7 +1715,7 @@
       }
      ],
      "Status": "DELETING",
-     "detail_complete": false,
+     "detail_complete": true,
      "detail_verified": true,
      "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
      "m10q_bucket_target_status": "partial",
@@ -1878,9 +1727,31 @@
       }
      ],
      "name": "Name-12",
-     "policy_document": null,
+     "policy_document": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
      "policy_public": false,
-     "policy_status": "unknown",
+     "policy_status": "verified",
      "public_policy_review": false,
      "region": "us-west-2"
     },
@@ -1902,7 +1773,7 @@
       }
      ],
      "Status": "PARTIALLY_DELETED",
-     "detail_complete": false,
+     "detail_complete": true,
      "detail_verified": true,
      "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
      "m10q_bucket_target_status": "partial",
@@ -1914,9 +1785,31 @@
       }
      ],
      "name": "Name-11",
-     "policy_document": null,
+     "policy_document": {
+      "Statement": [
+       {
+        "Action": [
+         "s3:GetObject"
+        ],
+        "Condition": {
+         "Bool": {
+          "aws:SecureTransport": "true"
+         }
+        },
+        "Effect": "Allow",
+        "Principal": {
+         "AWS": "arn:aws:iam::111111111111:root"
+        },
+        "Resource": [
+         "arn:aws:s3:::reports/*"
+        ],
+        "Sid": "Read"
+       }
+      ],
+      "Version": "2012-10-17"
+     },
      "policy_public": false,
-     "policy_status": "unknown",
+     "policy_status": "verified",
      "public_policy_review": false,
      "region": "us-west-2"
     }
@@ -2844,7 +2737,7 @@
     },
     "m10q_backup_evidence_gap": false,
     "m10q_s3_entrypoint_count": 0,
-    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoint_inventory_status": "complete",
     "m10q_s3_entrypoints": [],
     "m10q_s3_public_access_point_count": 0,
     "name": "Name-12",
@@ -2967,7 +2860,7 @@
     },
     "m10q_backup_evidence_gap": false,
     "m10q_s3_entrypoint_count": 0,
-    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoint_inventory_status": "complete",
     "m10q_s3_entrypoints": [],
     "m10q_s3_public_access_point_count": 0,
     "name": "Name-11",
@@ -3090,7 +2983,7 @@
     },
     "m10q_backup_evidence_gap": false,
     "m10q_s3_entrypoint_count": 0,
-    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoint_inventory_status": "complete",
     "m10q_s3_entrypoints": [],
     "m10q_s3_public_access_point_count": 0,
     "name": "Name-21",
@@ -3213,7 +3106,7 @@
     },
     "m10q_backup_evidence_gap": false,
     "m10q_s3_entrypoint_count": 0,
-    "m10q_s3_entrypoint_inventory_status": "unknown",
+    "m10q_s3_entrypoint_inventory_status": "complete",
     "m10q_s3_entrypoints": [],
     "m10q_s3_public_access_point_count": 0,
     "name": "Name-22",
@@ -3291,7 +3184,7 @@
      "unknown": 0
     },
     "s3_advanced": {
-     "advanced_inventory_status": "incomplete",
+     "advanced_inventory_status": "complete",
      "bucket_listing_status": "complete",
      "counts": {
       "access_grants": 2,
@@ -3302,7 +3195,7 @@
       "multi_region_access_points": 2
      },
      "same_account_reference_gaps": [],
-     "status": "partial"
+     "status": "complete"
     },
     "s3_backup_plans": {
      "count": 4
@@ -3346,14 +3239,8 @@
     "failed",
     "ListDirectoryBuckets-ThrottlingException-eu-west-1",
     null
-   ],
-   [
-    "s3",
-    "partial",
-    "GetMultiRegionAccessPointPolicyMalformed-us-west-2",
-    null
    ]
   ],
-  "resources": "fbf5fa497a7d301f"
+  "resources": "d47706604cb95266"
  }
 }

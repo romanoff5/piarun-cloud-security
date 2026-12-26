@@ -1,5 +1,6 @@
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.base import AWSBaseFacade
+from ScoutSuite.providers.aws.facade.listings import every_page
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently, map_concurrently
 
@@ -39,8 +40,7 @@ class DynamoDBFacade(AWSBaseFacade):
         client = AWSFacadeUtils.get_client('dynamodb', self.session, region)
 
         try:
-            summaries = await run_concurrently(lambda: client.list_backups(TableName=table['TableName']))
-            table['BackupSummaries'] = summaries.get('BackupSummaries')
+            table['BackupSummaries'] = await every_page(client, 'list_backups', 'BackupSummaries', TableName=table['TableName'])
         except Exception as e:
             if 'ResourceNotFoundException' in str(e):
                 print_warning('Failed to list DynamoDB table backups: {}'.format(e))
@@ -64,9 +64,7 @@ class DynamoDBFacade(AWSBaseFacade):
         client = AWSFacadeUtils.get_client('dynamodb', self.session, region)
 
         try:
-            tags = await run_concurrently(
-                lambda: client.list_tags_of_resource(ResourceArn=table['TableArn']))
-            table['tags'] = tags.get('Tags')
+            table['tags'] = await every_page(client, 'list_tags_of_resource', 'Tags', ResourceArn=table['TableArn'])
         except Exception as e:
             if 'ResourceNotFoundException' in str(e):
                 print_warning('Failed to describe DynamoDB table tags: {}'.format(e))

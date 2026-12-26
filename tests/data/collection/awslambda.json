@@ -36,7 +36,7 @@
      null
     ]
    ],
-   "resources": "28f26f5e27ab3977"
+   "resources": "8b427dcae9f887bf"
   },
   "iam:GetPolicy": {
    "exit_code": 200,
@@ -96,7 +96,7 @@
      null
     ]
    ],
-   "resources": "8e09943f68533028"
+   "resources": "489f628a9598ec8d"
   },
   "lambda:ListFunctions": {
    "exit_code": 200,
@@ -113,10 +113,10 @@
  },
  "requests": {
   "ec2:DescribeRegions": 1,
-  "iam:GetPolicy": 8,
-  "iam:GetPolicyVersion": 8,
+  "iam:GetPolicy": 16,
+  "iam:GetPolicyVersion": 16,
   "iam:GetRole": 4,
-  "iam:ListAttachedRolePolicies": 4,
+  "iam:ListAttachedRolePolicies": 8,
   "lambda:GetPolicy": 4,
   "lambda:ListFunctions": 2,
   "sts:GetCallerIdentity": 6
@@ -266,9 +266,99 @@
          },
          "PolicyArn": "arn:aws:iam::111111111111:policy/12",
          "PolicyName": "PolicyName-12"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/21",
+         "PolicyName": "PolicyName-21"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/22",
+         "PolicyName": "PolicyName-22"
         }
        ],
        "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
         {
          "Action": [
           "s3:GetObject"
@@ -463,9 +553,99 @@
          },
          "PolicyArn": "arn:aws:iam::111111111111:policy/12",
          "PolicyName": "PolicyName-12"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/21",
+         "PolicyName": "PolicyName-21"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/22",
+         "PolicyName": "PolicyName-22"
         }
        ],
        "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
         {
          "Action": [
           "s3:GetObject"
@@ -660,9 +840,99 @@
          },
          "PolicyArn": "arn:aws:iam::111111111111:policy/12",
          "PolicyName": "PolicyName-12"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/21",
+         "PolicyName": "PolicyName-21"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/22",
+         "PolicyName": "PolicyName-22"
         }
        ],
        "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
         {
          "Action": [
           "s3:GetObject"
@@ -857,9 +1127,99 @@
          },
          "PolicyArn": "arn:aws:iam::111111111111:policy/12",
          "PolicyName": "PolicyName-12"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/21",
+         "PolicyName": "PolicyName-21"
+        },
+        {
+         "Document": {
+          "Statement": [
+           {
+            "Action": [
+             "s3:GetObject"
+            ],
+            "Condition": {
+             "Bool": {
+              "aws:SecureTransport": "true"
+             }
+            },
+            "Effect": "Allow",
+            "Principal": {
+             "AWS": "arn:aws:iam::111111111111:root"
+            },
+            "Resource": [
+             "arn:aws:s3:::reports/*"
+            ],
+            "Sid": "Read"
+           }
+          ],
+          "Version": "2012-10-17"
+         },
+         "PolicyArn": "arn:aws:iam::111111111111:policy/22",
+         "PolicyName": "PolicyName-22"
         }
        ],
        "policy_statements": [
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
+        {
+         "Action": [
+          "s3:GetObject"
+         ],
+         "Condition": {
+          "Bool": {
+           "aws:SecureTransport": "true"
+          }
+         },
+         "Effect": "Allow",
+         "Principal": {
+          "AWS": "arn:aws:iam::111111111111:root"
+         },
+         "Resource": [
+          "arn:aws:s3:::reports/*"
+         ],
+         "Sid": "Read"
+        },
         {
          "Action": [
           "s3:GetObject"
@@ -923,9 +1283,7 @@
   },
   "regions_count": 1
  },
- "second_page_not_read": [
-  "iam:ListAttachedRolePolicies"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [

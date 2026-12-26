@@ -17,7 +17,7 @@ _ECR = 'AWS_ECR_REPOSITORY'
 def _issue(scope, reason):
     context = get_current_run_context()
     if context is not None:
-        context.record_collection_issue('partial', scope, 'M10Q:' + reason)
+        context.record_collection_issue('partial', scope, 'M10Q-' + reason)
 
 
 def _regions(services, name, selected):

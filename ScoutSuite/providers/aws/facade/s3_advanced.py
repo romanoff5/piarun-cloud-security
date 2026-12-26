@@ -4,11 +4,11 @@ No S3 object/body, grant credentials or sampled data is retrieved. A denied or
 failed API never produces a verified empty inventory or a passing exposure test.
 """
 import asyncio
-import json
 
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import get_current_run_context
+from ScoutSuite.providers.aws.facade.s3_policies import as_policy, multi_region_policies
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.utils import run_concurrently
 from ScoutSuite.providers.utils import get_non_provider_id
@@ -25,16 +25,6 @@ PAGE_SIZE = 100
 MAX_PAGES = 1000
 MAX_ITEMS = 100000
 REGION_CONCURRENCY = 4
-
-
-def _as_policy(raw):
-    if not isinstance(raw, str):
-        return None
-    try:
-        parsed = json.loads(raw)
-    except (ValueError, TypeError):
-        return None
-    return parsed if isinstance(parsed, dict) else None
 
 
 class S3AdvancedFacade:
@@ -147,7 +137,7 @@ class S3AdvancedFacade:
         record['policy_status'] = ('absent' if policy is ABSENT else
                                    'verified' if policy is not None else 'unknown')
         if isinstance(policy, dict):
-            record['policy_document'] = _as_policy(policy.get('Policy'))
+            record['policy_document'] = as_policy(policy.get('Policy'))
             if record['policy_document'] is None:
                 record['policy_status'] = 'unknown'
                 self._issue('partial', 'GetAccessPointPolicyMalformed', region)
@@ -168,7 +158,7 @@ class S3AdvancedFacade:
         if policy is ABSENT:
             record['policy_status'] = 'absent'
         elif isinstance(policy, dict):
-            parsed = _as_policy(policy.get('Policy'))
+            parsed = as_policy(policy.get('Policy'))
             if parsed is not None:
                 record['policy_document'] = parsed
                 record['policy_status'] = 'verified'
@@ -271,7 +261,7 @@ class S3AdvancedFacade:
                 'absent' if policy is ABSENT else
                 'verified' if isinstance(policy, dict) else 'unknown')
             if isinstance(policy, dict):
-                data['access_grants_resource_policy'] = _as_policy(policy.get('Policy'))
+                data['access_grants_resource_policy'] = as_policy(policy.get('Policy'))
                 if data['access_grants_resource_policy'] is None:
                     data['access_grants_resource_policy_status'] = 'unknown'
                     self._issue('partial', 'AccessGrantsResourcePolicyMalformed', region)
@@ -330,7 +320,7 @@ class S3AdvancedFacade:
                 'absent' if policy is ABSENT else
                 'verified' if policy is not None else 'unknown')
             if isinstance(policy, dict):
-                record['policy_document'] = _as_policy(policy.get('Policy'))
+                record.update(multi_region_policies(policy))
                 if record['policy_document'] is None:
                     record['policy_status'] = 'unknown'
                     self._issue('partial', 'GetMultiRegionAccessPointPolicyMalformed', region)

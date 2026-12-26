@@ -5,6 +5,7 @@ import zlib
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.providers.aws.facade.listings import every_page
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.utils import get_and_set_concurrently
 from ScoutSuite.providers.utils import run_concurrently
@@ -162,17 +163,16 @@ class EC2Facade(AWSBaseFacade):
     async def get_vpcs(self, region: str):
         ec2_client = AWSFacadeUtils.get_client('ec2', self.session, region)
         try:
-            return await run_concurrently(lambda: ec2_client.describe_vpcs()['Vpcs'])
+            return await every_page(ec2_client, 'describe_vpcs', 'Vpcs')
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeVpcs', region=region)
             print_exception(f'Failed to describe EC2 VPC: {e}')
             return IncompleteList()
 
     async def get_images(self, region: str):
-        filters = [{'Name': 'owner-id', 'Values': [self.owner_id]}]
         client = AWSFacadeUtils.get_client('ec2', self.session, region)
         try:
-            return await run_concurrently(lambda: client.describe_images(Filters=filters)['Images'])
+            return await every_page(client, 'describe_images', 'Images', Filters=[{'Name': 'owner-id', 'Values': [self.owner_id]}])
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeImages', region=region)
             print_exception(f'Failed to get EC2 images: {e}')
@@ -277,7 +277,7 @@ class EC2Facade(AWSBaseFacade):
         ec2_client = AWSFacadeUtils.get_client('ec2', self.session, region)
         filters = [{'Name': 'vpc-id', 'Values': [vpc]}]
         try:
-            subnets = await run_concurrently(lambda: ec2_client.describe_subnets(Filters=filters)['Subnets'])
+            subnets = await every_page(ec2_client, 'describe_subnets', 'Subnets', Filters=filters)
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('ec2', e, 'DescribeSubnets', region=region)
             print_exception(f'Failed to describe EC2 subnets: {e}')

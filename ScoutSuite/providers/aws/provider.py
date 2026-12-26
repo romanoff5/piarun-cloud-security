@@ -216,12 +216,11 @@ class AWSProvider(BaseProvider):
     def _add_security_group_data_to_elbv2(self):
         def check_security_group_rules(lb, index, traffic_type):
             none = 'N/A'
-            if traffic_type == 'ingress':
-                output = 'valid_inbound_rules'
-            elif traffic_type == 'egress':
-                output = 'valid_outbound_rules'
-            for protocol in lb['security_groups'][index]['rules'][traffic_type]['protocols']:
-                for port in lb['security_groups'][index]['rules'][traffic_type]['protocols'][protocol]['ports']:
+            output = 'valid_inbound_rules' if traffic_type == 'ingress' else 'valid_outbound_rules'
+            # A group that is not in the list of EC2, for example because AWS refused the list, has no rules here.
+            rules = lb['security_groups'][index].get('rules', {}).get(traffic_type, {})
+            for protocol in rules.get('protocols', {}).values():
+                for port in protocol['ports']:
                     lb['security_groups'][index][output] = True
                     if port not in lb['listeners'] and port != none:
                         lb['security_groups'][index][output] = False

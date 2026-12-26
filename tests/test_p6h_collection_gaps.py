@@ -210,8 +210,8 @@ def ec2_inventory(broken=()):
         return copy.deepcopy(pages[paginator])
 
     client = Mock()
-    client.describe_vpcs.return_value = {'Vpcs': [
-        {'VpcId': 'vpc-1', 'CidrBlock': '10.0.0.0/16', 'IsDefault': False, 'State': 'available', 'OwnerId': '1'}]}
+    client.get_paginator.return_value.paginate.return_value = [{'Vpcs': [
+        {'VpcId': 'vpc-1', 'CidrBlock': '10.0.0.0/16', 'IsDefault': False, 'State': 'available', 'OwnerId': '1'}]}]
     facade = SimpleNamespace(partition='aws', ec2=ec2.EC2Facade(None, '1'))
     context = RunContext('aws').setup()
     try:

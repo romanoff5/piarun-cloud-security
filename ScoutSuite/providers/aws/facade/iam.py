@@ -5,6 +5,7 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.console import print_exception, print_warning
 from ScoutSuite.providers.aws.facade.basefacade import AWSBaseFacade
+from ScoutSuite.providers.aws.facade.listings import every_page
 from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.utils import normalize_policy_statements
 from ScoutSuite.providers.utils import get_non_provider_id, run_concurrently, get_and_set_concurrently
@@ -324,7 +325,7 @@ class IAMFacade(AWSBaseFacade):
 
     async def _get_and_set_user_tags(self, user: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
-        user['tags'] = client.list_user_tags(UserName=user['UserName'])
+        user['tags'] = {'Tags': await every_page(client, 'list_user_tags', 'Tags', UserName=user['UserName']), 'IsTruncated': False}
 
     async def get_roles(self):
         roles = await AWSFacadeUtils.get_all_pages('iam', None, self.session, 'list_roles', 'Roles')
@@ -409,7 +410,7 @@ class IAMFacade(AWSBaseFacade):
 
     async def _get_and_set_role_tags(self, role: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
-        role['tags'] = client.list_role_tags(RoleName=role['RoleName'])
+        role['tags'] = {'Tags': await every_page(client, 'list_role_tags', 'Tags', RoleName=role['RoleName']), 'IsTruncated': False}
 
     async def _get_and_set_role_profiles(self, role: {}):
         role['instance_profiles'], role['instance_profiles_inventory_status'] = {}, 'failed'
@@ -441,8 +442,7 @@ class IAMFacade(AWSBaseFacade):
     async def _get_and_set_user_access_keys(self, user: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
         try:
-            user['AccessKeys'] = await run_concurrently(
-                lambda: client.list_access_keys(UserName=user['UserName'])['AccessKeyMetadata'])
+            user['AccessKeys'] = await every_page(client, 'list_access_keys', 'AccessKeyMetadata', UserName=user['UserName'])
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('iam', e, 'ListAccessKeys')
             print_exception(f'Failed to list access keys: {e}')
@@ -453,8 +453,7 @@ class IAMFacade(AWSBaseFacade):
     async def get_user_mfa_devices(self, username: str):
         client = AWSFacadeUtils.get_client('iam', self.session)
         try:
-            return await run_concurrently(
-                lambda: client.list_mfa_devices(UserName=username)['MFADevices'])
+            return await every_page(client, 'list_mfa_devices', 'MFADevices', UserName=username)
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('iam', e, 'ListMFADevices')
             print_exception(f'Failed to list MFA devices for user: {e}')
@@ -473,7 +472,7 @@ class IAMFacade(AWSBaseFacade):
     async def _get_and_set_group_users(self, group: {}):
         client = AWSFacadeUtils.get_client('iam', self.session)
         try:
-            users = await run_concurrently(lambda: client.get_group(GroupName=group['GroupName'])['Users'])
+            users = await every_page(client, 'get_group', 'Users', GroupName=group['GroupName'])
             group['Users'] = [user['UserId'] for user in users]
         except Exception as e:
             AWSFacadeUtils.record_listing_failure('iam', e, 'GetGroup')

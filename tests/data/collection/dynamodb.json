@@ -36,7 +36,7 @@
      null
     ]
    ],
-   "resources": "f0b753116543e0bd"
+   "resources": "b7c091bd93b94e68"
   },
   "dynamodb:DescribeTable": {
    "exit_code": 200,
@@ -66,7 +66,7 @@
      null
     ]
    ],
-   "resources": "e02a557791dd33f3"
+   "resources": "464369e61b18adaa"
   },
   "dynamodb:ListTables": {
    "exit_code": 200,
@@ -90,7 +90,7 @@
      null
     ]
    ],
-   "resources": "db61d8b6acf856b2"
+   "resources": "e40b0dd529a313df"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -102,15 +102,15 @@
      null
     ]
    ],
-   "resources": "b4f29501754fdc1c"
+   "resources": "141dde4f9c453d01"
   }
  },
  "requests": {
   "dynamodb:DescribeContinuousBackups": 4,
   "dynamodb:DescribeTable": 4,
-  "dynamodb:ListBackups": 4,
+  "dynamodb:ListBackups": 8,
   "dynamodb:ListTables": 2,
-  "dynamodb:ListTagsOfResource": 4,
+  "dynamodb:ListTagsOfResource": 8,
   "ec2:DescribeRegions": 1,
   "sts:GetCallerIdentity": 6
  },
@@ -154,6 +154,30 @@
         "TableArn": "arn:aws:iam::111111111111:table/12",
         "TableId": "TableId-12",
         "TableName": "TableNames-22-667"
+       },
+       {
+        "BackupArn": "arn:aws:iam::111111111111:backup/21xx",
+        "BackupCreationDateTime": "2020-07-27 03:04:05+00:00",
+        "BackupExpiryDateTime": "2020-05-19 03:04:05+00:00",
+        "BackupName": "BackupName-21",
+        "BackupSizeBytes": 11,
+        "BackupStatus": "DELETED",
+        "BackupType": "USER",
+        "TableArn": "arn:aws:iam::111111111111:table/21",
+        "TableId": "TableId-21",
+        "TableName": "TableNames-22-667"
+       },
+       {
+        "BackupArn": "arn:aws:iam::111111111111:backup/22xx",
+        "BackupCreationDateTime": "2020-10-13 03:04:05+00:00",
+        "BackupExpiryDateTime": "2020-03-14 03:04:05+00:00",
+        "BackupName": "BackupName-22",
+        "BackupSizeBytes": 19,
+        "BackupStatus": "AVAILABLE",
+        "BackupType": "SYSTEM",
+        "TableArn": "arn:aws:iam::111111111111:table/22",
+        "TableId": "TableId-22",
+        "TableName": "TableNames-22-667"
        }
       ],
       "continuous_backups": {
@@ -193,6 +217,14 @@
        {
         "Key": "Key-12-73",
         "Value": "Value-12-779"
+       },
+       {
+        "Key": "Key-21-73",
+        "Value": "Value-21-779"
+       },
+       {
+        "Key": "Key-22-73",
+        "Value": "Value-22-779"
        }
       ]
      }
@@ -203,10 +235,7 @@
   "regions_count": 1,
   "tables_count": 1
  },
- "second_page_not_read": [
-  "dynamodb:ListBackups",
-  "dynamodb:ListTagsOfResource"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [

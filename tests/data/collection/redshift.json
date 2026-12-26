@@ -60,7 +60,7 @@
      null
     ]
    ],
-   "resources": "b57e3c92d63f5a18"
+   "resources": "6d9dd3a38d4c3829"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -90,7 +90,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "e6c88c4b62661d65"
+   "resources": "b0b48e0b1cde7133"
   },
   "redshift:DescribeClusterParameters": {
    "exit_code": 200,
@@ -102,7 +102,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "2e9fbd1bbe964a4a"
+   "resources": "74efd237c8ba882c"
   },
   "redshift:DescribeClusterSecurityGroups": {
    "exit_code": 200,
@@ -114,7 +114,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "b045775e670953ca"
+   "resources": "452ff6d2579276b9"
   },
   "redshift:DescribeClusters": {
    "exit_code": 200,
@@ -126,12 +126,12 @@
      "eu-west-1"
     ]
    ],
-   "resources": "ba8ad9683eea2d1f"
+   "resources": "969ef4cb3ed6bcab"
   }
  },
  "requests": {
   "ec2:DescribeRegions": 1,
-  "ec2:DescribeVpcs": 1,
+  "ec2:DescribeVpcs": 2,
   "redshift:DescribeClusterParameterGroups": 2,
   "redshift:DescribeClusterParameters": 8,
   "redshift:DescribeClusterSecurityGroups": 2,
@@ -867,20 +867,460 @@
       "name": "vpc-00000012",
       "owner_id": "OwnerId-12",
       "state": "deleting"
+     },
+     "vpc-00000021": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:virtual-private-cloud/vpc-00000021",
+      "cidr_block": "CidrBlock-21-870",
+      "clusters": {
+       "ClusterIdentifier-21": {
+        "AllowVersionUpgrade": true,
+        "AquaConfiguration": {
+         "AquaConfigurationStatus": "enabled",
+         "AquaStatus": "disabled"
+        },
+        "AutomatedSnapshotRetentionPeriod": 90,
+        "AvailabilityZone": "AvailabilityZone-21-395",
+        "AvailabilityZoneRelocationStatus": "AvailabilityZoneRelocationStatus-21-807",
+        "CatalogArn": "arn:aws:iam::111111111111:catalog/21",
+        "ClusterAvailabilityStatus": "ClusterAvailabilityStatus-21-561",
+        "ClusterCreateTime": "2020-08-12 03:04:05+00:00",
+        "ClusterNamespaceArn": "arn:aws:iam::111111111111:clusternamespace/21",
+        "ClusterNodes": [
+         {
+          "NodeRole": "NodeRole-211-305",
+          "PrivateIPAddress": "PrivateIPAddress-211-520",
+          "PublicIPAddress": "PublicIPAddress-211-541"
+         }
+        ],
+        "ClusterParameterGroups": [
+         {
+          "ClusterParameterStatusList": [
+           {
+            "ParameterApplyErrorDescription": "ParameterApplyErrorDescription-2111-689",
+            "ParameterApplyStatus": "ParameterApplyStatus-2111-619",
+            "ParameterName": "ParameterName-21"
+           }
+          ],
+          "ParameterApplyStatus": "ParameterApplyStatus-211-619",
+          "ParameterGroupName": "ParameterGroupName-21"
+         }
+        ],
+        "ClusterPublicKey": "ClusterPublicKey-21-406",
+        "ClusterRevisionNumber": "ClusterRevisionNumber-21-58",
+        "ClusterSecurityGroups": [
+         {
+          "ClusterSecurityGroupName": "ClusterSecurityGroupName-21",
+          "Status": "Status-211-437"
+         }
+        ],
+        "ClusterSnapshotCopyStatus": {
+         "DestinationRegion": "DestinationRegion-21-718",
+         "ManualSnapshotRetentionPeriod": 56,
+         "RetentionPeriod": 8,
+         "SnapshotCopyGrantName": "SnapshotCopyGrantName-21"
+        },
+        "ClusterStatus": "ClusterStatus-21-824",
+        "ClusterSubnetGroupName": "ClusterSubnetGroupName-21",
+        "ClusterVersion": "ClusterVersion-21-405",
+        "CustomDomainCertificateArn": "arn:aws:iam::111111111111:customdomaincertificate/21",
+        "CustomDomainCertificateExpiryDate": "2020-01-25 03:04:05+00:00",
+        "CustomDomainName": "CustomDomainName-21",
+        "DBName": "DBName-21",
+        "DataTransferProgress": {
+         "CurrentRateInMegaBytesPerSecond": 89.0,
+         "DataTransferredInMegaBytes": 42,
+         "ElapsedTimeInSeconds": 38,
+         "EstimatedTimeToCompletionInSeconds": 8,
+         "Status": "Status-21-437",
+         "TotalDataInMegaBytes": 3
+        },
+        "DefaultIamRoleArn": "arn:aws:iam::111111111111:defaultiamrole/21",
+        "DeferredMaintenanceWindows": [
+         {
+          "DeferMaintenanceEndTime": "2020-10-25 03:04:05+00:00",
+          "DeferMaintenanceIdentifier": "DeferMaintenanceIdentifier-21",
+          "DeferMaintenanceStartTime": "2020-06-23 03:04:05+00:00"
+         }
+        ],
+        "ElasticIpStatus": {
+         "ElasticIp": "ElasticIp-21-726",
+         "Status": "Status-21-437"
+        },
+        "ElasticResizeNumberOfNodeOptions": "ElasticResizeNumberOfNodeOptions-21-199",
+        "Encrypted": true,
+        "Endpoint": {
+         "Address": "Address-21-380",
+         "Port": 38,
+         "VpcEndpoints": [
+          {
+           "NetworkInterfaces": [
+            {
+             "AvailabilityZone": "AvailabilityZone-2111-395",
+             "Ipv6Address": "Ipv6Address-2111-979",
+             "NetworkInterfaceId": "eni-00000021",
+             "PrivateIpAddress": "PrivateIpAddress-2111-126",
+             "SubnetId": "subnet-00000021"
+            }
+           ],
+           "VpcEndpointId": "VpcEndpointId-21",
+           "VpcId": "vpc-00000021"
+          }
+         ]
+        },
+        "EnhancedVpcRouting": true,
+        "ExpectedNextSnapshotScheduleTime": "2020-05-01 03:04:05+00:00",
+        "ExpectedNextSnapshotScheduleTimeStatus": "ExpectedNextSnapshotScheduleTimeStatus-21-923",
+        "ExtraComputeForAutomaticOptimization": "ExtraComputeForAutomaticOptimization-21-226",
+        "HsmStatus": {
+         "HsmClientCertificateIdentifier": "HsmClientCertificateIdentifier-21",
+         "HsmConfigurationIdentifier": "HsmConfigurationIdentifier-21",
+         "Status": "Status-21-437"
+        },
+        "IamRoles": [
+         {
+          "ApplyStatus": "ApplyStatus-211-560",
+          "IamRoleArn": "arn:aws:iam::111111111111:iamrole/21"
+         }
+        ],
+        "IpAddressType": "IpAddressType-21-13",
+        "KmsKeyId": "KmsKeyId-21",
+        "LakehouseRegistrationStatus": "LakehouseRegistrationStatus-21-916",
+        "LoggingPublishStatus": {
+         "S3Tables": {
+          "EnabledAll": false,
+          "LastIngestionTimes": {
+           "LastIngestionTimes-key-21": "LastIngestionTimes-21-684"
+          },
+          "S3TableGranularity": "S3TableGranularity-21-9",
+          "S3TableNamespace": "S3TableNamespace-21-830",
+          "S3Tables": [
+           "S3Tables-211-37"
+          ]
+         }
+        },
+        "MaintenanceTrackName": "MaintenanceTrackName-21",
+        "ManualSnapshotRetentionPeriod": 56,
+        "MasterPasswordSecretArn": "arn:aws:iam::111111111111:masterpasswordsecret/21",
+        "MasterPasswordSecretKmsKeyId": "MasterPasswordSecretKmsKeyId-21",
+        "MasterUsername": "MasterUsername-21",
+        "ModifyStatus": "ModifyStatus-21-309",
+        "MultiAZ": "MultiAZ-21-746",
+        "MultiAZSecondary": {
+         "AvailabilityZone": "AvailabilityZone-21-395",
+         "ClusterNodes": [
+          {
+           "NodeRole": "NodeRole-211-305",
+           "PrivateIPAddress": "PrivateIPAddress-211-520",
+           "PublicIPAddress": "PublicIPAddress-211-541"
+          }
+         ]
+        },
+        "NextMaintenanceWindowStartTime": "2020-10-22 03:04:05+00:00",
+        "NodeType": "NodeType-21-226",
+        "NumberOfNodes": 42,
+        "PendingActions": [
+         "PendingActions-211-718"
+        ],
+        "PendingModifiedValues": {
+         "AutomatedSnapshotRetentionPeriod": 90,
+         "ClusterIdentifier": "ClusterIdentifier-21",
+         "ClusterType": "ClusterType-21-507",
+         "ClusterVersion": "ClusterVersion-21-405",
+         "EncryptionType": "EncryptionType-21-450",
+         "EnhancedVpcRouting": true,
+         "MaintenanceTrackName": "MaintenanceTrackName-21",
+         "MasterUserPassword": "MasterUserPassword-21-478",
+         "NodeType": "NodeType-21-226",
+         "NumberOfNodes": 42,
+         "PubliclyAccessible": false
+        },
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-21-145",
+        "PubliclyAccessible": false,
+        "ReservedNodeExchangeStatus": {
+         "RequestTime": "2020-03-03 03:04:05+00:00",
+         "ReservedNodeExchangeRequestId": "ReservedNodeExchangeRequestId-21",
+         "SourceReservedNodeCount": 30,
+         "SourceReservedNodeId": "SourceReservedNodeId-21",
+         "SourceReservedNodeType": "SourceReservedNodeType-21-330",
+         "Status": "REQUESTED",
+         "TargetReservedNodeCount": 26,
+         "TargetReservedNodeOfferingId": "TargetReservedNodeOfferingId-21",
+         "TargetReservedNodeType": "TargetReservedNodeType-21-922"
+        },
+        "ResizeInfo": {
+         "AllowCancelResize": false,
+         "ResizeType": "ResizeType-21-11"
+        },
+        "RestoreStatus": {
+         "CurrentRestoreRateInMegaBytesPerSecond": 20.0,
+         "ElapsedTimeInSeconds": 38,
+         "EstimatedTimeToCompletionInSeconds": 8,
+         "ProgressInMegaBytes": 12,
+         "SnapshotSizeInMegaBytes": 47,
+         "Status": "Status-21-437"
+        },
+        "SnapshotScheduleIdentifier": "SnapshotScheduleIdentifier-21",
+        "SnapshotScheduleState": "ACTIVE",
+        "Tags": [
+         {
+          "Key": "Key-211-937",
+          "Value": "Value-211-589"
+         }
+        ],
+        "TotalStorageCapacityInMegaBytes": 67,
+        "VpcId": "vpc-00000021",
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-211-437",
+          "VpcSecurityGroupId": "sg-00000021"
+         }
+        ],
+        "arn": "arn:aws:redshift:eu-west-1:111111111111:cluster/ClusterIdentifier-21",
+        "name": "ClusterIdentifier-21"
+       }
+      },
+      "clusters_count": 1,
+      "default": true,
+      "id": "vpc-00000021",
+      "name": "vpc-00000021",
+      "owner_id": "OwnerId-21",
+      "state": "available"
+     },
+     "vpc-00000022": {
+      "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:virtual-private-cloud/vpc-00000022",
+      "cidr_block": "CidrBlock-22-870",
+      "clusters": {
+       "ClusterIdentifier-22": {
+        "AllowVersionUpgrade": true,
+        "AquaConfiguration": {
+         "AquaConfigurationStatus": "disabled",
+         "AquaStatus": "disabled"
+        },
+        "AutomatedSnapshotRetentionPeriod": 2,
+        "AvailabilityZone": "AvailabilityZone-22-395",
+        "AvailabilityZoneRelocationStatus": "AvailabilityZoneRelocationStatus-22-807",
+        "CatalogArn": "arn:aws:iam::111111111111:catalog/22",
+        "ClusterAvailabilityStatus": "ClusterAvailabilityStatus-22-561",
+        "ClusterCreateTime": "2020-01-11 03:04:05+00:00",
+        "ClusterNamespaceArn": "arn:aws:iam::111111111111:clusternamespace/22",
+        "ClusterNodes": [
+         {
+          "NodeRole": "NodeRole-221-305",
+          "PrivateIPAddress": "PrivateIPAddress-221-520",
+          "PublicIPAddress": "PublicIPAddress-221-541"
+         }
+        ],
+        "ClusterParameterGroups": [
+         {
+          "ClusterParameterStatusList": [
+           {
+            "ParameterApplyErrorDescription": "ParameterApplyErrorDescription-2211-689",
+            "ParameterApplyStatus": "ParameterApplyStatus-2211-619",
+            "ParameterName": "ParameterName-22"
+           }
+          ],
+          "ParameterApplyStatus": "ParameterApplyStatus-221-619",
+          "ParameterGroupName": "ParameterGroupName-22"
+         }
+        ],
+        "ClusterPublicKey": "ClusterPublicKey-22-406",
+        "ClusterRevisionNumber": "ClusterRevisionNumber-22-58",
+        "ClusterSecurityGroups": [
+         {
+          "ClusterSecurityGroupName": "ClusterSecurityGroupName-22",
+          "Status": "Status-221-437"
+         }
+        ],
+        "ClusterSnapshotCopyStatus": {
+         "DestinationRegion": "DestinationRegion-22-718",
+         "ManualSnapshotRetentionPeriod": 44,
+         "RetentionPeriod": 76,
+         "SnapshotCopyGrantName": "SnapshotCopyGrantName-22"
+        },
+        "ClusterStatus": "ClusterStatus-22-824",
+        "ClusterSubnetGroupName": "ClusterSubnetGroupName-22",
+        "ClusterVersion": "ClusterVersion-22-405",
+        "CustomDomainCertificateArn": "arn:aws:iam::111111111111:customdomaincertificate/22",
+        "CustomDomainCertificateExpiryDate": "2020-02-12 03:04:05+00:00",
+        "CustomDomainName": "CustomDomainName-22",
+        "DBName": "DBName-22",
+        "DataTransferProgress": {
+         "CurrentRateInMegaBytesPerSecond": 77.0,
+         "DataTransferredInMegaBytes": 10,
+         "ElapsedTimeInSeconds": 90,
+         "EstimatedTimeToCompletionInSeconds": 42,
+         "Status": "Status-22-437",
+         "TotalDataInMegaBytes": 33
+        },
+        "DefaultIamRoleArn": "arn:aws:iam::111111111111:defaultiamrole/22",
+        "DeferredMaintenanceWindows": [
+         {
+          "DeferMaintenanceEndTime": "2020-08-19 03:04:05+00:00",
+          "DeferMaintenanceIdentifier": "DeferMaintenanceIdentifier-22",
+          "DeferMaintenanceStartTime": "2020-01-08 03:04:05+00:00"
+         }
+        ],
+        "ElasticIpStatus": {
+         "ElasticIp": "ElasticIp-22-726",
+         "Status": "Status-22-437"
+        },
+        "ElasticResizeNumberOfNodeOptions": "ElasticResizeNumberOfNodeOptions-22-199",
+        "Encrypted": true,
+        "Endpoint": {
+         "Address": "Address-22-380",
+         "Port": 50,
+         "VpcEndpoints": [
+          {
+           "NetworkInterfaces": [
+            {
+             "AvailabilityZone": "AvailabilityZone-2211-395",
+             "Ipv6Address": "Ipv6Address-2211-979",
+             "NetworkInterfaceId": "eni-00000022",
+             "PrivateIpAddress": "PrivateIpAddress-2211-126",
+             "SubnetId": "subnet-00000022"
+            }
+           ],
+           "VpcEndpointId": "VpcEndpointId-22",
+           "VpcId": "vpc-00000022"
+          }
+         ]
+        },
+        "EnhancedVpcRouting": true,
+        "ExpectedNextSnapshotScheduleTime": "2020-02-05 03:04:05+00:00",
+        "ExpectedNextSnapshotScheduleTimeStatus": "ExpectedNextSnapshotScheduleTimeStatus-22-923",
+        "ExtraComputeForAutomaticOptimization": "ExtraComputeForAutomaticOptimization-22-226",
+        "HsmStatus": {
+         "HsmClientCertificateIdentifier": "HsmClientCertificateIdentifier-22",
+         "HsmConfigurationIdentifier": "HsmConfigurationIdentifier-22",
+         "Status": "Status-22-437"
+        },
+        "IamRoles": [
+         {
+          "ApplyStatus": "ApplyStatus-221-560",
+          "IamRoleArn": "arn:aws:iam::111111111111:iamrole/22"
+         }
+        ],
+        "IpAddressType": "IpAddressType-22-13",
+        "KmsKeyId": "KmsKeyId-22",
+        "LakehouseRegistrationStatus": "LakehouseRegistrationStatus-22-916",
+        "LoggingPublishStatus": {
+         "S3Tables": {
+          "EnabledAll": false,
+          "LastIngestionTimes": {
+           "LastIngestionTimes-key-22": "LastIngestionTimes-22-684"
+          },
+          "S3TableGranularity": "S3TableGranularity-22-9",
+          "S3TableNamespace": "S3TableNamespace-22-830",
+          "S3Tables": [
+           "S3Tables-221-37"
+          ]
+         }
+        },
+        "MaintenanceTrackName": "MaintenanceTrackName-22",
+        "ManualSnapshotRetentionPeriod": 44,
+        "MasterPasswordSecretArn": "arn:aws:iam::111111111111:masterpasswordsecret/22",
+        "MasterPasswordSecretKmsKeyId": "MasterPasswordSecretKmsKeyId-22",
+        "MasterUsername": "MasterUsername-22",
+        "ModifyStatus": "ModifyStatus-22-309",
+        "MultiAZ": "MultiAZ-22-746",
+        "MultiAZSecondary": {
+         "AvailabilityZone": "AvailabilityZone-22-395",
+         "ClusterNodes": [
+          {
+           "NodeRole": "NodeRole-221-305",
+           "PrivateIPAddress": "PrivateIPAddress-221-520",
+           "PublicIPAddress": "PublicIPAddress-221-541"
+          }
+         ]
+        },
+        "NextMaintenanceWindowStartTime": "2020-10-12 03:04:05+00:00",
+        "NodeType": "NodeType-22-226",
+        "NumberOfNodes": 28,
+        "PendingActions": [
+         "PendingActions-221-718"
+        ],
+        "PendingModifiedValues": {
+         "AutomatedSnapshotRetentionPeriod": 2,
+         "ClusterIdentifier": "ClusterIdentifier-22",
+         "ClusterType": "ClusterType-22-507",
+         "ClusterVersion": "ClusterVersion-22-405",
+         "EncryptionType": "EncryptionType-22-450",
+         "EnhancedVpcRouting": true,
+         "MaintenanceTrackName": "MaintenanceTrackName-22",
+         "MasterUserPassword": "MasterUserPassword-22-478",
+         "NodeType": "NodeType-22-226",
+         "NumberOfNodes": 28,
+         "PubliclyAccessible": false
+        },
+        "PreferredMaintenanceWindow": "PreferredMaintenanceWindow-22-145",
+        "PubliclyAccessible": false,
+        "ReservedNodeExchangeStatus": {
+         "RequestTime": "2020-07-11 03:04:05+00:00",
+         "ReservedNodeExchangeRequestId": "ReservedNodeExchangeRequestId-22",
+         "SourceReservedNodeCount": 38,
+         "SourceReservedNodeId": "SourceReservedNodeId-22",
+         "SourceReservedNodeType": "SourceReservedNodeType-22-330",
+         "Status": "IN_PROGRESS",
+         "TargetReservedNodeCount": 58,
+         "TargetReservedNodeOfferingId": "TargetReservedNodeOfferingId-22",
+         "TargetReservedNodeType": "TargetReservedNodeType-22-922"
+        },
+        "ResizeInfo": {
+         "AllowCancelResize": false,
+         "ResizeType": "ResizeType-22-11"
+        },
+        "RestoreStatus": {
+         "CurrentRestoreRateInMegaBytesPerSecond": 58.0,
+         "ElapsedTimeInSeconds": 90,
+         "EstimatedTimeToCompletionInSeconds": 42,
+         "ProgressInMegaBytes": 38,
+         "SnapshotSizeInMegaBytes": 63,
+         "Status": "Status-22-437"
+        },
+        "SnapshotScheduleIdentifier": "SnapshotScheduleIdentifier-22",
+        "SnapshotScheduleState": "MODIFYING",
+        "Tags": [
+         {
+          "Key": "Key-221-937",
+          "Value": "Value-221-589"
+         }
+        ],
+        "TotalStorageCapacityInMegaBytes": 27,
+        "VpcId": "vpc-00000022",
+        "VpcSecurityGroups": [
+         {
+          "Status": "Status-221-437",
+          "VpcSecurityGroupId": "sg-00000022"
+         }
+        ],
+        "arn": "arn:aws:redshift:eu-west-1:111111111111:cluster/ClusterIdentifier-22",
+        "name": "ClusterIdentifier-22"
+       }
+      },
+      "clusters_count": 1,
+      "default": true,
+      "id": "vpc-00000022",
+      "name": "vpc-00000022",
+      "owner_id": "OwnerId-22",
+      "state": "available"
      }
     },
-    "vpcs_count": 2
+    "vpcs_count": 4
    }
   },
   "regions_count": 1,
   "security_groups_count": 4
  },
- "second_page_not_read": [
-  "ec2:DescribeVpcs"
- ],
+ "second_page_not_read": [],
  "second_page_throttled": {
   "exit_code": 200,
   "gaps": [
+   [
+    "ec2",
+    "failed",
+    "DescribeVpcsThrottlingException",
+    "eu-west-1"
+   ],
    [
     "redshift",
     "failed",
@@ -895,11 +1335,11 @@
    ],
    [
     "redshift",
-    "failed",
-    "DescribeClustersThrottlingException",
+    "partial",
+    "DescribeVpcsIncomplete",
     "eu-west-1"
    ]
   ],
-  "resources": "d6249ce5f353b5ca"
+  "resources": "e97ec8649715eed4"
  }
 }

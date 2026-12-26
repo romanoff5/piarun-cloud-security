@@ -74,6 +74,7 @@ that follows the evaluations of PCI-10. They get them with their own specificati
 | 102 | PCI-02A, owner's decision | [D-26: other forms of a policy](issues/102-d26-other-forms-of-a-policy.md) |
 | 103 | PCI-02A, owner's decision | [D-27: Google Cloud without projects is a gap](issues/103-d27-no-projects-is-a-gap.md) |
 | 104 | PCI-05 | [Record of today's AWS collection](issues/104-collection-reference.md); [plan](../pci-05/spec.md) for tickets 22-31 and 104 |
+| 105 | PCI-05, owner's decision | [X-40 to X-43: pages that nobody read, and scans without a report](issues/105-collection-repairs.md) |
 
 ## Review
 
