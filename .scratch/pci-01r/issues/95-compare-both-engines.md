@@ -1,6 +1,6 @@
 # 95 — Compare both engines
 
-Status: needs-triage
+Status: needs-info
 Phase: PCI-04. Size: M. Blocked by: [94](94-bridge-and-package.md). Session: any.
 Approval: the owner started PCI-04 on 2026-12-26 (E-38). Plan: [PCI-04](../../pci-04/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -33,3 +33,17 @@ None.
 ## Rollback
 
 Revert the commit; the gate goes with it.
+
+## Result (2026-12-26)
+
+Built and tested. **Not done:** 17 reasons for differences wait for a decision of the owner, so "no open difference" is not met. The list by risk, with sources and recommendations: [differences](../../../docs/pci/PCI-04/ENGINE-DIFFERENCES.md).
+
+- Tool, data and gate: `tests/engine_comparison/`, `tests/test_engine_comparison.py`; exact list: `tests/data/engine-differences.json`. The gate runs with the other tests in Offline CI until ticket 100 and adds about one minute.
+- 769 rule files, 838 with their arguments, 21 rulesets, 15,393 cases. Both engines called the same item secure and the same item insecure for 795 of 838. Of the other 43, 38 have a listed difference, and 5 cannot be decided by any data here.
+- 1,782 differences: 221 insecure to secure (all false alarms of today), 28 insecure to unknown, 10 unknown to secure, 42 newly insecure, 1,462 newly unknown, 19 other. On ordinary data only two show up: the root user (DIFF-11) and paths that were not collected (DIFF-14).
+- Real findings get lost in one place: five Google Cloud firewall rules (DIFF-01). They become incomplete and never clean.
+- Repaired against RULE-FORMAT.md: a principal of a wrong type was secure and is unknown; a strange name of a Region ended the scan with exit code 106. No rule file, ruleset or outcome was changed.
+- Self-test: each wrong outcome of the new engine is noticed, in all six directions, and so is a fault that spoils the data. New [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md): X-36 to X-39.
+- Not explained: the Google Cloud scan that once stopped without a visible error. About 300 repetitions ended normally, with stand-ins for parts of the Google libraries. `tests/engine_comparison/repeated_scans.py` repeats it on GitHub with the real ones; it has not run.
+- Checks on Windows with Python 3.14: the gate for all providers (Google Cloud with stand-ins), tests of bridge gaps, public statements, ledger and boundaries; ratchet, boundaries, ledger, inherited lines (57,751), flake8.
+  One test of the bridge (G-25) cannot run on this computer, because `pkg_resources` is missing. **Offline CI has not run**; nothing is pushed.

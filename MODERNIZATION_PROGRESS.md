@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-04: both engines are compared (2026-12-26)
+
+- [Ticket 95](.scratch/pci-01r/issues/95-compare-both-engines.md). **Before:** 158 rule cases and 19 scans compared the engines. **After:** a gate compares all 769 rule files of the seven providers, with data for both answers of nearly every condition.
+  795 of 838 rules with their arguments are decided alike in both directions.
+- [17 reasons for differences](docs/pci/PCI-04/ENGINE-DIFFERENCES.md) wait for the owner, so the ticket is not done. Only one loses real findings: five firewall rules of Google Cloud, which become incomplete.
+- Repaired in the new engine and the bridge: a principal of a wrong type looked secure, and a strange name of a Region ended the scan. Without `--engine piarun` nothing changes. No provider needs more permissions.
+- Checks: targeted tests, ratchet, boundaries, ledger, inherited lines (57,751), flake8. **Not run:** Offline CI, and Google Cloud with its real libraries. Rollback: revert the commits.
+
 ## PCI-04: the new engine can be selected (2026-12-26)
 
 - [Ticket 94](.scratch/pci-01r/issues/94-bridge-and-package.md), part 2. **Before:** the scanner could not use the new engine. **After:** `--engine piarun` evaluates the rules with it. Without the option, results, exit codes

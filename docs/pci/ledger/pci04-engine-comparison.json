@@ -1,0 +1,50 @@
+{
+  "component": "Comparison of both engines, with its list of differences",
+  "ticket": ".scratch/pci-01r/issues/95-compare-both-engines.md",
+  "date": "2026-12-26",
+  "kind": "adapter",
+  "files": [
+    "tests/engine_comparison/*.py",
+    "tests/test_engine_comparison.py",
+    "tests/data/engine-differences.json"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/ (processingengine.py, ruleset.py, rule.py, utils.py, conditions.py, rule_evidence.py), ScoutSuite/providers/ (rule files, rulesets, shape of the collected data)",
+      "used_for": "To ask today's engine for each item, and to give data in the form of the collectors"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun: engine, model, rules; tests/contract",
+      "used_for": "To ask the new engine, and to make data from the conditions of a rule"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Both engines at commit 984c9738c with the two repairs of ticket 95, synthetic data",
+      "used_for": "The list of differences"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/95-compare-both-engines.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "What is compared, and which engine follows the meaning of rule files"
+    }
+  ],
+  "decisions": [
+    "The list says what differs and never which outcome is right; that is in docs/pci/PCI-04/ENGINE-DIFFERENCES.md, with the decision of the owner",
+    "A rule counts as compared only if both engines called the same item secure, and the same item insecure",
+    "The data is made from the conditions, so forms that only a collector writes are added by hand",
+    "It is outside of tests/contract/, because it describes the inherited engine too, and it goes with that engine"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 95, notes of the engine and bridge sessions, and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Needed: the tool runs today's engine. The session wrote no rule and no part of the new engine except the repair named in pci04-operators.json"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic data. Google Cloud ran with stand-ins for parts of its libraries on the computer of the developer; the CI runs it with the real ones"
+}
