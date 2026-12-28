@@ -6,6 +6,7 @@
   "files": [
     "tests/contract/test_aws_acm.py",
     "tests/contract/test_aws_emr.py",
+    "tests/contract/test_aws_secretsmanager.py",
     "tests/contract/test_aws_ses.py",
     "tests/contract/test_aws_sns.py",
     "tests/contract/test_aws_sqs.py"

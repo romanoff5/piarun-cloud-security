@@ -9,9 +9,8 @@ import json
 
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.console import print_exception
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, map_concurrently, run_concurrently
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, map_concurrently, report_failure, run_concurrently
+from piarun.providers.run_context import get_current_run_context
 
 # The default per-Region secret quota is 500,000; 100 per page covers it.
 MAX_PAGES = 5000
@@ -32,7 +31,9 @@ def _kind(error):
 
 
 class SecretsManagerFacade(AWSBaseFacade):
-    async def get_secrets(self, region):
+    """Reads metadata only, never a secret value."""
+
+    async def get_secrets(self, region: str) -> list:
         client = AWSFacadeUtils.get_client(SCOPE, self.session, region)
         if client is None:
             return []
@@ -46,7 +47,7 @@ class SecretsManagerFacade(AWSBaseFacade):
             except Exception as e:
                 status, suffix = _kind(e)
                 _record('partial' if secrets else status, 'ListSecrets' + suffix)
-                print_exception(f'Failed to list Secrets Manager secrets: {e}')
+                report_failure(f'Failed to list Secrets Manager secrets: {e}')
                 break
             page = response.get('SecretList') if isinstance(response, dict) else None
             if not isinstance(page, list):
@@ -81,7 +82,7 @@ class SecretsManagerFacade(AWSBaseFacade):
         except Exception as e:
             status, suffix = _kind(e)
             _record(status, 'DescribeSecret' + suffix)
-            print_exception(f'Failed to describe Secrets Manager secret: {e}')
+            report_failure(f'Failed to describe Secrets Manager secret: {e}')
             return dict(secret, _details_status='unknown')
         details = {key: value for key, value in details.items() if key != 'ResponseMetadata'}
         # The listing entry fills any field the detail response omits.
@@ -94,7 +95,7 @@ class SecretsManagerFacade(AWSBaseFacade):
         except Exception as e:
             status, suffix = _kind(e)
             _record(status, 'GetResourcePolicy' + suffix)
-            print_exception(f'Failed to get Secrets Manager secret policy: {e}')
+            report_failure(f'Failed to get Secrets Manager secret policy: {e}')
             return dict(secret, policy={}, _policy_status='unknown')
         document = response.get('ResourcePolicy')
         if not document:

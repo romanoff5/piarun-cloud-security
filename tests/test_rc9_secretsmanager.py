@@ -18,9 +18,9 @@ from ScoutSuite.core.rule_evidence import (classify_secret_policy_cross_account,
                                            classify_secret_rotation, classify_secret_unused)
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.secretsmanager import SecretsManagerFacade
+from ScoutSuite.bridge.aws_collectors import SecretsManagerFacade, analyze_policy
+from piarun.providers.aws.resources.secretsmanager.secret_metadata import Secrets
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.secretsmanager.secrets import Secrets, analyze_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 REGION = 'eu-central-1'
@@ -90,7 +90,7 @@ def test_collects_metadata_and_policy_only():
     assert secret['policy_external_principals'] == ['arn:aws:iam::%s:root' % OTHER]
     assert secret['tags'] == [{'Key': 'owner', 'Value': 'team-a'}] and secret['arn'] == arn('db')
     assert 'SecretString' not in json.dumps(secret, default=str)
-    source = (ROOT / 'ScoutSuite/providers/aws/facade/secretsmanager.py').read_text(encoding='utf-8')
+    source = (ROOT / 'piarun/providers/aws/facade/secretsmanager.py').read_text(encoding='utf-8')
     assert 'get_secret_value' not in source and 'batch_get_secret_value' not in source
 
 

@@ -33,7 +33,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | route53domains | `list_domains` | [route53.py](../../piarun/providers/aws/facade/route53.py) |
 | s3 | `get_bucket_acl`, `get_bucket_encryption`, `get_bucket_location`, `get_bucket_logging`, `get_bucket_policy`, `get_bucket_tagging`, `get_bucket_versioning`, `get_bucket_website`, `get_object_acl`, `get_public_access_block`, `list_buckets` | [s3.py](../../piarun/providers/aws/facade/s3.py) |
 | s3control | `get_public_access_block` | [s3.py](../../piarun/providers/aws/facade/s3.py) |
-| secretsmanager | `describe_secret`, `get_resource_policy`, `list_secrets` | [secretsmanager.py](../../ScoutSuite/providers/aws/facade/secretsmanager.py) |
+| secretsmanager | `describe_secret`, `get_resource_policy`, `list_secrets` | [secretsmanager.py](../../piarun/providers/aws/facade/secretsmanager.py) |
 | ses | `get_identity_dkim_attributes`, `get_identity_policies`, `list_identities`, `list_identity_policies` | [ses.py](../../piarun/providers/aws/facade/ses.py) |
 | sns | `get_topic_attributes`, `list_subscriptions`, `list_topics` | [sns.py](../../piarun/providers/aws/facade/sns.py) |
 | sqs | `get_queue_attributes`, `list_queues` | [sqs.py](../../piarun/providers/aws/facade/sqs.py) |

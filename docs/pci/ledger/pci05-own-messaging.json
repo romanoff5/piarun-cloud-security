@@ -5,8 +5,11 @@
   "kind": "component",
   "files": [
     "piarun/providers/aws/facade/acm_summary.py",
+    "piarun/providers/aws/facade/secretsmanager.py",
     "piarun/providers/aws/facade/sqs.py",
     "piarun/providers/aws/resources/acm/certificate_fields.py",
+    "piarun/providers/aws/resources/policy_exposure.py",
+    "piarun/providers/aws/resources/secretsmanager/secret_status.py",
     "piarun/providers/aws/resources/sqs/unread_queue.py"
   ],
   "sources": [

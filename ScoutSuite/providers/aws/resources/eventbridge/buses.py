@@ -1,6 +1,5 @@
-from ScoutSuite.bridge.aws_collectors import load_policy, status_of
+from ScoutSuite.bridge.aws_collectors import analyze_policy, load_policy, status_of
 from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.resources.secretsmanager.secrets import analyze_policy
 
 
 def account_of(arn):

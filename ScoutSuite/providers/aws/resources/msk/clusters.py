@@ -1,6 +1,5 @@
 from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.bridge.aws_collectors import load_policy
-from ScoutSuite.providers.aws.resources.secretsmanager.secrets import analyze_policy
+from ScoutSuite.bridge.aws_collectors import analyze_policy, load_policy
 
 
 def _enabled(options, *path):

@@ -47,7 +47,7 @@ templates, viewer and conditions are written in sessions without that exposure.
 
 ## Excluded paths
 
-Every audit tool takes `unread()` from `tools/pci_exclusions.py`. It covers the exclusions of `AGENTS.md`; the only exception is the list `READABLE_SOURCE` there.
+Every audit tool takes `unread()` from `tools/pci_exclusions.py`. It covers the exclusions of `AGENTS.md`; the only exception is the list `READABLE_SOURCE` there. Its one file was replaced by ticket 29, but the entry stays: the audited upstream revision has the file, and its lines must still be compared.
 
 ## What a ledger entry does not prove
 

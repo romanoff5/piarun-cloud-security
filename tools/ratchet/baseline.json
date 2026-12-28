@@ -264,12 +264,6 @@
     "cognitive": 17
    }
   },
-  "ScoutSuite/providers/aws/facade/secretsmanager.py": {
-   "SecretsManagerFacade.get_secrets": {
-    "cognitive": 33,
-    "cyclomatic": 12
-   }
-  },
   "ScoutSuite/providers/aws/facade/utils.py": {
    "": {
     "file_lines": 211
@@ -366,12 +360,6 @@
   "ScoutSuite/providers/aws/resources/msk/clusters.py": {
    "Clusters._parse_provisioned": {
     "cognitive": 22
-   }
-  },
-  "ScoutSuite/providers/aws/resources/secretsmanager/secrets.py": {
-   "analyze_policy": {
-    "cognitive": 36,
-    "cyclomatic": 17
    }
   },
   "ScoutSuite/providers/aws/services.py": {
@@ -1038,6 +1026,12 @@
     "function_lines": 59
    }
   },
+  "piarun/providers/aws/facade/secretsmanager.py": {
+   "SecretsManagerFacade.get_secrets": {
+    "cognitive": 33,
+    "cyclomatic": 12
+   }
+  },
   "piarun/providers/aws/facade/securityhub.py": {
    "SecurityHubPublicFacade.get_hub": {
     "cognitive": 60,
@@ -1583,6 +1577,12 @@
     "cognitive": 56,
     "cyclomatic": 20,
     "function_lines": 123
+   }
+  },
+  "piarun/providers/aws/resources/policy_exposure.py": {
+   "analyze_policy": {
+    "cognitive": 36,
+    "cyclomatic": 17
    }
   },
   "piarun/providers/aws/resources/rds/clusters.py": {
