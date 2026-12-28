@@ -1,4 +1,4 @@
-"""Collects one service of AWS from answers that a test describes by hand: the network, storage, databases and logging."""
+"""Collects one service of AWS from answers that a test describes by hand."""
 from importlib import import_module
 from types import SimpleNamespace
 
@@ -19,6 +19,8 @@ SERVICES = {
     'elbv2': ('ELBv2Facade', (), 'ELBv2'),
     'ec2': ('EC2Facade', (ACCOUNT,), 'EC2'),
     'vpc': ('EC2Facade', (ACCOUNT,), 'VPC'),
+    'acm': ('AcmFacade', (), 'Certificates'),
+    'awslambda': ('LambdaFacade', (), 'Lambdas'),
     'cloudformation': ('CloudFormationFacade', (), 'CloudFormation'),
     'cloudtrail': ('CloudTrailFacade', (), 'CloudTrail'),
     'cloudwatch': ('CloudWatchFacade', (), 'CloudWatch'),
@@ -27,11 +29,19 @@ SERVICES = {
     'dynamodb': ('DynamoDBFacade', (), 'DynamoDB'),
     'efs': ('EFSFacade', (), 'EFS'),
     'elasticache': ('ElastiCacheFacade', (), 'ElastiCache'),
+    'emr': ('EMRFacade', (), 'EMR'),
     'rds': ('RDSFacade', (), 'RDS'),
     'redshift': ('RedshiftFacade', (), 'Redshift'),
+    'secretsmanager': ('SecretsManagerFacade', (), 'SecretsManager'),
+    'ses': ('SESFacade', (), 'SES'),
+    'sns': ('SNSFacade', (), 'SNS'),
+    'sqs': ('SQSFacade', (), 'SQS'),
 }
 ASKED = {'vpc': 'ec2'}  # VPC is a part of EC2.
-DETECTOR = SimpleNamespace(version='synthetic', find=lambda text: ['a masked detection'] if 'password=' in text else [])
+DETECTOR = SimpleNamespace(
+    version='synthetic', find=lambda text: ['a masked detection'] if 'password=' in text else [],
+    find_in_variables=lambda pairs: [f'environment: {name}' for name, _ in pairs if 'PASSWORD' in name],
+    summary=lambda value: f'[redacted: {len(value)} chars]')
 
 
 def vpc(name, **change):

@@ -119,7 +119,7 @@ SAMPLES = {
                               ('partial', REDSHIFT, 'DescribeVpcsIncomplete')),
     'G-06 service': Sample(SNS, _broken('piarun.providers.aws.inventory.Regions.fetch_all', _aws(SNS)),
                            ('failed', SNS, 'ServiceFetchFailed')),
-    'G-07 child': Sample(SNS, _broken('providers.aws.resources.sns.topics.Topics.__init__', _aws(SNS)),
+    'G-07 child': Sample(SNS, _broken('piarun.providers.aws.resources.sns.topics.Topics.__init__', _aws(SNS)),
                          ('failed', SNS, 'ResourceFetchFailed.topics')),
     'G-08 task': Sample(SQS, _broken('providers.aws.facade.sqs.SQSFacade._get_queue_attributes', _aws(SQS)),
                         ('failed', 'assessment', 'ChildTaskError')),

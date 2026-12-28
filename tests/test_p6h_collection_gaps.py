@@ -9,10 +9,10 @@ from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.aws_collectors import (
-    CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, RedshiftFacade,
-    Route53Facade, S3Facade)
+    CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade,
+    RedshiftFacade, Route53Facade, S3Facade, SNSFacade)
 from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers.aws.facade import acm, ses, sns
+from ScoutSuite.providers.aws.facade import acm, ses
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -39,7 +39,7 @@ LISTINGS = [
     (RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']), (RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
     (RedshiftFacade, 'get_cluster_security_groups', [REGION]), (Route53Facade, 'get_domains', [REGION]),
     (Route53Facade, 'get_hosted_zones', []), (Route53Facade, 'get_resource_records', ['Z1']),
-    (S3Facade, 'get_buckets', []), (ses.SESFacade, 'get_identities', [REGION]), (sns.SNSFacade, 'get_topics', [REGION])]
+    (S3Facade, 'get_buckets', []), (ses.SESFacade, 'get_identities', [REGION]), (SNSFacade, 'get_topics', [REGION])]
 
 
 def error(code):
@@ -240,7 +240,7 @@ def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, 
 # --- Isolation between scans ---
 
 @pytest.mark.parametrize('facade', [
-    EC2Facade, ElastiCacheFacade, ELBFacade, ELBv2Facade, RedshiftFacade, sns.SNSFacade])
+    EC2Facade, ElastiCacheFacade, ELBFacade, ELBv2Facade, RedshiftFacade, SNSFacade])
 def test_caches_belong_to_one_scan(facade):
     first, second = (facade(None, '1') if facade is EC2Facade else facade(None) for _ in range(2))
     caches = [name for name in vars(first) if 'cache' in name]

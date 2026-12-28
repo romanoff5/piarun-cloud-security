@@ -21,7 +21,7 @@ from piarun.providers.aws.facade.config import ConfigFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.rds import RDSFacade
-from ScoutSuite.providers.aws.facade.sns import SNSFacade
+from piarun.providers.aws.facade.sns import SNSFacade
 from piarun.providers.aws.resources.config.base import Config
 from piarun.providers.aws.resources.iam.credentialreports import CredentialReports
 from tests import rule_runs, test_p6b_danger_rules as danger, test_p6b_warning_rules as warning

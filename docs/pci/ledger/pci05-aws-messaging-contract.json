@@ -1,0 +1,35 @@
+{
+  "component": "Contract of the collectors of messaging, compute and certificates",
+  "ticket": ".scratch/pci-01r/issues/29-aws-collectors-messaging-compute.md",
+  "date": "2026-12-28",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_sns.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/messaging-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html, the API references of the services",
+      "used_for": "Answers of AWS"
+    }
+  ],
+  "decisions": [
+    "Every test passed with the inherited collectors before they were removed. One became stricter afterwards: an unread list of subscriptions leaves one gap, not two"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The inherited collectors and ticket 29"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}
