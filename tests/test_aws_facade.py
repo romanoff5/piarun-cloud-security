@@ -16,7 +16,7 @@ SESSION = {
     'awslambda': ('awslambda', 'LambdaFacade'), 'bedrock': ('bedrock', 'BedrockFacade'),
     'cloudformation': ('cloudformation', 'CloudFormation'), 'cloudfront': ('cloudfront', 'CloudFrontFacade'),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade'), 'cloudwatch': ('cloudwatch', 'CloudWatch'),
-    'codebuild': ('codebuild', 'CodeBuild'), 'cognito': ('cognito', 'CognitoPublicFacade'),
+    'codebuild': ('codebuild', 'CodeBuildFacade'), 'cognito': ('cognito', 'CognitoPublicFacade'),
     'config': ('config', 'ConfigFacade'), 'directconnect': ('directconnect', 'DirectConnectFacade'),
     'docdb': ('docdb', 'DocDBPublicFacade'), 'dynamodb': ('dynamodb', 'DynamoDBFacade'), 'efs': ('efs', 'EFSFacade'),
     'elasticache': ('elasticache', 'ElastiCacheFacade'), 'elb': ('elb', 'ELBFacade'), 'elbv2': ('elbv2', 'ELBv2Facade'),

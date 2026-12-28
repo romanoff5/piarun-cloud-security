@@ -13,7 +13,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | cloudfront | `list_distributions` | [cloudfront.py](../../piarun/providers/aws/facade/cloudfront.py) |
 | cloudtrail | `describe_trails`, `get_event_selectors`, `get_trail_status` | [cloudtrail.py](../../ScoutSuite/providers/aws/facade/cloudtrail.py) |
 | cloudwatch | `describe_alarms` | [cloudwatch.py](../../ScoutSuite/providers/aws/facade/cloudwatch.py) |
-| codebuild | `batch_get_projects`, `list_projects` | [codebuild.py](../../ScoutSuite/providers/aws/facade/codebuild.py) |
+| codebuild | `batch_get_projects`, `list_projects` | [codebuild.py](../../piarun/providers/aws/facade/codebuild.py) |
 | config | `describe_config_rules`, `describe_configuration_recorder_status`, `describe_configuration_recorders` | [config.py](../../ScoutSuite/providers/aws/facade/config.py) |
 | directconnect | `describe_connections` | [directconnect.py](../../piarun/providers/aws/facade/directconnect.py) |
 | dynamodb | `describe_continuous_backups`, `describe_table`, `list_backups`, `list_tables`, `list_tags_of_resource` | [dynamodb.py](../../piarun/providers/aws/facade/dynamodb.py) |

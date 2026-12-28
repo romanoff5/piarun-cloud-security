@@ -19,7 +19,7 @@ SERVICES = {
     'cloudfront': ('cloudfront', 'CloudFrontFacade', ()),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade', ()),
     'cloudwatch': ('cloudwatch', 'CloudWatch', ()),
-    'codebuild': ('codebuild', 'CodeBuild', ()),
+    'codebuild': ('codebuild', 'CodeBuildFacade', ()),
     'cognito': ('cognito', 'CognitoPublicFacade', ()),
     'config': ('config', 'ConfigFacade', ()),
     'directconnect': ('directconnect', 'DirectConnectFacade', ()),

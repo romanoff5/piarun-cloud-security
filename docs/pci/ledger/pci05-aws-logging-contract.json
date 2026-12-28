@@ -1,0 +1,36 @@
+{
+  "component": "Contract of the logging and configuration collectors",
+  "ticket": ".scratch/pci-01r/issues/28-aws-collectors-logging.md",
+  "date": "2026-12-28",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_codebuild.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/logging-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html, the API references of the services",
+      "used_for": "Answers of AWS"
+    }
+  ],
+  "decisions": [
+    "Every test passed with the inherited collectors before they were removed",
+    "The 14 filter patterns are those of the CIS AWS Foundations Benchmark. The scanner compares the text, so they have to be equal"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The inherited collectors and ticket 28"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

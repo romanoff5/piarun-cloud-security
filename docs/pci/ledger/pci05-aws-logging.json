@@ -1,0 +1,39 @@
+{
+  "component": "Collectors of CloudTrail, CloudWatch, Config, CloudFormation and CodeBuild",
+  "ticket": ".scratch/pci-01r/issues/28-aws-collectors-logging.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/codebuild.py",
+    "piarun/providers/aws/resources/codebuild/__init__.py",
+    "piarun/providers/aws/resources/codebuild/base.py",
+    "piarun/providers/aws/resources/codebuild/build_projects.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/logging-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_*.py of these services",
+      "used_for": "Expected behaviour"
+    }
+  ],
+  "decisions": [
+    "Requests, resources, gaps and findings are as recorded for every service; CloudFormation asks DescribeStacks once for a stack, not twice",
+    "The gate counts lines that are equal to the upstream project. For eight coincidental ones the author was told the line, after the first version was written, and wrote them differently"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "logging-requirement.md, the requirements that it names, and the tests named here"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author has not read the inherited files that the requirement names, nor their history, nor the upstream project. The author knows which of its own lines were equal to an upstream line"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

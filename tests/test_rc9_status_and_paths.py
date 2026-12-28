@@ -13,7 +13,7 @@ import boto3
 from botocore.stub import Stubber
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.codebuild import CodeBuild
+from piarun.providers.aws.facade.codebuild import CodeBuildFacade
 from piarun.providers.aws.facade.directconnect import DirectConnectFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
@@ -116,12 +116,12 @@ def test_codebuild_listing_paginates_and_records_failures():
     def run(add, names_only=True):
         async def scenario():
             client = sdk('codebuild')
-            facade = CodeBuild(object())
+            facade = CodeBuildFacade(object())
             try:
                 with Stubber(client) as stub:
                     add(stub)
                     with patch.object(AWSFacadeUtils, 'get_client', return_value=client), \
-                            patch.object(CodeBuild, '_get_project_details',
+                            patch.object(CodeBuildFacade, '_get_project_details',
                                          side_effect=lambda name, region: {'projects': [{'name': name}]}):
                         result = await facade.get_projects(REGION)
                     stub.assert_no_pending_responses()

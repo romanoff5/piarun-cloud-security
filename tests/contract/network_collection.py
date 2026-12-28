@@ -1,4 +1,4 @@
-"""Collects one service of AWS from answers that a test describes by hand: the network, storage and databases."""
+"""Collects one service of AWS from answers that a test describes by hand: the network, storage, databases and logging."""
 from importlib import import_module
 from types import SimpleNamespace
 
@@ -19,6 +19,11 @@ SERVICES = {
     'elbv2': ('ELBv2Facade', (), 'ELBv2'),
     'ec2': ('EC2Facade', (ACCOUNT,), 'EC2'),
     'vpc': ('EC2Facade', (ACCOUNT,), 'VPC'),
+    'cloudformation': ('CloudFormationFacade', (), 'CloudFormation'),
+    'cloudtrail': ('CloudTrailFacade', (), 'CloudTrail'),
+    'cloudwatch': ('CloudWatchFacade', (), 'CloudWatch'),
+    'codebuild': ('CodeBuildFacade', (), 'CodeBuild'),
+    'config': ('ConfigFacade', (), 'Config'),
     'dynamodb': ('DynamoDBFacade', (), 'DynamoDB'),
     'efs': ('EFSFacade', (), 'EFS'),
     'elasticache': ('ElastiCacheFacade', (), 'ElastiCache'),
@@ -71,10 +76,11 @@ def broken_later(answer, token, problem):
     return limited
 
 
-def collect(service, answers, region=REGION, vpcs=()):
+def collect(service, answers, region=REGION, vpcs=(), finalize=False):
     """(resources of the service, gaps, account). answers: {service:Operation: answer} for everything that the test needs.
 
     vpcs: those of the account, for a service that only asks for them.
+    finalize: also what a scan does after it has read everything.
     """
     account = SyntheticAccount(answers)
 
@@ -89,6 +95,8 @@ def collect(service, answers, region=REGION, vpcs=()):
         setattr(facade, ASKED.get(service, service), asked)
         resources = getattr(import_module(f'{PACKAGE}.resources.{service}.base'), SERVICES[service][2])(facade)
         await resources.fetch_all()
+        if finalize:
+            await resources.finalize()
         account.messages = len(get_current_run_context().errors)  # A scan makes a gap from a message without one.
         return resources
 
