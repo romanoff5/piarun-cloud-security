@@ -145,19 +145,13 @@
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "elasticache",
      "denied",
      "AccessDenied",
      "eu-west-1"
     ]
    ],
-   "resources": "8df135df7a474f8d"
+   "resources": "9ebbbbecb851862b"
   }
  },
  "requests": {

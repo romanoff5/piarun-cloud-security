@@ -142,6 +142,21 @@ def test_a_refused_list_is_no_empty_account():
     assert service['buckets'] == {} and service['bucket_inventory_status'] == 'complete' and gaps == []
 
 
+def test_a_throttled_page_of_buckets_costs_only_itself():
+    """No Region returns the whole list, so the longest one counts (X-54)."""
+    def pages(request):
+        asked = request.get('ContinuationToken')
+        if asked == 'end' or asked and len(regions) == 2:
+            raise error('Throttling')
+        regions.append(1) if not asked else None
+        return {**listed(asked or 'one'), 'ContinuationToken': 'end' if asked else 'two'}
+    regions = []
+    service, gaps, _ = collect_s3(regions=['eu-north-1', REGION], ListBuckets=pages)
+    assert [bucket['name'] for bucket in service['buckets'].values()] == ['one', 'two']
+    assert all(bucket['region'] == REGION for bucket in service['buckets'].values())
+    assert service['bucket_inventory_status'] == 'incomplete' and ('failed', 's3', 'ListBuckets', None) in gaps
+
+
 def test_a_policy_that_refuses_requests_without_tls():
     """The policy, the lock and the other settings are read after the Region, and the verdict after the policy."""
     policy = {'Version': '2012-10-17', 'Statement': [{

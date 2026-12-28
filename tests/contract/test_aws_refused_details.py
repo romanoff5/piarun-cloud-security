@@ -13,6 +13,8 @@ def arn(service, name):
 
 
 CLUSTER = {'Id': 'j-1', 'Name': 'jobs', 'ClusterArn': arn('elasticmapreduce', 'cluster/j-1'), 'Status': {'State': 'WAITING'}}
+TABLE = {'TableName': 'orders', 'TableId': 'id-1', 'TableArn': arn('dynamodb', 'table/orders'), 'TableStatus': 'ACTIVE'}
+CACHE = {'CacheClusterId': 'cache', 'CacheSubnetGroupName': 'net', 'SecurityGroups': [{'SecurityGroupId': 'sg-1'}]}
 GROUP = {'GroupId': 'sg-1', 'GroupName': 'g', 'Description': 'd', 'OwnerId': ACCOUNT, 'VpcId': 'vpc-1', 'IpPermissions': [],
          'IpPermissionsEgress': []}
 OTHERS = {
@@ -20,9 +22,14 @@ OTHERS = {
     'codebuild:BatchGetProjects': {'projects': [{'name': 'build', 'arn': arn('codebuild', 'project/build')}]},
     'emr:ListClusters': {'Clusters': [CLUSTER]},
     'emr:DescribeCluster': {'Cluster': {**CLUSTER, 'Ec2InstanceAttributes': {'EmrManagedMasterSecurityGroup': 'sg-1'}}},
+    'dynamodb:ListTables': {'TableNames': ['orders']}, 'dynamodb:DescribeTable': {'Table': TABLE},
+    'dynamodb:DescribeContinuousBackups': {'ContinuousBackupsDescription': {'ContinuousBackupsStatus': 'ENABLED'}},
+    'dynamodb:ListTagsOfResource': {'Tags': [{'Key': 'team', 'Value': 'data'}]},
     'ec2:DescribeVpcs': {'Vpcs': [vpc('vpc-1'), vpc('vpc-2')]},
     'ec2:DescribeSecurityGroups': lambda request: {'SecurityGroups': [
-        GROUP] if request['Filters'][0]['Values'] == ['vpc-1'] else []}}
+        GROUP] if request['Filters'][0]['Values'] == ['vpc-1'] else []},
+    'elasticache:DescribeCacheClusters': {'CacheClusters': [CACHE]},
+    'elasticache:DescribeCacheSubnetGroups': {'CacheSubnetGroups': [{'CacheSubnetGroupName': 'net', 'VpcId': 'vpc-1'}]}}
 
 
 def scan(tmp_path, services, **change):
@@ -41,7 +48,8 @@ def resources(results, service, *path):
 
 @pytest.mark.parametrize('service, kind, operation', [
     ('acm', 'certificates', 'DescribeCertificate'), ('ses', 'identities', 'GetIdentityDkimAttributes'),
-    ('sqs', 'queues', 'GetQueueAttributes'), ('codebuild', 'build_projects', 'BatchGetProjects')])
+    ('sqs', 'queues', 'GetQueueAttributes'), ('codebuild', 'build_projects', 'BatchGetProjects'),
+    ('dynamodb', 'tables', 'DescribeTable')])
 @pytest.mark.parametrize('problem', [denied(), error('Throttling')], ids=['refused', 'throttled'])
 def test_the_resource_stays_and_no_rule_passes(tmp_path, service, kind, operation, problem):
     whole = scan(tmp_path / 'whole', [service])
@@ -84,6 +92,33 @@ def test_a_cluster_of_emr_without_details_has_no_known_vpc(tmp_path):
     refused = scan(tmp_path / 'refused', services, emr__DescribeCluster=denied())
     assert resources(refused, 'emr', 'vpcs', 'EMR-UNKNOWN-VPC', 'clusters', 'j-1')['name'] == 'jobs'
     assert resources(refused, 'emr', 'clusters_count') == 1
+
+
+def test_backups_of_a_table_are_known_although_its_description_is_refused(tmp_path):
+    recovery = {'ContinuousBackupsDescription': {'ContinuousBackupsStatus': 'ENABLED', 'PointInTimeRecoveryDescription': {
+        'PointInTimeRecoveryStatus': 'DISABLED'}}}
+    results = scan(tmp_path, ['dynamodb'], dynamodb__DescribeTable=denied(), dynamodb__DescribeContinuousBackups=recovery)
+    found, = resources(results, 'dynamodb', 'tables').values()
+    assert (found['automatic_backups_enabled'], found['sse_enabled'], found['table_status']) == (False, None, None)
+
+
+@pytest.mark.parametrize('problem', [denied(), error('Throttling')], ids=['refused', 'throttled'])
+def test_the_security_groups_name_the_vpc_of_a_cache(tmp_path, problem):
+    """One that has no group in a VPC of the account is missing, with the gap."""
+    whole = scan(tmp_path / 'whole', ['elasticache'])
+    lost = {**CACHE, 'CacheClusterId': 'lost', 'SecurityGroups': [{'SecurityGroupId': 'sg-2'}]}
+    refused = scan(tmp_path / 'refused', ['elasticache'], elasticache__DescribeCacheSubnetGroups=problem,
+                   elasticache__DescribeCacheClusters={'CacheClusters': [lost, CACHE]})
+    before, after = (resources(results, 'elasticache', 'vpcs') for results in (whole, refused))
+    assert after['vpc-1']['clusters'] == before['vpc-1']['clusters'] and len(after['vpc-1']['clusters']) == 1
+    assert after['vpc-2']['clusters'] == {}
+    assert {gap['scope'] for gap in refused['collection_status']['issues'] if gap['status'] != 'partial'} == {'elasticache'}
+
+
+def test_a_deleted_table_is_left_out(tmp_path):
+    results = scan(tmp_path, ['dynamodb'], dynamodb__DescribeTable=error('ResourceNotFoundException'))
+    assert resources(results, 'dynamodb', 'tables') == {}
+    assert not [gap for gap in results['collection_status']['issues'] if gap['scope'] in ('dynamodb', 'assessment')]
 
 
 def test_a_deleted_queue_is_left_out(tmp_path):

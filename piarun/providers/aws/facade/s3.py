@@ -21,9 +21,7 @@ class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3Protect
         """All buckets of the account. S3 has one list for all Regions."""
         self.bucket_inventory_status = 'incomplete'
         try:
-            region, buckets = await self._first_list()
-            if region is None:
-                return []
+            region, buckets = await self._best_list()
             if buckets:
                 await self._add_settings(buckets, region)
         except Exception as error:
@@ -31,13 +29,17 @@ class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3Protect
             report_failure(f'The buckets were not read: {type(error).__name__}: {error}')
             return IncompleteList()
         # Not earlier: if a step after the list raises, the answer is empty, and that must not look like an empty account.
-        self.bucket_inventory_status = 'complete'
+        if not isinstance(buckets, IncompleteList):
+            self.bucket_inventory_status = 'complete'
         return buckets
 
-    async def _first_list(self):
-        """(the first Region that answers, the buckets). A policy of the organization can refuse the other Regions."""
+    async def _best_list(self):
+        """(a Region, the buckets that it returned): the first whole list, or else the longest one, as an IncompleteList.
+
+        A policy of the organization can refuse some Regions, and any page can fail.
+        """
         candidates = self.regions or await run_concurrently(lambda: self.session.get_available_regions('s3'))
-        reasons = []
+        reasons, longest = [], (None, IncompleteList())
         for candidate in candidates:
             client = AWSFacadeUtils.get_client('s3', self.session, candidate)
             if client is None:
@@ -46,11 +48,13 @@ class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3Protect
                 return candidate, await self._list_bucket_pages(client, record_failure=False)
             except PaginationError as error:
                 reasons.append(f'{candidate}: {error.reason_code}')
+                if len(error.items) > len(longest[1]):
+                    longest = candidate, IncompleteList(error.items)
         context = get_current_run_context()
         if context is not None:
             context.record_collection_issue('failed', 's3', 'ListBuckets')
-        report_failure(f'No Region gave the list of buckets ({", ".join(reasons) or "none was asked"})')
-        return None, []
+        report_failure(f'No Region gave the whole list of buckets ({", ".join(reasons) or "none was asked"})')
+        return longest
 
     async def _add_settings(self, buckets, answering_region):
         await get_and_set_concurrently([self._get_and_set_s3_bucket_location], buckets, region=answering_region)

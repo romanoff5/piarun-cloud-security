@@ -72,10 +72,9 @@ class RDSDetailsFacade(RDSProxiesFacade):
         name = group.get('DBParameterGroupName')
         reading = AWSFacadeUtils.get_all_pages('rds', region, self.session, 'describe_db_parameters', 'Parameters',
                                                DBParameterGroupName=name)
+        group['Parameters'] = {}  # The group stays without them. The gap says that they are not known.
         try:
-            parameters = await reading
-            group['Parameters'] = {}  # Not before: without a list nothing is known, and that is no empty group.
-            for parameter in parameters:
+            for parameter in await reading:
                 if parameter['IsModifiable']:
                     group['Parameters'][parameter['ParameterName']] = {
                         field: value for field, value in parameter.items() if field != 'ParameterName'}

@@ -3239,8 +3239,14 @@
     "failed",
     "ListDirectoryBuckets-ThrottlingException-eu-west-1",
     null
+   ],
+   [
+    "s3",
+    "partial",
+    "Throttled",
+    null
    ]
   ],
-  "resources": "d47706604cb95266"
+  "resources": "2f335bc3e928e4e3"
  }
 }

@@ -86,6 +86,7 @@ Further instructions of the same day:
 | E-55 | Owner, 2026-12-26: the count of inherited lines ignores plain import lines and the signature of `fetch_all`. Applied to `piarun` only, where 0 is allowed, so that no number of the old packages gets smaller by it | [Ticket 24](../../../.scratch/pci-01r/issues/24-move-local-aws-modules.md) |
 | E-56 | Owner, 2026-12-26: Azure and Google Cloud are no longer frozen. SDKs, collectors and security rules may be updated, and those of other providers where needed. `azure-identity` is updated now | [Ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md), tickets 50 to 57 |
 | E-57 | Owner, 2026-12-26: the eight faults that ticket 26 found or met are repaired as recommended: X-45 for `ec2:DescribeVpcs`, X-50 to X-52 and X-54 to X-57 | [Ticket 26](../../../.scratch/pci-01r/issues/26-aws-collectors-network.md) |
+| E-58 | Owner, 2026-12-28: go on with X-45 and ticket 27. Applied to every service that X-45 names, also to those that tickets 28 and 29 replace later, and to X-60 and X-61, which are of the same kind | [Ticket 27](../../../.scratch/pci-01r/issues/27-aws-collectors-storage-databases.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

@@ -164,6 +164,27 @@ def test_refused_tags_keep_the_instance(problem, tags, gaps):
     assert item['Tags'] is tags and item['name'] == 'one' and found == gaps
 
 
+@pytest.mark.parametrize('problem', [denied(), THROTTLED])
+def test_a_parameter_group_whose_parameters_cannot_be_read_costs_no_other_group(problem):
+    def parameters(request):
+        if request['DBParameterGroupName'] == 'one':
+            raise problem
+        return {'Parameters': [{'ParameterName': 'p', 'IsModifiable': True}]}
+    _, region, gaps, account = collect_rds(DescribeDBParameters=parameters, DescribeDBParameterGroups={'DBParameterGroups': [
+        {'DBParameterGroupName': name, 'DBParameterGroupArn': arn('pg', name)} for name in ('one', 'two')]})
+    assert {item['name']: list(item['parameters']) for item in region['parameter_groups'].values()} == {'one': [], 'two': ['p']}
+    assert len(gaps) == 1 and account.messages == 1
+
+
+@pytest.mark.parametrize('kind, other', [('DBSnapshot', 'DBClusterSnapshot'), ('DBClusterSnapshot', 'DBSnapshot')])
+@pytest.mark.parametrize('problem', [denied(), THROTTLED])
+def test_a_list_of_snapshots_that_fails_does_not_cost_the_other(problem, kind, other):
+    _, region, gaps, account = collect_rds(**{
+        f'Describe{kind}s': problem, f'Describe{other}s': {f'{other}s': [snapshot('left', other)]}})
+    assert [item['name'] for item in region['vpcs']['vpc-1']['snapshots'].values()] == ['left']
+    assert gaps and account.messages  # A refusal and a failure have different reasons.
+
+
 def test_a_refused_cluster_keeps_what_the_instance_says():
     _, region, gaps, _ = collect_rds(DescribeDBClusters=denied(), DescribeDBInstances={'DBInstances': [
         instance('one', DBClusterIdentifier='aurora')]})

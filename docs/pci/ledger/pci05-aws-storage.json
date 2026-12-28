@@ -55,7 +55,8 @@
   ],
   "decisions": [
     "Requests, resources, gaps and findings are as recorded for every service; S3 asks sts:GetCallerIdentity once less",
-    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and wrote them differently"
+    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and wrote them differently",
+    "Refused and missing details cost only themselves, as the owner decided (E-58), section 5 of the requirement"
   ],
   "author": {
     "responsible": "Repository owner",

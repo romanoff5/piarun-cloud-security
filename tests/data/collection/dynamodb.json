@@ -14,7 +14,7 @@
       "TableId-1": {
        "arn": "arn:aws:iam::111111111111:table/1",
        "attribute_definitions": null,
-       "automatic_backups_enabled": false,
+       "automatic_backups_enabled": null,
        "backup_summaries": [
         {
          "BackupArn": "arn:aws:iam::111111111111:backup/11xx",
@@ -101,19 +101,13 @@
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "dynamodb",
-     "partial",
-     "UnclassifiedError",
-     null
+     "denied",
+     "DescribeTableAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "51e5cdc8a4c2df26"
+   "resources": "9965e72722ee90b6"
   },
   "dynamodb:ListBackups": {
    "exit_code": 200,

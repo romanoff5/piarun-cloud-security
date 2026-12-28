@@ -19,7 +19,7 @@ class ParameterGroups(ListedInRegion):
 
     def _parse_parameter_group(self, raw_group):
         group = renamed(raw_group, arn='DBParameterGroupArn', name='DBParameterGroupName', parameters='Parameters')
-        # Necessary: a group without its parameters would look like one in which nothing is wrong.
+        # Necessary: without the field nobody has asked for the parameters, and there would be no gap.
         group.update(arn=raw_group['DBParameterGroupArn'], name=raw_group['DBParameterGroupName'],
                      parameters=raw_group['Parameters'])
         return get_non_provider_id(group['name']), group
