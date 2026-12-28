@@ -94,3 +94,16 @@ Requests: not more than named here.
   - Any other trail has all fields without `Name` and `S3BucketName`; `bucket_id`: `get_non_provider_id` of the `S3BucketName`, which is necessary; `IsMultiRegionTrail` and `LogFileValidationEnabled`, false if missing. At the end `add_event_logging(trail)`.
 - `CloudTrail.finalize()`: `add_collection_status` for the facade and the Regions. Then for the service: `IncludeGlobalServiceEvents`, whether at least one trail records global services, and `DuplicatedGlobalServiceEvents`, whether more than one does. Those are trails with a true `IncludeGlobalServiceEvents`, which is necessary, and a true `IsLogging`.
   A trail with a `HomeRegion` other than the Region that lists it is not counted.
+
+## 6. Repairs
+
+A second step, in commits of its own, approved by the owner on 2026-12-28 (E-59): X-62, X-63 and X-64 of [DISAGREEMENTS](../../docs/pci/PCI-02/DISAGREEMENTS.md). This section comes before the sections above where they say otherwise.
+Nothing that is unknown may look clean, and nothing unknown is a finding: `None` means unknown, and the rules treat it so. An account that AWS answers completely has the same results, apart from X-63.
+
+- **X-62, stacks.** Only `StackName` and `template` are necessary. `id` and `arn` are `None` without `StackId`; `drifted` is `None` without `DriftInformation` or without its status.
+- **X-62, trails.** Only `Name` is necessary. `bucket_id` is `None` without `S3BucketName`. A trail with a true `IsMultiRegionTrail` but without `HomeRegion` is shown whole. A missing `IncludeGlobalServiceEvents` stays missing.
+- **X-62, `CloudTrail.finalize()`.** It is unknown whether a trail records global services if its `IncludeGlobalServiceEvents` is missing, if its `IsLogging` is `None`, or if it has a true `IsMultiRegionTrail` but no `HomeRegion`, because then every Region lists it. It does not record them if one of the first two is false, whatever the other one is.
+  `IncludeGlobalServiceEvents` (at least one trail) and `DuplicatedGlobalServiceEvents` (at least two) are true if enough trails record them, false if there are too few even with all the unknown ones, and otherwise `None`.
+- **X-63, `deletion_policy`.** `None` if the template is `None`, is text (YAML is not read), or has no `Resources`. An entry whose name begins with `Fn::` (`Fn::ForEach::…`, `Fn::Transform`), one that is not a dictionary, and a `DeletionPolicy` that is not text (a function such as `Ref`) are not judged. False if a judged resource has no `DeletionPolicy` or `Delete`. Otherwise `None` if something was not judged, and true if everything was.
+- **X-64, CloudWatch lists.** The facade (own code, repaired separately) keeps the pages before a failure, and the status of the list stays `unknown`. `metric_filters_pattern_checks` is therefore `None` in place of false for each category without a filter if the list of metric filters of the Region is not `complete`
+  in `metric_filter_collection_status` of the facade, which can lack this attribute or the Region. A filter that was read counts as before.

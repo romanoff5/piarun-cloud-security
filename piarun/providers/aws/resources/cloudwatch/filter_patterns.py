@@ -49,9 +49,12 @@ _CONDITIONS = {
 CATEGORY_OF_PATTERN = {f'{{ {condition} }}': category for category, condition in _CONDITIONS.items()}
 
 
-def add_security_categories(metric_filters: Iterable[dict]) -> dict[str, bool]:
-    """Whether each category is watched by one of the filters. A filter that does gets it in its list of categories."""
-    watched = dict.fromkeys(_CONDITIONS, False)
+def add_security_categories(metric_filters: Iterable[dict], complete: bool) -> dict[str, bool | None]:
+    """Whether each category is watched by one of the filters. A filter that does gets it in its list of categories.
+
+    complete: whether these are all filters. If not, None stands for a category without one, which can be missing here.
+    """
+    watched = dict.fromkeys(_CONDITIONS, False if complete else None)
     for metric_filter in metric_filters:
         category = CATEGORY_OF_PATTERN.get(metric_filter['pattern'])
         if category:

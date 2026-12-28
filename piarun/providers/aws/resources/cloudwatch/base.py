@@ -15,6 +15,8 @@ class CloudWatch(Regions):
 
     async def finalize(self) -> None:
         """Tell for each Region which security events its filters watch, and whether an alarm can follow."""
+        statuses = getattr(self.facade.cloudwatch, 'metric_filter_collection_status', {})
         for name, region in self['regions'].items():
-            region['metric_filters_pattern_checks'] = add_security_categories(region['metric_filters'].values())
+            region['metric_filters_pattern_checks'] = add_security_categories(
+                region['metric_filters'].values(), complete=statuses.get(name) == 'complete')
             add_alerting_status(self.facade, name, region)  # It reads the categories of the filters.

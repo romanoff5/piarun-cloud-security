@@ -2,9 +2,10 @@
 
 Do not call the generic get_all_pages helper here: it can swallow AccessDenied
 and paginator timeouts and return [], indistinguishable from an empty inventory.
+A list that breaks off keeps the pages before the failure, and its status stays unknown.
 """
 from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, report_failure
-from piarun.providers.aws.facade.listings import every_page
+from piarun.providers.aws.facade.listings import add_every_page
 from piarun.providers.run_context import get_current_run_context
 
 
@@ -22,34 +23,36 @@ class CloudWatchFacade(AWSBaseFacade):
             context.record_collection_issue('partial', 'cloudwatch', reason)
 
     async def _list_region(self, region, service, operation, field):
+        """(entries, whether these are all)"""
         client = AWSFacadeUtils.get_client(service, self.session, region)
         if client is None:
             self._issue(operation + 'ClientUnavailable')
-            return None
+            return [], False
+        found = []
         try:
-            result = await every_page(client, operation, field)
-            if not isinstance(result, list) or not all(isinstance(x, dict) for x in result):
+            await add_every_page(found, client, operation, field)
+            if not all(isinstance(x, dict) for x in found):
                 raise ValueError('MalformedCloudWatchInventory')
-            return result
+            return found, True
         except Exception as error:
             AWSFacadeUtils.record_listing_failure('cloudwatch', error, operation)
             self._issue(operation + 'Incomplete')
             report_failure('Incomplete CloudWatch inventory: ' + operation +
                             ' (' + type(error).__name__ + ')')
-            return None
+            return [x for x in found if isinstance(x, dict)], False
 
     async def get_alarms(self, region):
-        data = await self._list_region(region, 'cloudwatch', 'describe_alarms', 'MetricAlarms')
-        self.alarm_collection_status[region] = 'complete' if data is not None else 'unknown'
-        return data if data is not None else []
+        data, complete = await self._list_region(region, 'cloudwatch', 'describe_alarms', 'MetricAlarms')
+        self.alarm_collection_status[region] = 'complete' if complete else 'unknown'
+        return data
 
     async def get_metric_filters(self, region):
-        data = await self._list_region(region, 'logs', 'describe_metric_filters', 'metricFilters')
-        self.metric_filter_collection_status[region] = 'complete' if data is not None else 'unknown'
-        return data if data is not None else []
+        data, complete = await self._list_region(region, 'logs', 'describe_metric_filters', 'metricFilters')
+        self.metric_filter_collection_status[region] = 'complete' if complete else 'unknown'
+        return data
 
     async def get_log_groups(self, region):
-        """Enumerate log groups; denied/partial results never become a clean empty list."""
-        data = await self._list_region(region, 'logs', 'describe_log_groups', 'logGroups')
-        self.log_group_collection_status[region] = 'complete' if data is not None else 'unknown'
-        return data if data is not None else []
+        """Enumerate log groups; denied/partial results never become a clean list."""
+        data, complete = await self._list_region(region, 'logs', 'describe_log_groups', 'logGroups')
+        self.log_group_collection_status[region] = 'complete' if complete else 'unknown'
+        return data

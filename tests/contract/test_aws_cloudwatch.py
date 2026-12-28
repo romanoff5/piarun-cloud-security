@@ -3,7 +3,7 @@ import pytest
 
 from piarun.providers.aws import get_non_provider_id
 from tests.contract.aws_account import ACCOUNT, NOW, REGION
-from tests.contract.aws_errors import denied
+from tests.contract.aws_errors import denied, error
 from tests.contract.network_collection import broken_later, collect, paged
 
 TOPIC = f'arn:aws:sns:{REGION}:{ACCOUNT}:alerts'
@@ -112,12 +112,29 @@ def test_a_region_without_filters_has_every_check_and_no_alerting():
 def test_a_refused_list_does_not_look_like_an_empty_one(operation, status, reason):
     found, gaps, _ = collect_region([alarm('one')], [metric_filter('seen')], **{operation: denied()})
     assert found[status] == found['security_metric_alerting_status'] == 'unknown'
+    unseen = None if status.startswith('metric_filters') else False
+    assert found['metric_filters_pattern_checks'] == dict.fromkeys(PATTERNS, unseen)
     assert gaps == [('denied', 'cloudwatch', reason + 'AccessDenied', None), ('partial', 'cloudwatch', reason + 'Incomplete', None)]
 
 
-def test_every_page_is_read():
-    pages = paged('metricFilters', ('nextToken', 'nextToken'), [metric_filter('one')], [metric_filter('two')])
+@pytest.mark.parametrize('problem', [denied(), error('Throttling')], ids=['refused', 'throttled'])
+def test_every_page_is_read_and_a_failed_one_keeps_those_before(problem):
+    """X-64. A filter that nobody has seen can be on the page that failed."""
+    known = '{ ' + PATTERNS['root_usage'] + ' }'
+    pages = paged('metricFilters', ('nextToken', 'nextToken'), [metric_filter('one', known)], [metric_filter('two')])
     found, gaps, _ = collect_region(logs__DescribeMetricFilters=pages)
     assert gaps == [] and [item['name'] for item in found['metric_filters'].values()] == ['one', 'two']
-    found, gaps, _ = collect_region(logs__DescribeMetricFilters=broken_later(pages, 'nextToken', denied()))
-    assert gaps and found['metric_filters_collection_status'] == 'unknown'
+    assert set(found['metric_filters_pattern_checks'].values()) == {True, False}
+    found, gaps, _ = collect_region([alarm('one')], logs__DescribeMetricFilters=broken_later(pages, 'nextToken', problem))
+    assert [item['name'] for item in found['metric_filters'].values()] == ['one'] and len(gaps) == 2
+    assert found['metric_filters_collection_status'] == found['security_metric_alerting_status'] == 'unknown'
+    assert found['metric_filters_pattern_checks'] == {name: True if name == 'root_usage' else None for name in PATTERNS}
+
+
+@pytest.mark.parametrize('operation, kind, key, token', [
+    ('cloudwatch__DescribeAlarms', 'alarms', 'MetricAlarms', 'NextToken'), ('logs__DescribeLogGroups', 'log_groups', 'logGroups', 'nextToken')])
+def test_alarms_and_log_groups_keep_the_pages_before_a_failure(operation, kind, key, token):
+    entries = [alarm('one')] if kind == 'alarms' else [{'logGroupName': 'one'}]
+    pages = broken_later(paged(key, (token, token), entries, entries), token, error('Throttling'))
+    found, gaps, account = collect_region(**{operation: pages})
+    assert [item['name'] for item in found[kind].values()] == ['one'] and len(gaps) == 2 and account.messages == 1
