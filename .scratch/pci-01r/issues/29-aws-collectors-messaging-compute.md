@@ -62,6 +62,8 @@ boundaries, the ledger, the count of inherited lines with its self-checks, and t
 
 **Found on the way, not repaired:** a full count of inherited lines gives 22 less than the record (`PCI-05` 18, `PCI-07` 4), already before this ticket. It shows only when a file with counting rules changes; the gate asks for a named adjustment then.
 
+Repaired on 2026-12-29: the X-45 commit `4712d6392` had removed the 22 lines without an update of the record. No counting rule had changed, so no adjustment is needed.
+
 **What is left in `ScoutSuite/providers/aws/facade`:**
 
 | File | Why | Until |

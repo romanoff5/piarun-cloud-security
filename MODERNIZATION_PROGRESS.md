@@ -43,6 +43,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - [Ticket 29](.scratch/pci-01r/issues/29-aws-collectors-messaging-compute.md) (2026-12-28): SNS, SQS, SES, Lambda, EMR, ACM and Secrets Manager are collected by own code; EventBridge, Kinesis and MSK moved to `piarun`. **Before:** 479 inherited lines. **After:** none, with the same findings in 178 compared scans and the same permissions.
   In `ScoutSuite/providers/aws/facade` are left: `base.py` (ticket 31), `utils.py` (DigitalOcean uses it) and `sagemaker.py`, which waits with ECS and `secret_detection.py` for a list of secret patterns of our own; no ticket covers that yet.
   Commits `bf2f9fb98` to `3ea42d240`, local `main` only. Open for the owner: X-59 and X-68 to X-70. Rollback: revert the commits that the ticket names, the last one first.
+- Push of tickets 27 to 29 with the repairs up to `301856c35` (2026-12-28), [CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52405546665): all 6,710 tests passed on Linux
+  and Windows, and every other gate, but the Linux check of the inherited lines failed. The commit `4712d6392` had removed 22 inherited lines without an update of the record. Corrected in `b42078bcf`;
+  no counting rule and no scanner code changed. The CI run for the push of the correction fails in the same check once, because it compares with the record of `301856c35`.
 - X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** [X-45](docs/pci/PCI-02/DISAGREEMENTS.md) was recorded then and is repaired since 2026-12-28.
 - X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.

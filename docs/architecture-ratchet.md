@@ -77,6 +77,8 @@ Earlier entries of the two lists cannot be changed. A new folder at the top must
 | `adjustments name` | The counting rules change a number. Name it in `adjustments`, with the approval of the owner |
 | `not named in the record` | A production file got a name or ending that is not counted |
 
+Run `update` before each commit that removes inherited lines, and `check --base origin/main` before a push: the CI compares with the last push, and a check against `HEAD` cannot see that an earlier commit missed its update.
+
 A clone needs the audited revision; every full clone has it. In a shallow one, fetch it as `offline.yml` does.
 
 The CI runs it in the Linux job, in less than 15 seconds for up to about 280 modified files ([times](pci/PCI-03/VERIFICATION.md#time)).
