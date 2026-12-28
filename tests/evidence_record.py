@@ -16,6 +16,7 @@ import sys
 from ScoutSuite.bridge import run as bridge
 from piarun.providers import run_context
 from ScoutSuite.core.run_context import RunContext
+from tests.contract import aws_account
 from tests.default_output import _masked, digest
 from tests.rule_data.accounts import SCANS, collected, variants
 from tests.rule_data.generated import cases_of, together
@@ -87,7 +88,8 @@ def of_account(account):
     """{rule: {variant: text}} of one synthetic scan. An ID that two entries have is left out."""
     services, issues = collected('aws', account)
     issues.sort(key=lambda issue: json.dumps(issue, sort_keys=True))  # Services are read at the same time.
-    rules, found = all_rules('aws'), collections.defaultdict(dict)
+    # The dates of the account count from its own moment. With another one, its resources would get younger every day.
+    rules, found = all_rules('aws', aws_account.NOW), collections.defaultdict(dict)
     here = rules.only(*(position for position, name in enumerate(rules.names)
                         if not name.endswith(')') and rules.rules[position].service in services))
     for variant, data in _chosen_variants(account, services).items():

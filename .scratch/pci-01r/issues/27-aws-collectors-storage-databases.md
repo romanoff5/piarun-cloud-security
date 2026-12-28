@@ -34,8 +34,9 @@ Switch back to the inherited implementation through the bridge; it stays for one
 
 ## Result (2026-12-28)
 
-**Checks on Windows:** the whole test suite of 6,558 tests at `38bb0c2c2`: 6,552 passed. Four of the six failures need an environment that this computer does not have (symbolic links, SDKs of Azure and Google Cloud) and run in CI only. The other two, `test_a_synthetic_account[iam-bad]` and `[trails-bad]` of the evidence record, fail in the same way before this ticket: the record from 2026-12-26 depends on the day.
-**They will fail in CI too, until the record is repaired.** Ratchet, import boundaries, ledger, inherited lines, permissions and flake8 have no problems. Not run on Linux yet.
+**Checks on Windows:** the whole test suite of 6,558 tests at `38bb0c2c2`: 6,552 passed. Four of the six failures need an environment that this computer does not have (symbolic links, SDKs of Azure and Google Cloud) and run in CI only. The other two, `test_a_synthetic_account[iam-bad]` and `[trails-bad]`, failed in the same way before this ticket and are repaired since the same day: the rules judged at a fixed moment, 2026-12-26 12:00, while the synthetic account counts its dates from today, so its resources seemed to get younger every day.
+The test now uses the moment of the account. No recorded value changed, and it passes with the clock up to 400 days ahead. Rules in real scans use the real time and were never affected.
+Ratchet, import boundaries, ledger, inherited lines, permissions and flake8 have no problems. Not run on Linux yet.
 
 S3, EFS, RDS, Redshift, ElastiCache and DynamoDB are collected by independent code. Its author, a helper agent, had not read the inherited files; it worked from the [requirement](../../pci-05/storage-requirement.md) and the tests. Own parts were moved: policies, encryption and protection of buckets, RDS proxies, memberships and snapshot fields, tags of EFS.
 There are 921 inherited lines less. The old files are removed, so the way back is a revert of the commits, the last one first.
