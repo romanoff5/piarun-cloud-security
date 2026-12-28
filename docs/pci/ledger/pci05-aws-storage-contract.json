@@ -4,6 +4,7 @@
   "date": "2026-12-28",
   "kind": "contract-test",
   "files": [
+    "tests/contract/test_aws_dynamodb.py",
     "tests/contract/test_aws_efs.py",
     "tests/contract/test_aws_refused_details.py"
   ],

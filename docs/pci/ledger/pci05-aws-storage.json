@@ -5,7 +5,11 @@
   "kind": "component",
   "files": [
     "piarun/providers/aws/facade/details.py",
+    "piarun/providers/aws/facade/dynamodb.py",
     "piarun/providers/aws/facade/efs.py",
+    "piarun/providers/aws/resources/dynamodb/__init__.py",
+    "piarun/providers/aws/resources/dynamodb/base.py",
+    "piarun/providers/aws/resources/dynamodb/tables.py",
     "piarun/providers/aws/resources/efs/__init__.py",
     "piarun/providers/aws/resources/efs/base.py",
     "piarun/providers/aws/resources/efs/file_systems.py"

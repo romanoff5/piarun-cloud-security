@@ -9,7 +9,7 @@ from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.aws_collectors import (
-    EC2Facade, EFSFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade)
+    DynamoDBFacade, EC2Facade, EFSFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade)
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.providers.aws.facade import acm, cloudformation, elasticache, redshift, s3, ses, sns
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList

@@ -9,6 +9,7 @@ from piarun.providers.aws.facade.cloudfront import CloudFrontFacade
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
 from piarun.providers.aws.facade.directconnect import DirectConnectFacade
 from piarun.providers.aws.facade.docdb import DocDBPublicFacade
+from piarun.providers.aws.facade.dynamodb import DynamoDBFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
 from piarun.providers.aws.facade.ecs_public import ECSPublicFacade
@@ -53,6 +54,7 @@ from piarun.providers.aws.resources.cognito.base import CognitoPublic
 from piarun.providers.aws.resources.coverage_reconciliation import reconcile_m10q_coverage
 from piarun.providers.aws.resources.directconnect.base import DirectConnect
 from piarun.providers.aws.resources.docdb.base import DocDBPublic
+from piarun.providers.aws.resources.dynamodb.base import DynamoDB
 from piarun.providers.aws.resources.ec2.base import EC2
 from piarun.providers.aws.resources.ec2.cidr_names import CidrNames
 from piarun.providers.aws.resources.ec2.direct_https import (
@@ -109,16 +111,16 @@ __all__ = [
     'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CidrNames', 'CloudFront',
     'CloudFrontFacade', 'CognitoPublic', 'CognitoPublicFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic',
-    'DocDBPublicFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS', 'EFSFacade',
-    'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'EventBridgeFacade', 'GlueAudit',
-    'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter',
-    'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade',
-    'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic',
-    'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters',
-    'RDSProxies', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
-    'SSMPublicFacade', 'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions',
-    'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog',
-    'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
+    'DocDBPublicFacade', 'DynamoDB', 'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade',
+    'ECSPublicFacade', 'EFS', 'EFSFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade',
+    'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM',
+    'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade',
+    'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
+    'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade',
+    'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade',
+    'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade',
+    'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6',
+    'active_catalog', 'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
     'annotate_instance_s3_grants', 'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths',
     'annotate_ssh_key_reuse', 'assess_account_imds_defaults', 'assess_security_metric_alerting',
     'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway',

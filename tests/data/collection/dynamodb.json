@@ -2,27 +2,86 @@
  "exit_code": 0,
  "gaps": [],
  "necessary_fields_only": {
-  "exit_code": 200,
-  "gaps": [
-   [
-    "dynamodb",
-    "failed",
-    "ResourceFetchFailed.tables",
-    "eu-west-1"
-   ]
-  ],
+  "exit_code": 0,
+  "gaps": [],
   "resources": {
    "regions": {
     "eu-west-1": {
      "id": "eu-west-1",
      "name": "eu-west-1",
      "region": "eu-west-1",
-     "tables": {},
-     "tables_count": 0
+     "tables": {
+      "TableId-1": {
+       "arn": "arn:aws:iam::111111111111:table/1",
+       "attribute_definitions": null,
+       "automatic_backups_enabled": false,
+       "backup_summaries": [
+        {
+         "BackupArn": "arn:aws:iam::111111111111:backup/11xx",
+         "BackupName": "BackupName-11",
+         "TableArn": "arn:aws:iam::111111111111:table/11",
+         "TableId": "TableId-11",
+         "TableName": "TableNames-22-667"
+        },
+        {
+         "BackupArn": "arn:aws:iam::111111111111:backup/12xx",
+         "BackupName": "BackupName-12",
+         "TableArn": "arn:aws:iam::111111111111:table/12",
+         "TableId": "TableId-12",
+         "TableName": "TableNames-22-667"
+        },
+        {
+         "BackupArn": "arn:aws:iam::111111111111:backup/21xx",
+         "BackupName": "BackupName-21",
+         "TableArn": "arn:aws:iam::111111111111:table/21",
+         "TableId": "TableId-21",
+         "TableName": "TableNames-22-667"
+        },
+        {
+         "BackupArn": "arn:aws:iam::111111111111:backup/22xx",
+         "BackupName": "BackupName-22",
+         "TableArn": "arn:aws:iam::111111111111:table/22",
+         "TableId": "TableId-22",
+         "TableName": "TableNames-22-667"
+        }
+       ],
+       "continuous_backups": {
+        "ContinuousBackupsStatus": "DISABLED"
+       },
+       "creation_date_time": null,
+       "id": "TableId-1",
+       "item_count": null,
+       "key_schema": null,
+       "name": "TableNames-22-667",
+       "provisioned_throughput": null,
+       "sse_enabled": false,
+       "table_size_bytes": null,
+       "table_status": null,
+       "tags": [
+        {
+         "Key": "Key-11-73",
+         "Value": "Value-11-779"
+        },
+        {
+         "Key": "Key-12-73",
+         "Value": "Value-12-779"
+        },
+        {
+         "Key": "Key-21-73",
+         "Value": "Value-21-779"
+        },
+        {
+         "Key": "Key-22-73",
+         "Value": "Value-22-779"
+        }
+       ]
+      }
+     },
+     "tables_count": 1
     }
    },
    "regions_count": 1,
-   "tables_count": 0
+   "tables_count": 1
   }
  },
  "refused": {

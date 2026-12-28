@@ -177,7 +177,7 @@ def test_expected_vpc_only_answers_are_not_collection_failures():
 
 
 def test_unexpected_paginated_error_is_recorded_once_by_the_caller():
-    from ScoutSuite.providers.aws.facade.dynamodb import DynamoDBFacade
+    from piarun.providers.aws.facade.dynamodb import DynamoDBFacade
     result, issues = stubbed('dynamodb', lambda: DynamoDBFacade(object()).get_tables(REGION),
                              lambda s: s.add_client_error('list_tables', service_error_code='ThrottlingException',
                                                           http_status_code=400))
