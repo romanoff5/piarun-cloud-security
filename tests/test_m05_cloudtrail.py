@@ -10,9 +10,10 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.cloudtrail import CloudTrailFacade
+from piarun.providers.aws.facade.cloudtrail import CloudTrailFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
+from piarun.providers.aws.resources.cloudtrail.event_logging import is_fresh
+from piarun.providers.aws.resources.cloudtrail.trails import Trails
 
 
 class TestCloudTrailSelectors(TestCase):
@@ -127,13 +128,13 @@ class TestCloudTrailSelectors(TestCase):
 
     def test_24_hour_boundary_is_utc_and_windows_portable(self):
         now = datetime(2026, 11, 1, 12, tzinfo=timezone.utc)
-        self.assertTrue(Trails.is_fresh({
+        self.assertTrue(is_fresh({
             'LatestCloudWatchLogsDeliveryTime': now - timedelta(hours=24)
         }, now=now))
-        self.assertFalse(Trails.is_fresh({
+        self.assertFalse(is_fresh({
             'LatestCloudWatchLogsDeliveryTime': now - timedelta(hours=24, seconds=1)
         }, now=now))
-        self.assertFalse(Trails.is_fresh({
+        self.assertFalse(is_fresh({
             'LatestCloudWatchLogsDeliveryTime': now + timedelta(seconds=1)
         }, now=now))
 

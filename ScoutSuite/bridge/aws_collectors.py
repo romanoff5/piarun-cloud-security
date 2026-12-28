@@ -7,6 +7,7 @@ from piarun.providers.aws.facade.backup import BackupPublicFacade
 from piarun.providers.aws.facade.bedrock import BedrockFacade
 from piarun.providers.aws.facade.cloudformation import CloudFormationFacade
 from piarun.providers.aws.facade.cloudfront import CloudFrontFacade
+from piarun.providers.aws.facade.cloudtrail import CloudTrailFacade
 from piarun.providers.aws.facade.cloudwatch import CloudWatchFacade
 from piarun.providers.aws.facade.codebuild import CodeBuildFacade
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
@@ -31,7 +32,7 @@ from piarun.providers.aws.facade.inspector2 import Inspector2Facade
 from piarun.providers.aws.facade.kinesis import KinesisFacade
 from piarun.providers.aws.facade.kms import KMSFacade
 from piarun.providers.aws.facade.listing import ListingFacade, status_of
-from piarun.providers.aws.facade.listings import every_page, read_pages
+from piarun.providers.aws.facade.listings import read_pages
 from piarun.providers.aws.facade.macie import MacieFacade
 from piarun.providers.aws.facade.msk import MSKFacade
 from piarun.providers.aws.facade.networkfirewall import NetworkFirewallFacade
@@ -56,7 +57,7 @@ from piarun.providers.aws.resources.bedrock.base import BedrockPublic
 from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from piarun.providers.aws.resources.cloudformation.base import CloudFormation
 from piarun.providers.aws.resources.cloudfront.base import CloudFront
-from piarun.providers.aws.resources.cloudtrail.root_write_events import RootWriteEvents
+from piarun.providers.aws.resources.cloudtrail.base import CloudTrail
 from piarun.providers.aws.resources.cloudwatch.base import CloudWatch
 from piarun.providers.aws.resources.codebuild.base import CodeBuild
 from piarun.providers.aws.resources.cognito.base import CognitoPublic
@@ -120,24 +121,24 @@ from piarun.providers.aws.resources.wafv2.base import WAFv2Public
 __all__ = [
     'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CidrNames', 'CloudFormation',
-    'CloudFormationFacade', 'CloudFront', 'CloudFrontFacade', 'CloudWatch', 'CloudWatchFacade', 'CodeBuild',
-    'CodeBuildFacade', 'CognitoPublic', 'CognitoPublicFacade', 'Config', 'ConfigFacade', 'DirectConnect',
-    'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade', 'DynamoDB', 'DynamoDBFacade', 'EC2', 'EC2Facade',
-    'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS', 'EFSFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB',
-    'ELBFacade', 'ELBv2', 'ELBv2Facade', 'ElastiCache', 'ElastiCacheFacade', 'EventBridgeFacade', 'GlueAudit',
-    'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter',
-    'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade',
-    'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch',
-    'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDS', 'RDSFacade', 'Redshift',
-    'RedshiftFacade', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3', 'S3AdvancedFacade', 'S3Facade', 'SCHEMA',
-    'SSMPublic', 'SSMPublicFacade', 'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions',
-    'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog',
-    'annotate_alb_health', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
-    'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
-    'assess_account_imds_defaults', 'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains',
-    'classify_default_vpc_gateway', 'classify_detailed_monitoring', 'classify_direct_public_https',
-    'classify_load_balancer', 'collect_token_pages', 'correlate_p3b', 'correlate_rds_monitoring',
-    'describe_tls_policy', 'disabled_catalog', 'disabled_result', 'every_page', 'exit_code',
+    'CloudFormationFacade', 'CloudFront', 'CloudFrontFacade', 'CloudTrail', 'CloudTrailFacade', 'CloudWatch',
+    'CloudWatchFacade', 'CodeBuild', 'CodeBuildFacade', 'CognitoPublic', 'CognitoPublicFacade', 'Config',
+    'ConfigFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade', 'DynamoDB',
+    'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS', 'EFSFacade',
+    'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'ElastiCache', 'ElastiCacheFacade',
+    'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM',
+    'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade',
+    'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
+    'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade',
+    'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'Route53', 'Route53Facade', 'S3',
+    'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector', 'SecurityHubPublic',
+    'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public',
+    'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health', 'annotate_cis_evidence',
+    'annotate_egress', 'annotate_instance_s3_grants', 'annotate_load_balancers', 'annotate_p5d_attack_paths',
+    'annotate_p6d_data_paths', 'annotate_ssh_key_reuse', 'assess_account_imds_defaults', 'build_aws_coverage_matrix',
+    'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway', 'classify_detailed_monitoring',
+    'classify_direct_public_https', 'classify_load_balancer', 'collect_token_pages', 'correlate_p3b',
+    'correlate_rds_monitoring', 'describe_tls_policy', 'disabled_catalog', 'disabled_result', 'exit_code',
     'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory', 'load_policy',
     'read_pages', 'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory',
     'reconcile_m10q_coverage', 'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'

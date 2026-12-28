@@ -264,16 +264,6 @@
     "cognitive": 17
    }
   },
-  "ScoutSuite/providers/aws/facade/cloudtrail.py": {
-   "CloudTrailFacade": {
-    "class_lines": 168
-   },
-   "CloudTrailFacade.get_recent_root_write_events": {
-    "cognitive": 52,
-    "cyclomatic": 17,
-    "function_lines": 80
-   }
-  },
   "ScoutSuite/providers/aws/facade/secretsmanager.py": {
    "SecretsManagerFacade.get_secrets": {
     "cognitive": 33,
@@ -365,15 +355,6 @@
     "cognitive": 32,
     "cyclomatic": 13,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/providers/aws/resources/cloudtrail/trails.py": {
-   "Trails._parse_trail": {
-    "function_lines": 53
-   },
-   "Trails.data_logging_status": {
-    "cognitive": 29,
-    "cyclomatic": 12
    }
   },
   "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
@@ -773,6 +754,13 @@
    },
    "BedrockFacade.pages": {
     "cognitive": 21
+   }
+  },
+  "piarun/providers/aws/facade/cloudtrail_history.py": {
+   "CloudTrailHistoryFacade.get_recent_root_write_events": {
+    "cognitive": 52,
+    "cyclomatic": 17,
+    "function_lines": 80
    }
   },
   "piarun/providers/aws/facade/ecr_public.py": {

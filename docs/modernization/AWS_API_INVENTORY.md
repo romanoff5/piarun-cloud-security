@@ -11,7 +11,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | acm | `describe_certificate`, `list_certificates` | [acm.py](../../ScoutSuite/providers/aws/facade/acm.py) |
 | cloudformation | `describe_stacks`, `get_stack_policy`, `get_template`, `list_stacks` | [cloudformation.py](../../piarun/providers/aws/facade/cloudformation.py) |
 | cloudfront | `list_distributions` | [cloudfront.py](../../piarun/providers/aws/facade/cloudfront.py) |
-| cloudtrail | `describe_trails`, `get_event_selectors`, `get_trail_status` | [cloudtrail.py](../../ScoutSuite/providers/aws/facade/cloudtrail.py) |
+| cloudtrail | `describe_trails`, `get_event_selectors`, `get_trail_status` | [cloudtrail.py](../../piarun/providers/aws/facade/cloudtrail.py) |
 | cloudwatch | `describe_alarms` | [cloudwatch.py](../../piarun/providers/aws/facade/cloudwatch.py) |
 | codebuild | `batch_get_projects`, `list_projects` | [codebuild.py](../../piarun/providers/aws/facade/codebuild.py) |
 | config | `describe_config_rules`, `describe_configuration_recorder_status`, `describe_configuration_recorders` | [config.py](../../piarun/providers/aws/facade/config.py) |

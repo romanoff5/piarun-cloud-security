@@ -14,7 +14,7 @@ from piarun.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from piarun.providers.aws.resources.accessanalyzer.analyzers import Analyzers
 from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
-from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
+from piarun.providers.aws.resources.cloudtrail.trails import Trails
 from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups
 from piarun.providers.aws.resources.iam.policies import Policies
 from piarun.providers.aws.resources.s3.buckets import Buckets
