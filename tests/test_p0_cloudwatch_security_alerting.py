@@ -5,9 +5,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchFacade
+from piarun.providers.aws.facade.cloudwatch import CloudWatchFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
+from piarun.providers.aws.resources.cloudwatch.base import CloudWatch
 from ScoutSuite.core.rule_evidence import classify_cloudwatch_security_metric_alerting
 
 REGION = 'eu-central-1'

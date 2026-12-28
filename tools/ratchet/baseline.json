@@ -376,13 +376,6 @@
     "cyclomatic": 12
    }
   },
-  "ScoutSuite/providers/aws/resources/cloudwatch/base.py": {
-   "CloudWatch.finalize": {
-    "cognitive": 51,
-    "cyclomatic": 18,
-    "function_lines": 78
-   }
-  },
   "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
    "TaskDefinitions.fetch_all": {
     "cognitive": 61,

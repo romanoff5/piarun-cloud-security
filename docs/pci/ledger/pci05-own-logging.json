@@ -4,7 +4,9 @@
   "date": "2026-12-28",
   "kind": "component",
   "files": [
+    "piarun/providers/aws/facade/cloudwatch.py",
     "piarun/providers/aws/facade/config_recorders.py",
+    "piarun/providers/aws/resources/cloudwatch/alarm_actions.py",
     "piarun/providers/aws/resources/config/__init__.py",
     "piarun/providers/aws/resources/config/collection_status.py",
     "piarun/providers/aws/resources/config/recorder_fields.py"

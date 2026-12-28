@@ -20,10 +20,10 @@ def check_rule(name, services):
     summary = evidence_of(cfg, services)
     return matches, summary
 
-from ScoutSuite.providers.aws.facade.cloudwatch import CloudWatch as CloudWatchFacade
+from piarun.providers.aws.facade.cloudwatch import CloudWatchFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.cloudwatch.log_groups import LogGroups
-from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
+from piarun.providers.aws.resources.cloudwatch.alarms import Alarms
 
 
 def test_cloudwatch_log_groups_retention_and_kms_rule_semantics():

@@ -20,7 +20,7 @@ from piarun.providers.aws.resources.cloudfront.distributions import Distribution
 from piarun.providers.aws.resources.cloudfront.origins import origin_protocol_policies
 from ScoutSuite.providers.aws.resources.cloudtrail.base import CloudTrail
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
-from ScoutSuite.providers.aws.resources.cloudwatch.alarms import Alarms
+from piarun.providers.aws.resources.cloudwatch.alarms import Alarms
 from piarun.providers.aws.resources.ec2.network_interfaces import NetworkInterfaces
 from piarun.providers.aws.resources.ec2.regional_settings import RegionalSettings
 from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups

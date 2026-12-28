@@ -88,3 +88,19 @@ def assess_security_metric_alerting(filters, alarms):
     if unverified_alarm:
         return 'review_required'
     return 'unlinked_security_filters'
+
+
+def add_alerting_status(facade, name, current):
+    """Set in the Region `current`: which lists are complete, and what they mean together."""
+    # This is an inventory-based signal for local CloudWatch metric-filter
+    # alerting, not proof about EventBridge, external SIEM, or notifications.
+    collector = facade.cloudwatch
+    metrics_state = getattr(collector, 'metric_filter_collection_status', {}).get(name)
+    alarms_state = getattr(collector, 'alarm_collection_status', {}).get(name)
+    current['metric_filters_collection_status'] = metrics_state or 'unknown'
+    current['metric_alarms_collection_status'] = alarms_state or 'unknown'
+    if metrics_state != 'complete' or alarms_state != 'complete':
+        current['security_metric_alerting_status'] = 'unknown'
+    else:
+        current['security_metric_alerting_status'] = assess_security_metric_alerting(
+            current.get('metric_filters'), current.get('alarms'))

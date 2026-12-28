@@ -12,7 +12,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | cloudformation | `describe_stacks`, `get_stack_policy`, `get_template`, `list_stacks` | [cloudformation.py](../../piarun/providers/aws/facade/cloudformation.py) |
 | cloudfront | `list_distributions` | [cloudfront.py](../../piarun/providers/aws/facade/cloudfront.py) |
 | cloudtrail | `describe_trails`, `get_event_selectors`, `get_trail_status` | [cloudtrail.py](../../ScoutSuite/providers/aws/facade/cloudtrail.py) |
-| cloudwatch | `describe_alarms` | [cloudwatch.py](../../ScoutSuite/providers/aws/facade/cloudwatch.py) |
+| cloudwatch | `describe_alarms` | [cloudwatch.py](../../piarun/providers/aws/facade/cloudwatch.py) |
 | codebuild | `batch_get_projects`, `list_projects` | [codebuild.py](../../piarun/providers/aws/facade/codebuild.py) |
 | config | `describe_config_rules`, `describe_configuration_recorder_status`, `describe_configuration_recorders` | [config.py](../../piarun/providers/aws/facade/config.py) |
 | directconnect | `describe_connections` | [directconnect.py](../../piarun/providers/aws/facade/directconnect.py) |
@@ -26,7 +26,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | iam | `generate_credential_report`, `get_account_password_policy`, `get_credential_report`, `get_group`, `get_login_profile`, `get_policy`, `get_policy_version`, `get_role`, `list_access_keys`, `list_attached_role_policies`, `list_entities_for_policy`, `list_groups`, `list_groups_for_user`, `list_instance_profiles_for_role`, `list_mfa_devices`, `list_policies`, `list_role_tags`, `list_roles`, `list_user_tags`, `list_users`, `list_virtual_mfa_devices` | [awslambda.py](../../ScoutSuite/providers/aws/facade/awslambda.py), [iam.py](../../piarun/providers/aws/facade/iam.py) |
 | kms | `describe_key`, `get_key_policy`, `get_key_rotation_status`, `list_aliases`, `list_grants`, `list_keys` | [ec2.py](../../piarun/providers/aws/facade/ec2.py), [kms.py](../../piarun/providers/aws/facade/kms.py) |
 | lambda | `get_function_configuration`, `get_policy`, `list_functions` | [awslambda.py](../../ScoutSuite/providers/aws/facade/awslambda.py) |
-| logs | `describe_metric_filters` | [cloudwatch.py](../../ScoutSuite/providers/aws/facade/cloudwatch.py) |
+| logs | `describe_metric_filters` | [cloudwatch.py](../../piarun/providers/aws/facade/cloudwatch.py) |
 | rds | `describe_db_cluster_snapshot_attributes`, `describe_db_cluster_snapshots`, `describe_db_clusters`, `describe_db_instances`, `describe_db_parameter_groups`, `describe_db_parameters`, `describe_db_security_groups`, `describe_db_snapshot_attributes`, `describe_db_snapshots`, `describe_db_subnet_groups`, `list_tags_for_resource` | [rds.py](../../piarun/providers/aws/facade/rds.py) |
 | redshift | `describe_cluster_parameter_groups`, `describe_cluster_parameters`, `describe_cluster_security_groups`, `describe_clusters` | [redshift.py](../../piarun/providers/aws/facade/redshift.py) |
 | route53 | `list_hosted_zones`, `list_resource_record_sets` | [route53.py](../../piarun/providers/aws/facade/route53.py) |

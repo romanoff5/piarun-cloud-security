@@ -3,13 +3,12 @@
 Do not call the generic get_all_pages helper here: it can swallow AccessDenied
 and paginator timeouts and return [], indistinguishable from an empty inventory.
 """
-from ScoutSuite.core.console import print_exception
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils
-from ScoutSuite.bridge.aws_collectors import every_page
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, report_failure
+from piarun.providers.aws.facade.listings import every_page
+from piarun.providers.run_context import get_current_run_context
 
 
-class CloudWatch(AWSBaseFacade):
+class CloudWatchFacade(AWSBaseFacade):
     def __init__(self, session):
         super().__init__(session)
         self.metric_filter_collection_status = {}
@@ -35,7 +34,7 @@ class CloudWatch(AWSBaseFacade):
         except Exception as error:
             AWSFacadeUtils.record_listing_failure('cloudwatch', error, operation)
             self._issue(operation + 'Incomplete')
-            print_exception('Incomplete CloudWatch inventory: ' + operation +
+            report_failure('Incomplete CloudWatch inventory: ' + operation +
                             ' (' + type(error).__name__ + ')')
             return None
 

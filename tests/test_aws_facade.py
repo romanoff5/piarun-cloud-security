@@ -15,7 +15,7 @@ SESSION = {
     'apigateway': ('apigateway', 'APIGatewayFacade'), 'athena': ('athena_audit', 'AthenaAuditFacade'),
     'awslambda': ('awslambda', 'LambdaFacade'), 'bedrock': ('bedrock', 'BedrockFacade'),
     'cloudformation': ('cloudformation', 'CloudFormationFacade'), 'cloudfront': ('cloudfront', 'CloudFrontFacade'),
-    'cloudtrail': ('cloudtrail', 'CloudTrailFacade'), 'cloudwatch': ('cloudwatch', 'CloudWatch'),
+    'cloudtrail': ('cloudtrail', 'CloudTrailFacade'), 'cloudwatch': ('cloudwatch', 'CloudWatchFacade'),
     'codebuild': ('codebuild', 'CodeBuildFacade'), 'cognito': ('cognito', 'CognitoPublicFacade'),
     'config': ('config', 'ConfigFacade'), 'directconnect': ('directconnect', 'DirectConnectFacade'),
     'docdb': ('docdb', 'DocDBPublicFacade'), 'dynamodb': ('dynamodb', 'DynamoDBFacade'), 'efs': ('efs', 'EFSFacade'),

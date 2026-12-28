@@ -18,7 +18,7 @@ SERVICES = {
     'cloudformation': ('cloudformation', 'CloudFormationFacade', ()),
     'cloudfront': ('cloudfront', 'CloudFrontFacade', ()),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade', ()),
-    'cloudwatch': ('cloudwatch', 'CloudWatch', ()),
+    'cloudwatch': ('cloudwatch', 'CloudWatchFacade', ()),
     'codebuild': ('codebuild', 'CodeBuildFacade', ()),
     'cognito': ('cognito', 'CognitoPublicFacade', ()),
     'config': ('config', 'ConfigFacade', ()),

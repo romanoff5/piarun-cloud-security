@@ -5,6 +5,7 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/test_aws_cloudformation.py",
+    "tests/contract/test_aws_cloudwatch.py",
     "tests/contract/test_aws_codebuild.py",
     "tests/contract/test_aws_config.py"
   ],

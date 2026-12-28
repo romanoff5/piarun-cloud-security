@@ -12,7 +12,7 @@ from types import SimpleNamespace
 from tests.rule_runs import evidence_of, flagged
 from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
-from ScoutSuite.providers.aws.resources.cloudwatch.base import CloudWatch
+from piarun.providers.aws.resources.cloudwatch.base import CloudWatch
 
 
 FINDINGS = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
