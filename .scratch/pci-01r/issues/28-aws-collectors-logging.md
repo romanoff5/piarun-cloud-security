@@ -62,9 +62,20 @@ No new permission; the published AWS policy is unchanged. A refused detail of a 
 Two own methods that were longer than the limit are split and need no allowance any more. `get_recent_root_write_events` moved with its text unchanged and keeps its allowance.
 The facades of three services are called `CloudFormationFacade`, `CloudWatchFacade` and `CodeBuildFacade` now, because the bridge finds classes by name and the resources have the short names.
 
-**For the owner, open** ([DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md)). All four are as before this ticket:
+**Repaired afterwards** (E-59, [requirement](../../pci-05/logging-requirement.md), section 6):
 
-- X-62: a CloudFormation stack without `DriftInformation` or a trail without `S3BucketName` loses those after it, and a trail without `IncludeGlobalServiceEvents` ends the evaluation of all trails. Each with a gap.
-- X-63: the deletion policy of a stack is shown as `true` if AWS refused its template, and as `false` for every template in YAML. No rule reads it.
-- X-64: a throttled later page of a CloudWatch list loses the pages before it, with a gap.
-- X-65: two metric filters with the same name from the same millisecond share an ID, so one is missing without a gap. Unlikely.
+| ID | Before | After |
+|---|---|---|
+| X-62 | A stack without `DriftInformation` or a trail without `S3BucketName` lost those after it. A trail without `IncludeGlobalServiceEvents` ended the evaluation of all trails | They cost no other resource, and the value is unknown. Whether global services are recorded once or twice is unknown only if it depends on such a trail |
+| X-63 | The deletion policy of a stack was `true` if AWS refused the template and `false` for every template in YAML | It is unknown, also if a function decides it. The page says so |
+| X-64 | A failed later page of a CloudWatch list lost the pages before it | They stay, and the list is marked incomplete as before. A security event without a filter is unknown then, so none of the 14 rules `logs-no-alarm-*` reports it by mistake |
+
+The 37 scans of the three services were compared again. Nothing else changed, no rule passes because of something that is unknown, and no permission is new.
+Accounts with missing fields can have more findings, because their stacks and trails are evaluated now.
+The whole test suite of 6,637 tests ran with the repairs on Windows: 6,633 passed, and the four failures are those of this computer that are named above. Not run on Linux yet.
+
+**For the owner, open** ([DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md)). All three are as before this ticket:
+
+- X-65: two metric filters with the same name from the same millisecond share an ID, so one is missing without a gap. Unlikely, and another ID would break saved exceptions.
+- X-66: if AWS refuses `DescribeTrails` in a Region, the count of trails that record global services leaves that Region out, so a duplicate can be missed. With a gap.
+- X-67: if AWS refuses `DescribeStacks`, a stack is shown without termination protection and without notifications although both are unknown. With a gap, and no rule reads them.

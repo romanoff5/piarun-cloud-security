@@ -24,7 +24,8 @@
   ],
   "decisions": [
     "Own code is moved and not written again (E-47)",
-    "Methods of CloudTrail trails that use no object became functions. Two methods that were longer than the limit are split; they do the same"
+    "Methods of CloudTrail trails that use no object became functions. Two methods that were longer than the limit are split; they do the same",
+    "A CloudWatch list that breaks off keeps the pages before the failure and stays marked as unknown, as the owner decided (E-59)"
   ],
   "author": {
     "responsible": "Repository owner",

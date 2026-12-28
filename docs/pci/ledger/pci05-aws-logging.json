@@ -38,7 +38,8 @@
   ],
   "decisions": [
     "Requests, resources, gaps and findings are as recorded for every service; CloudFormation asks DescribeStacks once for a stack, not twice",
-    "The gate counts lines that are equal to the upstream project. For eight coincidental ones the author was told the line, after the first version was written, and wrote them differently"
+    "The gate counts lines that are equal to the upstream project. For eight coincidental ones the author was told the line, after the first version was written, and wrote them differently",
+    "Missing fields cost no other resource, and what a template or an incomplete list does not tell is unknown, as the owner decided (E-59), section 6 of the requirement"
   ],
   "author": {
     "responsible": "Repository owner",
