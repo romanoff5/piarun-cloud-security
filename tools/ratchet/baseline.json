@@ -274,13 +274,6 @@
     "function_lines": 80
    }
   },
-  "ScoutSuite/providers/aws/facade/config.py": {
-   "ConfigFacade.get_recorders": {
-    "cognitive": 19,
-    "cyclomatic": 14,
-    "function_lines": 53
-   }
-  },
   "ScoutSuite/providers/aws/facade/secretsmanager.py": {
    "SecretsManagerFacade.get_secrets": {
     "cognitive": 33,

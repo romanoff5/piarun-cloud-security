@@ -1,0 +1,34 @@
+{
+  "component": "Own parts of the logging and configuration collectors: event history, selectors, recorders, alerting",
+  "ticket": ".scratch/pci-01r/issues/28-aws-collectors-logging.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/config_recorders.py",
+    "piarun/providers/aws/resources/config/__init__.py",
+    "piarun/providers/aws/resources/config/collection_status.py",
+    "piarun/providers/aws/resources/config/recorder_fields.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Own lines of the collectors of these services in ScoutSuite/providers/aws, according to git blame against the audited upstream revision",
+      "used_for": "Moved code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "Methods of CloudTrail trails that use no object became functions. Two methods that were longer than the limit are split; they do the same"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 28"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0"
+}

@@ -17,12 +17,12 @@ from ScoutSuite.core.rule_evidence import OBSERVED_FIELDS_POLICY, OBSERVED_TYPES
 from ScoutSuite.bridge.rulesets import Ruleset, as_the_scanner_sees_it
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.cloudformation import CloudFormationFacade
-from ScoutSuite.providers.aws.facade.config import ConfigFacade
+from piarun.providers.aws.facade.config import ConfigFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade
-from ScoutSuite.providers.aws.resources.config.base import Config
+from piarun.providers.aws.resources.config.base import Config
 from piarun.providers.aws.resources.iam.credentialreports import CredentialReports
 from tests import rule_runs, test_p6b_danger_rules as danger, test_p6b_warning_rules as warning
 from tests.test_p6b_danger_rules import DEFAULT, REGION, ROOT, aws_call, evaluate, flagged, in_vpc, regional

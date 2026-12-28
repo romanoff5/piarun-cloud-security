@@ -7,9 +7,9 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.config import ConfigFacade
+from piarun.providers.aws.facade.config import ConfigFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.config.recorders import Recorders
+from piarun.providers.aws.resources.config.recorders import Recorders
 
 
 class TestConfigRecorders(TestCase):
