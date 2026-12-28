@@ -21,7 +21,7 @@ def test_no_facade_returns_an_empty_list_for_an_unrecorded_error():
                 or isinstance(node, ast.Call) and getattr(node.func, 'id', '') == 'IncompleteList'
                 for node in ast.walk(handler))
             # Config re-reads its recorders after a pagination error, which is already recorded.
-            if path.name == 'config.py' and 'Unable to describe Config recorders' in text:
+            if path.name == 'config_recorders.py' and 'Unable to describe Config recorders' in text:
                 continue
             if empties and any(message in text for message in MESSAGES) and not any(
                     recorded in text for recorded in ('record_', '_issue(', '_record(')):
