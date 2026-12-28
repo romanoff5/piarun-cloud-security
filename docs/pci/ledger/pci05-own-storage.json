@@ -1,0 +1,31 @@
+{
+  "component": "Own parts of the storage and database collectors: pages, policies, protection, proxies, memberships",
+  "ticket": ".scratch/pci-01r/issues/27-aws-collectors-storage-databases.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/efs_tags.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Own lines of the collectors of these services in ScoutSuite/providers/aws, according to git blame against the audited upstream revision",
+      "used_for": "Moved code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "Three loops over the pages of RDS proxies became one, and the Object Lock method is split. Limits and reasons of gaps are the same"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 27"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0"
+}

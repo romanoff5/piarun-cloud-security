@@ -1,4 +1,4 @@
-"""Collects one network service of AWS from answers that a test describes by hand."""
+"""Collects one service of AWS from answers that a test describes by hand: the network, storage and databases."""
 from importlib import import_module
 from types import SimpleNamespace
 
@@ -19,6 +19,11 @@ SERVICES = {
     'elbv2': ('ELBv2Facade', (), 'ELBv2'),
     'ec2': ('EC2Facade', (ACCOUNT,), 'EC2'),
     'vpc': ('EC2Facade', (ACCOUNT,), 'VPC'),
+    'dynamodb': ('DynamoDBFacade', (), 'DynamoDB'),
+    'efs': ('EFSFacade', (), 'EFS'),
+    'elasticache': ('ElastiCacheFacade', (), 'ElastiCache'),
+    'rds': ('RDSFacade', (), 'RDS'),
+    'redshift': ('RedshiftFacade', (), 'Redshift'),
 }
 ASKED = {'vpc': 'ec2'}  # VPC is a part of EC2.
 DETECTOR = SimpleNamespace(version='synthetic', find=lambda text: ['a masked detection'] if 'password=' in text else [])
@@ -79,7 +84,9 @@ def collect(service, answers, region=REGION, vpcs=()):
     async def action():
         facade = SimpleNamespace(partition='aws', owner_id=ACCOUNT, build_region_list=regions,
                                  secret_detector=DETECTOR, ec2=OnlyVPCs(vpcs))
-        setattr(facade, ASKED.get(service, service), facade_of(service))
+        asked = facade_of(service)
+        facade.session = asked.session
+        setattr(facade, ASKED.get(service, service), asked)
         resources = getattr(import_module(f'{PACKAGE}.resources.{service}.base'), SERVICES[service][2])(facade)
         await resources.fetch_all()
         account.messages = len(get_current_run_context().errors)  # A scan makes a gap from a message without one.

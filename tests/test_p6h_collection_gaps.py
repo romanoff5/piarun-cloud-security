@@ -8,10 +8,10 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
-from ScoutSuite.bridge.aws_collectors import EC2Facade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade
+from ScoutSuite.bridge.aws_collectors import (
+    EC2Facade, EFSFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, Route53Facade)
 from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers.aws.facade import (
-    acm, cloudformation, efs, elasticache, redshift, s3, ses, sns)
+from ScoutSuite.providers.aws.facade import acm, cloudformation, elasticache, redshift, s3, ses, sns
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -31,7 +31,7 @@ LISTINGS = [
     *[(EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
     *[(EC2Facade, name, [REGION, 'vpc-1']) for name in (
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],
-    (efs.EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
+    (EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
     (elasticache.ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
     (ELBFacade, 'get_policies', [REGION]), (ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
     (IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),

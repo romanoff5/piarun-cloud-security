@@ -7,7 +7,7 @@ from botocore.exceptions import ClientError
 from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.efs import EFSFacade
+from piarun.providers.aws.facade.efs import EFSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 

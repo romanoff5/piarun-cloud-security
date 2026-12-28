@@ -12,6 +12,7 @@ from piarun.providers.aws.facade.docdb import DocDBPublicFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
 from piarun.providers.aws.facade.ecs_public import ECSPublicFacade
+from piarun.providers.aws.facade.efs import EFSFacade
 from piarun.providers.aws.facade.eks_public import EKSPublicFacade
 from piarun.providers.aws.facade.elb import ELBFacade
 from piarun.providers.aws.facade.elbv2 import ELBv2Facade
@@ -60,6 +61,7 @@ from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annota
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from piarun.providers.aws.resources.ec2.user_data import SecretDetector
 from piarun.providers.aws.resources.ecr_public.base import ECRPublic
+from piarun.providers.aws.resources.efs.base import EFS
 from piarun.providers.aws.resources.eks_public.base import EKSPublic
 from piarun.providers.aws.resources.elb.base import ELB
 from piarun.providers.aws.resources.elb.tls_policies import describe_tls_policy
@@ -107,23 +109,23 @@ __all__ = [
     'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
     'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CidrNames', 'CloudFront',
     'CloudFrontFacade', 'CognitoPublic', 'CognitoPublicFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic',
-    'DocDBPublicFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EKSPublic',
-    'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade',
-    'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade',
-    'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade',
-    'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade',
-    'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters', 'RDSProxies', 'RootWriteEvents',
-    'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector',
-    'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs',
-    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
-    'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
-    'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
-    'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
-    'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway', 'classify_detailed_monitoring',
-    'classify_direct_public_https', 'classify_load_balancer', 'classify_rds_instance_controls', 'collect_token_pages',
-    'combine_public_access_blocks', 'correlate_p3b', 'correlate_rds_monitoring', 'describe_tls_policy',
-    'disabled_catalog', 'disabled_result', 'every_page', 'exit_code', 'extend_relationship_graph_b2', 'format_report',
-    'https_sources', 'iam_identity_inventory', 'load_policy', 'read_pages',
-    'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'reconcile_m10q_coverage',
-    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'
+    'DocDBPublicFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS', 'EFSFacade',
+    'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'EventBridgeFacade', 'GlueAudit',
+    'GlueAuditFacade', 'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter',
+    'IdentityCenterFacade', 'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade',
+    'LogGroups', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic',
+    'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDSClusters',
+    'RDSProxies', 'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic',
+    'SSMPublicFacade', 'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions',
+    'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog',
+    'annotate_alb_health', 'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress',
+    'annotate_instance_s3_grants', 'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths',
+    'annotate_ssh_key_reuse', 'assess_account_imds_defaults', 'assess_security_metric_alerting',
+    'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway',
+    'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer',
+    'classify_rds_instance_controls', 'collect_token_pages', 'combine_public_access_blocks', 'correlate_p3b',
+    'correlate_rds_monitoring', 'describe_tls_policy', 'disabled_catalog', 'disabled_result', 'every_page',
+    'exit_code', 'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory',
+    'load_policy', 'read_pages', 'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory',
+    'reconcile_m10q_coverage', 'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'
 ]

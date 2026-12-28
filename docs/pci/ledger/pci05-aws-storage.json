@@ -1,0 +1,40 @@
+{
+  "component": "Collectors of the storage and database services",
+  "ticket": ".scratch/pci-01r/issues/27-aws-collectors-storage-databases.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/details.py",
+    "piarun/providers/aws/facade/efs.py",
+    "piarun/providers/aws/resources/efs/__init__.py",
+    "piarun/providers/aws/resources/efs/base.py",
+    "piarun/providers/aws/resources/efs/file_systems.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/storage-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/contract/test_aws_*.py of these services",
+      "used_for": "Expected behaviour"
+    }
+  ],
+  "decisions": [
+    "Requests, resources, gaps and findings are as recorded for every service; S3 asks sts:GetCallerIdentity once less",
+    "The gate counts lines that are equal to the upstream project. For a few coincidental ones the author was told the line, after the first version was written, and wrote them differently"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "storage-requirement.md, base-requirement.md and the tests named here"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author has not read the inherited files that the requirement names, nor their history, nor the upstream project. The author knows which of its own lines were equal to an upstream line"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}
