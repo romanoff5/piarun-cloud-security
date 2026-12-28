@@ -176,7 +176,7 @@
  "resources": {
   "acm": "6b2a1c3a3f32fc1c",
   "awslambda": "631666bb09b85599",
-  "cloudformation": "cd0f7ac26583583d",
+  "cloudformation": "bd319a3fc8252bba",
   "cloudfront": "8e7a4ca0776b1eb0",
   "cloudtrail": "e23e3f83468ec3af",
   "cloudwatch": "67483566207a7282",

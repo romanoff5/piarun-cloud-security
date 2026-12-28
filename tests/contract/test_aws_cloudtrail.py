@@ -57,6 +57,14 @@ def test_settings_that_aws_leaves_out():
     assert main['is_organization_trail'] is main['KmsKeyId'] is None
 
 
+def test_a_trail_without_a_bucket_or_home_costs_no_other_trail():
+    """X-62"""
+    _, found, gaps, account = collect_trails(trail('a', S3BucketName=None), trail('b', HomeRegion=None), trail('c'))
+    assert list(found) == ['a', 'b', 'c'] and gaps == [] and account.messages == 0
+    assert found['a']['bucket_id'] is None and found['b']['home_region'] is None and 'scout_link' not in found['b']
+    assert found['b']['IsLogging'] is found['c']['IsLogging'] is True and found['c']['bucket_id']
+
+
 def test_a_trail_of_another_region_is_only_a_link():
     arn = f'arn:aws:cloudtrail:us-east-1:{ACCOUNT}:trail/world'
     service, found, gaps, _ = collect_trails(trail('world', HomeRegion='us-east-1', TrailARN=arn))
@@ -75,7 +83,14 @@ def test_a_trail_of_one_other_region_is_whole():
 @pytest.mark.parametrize('trails, status, once, twice', [
     ([], RECORDING, False, False), ([trail('a')], RECORDING, True, False), ([trail('a'), trail('b')], RECORDING, True, True),
     ([trail('a'), trail('b', IncludeGlobalServiceEvents=False)], RECORDING, True, False),
-    ([trail('a'), trail('b')], {'IsLogging': False}, False, False), ([trail('a'), trail('b')], denied(), False, False)])
+    ([trail('a'), trail('b')], {'IsLogging': False}, False, False), ([trail('a'), trail('b')], denied(), None, None),
+    # What AWS leaves out is unknown, unless the others are enough or it makes no difference (X-62).
+    ([trail('a'), trail('b', IncludeGlobalServiceEvents=None)], RECORDING, True, None),
+    ([trail('b', IncludeGlobalServiceEvents=None)], RECORDING, None, False),
+    ([trail('b', IncludeGlobalServiceEvents=None)], {'IsLogging': False}, False, False),
+    ([trail('b', IncludeGlobalServiceEvents=False)], denied(), False, False),
+    ([trail('a'), trail('b'), trail('c', IncludeGlobalServiceEvents=None)], RECORDING, True, True),
+    ([trail('a', HomeRegion=None)], RECORDING, None, False)])
 def test_how_many_trails_record_global_services(trails, status, once, twice):
     service = collect_trails(*trails, GetTrailStatus=status)[0]
     assert service['IncludeGlobalServiceEvents'] is once and service['DuplicatedGlobalServiceEvents'] is twice

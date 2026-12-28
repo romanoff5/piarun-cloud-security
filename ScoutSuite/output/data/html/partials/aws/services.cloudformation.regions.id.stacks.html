@@ -21,8 +21,8 @@
       {{/if}}
     </div>
     <div class="list-group-item-text item-margin">Termination protection enabled: <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_no_termination_protection">{{EnableTerminationProtection}}</span></div>
-    <div class="list-group-item-text item-margin">Configuration has drifted: <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_drifted">{{drifted}}</span></div>
-    <div class="list-group-item-text item-margin">Deletion policy: <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_no_deletion_policy">{{deletion_policy}}</span></div>
+    <div class="list-group-item-text item-margin">Configuration has drifted: <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_drifted">{{#ifEqual drifted null}}unknown, AWS did not return it{{else}}{{drifted}}{{/ifEqual}}</span></div>
+    <div class="list-group-item-text item-margin">Deletion policy: <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_no_deletion_policy">{{#ifEqual deletion_policy null}}unknown. AWS did not return the template, or it is not in JSON, or a part of it cannot be judged{{else}}{{deletion_policy}}{{/ifEqual}}</span></div>
     <div class="list-group-item-text item-margin">Notification ARNs:
       <span id="cloudformation.regions.{{region}}.stacks.{{@key}}.cloudformation_stack_lacks_notifications">
         <ul>

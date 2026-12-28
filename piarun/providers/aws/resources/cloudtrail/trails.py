@@ -14,12 +14,13 @@ class Trails(ListedInRegion):
         key = get_non_provider_id(name)
         trail = {'name': name, **picked(
             raw_trail, arn='TrailARN', is_organization_trail='IsOrganizationTrail', home_region='HomeRegion')}
-        if raw_trail.get('IsMultiRegionTrail') and raw_trail['HomeRegion'] != self.region:
+        if raw_trail.get('IsMultiRegionTrail') and trail['home_region'] not in (None, self.region):
             trail.update(picked(raw_trail, HomeRegion='HomeRegion', TrailARN='TrailARN'))
             trail['scout_link'] = f'services.cloudtrail.regions.{trail["HomeRegion"]}.trails.{key}'
             return key, trail
         trail.update((field, value) for field, value in raw_trail.items() if field not in ('Name', 'S3BucketName'))
-        trail['bucket_id'] = get_non_provider_id(raw_trail['S3BucketName'])
+        bucket = raw_trail.get('S3BucketName')
+        trail['bucket_id'] = None if bucket is None else get_non_provider_id(bucket)
         for setting in ('IsMultiRegionTrail', 'LogFileValidationEnabled'):
             trail.setdefault(setting, False)
         add_event_logging(trail)

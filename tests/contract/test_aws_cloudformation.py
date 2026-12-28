@@ -61,9 +61,12 @@ LOOP = json.dumps({'Transform': 'AWS::LanguageExtensions', 'Resources': {
 
 
 @pytest.mark.parametrize('body, expected', [
-    (LOOP, False),  # A loop is a list and not a resource. What it makes is not judged.
+    (LOOP, None),  # What a loop makes is not judged.
+    ('{}', None), (template(a={'Ref': 'Keep'}), None),
+    ('{"Resources": {"Fn::Transform": {"Name": "AWS::Include"}}}', None),
+    (template(a=None, b={'Ref': 'Keep'}), False),
     (template(a='Retain', b='Snapshot'), True), (template(a='Retain', b='Delete'), False), (template(a='Retain', b=None), False),
-    (template(), True), ('Resources:\n  a:\n    Type: AWS::S3::Bucket\n', False)])
+    (template(), True), ('Resources:\n  a:\n    Type: AWS::S3::Bucket\n', None)])
 def test_whether_deleting_the_stack_keeps_its_resources(body, expected):
     found, gaps, _ = collect_stacks(summary('app'), GetTemplate={'TemplateBody': body})
     assert gaps == [] and found['app']['deletion_policy'] is expected and 'template' not in found['app']
@@ -88,6 +91,16 @@ def test_a_refused_detail_keeps_the_stack(operation, gaps_left):
     assert list(found) == ['app', 'web'] and gaps[:1] == gaps_left and account.messages >= 2
     assert found['app']['description_collection_status'] == ('failed' if operation == 'DescribeStacks' else 'complete')
     assert found['app']['arn'] == ARN + 'app' and found['app']['StackStatus'] == 'CREATE_COMPLETE'
+    assert found['app']['deletion_policy'] is (None if operation == 'GetTemplate' else True)
+
+
+def test_what_aws_leaves_out_is_unknown_and_costs_no_other_stack():
+    """X-62"""
+    bare = {name: value for name, value in summary('bare').items() if name not in ('StackId', 'DriftInformation')}
+    found, gaps, account = collect_stacks(bare, summary('odd', DriftInformation={'StackDriftStatus': 'NOT_CHECKED'}), summary('web'))
+    assert list(found) == ['bare', 'odd', 'web'] and gaps == [] and account.messages == 0
+    assert found['bare']['drifted'] is found['bare']['id'] is found['bare']['arn'] is None
+    assert found['odd']['drifted'] is found['web']['drifted'] is False
 
 
 def test_a_template_that_is_not_ready_is_no_failure():

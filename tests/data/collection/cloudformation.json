@@ -2,27 +2,189 @@
  "exit_code": 0,
  "gaps": [],
  "necessary_fields_only": {
-  "exit_code": 200,
-  "gaps": [
-   [
-    "cloudformation",
-    "failed",
-    "ResourceFetchFailed.stacks",
-    "eu-west-1"
-   ]
-  ],
+  "exit_code": 0,
+  "gaps": [],
   "resources": {
    "regions": {
     "eu-west-1": {
      "id": "eu-west-1",
      "name": "eu-west-1",
      "region": "eu-west-1",
-     "stacks": {},
-     "stacks_count": 0
+     "stacks": {
+      "scoutid-3a4fb5884bfe97d76b5ea1d0c51bc08f41078a38": {
+       "ChangeSetId": "ChangeSetId-11",
+       "CreationTime": "2020-08-16 03:04:05+00:00",
+       "ParentId": "ParentId-11",
+       "RootId": "RootId-11",
+       "StackStatus": "IMPORT_ROLLBACK_IN_PROGRESS",
+       "arn": "StackId-11",
+       "deletion_policy": null,
+       "description_collection_status": "complete",
+       "drifted": null,
+       "iam_role": {
+        "id": null,
+        "name": null
+       },
+       "id": "StackId-11",
+       "name": "StackName-22",
+       "notificationARNs": [],
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "termination_protection": false
+      },
+      "scoutid-4efa2b0dd46e1f2a270d4e0fc9ed1d351e3f1974": {
+       "ChangeSetId": "ChangeSetId-11",
+       "CreationTime": "2020-09-11 03:04:05+00:00",
+       "ParentId": "ParentId-11",
+       "RootId": "RootId-11",
+       "StackStatus": "IMPORT_COMPLETE",
+       "arn": "StackId-11",
+       "deletion_policy": null,
+       "description_collection_status": "complete",
+       "drifted": null,
+       "iam_role": {
+        "id": null,
+        "name": null
+       },
+       "id": "StackId-11",
+       "name": "StackName-12",
+       "notificationARNs": [],
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "termination_protection": false
+      },
+      "scoutid-8de3e3fda3950a563623b9ea995dc9fd5fa07516": {
+       "ChangeSetId": "ChangeSetId-11",
+       "CreationTime": "2020-04-02 03:04:05+00:00",
+       "ParentId": "ParentId-11",
+       "RootId": "RootId-11",
+       "StackStatus": "DELETE_IN_PROGRESS",
+       "arn": "StackId-11",
+       "deletion_policy": null,
+       "description_collection_status": "complete",
+       "drifted": null,
+       "iam_role": {
+        "id": null,
+        "name": null
+       },
+       "id": "StackId-11",
+       "name": "StackName-21",
+       "notificationARNs": [],
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "termination_protection": false
+      },
+      "scoutid-d45fcb98d6651ce29c243cbea5318a9d6ef963e3": {
+       "ChangeSetId": "ChangeSetId-11",
+       "CreationTime": "2020-05-06 03:04:05+00:00",
+       "ParentId": "ParentId-11",
+       "RootId": "RootId-11",
+       "StackStatus": "DELETE_COMPLETE",
+       "arn": "StackId-11",
+       "deletion_policy": null,
+       "description_collection_status": "complete",
+       "drifted": null,
+       "iam_role": {
+        "id": null,
+        "name": null
+       },
+       "id": "StackId-11",
+       "name": "StackName-11",
+       "notificationARNs": [],
+       "policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "termination_protection": false
+      }
+     },
+     "stacks_count": 4
     }
    },
    "regions_count": 1,
-   "stacks_count": 0
+   "stacks_count": 4
   }
  },
  "refused": {
@@ -36,7 +198,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "a771f638ae7e5b68"
+   "resources": "447fcdbbeb9c2d4c"
   },
   "cloudformation:GetStackPolicy": {
    "exit_code": 200,
@@ -48,7 +210,7 @@
      null
     ]
    ],
-   "resources": "9f514577d1a8cee1"
+   "resources": "5d6fd3e182743f4f"
   },
   "cloudformation:GetTemplate": {
    "exit_code": 200,
@@ -60,7 +222,7 @@
      null
     ]
    ],
-   "resources": "da9db7a8b07a004a"
+   "resources": "87308543bd89c3e2"
   },
   "cloudformation:ListStacks": {
    "exit_code": 200,
@@ -84,7 +246,7 @@
      null
     ]
    ],
-   "resources": "314e93f43ad19610"
+   "resources": "87308543bd89c3e2"
   }
  },
  "requests": {
@@ -167,7 +329,7 @@
       "TemplateDescription": "TemplateDescription-22-315",
       "TimeoutInMinutes": 60,
       "arn": "StackId-11",
-      "deletion_policy": false,
+      "deletion_policy": null,
       "description_collection_status": "complete",
       "drifted": true,
       "iam_role": {
@@ -269,7 +431,7 @@
       "TemplateDescription": "TemplateDescription-12-315",
       "TimeoutInMinutes": 20,
       "arn": "StackId-11",
-      "deletion_policy": false,
+      "deletion_policy": null,
       "description_collection_status": "complete",
       "drifted": true,
       "iam_role": {
@@ -371,7 +533,7 @@
       "TemplateDescription": "TemplateDescription-21-315",
       "TimeoutInMinutes": 73,
       "arn": "StackId-11",
-      "deletion_policy": false,
+      "deletion_policy": null,
       "description_collection_status": "complete",
       "drifted": false,
       "iam_role": {
@@ -473,7 +635,7 @@
       "TemplateDescription": "TemplateDescription-11-315",
       "TimeoutInMinutes": 33,
       "arn": "StackId-11",
-      "deletion_policy": false,
+      "deletion_policy": null,
       "description_collection_status": "complete",
       "drifted": false,
       "iam_role": {
@@ -530,6 +692,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "0966a28d00996e28"
+  "resources": "8960f716cc187977"
  }
 }

@@ -2,16 +2,11 @@
  "exit_code": 0,
  "gaps": [],
  "necessary_fields_only": {
-  "exit_code": 200,
-  "gaps": [
-   [
-    "cloudtrail",
-    "failed",
-    "ServiceFetchFailed",
-    null
-   ]
-  ],
+  "exit_code": 0,
+  "gaps": [],
   "resources": {
+   "DuplicatedGlobalServiceEvents": false,
+   "IncludeGlobalServiceEvents": false,
    "regions": {
     "eu-west-1": {
      "id": "eu-west-1",

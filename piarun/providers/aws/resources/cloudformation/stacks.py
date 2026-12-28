@@ -3,20 +3,32 @@ from piarun.providers.aws import get_non_provider_id
 from piarun.providers.aws.resources.listed import ListedInRegion, renamed
 
 
-def _deletion_policy(resource):
-    """None if there is none. An entry can also be a list, such as that of `Fn::ForEach`, and then it has none."""
-    return resource.get('DeletionPolicy') if isinstance(resource, dict) else None
+def _stays(name, resource):
+    """Whether one entry of the resources stays when the stack is deleted. None if a function of AWS decides that."""
+    if name.startswith('Fn::') or not isinstance(resource, dict):
+        return None
+    policy = resource.get('DeletionPolicy') or 'Delete'  # Without a policy, AWS deletes the resource.
+    return policy != 'Delete' if isinstance(policy, str) else None
 
 
 def _keeps_resources(template):
-    """Whether every resource of the template stays when its stack is deleted."""
-    # Open question for the owner: an unread template (None) counts as true, and one in YAML, which is text, as false.
-    if template is None:
-        return True
-    if isinstance(template, str):
+    """Whether every resource of the template stays when its stack is deleted.
+
+    None if the template does not tell: it was not read, is text (YAML), or leaves an entry to a function.
+    """
+    resources = template.get('Resources') if isinstance(template, dict) else None
+    if not isinstance(resources, dict):
+        return None
+    answers = [_stays(name, resource) for name, resource in resources.items()]
+    if False in answers:
         return False
-    policies = [_deletion_policy(resource) for resource in template['Resources'].values()]
-    return all(policy and policy != 'Delete' for policy in policies)
+    return None if None in answers else True
+
+
+def _drifted(drift_information):
+    """None if AWS did not say it."""
+    status = (drift_information or {}).get('StackDriftStatus')
+    return None if status is None else status == 'DRIFTED'
 
 
 class Stacks(ListedInRegion):
@@ -26,8 +38,8 @@ class Stacks(ListedInRegion):
     def _parse_stack(self, raw_stack):
         stack = renamed(raw_stack, id='StackId', name='StackName')
         stack.update(
-            id=raw_stack['StackId'], arn=raw_stack['StackId'], name=raw_stack['StackName'],
-            drifted=stack.pop('DriftInformation')['StackDriftStatus'] == 'DRIFTED',
+            arn=stack['id'], name=raw_stack['StackName'],
+            drifted=_drifted(stack.pop('DriftInformation', None)),
             deletion_policy=_keeps_resources(stack.pop('template')),
             termination_protection=raw_stack.get('EnableTerminationProtection', False),
             notificationARNs=raw_stack.get('NotificationARNs', []))
