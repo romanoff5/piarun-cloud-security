@@ -28,7 +28,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | lambda | `get_function_configuration`, `get_policy`, `list_functions` | [awslambda.py](../../ScoutSuite/providers/aws/facade/awslambda.py) |
 | logs | `describe_metric_filters` | [cloudwatch.py](../../ScoutSuite/providers/aws/facade/cloudwatch.py) |
 | rds | `describe_db_cluster_snapshot_attributes`, `describe_db_cluster_snapshots`, `describe_db_clusters`, `describe_db_instances`, `describe_db_parameter_groups`, `describe_db_parameters`, `describe_db_security_groups`, `describe_db_snapshot_attributes`, `describe_db_snapshots`, `describe_db_subnet_groups`, `list_tags_for_resource` | [rds.py](../../ScoutSuite/providers/aws/facade/rds.py) |
-| redshift | `describe_cluster_parameter_groups`, `describe_cluster_parameters`, `describe_cluster_security_groups`, `describe_clusters` | [redshift.py](../../ScoutSuite/providers/aws/facade/redshift.py) |
+| redshift | `describe_cluster_parameter_groups`, `describe_cluster_parameters`, `describe_cluster_security_groups`, `describe_clusters` | [redshift.py](../../piarun/providers/aws/facade/redshift.py) |
 | route53 | `list_hosted_zones`, `list_resource_record_sets` | [route53.py](../../piarun/providers/aws/facade/route53.py) |
 | route53domains | `list_domains` | [route53.py](../../piarun/providers/aws/facade/route53.py) |
 | s3 | `get_bucket_acl`, `get_bucket_encryption`, `get_bucket_location`, `get_bucket_logging`, `get_bucket_policy`, `get_bucket_tagging`, `get_bucket_versioning`, `get_bucket_website`, `get_object_acl`, `get_public_access_block`, `list_buckets` | [s3.py](../../ScoutSuite/providers/aws/facade/s3.py) |

@@ -7,12 +7,20 @@
     "piarun/providers/aws/facade/details.py",
     "piarun/providers/aws/facade/dynamodb.py",
     "piarun/providers/aws/facade/efs.py",
+    "piarun/providers/aws/facade/redshift.py",
+    "piarun/providers/aws/facade/regional_lists.py",
     "piarun/providers/aws/resources/dynamodb/__init__.py",
     "piarun/providers/aws/resources/dynamodb/base.py",
     "piarun/providers/aws/resources/dynamodb/tables.py",
     "piarun/providers/aws/resources/efs/__init__.py",
     "piarun/providers/aws/resources/efs/base.py",
-    "piarun/providers/aws/resources/efs/file_systems.py"
+    "piarun/providers/aws/resources/efs/file_systems.py",
+    "piarun/providers/aws/resources/redshift/__init__.py",
+    "piarun/providers/aws/resources/redshift/base.py",
+    "piarun/providers/aws/resources/redshift/clusters.py",
+    "piarun/providers/aws/resources/redshift/parameter_groups.py",
+    "piarun/providers/aws/resources/redshift/security_groups.py",
+    "piarun/providers/aws/resources/redshift/vpcs.py"
   ],
   "sources": [
     {

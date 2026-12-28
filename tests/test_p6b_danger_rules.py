@@ -36,10 +36,10 @@ from piarun.providers.aws.resources.iam.policies import Policies
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
 from ScoutSuite.providers.aws.resources.rds.securitygroups import SecurityGroups as RDSSecurityGroups
 from ScoutSuite.providers.aws.resources.rds.snapshots import Snapshots as RDSSnapshots
-from ScoutSuite.providers.aws.resources.redshift.cluster_parameter_groups import ClusterParameterGroups
-from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import ClusterParameters
-from ScoutSuite.providers.aws.resources.redshift.cluster_security_groups import ClusterSecurityGroups
-from ScoutSuite.providers.aws.resources.redshift.clusters import Clusters
+from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameterGroups
+from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameters
+from piarun.providers.aws.resources.redshift.security_groups import ClusterSecurityGroups
+from piarun.providers.aws.resources.redshift.clusters import Clusters
 from piarun.providers.aws.resources.route53.domains import Domains
 from ScoutSuite.providers.aws.resources.ses.identity_policies import IdentityPolicies
 from ScoutSuite.providers.aws.resources.sns.topics import Topics

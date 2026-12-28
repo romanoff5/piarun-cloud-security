@@ -32,9 +32,9 @@ from piarun.providers.aws.resources.iam.passwordpolicy import PasswordPolicy
 from piarun.providers.aws.resources.iam.policies import Policies
 from piarun.providers.aws.resources.iam.users import Users
 from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
-from ScoutSuite.providers.aws.resources.redshift.cluster_parameter_groups import ClusterParameterGroups
-from ScoutSuite.providers.aws.resources.redshift.cluster_parameters import ClusterParameters
-from ScoutSuite.providers.aws.resources.redshift.clusters import Clusters
+from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameterGroups
+from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameters
+from piarun.providers.aws.resources.redshift.clusters import Clusters
 from ScoutSuite.providers.aws.resources.ses.identities import Identities
 from ScoutSuite.providers.aws.resources.sqs.queues import Queues
 from piarun.providers.aws.resources.vpc.flow_logs import FlowLogs

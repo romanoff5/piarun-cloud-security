@@ -7,7 +7,7 @@
    [
     "redshift",
     "failed",
-    "ResourceFetchFailed.parameter_groups",
+    "ResourceFetchFailed.parameters",
     "eu-west-1"
    ],
    [
@@ -18,13 +18,58 @@
    ]
   ],
   "resources": {
-   "parameter_groups_count": 0,
+   "parameter_groups_count": 4,
    "regions": {
     "eu-west-1": {
      "id": "eu-west-1",
      "name": "eu-west-1",
-     "parameter_groups": {},
-     "parameter_groups_count": 0,
+     "parameter_groups": {
+      "scoutid-8130bf18aa8b1a3068b166647fe2eb2361d7c4a3": {
+       "arn": "arn:aws:redshift:eu-west-1:111111111111:parametergroup/ParameterGroupName-21",
+       "description": null,
+       "family": null,
+       "id": "scoutid-8130bf18aa8b1a3068b166647fe2eb2361d7c4a3",
+       "is_default": false,
+       "name": "ParameterGroupName-21",
+       "parameters": {},
+       "parameters_count": 0,
+       "tags": null
+      },
+      "scoutid-d8e2a26e65cbe98997fe5bf0bbba51a01c39ea56": {
+       "arn": "arn:aws:redshift:eu-west-1:111111111111:parametergroup/ParameterGroupName-11",
+       "description": null,
+       "family": null,
+       "id": "scoutid-d8e2a26e65cbe98997fe5bf0bbba51a01c39ea56",
+       "is_default": false,
+       "name": "ParameterGroupName-11",
+       "parameters": {},
+       "parameters_count": 0,
+       "tags": null
+      },
+      "scoutid-eae6dd0683d8c5d4f54ac86b46895e9cf4b7b8bb": {
+       "arn": "arn:aws:redshift:eu-west-1:111111111111:parametergroup/ParameterGroupName-12",
+       "description": null,
+       "family": null,
+       "id": "scoutid-eae6dd0683d8c5d4f54ac86b46895e9cf4b7b8bb",
+       "is_default": false,
+       "name": "ParameterGroupName-12",
+       "parameters": {},
+       "parameters_count": 0,
+       "tags": null
+      },
+      "scoutid-ff0221bb06a567e948e1923359dc6335798ce234": {
+       "arn": "arn:aws:redshift:eu-west-1:111111111111:parametergroup/ParameterGroupName-22",
+       "description": null,
+       "family": null,
+       "id": "scoutid-ff0221bb06a567e948e1923359dc6335798ce234",
+       "is_default": false,
+       "name": "ParameterGroupName-22",
+       "parameters": {},
+       "parameters_count": 0,
+       "tags": null
+      }
+     },
+     "parameter_groups_count": 4,
      "region": "eu-west-1",
      "security_groups": {
       "ClusterSecurityGroupName-11": {

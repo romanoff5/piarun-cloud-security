@@ -163,7 +163,7 @@ def stubbed(service, facade_call, add):
 def test_expected_vpc_only_answers_are_not_collection_failures():
     """RC9 field regression: VPC-only accounts answer InvalidParameterValue by design."""
     from ScoutSuite.providers.aws.facade.elasticache import ElastiCacheFacade
-    from ScoutSuite.providers.aws.facade.redshift import RedshiftFacade
+    from piarun.providers.aws.facade.redshift import RedshiftFacade
     result, issues = stubbed('elasticache', lambda: ElastiCacheFacade(object()).get_security_groups(REGION),
                              lambda s: s.add_client_error('describe_cache_security_groups',
                                                           service_error_code='InvalidParameterValue',
