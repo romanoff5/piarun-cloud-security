@@ -1,0 +1,39 @@
+{
+  "component": "Own AWS modules, batch 16: EventBridge, Kinesis and MSK",
+  "ticket": ".scratch/pci-01r/issues/29-aws-collectors-messaging-compute.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/resources/eventbridge/__init__.py",
+    "piarun/providers/aws/resources/eventbridge/base.py",
+    "piarun/providers/aws/resources/eventbridge/buses.py",
+    "piarun/providers/aws/resources/kinesis/__init__.py",
+    "piarun/providers/aws/resources/kinesis/base.py",
+    "piarun/providers/aws/resources/kinesis/streams.py",
+    "piarun/providers/aws/resources/msk/__init__.py",
+    "piarun/providers/aws/resources/msk/base.py",
+    "piarun/providers/aws/resources/msk/clusters.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "The same paths below ScoutSuite/providers/aws, which do not exist in the audited upstream revision",
+      "used_for": "Own code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47). Only imports, paths and the constructor that RegionResources has now differ",
+    "Ticket 24 left them behind until analyze_policy was in piarun"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 24, result"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The sessions that wrote these features worked in the inherited program"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0. The tests are those that the modules had before"
+}

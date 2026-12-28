@@ -357,11 +357,6 @@
     "function_lines": 112
    }
   },
-  "ScoutSuite/providers/aws/resources/msk/clusters.py": {
-   "Clusters._parse_provisioned": {
-    "cognitive": 22
-   }
-  },
   "ScoutSuite/providers/aws/services.py": {
    "AWSServicesConfig.__init__": {
     "cyclomatic": 13,
@@ -1551,6 +1546,11 @@
     "cognitive": 57,
     "cyclomatic": 11,
     "function_lines": 116
+   }
+  },
+  "piarun/providers/aws/resources/msk/clusters.py": {
+   "Clusters._parse_provisioned": {
+    "cognitive": 22
    }
   },
   "piarun/providers/aws/resources/networkfirewall/base.py": {

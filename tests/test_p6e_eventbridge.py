@@ -4,7 +4,7 @@ import json
 import pytest
 
 from piarun.providers.aws.facade.eventbridge import EventBridgeFacade
-from ScoutSuite.providers.aws.resources.eventbridge.buses import Buses
+from piarun.providers.aws.resources.eventbridge.buses import Buses
 from tests.aws_collect import (
     ACCOUNT, REGION, check_partial, check_rule, check_unknown, collect, denied, gaps, only, regional)
 

@@ -5,8 +5,8 @@ import pytest
 
 from piarun.providers.aws.facade.kinesis import KinesisFacade
 from piarun.providers.aws.facade.msk import MSKFacade
-from ScoutSuite.providers.aws.resources.kinesis.streams import Streams
-from ScoutSuite.providers.aws.resources.msk.clusters import Clusters
+from piarun.providers.aws.resources.kinesis.streams import Streams
+from piarun.providers.aws.resources.msk.clusters import Clusters
 from tests.aws_collect import (
     ACCOUNT, REGION, check_partial, check_rule, check_unknown, collect, denied, evaluate, gaps, only,
     regional)

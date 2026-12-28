@@ -1,5 +1,6 @@
-from ScoutSuite.bridge.aws_base import AWSResources
-from ScoutSuite.bridge.aws_collectors import analyze_policy, load_policy
+from piarun.providers.aws import RegionResources
+from piarun.providers.aws.resources.policy_exposure import analyze_policy
+from piarun.providers.aws.resources.public_policy import load_policy
 
 
 def _enabled(options, *path):
@@ -16,11 +17,7 @@ def authentication_methods(settings):
     return [name for name, on in methods.items() if on]
 
 
-class Clusters(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Clusters(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.msk.get_clusters(self.region):
             self[raw['ClusterName']] = self._parse_cluster(raw)

@@ -1,5 +1,7 @@
-from ScoutSuite.bridge.aws_collectors import analyze_policy, load_policy, status_of
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws import get_non_provider_id, RegionResources
+from piarun.providers.aws.facade.listing import status_of
+from piarun.providers.aws.resources.policy_exposure import analyze_policy
+from piarun.providers.aws.resources.public_policy import load_policy
 
 
 def account_of(arn):
@@ -8,11 +10,7 @@ def account_of(arn):
     return parts[4] if len(parts) > 5 and parts[4].isdigit() else None
 
 
-class Buses(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Buses(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.eventbridge.get_event_buses(self.region):
             key, bus = self._parse_bus(raw)

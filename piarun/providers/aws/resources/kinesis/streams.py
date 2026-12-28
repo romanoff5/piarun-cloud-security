@@ -1,12 +1,9 @@
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.bridge.aws_collectors import analyze_policy, load_policy
+from piarun.providers.aws import get_non_provider_id, RegionResources
+from piarun.providers.aws.resources.policy_exposure import analyze_policy
+from piarun.providers.aws.resources.public_policy import load_policy
 
 
-class Streams(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Streams(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.kinesis.get_streams(self.region):
             key, stream = self._parse_stream(raw)
