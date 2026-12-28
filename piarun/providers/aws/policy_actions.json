@@ -5,10 +5,7 @@
   },
   "not_called": {
     "apigatewayv2:GetDomainNames": "facade/apigateway.py calls get_domain_names on the v1 client, which lists the same domain names",
-    "s3:GetObjectAcl": "S3Facade._get_and_set_s3_acls supports it, but no caller passes key_name",
-    "s3control:GetBucketPolicy": "S3 on Outposts operation; the collectors call the S3 operation of the same name",
-    "s3control:GetBucketTagging": "S3 on Outposts operation; the collectors call the S3 operation of the same name",
-    "s3control:GetBucketVersioning": "S3 on Outposts operation; the collectors call the S3 operation of the same name"
+    "s3control:GetBucketPolicy": "S3 on Outposts operation; the collectors call the S3 operation of the same name"
   },
   "operations": {
     "accessanalyzer:ListAnalyzers": {"access-analyzer:ListAnalyzers": "List"},

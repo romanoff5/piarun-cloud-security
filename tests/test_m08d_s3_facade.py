@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.s3 import S3Facade
+from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.core.rule_evidence import classify_s3_encryption, classify_s3_secure_transport
 

@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 from ScoutSuite.core.rule_evidence import (
     CLASSIFIERS, classify_m10q_s3_target_reference)
-from ScoutSuite.providers.aws.facade.s3 import S3Facade
+from piarun.providers.aws.facade.s3 import S3Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from piarun.providers.aws.facade import s3_advanced as advanced_module
 from piarun.providers.aws.resources.coverage_reconciliation import (
@@ -208,7 +208,7 @@ def test_s3_bucket_inventory_empty_requires_completed_list_buckets():
     async def scenario(fail):
         facade = S3Facade(object())
         facade.regions = [REGION]
-        with patch('ScoutSuite.providers.aws.facade.s3.AWSFacadeUtils.get_client',
+        with patch('piarun.providers.aws.facade.s3.AWSFacadeUtils.get_client',
                    return_value=object()), patch.object(
                        S3Facade, '_list_bucket_pages', new_callable=AsyncMock) as pages:
             if fail:

@@ -1684,7 +1684,7 @@
   "s3control:ListAccessPoints": 1,
   "s3control:ListAccessPointsForDirectoryBuckets": 2,
   "s3control:ListMultiRegionAccessPoints": 1,
-  "sts:GetCallerIdentity": 7
+  "sts:GetCallerIdentity": 6
  },
  "resources": {
   "advanced": {

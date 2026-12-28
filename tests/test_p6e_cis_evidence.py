@@ -17,7 +17,7 @@ from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups
 from piarun.providers.aws.resources.iam.policies import Policies
-from ScoutSuite.providers.aws.resources.s3.buckets import Buckets
+from piarun.providers.aws.resources.s3.buckets import Buckets
 from piarun.providers.aws.resources.vpc.flow_logs import FlowLogs
 from piarun.providers.aws.resources.vpc.network_acls import NetworkACLs
 from piarun.providers.aws.resources.vpc.peering_connections import PeeringConnections
@@ -174,9 +174,8 @@ def test_vpc_flow_log(options, expected, tmp_path):
 
 def bucket(region=REGION):
     raw = {'Name': 'data', 'CreationDate': '2026-01-01', 'region': region}
-    buckets = Buckets(SimpleNamespace(session=None, s3=SimpleNamespace(get_buckets=AsyncMock(return_value=[raw]))))
-    with patch('ScoutSuite.providers.aws.resources.s3.buckets.get_partition_name', return_value='aws'):
-        asyncio.run(buckets.fetch_all())
+    buckets = Buckets(SimpleNamespace(partition='aws', s3=SimpleNamespace(get_buckets=AsyncMock(return_value=[raw]))))
+    asyncio.run(buckets.fetch_all())
     return {'buckets': dict(buckets)}
 
 

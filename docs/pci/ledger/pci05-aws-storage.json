@@ -12,6 +12,9 @@
     "piarun/providers/aws/facade/rds_details.py",
     "piarun/providers/aws/facade/redshift.py",
     "piarun/providers/aws/facade/regional_lists.py",
+    "piarun/providers/aws/facade/s3.py",
+    "piarun/providers/aws/facade/s3_grants.py",
+    "piarun/providers/aws/facade/s3_settings.py",
     "piarun/providers/aws/resources/dynamodb/__init__.py",
     "piarun/providers/aws/resources/dynamodb/base.py",
     "piarun/providers/aws/resources/dynamodb/tables.py",
@@ -34,6 +37,8 @@
     "piarun/providers/aws/resources/redshift/parameter_groups.py",
     "piarun/providers/aws/resources/redshift/security_groups.py",
     "piarun/providers/aws/resources/redshift/vpcs.py",
+    "piarun/providers/aws/resources/s3/base.py",
+    "piarun/providers/aws/resources/s3/buckets.py",
     "piarun/providers/aws/resources/vpc_counts.py"
   ],
   "sources": [

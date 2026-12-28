@@ -10,7 +10,7 @@ from ScoutSuite.core.rule_evidence import classify_s3_bucket_exposure
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
-from ScoutSuite.providers.aws.resources.s3.base import S3
+from piarun.providers.aws.resources.s3.base import S3
 from piarun.providers.aws.resources.s3.exposure import (
     PUBLIC_ACCESS_KEYS, classify_bucket_exposure, combine_public_access_blocks
 )

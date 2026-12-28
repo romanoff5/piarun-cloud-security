@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import pytest
 
 from piarun.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.s3 import S3Facade
+from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.acm.certificates import Certificates

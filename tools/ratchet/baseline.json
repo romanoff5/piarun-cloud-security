@@ -281,30 +281,6 @@
     "function_lines": 53
    }
   },
-  "ScoutSuite/providers/aws/facade/s3.py": {
-   "": {
-    "file_lines": 592
-   },
-   "S3Facade": {
-    "class_lines": 581
-   },
-   "S3Facade._get_and_set_s3_acls": {
-    "cognitive": 17
-   },
-   "S3Facade._get_and_set_s3_bucket_object_lock": {
-    "cognitive": 20,
-    "cyclomatic": 14,
-    "function_lines": 56
-   },
-   "S3Facade._policy_enforces_secure_transport": {
-    "cognitive": 37,
-    "cyclomatic": 18,
-    "function_lines": 59
-   },
-   "S3Facade.get_buckets": {
-    "function_lines": 67
-   }
-  },
   "ScoutSuite/providers/aws/facade/secretsmanager.py": {
    "SecretsManagerFacade.get_secrets": {
     "cognitive": 33,
@@ -1079,6 +1055,13 @@
     "cognitive": 53,
     "cyclomatic": 18,
     "function_lines": 111
+   }
+  },
+  "piarun/providers/aws/facade/s3_bucket_policy.py": {
+   "S3BucketPolicyFacade._policy_enforces_secure_transport": {
+    "cognitive": 37,
+    "cyclomatic": 18,
+    "function_lines": 59
    }
   },
   "piarun/providers/aws/facade/securityhub.py": {
@@ -2116,7 +2099,7 @@
   },
   "tests/test_p6e_cis_evidence.py": {
    "": {
-    "file_lines": 379
+    "file_lines": 378
    }
   },
   "tests/test_p6e_cognito_docdb.py": {

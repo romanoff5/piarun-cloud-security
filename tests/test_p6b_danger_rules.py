@@ -19,7 +19,7 @@ from tests.rule_runs import nothing_of, run_rules
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from piarun.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.s3 import S3Facade
+from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.awslambda.functions import Functions

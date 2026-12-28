@@ -6,8 +6,13 @@
   "files": [
     "piarun/providers/aws/facade/efs_tags.py",
     "piarun/providers/aws/facade/rds_proxies.py",
+    "piarun/providers/aws/facade/s3_bucket_policy.py",
+    "piarun/providers/aws/facade/s3_catalog.py",
+    "piarun/providers/aws/facade/s3_object_lock.py",
+    "piarun/providers/aws/facade/s3_protection.py",
     "piarun/providers/aws/resources/rds/membership.py",
-    "piarun/providers/aws/resources/rds/snapshot_fields.py"
+    "piarun/providers/aws/resources/rds/snapshot_fields.py",
+    "piarun/providers/aws/resources/s3/effective_access.py"
   ],
   "sources": [
     {
