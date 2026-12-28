@@ -1,6 +1,7 @@
 """The collectors of AWS services from piarun, for the modules of the inherited program that still use them."""
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
 from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
+from piarun.providers.aws.facade.acm import AcmFacade
 from piarun.providers.aws.facade.apigateway import APIGatewayFacade
 from piarun.providers.aws.facade.athena_audit import AthenaAuditFacade
 from piarun.providers.aws.facade.backup import BackupPublicFacade
@@ -54,6 +55,7 @@ from piarun.providers.aws.facade.stepfunctions import StepFunctionsFacade
 from piarun.providers.aws.facade.wafv2 import WAFv2PublicFacade
 from piarun.providers.aws.preflight import exit_code, format_report, run_preflight
 from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
+from piarun.providers.aws.resources.acm.base import Certificates
 from piarun.providers.aws.resources.apigateway.base import APIGateway
 from piarun.providers.aws.resources.athena_audit import AthenaAudit
 from piarun.providers.aws.resources.backup.base import BackupPublic
@@ -127,16 +129,16 @@ from piarun.providers.aws.resources.vpcs import Vpcs
 from piarun.providers.aws.resources.wafv2.base import WAFv2Public
 
 __all__ = [
-    'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AthenaAudit', 'AthenaAuditFacade',
-    'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'CidrNames', 'CloudFormation',
-    'CloudFormationFacade', 'CloudFront', 'CloudFrontFacade', 'CloudTrail', 'CloudTrailFacade', 'CloudWatch',
-    'CloudWatchFacade', 'CodeBuild', 'CodeBuildFacade', 'CognitoPublic', 'CognitoPublicFacade', 'Config',
-    'ConfigFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade', 'DynamoDB',
-    'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS', 'EFSFacade',
-    'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'EMR', 'EMRFacade', 'ElastiCache',
-    'ElastiCacheFacade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade', 'GuardDutyPublic',
-    'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2',
-    'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade',
+    'APIGateway', 'APIGatewayFacade', 'AccessAnalyzer', 'AccessAnalyzerFacade', 'AcmFacade', 'AthenaAudit',
+    'AthenaAuditFacade', 'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'Certificates',
+    'CidrNames', 'CloudFormation', 'CloudFormationFacade', 'CloudFront', 'CloudFrontFacade', 'CloudTrail',
+    'CloudTrailFacade', 'CloudWatch', 'CloudWatchFacade', 'CodeBuild', 'CodeBuildFacade', 'CognitoPublic',
+    'CognitoPublicFacade', 'Config', 'ConfigFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic',
+    'DocDBPublicFacade', 'DynamoDB', 'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade',
+    'ECSPublicFacade', 'EFS', 'EFSFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade',
+    'EMR', 'EMRFacade', 'ElastiCache', 'ElastiCacheFacade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade',
+    'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade',
+    'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade',
     'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations',
     'OrganizationsFacade', 'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'Route53',
     'Route53Facade', 'S3', 'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SES', 'SESFacade', 'SNS', 'SNSFacade', 'SQS',

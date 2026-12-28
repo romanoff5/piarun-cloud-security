@@ -1,22 +1,12 @@
+"""The fields of a certificate: when it expires, and whether somebody has to renew it."""
 from datetime import datetime, timedelta, timezone
 from dateutil.parser import parse as parse_date
 
-from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws import get_non_provider_id
+from piarun.providers.aws.resources.listed import ListedInRegion
 
 
-
-class Certificates(AWSResources):
-    def __init__(self, facade: AWSFacade, region: str):
-        super().__init__(facade)
-        self.region = region
-
-    async def fetch_all(self):
-        raw_certificates = await self.facade.acm.get_certificates(self.region)
-        for raw_certificate in raw_certificates:
-            name, resource = self._parse_certificate(raw_certificate)
-            self[name] = resource
-
+class CertificateFields(ListedInRegion):
     @staticmethod
     def _expiry_evidence(cert, now=None):
         """Only DescribeCertificate.NotAfter is evidence of the expiry date."""

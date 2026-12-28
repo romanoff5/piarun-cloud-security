@@ -4,7 +4,9 @@
   "date": "2026-12-28",
   "kind": "component",
   "files": [
+    "piarun/providers/aws/facade/acm_summary.py",
     "piarun/providers/aws/facade/sqs.py",
+    "piarun/providers/aws/resources/acm/certificate_fields.py",
     "piarun/providers/aws/resources/sqs/unread_queue.py"
   ],
   "sources": [

@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
+from piarun.providers.aws.resources.acm.certificates import Certificates
 from ScoutSuite.core.rule_evidence import classify_acm_expiring_cert, classify_acm_imported_renewal
 
 

@@ -8,7 +8,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 
 | SDK service | Recognized operations (boto3 spelling) | Facade source |
 | --- | --- | --- |
-| acm | `describe_certificate`, `list_certificates` | [acm.py](../../ScoutSuite/providers/aws/facade/acm.py) |
+| acm | `describe_certificate`, `list_certificates` | [acm.py](../../piarun/providers/aws/facade/acm.py) |
 | cloudformation | `describe_stacks`, `get_stack_policy`, `get_template`, `list_stacks` | [cloudformation.py](../../piarun/providers/aws/facade/cloudformation.py) |
 | cloudfront | `list_distributions` | [cloudfront.py](../../piarun/providers/aws/facade/cloudfront.py) |
 | cloudtrail | `describe_trails`, `get_event_selectors`, `get_trail_status` | [cloudtrail.py](../../piarun/providers/aws/facade/cloudtrail.py) |

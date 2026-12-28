@@ -9,10 +9,9 @@ from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.aws_collectors import (
-    CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade,
-    RedshiftFacade, Route53Facade, S3Facade, SESFacade, SNSFacade)
+    AcmFacade, CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade,
+    KMSFacade, RedshiftFacade, Route53Facade, S3Facade, SESFacade, SNSFacade)
 from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers.aws.facade import acm
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -28,7 +27,7 @@ from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
 
 REGION = 'eu-west-1'
 LISTINGS = [
-    (acm.AcmFacade, 'get_certificates', [REGION]), (CloudFormationFacade, 'get_stacks', [REGION]),
+    (AcmFacade, 'get_certificates', [REGION]), (CloudFormationFacade, 'get_stacks', [REGION]),
     *[(EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
     *[(EC2Facade, name, [REGION, 'vpc-1']) for name in (
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],

@@ -2088,7 +2088,7 @@
   },
   "tests/test_p6h_collection_gaps.py": {
    "": {
-    "file_lines": 256
+    "file_lines": 255
    }
   },
   "tests/test_rc8_disabled_service_evidence.py": {

@@ -4,9 +4,13 @@
   "date": "2026-12-28",
   "kind": "component",
   "files": [
+    "piarun/providers/aws/facade/acm.py",
     "piarun/providers/aws/facade/emr.py",
     "piarun/providers/aws/facade/ses.py",
     "piarun/providers/aws/facade/sns.py",
+    "piarun/providers/aws/resources/acm/__init__.py",
+    "piarun/providers/aws/resources/acm/base.py",
+    "piarun/providers/aws/resources/acm/certificates.py",
     "piarun/providers/aws/resources/emr/__init__.py",
     "piarun/providers/aws/resources/emr/base.py",
     "piarun/providers/aws/resources/emr/clusters.py",

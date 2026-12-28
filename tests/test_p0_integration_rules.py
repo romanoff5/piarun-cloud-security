@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from tests.rule_runs import evidence_of, flagged
 from piarun.providers.aws.resources.ec2.direct_https import classify_direct_public_https
-from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
+from piarun.providers.aws.resources.acm.certificates import Certificates
 from piarun.providers.aws.resources.cloudwatch.base import CloudWatch
 
 

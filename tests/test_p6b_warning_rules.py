@@ -15,7 +15,7 @@ from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.acm.certificates import Certificates
+from piarun.providers.aws.resources.acm.certificates import Certificates
 from piarun.providers.aws.resources.cloudfront.distributions import Distributions
 from piarun.providers.aws.resources.cloudfront.origins import origin_protocol_policies
 from piarun.providers.aws.resources.cloudtrail.base import CloudTrail
