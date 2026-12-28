@@ -31,6 +31,12 @@ class SQSFacade(AWSBaseFacade):
         )
         return [item for item in results if item is not None]
 
+    @staticmethod
+    def _record_gap(reason):
+        context = get_current_run_context()
+        if context is not None:
+            context.record_collection_issue('partial', 'sqs', reason)
+
     async def _get_queue_attributes(self, queue_url: str, region: str, attribute_names: []):
         client = AWSFacadeUtils.get_client('sqs', self.session, region)
         if client is None:
@@ -50,17 +56,15 @@ class SQSFacade(AWSBaseFacade):
             if code in ('AWS.SimpleQueueService.NonExistentQueue',
                         'QueueDoesNotExist', 'NonExistentQueue'):
                 print_warning('SQS queue disappeared during enumeration')
-                reason = 'QueueDeleted'
-            else:
-                print_exception('Failed to retrieve SQS queue attributes')
-                reason = 'QueueAttributes'
+                self._record_gap('QueueDeleted')
+                return None
+            print_exception('Failed to retrieve SQS queue attributes')
+            reason = 'QueueAttributes'
         except (KeyError, TypeError, ValueError):
             print_exception('Malformed SQS queue attributes')
             reason = 'MalformedAttributes'
         except Exception:
             print_exception('Failed to retrieve SQS queue attributes')
             reason = 'QueueAttributes'
-        context = get_current_run_context()
-        if context is not None:
-            context.record_collection_issue('partial', 'sqs', reason)
-        return None
+        self._record_gap(reason)
+        return queue_url, None  # The queue is known, its settings are not (X-45).

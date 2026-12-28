@@ -6,6 +6,7 @@
 	</div>
 	<div class="list-group-item">
 		<h4 class="list-group-item-heading">Information</h4>
+		{{#if details_collection_status}}<div class="list-group-item-text item-margin">AWS did not return the details. Every value that is missing here is unknown.</div>{{/if}}
 		<div class="list-group-item-text item-margin">ARN: <span id="acm.regions.{{region}}.certificates.{{@key}}.arn"><samp>{{value_or_none arn}}</samp></span></div>
 		<div class="list-group-item-text item-margin">Domain Name: <span id="acm.regions.{{region}}.certificates.{{@key}}.DomainName"><samp>{{value_or_none DomainName}}</samp></span></div>
 		<div class="list-group-item-text item-margin">Subject: <span id="acm.regions.{{region}}.certificates.{{@key}}.Subject"><samp>{{value_or_none Subject}}</samp></span></div>

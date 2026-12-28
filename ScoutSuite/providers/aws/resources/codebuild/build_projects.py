@@ -1,5 +1,5 @@
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from ScoutSuite.bridge.aws_base import AWSResources, format_arn
 
 
 class BuildProjects(AWSResources):
@@ -16,6 +16,10 @@ class BuildProjects(AWSResources):
 
     def _parse_build_projects(self, raw_build_project):
         project_dict = {}
+        if 'details_collection_status' in raw_build_project:  # Only the name is known, and the ARN follows from it.
+            project_dict['details_collection_status'] = raw_build_project['details_collection_status']
+            raw_build_project = {**raw_build_project, 'arn': format_arn(
+                self.facade.partition, 'codebuild', self.region, self.facade.owner_id, f"project/{raw_build_project['name']}")}
         project_dict['id'] = raw_build_project.get('arn')
         project_dict['arn'] = raw_build_project.get('arn')
         project_dict['name'] = raw_build_project.get('name')

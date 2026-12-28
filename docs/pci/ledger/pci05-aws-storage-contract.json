@@ -1,0 +1,35 @@
+{
+  "component": "Contract of the storage and database collectors, and of refused details",
+  "ticket": ".scratch/pci-01r/issues/27-aws-collectors-storage-databases.md",
+  "date": "2026-12-28",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_refused_details.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/storage-requirement.md",
+      "used_for": "Names, fields, requests and failures"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html, the API references of the services",
+      "used_for": "Answers of AWS"
+    }
+  ],
+  "decisions": [
+    "Every test of behaviour that stays passed with the inherited collectors before they were removed"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The inherited collectors and ticket 27"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Requests are synthetic"
+}

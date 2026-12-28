@@ -73,7 +73,7 @@
      null
     ]
    ],
-   "resources": "e794da8d4cc14765"
+   "resources": "3d41a092415bc070"
   },
   "sqs:ListQueues": {
    "exit_code": 200,

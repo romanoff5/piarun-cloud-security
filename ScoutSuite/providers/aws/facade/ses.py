@@ -22,8 +22,9 @@ class SESFacade(AWSBaseFacade):
                     identity_name]
             )
         except Exception as e:
+            AWSFacadeUtils.record_listing_failure('ses', e, 'GetIdentityDkimAttributes', region=region)
             print_exception(f'Failed to get SES DKIM attributes: {e}')
-            raise
+            dkim_attributes = None  # The identity and its policies are still known (X-45).
         return identity_name, dkim_attributes
 
     async def get_identity_policies(self, region: str, identity_name: str):

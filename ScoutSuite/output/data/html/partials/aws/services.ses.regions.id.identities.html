@@ -10,8 +10,8 @@
         </div>
         <div class="list-group-item">
             <h4 class="list-group-item-heading">DKIM Configuration</h4>
-            <div class="list-group-item-text item-margin">Enabled: {{DkimEnabled}}</div>
-            <div class="list-group-item-text item-margin">Verification Status: {{DkimVerificationStatus}}</div>
+            <div class="list-group-item-text item-margin">Enabled: {{#if details_collection_status}}unknown, AWS did not return it{{else}}{{DkimEnabled}}{{/if}}</div>
+            <div class="list-group-item-text item-margin">Verification Status: {{#if details_collection_status}}unknown, AWS did not return it{{else}}{{DkimVerificationStatus}}{{/if}}</div>
         </div>
         <div class="list-group-item">
           <h4 class="list-group-item-heading">Policies</h4>

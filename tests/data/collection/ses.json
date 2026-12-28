@@ -264,19 +264,13 @@
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "ses",
-     "partial",
-     "UnclassifiedError",
-     null
+     "denied",
+     "GetIdentityDkimAttributesAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "77085b4396ff474a"
+   "resources": "953569320a03f881"
   },
   "ses:GetIdentityPolicies": {
    "exit_code": 200,

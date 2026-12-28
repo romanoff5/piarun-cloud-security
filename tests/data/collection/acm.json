@@ -77,18 +77,12 @@
    "gaps": [
     [
      "acm",
-     "partial",
-     "UnclassifiedError",
-     null
-    ],
-    [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
+     "denied",
+     "DescribeCertificateAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "788dcb3bd1d39d0b"
+   "resources": "3f280b177e235ca2"
   },
   "acm:ListCertificates": {
    "exit_code": 200,

@@ -78,19 +78,13 @@
    "exit_code": 200,
    "gaps": [
     [
-     "assessment",
-     "failed",
-     "ChildTaskError",
-     null
-    ],
-    [
      "emr",
-     "partial",
-     "UnclassifiedError",
-     null
+     "denied",
+     "DescribeClusterAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "977ce8f4c9bd5435"
+   "resources": "61a99c42b97e3c14"
   },
   "emr:ListClusters": {
    "exit_code": 200,

@@ -32,6 +32,9 @@ class Identities(AWSCompositeResources):
         identity_name, dkim_attributes = raw_identity
         identity = {}
         identity['name'] = identity_name
+        if dkim_attributes is None:
+            identity['details_collection_status'] = 'failed'
+            dkim_attributes = {'DkimEnabled': None, 'DkimVerificationStatus': None}
         identity['DkimEnabled'] = dkim_attributes['DkimEnabled']
         identity['DkimVerificationStatus'] = dkim_attributes['DkimVerificationStatus']
         identity['arn'] = format_arn(self.partition, self.service, self.region,

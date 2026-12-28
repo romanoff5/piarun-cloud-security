@@ -761,9 +761,9 @@ class AWSProvider(BaseProvider):
         pop_list = []
         for cluster_id in current_config['clusters']:
             cluster = current_config['clusters'][cluster_id]
-            if 'EmrManagedMasterSecurityGroup' in cluster['Ec2InstanceAttributes']:
+            if 'EmrManagedMasterSecurityGroup' in cluster.get('Ec2InstanceAttributes', {}):
                 sg_id = cluster['Ec2InstanceAttributes']['EmrManagedMasterSecurityGroup']
-            elif 'RequestedEc2SubnetIds' in cluster['Ec2InstanceAttributes']:
+            elif 'RequestedEc2SubnetIds' in cluster.get('Ec2InstanceAttributes', {}):
                 subnet_id = cluster['Ec2InstanceAttributes']['RequestedEc2SubnetIds']
             else:
                 print_warning('Unable to determine VPC id for EMR cluster %s' % str(cluster_id))
