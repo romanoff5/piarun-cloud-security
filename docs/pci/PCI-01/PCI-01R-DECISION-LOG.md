@@ -88,6 +88,7 @@ Further instructions of the same day:
 | E-57 | Owner, 2026-12-26: the eight faults that ticket 26 found or met are repaired as recommended: X-45 for `ec2:DescribeVpcs`, X-50 to X-52 and X-54 to X-57 | [Ticket 26](../../../.scratch/pci-01r/issues/26-aws-collectors-network.md) |
 | E-58 | Owner, 2026-12-28: go on with X-45 and ticket 27. Applied to every service that X-45 names, also to those that tickets 28 and 29 replace later, and to X-60 and X-61, which are of the same kind | [Ticket 27](../../../.scratch/pci-01r/issues/27-aws-collectors-storage-databases.md) |
 | E-59 | Owner, 2026-12-28: X-62 to X-64 are repaired as recommended. X-65 stays open, because another ID would break saved exceptions | [Ticket 28](../../../.scratch/pci-01r/issues/28-aws-collectors-logging.md) |
+| E-60 | Owner, 2026-12-28: X-58 is repaired. If two RDS snapshots of a VPC have the same name, the cluster snapshot keeps its ID and the instance snapshot, which was missing, gets another one. No saved exception changes its meaning | [Ticket 27](../../../.scratch/pci-01r/issues/27-aws-collectors-storage-databases.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

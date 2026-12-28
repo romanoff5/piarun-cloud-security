@@ -174,3 +174,15 @@ Nothing that is unknown may look clean, and every failure still has its gap. An 
 - **Snapshots of RDS.** The two lists are read independently: if the list of cluster snapshots fails, the instance snapshots that were read stay, and the other way round. The gap is the one of now, once, with a message for each list that failed.
 - **X-54, the list of buckets.** If no Region returns the whole list, the buckets that were read before a later page failed stay: the longest list among the Regions (`PaginationError` of `facade/pagination.py` has them in `items`), as an `IncompleteList`, with their details, the Region that returned them, and the gap and the message as now.
   `bucket_inventory_status` stays `incomplete`.
+
+## 6. Repair of X-58: snapshots with the same name
+
+The owner approved it on 2026-12-28 (E-60). `tests/contract/test_aws_rds_snapshots.py` says what it does.
+
+An instance snapshot and a cluster snapshot of one VPC can have the same name. Their ID is the name, so the cluster snapshot takes the place of the instance snapshot, without a gap. Now both are in the report:
+
+- The cluster snapshot keeps the name as its ID. It was the visible one, so a saved exception means it. Under this ID the instance snapshot could be hidden by an exception that nobody made for it.
+- The instance snapshot gets `get_non_provider_id(ARN)` as its ID, also in `id`. Without an ARN it is `get_non_provider_id('snapshot:' + name)`. `name` stays the name.
+- Only cluster snapshots of the same VPC count. Every other snapshot keeps its ID, and there is no further request.
+- "_parse_snapshot(raw)" still works with the raw snapshot alone.
+- Known limit: if the cluster snapshot is deleted, or AWS refuses the list of cluster snapshots (with a gap), the instance snapshot has the plain name as its ID, and a saved exception for the cluster snapshot then hides it. Only other IDs for all snapshots would prevent this, and they would break every saved exception.

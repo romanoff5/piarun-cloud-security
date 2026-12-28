@@ -73,7 +73,7 @@ The published AWS policy is unchanged. The speed is unchanged.
 
 **For the owner, open:**
 
-- X-58: an RDS instance snapshot and a cluster snapshot with the same name in one VPC share an ID, so one is missing without a gap. Another ID would break saved exceptions.
+- X-58: repaired afterwards on 2026-12-28 (E-60). An RDS instance snapshot and a cluster snapshot with the same name in one VPC are both in the report. A private cluster snapshot could hide a public instance snapshot. **Such accounts can have more findings.**
 - X-59: an EMR cluster can be shown in the VPC of another cluster.
 - A DynamoDB table whose description is refused has an ID made from its name, because AWS gives the real one only in the description. In such a scan a saved exception does not match, and a comparison of two scans shows it as removed and new.
 - A `SSEDescription` with the status `DISABLED` counts as encrypted in the report of DynamoDB. No rule reads it.
