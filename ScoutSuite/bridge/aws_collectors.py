@@ -46,6 +46,7 @@ from piarun.providers.aws.facade.s3 import S3Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from piarun.providers.aws.facade.sns import SNSFacade
+from piarun.providers.aws.facade.sqs import SQSFacade
 from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 from piarun.providers.aws.facade.stepfunctions import StepFunctionsFacade
 from piarun.providers.aws.facade.wafv2 import WAFv2PublicFacade
@@ -113,6 +114,7 @@ from piarun.providers.aws.resources.route53.base import Route53
 from piarun.providers.aws.resources.s3.base import S3
 from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
 from piarun.providers.aws.resources.sns.base import SNS
+from piarun.providers.aws.resources.sqs.base import SQS
 from piarun.providers.aws.resources.ssm.base import SSMPublic
 from piarun.providers.aws.resources.stepfunctions.base import StepFunctions
 from piarun.providers.aws.resources.vpc.base import VPC
@@ -133,9 +135,9 @@ __all__ = [
     'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade',
     'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade',
     'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'Route53', 'Route53Facade', 'S3',
-    'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SNS', 'SNSFacade', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector',
-    'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs',
-    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
+    'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SNS', 'SNSFacade', 'SQS', 'SQSFacade', 'SSMPublic', 'SSMPublicFacade',
+    'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC',
+    'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
     'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants', 'annotate_load_balancers',
     'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse', 'assess_account_imds_defaults',
     'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway',

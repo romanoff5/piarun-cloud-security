@@ -36,7 +36,7 @@ from piarun.providers.aws.resources.redshift.parameter_groups import ClusterPara
 from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameters
 from piarun.providers.aws.resources.redshift.clusters import Clusters
 from ScoutSuite.providers.aws.resources.ses.identities import Identities
-from ScoutSuite.providers.aws.resources.sqs.queues import Queues
+from piarun.providers.aws.resources.sqs.queues import Queues
 from piarun.providers.aws.resources.vpc.flow_logs import FlowLogs
 from piarun.providers.aws.resources.vpc.network_acls import NetworkACLs
 from piarun.providers.aws.resources.vpc.peering_connections import PeeringConnections

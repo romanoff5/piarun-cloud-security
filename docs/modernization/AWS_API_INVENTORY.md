@@ -36,7 +36,7 @@ This is a reproducible scope summary, not a complete call graph. Dynamic `getatt
 | secretsmanager | `describe_secret`, `get_resource_policy`, `list_secrets` | [secretsmanager.py](../../ScoutSuite/providers/aws/facade/secretsmanager.py) |
 | ses | `get_identity_dkim_attributes`, `get_identity_policies`, `list_identities`, `list_identity_policies` | [ses.py](../../ScoutSuite/providers/aws/facade/ses.py) |
 | sns | `get_topic_attributes`, `list_subscriptions`, `list_topics` | [sns.py](../../piarun/providers/aws/facade/sns.py) |
-| sqs | `get_queue_attributes`, `list_queues` | [sqs.py](../../ScoutSuite/providers/aws/facade/sqs.py) |
+| sqs | `get_queue_attributes`, `list_queues` | [sqs.py](../../piarun/providers/aws/facade/sqs.py) |
 
 ## Required follow-up
 

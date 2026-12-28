@@ -1,13 +1,17 @@
+"""The queues of SQS with their attributes. A queue whose attributes AWS did not return stays without them."""
+import logging
+
 from botocore.exceptions import ClientError
 
-from ScoutSuite.core.console import print_exception, print_warning
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSBaseFacade, AWSFacadeUtils, map_concurrently, run_concurrently
-from ScoutSuite.bridge.aws_collectors import collect_token_pages, PaginationError
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, map_concurrently, report_failure, run_concurrently
+from piarun.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from piarun.providers.run_context import get_current_run_context
 
 
 class SQSFacade(AWSBaseFacade):
-    async def get_queues(self, region: str, attribute_names: []):
+    """Reads the settings of queues only, never a message."""
+
+    async def get_queues(self, region: str, attribute_names: list) -> list:
         client = AWSFacadeUtils.get_client('sqs', self.session, region)
         if client is None:
             return []
@@ -21,8 +25,8 @@ class SQSFacade(AWSBaseFacade):
                 scope='sqs'
             )
         except PaginationError as error:
-            print_exception('Unable to retrieve complete SQS queue list '
-                            f'({error.reason_code})')
+            report_failure('Unable to retrieve complete SQS queue list '
+                           f'({error.reason_code})')
             queue_urls = error.items
 
         results = await map_concurrently(
@@ -37,7 +41,7 @@ class SQSFacade(AWSBaseFacade):
         if context is not None:
             context.record_collection_issue('partial', 'sqs', reason)
 
-    async def _get_queue_attributes(self, queue_url: str, region: str, attribute_names: []):
+    async def _get_queue_attributes(self, queue_url: str, region: str, attribute_names: list) -> tuple | None:
         client = AWSFacadeUtils.get_client('sqs', self.session, region)
         if client is None:
             return None
@@ -55,16 +59,16 @@ class SQSFacade(AWSBaseFacade):
             code = error.response.get('Error', {}).get('Code', '')
             if code in ('AWS.SimpleQueueService.NonExistentQueue',
                         'QueueDoesNotExist', 'NonExistentQueue'):
-                print_warning('SQS queue disappeared during enumeration')
+                logging.getLogger('scout').warning('SQS queue disappeared during enumeration')
                 self._record_gap('QueueDeleted')
                 return None
-            print_exception('Failed to retrieve SQS queue attributes')
+            report_failure('Failed to retrieve SQS queue attributes')
             reason = 'QueueAttributes'
         except (KeyError, TypeError, ValueError):
-            print_exception('Malformed SQS queue attributes')
+            report_failure('Malformed SQS queue attributes')
             reason = 'MalformedAttributes'
         except Exception:
-            print_exception('Failed to retrieve SQS queue attributes')
+            report_failure('Failed to retrieve SQS queue attributes')
             reason = 'QueueAttributes'
         self._record_gap(reason)
         return queue_url, None  # The queue is known, its settings are not (X-45).

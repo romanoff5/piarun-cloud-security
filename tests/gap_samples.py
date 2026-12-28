@@ -121,7 +121,7 @@ SAMPLES = {
                            ('failed', SNS, 'ServiceFetchFailed')),
     'G-07 child': Sample(SNS, _broken('piarun.providers.aws.resources.sns.topics.Topics.__init__', _aws(SNS)),
                          ('failed', SNS, 'ResourceFetchFailed.topics')),
-    'G-08 task': Sample(SQS, _broken('providers.aws.facade.sqs.SQSFacade._get_queue_attributes', _aws(SQS)),
+    'G-08 task': Sample(SQS, _broken('piarun.providers.aws.facade.sqs.SQSFacade._get_queue_attributes', _aws(SQS)),
                         ('failed', 'assessment', 'ChildTaskError')),
     'G-09 whole provider': Sample(SNS, _aws(SNS, {'ec2:DescribeRegions': denied()}), ('partial', 'aws', 'RegionOptInUnverified')),
     'G-11 logged error': Sample(STORAGE, lambda folder: scanner.scan_azure_storage(_raise, folder),

@@ -8,7 +8,10 @@
     "piarun/providers/aws/resources/sns/__init__.py",
     "piarun/providers/aws/resources/sns/base.py",
     "piarun/providers/aws/resources/sns/subscriptions.py",
-    "piarun/providers/aws/resources/sns/topics.py"
+    "piarun/providers/aws/resources/sns/topics.py",
+    "piarun/providers/aws/resources/sqs/__init__.py",
+    "piarun/providers/aws/resources/sqs/base.py",
+    "piarun/providers/aws/resources/sqs/queues.py"
   ],
   "sources": [
     {

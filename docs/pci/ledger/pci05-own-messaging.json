@@ -1,0 +1,33 @@
+{
+  "component": "Own parts of the collectors of messaging, compute and certificates",
+  "ticket": ".scratch/pci-01r/issues/29-aws-collectors-messaging-compute.md",
+  "date": "2026-12-28",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/sqs.py",
+    "piarun/providers/aws/resources/sqs/unread_queue.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Own lines of the collectors of these services in ScoutSuite/providers/aws, of ScoutSuite/core/evidence/awslambda.py and the catalogue of runtimes, according to git blame against the audited upstream revision",
+      "used_for": "Moved code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "The verdict on a runtime is in piarun/model, because the evidence of saved reports uses it and must not load the AWS SDK",
+    "The program gives the detector of secrets to the collector of functions, as it does for EC2. Its patterns are inherited and stay outside"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 29"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited files"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0"
+}

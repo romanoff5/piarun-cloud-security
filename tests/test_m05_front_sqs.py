@@ -8,7 +8,7 @@ from botocore.session import get_session
 
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.cloudfront import CloudFrontFacade
-from ScoutSuite.providers.aws.facade.sqs import SQSFacade
+from piarun.providers.aws.facade.sqs import SQSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
