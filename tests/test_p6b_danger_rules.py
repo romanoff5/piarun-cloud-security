@@ -41,7 +41,7 @@ from piarun.providers.aws.resources.redshift.parameter_groups import ClusterPara
 from piarun.providers.aws.resources.redshift.security_groups import ClusterSecurityGroups
 from piarun.providers.aws.resources.redshift.clusters import Clusters
 from piarun.providers.aws.resources.route53.domains import Domains
-from ScoutSuite.providers.aws.resources.ses.identity_policies import IdentityPolicies
+from piarun.providers.aws.resources.ses.identity_policies import IdentityPolicies
 from piarun.providers.aws.resources.sns.topics import Topics
 from piarun.providers.aws.resources.sqs.queues import Queues
 

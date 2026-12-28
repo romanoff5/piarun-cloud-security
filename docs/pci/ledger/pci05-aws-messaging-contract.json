@@ -4,6 +4,7 @@
   "date": "2026-12-28",
   "kind": "contract-test",
   "files": [
+    "tests/contract/test_aws_ses.py",
     "tests/contract/test_aws_sns.py",
     "tests/contract/test_aws_sqs.py"
   ],
