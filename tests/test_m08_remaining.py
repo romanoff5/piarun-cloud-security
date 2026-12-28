@@ -54,9 +54,8 @@ def test_classic_elb_predefined_custom_and_denied():
 
 def test_catalog_provenance_and_legacy_ruleset_still_available():
     prefix = ROOT / 'ScoutSuite/providers/aws/rules'
-    for path in (prefix / 'catalogs/lambda-runtimes-2026-11.json',
-                 ROOT / 'piarun/providers/aws/rules/catalogs/classic-elb-tls-2026-11.json'):
-        catalog = json.loads(path.read_text(encoding='utf8'))
+    for name in ('lambda-runtimes-2026-11.json', 'classic-elb-tls-2026-11.json'):
+        catalog = json.loads((ROOT / 'piarun/providers/aws/rules/catalogs' / name).read_text(encoding='utf8'))
         assert catalog['schema_version'] == 1
         assert catalog['catalog_version'] == '2026.11.0'
         assert catalog['review_date'] == '2026-11-01'

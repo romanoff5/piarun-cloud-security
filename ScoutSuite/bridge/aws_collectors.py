@@ -4,6 +4,7 @@ from piarun.providers.aws.facade.accessanalyzer import AccessAnalyzerFacade
 from piarun.providers.aws.facade.acm import AcmFacade
 from piarun.providers.aws.facade.apigateway import APIGatewayFacade
 from piarun.providers.aws.facade.athena_audit import AthenaAuditFacade
+from piarun.providers.aws.facade.awslambda import LambdaFacade
 from piarun.providers.aws.facade.backup import BackupPublicFacade
 from piarun.providers.aws.facade.bedrock import BedrockFacade
 from piarun.providers.aws.facade.cloudformation import CloudFormationFacade
@@ -59,6 +60,7 @@ from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer
 from piarun.providers.aws.resources.acm.base import Certificates
 from piarun.providers.aws.resources.apigateway.base import APIGateway
 from piarun.providers.aws.resources.athena_audit import AthenaAudit
+from piarun.providers.aws.resources.awslambda.base import Lambdas
 from piarun.providers.aws.resources.backup.base import BackupPublic
 from piarun.providers.aws.resources.bedrock.base import BedrockPublic
 from piarun.providers.aws.resources.cis_evidence import annotate_cis_evidence
@@ -79,7 +81,6 @@ from piarun.providers.aws.resources.ec2.direct_https import (
     _public_ipv6, classify_direct_public_https, https_sources, world_ranges)
 from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annotate_ssh_key_reuse, assess_account_imds_defaults
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
-from piarun.providers.aws.resources.ec2.user_data import SecretDetector
 from piarun.providers.aws.resources.ecr_public.base import ECRPublic
 from piarun.providers.aws.resources.efs.base import EFS
 from piarun.providers.aws.resources.eks_public.base import EKSPublic
@@ -119,6 +120,7 @@ from piarun.providers.aws.resources.rds.p3d_monitoring import correlate_rds_moni
 from piarun.providers.aws.resources.redshift.base import Redshift
 from piarun.providers.aws.resources.route53.base import Route53
 from piarun.providers.aws.resources.s3.base import S3
+from piarun.providers.aws.resources.secret_detector import SecretDetector
 from piarun.providers.aws.resources.secretsmanager.base import SecretsManager
 from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
 from piarun.providers.aws.resources.ses.base import SES
@@ -141,19 +143,20 @@ __all__ = [
     'ECSPublicFacade', 'EFS', 'EFSFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade',
     'EMR', 'EMRFacade', 'ElastiCache', 'ElastiCacheFacade', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade',
     'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade',
-    'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'MSKFacade', 'MacieFacade',
-    'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations',
-    'OrganizationsFacade', 'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'Route53',
-    'Route53Facade', 'S3', 'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SES', 'SESFacade', 'SNS', 'SNSFacade', 'SQS',
-    'SQSFacade', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector', 'SecretsManager', 'SecretsManagerFacade',
-    'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs',
-    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'analyze_policy', 'annotate_alb_health',
-    'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants', 'annotate_load_balancers',
-    'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse', 'assess_account_imds_defaults',
-    'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway',
-    'classify_detailed_monitoring', 'classify_direct_public_https', 'classify_load_balancer', 'collect_token_pages',
-    'correlate_p3b', 'correlate_rds_monitoring', 'describe_tls_policy', 'disabled_catalog', 'disabled_result',
-    'exit_code', 'extend_relationship_graph_b2', 'format_report', 'https_sources', 'iam_identity_inventory',
-    'load_policy', 'read_pages', 'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory',
-    'reconcile_m10q_coverage', 'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'
+    'Inspector2', 'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'LambdaFacade', 'Lambdas', 'ListingFacade',
+    'MSKFacade', 'MacieFacade', 'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch',
+    'OpenSearchFacade', 'Organizations', 'OrganizationsFacade', 'PaginationError', 'RDS', 'RDSFacade', 'Redshift',
+    'RedshiftFacade', 'Route53', 'Route53Facade', 'S3', 'S3AdvancedFacade', 'S3Facade', 'SCHEMA', 'SES', 'SESFacade',
+    'SNS', 'SNSFacade', 'SQS', 'SQSFacade', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector', 'SecretsManager',
+    'SecretsManagerFacade', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade',
+    'VPC', 'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'analyze_policy',
+    'annotate_alb_health', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
+    'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
+    'assess_account_imds_defaults', 'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains',
+    'classify_default_vpc_gateway', 'classify_detailed_monitoring', 'classify_direct_public_https',
+    'classify_load_balancer', 'collect_token_pages', 'correlate_p3b', 'correlate_rds_monitoring',
+    'describe_tls_policy', 'disabled_catalog', 'disabled_result', 'exit_code', 'extend_relationship_graph_b2',
+    'format_report', 'https_sources', 'iam_identity_inventory', 'load_policy', 'read_pages',
+    'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'reconcile_m10q_coverage',
+    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'
 ]

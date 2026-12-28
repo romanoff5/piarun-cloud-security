@@ -21,10 +21,11 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
-from piarun.providers.aws.resources.ec2.user_data import SecretDetector, user_data_evidence
+from piarun.providers.aws.resources.awslambda.function_evidence import add_environment
+from piarun.providers.aws.resources.ec2.user_data import user_data_evidence
+from ScoutSuite.providers.aws.facade.base import SECRET_DETECTOR
 from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
-from ScoutSuite.providers.aws.resources.secret_detection import DETECTOR_VERSION, detect_in_text, detect_in_variables
+from ScoutSuite.providers.aws.resources.secret_detection import detect_in_text, detect_in_variables
 
 ROOT = Path(__file__).resolve().parents[1]
 REGION = 'eu-central-1'
@@ -107,7 +108,6 @@ def ec2_user_data(add):
     return asyncio.run(wrapper())
 
 
-DETECTOR = SecretDetector(DETECTOR_VERSION, detect_in_text)
 PARAMS = {'Attribute': 'userData', 'InstanceId': 'i-0123456789abcdef0'}
 
 
@@ -135,16 +135,16 @@ def test_user_data_evidence_states_and_decoding():
 
 
 def test_instance_keeps_masked_evidence_not_user_data():
-    evidence = user_data_evidence('present', SCRIPT, DETECTOR)
+    evidence = user_data_evidence('present', SCRIPT, SECRET_DETECTOR)
     assert 'user_data' not in evidence and no_planted_values(evidence)
     assert evidence['user_data_secret_status'] == 'detected' and evidence['user_data_format'] == 'shell-script'
     assert evidence['user_data_line_count'] == 10 and evidence['user_data_size_bytes'] == len(SCRIPT)
     assert classify_ec2_user_data_secrets(evidence) == 'insecure'
-    clean = user_data_evidence('present', '#cloud-config\npackages: [nginx]\n', DETECTOR)
+    clean = user_data_evidence('present', '#cloud-config\npackages: [nginx]\n', SECRET_DETECTOR)
     assert clean['user_data_secret_status'] == 'none' and classify_ec2_user_data_secrets(clean) == 'secure'
     for status, expected, verdict in (('absent', 'no_user_data', 'not_applicable'), ('unknown', 'unknown', 'unknown'),
                                       ('undecodable', 'unknown', 'unknown'), ('present', 'unknown', 'unknown')):
-        row = user_data_evidence(status, None, DETECTOR)
+        row = user_data_evidence(status, None, SECRET_DETECTOR)
         assert row['user_data_secret_status'] == expected and classify_ec2_user_data_secrets(row) == verdict
 
 
@@ -154,7 +154,7 @@ def lambda_function(environment):
     async def scenario():
         ctx = RunContext('aws').setup()
         try:
-            Functions._add_env_variables(function, environment)
+            add_environment(function, environment, SECRET_DETECTOR)
             return list(ctx.collection_issues)
         finally:
             await ctx.aclose()
@@ -215,7 +215,7 @@ def test_secret_rules_flag_detected_and_mark_unreadable_incomplete(tmp_path):
                      for name in ('ec2-instance-with-user-data-secrets.json', 'awslambda-function-env-secrets.json',
                                   'ecs-task-definition-environment-secrets.json')}}), encoding='utf-8')
     texts = {'i-bad': ('present', SCRIPT), 'i-none': ('absent', None), 'i-denied': ('unknown', None)}
-    instances = {name: user_data_evidence(*text, DETECTOR) for name, text in texts.items()}
+    instances = {name: user_data_evidence(*text, SECRET_DETECTOR) for name, text in texts.items()}
     functions = {'bad': lambda_function({'Variables': {'DB_PASSWORD': PASSWORD}})[0],
                  'ok': lambda_function({'Variables': {'STAGE': 'prod'}})[0]}
     tasks = {'bad': dict(ecs_task([{'name': 'web', 'environment': [{'name': 'TOKEN', 'value': PASSWORD}]}]))}

@@ -68,21 +68,21 @@ async def _synthetic_services():
             analyzer_census={'eu-central-1': {'complete': False, 'count': 0}})))
     await analyzer.fetch_all(regions=['eu-central-1'])
     from datetime import datetime, timedelta, timezone
-    from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
+    from piarun.providers.aws.resources.awslambda.function_evidence import add_environment
     from piarun.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains
     from piarun.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
     from piarun.providers.aws.resources.secretsmanager.secret_metadata import Secrets
+    from ScoutSuite.providers.aws.facade.base import SECRET_DETECTOR
     now = datetime(2026, 11, 2, tzinfo=timezone.utc)
     secret_arn = 'arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf'
     _, secret = Secrets(SimpleNamespace(), 'eu-central-1')._parse_secret({
         'ARN': secret_arn, 'Name': HOSTILE, 'CreatedDate': now - timedelta(days=400),
         'LastAccessedDate': now - timedelta(days=200), '_details_status': 'complete', '_policy_status': 'present',
-        'policy': {'Statement': [{'Effect': 'Allow', 'Principal': '*', 'Action': 'secretsmanager:GetSecretValue'}]}},
-        now)
+        'policy': {'Statement': [{'Effect': 'Allow', 'Principal': '*', 'Action': 'secretsmanager:GetSecretValue'}]}}, now)
     function = {'name': 'synthetic-fn', 'arn': 'arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn',
                 'runtime': 'python3.13', 'package_type': 'Zip', 'runtime_lifecycle_status': 'supported',
                 'access_policy': {'Statement': []}, 'execution_role': None}
-    Functions._add_env_variables(function, {'Variables': {'DB_PASSWORD': PLANTED_SECRET, HOSTILE: 'x'}})
+    add_environment(function, {'Variables': {'DB_PASSWORD': PLANTED_SECRET, HOSTILE: 'x'}}, SECRET_DETECTOR)
     world = {'id': 'sg-0synthetic', 'name': 'web', 'rules': {'ingress': {'protocols': {'TCP': {'ports': {
         '443': {'cidrs': [{'CIDR': '0.0.0.0/0'}]}}}}, 'count': 1}, 'egress': {'protocols': {}, 'count': 0}}}
     lb = classify_load_balancer({

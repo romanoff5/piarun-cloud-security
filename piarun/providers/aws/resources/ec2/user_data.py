@@ -1,14 +1,4 @@
 """What the report says about the user data of an instance: its kind, its size and masked secrets, never its text."""
-from collections.abc import Callable
-from typing import NamedTuple
-
-
-class SecretDetector(NamedTuple):
-    """Finds secrets in a text. `find` returns masked detections (type, line, preview), never the values."""
-
-    version: str
-    find: Callable[[str], list]
-
 
 KINDS = (('#cloud-config', 'cloud-config'), ('#!', 'shell-script'), ('<powershell>', 'powershell'),
          ('content-type: multipart', 'mime-multipart'))
