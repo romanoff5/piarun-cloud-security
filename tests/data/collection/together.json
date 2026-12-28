@@ -12,7 +12,7 @@
   "account:GetAlternateContact": 1,
   "acm:DescribeCertificate": 4,
   "acm:ListCertificates": 2,
-  "cloudformation:DescribeStacks": 8,
+  "cloudformation:DescribeStacks": 4,
   "cloudformation:GetStackPolicy": 4,
   "cloudformation:GetTemplate": 4,
   "cloudformation:ListStacks": 2,

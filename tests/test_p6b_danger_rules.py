@@ -23,7 +23,7 @@ from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.aws.resources.awslambda.functions import Functions
-from ScoutSuite.providers.aws.resources.cloudformation.stacks import Stacks
+from piarun.providers.aws.resources.cloudformation.stacks import Stacks
 from ScoutSuite.providers.aws.resources.cloudtrail.trails import Trails
 from piarun.providers.aws.resources.ec2.images import Images
 from piarun.providers.aws.resources.ec2.security_groups import SecurityGroups

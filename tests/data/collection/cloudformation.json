@@ -88,7 +88,7 @@
   }
  },
  "requests": {
-  "cloudformation:DescribeStacks": 8,
+  "cloudformation:DescribeStacks": 4,
   "cloudformation:GetStackPolicy": 4,
   "cloudformation:GetTemplate": 4,
   "cloudformation:ListStacks": 2,

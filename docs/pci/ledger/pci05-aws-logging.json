@@ -4,7 +4,11 @@
   "date": "2026-12-28",
   "kind": "component",
   "files": [
+    "piarun/providers/aws/facade/cloudformation.py",
     "piarun/providers/aws/facade/codebuild.py",
+    "piarun/providers/aws/resources/cloudformation/__init__.py",
+    "piarun/providers/aws/resources/cloudformation/base.py",
+    "piarun/providers/aws/resources/cloudformation/stacks.py",
     "piarun/providers/aws/resources/codebuild/__init__.py",
     "piarun/providers/aws/resources/codebuild/base.py",
     "piarun/providers/aws/resources/codebuild/build_projects.py"

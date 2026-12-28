@@ -9,9 +9,10 @@ from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.aws_collectors import (
-    EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, RedshiftFacade, Route53Facade, S3Facade)
+    CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, RedshiftFacade,
+    Route53Facade, S3Facade)
 from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers.aws.facade import acm, cloudformation, ses, sns
+from ScoutSuite.providers.aws.facade import acm, ses, sns
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
@@ -27,7 +28,7 @@ from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
 
 REGION = 'eu-west-1'
 LISTINGS = [
-    (acm.AcmFacade, 'get_certificates', [REGION]), (cloudformation.CloudFormation, 'get_stacks', [REGION]),
+    (acm.AcmFacade, 'get_certificates', [REGION]), (CloudFormationFacade, 'get_stacks', [REGION]),
     *[(EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
     *[(EC2Facade, name, [REGION, 'vpc-1']) for name in (
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],
@@ -35,8 +36,7 @@ LISTINGS = [
     (ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
     (ELBFacade, 'get_policies', [REGION]), (ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
     (IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),
-    (RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']),
-    (RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
+    (RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']), (RedshiftFacade, 'get_cluster_parameter_groups', [REGION]),
     (RedshiftFacade, 'get_cluster_security_groups', [REGION]), (Route53Facade, 'get_domains', [REGION]),
     (Route53Facade, 'get_hosted_zones', []), (Route53Facade, 'get_resource_records', ['Z1']),
     (S3Facade, 'get_buckets', []), (ses.SESFacade, 'get_identities', [REGION]), (sns.SNSFacade, 'get_topics', [REGION])]

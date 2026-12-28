@@ -16,7 +16,7 @@ from botocore.exceptions import ClientError
 from ScoutSuite.core.rule_evidence import OBSERVED_FIELDS_POLICY, OBSERVED_TYPES
 from ScoutSuite.bridge.rulesets import Ruleset, as_the_scanner_sees_it
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
+from piarun.providers.aws.facade.cloudformation import CloudFormationFacade
 from ScoutSuite.providers.aws.facade.config import ConfigFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.iam import IAMFacade
@@ -249,7 +249,7 @@ def test_denied_reads_leave_a_marker_and_an_issue():
             (rds._get_and_set_snapshot_attributes, failing_client('describe_db_snapshot_attributes'), (snapshot, REGION)),
             (rds._get_and_set_cluster_snapshot_attributes,
              failing_client('describe_db_cluster_snapshot_attributes'), (cluster, REGION)),
-            (CloudFormation(Mock())._get_and_set_description, failing_client('describe_stacks'), (stack, REGION)),
+            (CloudFormationFacade(Mock())._get_and_set_description, failing_client('describe_stacks'), (stack, REGION)),
             (SNSFacade(Mock())._get_and_set_topic_attributes, failing_client('get_topic_attributes'), (topic, REGION)),
             (EC2Facade(Mock(), '1')._get_and_set_snapshot_attributes,
              failing_client('describe_snapshot_attribute'), (disk, REGION))):

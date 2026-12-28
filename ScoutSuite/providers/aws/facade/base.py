@@ -15,7 +15,7 @@ SERVICES = {
     'awslambda': ('awslambda', 'LambdaFacade', ()),
     'backup': ('backup', 'BackupPublicFacade', ACCOUNT),
     'bedrock': ('bedrock', 'BedrockFacade', ()),
-    'cloudformation': ('cloudformation', 'CloudFormation', ()),
+    'cloudformation': ('cloudformation', 'CloudFormationFacade', ()),
     'cloudfront': ('cloudfront', 'CloudFrontFacade', ()),
     'cloudtrail': ('cloudtrail', 'CloudTrailFacade', ()),
     'cloudwatch': ('cloudwatch', 'CloudWatch', ()),

@@ -4,6 +4,7 @@
   "date": "2026-12-28",
   "kind": "contract-test",
   "files": [
+    "tests/contract/test_aws_cloudformation.py",
     "tests/contract/test_aws_codebuild.py"
   ],
   "sources": [
