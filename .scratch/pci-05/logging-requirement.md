@@ -107,3 +107,8 @@ Nothing that is unknown may look clean, and nothing unknown is a finding: `None`
 - **X-63, `deletion_policy`.** `None` if the template is `None`, is text (YAML is not read), or has no `Resources`. An entry whose name begins with `Fn::` (`Fn::ForEach::…`, `Fn::Transform`), one that is not a dictionary, and a `DeletionPolicy` that is not text (a function such as `Ref`) are not judged. False if a judged resource has no `DeletionPolicy` or `Delete`. Otherwise `None` if something was not judged, and true if everything was.
 - **X-64, CloudWatch lists.** The facade (own code, repaired separately) keeps the pages before a failure, and the status of the list stays `unknown`. `metric_filters_pattern_checks` is therefore `None` in place of false for each category without a filter if the list of metric filters of the Region is not `complete`
   in `metric_filter_collection_status` of the facade, which can lack this attribute or the Region. A filter that was read counts as before.
+
+A third step, approved by the owner on 2026-12-28 (E-61): X-66 and X-67.
+
+- **X-66, `CloudTrail.finalize()`.** A Region whose `trails_inventory_status` is not `complete` can have any number of further trails. If there is one, `IncludeGlobalServiceEvents` and `DuplicatedGlobalServiceEvents` are true if enough of the trails that were read record global services, and otherwise `None`, never false.
+- **X-67, stacks.** If `description_collection_status` is not `complete`, `termination_protection` is `None` without `EnableTerminationProtection`, and `notificationARNs` is `None` without `NotificationARNs`. With a complete description they are false and `[]` as before.

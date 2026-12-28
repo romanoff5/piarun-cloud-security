@@ -1,9 +1,12 @@
 """CloudTrail as its collector delivers it, from answers that a test describes by hand."""
+import asyncio
 import json
+from types import SimpleNamespace
 
 import pytest
 
 from piarun.providers.aws import get_non_provider_id
+from piarun.providers.aws.resources.cloudtrail.base import CloudTrail
 from tests.contract.aws_account import ACCOUNT, NOW, REGION, days_ago
 from tests.contract.aws_errors import denied, error
 from tests.contract.network_collection import collect
@@ -101,6 +104,17 @@ def test_a_failed_list_does_not_look_like_no_trails(problem, status):
     service, found, gaps, account = collect_trails(DescribeTrails=problem)
     assert found == {} and gaps == [(status, 'cloudtrail', 'DescribeTrails', None)] and account.messages == 1
     assert service['regions'][REGION]['trails_inventory_status'] == status
+    assert service['IncludeGlobalServiceEvents'] is service['DuplicatedGlobalServiceEvents'] is None
+
+
+@pytest.mark.parametrize('recording, once, twice', [(0, None, None), (1, True, None), (2, True, True)])
+def test_a_region_whose_list_failed_can_have_any_number_of_trails(recording, once, twice):
+    """X-66"""
+    service = CloudTrail(SimpleNamespace(cloudtrail=SimpleNamespace(trail_inventory_status={REGION: 'complete', 'us-east-1': 'denied'})))
+    trails = {str(number): {**trail(str(number)), 'IsLogging': True} for number in range(recording)}
+    service['regions'] = {REGION: {'trails': trails}, 'us-east-1': {'trails': {}}}
+    asyncio.run(service.finalize())
+    assert service['IncludeGlobalServiceEvents'] is once and service['DuplicatedGlobalServiceEvents'] is twice
 
 
 @pytest.mark.parametrize('operation, reason, unknown', [

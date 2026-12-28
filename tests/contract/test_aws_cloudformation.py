@@ -92,6 +92,8 @@ def test_a_refused_detail_keeps_the_stack(operation, gaps_left):
     assert found['app']['description_collection_status'] == ('failed' if operation == 'DescribeStacks' else 'complete')
     assert found['app']['arn'] == ARN + 'app' and found['app']['StackStatus'] == 'CREATE_COMPLETE'
     assert found['app']['deletion_policy'] is (None if operation == 'GetTemplate' else True)
+    unread = (None, None) if operation == 'DescribeStacks' else (False, [])  # X-67
+    assert (found['app']['termination_protection'], found['app']['notificationARNs']) == unread
 
 
 def test_what_aws_leaves_out_is_unknown_and_costs_no_other_stack():

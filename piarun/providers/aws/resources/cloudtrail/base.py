@@ -18,12 +18,15 @@ def _records_global_services(trail, region):
     return None if None in settings or listed_everywhere else True
 
 
-def _at_least(number, answers):
-    """Whether so many of the answers are true. None if that depends on the unknown ones."""
+def _at_least(number, answers, complete):
+    """Whether so many of the answers are true. None if that depends on the unknown ones.
+
+    complete: whether these are all answers. If not, any number of them can be missing, so too few are never false.
+    """
     sure = answers.count(True)
     if sure >= number:
         return True
-    return None if sure + answers.count(None) >= number else False
+    return False if complete and sure + answers.count(None) < number else None
 
 
 class CloudTrail(Regions):
@@ -37,5 +40,6 @@ class CloudTrail(Regions):
         add_collection_status(self.facade, self['regions'])
         recording = [_records_global_services(trail, name)
                      for name, region in self['regions'].items() for trail in region['trails'].values()]
-        self['IncludeGlobalServiceEvents'] = _at_least(1, recording)
-        self['DuplicatedGlobalServiceEvents'] = _at_least(2, recording)
+        complete = all(region['trails_inventory_status'] == 'complete' for region in self['regions'].values())
+        self['IncludeGlobalServiceEvents'] = _at_least(1, recording, complete)
+        self['DuplicatedGlobalServiceEvents'] = _at_least(2, recording, complete)

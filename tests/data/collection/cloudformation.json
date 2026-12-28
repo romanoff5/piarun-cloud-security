@@ -198,7 +198,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "447fcdbbeb9c2d4c"
+   "resources": "75cd24b0eb23b2ef"
   },
   "cloudformation:GetStackPolicy": {
    "exit_code": 200,

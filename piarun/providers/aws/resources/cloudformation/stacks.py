@@ -37,10 +37,12 @@ class Stacks(ListedInRegion):
 
     def _parse_stack(self, raw_stack):
         stack = renamed(raw_stack, id='StackId', name='StackName')
+        # Only the description has these two settings. AWS leaving them out means something only if it was read.
+        described = raw_stack.get('description_collection_status') == 'complete'
         stack.update(
             arn=stack['id'], name=raw_stack['StackName'],
             drifted=_drifted(stack.pop('DriftInformation', None)),
             deletion_policy=_keeps_resources(stack.pop('template')),
-            termination_protection=raw_stack.get('EnableTerminationProtection', False),
-            notificationARNs=raw_stack.get('NotificationARNs', []))
+            termination_protection=raw_stack.get('EnableTerminationProtection', False if described else None),
+            notificationARNs=raw_stack.get('NotificationARNs', [] if described else None))
         return get_non_provider_id(stack['name']), stack

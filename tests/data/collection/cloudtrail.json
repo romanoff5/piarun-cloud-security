@@ -200,7 +200,7 @@
      null
     ]
    ],
-   "resources": "52a05d94b55caee1"
+   "resources": "7c0d4a18d605084e"
   },
   "cloudtrail:GetEventSelectors": {
    "exit_code": 200,

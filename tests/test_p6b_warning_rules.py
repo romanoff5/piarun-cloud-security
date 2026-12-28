@@ -65,7 +65,7 @@ def distribution(minimum='TLSv1.2_2021', default=False, origin='https-only', ori
 
 
 def trails(count=1, delivered=None):
-    service = CloudTrail(SimpleNamespace(cloudtrail=SimpleNamespace()))
+    service = CloudTrail(SimpleNamespace(cloudtrail=SimpleNamespace(trail_inventory_status={REGION: 'complete'})))
     items = {}
     for number in range(count):
         _, items[f't{number}'] = Trails(FACADE, REGION)._parse_trail(
