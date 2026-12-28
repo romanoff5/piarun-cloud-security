@@ -42,13 +42,13 @@ def additions(clone):
 
 def modifications(clone):
     """Also moves lines between two files: Git finds them only if it looks into files that did not change."""
-    text = (clone.root / AWS / 'iam.py').read_bytes().decode('utf-8')
+    text = (clone.root / AWS / 'cloudtrail.py').read_bytes().decode('utf-8')
     rest = text[len(_half(text)):]
-    clone.edit({AWS + 'iam.py': _half, AWS + 'ec2.py': lambda other: other + rest, CORE + 'console.py': lambda other: other + 'X = 1\n'})
+    clone.edit({AWS + 'cloudtrail.py': _half, AWS + 'config.py': lambda other: other + rest, CORE + 'console.py': lambda other: other + 'X = 1\n'})
 
 
 def deletions(clone):
-    clone.edit({AWS + 'iam.py': None, CORE + 'part_copy.py': None, 'ScoutSuite/output/html.py': None})
+    clone.edit({AWS + 'cloudtrail.py': None, CORE + 'part_copy.py': None, 'ScoutSuite/output/html.py': None})
 
 
 def renames(clone):
@@ -58,7 +58,7 @@ def renames(clone):
 
 
 def moves(clone):
-    clone.git('mv', AWS + 's3.py', 'ScoutSuite/providers/gcp/facade/s3.py')
+    clone.git('mv', AWS + 'utils.py', 'ScoutSuite/providers/gcp/facade/aws_utils.py')
     clone.git('mv', CORE + 'files.py', 'piarun/engine/files.py')
 
 
@@ -85,7 +85,7 @@ def merge(clone):
     """Both sides change files; one file comes from the other side only."""
     start = clone.git('rev-parse', 'HEAD')
     clone.git('checkout', '--quiet', '-b', 'side')
-    clone.edit({AWS + 'ec2.py': _half, 'ScoutSuite/output/from_side.py': upstream('ScoutSuite/output/html.py')})
+    clone.edit({AWS + 'config.py': _half, 'ScoutSuite/output/from_side.py': upstream('ScoutSuite/output/html.py')})
     clone.git('add', '--all')
     clone.git('commit', '--quiet', '-m', 'side')
     clone.git('checkout', '--quiet', '-B', 'chain', start)
