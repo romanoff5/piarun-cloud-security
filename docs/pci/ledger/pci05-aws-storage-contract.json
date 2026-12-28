@@ -7,6 +7,7 @@
     "tests/contract/test_aws_dynamodb.py",
     "tests/contract/test_aws_efs.py",
     "tests/contract/test_aws_elasticache.py",
+    "tests/contract/test_aws_rds.py",
     "tests/contract/test_aws_redshift.py",
     "tests/contract/test_aws_refused_details.py"
   ],

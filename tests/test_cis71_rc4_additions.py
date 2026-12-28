@@ -9,7 +9,7 @@ from ScoutSuite.core.rule_evidence import (
 )
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
+from piarun.providers.aws.resources.rds.instances import RDSInstances
 
 
 def test_rds_deletion_protection_collected_from_existing_instance_response():

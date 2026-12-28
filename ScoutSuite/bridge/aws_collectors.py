@@ -34,6 +34,7 @@ from piarun.providers.aws.facade.networkfirewall import NetworkFirewallFacade
 from piarun.providers.aws.facade.opensearch import OpenSearchFacade
 from piarun.providers.aws.facade.organizations import OrganizationsFacade
 from piarun.providers.aws.facade.pagination import collect_token_pages, PaginationError
+from piarun.providers.aws.facade.rds import RDSFacade
 from piarun.providers.aws.facade.redshift import RedshiftFacade
 from piarun.providers.aws.facade.route53 import Route53Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
@@ -96,10 +97,8 @@ from piarun.providers.aws.resources.opensearch.base import OpenSearch
 from piarun.providers.aws.resources.organization_cloudtrail_coverage import reconcile_cloudtrail_organization_coverage
 from piarun.providers.aws.resources.organizations.base import Organizations
 from piarun.providers.aws.resources.public_policy import load_policy
-from piarun.providers.aws.resources.rds.clusters import RDSClusters
+from piarun.providers.aws.resources.rds.base import RDS
 from piarun.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
-from piarun.providers.aws.resources.rds.p4a_controls import classify_rds_instance_controls
-from piarun.providers.aws.resources.rds.proxies import RDSProxies
 from piarun.providers.aws.resources.redshift.base import Redshift
 from piarun.providers.aws.resources.route53.base import Route53
 from piarun.providers.aws.resources.s3.exposure import annotate_bucket_exposure, combine_public_access_blocks
@@ -121,18 +120,18 @@ __all__ = [
     'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade', 'Inspector2',
     'Inspector2Facade', 'KMS', 'KMSFacade', 'KinesisFacade', 'ListingFacade', 'LogGroups', 'MSKFacade', 'MacieFacade',
     'MaciePublic', 'NetworkFirewallFacade', 'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations',
-    'OrganizationsFacade', 'PaginationError', 'RDSClusters', 'RDSProxies', 'Redshift', 'RedshiftFacade',
-    'RootWriteEvents', 'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade',
-    'SecretDetector', 'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC',
-    'Vpcs', 'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
+    'OrganizationsFacade', 'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'RootWriteEvents',
+    'Route53', 'Route53Facade', 'S3AdvancedFacade', 'SCHEMA', 'SSMPublic', 'SSMPublicFacade', 'SecretDetector',
+    'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs',
+    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'active_catalog', 'annotate_alb_health',
     'annotate_bucket_exposure', 'annotate_cis_evidence', 'annotate_egress', 'annotate_instance_s3_grants',
     'annotate_load_balancers', 'annotate_p5d_attack_paths', 'annotate_p6d_data_paths', 'annotate_ssh_key_reuse',
     'assess_account_imds_defaults', 'assess_security_metric_alerting', 'build_aws_coverage_matrix',
     'build_relationship_graph', 'check_domains', 'classify_default_vpc_gateway', 'classify_detailed_monitoring',
-    'classify_direct_public_https', 'classify_load_balancer', 'classify_rds_instance_controls', 'collect_token_pages',
-    'combine_public_access_blocks', 'correlate_p3b', 'correlate_rds_monitoring', 'describe_tls_policy',
-    'disabled_catalog', 'disabled_result', 'every_page', 'exit_code', 'extend_relationship_graph_b2', 'format_report',
-    'https_sources', 'iam_identity_inventory', 'load_policy', 'read_pages',
-    'reconcile_cloudtrail_organization_coverage', 'reconcile_inspector_inventory', 'reconcile_m10q_coverage',
-    'refresh_cdn_catalog', 'review_trust', 'run_preflight', 'status_of', 'world_ranges'
+    'classify_direct_public_https', 'classify_load_balancer', 'collect_token_pages', 'combine_public_access_blocks',
+    'correlate_p3b', 'correlate_rds_monitoring', 'describe_tls_policy', 'disabled_catalog', 'disabled_result',
+    'every_page', 'exit_code', 'extend_relationship_graph_b2', 'format_report', 'https_sources',
+    'iam_identity_inventory', 'load_policy', 'read_pages', 'reconcile_cloudtrail_organization_coverage',
+    'reconcile_inspector_inventory', 'reconcile_m10q_coverage', 'refresh_cdn_catalog', 'review_trust', 'run_preflight',
+    'status_of', 'world_ranges'
 ]

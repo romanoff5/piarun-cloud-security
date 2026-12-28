@@ -4,7 +4,10 @@
   "date": "2026-12-28",
   "kind": "component",
   "files": [
-    "piarun/providers/aws/facade/efs_tags.py"
+    "piarun/providers/aws/facade/efs_tags.py",
+    "piarun/providers/aws/facade/rds_proxies.py",
+    "piarun/providers/aws/resources/rds/membership.py",
+    "piarun/providers/aws/resources/rds/snapshot_fields.py"
   ],
   "sources": [
     {

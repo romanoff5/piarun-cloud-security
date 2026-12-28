@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock,patch
 from piarun.providers.aws.resources.rds.proxies import RDSProxies
-from ScoutSuite.providers.aws.facade.rds import RDSFacade
+from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from tests.rule_runs import evidence_of, flagged
 

@@ -2,8 +2,8 @@
 from copy import deepcopy
 from unittest import TestCase
 
-from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
-from ScoutSuite.providers.aws.resources.rds.snapshots import Snapshots
+from piarun.providers.aws.resources.rds.instances import RDSInstances
+from piarun.providers.aws.resources.rds.snapshots import Snapshots
 
 
 class TestRDSNormalizedCompatibility(TestCase):

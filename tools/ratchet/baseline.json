@@ -281,23 +281,6 @@
     "function_lines": 53
    }
   },
-  "ScoutSuite/providers/aws/facade/rds.py": {
-   "": {
-    "file_lines": 325
-   },
-   "RDSFacade": {
-    "class_lines": 316
-   },
-   "RDSFacade.get_db_proxies": {
-    "cognitive": 16
-   },
-   "RDSFacade.get_db_proxy_targets": {
-    "cognitive": 18
-   },
-   "RDSFacade.get_event_subscriptions": {
-    "cognitive": 16
-   }
-  },
   "ScoutSuite/providers/aws/facade/s3.py": {
    "": {
     "file_lines": 592

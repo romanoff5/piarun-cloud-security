@@ -18,7 +18,7 @@ from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
 from piarun.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs
 from piarun.providers.aws.resources.elb.vpcs import ELBVpcs
 from piarun.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
-from ScoutSuite.providers.aws.resources.rds.vpcs import RDSVpcs
+from piarun.providers.aws.resources.rds.vpcs import RDSVpcs
 from piarun.providers.aws.resources.redshift.vpcs import RedshiftVpcs
 from piarun.providers.aws.resources.vpc.vpcs import RegionalVpcs
 from ScoutSuite.providers.base.services import BaseServicesConfig

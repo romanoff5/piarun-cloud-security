@@ -20,7 +20,7 @@ from ScoutSuite.providers.aws.facade.cloudformation import CloudFormation
 from ScoutSuite.providers.aws.facade.config import ConfigFacade
 from piarun.providers.aws.facade.ec2 import EC2Facade
 from piarun.providers.aws.facade.iam import IAMFacade
-from ScoutSuite.providers.aws.facade.rds import RDSFacade
+from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.providers.aws.facade.sns import SNSFacade
 from ScoutSuite.providers.aws.resources.config.base import Config
 from piarun.providers.aws.resources.iam.credentialreports import CredentialReports

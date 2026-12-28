@@ -3,7 +3,7 @@ import asyncio
 from unittest import TestCase
 from unittest.mock import AsyncMock, Mock, patch
 
-from ScoutSuite.providers.aws.facade.rds import RDSFacade
+from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 

@@ -9,7 +9,7 @@ import pytest
 
 from tests.rule_runs import evidence_of, flagged
 from piarun.providers.aws.facade.elbv2 import ELBv2Facade
-from ScoutSuite.providers.aws.facade.rds import RDSFacade
+from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.elbv2.p3d_health import annotate_alb_health
 from piarun.providers.aws.resources.iam.p3d_s3_grants import (

@@ -6,10 +6,10 @@ from botocore.exceptions import ClientError
 
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
-from ScoutSuite.providers.aws.facade.rds import RDSFacade
+from piarun.providers.aws.facade.rds import RDSFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.facade.operational_evidence import collect_waf_traffic
-from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
+from piarun.providers.aws.resources.rds.instances import RDSInstances
 
 
 def test_securityhub_confirmed_not_subscribed_is_negative_evidence_not_invalid_collection_issue():
@@ -54,7 +54,7 @@ def test_failed_rds_enrichment_does_not_poison_cache_or_skip_retry():
         raw = [{'DBInstanceIdentifier': 'synthetic-db', 'DBSubnetGroup': {'VpcId': 'vpc-a'}}]
         with patch.object(AWSFacadeUtils, 'get_all_pages', new_callable=AsyncMock,
                           return_value=raw) as api, \
-             patch('ScoutSuite.providers.aws.facade.rds.get_and_set_concurrently',
+             patch('piarun.providers.aws.facade.rds.get_and_set_concurrently',
                    new_callable=AsyncMock, side_effect=[RuntimeError('synthetic'), None]):
             try:
                 await facade._cache_instances('eu-west-1')
@@ -90,7 +90,7 @@ def test_rds_snapshot_cache_enriches_before_publishing_and_reuses_result():
 
         with patch.object(AWSFacadeUtils, 'get_all_pages', new_callable=AsyncMock,
                           side_effect=pages) as api, \
-             patch('ScoutSuite.providers.aws.facade.rds.get_and_set_concurrently',
+             patch('piarun.providers.aws.facade.rds.get_and_set_concurrently',
                    new_callable=AsyncMock, side_effect=enrich) as enrichment:
             first = await facade.get_snapshots('eu-central-1', 'vpc-a')
             assert first == [db_snapshot, cluster_snapshot]

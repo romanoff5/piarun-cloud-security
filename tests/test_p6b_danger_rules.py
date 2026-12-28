@@ -33,9 +33,9 @@ from piarun.providers.aws.resources.elbv2.listeners import Listeners
 from piarun.providers.aws.resources.elbv2.load_balancers import LoadBalancers
 from piarun.providers.aws.resources.iam.credentialreports import CredentialReports
 from piarun.providers.aws.resources.iam.policies import Policies
-from ScoutSuite.providers.aws.resources.rds.instances import RDSInstances
-from ScoutSuite.providers.aws.resources.rds.securitygroups import SecurityGroups as RDSSecurityGroups
-from ScoutSuite.providers.aws.resources.rds.snapshots import Snapshots as RDSSnapshots
+from piarun.providers.aws.resources.rds.instances import RDSInstances
+from piarun.providers.aws.resources.rds.groups import SecurityGroups as RDSSecurityGroups
+from piarun.providers.aws.resources.rds.snapshots import Snapshots as RDSSnapshots
 from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameterGroups
 from piarun.providers.aws.resources.redshift.parameter_groups import ClusterParameters
 from piarun.providers.aws.resources.redshift.security_groups import ClusterSecurityGroups
