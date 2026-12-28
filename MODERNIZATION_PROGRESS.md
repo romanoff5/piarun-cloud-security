@@ -36,7 +36,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - [Ticket 26](.scratch/pci-01r/issues/26-aws-collectors-network.md): EC2, VPC, both kinds of load balancers, Direct Connect, Route 53 and CloudFront are collected by own code. **Before:** 1,128 inherited lines, and 424 in lists of names. **After:** none, with the same resources, gaps, requests and findings in 73
   compared scans, and the same permissions. Names of protocols come from IANA. Then eight faults were repaired by decision of the owner (E-57): what is in VPCs stays if
   AWS refuses their list, a throttled page costs only itself in every AWS service, and secrets in user data that is encoded twice are found. **Accounts can have more findings.** Rollback: revert the commits that the ticket names.
-- X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** One more fault is recorded and open: [X-45](docs/pci/PCI-02/DISAGREEMENTS.md).
+- [Ticket 27](.scratch/pci-01r/issues/27-aws-collectors-storage-databases.md) (2026-12-28): S3, EFS, RDS, Redshift, ElastiCache and DynamoDB are collected by own code. **Before:** 921 inherited lines. **After:** none, with the same results in 156 compared scans and the same permissions. Then X-45 was repaired for every service that it names (E-58),
+  also ACM, CodeBuild, EMR, SES and SQS: a refused detail no longer costs the whole resource. **Accounts with refusals can have more findings.** Open for the owner: X-58 and X-59. Rollback: revert the commits that the ticket names, the last one first.
+- X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** [X-45](docs/pci/PCI-02/DISAGREEMENTS.md) was recorded then and is repaired since 2026-12-28.
 - X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.
 
