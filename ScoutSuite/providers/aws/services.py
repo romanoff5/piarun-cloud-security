@@ -2,13 +2,12 @@ from ScoutSuite.providers.aws.facade.base import AWSFacade
 from ScoutSuite.bridge.aws_collectors import (
     AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, CloudFormation, CloudFront, CloudTrail,
     CloudWatch, CodeBuild, CognitoPublic, Config, DirectConnect, DocDBPublic, DynamoDB, EC2, ECRPublic, EFS, EKSPublic,
-    ElastiCache, ELB, ELBv2, GlueAudit, GuardDutyPublic, IAM, IdentityCenter, Inspector2, KMS, MaciePublic,
+    ElastiCache, ELB, ELBv2, EMR, GlueAudit, GuardDutyPublic, IAM, IdentityCenter, Inspector2, KMS, MaciePublic,
     NetworkFirewallPublic, OpenSearch, Organizations, RDS, Redshift, Route53, S3, SecurityHubPublic, SES, SNS, SQS,
     SSMPublic, StepFunctions, VPC, WAFv2Public)
 from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
 from ScoutSuite.providers.aws.resources.acm.base import Certificates
 from ScoutSuite.providers.aws.resources.awslambda.base import Lambdas
-from ScoutSuite.providers.aws.resources.emr.base import EMR
 from ScoutSuite.providers.aws.resources.secretsmanager.base import SecretsManager
 from ScoutSuite.providers.aws.resources.eventbridge.base import EventBridge
 from ScoutSuite.providers.aws.resources.kinesis.base import Kinesis
