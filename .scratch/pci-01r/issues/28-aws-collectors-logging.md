@@ -1,6 +1,6 @@
 # 28 — AWS collectors: logging and configuration
 
-Status: needs-triage
+Status: done
 Phase: PCI-05. Size: M. Blocked by: [22](22-provider-runtime.md), [23](23-aws-authentication.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -31,3 +31,40 @@ Not in scope: new services.
 ## Rollback
 
 Switch back to the inherited implementation through the bridge; it stays for one release.
+
+## Result (2026-12-28)
+
+**Checks on Windows:** the whole test suite of 6,622 tests ran at `16c0fdd37`: 6,616 passed. Four of the six failures need an environment that this computer does not have (symbolic links, SDKs of Azure and Google Cloud) and run in CI only.
+The other two were gates that had to follow this ticket, a count of requests and the name of a moved file. `161d06005` does that, and both files pass; the suite was not run as a whole again.
+Ratchet, import boundaries, ledger, inherited lines, permissions and flake8 have no problems. Not run on Linux yet.
+
+CloudTrail, CloudWatch, AWS Config, CloudFormation and CodeBuild are collected by independent code. Its author, a helper agent, had not read the inherited files; it worked from the [requirement](../../pci-05/logging-requirement.md) and the tests.
+Own parts were moved: the event history of the root user, status and selectors of trails, the judgement of data events, the CloudWatch lists and alerting, and the configuration recorders. There are 405 inherited lines less. The old files are removed, so the way back is a revert of the commits, the last one first.
+
+| Commit | What |
+|---|---|
+| `3256ff738` | CodeBuild |
+| `3f5d54d08` | CloudFormation |
+| `7ea3d6ab6` | AWS Config |
+| `97f9fdf23` | CloudWatch |
+| `aae3edcef` | CloudTrail |
+| `16c0fdd37` | The line scenarios use files that stay |
+| `161d06005` | Two gates follow: the record of the default output and the check for silent empty lists |
+
+**The replacement changes nothing in the results.** 59 scans were compared before and after: a full account, answers with necessary fields only, throttled later pages, and every operation refused or failing on its own. Resources, gaps and findings of the rule set `detailed` are equal in all of them. The differences:
+
+- CloudFormation asks `DescribeStacks` once for a stack, not twice.
+- If the description of a CloudFormation template or another part outside of its resources contains the word `DeletionPolicy`, the report no longer shows that part as the deletion policy of the stack.
+- If `DescribeStacks` fails, the list of errors has one message less for each stack, because there is one request less. The gap is the same.
+
+No new permission; the published AWS policy is unchanged. A refused detail of a CodeBuild project still costs only itself (X-45).
+
+Two own methods that were longer than the limit are split and need no allowance any more. `get_recent_root_write_events` moved with its text unchanged and keeps its allowance.
+The facades of three services are called `CloudFormationFacade`, `CloudWatchFacade` and `CodeBuildFacade` now, because the bridge finds classes by name and the resources have the short names.
+
+**For the owner, open** ([DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md)). All four are as before this ticket:
+
+- X-62: a CloudFormation stack without `DriftInformation` or a trail without `S3BucketName` loses those after it, and a trail without `IncludeGlobalServiceEvents` ends the evaluation of all trails. Each with a gap.
+- X-63: the deletion policy of a stack is shown as `true` if AWS refused its template, and as `false` for every template in YAML. No rule reads it.
+- X-64: a throttled later page of a CloudWatch list loses the pages before it, with a gap.
+- X-65: two metric filters with the same name from the same millisecond share an ID, so one is missing without a gap. Unlikely.
