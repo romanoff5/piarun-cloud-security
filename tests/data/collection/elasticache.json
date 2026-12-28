@@ -155,12 +155,6 @@
      "denied",
      "AccessDenied",
      "eu-west-1"
-    ],
-    [
-     "elasticache",
-     "failed",
-     "ResourceFetchFailed.clusters",
-     "eu-west-1"
     ]
    ],
    "resources": "8df135df7a474f8d"

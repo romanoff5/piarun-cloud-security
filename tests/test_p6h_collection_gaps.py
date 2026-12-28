@@ -9,13 +9,13 @@ from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.aws_collectors import (
-    EC2Facade, EFSFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, RedshiftFacade, Route53Facade)
+    EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade, KMSFacade, RedshiftFacade, Route53Facade)
 from ScoutSuite.core.run_context import RunContext, current_service
-from ScoutSuite.providers.aws.facade import acm, cloudformation, elasticache, s3, ses, sns
+from ScoutSuite.providers.aws.facade import acm, cloudformation, s3, ses, sns
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.ec2.vpcs import Ec2Vpcs
-from ScoutSuite.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs
+from piarun.providers.aws.resources.elasticache.vpcs import ElastiCacheVpcs
 from piarun.providers.aws.resources.elb.vpcs import ELBVpcs
 from piarun.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
 from ScoutSuite.providers.aws.resources.rds.vpcs import RDSVpcs
@@ -31,8 +31,8 @@ LISTINGS = [
     *[(EC2Facade, name, [REGION]) for name in ('get_vpcs', 'get_images', 'get_volumes', 'get_snapshots')],
     *[(EC2Facade, name, [REGION, 'vpc-1']) for name in (
         'get_instances', 'get_security_groups', 'get_network_interfaces', 'get_network_acls', 'get_subnets')],
-    (EFSFacade, 'get_file_systems', [REGION]), (elasticache.ElastiCacheFacade, 'get_security_groups', [REGION]),
-    (elasticache.ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
+    (EFSFacade, 'get_file_systems', [REGION]), (ElastiCacheFacade, 'get_security_groups', [REGION]),
+    (ElastiCacheFacade, 'get_parameter_groups', [REGION]), (ELBFacade, 'get_load_balancers', [REGION, 'vpc-1']),
     (ELBFacade, 'get_policies', [REGION]), (ELBv2Facade, 'get_load_balancers', [REGION, 'vpc-1']),
     (IAMFacade, 'get_credential_reports', []), (KMSFacade, 'get_keys', [REGION]),
     (RedshiftFacade, 'get_clusters', [REGION, 'vpc-1']),
@@ -83,7 +83,7 @@ def test_failed_listing_is_a_recorded_gap(facade, method, arguments, code):
 
 
 @pytest.mark.parametrize('facade,method', [
-    (elasticache.ElastiCacheFacade, 'get_parameter_groups'), (RedshiftFacade, 'get_cluster_security_groups')])
+    (ElastiCacheFacade, 'get_parameter_groups'), (RedshiftFacade, 'get_cluster_security_groups')])
 def test_expected_answer_is_not_a_gap(facade, method):
     result, issues = failing('InvalidParameterValue', facade, method, [REGION])
     assert result == [] and not isinstance(result, IncompleteList) and issues == []
@@ -240,7 +240,7 @@ def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, 
 # --- Isolation between scans ---
 
 @pytest.mark.parametrize('facade', [
-    EC2Facade, elasticache.ElastiCacheFacade, ELBFacade, ELBv2Facade, RedshiftFacade, sns.SNSFacade])
+    EC2Facade, ElastiCacheFacade, ELBFacade, ELBv2Facade, RedshiftFacade, sns.SNSFacade])
 def test_caches_belong_to_one_scan(facade):
     first, second = (facade(None, '1') if facade is EC2Facade else facade(None) for _ in range(2))
     caches = [name for name in vars(first) if 'cache' in name]
