@@ -1,0 +1,28 @@
+{
+  "component": "Synthetic Kubernetes authentication and SDK session checks",
+  "ticket": ".scratch/pci-10a/issues/03-auth.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci_10a_auth_config.py",
+    "tests/test_pci_10a_auth_lifecycle.py",
+    "tests/test_pci_10a_auth_transport.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/03-auth.md and .scratch/pci-10a/compatibility-v1.md",
+      "used_for": "Positive, negative and lifecycle expectations with synthetic credentials"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "https://github.com/kubernetes-client/python/blob/v37.0.3/README.md",
+      "used_for": "Confirmed official async SDK entry points for the offline integration checks"
+    }
+  ],
+  "decisions": ["Use synthetic inputs, local SDK state and mocked HTTP and error boundaries under the existing offline guard."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.03 and synthetic independent outcomes"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "reviewer": "pending",
+  "limits": "No live server, managed authentication, packaging, discovery or collection is tested."
+}
