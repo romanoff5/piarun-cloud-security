@@ -1,5 +1,40 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.11
+
+- Resumed isolated `ticket-58` from `24a7c07464a880cb2eed8df1d0d35205a51707f9` with the local `origin/main` tracking ref at
+  `fe1e8ca9c98fb642cb2605b4f0a80b4d3e9add8c`. Implementation `5e52989d506f98df994ba4eae6faacb781c04d40` adds six
+  [storage controls](../../piarun/rules/kubernetes/storage.py) and their evidence, profile and relationship code, plus four synthetic
+  test files and two existing transport-test cases. Updated [coverage](coverage-v1.md) and [permissions](permissions-v1.md) and added
+  branch-local [component](../../docs/pci/ledger/pci10a-kubernetes-storage.json) and
+  [test](../../docs/pci/ledger/pci10a-kubernetes-storage-tests.json) provenance. This local commit records [acceptance](issues/11-storage.md).
+- Before this slice the projected inventory had no sensitive-configuration and storage decisions. The rules now evaluate scoped
+  all-key environment and volume references, approved non-hostPath types, claim retention, declared native backing and single-Pod access.
+  The projector accepts two additive fields for approved reference evidence. Legacy ambiguous shapes stay unknown. A complete StorageClass
+  list supplies a default-selection observation, and partial storage pages mark affected records. The existing schema 1 mapper preserves
+  these observations. No changes were required to the 24 permissions, transport, dependencies or registration.
+- Bound claim decisions require reciprocal namespace, name and UID. Unbound retention distinguishes a named class, no class and an
+  ambiguous default. Bound PV policy is assessed separately. `ReadWriteOncePod` requires verified CSI capability for the PV instance
+  and matching claim and volume declarations. Empty native Secret volume item lists are interpreted for the verified Kubernetes
+  1.36/1.37 target. Physical backing, mount state, storage encryption, backups and actual deletion remain unverified.
+- Ran the repository offline guard under Windows Python 3.14.4 with `kubernetes 37.0.3`, `pytest 9.2.0`, `mccabe 0.7.0`,
+  `boto3 1.43.123`, `botocore 1.43.127`, `azure-identity 1.27.1`, `google-auth 2.62.0` and `grpcio 1.85.1`. A fresh
+  `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before running `pytest.main` on the explicit files
+  expanded from this selection. **545 tests passed**, including **26 new cases**. No skips, xfails or warnings were reported.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- The scoped architecture ratchet and dependency check covered 83 files with zero problems after wrapping overlong lines. The
+  canonical ledger validator passed with 683 governed files and 113 entries, and `python -m pip check` and `git diff --check` passed.
+  Sources were verified against the v1.37 official Kubernetes documentation and tagged behavior for v1.36.8 and v1.37.4. No inherited
+  Kubernetes implementation, rule text, templates or fixtures were inspected. The tests reject named and metadata-only Secret reads
+  before the connector and preserve valid declarations alongside incomplete projected evidence in schema 1.
+- [PCI-10A.12](issues/12-managed.md) is eligible and remains unstarted. Production needs an approved projection and later managed,
+  package, registration and report gates. The AWS checkout was preserved, and no live assessment, workflow, deployment, push or merge
+  ran. A local revert restores the preceding isolated checkpoint without affecting external state.
+
 ## 2026-12-29 · PCI-10A.10
 
 - Resumed isolated `ticket-58` from `ad282019330d16adae8b57c4c279fd21b87d1b11` with the local `origin/main` tracking ref at
