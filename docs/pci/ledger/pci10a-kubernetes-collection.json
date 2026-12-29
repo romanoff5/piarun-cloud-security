@@ -1,0 +1,48 @@
+{
+  "component": "Kubernetes resource collection and normalization",
+  "ticket": ".scratch/pci-10a/issues/06-collection.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/providers/kubernetes/cluster_version.py",
+    "piarun/providers/kubernetes/collection_stream.py",
+    "piarun/providers/kubernetes/normalize.py",
+    "piarun/providers/kubernetes/pages.py",
+    "piarun/providers/kubernetes/projection.py",
+    "piarun/providers/kubernetes/provider.py",
+    "piarun/providers/kubernetes/resource_fields.py",
+    "piarun/providers/kubernetes/responses.py",
+    "piarun/providers/kubernetes/workload_fields.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/architecture.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Stable identities, scope, permitted evidence and upstream field projection boundary"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+      "used_for": "Consistent paginated list snapshots, continuation expiry and metadata response limitations"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/",
+      "used_for": "API resource names, namespace scoping and object UID"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/contract.py and piarun/providers/kubernetes/{discovery,rbac,session}.py",
+      "used_for": "Provider evidence and cleanup contracts, existing authenticated transport, discovery and exact read routes"
+    }
+  ],
+  "decisions": [
+    "Use the existing session for approved version and discovery requests, and require an explicitly supplied upstream projection for object lists.",
+    "Validate projected pages and items, preserve validated observations, and signal incomplete inventory using shared gaps.",
+    "Reuse the independently authored PCI-10A.04 bounded response decoder for metadata endpoints."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.06 and Piarun contracts"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Synthetic reader only in this slice. No deployed projection, live authorization or managed-platform validation."
+}

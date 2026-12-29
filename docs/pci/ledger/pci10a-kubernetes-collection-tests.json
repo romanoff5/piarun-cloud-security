@@ -1,0 +1,24 @@
+{
+  "component": "Offline Kubernetes inventory collection contracts",
+  "ticket": ".scratch/pci-10a/issues/06-collection.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": ["tests/test_pci_10a_collection.py", "tests/test_pci_10a_collection_boundaries.py"],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/06-collection.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Expected scopes, independent evidence, failure isolation and bounded cleanup"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/test_pci_10a_discovery.py and piarun/model/inventory.py",
+      "used_for": "Independent mocked SDK and shared inventory ordering and completeness contracts"
+    }
+  ],
+  "decisions": ["Use synthetic projected responses, mocked version/discovery responses and controlled async cancellation."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.06 and independent expected outcomes"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "reviewer": "pending",
+  "limits": "No real Kubernetes credentials, live requests or deployable projection implementation used."
+}

@@ -1,0 +1,40 @@
+"""Allowlisted workload evidence from the v1.1 permissions matrix (W)."""
+
+from __future__ import annotations
+
+
+_PROFILE = {'type': str, 'localhostProfile': str}
+_SECURITY = {
+    'runAsUser': int, 'runAsGroup': int, 'runAsNonRoot': bool,
+    'seccompProfile': _PROFILE, 'appArmorProfile': _PROFILE,
+    'seLinuxOptions': {'type': str, 'userSet': bool, 'roleSet': bool, 'levelSet': bool},
+    'windowsOptions': {'hostProcess': bool},
+}
+_RESOURCES = {'requests': {'cpu': str, 'memory': str}, 'limits': {'memory': str}}
+KEY_REFERENCE = {'name': str, 'key': str, 'optional': bool}
+_CONTAINER = {
+    'name': str,
+    'image': {'registry': str, 'repository': str, 'digest': str},
+    'ports': ({'hostPort': int, 'protocol': str},),
+    'resources': _RESOURCES,
+    'secretReferences': (KEY_REFERENCE,),
+    'volumeMounts': ({'name': str},),
+    'hostOverrides': ({'hook': str, 'field': str},),
+    'securityContext': {
+        **_SECURITY, 'privileged': bool, 'allowPrivilegeEscalation': bool,
+        'readOnlyRootFilesystem': bool, 'procMount': str,
+        'capabilities': {'add': (str,), 'drop': (str,)},
+    },
+}
+_VOLUME = {
+    'name': str, 'sourceType': str, 'secretReferences': (KEY_REFERENCE,),
+    'serviceAccountTokens': ({'audienceClass': str, 'expirationSeconds': int},),
+}
+POD = {
+    'os': {'name': str}, 'hostNetwork': bool, 'hostPID': bool, 'hostIPC': bool,
+    'securityContext': {**_SECURITY, 'sysctls': ({'name': str},)},
+    'serviceAccountName': str, 'automountServiceAccountToken': bool,
+    'containers': (_CONTAINER,), 'initContainers': (_CONTAINER,), 'ephemeralContainers': (_CONTAINER,),
+    'volumes': (_VOLUME,), 'resources': _RESOURCES,
+}
+TEMPLATE = {'template': {'spec': POD}}

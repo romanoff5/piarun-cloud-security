@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from functools import partial
-import json
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -14,17 +13,14 @@ from piarun.providers.kubernetes.discovery_formats import (
     InvalidDiscovery, advertised, group_catalog, group_offer, resource_list,
 )
 from piarun.providers.kubernetes.rbac import version_path
+from piarun.providers.kubernetes.responses import InvalidDocument, decode_object, read_body
 
 if TYPE_CHECKING:
-    from kubernetes.aio.client import ApiClient
-
     from piarun.providers.kubernetes.session import KubernetesSession
 
 
 _JSON = 'application/json'
 _ACCEPT = 'application/json;g=apidiscovery.k8s.io;v=v2;as=APIGroupDiscoveryList, application/json;q=0.9'
-_MAX_DOCUMENT_BYTES = 16 * 1024 * 1024
-_CHUNK_BYTES = 64 * 1024
 _STATE = CapabilityState
 _REQUEST_ERRORS = {
     'denied': (_STATE.DENIED, 'DiscoveryDenied'),
@@ -129,43 +125,13 @@ def _unavailable(state: CapabilityState, reason: str, path: str) -> Capability:
 
 async def _fetch(session: KubernetesSession, path: str, accept: str) -> dict | Capability:
     try:
-        body = await session.call(partial(_read, path=path, accept=accept))
+        body = await session.call(partial(read_body, path=path, accept=accept))
     except SessionError as error:
         state, reason = _REQUEST_ERRORS.get(error.code, (_STATE.FAILED, 'DiscoveryRequestFailed'))
         return _unavailable(state, reason, path)
     if body is None:
         return _unavailable(_STATE.FAILED, 'DiscoveryDocumentTooLarge', path)
     try:
-        document = json.loads(body, object_pairs_hook=_unique_fields, parse_constant=_invalid_constant)
-    except (ValueError, RecursionError):
-        document = None
-    if not isinstance(document, dict):
+        return decode_object(body)
+    except InvalidDocument:
         return _unavailable(_STATE.FAILED, 'DiscoveryMalformed', path)
-    return document
-
-
-def _unique_fields(pairs: list[tuple[str, object]]) -> dict:
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise InvalidDiscovery
-    return result
-
-
-def _invalid_constant(_: str) -> None:
-    raise InvalidDiscovery
-
-
-async def _read(client: ApiClient, *, path: str, accept: str) -> bytearray | None:
-    wrapped = await client.call_api('GET', client.configuration.host + path, header_params={'Accept': accept})
-    response = wrapped.response
-    try:
-        if response.status != 200:
-            raise SessionError('request_failed')
-        body = bytearray()
-        async for chunk in response.content.iter_chunked(_CHUNK_BYTES):
-            if len(body) + len(chunk) > _MAX_DOCUMENT_BYTES:
-                return None
-            body.extend(chunk)
-        return body
-    finally:
-        response.close()
