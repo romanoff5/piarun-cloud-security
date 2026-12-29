@@ -1,6 +1,6 @@
 # PCI-05 — Provider runtime and AWS adapter
 
-Date: 2026-12-26. Status: **approved by the owner on 2026-12-26 with all three recommendations (E-50).** Ticket 104 is done.
+Date: 2026-12-26. Status: **done on 2026-12-29 and accepted by the owner (E-67)**, see the [acceptance](#acceptance-of-the-phase). Approved on 2026-12-26 with all three recommendations (E-50).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-05](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-05-provider-runtime-and-aws-adapter---effort-xl).
 
 ## First rule: own code is not written a second time
@@ -118,4 +118,4 @@ State on 2026-12-29, after [ticket 31](../pci-01r/issues/31-aws-catalogue-switch
 - [x] Collection is not slower and sends no more requests than in the record: [807 requests in 8.5 s](../../docs/pci/PCI-02/BUDGETS.md#collection-of-aws), before 810 in 10.7 s. The very first record had 703, without the second pages that ticket 105 reads.
 - [x] Inherited tests that go away have a [comparison of their strength](../../docs/pci/PCI-02/TEST-RETIREMENT.md). Tickets 106 and 31 delete no test file.
 - [x] Every new file has a ledger entry. Notices and licence texts are unchanged.
-- [ ] Full CI on the published commit, and the owner has seen the results before PCI-06 uses them. The CI is in [MODERNIZATION_PROGRESS.md](../../MODERNIZATION_PROGRESS.md); the owner's look is open.
+- [x] Full CI on the published commit, and the owner has seen the results before PCI-06 uses them. The [CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52555562487) at `feb7b9a9d` passed on Linux and Windows, with 7,230 tests each. The owner accepted the results on 2026-12-29 (E-67). No real AWS account was scanned.

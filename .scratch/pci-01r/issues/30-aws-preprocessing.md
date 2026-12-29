@@ -1,6 +1,6 @@
 # 30 — AWS enrichment steps
 
-Status: done (2026-12-29), local `main` only
+Status: done
 Phase: PCI-05. Size: L. Blocked by: [25](25-aws-collectors-iam-kms.md), [26](26-aws-collectors-network.md), [27](27-aws-collectors-storage-databases.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
