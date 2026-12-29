@@ -332,3 +332,8 @@ project's terms. Existing code, screens and documents were not renamed to match 
   SageMaker, Cognito and DocumentDB. They were tested offline only, not against a live account.
 - Azure and Google Cloud are kept working; updates are deferred.
 - Open work is in the [improvement plan](docs/modernization/IMPROVEMENT_PLAN_2026-12.md).
+
+
+## PCI-10A split-ticket execution plan (2026-12-29)
+
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](.scratch/pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.

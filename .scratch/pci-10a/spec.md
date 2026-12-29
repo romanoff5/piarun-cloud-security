@@ -119,3 +119,8 @@ Any new capability that requires a different permission or data boundary needs a
 5. Controlled default switch after acceptance and explicit owner approval, and legacy retirement evidence, with rollback and preserved old reports.
 
 The phase specification and its future tickets must keep these gates; split the implementation into smaller tickets before starting, not one large rewrite.
+
+
+## PCI-10A split-ticket execution plan (2026-12-29)
+
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.

@@ -37,3 +37,8 @@ Kubernetes is not a cloud provider; cloud configuration checks remain with the c
 ## Rollback
 
 Keep the existing adapter and historical reports until the approved switch; retain the documented rollback path under the programme rules. This requirements-only update changes no runtime behavior.
+
+
+## PCI-10A split-ticket execution plan (2026-12-29)
+
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.

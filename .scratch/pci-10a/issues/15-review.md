@@ -1,0 +1,28 @@
+# PCI-10A.15 — Independent provenance and architecture review
+
+Status: blocked
+Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
+Dependencies: [PCI-10A.14](14-reporting.md); [AWS Independence Gate](../../pci-01r/issues/49-aws-gate.md).
+
+## Scope
+
+Independent reviewer verifies source exposure, ledger, architecture, dependency and acceptance evidence.
+
+## Out of scope
+
+Unrelated providers, inherited implementation reuse, live assessments, remediation, unapproved shared changes and default switching (except the explicitly approved switch in PCI-10A.16).
+
+## Implementation requirements
+
+Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and [execution plan](../execution-plan.md). Keep changes within the assigned slice.
+
+## Acceptance criteria and required tests
+
+- No inherited imports or copied expression.
+- architecture and inherited-lines ratchets pass.
+- dependency/licence/advisory review, performance and full regression evidence recorded.
+- unresolved blockers prevent acceptance.
+
+## Definition of done
+
+Record changed files, source/version references, provenance, test commands and results, residual gaps, commit SHA and next eligible ticket. Preserve all existing gates and tests; no unapproved integration or switch. Mark done only with evidence.

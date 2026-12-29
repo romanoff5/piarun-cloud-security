@@ -302,3 +302,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 The [improvement plan](../../modernization/IMPROVEMENT_PLAN_2026-12.md) stays valid. P6-G (split of `rule_evidence.py`) belongs to PCI-04. The question about upstream
 `develop` is settled by the charter: do not merge it. After PCI-03, new AWS services should not extend inherited files. The deferral of Azure and Google Cloud
 stays in force until the owner ends it.
+
+
+## PCI-10A split-ticket execution plan (2026-12-29)
+
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../../.scratch/pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
