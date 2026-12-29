@@ -2,11 +2,11 @@
 from functools import partial
 import logging
 
-from piarun.providers.aws.steps.walk import join_each
+from piarun.providers.aws.steps.walk import EMPTY, join_each
 
 
 def join_flow_logs(data):
-    join_each('The flow log', data.services['vpc'], 'regions.*.flow_logs.*', partial(_join_log, data), empty_fails=True)
+    join_each('The flow log', data.services['vpc'], 'regions.*.flow_logs.*', partial(_join_log, data), fails=EMPTY)
 
 
 def _join_log(data, keys, log):

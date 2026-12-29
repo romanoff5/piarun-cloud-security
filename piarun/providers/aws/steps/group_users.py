@@ -2,9 +2,9 @@
 from functools import partial
 from typing import NamedTuple
 
-from piarun.providers.aws import ec2_classic
+from piarun.providers.aws import ec2_classic, report_failure
 from piarun.providers.aws.steps.security_groups import security_group
-from piarun.providers.aws.steps.walk import join_each, reported
+from piarun.providers.aws.steps.walk import EMPTY, MISSING, join_each, reported
 
 
 class Use(NamedTuple):
@@ -30,9 +30,11 @@ USES = (
 
 def name_users_of_groups(data):
     for use in USES:
-        if use.service in data.selected:
+        if use.service in data.selected and not data.services[use.service]:
+            report_failure(f'The step group-users goes on without {use.service}: there is no data of it')
+        elif use.service in data.selected:
             join_each(f'The security groups in {use.service}', data.services[use.service],
-                      f'regions.*.vpcs.*.{use.kind}.*', partial(_name_user, data, use), empty_fails=True)
+                      f'regions.*.vpcs.*.{use.kind}.*', partial(_name_user, data, use), fails=EMPTY)
 
 
 def _name_user(data, use, keys, resource):
@@ -83,16 +85,16 @@ def _users(group, use, state):
 
 
 def name_build_projects(data):
-    """The first failure ends the step. Unlike for other users, the place in the group does not name the service."""
-    with reported('The build projects that use a security group'):
-        for region_name, region in data.services['codebuild']['regions'].items():
-            for project in region['build_projects'].values():
-                if 'vpc' in project and 'security_groups' in project:
-                    _name_project(data, region_name, project)
+    """Unlike for other users, the place in the group does not name the service."""
+    join_each('The build project', data.services['codebuild'], 'regions.*.build_projects.*', partial(_name_project, data),
+              fails=MISSING)
 
 
-def _name_project(data, region, project):
+def _name_project(data, keys, project):
+    if 'vpc' not in project or 'security_groups' not in project:
+        return
     for group_id in project['security_groups']:
-        used_by = security_group(data, region, project['vpc'], group_id).setdefault('used_by', {})
-        projects = used_by.setdefault('resource_type', {}).setdefault('codebuild_project', [])
-        projects.append({'id': project['arn'], 'name': project['name']})
+        with reported(f'The security group {group_id} of the build project {"/".join(keys)}'):
+            user = {'id': project['arn'], 'name': project['name']}
+            used_by = security_group(data, keys[0], project['vpc'], group_id).setdefault('used_by', {})
+            used_by.setdefault('resource_type', {}).setdefault('codebuild_project', []).append(user)

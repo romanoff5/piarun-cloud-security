@@ -14,7 +14,7 @@ SUMMARIES = {'compute': ('ec2', 'elb', 'elbv2'), 'database': ('rds', 'redshift')
 def clear_surfaces(data):
     """Remove what a saved report has, because the steps add to it. Open question: that of ElastiCache stays and grows."""
     for service in ('ec2', 'elb', 'elbv2', 'rds', 'redshift'):
-        if service in data.selected:
+        if service in data.selected and data.services[service]:
             data.services[service].pop(FIELD, None)
 
 
@@ -78,5 +78,5 @@ def _reached(port, listeners):
 def join_surfaces(data):
     """Open question: ElastiCache is in none of the summaries."""
     data.surfaces = {name: {'summaries': {FIELD: {
-        address: shown for service in services for address, shown in data.services[service].get(FIELD, {}).items()}}}
+        address: shown for service in services for address, shown in (data.services[service] or {}).get(FIELD, {}).items()}}}
         for name, services in SUMMARIES.items()}

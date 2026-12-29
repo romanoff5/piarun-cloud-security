@@ -7,6 +7,7 @@
     "tests/contract/joined_services.py",
     "tests/contract/test_aws_steps_groups.py",
     "tests/contract/test_aws_steps_identities.py",
+    "tests/contract/test_aws_steps_missing_input.py",
     "tests/contract/test_aws_steps_network.py",
     "tests/contract/test_aws_steps_surface.py"
   ],
@@ -23,7 +24,8 @@
     }
   ],
   "decisions": [
-    "Every test passed with the inherited code before it was removed. The tests call the program and not a step, so they do not depend on how the steps are written"
+    "Every test passed with the inherited code before it was removed. The tests call the program and not a step, so they do not depend on how the steps are written",
+    "tests/contract/test_aws_steps_missing_input.py came with the commit that makes a gap of every missing input, and failed before it"
   ],
   "author": {
     "responsible": "Repository owner",

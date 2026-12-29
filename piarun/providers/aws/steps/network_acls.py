@@ -2,13 +2,13 @@
 from functools import partial
 
 from piarun.providers.aws.steps.security_groups import SIDES
-from piarun.providers.aws.steps.walk import join_each, reported
+from piarun.providers.aws.steps.walk import EMPTY, join_each, reported
 
 EVERYTHING = {'RuleAction': 'allow', 'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535', 'protocol': 'ALL'}
 
 
 def join_network_acls(data):
-    join_each('The network ACL', data.services['vpc'], 'regions.*.vpcs.*.network_acls.*', partial(_join_acl, data), empty_fails=True)
+    join_each('The network ACL', data.services['vpc'], 'regions.*.vpcs.*.network_acls.*', partial(_join_acl, data), fails=EMPTY)
 
 
 def _join_acl(data, keys, acl):

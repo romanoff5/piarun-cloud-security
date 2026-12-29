@@ -205,6 +205,7 @@ The acceptance of the ticket: a missing input is a gap and does not stop the sca
 
 - **A value that could not be found out is missing**, not `None`, 0 or empty: without `snapshots` a Region has no `LastSnapshotDate`, because `None` means that there is no snapshot.
 - What a complete inventory gives does not change.
+- Readings of the author of the code that this page confirms: one damaged snapshot costs its whole Region, because it could be the last one; a role without any known function has no `awslambdas_count` if a function could not be read; after a failure in step 6 every role gets `failed`; without a run context nothing is recorded, and the steps still run.
 
 ## Done when
 

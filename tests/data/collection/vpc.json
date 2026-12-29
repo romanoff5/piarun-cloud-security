@@ -5,6 +5,12 @@
   "exit_code": 200,
   "gaps": [
    [
+    "assessment",
+    "partial",
+    "StepIncomplete.peering-connections",
+    null
+   ],
+   [
     "vpc",
     "failed",
     "ResourceFetchFailed.vpcs",
@@ -238,6 +244,12 @@
   "ec2:DescribeSubnets": {
    "exit_code": 200,
    "gaps": [
+    [
+     "assessment",
+     "partial",
+     "StepIncomplete.network-acls",
+     null
+    ],
     [
      "ec2",
      "denied",

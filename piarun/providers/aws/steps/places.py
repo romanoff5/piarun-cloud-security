@@ -12,7 +12,8 @@ def _adding_to(places):
 
 
 def place_subnets(data):
-    join_each('The subnet', data.services['vpc'], 'regions.*.vpcs.*.subnets.*', _adding_to(data.subnet_places))
+    # This step needs no service. The steps that need the VPCs tell if there is no data.
+    join_each('The subnet', data.services['vpc'] or {}, 'regions.*.vpcs.*.subnets.*', _adding_to(data.subnet_places))
 
 
 def place_groups(data):

@@ -326,6 +326,18 @@
    "exit_code": 200,
    "gaps": [
     [
+     "assessment",
+     "partial",
+     "StepIncomplete.group-users",
+     null
+    ],
+    [
+     "assessment",
+     "partial",
+     "StepIncomplete.instance-surface",
+     null
+    ],
+    [
      "ec2",
      "denied",
      "AccessDenied",

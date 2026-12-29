@@ -1,6 +1,6 @@
 """The public addresses of databases, and those of caches."""
 from piarun.providers.aws.steps.surface import add_groups, shown_address, surface_of
-from piarun.providers.aws.steps.walk import join_each
+from piarun.providers.aws.steps.walk import EMPTY, join_each
 
 
 def show_databases(data, service, kind):
@@ -10,7 +10,7 @@ def show_databases(data, service, kind):
         if endpoint:
             address, group_ids, port = endpoint
             add_groups(data, shown_address(surface, address), keys[:2], group_ids, [port])
-    join_each(f'The address in {service}', data.services[service], f'regions.*.vpcs.*.{kind}.*', join, empty_fails=True)
+    join_each(f'The address in {service}', data.services[service], f'regions.*.vpcs.*.{kind}.*', join, fails=EMPTY)
 
 
 def _endpoint(database):

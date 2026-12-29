@@ -2,19 +2,19 @@
 from functools import partial
 
 from piarun.providers.aws.steps.surface import add_groups, add_networks, check_address, shown_address, surface_of
-from piarun.providers.aws.steps.walk import join_each, reported
+from piarun.providers.aws.steps.walk import EMPTY, join_each, reported
 
 PUBLIC = 'internet-facing'
 
 
 def show_classic_balancers(data):
     join_each('The address of the Classic Load Balancer', data.services['elb'], 'regions.*.vpcs.*.elbs.*',
-              partial(_show_classic, data), empty_fails=True)
+              partial(_show_classic, data), fails=EMPTY)
 
 
 def show_balancers(data):
     join_each('The address of the load balancer', data.services['elbv2'], 'regions.*.vpcs.*.lbs.*', partial(_show, data),
-              empty_fails=True)
+              fails=EMPTY)
 
 
 def _is_gateway_without_address(balancer):

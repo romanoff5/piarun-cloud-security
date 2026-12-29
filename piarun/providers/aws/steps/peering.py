@@ -2,11 +2,11 @@
 from copy import deepcopy
 from functools import partial
 
-from piarun.providers.aws.steps.walk import join_each
+from piarun.providers.aws.steps.walk import EMPTY, join_each
 
 
 def join_peering_connections(data):
-    join_each('The peering connection', data.services['vpc'], 'regions.*.peering_connections.*', partial(_join_connection, data), empty_fails=True)
+    join_each('The peering connection', data.services['vpc'], 'regions.*.peering_connections.*', partial(_join_connection, data), fails=EMPTY)
 
 
 def _join_connection(data, keys, connection):

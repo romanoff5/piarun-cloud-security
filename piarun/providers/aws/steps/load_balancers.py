@@ -1,14 +1,12 @@
 """The security groups of load balancers, and the TLS policies of the classic ones."""
 from piarun.providers.aws.steps.classic_tls import describe_tls_policies
-from piarun.providers.aws.steps.walk import reported
+from piarun.providers.aws.steps.walk import MISSING, join_each, reported
 
 
 def join_groups_of_balancers(data):
     """Show the groups of a load balancer with the rules that EC2 has, and whether the rules fit its listeners."""
-    for region_name, region in data.services['elbv2']['regions'].items():
-        for vpc_name, vpc in region['vpcs'].items():
-            for balancer in vpc['lbs'].values():
-                _join_groups(balancer, data.services['ec2']['regions'], region_name, vpc_name)
+    join_each('The security groups of the load balancer', data.services['elbv2'], 'regions.*.vpcs.*.lbs.*',
+              lambda keys, balancer: _join_groups(balancer, data.services['ec2']['regions'], *keys[:2]), fails=MISSING)
 
 
 def _join_groups(balancer, regions_of_ec2, region, vpc):

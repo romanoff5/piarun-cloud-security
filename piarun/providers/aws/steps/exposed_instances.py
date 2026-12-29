@@ -1,6 +1,6 @@
 """The public addresses of EC2 instances."""
 from piarun.providers.aws.steps.surface import add_groups, shown_address, surface_of
-from piarun.providers.aws.steps.walk import join_each, reported
+from piarun.providers.aws.steps.walk import EMPTY, join_each, reported
 
 
 def show_instances(data):
@@ -9,7 +9,7 @@ def show_instances(data):
         join_each(f'The addresses of the instance {key} in {region} at', instance, 'network_interfaces.*',
                   lambda _, interface: _show_interface(data, (region, vpc), instance, interface))
     join_each('The addresses of the instance', data.services['ec2'], 'regions.*.vpcs.*.instances.*', join,
-              empty_fails=True)
+              fails=EMPTY)
 
 
 def _show_interface(data, place, instance, interface):
