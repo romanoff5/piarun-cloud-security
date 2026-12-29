@@ -1,6 +1,6 @@
 # 31 — AWS service catalogue and switch
 
-Status: claimed
+Status: done
 Phase: PCI-05. Size: M. Blocked by: [30](30-aws-preprocessing.md), [28](28-aws-collectors-logging.md), [29](29-aws-collectors-messaging-compute.md), [24](24-move-local-aws-modules.md).
 Approval: with the phase, and owner, 2026-12-29 (E-65).
 Requirement: [what the catalogue and the provider have to do](../../pci-05/catalogue-requirement.md).
