@@ -7,6 +7,8 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 45 files are written and 2 retired (decision A). The repaired answers of X-05, X-06, X-07, X-09, X-79 and X-81 are the reference. Where this ticket says otherwise, the plan applies.
 
+**Found by [ticket 107](107-rule-reference.md) on 2026-12-29:** [X-83 and X-84](../../../docs/pci/PCI-02/DISAGREEMENTS.md). The answers of today are no reference there; the owner decides about the repair before the new files are written.
+
 ## Goal
 
 47 inherited rule files lose what is inherited; what we added or changed in them stays.

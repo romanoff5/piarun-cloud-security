@@ -33,6 +33,8 @@ SECONDS = {
     'tests/test_scans_with_rules.py': 12,
     'tests/test_bridge_gaps.py': 37,
     'tests/contract/test_rules.py': 36,
+    'tests/test_rule_comparison.py': 34,
+    'tests/contract/test_optional_rules.py': 11,
     'tests/contract/test_mapping_accounts.py': 31,
     'tests/contract/test_budgets.py': 18,
     'tests/test_collection_gaps_arrive.py': 18,

@@ -6,39 +6,51 @@ import json
 import pkgutil
 from pathlib import Path
 
-from tests.contract import cases
+from tests.contract import cases, optional_cases
 
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = 'ScoutSuite/providers/aws/rules'
 INVENTORY = ROOT / 'docs/pci/PCI-01/PCI-01-PROVENANCE-INVENTORY.csv'
 OWN = 'none'  # The inventory found no relation with a file of the original project.
+# Files that PCI-06 removes instead of writing them anew, with the number of their rules (.scratch/pci-06/spec.md, decision A).
+RETIRED = dict.fromkeys((
+    'ec2-instance-in-security-group', 'ec2-security-group-whitelists-aws-ip-from-banned-region', 'iam-human-user-with-policies',
+    'iam-service-user-with-password', 'iam-user-not-in-category-group', 'iam-user-not-in-common-group',
+    'rds-postgres-instance-with-invalid-certificate'), 1)
 
 
-def default_rules():
-    """How many rules each inherited file contributes to the default ruleset: one for each set of arguments."""
+def rules_of_inherited_files(enabled=True):
+    """How many rules each inherited file has in the default ruleset, enabled or not: one for each set of arguments."""
     with INVENTORY.open(encoding='utf-8', newline='') as file:
         inherited = {row['path'] for row in csv.DictReader(file) if row['correspondence'] != OWN}
     ruleset = json.loads((ROOT / RULES / 'rulesets/default.json').read_text(encoding='utf-8'))
-    enabled = {name: sum(1 for entry in entries if entry['enabled']) for name, entries in ruleset['rules'].items()}
-    return {name.removesuffix('.json'): count for name, count in enabled.items()
+    counts = {name: sum(1 for entry in entries if entry['enabled'] is enabled) for name, entries in ruleset['rules'].items()}
+    return {name.removesuffix('.json'): count for name, count in counts.items()
             if count and f'{RULES}/findings/{name}' in inherited}
 
 
-def all_cases():
-    modules = [importlib.import_module(f'{cases.__name__}.{module.name}') for module in pkgutil.iter_modules(cases.__path__)]
+def all_cases(package=cases):
+    modules = [importlib.import_module(f'{package.__name__}.{module.name}') for module in pkgutil.iter_modules(package.__path__)]
     return [case for module in modules for case in module.CASES]
 
 
 def test_every_rule_has_one_case():
     found = all_cases()
     counts = collections.Counter(case.file for case in found)
-    assert counts == default_rules()
+    assert counts == rules_of_inherited_files()
     assert len({case.rule for case in found}) == len(found)
     assert (len(counts), len(found)) == (111, 158)
 
 
+def test_every_rule_that_is_not_enabled_has_a_case_or_goes():
+    found = all_cases(optional_cases)
+    counts = collections.Counter(case.file for case in found)
+    assert {**counts, **RETIRED} == rules_of_inherited_files(enabled=False)
+    assert (len(counts), len(found), len(RETIRED)) == (29, 32, 7)
+
+
 def test_every_disagreement_is_described():
     text = (ROOT / 'docs/pci/PCI-02/DISAGREEMENTS.md').read_text(encoding='utf-8')
-    marked = {case.differs for case in all_cases() if case.differs}
+    marked = {case.differs for case in all_cases() + all_cases(optional_cases) if case.differs}
     assert all(f'\n| {name} |' in text for name in marked)

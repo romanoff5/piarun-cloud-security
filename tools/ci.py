@@ -18,6 +18,7 @@ import zipfile
 
 
 SOURCE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SOURCE))
 PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
           'sqlite_http', 'xss_browser', 'report_e2e', 'report_budgets', 'packaging', 'windows_install')
 CLI_CASES = {'test_empty', 'test_aws_provider', 'test_gcp_provider', 'test_azure_provider',
@@ -26,7 +27,6 @@ ACTIONLINT = {
     'Windows': ('windows_amd64.zip', '6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9'),
     'Linux': ('linux_amd64.tar.gz', '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'),
 }
-
 
 
 # Cache only dependency wheels. Installed virtual environments are always fresh.
@@ -346,12 +346,11 @@ class Pipeline:
 
     def lint(self):
         self.run([python_at(self.root, 'test'), '-m', 'flake8', '.'], cwd=SOURCE)
-        # The count reads Git objects only and is the same on each system, but takes four times as long on Windows.
-        for script in ('architecture_ratchet', *['pci_inherited_lines'] * (platform.system() == 'Linux')):
-            self._run_tool(f'tools/{script}.py', 'check', '--base', os.environ.get('RATCHET_BASE', ''))
+        from tools.ci_gates import gates
+        for gate in gates(platform.system(), os.environ.get('RATCHET_BASE', '')):
+            self._run_tool(*gate)
 
     def tests(self):
-        sys.path.insert(0, str(SOURCE))
         from tools.ci_shards import run_tests
         data = verify_execution(*run_tests(self, python_at(self.root, 'test'), SOURCE))
         self.write('test-execution', data)

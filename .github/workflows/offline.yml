@@ -44,6 +44,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           UPSTREAM: 7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d  # tools/pci_provenance.py; part of our own history.
+          RULES: c1112d05db200b3b2cd8f92e3795a7f89f138754  # tools/compare_rules.py; the rules before PCI-06.
         run: |
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then  # Started by hand, or a new branch.
             git fetch --quiet --depth=2 origin "$GITHUB_SHA"
@@ -51,7 +52,7 @@ jobs:
           else
             git fetch --quiet --depth=1 origin "$BASE"
           fi
-          git fetch --quiet --depth=1 origin "$UPSTREAM"
+          git fetch --quiet --depth=1 origin "$UPSTREAM" "$RULES"
           echo "RATCHET_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Select verified interpreter
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

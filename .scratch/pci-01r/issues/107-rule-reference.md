@@ -1,7 +1,7 @@
 # 107 — Record of today's rule outcomes
 
-Status: needs-triage
-Phase: PCI-06. Size: L. Blocked by: the owner's confirmation of the last open point of [PCI-04](../../pci-04/spec.md#acceptance-of-the-phase).
+Status: done
+Phase: PCI-06. Size: L. Blocked by: nothing. Started by the owner on 2026-12-29 (E-69).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -30,6 +30,15 @@ Not in scope: a change of a rule, ruleset or condition file.
 - Every AWS rule and set of arguments is compared in both directions, or named with a reason.
 - Every kept inherited rule has insecure, secure, unknown and not-applicable cases where they apply, each with a source.
 - The time of the check is known, and it runs in the CI.
+
+## Results (2026-12-29)
+
+- [Both tools and how to use them](../../../docs/pci/PCI-06/README.md). Today: 0 differences from `c1112d05d`. As a trial, new texts in all 147 inherited rules gave 0 differences too.
+- Every rule with its arguments, and every display filter, has made-up data for the answers insecure, secure and unknown. The two exceptions have a reason (X-82, X-84).
+- 32 cases for the 29 kept rules, in an insecure, a careful, a refused and an empty account. They have no evidence policy, so a report never calls their service complete.
+- Too close to the original project: texts in 148 files and conditions in 131, all inherited. No own rule file is among them.
+- Found: [X-82 to X-85](../../../docs/pci/PCI-02/DISAGREEMENTS.md), open for the owner. None concerns a rule of the default ruleset.
+- Not done: a run in the CI, which needs a push.
 
 ## Rollback
 

@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Checks for the new AWS rules (2026-12-29)
+
+- [Ticket 107](.scratch/pci-01r/issues/107-rule-reference.md) (E-69), the first of PCI-06. **Before:** nothing compared a rewritten rule with the former one, and 29 inherited rules that are kept had no case. **After:** [two tools](docs/pci/PCI-06/README.md) compare outcomes
+  with `c1112d05d` and search for copied texts and conditions, and 32 cases describe the 29 rules. Tests and tools only: no rule, ruleset, condition file or permission changed, and no scan result.
+- Found with synthetic accounts and open for the owner: [X-82 to X-85](docs/pci/PCI-02/DISAGREEMENTS.md), four faults of rules and a filter outside the default ruleset.
+- Checks, Python 3.14.4 on Windows: the new tests, every test file that uses the changed helpers, and the tests of the CI tools passed; flake8, ratchet, boundaries, ledger, inherited lines and both new tools without a problem. The full suite was not run here.
+  Thirteen deliberate changes each make the comparison fail. New texts in all 147 inherited rules: 0 differences in 111 seconds.
+- Limits: not run in the CI, because nothing is pushed. The workflow fetches one more commit for it. The comparison shows equal answers for synthetic data only. Rollback: revert the commit.
+
 ## PCI-06 is planned and approved (2026-12-29)
 
 - [Plan](.scratch/pci-06/spec.md) for the AWS rules, tickets 32 to 38, [107](.scratch/pci-01r/issues/107-rule-reference.md) and [108](.scratch/pci-01r/issues/108-shared-conditions.md). The owner approved all seven recommendations (E-68), among them the 36 rules that are not enabled by default (Q-04) and the terms of the sources (Q-06). **Nothing has started, and no rule, ruleset or code changed.**

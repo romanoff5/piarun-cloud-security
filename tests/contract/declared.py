@@ -63,9 +63,9 @@ def in_short(finding):
             'assessment_status': 'incomplete' if finding.lacks_data else None}
 
 
-def product_reader(provider, kind='findings', now=NOW):
-    """Reads the rule files of the product. now: the moment at which the rules judge."""
-    files, data = RuleFolder([PRODUCT / 'providers' / provider / 'rules']), RuleFolder([PRODUCT / 'data'])
+def product_reader(provider, kind='findings', now=NOW, folder=None):
+    """Reads the rule files of the product, or those of a folder. now: the moment at which the rules judge."""
+    files, data = RuleFolder([folder or PRODUCT / 'providers' / provider / 'rules']), RuleFolder([PRODUCT / 'data'])
     ranges = RangeFiles(data, {'ip-ranges-from-args': {'prefixes': []}}, now)
     return files, RulesetReader(files, ranges, now, kind)
 
