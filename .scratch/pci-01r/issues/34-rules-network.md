@@ -9,6 +9,8 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Found by [ticket 107](107-rule-reference.md) on 2026-12-29:** [X-83 and X-84](../../../docs/pci/PCI-02/DISAGREEMENTS.md). The answers of today are no reference there; the owner decides about the repair before the new files are written.
 
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `ec2-security-group-opens-known-port-to-all` goes in here unchanged. The levels of [L1 (EBS), L4 (stack and instance types), L6 and L7 (load balancers)](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
+
 ## Goal
 
 47 inherited rule files lose what is inherited; what we added or changed in them stays.

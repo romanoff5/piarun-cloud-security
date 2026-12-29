@@ -7,6 +7,8 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** This is the first ticket with rules. After the replacement, and in its own commit, the rules for world-open policies of SNS, SQS and SES get the operator `allowsEveryone` (decision C). **Accounts can have more findings of level "danger", and fewer false ones.** Where this ticket says otherwise, the plan applies.
 
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `sqs-queue-server-side-encryption-disabled` and `ses-identity-dkim-not-enabled` go in here unchanged.
+
 ## Goal
 
 8 inherited rule files lose what is inherited; what we added or changed in them stays.

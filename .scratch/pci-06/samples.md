@@ -1,6 +1,6 @@
 # Ten sample rules
 
-[Ticket 32](../pci-01r/issues/32-rule-list-and-texts.md), 2026-12-29. For the owner to read before the other 130 rules are written. A separate session wrote them from the [requirements](samples-requirement.md) and the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md), without seeing an inherited rule ([its notes](samples/NOTES.md)).
+[Ticket 32](../pci-01r/issues/32-rule-list-and-texts.md), 2026-12-29. **Accepted by the owner on 2026-12-29 (E-71)**; the other rules follow their style. A separate session wrote them from the [requirements](samples-requirement.md) and the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md), without seeing an inherited rule ([its notes](samples/NOTES.md)).
 The files are in [`samples/`](samples/) and **not in the product**. "Ours" marks a remediation that was ours already and stays.
 
 ## Result of the check
@@ -65,7 +65,7 @@ The files are in [`samples/`](samples/) and **not in the product**. "Ours" marks
 
 ## 7. Region Without the Expected Metric Filter for Root User Activity
 
-`logs-no-alarm-root-usage`, level danger today, warning proposed (L5)
+`logs-no-alarm-root-usage`, level danger today, warning approved (L5)
 
 **Rationale.** In this Region, no metric filter has the exact text from the CIS AWS Foundations Benchmark for watching the root user. If nothing else watches for it, a person who signs in as root, with unrestricted access to the account, can stay unnoticed for longer. The rule compares text and nothing more, so it misses a filter with the same purpose but different wording, and it says nothing about alarms.
 

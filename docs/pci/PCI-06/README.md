@@ -1,6 +1,6 @@
 # The new AWS rules: list, guide and checks
 
-- [List of the rules](RULE-LIST.md) with requirement, source and level, and the questions L1 to L8 about levels.
+- [List of the rules](RULE-LIST.md) with requirement, source and level, and the approved changes of levels, L1 to L8.
 - [Guide](WRITING-GUIDE.md) for whoever writes texts and conditions.
 
 # Checks

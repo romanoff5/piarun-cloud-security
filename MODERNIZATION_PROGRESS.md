@@ -6,8 +6,8 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## List of the AWS rules and guide for their texts (2026-12-29)
 
-- [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), **not finished**. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.
-- Open for the owner: 50 rows whose level does not fit its reason, in eight questions, L1 to L8. The [ten samples](.scratch/pci-06/samples.md) are written and checked, and wait for the owner; they are not in the product.
+- [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), done. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.
+- The owner accepted the [ten samples](.scratch/pci-06/samples.md) and all eight changes of levels, L1 to L8, for 50 rule IDs (E-71). Neither is in the product yet: they follow with tickets 33 to 37. Open: X-82 to X-86.
 - The samples have the same outcomes as the rules of today (21 rule IDs, all synthetic accounts) and no copied text. Found on the way: X-86, a false alarm for filters with the patterns of the AWS page.
 - Checks: `tests/test_aws_rule_list.py` compares the list with the rulesets (389 passed); links, ledger, boundaries, ratchet, rule texts. No CI run for this commit. Rollback: revert the commit.
 

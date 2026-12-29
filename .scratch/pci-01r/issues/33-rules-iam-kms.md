@@ -7,6 +7,8 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 38 files are written and 4 retired (decision A). `iam-assume-role-policy-allows-all` gets the operator `allowsEveryone`, and the three rules about policies without a principal get a requirement of their own; the owner sees their changed findings first (decision C). X-48 is repaired here (decision F). Where this ticket says otherwise, the plan applies.
 
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions` go in here unchanged. The levels of [L2, L3 and the four IAM rules of L4](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
+
 ## Goal
 
 42 inherited rule files lose what is inherited; what we added or changed in them stays.

@@ -66,7 +66,7 @@ flowchart LR
     D --> T38[38 rulesets and end]
 ```
 
-**Before the start:** the plan is approved, and the owner has seen the results of [PCI-04](../pci-04/spec.md#acceptance-of-the-phase) (E-69). Ticket 107 is done; its [tools](../../docs/pci/PCI-06/README.md) check every later ticket.
+**Before the start:** the plan is approved, and the owner has seen the results of [PCI-04](../pci-04/spec.md#acceptance-of-the-phase) (E-69). Ticket 107 is done; its [tools](../../docs/pci/PCI-06/README.md) check every later ticket. Ticket 32 is done: the owner accepted the [samples](samples.md) and eight changes of levels (E-71). Next is ticket 108, after the decision about X-82.
 
 Tickets 33 to 36 touch different files and can run side by side. One after the other is recommended: what one batch teaches goes into the guide.
 

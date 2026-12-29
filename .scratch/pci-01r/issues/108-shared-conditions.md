@@ -1,7 +1,7 @@
 # 108 — AWS shared conditions and display filters
 
 Status: needs-triage
-Phase: PCI-06. Size: S. Blocked by: [32](32-rule-list-and-texts.md).
+Phase: PCI-06. Size: S. Blocked by: nothing; [32](32-rule-list-and-texts.md) is done. Waits for the owner's word and the decision about X-82.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 

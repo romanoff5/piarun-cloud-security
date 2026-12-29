@@ -7,6 +7,8 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 23 files are written and 1 retired (decision A). Where this ticket says otherwise, the plan applies.
 
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `s3-bucket-no-versioning`, `rds-snapshot-public` and `redshift-parameter-group-ssl-not-required` go in here unchanged. The levels of [L1 (EFS), L7 (RDS, Redshift) and L8](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit; EFS and MSK are own rules, so only their level in the rulesets changes.
+
 ## Goal
 
 24 inherited rule files lose what is inherited; what we added or changed in them stays.

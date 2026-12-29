@@ -32,21 +32,23 @@ A level says how much is still between the configuration and the damage. It does
 | **review** | `R-INTENT` | It can be exactly what the organization wants. Only it can say so |
 | | `R-PATH` | A possible path through several resources, which the scan has not proven |
 
-## Questions for the owner
+## Questions for the owner: approved
 
-50 rows have a level that does not fit its reason. **Nothing has changed.** Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
+50 rows have a level that does not fit its reason. **The owner approved all eight proposals on 2026-12-29 (E-71).** The product still has the levels of today: each changes in the ticket of its row, as an approved difference. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
 [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default`, `detailed` and `cis-1.2.0`; our own profiles keep their levels.
 
-| ID | Rules | Today | Proposal | Why |
-|---|---|---|---|---|
-| L1 | `ec2-ebs-volume-not-encrypted`, `ec2-ebs-snapshot-not-encrypted`, `efs-filesystem-not-encrypted`, `cloudtrail-no-encryption-with-kms` | danger | warning | The same fault is "warning" for RDS, Redshift, DocumentDB, Kinesis and OpenSearch. Security Hub: medium (EC2.3, EFS.1, CloudTrail.2) |
-| L2 | The password policy, 8 rows: minimum length and reuse; expiration (2) and kinds of characters (4) | danger | warning for the first two, review for the other six | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), section 3.1.1.2, forbids both a regular change and required kinds of characters. CIS 1.2.0 still asks for them, so the organization decides. Security Hub: medium and low (IAM.7, IAM.15 to IAM.17) |
-| L3 | `iam-root-account-used-recently`, `iam-unused-credentials-not-disabled` (2), `iam-user-no-Active-key-rotation`, `iam-user-with-managed-policies`, `iam-assume-role-no-mfa` | danger | warning | Good care, but nobody gets in by it alone. Our own rule for root activity is "warning". Security Hub: medium (IAM.3, IAM.8) |
-| L4 | `iam-*-policy-allows-non-sts-action` (4), `cloudformation-stack-with-role`, `route53-domain-transferlock-not-authorized`, `ec2-instance-type-*` (2) | danger, the last two warning | review | They describe a choice. AWS even recommends a service role for stacks (CloudFormation.4), and some top-level domains offer no lock at all |
-| L5 | 14 `logs-no-alarm-*` | danger | warning | They look at the text of a filter only (X-85). Our own `cloudwatch-security-metric-alerting-missing` is "warning". Security Hub: low (CloudWatch.1 to CloudWatch.4, CloudWatch.14) |
-| L6 | `ec2-security-group-whitelists-aws`, `-unknown-aws`, `-unknown-cidrs`, `-non-elastic-ips` | danger | warning | A named network is not everyone. Also an own Elastic IP address is in a range of AWS. What is open to everyone has its own rules with "danger" |
-| L7 | `elb-older-ssl-policy`, `elbv2-http-request-smuggling`, `rds-instance-single-az`, `redshift-cluster-no-version-upgrade` | danger | warning | `elbv2-older-ssl-policy` is already "warning". The others need a second fault, or concern an outage. Security Hub: medium (ELB.4, RDS.5, Redshift.6) |
-| L8 | `redshift-cluster-publicly-accessible`, `msk-cluster-publicly-accessible` | warning | **danger** | The same fault is "danger" for RDS. Security Hub: critical (Redshift.1, MSK.4, RDS.2). **Accounts can get more findings of level "danger"** |
+| ID | Rules | Today | Approved | Why | Ticket |
+|---|---|---|---|---|---|
+| L1 | `ec2-ebs-volume-not-encrypted`, `ec2-ebs-snapshot-not-encrypted`, `efs-filesystem-not-encrypted`, `cloudtrail-no-encryption-with-kms` | danger | warning | The same fault is "warning" for RDS, Redshift, DocumentDB, Kinesis and OpenSearch. Security Hub: medium (EC2.3, EFS.1, CloudTrail.2) | 34 (EBS), 35 (EFS), 36 (CloudTrail) |
+| L2 | The password policy, 8 rows: minimum length and reuse; expiration (2) and kinds of characters (4) | danger | warning for the first two, review for the other six | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), section 3.1.1.2, forbids both a regular change and required kinds of characters. CIS 1.2.0 still asks for them, so the organization decides. Security Hub: medium and low (IAM.7, IAM.15 to IAM.17) | 33 |
+| L3 | `iam-root-account-used-recently`, `iam-unused-credentials-not-disabled` (2), `iam-user-no-Active-key-rotation`, `iam-user-with-managed-policies`, `iam-assume-role-no-mfa` | danger | warning | Good care, but nobody gets in by it alone. Our own rule for root activity is "warning". Security Hub: medium (IAM.3, IAM.8) | 33 |
+| L4 | `iam-*-policy-allows-non-sts-action` (4), `cloudformation-stack-with-role`, `route53-domain-transferlock-not-authorized`, `ec2-instance-type-*` (2) | danger, the last two warning | review | They describe a choice. AWS even recommends a service role for stacks (CloudFormation.4), and some top-level domains offer no lock at all | 33, 34, 36 |
+| L5 | 14 `logs-no-alarm-*` | danger | warning | They look at the text of a filter only (X-85). Our own `cloudwatch-security-metric-alerting-missing` is "warning". Security Hub: low (CloudWatch.1 to CloudWatch.4, CloudWatch.14) | 36 |
+| L6 | `ec2-security-group-whitelists-aws`, `-unknown-aws`, `-unknown-cidrs`, `-non-elastic-ips` | danger | warning | A named network is not everyone. Also an own Elastic IP address is in a range of AWS. What is open to everyone has its own rules with "danger" | 34 |
+| L7 | `elb-older-ssl-policy`, `elbv2-http-request-smuggling`, `rds-instance-single-az`, `redshift-cluster-no-version-upgrade` | danger | warning | `elbv2-older-ssl-policy` is already "warning". The others need a second fault, or concern an outage. Security Hub: medium (ELB.4, RDS.5, Redshift.6) | 34, 35 |
+| L8 | `redshift-cluster-publicly-accessible`, `msk-cluster-publicly-accessible` | warning | **danger** | The same fault is "danger" for RDS. Security Hub: critical (Redshift.1, MSK.4, RDS.2). **Accounts can get more findings of level "danger"** | 35 |
+
+`efs-filesystem-not-encrypted` and `msk-cluster-publicly-accessible` are our own rules. Only their level in the rulesets changes, not the rule files.
 
 `s3-bucket-AllUsers-read` becomes "danger" by E-68 already.
 
