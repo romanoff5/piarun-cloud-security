@@ -1,5 +1,34 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.04
+
+- Resumed the isolated `ticket-58` worktree from `29db69114caf7a3a97e235fd0df43a38af6e9945`. Verified `origin/main` on GitHub at
+  `feb7b9a9d2f1c786afc2828cf4976bbd592a7ff9`. The AWS checkout was outside the change scope. Implementation commit
+  `0329fbe6197929d5cf2a1c5faea7a8852e841ada`. The following local commit records [ticket acceptance](issues/04-discovery.md).
+- Added [discovery](../../piarun/providers/kubernetes/discovery.py), [wire projections](../../piarun/providers/kubernetes/discovery_formats.py),
+  [capability states](../../piarun/providers/kubernetes/capabilities.py), synthetic [format](../../tests/test_pci_10a_discovery.py) and
+  [boundary](../../tests/test_pci_10a_discovery_boundaries.py) tests, and [component](../../docs/pci/ledger/pci10a-kubernetes-discovery.json)
+  and [test](../../docs/pci/ledger/pci10a-kubernetes-discovery-tests.json) provenance. Uses the pinned `kubernetes==37.0.3` session.
+- Negotiates aggregated v2 and the approved legacy stable-v1 discovery paths. Capability states distinguish available, absent,
+  unsupported, denied and failed evidence. Advertised verbs are descriptive. A missing required API, stale discovery without a usable
+  fallback or malformed response remains incomplete. The 16 MiB per-response bound fails explicitly. Only existing discovery permissions
+  are used. This slice implements independent behavior and provenance under the [programme charter](../pci-programme/spec.md).
+- Reused the isolated PCI-10A.03 Python 3.14.4 Windows environment, pinned SDK 37.0.3 and the repository offline guard. A fresh
+  import finder rejected `ScoutSuite` and `piarun.providers.aws` before `pytest.main` ran with these arguments. **242 passed**, including
+  25 new cases. No tests skipped, xfailed or emitted warnings. Python `pip check` found no broken requirements.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_discovery.py tests/test_pci_10a_discovery_boundaries.py tests/test_pci_10a_auth_config.py tests/test_pci_10a_auth_transport.py tests/test_pci_10a_auth_lifecycle.py tests/test_pci_10a_contract.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- Scoped architecture metrics, Python line lengths and import checks passed for the five new Python files. `python -B tools/pci_ledger.py`
+  passed with 635 governed files and 99 entries. Matched all 21 resource/scope pairs and seven exact fallback paths to the permissions
+  matrix. Whole-tree source checks that would read inherited Kubernetes material stayed outside this session. Independently authored
+  from the approved planning, shared session and official documentation linked in the ticket. Rollback is a local revert.
+- [PCI-10A.05](issues/05-rbac.md) is eligible. Ticket 05 owns the RBAC contract, ticket 06 owns resource collection, and ticket 12 owns
+  managed runtime compatibility. No live assessment, cloud or credential discovery, deployment, GitHub Actions, push or merge ran.
+  The AWS Independence Gate and the separate default-switch approval remain in force.
+
 ## 2026-12-29 · PCI-10A.03
 
 - Resumed `ticket-58` from `18044491b08f7d3e23e219dbb64decac73659996`. Verified `origin/main` at
