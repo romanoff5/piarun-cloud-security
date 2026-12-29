@@ -1,0 +1,13 @@
+{
+    "description": "Amazon SQS Queue Without Encryption at Rest",
+    "rationale": "Amazon SQS stores the message bodies of this queue unencrypted, so a person who gets to the stored data past the API can read them. That needs a second fault, because reading messages through the API still takes permissions. The queue also lacks a barrier for bad queue policies: with encryption on, Amazon SQS refuses to let anonymous callers send or receive messages.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-server-side-encryption.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-key-management.html"
+    ],
+    "conditions": [
+        "and",
+        ["kms_master_key_id", "null", ""],
+        ["sqs_managed_sse_enabled", "false", ""]
+    ]
+}

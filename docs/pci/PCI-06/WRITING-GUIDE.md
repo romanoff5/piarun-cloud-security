@@ -11,7 +11,7 @@ For whoever writes an AWS rule in PCI-06. You need only this guide, the requirem
 | `description` | The title: the state that was found, as a phrase and not as a sentence | Up to 80 characters |
 | `rationale` | What can happen because of this state, and what the rule does not know | 2 or 3 sentences |
 | `remediation` | What to change, where, and what to check before | 1 to 4 sentences. Only if the requirement asks for it |
-| `references` | The source of the requirement, and at most two more pages that help with the change | `https://docs.aws.amazon.com/`, `nist.gov` |
+| `references` | Every source that the requirement names, and at most two more pages that help with the change | `https://docs.aws.amazon.com/`, `nist.gov` |
 | `conditions` | The requirement in the words of the rule format | As few questions as possible |
 
 All other fields are given and stay as they are.
@@ -20,7 +20,7 @@ All other fields are given and stay as they are.
 
 - Name the resource and its state: "SNS Topic Without Encryption at Rest". Capitals as in a heading.
 - Say what was seen, not what could happen, and not what to do.
-- Arguments: the requirement says which ones there are and what they mean. The title must read well with each value: `Queue Policy Lets Everyone Call _ARG_0_`.
+- Arguments: the requirement says which ones there are and what they mean. The title must read well with each value: `Queue Policy With _ARG_0_ for Everyone`.
 - Two rules must not have the same title.
 
 ## Rationale
@@ -28,6 +28,18 @@ All other fields are given and stay as they are.
 1. **Who can do what** because of this state. A concrete person or event, not "security risks".
 2. **What else is needed** for damage, if the level is "warning". A "review" says that the state can be wanted, and what the reader has to decide.
 3. **What the rule does not see**, if the requirement names a limit.
+
+The requirement names a reason for the level:
+
+| Reason | Meaning |
+|---|---|
+| `D-OPEN`, `D-TAKE`, `D-LEAK` | Everyone can reach or use it; it gives control of an identity or the account; data or credentials can be read by others |
+| `D-BLIND`, `D-LOSS`, `D-FLAW` | Nobody can see what happened; something is lost for good; a known fault in software stays open |
+| `W-LAYER`, `W-WATCH`, `W-RECOVER` | One protection is missing; a log or alarm is missing; an outage or deletion costs more |
+| `W-LEFT`, `W-BROAD` | Something unused or outdated is there; more is allowed than most need |
+| `R-INTENT`, `R-PATH` | It can be wanted; it is a possible path that nobody has proven |
+
+A "danger" can still have a limit that the rule does not see. Name it at the end.
 
 ## Remediation
 
@@ -50,7 +62,7 @@ No claim of compliance with a benchmark, and no text, title or order of one. Con
 
 - Plain English, short sentences, present tense. Words from the glossary: "level" and not "severity", "resource" and not "asset".
 - AWS names as AWS writes them: Amazon S3, AWS KMS, security group.
-- Your own words. **Take facts and names from the source, and no sentence and no half sentence.** Six words in a row that are also in the source or in Scout Suite come back to you.
+- Your own words, also compared with the requirement: do not repeat its sentences. **Take facts and names from the source, and no sentence and no half sentence.** Six words in a row that are also in the source or in Scout Suite come back to you.
 - No idioms, no fear, no advertising, no exclamation marks.
 
 ## Form
@@ -67,6 +79,8 @@ No claim of compliance with a benchmark, and no text, title or order of one. Con
 3. Do not ask again for what the path already says, and do not ask twice.
 4. Do not add an exception that the requirement does not have. If you think that one is missing, say so.
 5. Use the shared conditions that the requirement names, with `_INCLUDE_`.
+6. A path that ends in `id` gives the name of the entry, such as `ingress`.
+7. `withKey` asks whether an entry is there, also one without a value. `notNull` asks whether it has a value. The requirement says which one is meant. If it does not, ask.
 
 ## Before you hand it over
 

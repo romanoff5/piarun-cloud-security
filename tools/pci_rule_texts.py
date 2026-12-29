@@ -86,9 +86,21 @@ def texts_of(content):
     return [content[name] for name in (*TEXTS, 'about') if isinstance(content.get(name), str)] + arguments
 
 
+def _asked(condition, item):
+    """A condition in one form: paths from the item, one expected value without a list, and groups in a fixed order."""
+    if condition and condition[0] in ('and', 'or', 'not'):
+        parts = [_asked(part, item) for part in condition[1:]]
+        return parts[0] if len(parts) == 1 and condition[0] != 'not' else [condition[0], *sorted(parts, key=json.dumps)]
+    path, *rest = condition
+    if isinstance(path, str) and item:
+        path = (path + '.').replace(item + '.', 'this.', 1) if (path + '.').startswith(item + '.') else path
+        path = path.rstrip('.').removeprefix('this.') or 'this'
+    return [path, *(value[0] if isinstance(value, list) and len(value) == 1 else value for value in rest)]
+
+
 def question_of(content):
-    """What a file asks, whatever the layout of the file is."""
-    return json.dumps([content.get('path'), content['conditions']]) if content.get('conditions') else None
+    """What a file asks, whatever the layout, the order and the form of its paths are."""
+    return json.dumps([content.get('path'), _asked(content['conditions'], content.get('path'))]) if content.get('conditions') else None
 
 
 def rule_files(commit):

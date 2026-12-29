@@ -1,0 +1,15 @@
+{
+    "description": "CloudTrail Trail Without Log File Integrity Validation",
+    "rationale": "Somebody who can write to the bucket of this trail can change or delete log files, and CloudTrail gives you no means to prove it later. An investigation then has to rely on logs that may be false or incomplete. With validation, a person who runs the check can see that something is wrong, but nobody is stopped from doing it.",
+    "remediation": "First check that programs which read the bucket can deal with digest files, because CloudTrail adds one every hour in a folder of their own. Then edit the trail in the CloudTrail console and turn on <b>Enable log file validation</b>, or set <code>EnableLogFileValidation</code> through the API. Log files that were delivered earlier stay without proof. The setting itself checks nothing, so validate the files regularly, for example with the AWS CLI.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-digest-file-structure.html"
+    ],
+    "conditions": [
+        "and",
+        ["this", "withKey", "LogFileValidationEnabled"],
+        ["LogFileValidationEnabled", "false", ""]
+    ]
+}

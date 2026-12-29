@@ -45,6 +45,19 @@ def test_equal_conditions_are_found_whatever_the_file_is_called():
     assert (texts, conditions) == ({}, {'copy': ['theirs']})
 
 
+@pytest.mark.parametrize('conditions, equal', [
+    (['and', ['name', 'equal', ['x']], ['iam.users.id.active', 'true', '']], True),  # Other order, path and list.
+    (['and', ['active', 'true', ''], ['this.name', 'equal', 'x']], True),
+    (['or', ['active', 'true', ''], ['name', 'equal', 'x']], False),
+    (['and', ['active', 'false', ''], ['name', 'equal', 'x']], False),
+    (['and', ['active', 'true', ''], ['name', 'equal', ['x', 'y']]], False),
+    (['not', ['and', ['active', 'true', ''], ['name', 'equal', 'x']]], False)])
+def test_another_form_of_the_same_question_is_equal(conditions, equal):
+    theirs = _rule('', 'and', ['iam.users.id.active', 'true', ''], ['iam.users.id.name', 'equal', 'x'])
+    _, found = compare({'theirs': theirs}, {'copy': _rule('Ours', *conditions)})
+    assert bool(found) == equal
+
+
 @pytest.mark.parametrize('texts, record, message', [
     ({'a'}, {'a': 'why'}, None), ({'a'}, {}, 'too close'), (set(), {'a': 'why'}, 'not close any more'),
     ({'a'}, {'a': ''}, 'needs a reason'), ({'own'}, {'own': 'why'}, 'does not come from')])

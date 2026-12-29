@@ -53,7 +53,7 @@
 | Fields | `AttributeName`: text. `AttributeValues`: list of texts, account numbers or `all` |
 | Insecure | The attribute `restore` has the value `all` |
 | Secure | Every other attribute, and `restore` with account numbers only |
-| Unknown | One of the fields has no value |
+| Unknown | One of the fields has no value, unless the other one decides |
 | Level | danger, `D-LEAK` |
 | Limit | Sharing with single accounts is not judged |
 | Source | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html |
@@ -68,7 +68,7 @@
 | Insecure | An own group (`is_default` is `false`) with `require_ssl` `false` |
 | Secure | `require_ssl` is `true`; a default group is not judged |
 | Unknown | One of the fields has no value, unless the other one decides |
-| Level | danger, `D-LEAK`: a client may connect without TLS, and then password and data can be read on the way |
+| Level | danger, `D-LEAK`: a client may connect without TLS, and then what it sends and gets can be read on the way |
 | Limit | The rule does not know which clusters use the group, or whether a client really connects without TLS |
 | Source | https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-ssl-support.html |
 | Write | `description`, `rationale`, `references`, `conditions` |
@@ -79,9 +79,9 @@
 |---|---|
 | Item | A trail, `cloudtrail.regions.id.trails.id` |
 | Fields | `LogFileValidationEnabled`: Boolean. A trail that is shown in another Region has only a link, `scout_link`, and no such field |
-| Insecure | `false` |
-| Secure | `true`. An entry with only a link is judged where the trail is, so it may not be reported here |
-| Unknown | A field without a value (`null`) |
+| Insecure | `false`, also if the entry has a `scout_link` |
+| Secure | `true`, and an entry that does not have the field `LogFileValidationEnabled` at all: with a link, the trail is judged in its own Region, and without one the evidence in `given` already makes the finding incomplete |
+| Unknown | The field is there without a value (`null`) |
 | Level | danger, `D-BLIND`: a changed or deleted log file cannot be proven |
 | Limit | Validation prevents no change. It only shows it to somebody who checks |
 | Source | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html |
@@ -120,8 +120,8 @@
 |---|---|
 | Item | An IAM user, `iam.users.id` |
 | Fields | `LoginProfile`: an object, there only if the user has a password for the console. `MFADevices`: list |
-| Insecure | The user has a `LoginProfile`, and `MFADevices` is empty |
-| Secure | A user without a `LoginProfile`, or with a device |
+| Insecure | The user has an entry `LoginProfile`, **also one without a value (`null`)**, and `MFADevices` is empty |
+| Secure | A user without an entry `LoginProfile`, or with a device |
 | Unknown | A user with a `LoginProfile` whose `MFADevices` has no value |
 | Level | danger, `D-TAKE`: whoever knows the password is in |
 | Limit | Users that sign in through IAM Identity Center or another identity provider are not IAM users and are not judged. The root user has rules of its own |
@@ -135,7 +135,7 @@
 | Item | A statement of an inline policy, `iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id` |
 | Arguments | `_ARG_0_`: `user`, `group` or `role`, whom the policy belongs to |
 | Fields | `Effect`: `Allow` or `Deny`. A statement has either `Action` or `NotAction` |
-| Insecure | `Effect` is `Allow`, and the statement has `NotAction` |
+| Insecure | `Effect` is `Allow`, and the statement has an entry `NotAction`, **also one without a value (`null`)** |
 | Secure | A statement with `Action`, and every statement with `Deny` |
 | Unknown | `Effect` has no value |
 | Level | danger, `D-TAKE`: it also allows actions that AWS adds later |

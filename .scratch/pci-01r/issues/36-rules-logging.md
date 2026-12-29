@@ -7,7 +7,7 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** All 26 are written. The 14 rules `logs-no-alarm-*` look at metric filters only and know one spelling of each; the requirement says so, and the title may not promise an alarm. Where this ticket says otherwise, the plan applies.
 
-**Found by [ticket 107](107-rule-reference.md) on 2026-12-29:** [X-85](../../../docs/pci/PCI-02/DISAGREEMENTS.md). The answers of today are no reference there; the owner decides about the repair before the new files are written.
+**Found by [ticket 107](107-rule-reference.md) on 2026-12-29:** [X-85](../../../docs/pci/PCI-02/DISAGREEMENTS.md), and X-86 by the writer of the samples: the patterns of the AWS page are not recognised. The answers of today are no reference there; the owner decides about the repair before the new files are written.
 
 ## Goal
 
