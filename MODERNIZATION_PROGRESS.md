@@ -4,6 +4,12 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## List of the AWS rules and guide for their texts (2026-12-29)
+
+- [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), **not finished**. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.
+- Open for the owner: 50 rows whose level does not fit its reason, in eight questions, L1 to L8. The ten samples are not written yet.
+- Checks: `tests/test_aws_rule_list.py` compares the list with the rulesets (389 passed); links, ledger, boundaries, ratchet, rule texts. No CI run for this commit. Rollback: revert the commit.
+
 ## Checks for the new AWS rules (2026-12-29)
 
 - [Ticket 107](.scratch/pci-01r/issues/107-rule-reference.md) (E-69), the first of PCI-06. **Before:** nothing compared a rewritten rule with the former one, and 29 inherited rules that are kept had no case. **After:** [two tools](docs/pci/PCI-06/README.md) compare outcomes

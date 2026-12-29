@@ -1,4 +1,9 @@
-# Checks for the new AWS rules
+# The new AWS rules: list, guide and checks
+
+- [List of the rules](RULE-LIST.md) with requirement, source and level, and the questions L1 to L8 about levels.
+- [Guide](WRITING-GUIDE.md) for whoever writes texts and conditions.
+
+# Checks
 
 Two tools of [ticket 107](../../../.scratch/pci-01r/issues/107-rule-reference.md) check every change of the AWS rules in PCI-06 ([plan](../../../.scratch/pci-06/spec.md)). Both run in the Linux job of the CI.
 

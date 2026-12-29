@@ -1,7 +1,7 @@
 # 32 — Reasoned rule list and guide for texts
 
 Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: [107](107-rule-reference.md).
+Phase: PCI-06. Size: M. Blocked by: nothing; [107](107-rule-reference.md) is done. Started by the owner on 2026-12-29.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -25,6 +25,13 @@ The rule set follows from requirements, not from the inherited collection (L-11)
 
 - Every rule ID of today is in the list. None disappears without approval.
 - The owner decided on the [36 inherited rules](../../pci-06/spec.md#the-36-rules-that-are-not-enabled) that are not enabled by default: 29 are kept and 7 retired.
+
+## State on 2026-12-29
+
+- Done: the [list](../../../docs/pci/PCI-06/RULE-LIST.md) of 392 rule IDs in 340 files, each with requirement, source, level and reason; the [guide](../../../docs/pci/PCI-06/WRITING-GUIDE.md); the [requirements of ten sample rules](../../pci-06/samples-requirement.md).
+- Open, for the owner: the [questions L1 to L8](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner) about levels. No level has changed.
+- Not started: the ten samples. They need a separate session in a folder without the product.
+- Found: 22 of our own rules name no source, or only the start page of the AWS documentation. The list has a page for each; the rule files are unchanged.
 
 ## Rollback
 
