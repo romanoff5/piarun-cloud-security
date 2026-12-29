@@ -34,3 +34,11 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | X-73 | – | No finding changes. A bucket names more identities, and none of another partition |
 | X-75 | `ec2-unused-security-group`, `ec2-default-security-group-in-use` | A group that only an idle Lambda function names is not unused any more. A default group that such a function uses is in use |
 | X-77 | – | No finding changes |
+| X-05 | `ec2-security-group-opens-known-port-to-all` (also `-in-use`, `-not-used`), `ec2-security-group-opens-plaintext-port` | A range such as 20 to 25 from everyone is now also "danger" for each known port in it |
+| X-09 | `cloudfront-distribution-insecure-origin` | Distributions with `TLSv1.1_2016` are flagged |
+| X-11 | `s3-bucket-world-policy-star` | A bucket limited to a VPC, an endpoint or an address range is not flagged. A condition that names no caller, such as `aws:SourceIp` with `0.0.0.0/0`, is no limit |
+| X-14 | `acm-certificate-with-close-expiration-date` | Certificates that no service uses are not flagged |
+| X-15 | `cloudtrail-partial-data-logging` | Trails that record every bucket or function are not flagged because of a late delivery |
+| X-16 | `cloudwatch-alarm-without-actions` | Alarms with their actions turned off are flagged |
+| X-18 | – | No finding changes. The page of `cloudwatch-security-metric-alerting-missing` lists its Regions |
+| X-81 | `vpc-default-network-acls-allow-all-*` in place of `vpc-custom-network-acls-allow-all-*`; `vpc-subnet-with-default-acls` | The untouched default ACL of a VPC with IPv6 is reported as a default one, and no more as a custom one |

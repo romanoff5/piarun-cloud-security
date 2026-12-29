@@ -34,6 +34,5 @@ CASES = [
     public_action('Get', {'world-get', 'world-get-tls'}),
     public_action('List', {'world-list'}), public_action('Put', {'world-put', 'world-put-range'}),
     public_action('Delete', {'world-delete'}),
-    Case('s3-bucket-world-policy-star', 's3-bucket-world-policy-star', 'danger', {'world-star', 'world-anything'}, POLICIES,
-         excess={'from-endpoint'}, differs='X-11'),
+    Case('s3-bucket-world-policy-star', 's3-bucket-world-policy-star', 'danger', {'world-star', 'world-anything'}, POLICIES),
 ]

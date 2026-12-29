@@ -116,6 +116,7 @@
     },
     "cloudwatch": {
       "resources": {
+        "regions": {"cols": 2, "path": "services.cloudwatch.regions"},
         "alarms": {
           "cols": 2,
           "path": "services.cloudwatch.regions.id.alarms"

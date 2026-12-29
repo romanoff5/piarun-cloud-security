@@ -10,7 +10,8 @@
     "tests/contract/test_aws_steps_buckets.py",
     "tests/contract/test_aws_steps_clusters.py",
     "tests/contract/test_aws_steps_peering.py",
-    "tests/contract/test_aws_steps_regional_users.py"
+    "tests/contract/test_aws_steps_regional_users.py",
+    "tests/test_repaired_rules.py"
   ],
   "sources": [
     {

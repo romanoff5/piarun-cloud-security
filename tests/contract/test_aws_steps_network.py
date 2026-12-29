@@ -69,6 +69,13 @@ def test_an_acl_that_opens_everything_names_the_rule(ingress, expected):
     assert verdicts({}, ingress) == [(0, False), expected]
 
 
+def test_the_default_acl_of_a_vpc_with_ipv6_has_two_rules_more():
+    both = {'100': entry(), '101': entry(cidr='::/0'), '32767': entry('deny'), '32768': entry('deny', cidr='::/0')}
+    assert verdicts(both, both) == [('100', True)] * 2
+    for change in ({'101': entry(cidr='::/0', ports='443')}, {'101': entry('deny', cidr='::/0')}, {'200': entry(cidr='::/0')}):
+        assert verdicts({**both, **change})[0] == ('100', False)
+
+
 def test_a_subnet_names_its_acl():
     acl = {'id': 'acl-1', 'Associations': [{'SubnetId': 'subnet-1'}, {'SubnetId': 'subnet-2'}],
            'rules': {'ingress': {}, 'egress': {}}}

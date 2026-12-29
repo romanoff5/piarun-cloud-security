@@ -26,7 +26,12 @@ def _join_acl(data, keys, acl):
             # One rule is named, as before the check knew IPv6. That of IPv4 comes first, so that saved exceptions still fit.
             acl[f'allow_all_{side}_traffic'] = numbers[IPV4] or numbers[IPV6]
             acl[f'allow_all_{side}_ipv6_traffic'] = numbers[IPV6]
-            acl[f'use_default_{side}_rules'] = len(rules) == 2 and int(numbers[IPV4]) == 100
+            acl[f'use_default_{side}_rules'] = int(numbers[IPV4]) == 100 and (len(rules) == 2 or _is_default(rules, numbers[IPV6]))
+
+
+def _is_default(rules, number_for_ipv6):
+    """Whether these are the rules that AWS gives the default ACL of a VPC with IPv6: allow and deny for each family (X-81)."""
+    return set(map(int, rules)) == {100, 101, 32767, 32768} and int(number_for_ipv6) == 101
 
 
 def _rule_for_everything(rules, network):

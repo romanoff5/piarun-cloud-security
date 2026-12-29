@@ -481,6 +481,7 @@
       "partials/aws/services.cloudfront.distributions.html",
       "partials/aws/services.cloudtrail.regions.html",
       "partials/aws/services.cloudtrail.regions.id.trails.html",
+      "partials/aws/services.cloudwatch.regions.html",
       "partials/aws/services.cloudwatch.regions.id.alarms.html",
       "partials/aws/services.cloudwatch.regions.id.log_groups.html",
       "partials/aws/services.cloudwatch.regions.id.metric_filters.html",

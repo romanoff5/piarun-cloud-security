@@ -17,7 +17,7 @@ def case(rule, level, insecure, source, **more):
 
 CASES = [
     case('acm-certificate-with-close-expiration-date', 'warning', {'soon.example.com', 'expired.example.com'},
-         DOCS + 'acm/latest/userguide/managed-renewal.html', excess={'unused.example.com'}, differs='X-14'),
+         DOCS + 'acm/latest/userguide/managed-renewal.html'),
     case('acm-certificate-with-transparency-logging-disabled', 'warning', {'hidden.example.com'},
          DOCS + 'acm/latest/userguide/acm-concepts.html'),
     case('cloudformation-stack-with-role', 'danger', {'stack-role'},
