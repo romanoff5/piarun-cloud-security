@@ -1,5 +1,40 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.10
+
+- Resumed isolated `ticket-58` from `ad282019330d16adae8b57c4c279fd21b87d1b11` with the local `origin/main` tracking ref at
+  `c1112d05db200b3b2cd8f92e3795a7f89f138754`. Implementation `7c08227e21fdec9cd6eebc4954f79721f1b8621a` adds seven
+  [cluster and admission rules](../../piarun/rules/kubernetes/cluster.py), explicit version and policy profiles, and four synthetic test
+  files. Updated [coverage](coverage-v1.md), [permissions](permissions-v1.md), and the collection tests for independent list completion.
+  Added branch-local [component](../../docs/pci/ledger/pci10a-kubernetes-cluster.json) and
+  [test](../../docs/pci/ledger/pci10a-kubernetes-cluster-tests.json) provenance. This local commit records [acceptance](issues/10-cluster.md).
+- Before this slice the projected inventory had no admission or cluster configuration decisions. The new rules assess Namespace enforce
+  labels and pins, the intersection of validating policy and deny-binding scope, failure handling, and dated server/kubelet version and
+  skew policy. Scope narrowing accounts for resource exclusions, named matches, subresources and observed Namespace labels. Unresolved
+  equivalent resources, object selections, match conditions and parameter scope stay unknown. Opaque CEL, parameter objects and runtime
+  admission outcomes stay outside collection. One server observation can prove an incompatible sample without proving full HA coverage.
+- Successful projected P14, P15 and P16 lists now yield completion settings. Partial admission and Node records retain explicit gaps.
+  No new read endpoint, permission grant, report-format change, dependency or registration was required. Schema 1 round trips retained
+  flags and partial observations. Hidden Nodes and inaccessible control-plane configuration stay unknown. Published source versions and
+  the dated version catalogue contract are recorded in the rule references and provenance. Tests use synthetic platform catalogues.
+- Ran the repository offline guard under Windows Python 3.14.4 with `kubernetes 37.0.3`, `pytest 9.2.0`, `mccabe 0.7.0`,
+  `boto3 1.43.123`, `botocore 1.43.127`, `azure-identity 1.27.1`, `google-auth 2.62.0` and `grpcio 1.85.1`. A fresh
+  `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before running `pytest.main` on the explicit files
+  expanded from this selection. **519 tests passed**, including **32 new cases**. No skips, xfails or warnings were reported.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- Initial tests caught an admission evidence-key collision and legacy assertions that assumed only version settings existed.
+  The collision was fixed and the assertions now verify independent version and list-completion evidence. The scoped architecture
+  ratchet and dependency check covered 72 files with zero problems. `python -B tools/pci_ledger.py` passed with 676 governed files
+  and 111 entries. `python -m pip check` and `git diff --check` passed. No inherited Kubernetes implementation, rule text, templates
+  or fixtures were inspected.
+- [PCI-10A.11](issues/11-storage.md) is eligible and remains unstarted. Production needs an approved projection and later managed,
+  package, registration and report gates. The AWS checkout was preserved, and no live assessment, workflow, deployment, push or merge
+  ran. A local revert restores the preceding isolated checkpoint without affecting external state.
+
 ## 2026-12-29 · PCI-10A.09
 
 - Resumed isolated `ticket-58` from `bd74d957ac0bba88e0d63cca45f9cf7c1123abc2` with the local `origin/main` tracking ref at
