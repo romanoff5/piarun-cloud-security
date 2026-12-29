@@ -1,5 +1,38 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.02
+
+- Continued in the isolated `ticket-58` worktree from accepted checkpoint `06fbd811303286421a008f3c0ef181316cdbeb5f`, with
+  `origin/main` verified at `4d6d61a6f5e9270e6757023286660ea234507957` in `romanoff5/piarun-cloud-security`. No changes to the AWS checkout.
+- [Coverage v1.0](coverage-v1.md), [permissions v1.0](permissions-v1.md), [SDK/platform compatibility v1.0](compatibility-v1.md) and
+  the [historical inventory request](historical-inventory-contract.md) were committed in `fe62b98be51410b9ba0efc509d17a77707704bdd`.
+  The following local commit updates the [ticket](issues/02-coverage.md) and this handoff. No push, merge, runtime or dependency change.
+- This slice implements the [programme charter](../pci-programme/spec.md) requirements for independent behavior, complete evidence,
+  compatibility and provenance. Rollback is a local revert of documentation. The coverage and pin-review criteria are met. The historical
+  mapping criterion remains blocked on the independent inventory, and PCI-10A.03 is ineligible under the execution plan.
+
+### Validation and provenance
+
+- The offline Python 3.14.4 Markdown/table check found 18 unique control IDs, seven domains, four outcomes per control, 16 source keys,
+  24 exact read-only permissions and 27 versioned distributions. It resolved relative links and anchors and checked authoritative URL
+  references. Nine deliberately malformed cases were rejected, covering duplicate IDs, missing outcomes, unknown permissions, a wrong
+  ticket, a broken source key, a missing domain, a forbidden resource, a write verb and a non-resource wildcard. Manually checked
+  applicability, positive and negative evidence, version- and platform-specific limitations and the least-privilege/data boundaries.
+- Re-ran the existing `python -B -m pytest -q tests/test_pci_10a_contract.py` in the isolated PCI-10A.01 Python 3.14.4 environment under
+  the repository offline guard. Five passed. This exercises the earlier synthetic model/schema contract. No production SDK, provider,
+  CLI, report or cross-provider behavior changed in PCI-10A.02, and no new executable test or production file was added.
+- Public dependency research used `py -3.14 -m pip --isolated --disable-pip-version-check --no-input install --dry-run --ignore-installed
+  --only-binary=:all: --index-url https://pypi.org/simple --report <temp-report> kubernetes==37.0.3 python-dateutil==2.9.0.post0`.
+  PyPI metadata and OSV exact-version PyPI queries for the SDK and its resolved graph returned zero matching advisories as of 2026-12-29.
+  No SDK was installed or imported, and no live cluster, cloud API, credentials, deployment or CI was used.
+- Codex authored the matrices from the [approved specification](spec.md), the accepted [architecture](architecture.md), the dated official
+  sources linked in the matrices and the public CIS catalog/terms. No inherited Kubernetes implementation, rule text, templates or
+  fixtures were inspected. The CIS screen uses published edition metadata and vendor applicability statements. Independent review,
+  per-control CIS mappings under verified terms and fulfillment of the historical inventory remain separate acceptance work.
+- Before implementation can make coverage claims, verify transport close/cancellation, explicit cluster binding/auth, data-minimizing
+  reads, capability and managed-cloud fixture gates. The candidate SDK conflicts with the pre-3.14 dateutil constraint. Final distribution
+  must review GPL-2.0-only/Apache-2.0 compatibility, dependency notices, the complete resolved graph and the AWS-only packaging boundary.
+
 ## 2026-12-29 · PCI-10A.01
 
 - Branch `ticket-58`, isolated worktree. Started at `4d6d61a6f5e9270e6757023286660ea234507957`, the fetched `origin/main` of
