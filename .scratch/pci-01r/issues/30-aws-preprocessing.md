@@ -41,6 +41,7 @@ There are 715 inherited lines less (`PCI-05`: 2,504 to 1,789).
 | `62b459a56` | The steps replace the class |
 | `1a9819030` | A missing input is a gap and does not stop the scan |
 | `94ac768e5` | X-07 is repaired (approved with E-50) |
+| `b7fcb1480` | The record of evidence follows both |
 
 ### What is different
 
@@ -64,7 +65,9 @@ No new permission, no other request, the same exit codes, resource IDs, exceptio
 
 On Windows, before each commit: `flake8`, the ratchet, the import boundaries, the ledger, the inherited lines and the AWS policy without problems, and the tests of the changed area. The comparisons above ran on Windows too.
 
-The whole suite runs on GitHub (owner, 2026-12-29), on the branch `ticket-30`: result pending.
+The whole suite ran on GitHub (owner, 2026-12-29), on the branch `ticket-30`: [every gate passed](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52422893892) at `b7fcb1480` on Linux and Windows, with 6,896 tests each. The [run before](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52421421053) failed in two tests of the recorded evidence, which still had the results from before the gaps of the steps and X-07.
+
+The speed test of the suite passed there. The speed scan was not compared with the numbers before this ticket.
 
 Not checked: a real AWS account. The comparison knows only synthetic inventories.
 
