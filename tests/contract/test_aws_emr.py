@@ -57,9 +57,9 @@ def test_every_page_is_read_and_a_failed_one_keeps_those_before():
         assert found == {'j-1': whole('j-1')} and gaps == [gap]
 
 
-def test_a_failure_of_the_first_page_is_a_gap_without_a_region():
+def test_a_failure_of_the_first_page_is_a_gap_of_its_region():
     found, gaps, account = collect_clusters(ListClusters=error('InternalFailure'))
-    assert found == {} and gaps == [('failed', 'emr', 'ListClustersInternalFailure', None)] and account.messages == 1
+    assert found == {} and gaps == [('failed', 'emr', 'ListClustersInternalFailure', REGION)] and account.messages == 1
 
 
 @pytest.mark.parametrize('problem, status, code', [(denied(), 'denied', 'AccessDenied'), (error('Throttling'), 'failed', 'Throttling')])

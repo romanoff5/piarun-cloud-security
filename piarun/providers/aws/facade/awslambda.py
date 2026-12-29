@@ -1,7 +1,7 @@
 """Lambda functions, their policies, and the roles that they run with."""
 import json
 
-from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, report_failure, run_concurrently
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, IncompleteList, report_failure, run_concurrently
 from piarun.providers.aws.facade.details import failure_reported, report_unless_gone
 from piarun.providers.aws.facade.listings import every_page
 
@@ -20,14 +20,14 @@ async def _add_document(client, policy):
 
 class LambdaFacade(AWSBaseFacade):
     async def get_functions(self, region: str) -> list:
-        """The functions, or [] if the first page was not read."""
+        """The functions, or an empty IncompleteList if the first page was not read."""
         reading = AWSFacadeUtils.get_all_pages('lambda', region, self.session, operation='list_functions', key='Functions')
         try:
             functions = await reading
         except Exception as error:
-            AWSFacadeUtils.record_listing_failure('lambda', error, 'ListFunctions')
+            AWSFacadeUtils.record_listing_failure('lambda', error, 'ListFunctions', region)
             report_failure(f'ListFunctions failed in {region}: {type(error).__name__}: {error}')
-            functions = []
+            functions = IncompleteList()
         return functions
 
     async def get_access_policy(self, function_name: str, region: str) -> dict | None:

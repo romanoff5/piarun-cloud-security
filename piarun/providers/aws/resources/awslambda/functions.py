@@ -16,6 +16,8 @@ def _statements(policy):
 
 
 class Functions(ListedInRegion):
+    TELLS_IF_INCOMPLETE = True
+
     async def fetch_all(self):
         await self._keep(self.facade.awslambda.get_functions(self.region), self._parse_function)
 

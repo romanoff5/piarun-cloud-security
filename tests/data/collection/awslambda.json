@@ -17,6 +17,7 @@
     "eu-west-1": {
      "functions": {},
      "functions_count": 0,
+     "functions_inventory_status": "failed",
      "id": "eu-west-1",
      "name": "eu-west-1",
      "region": "eu-west-1"
@@ -108,7 +109,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "b55d07284dcf3e62"
+   "resources": "1b9a1990e7899c32"
   }
  },
  "requests": {
@@ -1294,6 +1295,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "891feaf6003744c4"
+  "resources": "c773ae6976ff83ee"
  }
 }

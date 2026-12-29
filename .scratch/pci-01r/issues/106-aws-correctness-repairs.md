@@ -1,0 +1,22 @@
+# 106 — AWS: findings, relations and the report say what is known
+
+Status: claimed
+Phase: PCI-05. Size: L. Blocked by: [30](30-aws-preprocessing.md).
+Approval: owner, 2026-12-29 (E-64).
+Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+
+## Goal
+
+The open [disagreements](../../../docs/pci/PCI-02/DISAGREEMENTS.md) about AWS are repaired: X-05, X-06, X-09, X-11, X-14 to X-16, X-18, X-59, X-65, X-68 to X-77, X-79 and X-80.
+Missing data never looks like a passed check, and a harmless condition never makes the whole assessment incomplete.
+
+## Rules
+
+- One commit for each repair, with a test that fails before it. Changed findings are named in the commit and [below](#changed-findings).
+- No new permission, no other request, the same option names, exit codes, rule IDs and report keys. Saved exceptions keep their meaning.
+
+## Changed findings
+
+| Fault | Rule | Change |
+|---|---|---|
+| X-68 | `ec2-unused-security-group` | Fewer: a group is unknown, and the finding incomplete, if EMR, CodeBuild or Lambda was not read completely in its Region |

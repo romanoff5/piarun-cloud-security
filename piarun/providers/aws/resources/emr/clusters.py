@@ -3,6 +3,8 @@ from piarun.providers.aws.resources.listed import ListedInRegion
 
 
 class EMRClusters(ListedInRegion):
+    TELLS_IF_INCOMPLETE = True
+
     async def fetch_all(self):
         await self._keep(self.facade.emr.get_clusters(self.region), self._parse_cluster)
 

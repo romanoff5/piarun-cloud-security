@@ -109,9 +109,9 @@ def test_every_page_is_read_and_a_failed_one_keeps_those_before():
     assert list(found) == ['one'] and gaps == [('failed', 'lambda', 'ListFunctionsThrottling', REGION)]
 
 
-def test_a_failure_of_the_first_page_is_a_gap_without_a_region():
+def test_a_failure_of_the_first_page_is_a_gap_of_its_region():
     found, gaps, account = collect_functions(ListFunctions=error('InternalFailure'))
-    assert found == {} and gaps == [('failed', 'lambda', 'ListFunctionsInternalFailure', None)] and account.messages == 1
+    assert found == {} and gaps == [('failed', 'lambda', 'ListFunctionsInternalFailure', REGION)] and account.messages == 1
 
 
 @pytest.mark.parametrize('operation', ['GetRole', 'ListAttachedRolePolicies', 'GetPolicy', 'GetPolicyVersion'])

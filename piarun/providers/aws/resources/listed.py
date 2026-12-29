@@ -1,7 +1,7 @@
 """What resources from a list of a facade have in common: their fields, their ARN, and their place under an ID."""
 from inspect import isawaitable
 
-from piarun.providers.aws import AWSResources, RegionResources, format_arn
+from piarun.providers.aws import AWSResources, IncompleteList, RegionResources, format_arn
 
 
 def picked(raw: dict, **sources: str) -> dict:
@@ -26,6 +26,7 @@ class ListedResources(AWSResources):
         parse: gives ID and resource of an entry, or something to await for them. Its error ends the list, and the
         entries before it stay.
         """
+        self.incomplete = self.incomplete or isinstance(raw_entries, IncompleteList)
         for raw in raw_entries:
             parsed = parse(raw)
             key, resource = await parsed if isawaitable(parsed) else parsed

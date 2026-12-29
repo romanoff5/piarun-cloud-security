@@ -10,7 +10,14 @@ NOT_COUNTED_FOR_A_SERVICE = 'vpcs'  # They exist without any resource of the ser
 
 
 class AWSResources(dict):
-    """Resources by identifier."""
+    """Resources by identifier.
+
+    incomplete: whether something of the list could not be read.
+    TELLS_IF_INCOMPLETE: whether the parent says so too, in `NAME_inventory_status`, because others draw conclusions from it.
+    """
+
+    TELLS_IF_INCOMPLETE = False
+    incomplete = False
 
     def __init__(self, facade: Any):
         super().__init__()
@@ -70,6 +77,8 @@ class AWSCompositeResources(AWSResources):
         for (child_class, name), child in zip(self._children, children):
             try:
                 _add_child(resource_parent, name, child)
+                if getattr(child, 'TELLS_IF_INCOMPLETE', False) and child.incomplete:
+                    resource_parent[f'{name}_inventory_status'] = 'failed'
             except Exception as error:
                 _report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
 
@@ -80,6 +89,8 @@ class AWSCompositeResources(AWSResources):
             child = child_class(self.facade, **scope)
             await child.fetch_all()
         except Exception as error:
+            if isinstance(child, AWSResources):
+                child.incomplete = True
             _report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
         return child
 
