@@ -155,7 +155,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "ed8c738ec2d48dfe"
+   "resources": "ffeb967574b88f54"
   },
   "ec2:DescribeInternetGateways": {
    "exit_code": 0,
@@ -173,7 +173,7 @@
      null
     ]
    ],
-   "resources": "e62cea305b54e7ba"
+   "resources": "2d848c776b85043a"
   },
   "ec2:DescribeNetworkAcls": {
    "exit_code": 200,
@@ -209,7 +209,7 @@
      null
     ]
    ],
-   "resources": "e62cea305b54e7ba"
+   "resources": "2d848c776b85043a"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -221,7 +221,7 @@
      null
     ]
    ],
-   "resources": "f96d07642d172083"
+   "resources": "c1c46bcedc30fbad"
   },
   "ec2:DescribeRouteTables": {
    "exit_code": 200,
@@ -239,7 +239,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "688d1bf19f49e492"
+   "resources": "711b749892887eab"
   },
   "ec2:DescribeSubnets": {
    "exit_code": 200,
@@ -263,7 +263,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "7e0cfa0880a9ea1a"
+   "resources": "deba820935bd1294"
   },
   "ec2:DescribeVpcPeeringConnections": {
    "exit_code": 200,
@@ -281,7 +281,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "85c00453d4aa72b0"
+   "resources": "9a6b670e9bacff80"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -299,7 +299,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "6bd51159c125bbf3"
+   "resources": "eb67216b29a53a3d"
   }
  },
  "requests": {
@@ -773,7 +773,9 @@
          }
         ],
         "VpcId": "vpc-00000011",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
         "id": "acl-00000011",
@@ -818,7 +820,9 @@
          }
         ],
         "VpcId": "vpc-00000011",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
         "id": "acl-00000012",
@@ -863,7 +867,9 @@
          }
         ],
         "VpcId": "vpc-00000011",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
         "id": "acl-00000021",
@@ -908,7 +914,9 @@
          }
         ],
         "VpcId": "vpc-00000011",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
         "id": "acl-00000022",
@@ -1185,7 +1193,9 @@
          }
         ],
         "VpcId": "vpc-00000012",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
         "id": "acl-00000011",
@@ -1230,7 +1240,9 @@
          }
         ],
         "VpcId": "vpc-00000012",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
         "id": "acl-00000012",
@@ -1275,7 +1287,9 @@
          }
         ],
         "VpcId": "vpc-00000012",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
         "id": "acl-00000021",
@@ -1320,7 +1334,9 @@
          }
         ],
         "VpcId": "vpc-00000012",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
         "id": "acl-00000022",
@@ -1597,7 +1613,9 @@
          }
         ],
         "VpcId": "vpc-00000021",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
         "id": "acl-00000011",
@@ -1642,7 +1660,9 @@
          }
         ],
         "VpcId": "vpc-00000021",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
         "id": "acl-00000012",
@@ -1687,7 +1707,9 @@
          }
         ],
         "VpcId": "vpc-00000021",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
         "id": "acl-00000021",
@@ -1732,7 +1754,9 @@
          }
         ],
         "VpcId": "vpc-00000021",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
         "id": "acl-00000022",
@@ -2009,7 +2033,9 @@
          }
         ],
         "VpcId": "vpc-00000022",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-11:network-acl/acl-00000011",
         "id": "acl-00000011",
@@ -2054,7 +2080,9 @@
          }
         ],
         "VpcId": "vpc-00000022",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-12:network-acl/acl-00000012",
         "id": "acl-00000012",
@@ -2099,7 +2127,9 @@
          }
         ],
         "VpcId": "vpc-00000022",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-21:network-acl/acl-00000021",
         "id": "acl-00000021",
@@ -2144,7 +2174,9 @@
          }
         ],
         "VpcId": "vpc-00000022",
+        "allow_all_egress_ipv6_traffic": 0,
         "allow_all_egress_traffic": 0,
+        "allow_all_ingress_ipv6_traffic": 0,
         "allow_all_ingress_traffic": 0,
         "arn": "arn:aws:vpc:eu-west-1:OwnerId-22:network-acl/acl-00000022",
         "id": "acl-00000022",
@@ -2480,6 +2512,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "f6213a62700e70fa"
+  "resources": "229ec12208808149"
  }
 }

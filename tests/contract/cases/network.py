@@ -49,7 +49,7 @@ CASES = [
     Case('ec2-security-group-opens-all-ports', 'ec2-security-group-opens-all-ports', 'warning',
          {'sg-everything', 'sg-everyport', 'sg-self', 'sg-default2'}, GROUPS),
     Case('ec2-security-group-opens-icmp-to-all', 'ec2-security-group-opens-icmp-to-all', 'warning',
-         {'sg-ping', 'sg-pingv6'}, PORTS, {'sg-pingv6'}, differs='X-06'),
+         {'sg-ping', 'sg-pingv6'}, PORTS),
     open_port('SSH', {'sg-ssh', 'sg-sshv6'}, in_range=True), open_port('SMTP', {'sg-smtp'}, in_range=True),
     *[open_port(service, {name}) for service, name in (
         ('MySQL', 'sg-mysql'), ('DNS', 'sg-dns'), ('MongoDB', 'sg-mongo'), ('MsSQL', 'sg-mssql'), ('Oracle DB', 'sg-oracle'),
