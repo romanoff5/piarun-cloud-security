@@ -1,0 +1,24 @@
+{
+  "component": "Synthetic Kubernetes discovery and capability checks",
+  "ticket": ".scratch/pci-10a/issues/04-discovery.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": ["tests/test_pci_10a_discovery.py", "tests/test_pci_10a_discovery_boundaries.py"],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/04-discovery.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Version variants, absence and failure states, and no removed or unapproved API requests"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+      "used_for": "Independently authored synthetic aggregated and legacy response shapes"
+    }
+  ],
+  "decisions": ["Exercise the authenticated session with synthetic discovery responses under the offline guard."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.04 and independent synthetic outcomes"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "reviewer": "pending",
+  "limits": "No live compatibility, resource collection, or live authorization is tested."
+}

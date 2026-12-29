@@ -1,0 +1,42 @@
+{
+  "component": "Kubernetes API discovery and capabilities",
+  "ticket": ".scratch/pci-10a/issues/04-discovery.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/providers/kubernetes/capabilities.py",
+    "piarun/providers/kubernetes/discovery.py",
+    "piarun/providers/kubernetes/discovery_formats.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/architecture.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Resource scope, stable version selection, approved discovery paths and unavailable evidence semantics"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/concepts/overview/kubernetes-api/",
+      "used_for": "Aggregated v2 content negotiation and unaggregated discovery contracts"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/api/apidiscovery/v2/types.go",
+      "used_for": "Stable APIGroupDiscoveryList wire shape, resource scopes and freshness"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/kubernetes/session.py and piarun/model/collected.py",
+      "used_for": "Authenticated SDK request lifecycle and collection gaps"
+    }
+  ],
+  "decisions": [
+    "Use aggregated v2 when current and request only approved stable v1 fallback paths.",
+    "Distinguish confirmed absence from denied, failed and unsupported discovery. Never treat advertised verbs as permission grants.",
+    "Bound discovery responses and close them on all read exits. Do not retain arbitrary server metadata."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.04 and preceding Piarun contracts"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Branch-local provenance. RBAC, resource collection, managed compatibility and production integration are later gates."
+}
