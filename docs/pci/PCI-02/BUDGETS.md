@@ -52,6 +52,8 @@ Since 2026-12-26 ([ticket 104](../../../.scratch/pci-01r/issues/104-collection-r
 
 These are the values after tickets 105 and 22. The old and the new base need the same time. Before ticket 105 it was 9.4 s for 703 requests: 107 requests more, because second pages are read now.
 
+On 2026-12-29, after tickets 23 to 31: 807 requests in 8.5 s (8.3-10.2), 4.7 at once on average. The revision before the batch of tickets 106 and 31, measured in the same hour: 807 requests in 8.6 s (8.4-11.0).
+
 With ten at once all the time it would take 4.1 s. The services wait for each other's steps, so there is room for PCI-05. Real accounts differ: AWS answers faster or slower and limits requests.
 
 A measurement of 0 fails now. On 2026-12-26 the stopwatch of the evaluation was not connected, and the gate passed with 0.00 s.
