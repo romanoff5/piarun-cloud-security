@@ -73,7 +73,7 @@ Rules add one file each, both rulesets and `rule-fixtures.json`. The 47 files of
 
 - PCI-05 had 1,789 at the start of this ticket. 822 are replaced or deleted.
 - 934 are the base that all providers share: eleven files, among them `is_throttled` in `aws/utils.py`, which only that base calls. By decision A they are counted for PCI-11. **They are not replaced.**
-- **33 are left.** 24 are names and signatures of the classes that connect AWS with the shared base, such as `class AWSProvider(BaseProvider):`; 1 is an import in the bridge; 8 are braces and the field `source` of the lists `aws-in-us.json` and `aws-in-ec2.json`. The interface leaves no other form, and they were not turned into something else to make the number 0.
+- **33 were left.** 24 are names and signatures of the classes that connect AWS with the shared base, such as `class AWSProvider(BaseProvider):`; 1 is an import in the bridge; 8 are braces and the field `source` of the lists `aws-in-us.json` and `aws-in-ec2.json`. The interface leaves no other form, and they were not turned into something else to make the number 0. The owner decided on 2026-12-29 (E-66) to count them for PCI-11 as well. PCI-05 has 0 by this and not by new code; PCI-11 has 967, and the total stays 50,600.
 
 ### Found and not repaired
 

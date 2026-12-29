@@ -41,15 +41,24 @@
     "PCI-05": -934,
     "PCI-11": 934
    }
+  },
+  {
+   "date": "2026-12-29",
+   "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+   "approval": "Owner, 2026-12-29 (E-66)",
+   "reason": "The last lines of PCI-05, in seven files. 24 are names and signatures that the base of all providers asks for: authentication_strategy.py, facade/base.py, provider.py and services.py in ScoutSuite/providers/aws. 1 is an import in ScoutSuite/bridge/rulesets.py, and 8 are braces and the field source of aws-in-ec2.json and aws-in-us.json. They go with that base. Nothing is replaced by this",
+   "lines": {
+    "PCI-05": -33,
+    "PCI-11": 33
+   }
   }
  ],
  "rollbacks": [],
- "rules": "8d64286ed4b7c20e50c5b8b789d58c70d22683b86b46c3fb009f534413913df4",
+ "rules": "36fdd5602b87c0557eeb58dcba88a626944b593c54354bd77a363133e8f7abc2",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-05": 33,
   "PCI-06": 9603,
   "PCI-07": 5949,
   "PCI-08": 963,
@@ -59,6 +68,6 @@
   "PCI-10B": 2045,
   "PCI-10C": 990,
   "PCI-10D": 1769,
-  "PCI-11": 934
+  "PCI-11": 967
  }
 }

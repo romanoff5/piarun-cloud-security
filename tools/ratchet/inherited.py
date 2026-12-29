@@ -29,8 +29,13 @@ COMMON = re.compile(rb"import [\w.]+( as \w+)?|from [\w.]+ import \w+( as \w+)?(
 SHARED_BASE = ('__init__', 'utils', 'providers/__init__', 'providers/utils', 'providers/aws/utils', 'providers/base/provider',
                'providers/base/services', 'providers/base/authentication_strategy',
                'providers/base/authentication_strategy_factory', 'providers/base/configs/browser', 'providers/base/resources/base')
+# Owner, 2026-12-29 (E-66): what is left of PCI-05 in these files goes with that base: names and signatures that it asks for, an
+# import, and lines of two address lists.
+WITH_SHARED_BASE = ('bridge/rulesets.py', 'data/aws/ip-ranges/aws-in-ec2.json', 'data/aws/ip-ranges/aws-in-us.json',
+                    *(f'providers/aws/{name}.py' for name in ('authentication_strategy', 'facade/base', 'provider', 'services')))
 MOVED = {**{f'ScoutSuite/core/{name}.py': 'PCI-08' for name in ('console', 'fs', 'exceptions')},
-         **{f'ScoutSuite/{name}.py': 'PCI-11' for name in SHARED_BASE}}
+         **{f'ScoutSuite/{name}.py': 'PCI-11' for name in SHARED_BASE},
+         **{f'ScoutSuite/{path}': 'PCI-11' for path in WITH_SHARED_BASE}}
 WORKERS = min(8, (os.cpu_count() or 1) + 2)
 
 

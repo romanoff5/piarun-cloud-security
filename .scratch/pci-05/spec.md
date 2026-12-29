@@ -109,9 +109,9 @@ New services, permissions, rules or texts; other levels; Azure, Google Cloud and
 
 State on 2026-12-29, after [ticket 31](../pci-01r/issues/31-aws-catalogue-switch.md). A box is ticked only if it is met.
 
-- [ ] No AWS module imports inherited code. Inherited lines of PCI-05 are 0 after decision A.
-  The first half is met: nothing in `piarun` imports `ScoutSuite`, and the CI checks it. **33 lines are left**, 24 of them names and signatures of the four files that connect AWS with the shared base ([list](../pci-01r/issues/31-aws-catalogue-switch.md#inherited-lines)).
-  Open for the owner: count them for PCI-11 with that base, or accept them here.
+- [x] No AWS module imports inherited code. Inherited lines of PCI-05 are 0 after decision A.
+  Nothing in `piarun` imports `ScoutSuite`, and the CI checks it. The last **33 lines are not replaced**, 24 of them names and signatures of the four files that connect AWS with the shared base ([list](../pci-01r/issues/31-aws-catalogue-switch.md#inherited-lines)).
+  The owner counts them for PCI-11 with that base (E-66).
 - [x] Inventory, identifiers, gaps and requests are as recorded in ticket 104, or the difference is approved. Differences: tickets [105](../pci-01r/issues/105-collection-repairs.md) and [106](../pci-01r/issues/106-aws-correctness-repairs.md#changed-findings), and those that tickets 22 to 31 name.
 - [x] Own modules differ in imports and path only, or a ticket names the reason. Ticket 106 names what it changed.
 - [x] The read-only policy did not grow. Options, exit codes and messages of authentication are the same, and no credential reaches logs or results. In the whole phase the policy got two list actions of IAM that ticket 25 names, because the collectors already called them.
