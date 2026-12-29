@@ -29,16 +29,18 @@ flowchart TD
     P --> I{{AWS Independence Gate}}
     I --> AZ[PCI-09A Azure]
     I --> GC[PCI-09B Google Cloud]
-    I --> K[PCI-10A-D evaluation of the other four]
+    I --> KS[PCI-10A independent KSPM]
+    I --> K[PCI-10B-D evaluation of three providers]
     AZ --> L[PCI-11 Retirement]
     GC --> L
+    KS --> L
     K --> L
     L --> F{{PCI-12 Final gate}}
 ```
 
 AWS comes first. Azure and Google Cloud are strategic future providers: their present adapters stay and stay frozen until PCI-09A and PCI-09B
-replace them. Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean are evaluated one by one. **No provider is removed without explicit approval
-of the owner.**
+replace them. Kubernetes is a separate KSPM capability, independently implemented from modern requirements (E-62); Alibaba Cloud, Oracle Cloud
+and DigitalOcean are evaluated one by one. **No provider is removed without explicit approval of the owner.**
 
 ## Size
 
@@ -58,7 +60,7 @@ be replaced or resolved; the 58,107 lines in the [analysis](PCI-01-PROVENANCE-AN
 | **Up to the AWS gate** | **603** | **26,680** | **44.5%** | | |
 | PCI-09A Azure | 228 | 8,650 | 14.4% | XL | High |
 | PCI-09B Google Cloud | 247 | 9,136 | 15.3% | XL | High |
-| PCI-10A Kubernetes | 223 | 10,575 | 17.7% | L | Medium |
+| PCI-10A independent Kubernetes KSPM | 223 | 10,575 | 17.7% | XL | High |
 | PCI-10B Alibaba Cloud | 77 | 2,045 | 3.4% | M | Medium |
 | PCI-10C Oracle Cloud | 45 | 990 | 1.7% | M | Medium |
 | PCI-10D DigitalOcean | 71 | 1,770 | 3.0% | M | Medium |
@@ -69,7 +71,8 @@ be replaced or resolved; the 58,107 lines in the [analysis](PCI-01-PROVENANCE-AN
 The 83 files of PCI-02 are assigned to the phase that writes the contract tests. Each file is removed later, together with the component it tests and after the proof of
 equal coverage; those of AWS and shared code before the AWS gate.
 
-Lines measure size, not difficulty. PCI-04 is small and hard. Effort is relative; no calendar time is given because there is no basis for it.
+Lines measure historical inherited scope, not difficulty or the size of replacement code. PCI-04 is small and hard. PCI-10A's effort is reclassified for a new independent implementation;
+its baseline line count does not change. Effort is relative; no calendar time is given because there is no basis for it.
 
 XL phases are split into [tickets](../../../.scratch/pci-01r/issues/) that can be reviewed and reverted one at a time.
 
@@ -243,17 +246,27 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Risk:** large SDK changes, few tests today (4 test files name Azure code, 3 Google Cloud code). **Benefit:** ends the use of unmaintained packages and the
   accepted advisory. The advisory runs out on 2027-03-31, so the owner may have to decide on it earlier.
 
-### PCI-10A Kubernetes, PCI-10B Alibaba Cloud, PCI-10C Oracle Cloud, PCI-10D DigitalOcean
+### PCI-10A Independent Kubernetes Security Posture Management - effort XL
+
+- **Objective:** build a new independent KSPM capability for managed and self-managed clusters, not a feature-by-feature rewrite of ScoutSuite. Kubernetes is an orchestration platform, not a cloud provider.
+- **Scope:** current official Kubernetes SDK, API Discovery, version-aware read-only collection, modern security rules and evidence, using the Piarun model, Assessment Engine and reporting.
+  Preserve independently authored components and existing external contracts; review legacy rule dispositions and approve any incompatible migration. Cloud control-plane checks stay with the cloud adapters.
+- **Prerequisites:** AWS Independence Gate and owner's explicit instruction to start; decompose the approved [specification](../../../.scratch/pci-10a/spec.md) into tickets before implementation.
+- **Acceptance:** versioned modern security coverage and permissions matrices, synthetic four-outcome and compatibility tests, existing quality gates, independent provenance, owner-approved switch and rollback.
+  Exact parity with inherited Kubernetes rule results is not the target; no legacy capability is silently removed. Preserve license/notice obligations.
+- **Plan:** [ticket 58](../../../.scratch/pci-01r/issues/58-kubernetes-evaluation.md), decision E-62. Requirements approved; implementation not started.
+
+### PCI-10B Alibaba Cloud, PCI-10C Oracle Cloud, PCI-10D DigitalOcean
 
 - **Objective:** a decision for each provider, based on evaluation: replace, keep in the compatibility distribution, or retire.
 - **Scope of the evaluation:** use, demand, SDK state, quality of present results, cost. No test covers these adapters today.
-- **Prerequisites:** AWS gate for the work; the evaluation can start earlier. PCI-10A shares authentication with AWS, Azure and Google Cloud.
+- **Prerequisites:** AWS gate for the work; the evaluation can start earlier.
 - **Acceptance:** written decision of the owner. A replacement follows PCI-05 and PCI-06. Retirement needs explicit approval, a notice and a last supporting release.
 
 ### PCI-11 Legacy retirement - effort M
 
 - **Objective:** remove the `ScoutSuite` package, the bridge and old internal names once nothing needs them.
-- **Prerequisites:** replacements were the default for one release; PCI-09A, PCI-09B decided and done; decisions for PCI-10A to PCI-10D.
+- **Prerequisites:** replacements were the default for one release; PCI-09A, PCI-09B decided and done; PCI-10A KSPM replacement accepted and switched; decisions for PCI-10B to PCI-10D.
 - **Exclusions:** results schema 1, rule IDs, exception files and their readers stay as external contracts.
 - **Tests:** full suite, installation, old reports and exceptions. **Acceptance:** no inherited file in the tree except license and notices.
 - **Rollback:** the last release with inherited code stays available.
