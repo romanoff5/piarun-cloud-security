@@ -72,7 +72,7 @@
      null
     ]
    ],
-   "resources": "57f1f25f02d8e9cc"
+   "resources": "dac500ddda71eee0"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -90,7 +90,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "86e1c3b79785c678"
+   "resources": "b6abdc6346bea7f9"
   },
   "elbv2:DescribeListenerCertificates": {
    "exit_code": 200,
@@ -102,7 +102,7 @@
      null
     ]
    ],
-   "resources": "fcd58c51cbd1473f"
+   "resources": "aed1a82a3ea56fa0"
   },
   "elbv2:DescribeListeners": {
    "exit_code": 200,
@@ -114,7 +114,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "dada104d11cee381"
+   "resources": "acb48acb79150d72"
   },
   "elbv2:DescribeLoadBalancerAttributes": {
    "exit_code": 200,
@@ -126,7 +126,7 @@
      null
     ]
    ],
-   "resources": "6444762e942bd650"
+   "resources": "b798b5748df70db2"
   },
   "elbv2:DescribeLoadBalancers": {
    "exit_code": 200,
@@ -150,7 +150,7 @@
      null
     ]
    ],
-   "resources": "d56bef144f58b003"
+   "resources": "64eef9db98fe33b6"
   },
   "elbv2:DescribeTargetGroups": {
    "exit_code": 200,
@@ -162,7 +162,7 @@
      null
     ]
    ],
-   "resources": "d640ab7ebe2f9b70"
+   "resources": "3e26e7d4273dabf5"
   },
   "elbv2:DescribeTargetHealth": {
    "exit_code": 200,
@@ -174,7 +174,7 @@
      null
     ]
    ],
-   "resources": "d640ab7ebe2f9b70"
+   "resources": "3e26e7d4273dabf5"
   }
  },
  "requests": {
@@ -225,51 +225,16 @@
   "dns_domains_count": 0,
   "external_attack_surface": {
    "DNSName-21": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000021"
+    ]
    },
    "DNSName-22": {
-    "protocols": {
-     "TCP": {
-      "ports": {
-       "40": {
-        "cidrs": [
-         {
-          "CIDR": "0.0.0.0/0"
-         }
-        ]
-       }
-      }
-     },
-     "TCP_UDP": {
-      "ports": {
-       "67": {
-        "cidrs": [
-         {
-          "CIDR": "0.0.0.0/0"
-         }
-        ]
-       }
-      }
-     },
-     "TLS": {
-      "ports": {
-       "1": {
-        "cidrs": [
-         {
-          "CIDR": "0.0.0.0/0"
-         }
-        ]
-       },
-       "38": {
-        "cidrs": [
-         {
-          "CIDR": "0.0.0.0/0"
-         }
-        ]
-       }
-      }
-     }
-    }
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000022"
+    ]
    }
   },
   "external_waf_dns": {

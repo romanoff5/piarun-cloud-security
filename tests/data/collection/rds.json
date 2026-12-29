@@ -291,7 +291,7 @@
      null
     ]
    ],
-   "resources": "9230e5f9e899562f"
+   "resources": "c957088253152bec"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -309,7 +309,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "ccf2cc902201521d"
+   "resources": "30499a0e7dad49d3"
   },
   "rds:DescribeDBClusterSnapshotAttributes": {
    "exit_code": 200,
@@ -321,7 +321,7 @@
      null
     ]
    ],
-   "resources": "cc933eaea665fd35"
+   "resources": "db0330a4f84e5907"
   },
   "rds:DescribeDBClusterSnapshots": {
    "exit_code": 200,
@@ -333,7 +333,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "25632db4a123a7ff"
+   "resources": "5fc57ea1c2d026ad"
   },
   "rds:DescribeDBClusters": {
    "exit_code": 200,
@@ -351,7 +351,7 @@
      null
     ]
    ],
-   "resources": "9431ea23589cc1ba"
+   "resources": "a9a5965716c9aaa1"
   },
   "rds:DescribeDBInstances": {
    "exit_code": 200,
@@ -375,7 +375,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "0a1e773f2b4a95c3"
+   "resources": "ab622e8e905a76c3"
   },
   "rds:DescribeDBParameters": {
    "exit_code": 200,
@@ -387,7 +387,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "a2f9d205cec9a078"
+   "resources": "dbf90797f50095e3"
   },
   "rds:DescribeDBProxies": {
    "exit_code": 0,
@@ -399,7 +399,7 @@
      null
     ]
    ],
-   "resources": "9dfcc4352b8d7af7"
+   "resources": "6fbddef3e4e797f4"
   },
   "rds:DescribeDBProxyTargets": {
    "exit_code": 0,
@@ -423,7 +423,7 @@
      null
     ]
    ],
-   "resources": "54029cd208af5712"
+   "resources": "78d4ec6473bed61e"
   },
   "rds:DescribeDBSecurityGroups": {
    "exit_code": 200,
@@ -435,7 +435,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "36e14a536bddc1f4"
+   "resources": "b11a47f4e8c044e7"
   },
   "rds:DescribeDBSnapshotAttributes": {
    "exit_code": 200,
@@ -447,7 +447,7 @@
      null
     ]
    ],
-   "resources": "2435a9101d452c3d"
+   "resources": "67125f61ca0370bc"
   },
   "rds:DescribeDBSnapshots": {
    "exit_code": 200,
@@ -459,7 +459,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "21e15129a0589eb6"
+   "resources": "28e9d5c8cbff173a"
   },
   "rds:DescribeDBSubnetGroups": {
    "exit_code": 200,
@@ -471,7 +471,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "05f797ad4930be90"
+   "resources": "51b16353b9230de1"
   },
   "rds:DescribeEventSubscriptions": {
    "exit_code": 0,
@@ -489,7 +489,7 @@
      null
     ]
    ],
-   "resources": "fdfb032383a89bf7"
+   "resources": "ab9a2c5823a1dc49"
   },
   "rds:ListTagsForResource": {
    "exit_code": 200,
@@ -501,7 +501,7 @@
      null
     ]
    ],
-   "resources": "70e07b4739af05b5"
+   "resources": "21104a9ef78e3d25"
   }
  },
  "requests": {
@@ -527,10 +527,16 @@
   "clusters_count": 4,
   "external_attack_surface": {
    "Address-11-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000011"
+    ]
    },
    "Address-12-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000012"
+    ]
    }
   },
   "instances_count": 4,
@@ -1853,6 +1859,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "c9fb685d24782168"
+  "resources": "1e0b194d9690d0ab"
  }
 }

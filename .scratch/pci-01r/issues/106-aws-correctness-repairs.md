@@ -28,3 +28,6 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | X-69 | `ses-identity-world-*-policy`, `sns-topic-world-*-policy` | An identity or a topic whose policies were not read counts as unknown and not as checked. No other finding changes |
 | X-70 | Every rule | More, if AWS returns a resource that cannot be read: those after it in its list are judged now |
 | X-76 | – | No finding changes. The number of functions of a role can be higher |
+| X-71 | – | No finding changes. The attack surface shows open ports that were missing |
+| X-72 | – | No finding changes |
+| X-74 | – | No finding changes. The attack surface has other addresses. `DescribeCacheClusters` also asks for the nodes, with the same number of requests |

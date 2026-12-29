@@ -3,6 +3,7 @@ from tests.contract.adapter_current import ACCOUNT, joined
 
 REGION, FAR = 'eu-west-1', 'us-east-1'
 VPC, FAR_VPC = 'vpc-1', 'vpc-9'
+ANYWHERE = '0.0.0.0/0'
 
 
 def regional(region=REGION, **resources):
@@ -76,3 +77,24 @@ def join_with_failure(services, **options):
     provider, _, messages = joined(services, **options)
     assert messages
     return provider.services
+
+
+def seen(ports, protocol='TCP'):
+    """An address of the attack surface with these ports. ports: {text: networks}"""
+    entries = {port: {'cidrs': [{'CIDR': network} for network in networks]} for port, networks in ports.items()}
+    return {'protocols': {protocol: {'ports': entries}} if entries else {}}
+
+
+def surface(services, name, how=join):
+    return how(services)[name].get('external_attack_surface')
+
+
+def balancer(kind, scheme='internet-facing', **more):
+    return {'name': 'one', 'DNSName': 'lb.invalid', 'Type': kind, 'Scheme': scheme, 'State': {'Code': 'active'},
+            'security_groups': [{'GroupId': 'sg-1'}], 'listeners': {'443': {'Protocol': 'TLS', 'Certificates': []}}, **more}
+
+
+def balancers(one, *open_ports, protocol='TCP'):
+    known = group('sg-1')
+    known['rules']['ingress'] = rules({port: [ANYWHERE] for port in open_ports}, protocol)
+    return {'ec2': ec2([known]), 'elbv2': in_vpc(lbs={'one': one})}

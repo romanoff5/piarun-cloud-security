@@ -92,29 +92,6 @@ def test_an_unread_group_of_a_build_project_is_a_failure():
     assert used_by(services)['resource_type']['codebuild_project'] == [{'id': 'a', 'name': 'name of a'}]
 
 
-def balanced(ingress, egress=None, listeners=('443',), groups=('sg-1',)):
-    """The security groups of a load balancer after the services were joined, and those of EC2."""
-    one = balancer(Type='application', State={'Code': 'active'}, security_groups=[{'GroupId': name} for name in groups],
-                   listeners={port: {'Protocol': 'HTTPS', 'Certificates': []} for port in listeners})
-    services = {'ec2': ec2([group('sg-1', ingress, egress)]), 'elbv2': in_vpc(lbs={'id-0': one})}
-    services = join(services) if 'unread' not in groups else join_with_failure(services)
-    return place(services, 'elbv2', 'lbs', 'id-0', 'security_groups'), place(services, 'ec2', 'security_groups')
-
-
-@pytest.mark.parametrize('ingress,egress,expected', [
-    ({}, {}, (None, None)), ({'443': ['0.0.0.0/0']}, {}, (True, None)), ({'22': ['0.0.0.0/0']}, {}, (False, None)),
-    ({'N/A': ['0.0.0.0/0']}, {'1-65535': ['0.0.0.0/0']}, (True, False)), ({}, {'443': ['0.0.0.0/0']}, (None, True))])
-def test_a_load_balancer_shows_its_groups_with_their_rules(ingress, egress, expected):
-    (shown,), known = balanced(ingress, egress)
-    assert shown == known['sg-1'] and shown['name'] == 'name of sg-1' and shown['GroupId'] == 'sg-1'
-    assert (shown.get('valid_inbound_rules'), shown.get('valid_outbound_rules')) == expected
-
-
-def test_a_group_that_was_not_read_keeps_its_id():
-    shown, _ = balanced({'443': ['0.0.0.0/0']}, groups=['unread', 'sg-1'])
-    assert shown[0] == {'GroupId': 'unread'} and shown[1]['name'] == 'name of sg-1'
-
-
 def cluster(**attributes):
     return {'name': 'c', 'Status': {'State': 'WAITING'}, 'Ec2InstanceAttributes': attributes}
 

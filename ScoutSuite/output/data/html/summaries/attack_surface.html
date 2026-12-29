@@ -7,9 +7,11 @@
            <div class="col-sm-6"><h4>Public IP/DNS</h4></div>
            <div class="col-sm-6"><h4>Open ports</h4></div>
          </div>
+         <div class="row list-group-item">Shown is what security groups let in to addresses that AWS made public. Routes, network ACLs and the program behind an address are not checked, so this does not prove that a connection works.</div>
          {{#each items}}
            <div class="row list-group-item">
-             <div class="col-sm-6">Public Address: <samp>{{@key}}</samp></div>
+             <div class="col-sm-6">{{#if vpc_only}}Address in the VPC, not public{{else}}Public Address{{/if}}: <samp>{{@key}}</samp></div>
+             {{#if unread_security_groups}}<div class="col-sm-12">Incomplete: more ports can be open. These security groups were not read: {{#each unread_security_groups}}<samp>{{this}}</samp> {{/each}}</div>{{/if}}
              {{#if this.InstanceName}}
              <div class="col-sm-6">Instance Name: <samp>{{this.InstanceName}}</samp></div>
              {{/if}}

@@ -34,7 +34,7 @@ STEPS = (
     Step('instance-surface', ('ec2',), exposed_instances.show_instances),
     Step('classic-load-balancer-surface', ('elb',), exposed_balancers.show_classic_balancers),
     Step('load-balancer-surface', ('elbv2',), exposed_balancers.show_balancers),
-    Step('cache-surface', ('elasticache',), lambda data: exposed_databases.show_databases(data, 'elasticache', 'clusters')),
+    Step('cache-surface', ('elasticache',), exposed_databases.show_caches),
     Step('database-surface', ('rds',), lambda data: exposed_databases.show_databases(data, 'rds', 'instances')),
     Step('warehouse-surface', ('redshift',), lambda data: exposed_databases.show_databases(data, 'redshift', 'clusters')),
     Step('surface-summaries', (), surface.join_surfaces))
