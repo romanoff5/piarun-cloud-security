@@ -30,7 +30,7 @@ The rule set follows from requirements, not from the inherited collection (L-11)
 
 - Done: the [list](../../../docs/pci/PCI-06/RULE-LIST.md) of 392 rule IDs in 340 files, each with requirement, source, level and reason; the [guide](../../../docs/pci/PCI-06/WRITING-GUIDE.md); the [requirements of ten sample rules](../../pci-06/samples-requirement.md).
 - Open, for the owner: the [questions L1 to L8](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner) about levels. No level has changed.
-- Not started: the ten samples. They need a separate session in a folder without the product.
+- Started: the ten samples, in a separate session and a folder without the product (E-70).
 - Found: 22 of our own rules name no source, or only the start page of the AWS documentation. The list has a page for each; the rule files are unchanged.
 
 ## Rollback
