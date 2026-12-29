@@ -72,7 +72,8 @@ def balancers(one, *open_ports):
 
 
 @pytest.mark.parametrize('one,open_ports,expected', [
-    (balancer('application'), ['1-65535'], seen({'443': [ANYWHERE]})), (balancer('application'), ['400-500'], seen({'443': [ANYWHERE]})),
+    (balancer('application'), ['1-65535'], seen({'443': [ANYWHERE]})),
+    (balancer('application'), ['400-500'], seen({'443': [ANYWHERE]})),
     (balancer('application'), ['80-90'], seen({})), (balancer('application', 'internal'), ['1-65535'], None),
     (balancer('network', security_groups=[]), [], seen({'443': [ANYWHERE]}, 'TLS')), (balancer('gateway'), [], seen({}))])
 def test_a_public_load_balancer_shows_the_ports_that_are_open(one, open_ports, expected):
@@ -110,7 +111,8 @@ def databases(service, one, port='5000-6000'):
 
 @pytest.mark.parametrize('service', ['rds', 'redshift'])
 @pytest.mark.parametrize('public,port,expected', [
-    (True, '5000-6000', {'db.invalid': seen({'5432': [ANYWHERE]})}), (True, '80-90', {'db.invalid': seen({})}), (False, '1-65535', {})])
+    (True, '5000-6000', {'db.invalid': seen({'5432': [ANYWHERE]})}),
+    (True, '80-90', {'db.invalid': seen({})}), (False, '1-65535', {})])
 def test_a_public_database_shows_who_reaches_its_port(service, public, port, expected):
     assert surface(databases(service, database(public), port), service) == expected
 

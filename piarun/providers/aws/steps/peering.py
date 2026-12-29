@@ -6,7 +6,8 @@ from piarun.providers.aws.steps.walk import EMPTY, join_each
 
 
 def join_peering_connections(data):
-    join_each('The peering connection', data.services['vpc'], 'regions.*.peering_connections.*', partial(_join_connection, data), fails=EMPTY)
+    join_each('The peering connection', data.services['vpc'], 'regions.*.peering_connections.*',
+              partial(_join_connection, data), fails=EMPTY)
 
 
 def _join_connection(data, keys, connection):

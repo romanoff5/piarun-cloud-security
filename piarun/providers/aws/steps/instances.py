@@ -11,7 +11,8 @@ def count_zones(data):
         with reported(f'The availability zones of instances in {name}'):
             has_instances = region['instances_count'] > 0
             region['instances_availability_zones'] = len({
-                instance.get('availability_zone') for vpc in region['vpcs'].values() for instance in vpc['instances'].values()})
+                instance.get('availability_zone') for vpc in region['vpcs'].values()
+                for instance in vpc['instances'].values()})
             used += has_instances
     ec2['number_of_regions_with_instances'] = used
 

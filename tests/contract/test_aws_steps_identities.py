@@ -15,7 +15,8 @@ def test_a_role_names_the_instances_of_its_profiles():
                             ec2(instances=[instance('i-9', profile='p-1')], region=FAR, vpc=FAR_VPC)),
                 'iam': iam(used=role('used', 'p-1', 'p-2'), unused=role('unused', 'p-3'), bare=role('bare'))}
     roles = join(services)['iam']['roles']
-    assert roles['used']['instance_profiles'] == {'p-1': {'name': 'p-1', 'instances': ['i-1', 'i-3', 'i-9']}, 'p-2': {'name': 'p-2'}}
+    assert roles['used']['instance_profiles'] == {'p-1': {'name': 'p-1', 'instances': ['i-1', 'i-3', 'i-9']},
+                                             'p-2': {'name': 'p-2'}}
     assert [found['instances_count'] for found in roles.values()] == [3, 0, 0]
     assert {found['instances_inventory_status'] for found in roles.values()} == {'complete'}
 
@@ -58,7 +59,8 @@ def snapshot(volume, day, state='completed'):
     ([snapshot('vol-1', '01'), snapshot('vol-1', '03', 'pending')], '2026-12-01 03:04:05+00:00'),
     ([snapshot('vol-2', '01')], None), ([snapshot('vol-1', '01', 'error')], None)])
 def test_a_volume_shows_when_it_was_last_copied(snapshots, date):
-    services = {'ec2': ec2(volumes={'vol-1': {'id': 'vol-1'}}, snapshots={f's-{key}': one for key, one in enumerate(snapshots)})}
+    services = {'ec2': ec2(volumes={'vol-1': {'id': 'vol-1'}},
+                          snapshots={f's-{key}': one for key, one in enumerate(snapshots)})}
     assert join(services)['ec2']['regions'][REGION]['volumes']['vol-1']['LastSnapshotDate'] == date
 
 
@@ -93,7 +95,8 @@ def allowed(action, resource, effect='Allow', policy='p1'):
 def buckets(*permissions):
     """What two buckets say about roles that may use them."""
     tree = {'Action': {action: kinds for permission in permissions for action, kinds in permission.items()}}
-    services = join({'iam': iam(tree, r1=role('r1')), 's3': {'buckets': {'scoutid-1': {'name': 'one'}, 'scoutid-2': {'name': 'two'}}}})
+    services = join({'iam': iam(tree, r1=role('r1')),
+                     's3': {'buckets': {'scoutid-1': {'name': 'one'}, 'scoutid-2': {'name': 'two'}}}})
     return [(bucket.get('roles'), bucket.get('roles_count')) for bucket in services['s3']['buckets'].values()]
 
 
@@ -111,7 +114,8 @@ def test_a_bucket_names_who_may_use_every_bucket(permission, expected):
 
 
 def test_the_policies_of_an_identity_add_up():
-    inline = {'s3:PutObject': {'roles': {'Allow': {'r1': {'Resource': {'*': {'inline_policies': {'i1': {'condition': None}}}}}}}}}
+    inline = {'s3:PutObject': {'roles': {'Allow': {'r1': {
+        'Resource': {'*': {'inline_policies': {'i1': {'condition': None}}}}}}}}}
     found, count = buckets(allowed('s3:GetObject', '*'), allowed('s3:GetBucketAcl', '*', policy='p2'), inline)[0]
     assert (count, found) == (1, {'r1': {'policies': {'p1': {'condition': None}, 'p2': {'condition': None}},
                                          'inline_policies': {'i1': {'condition': None}}}})
@@ -119,7 +123,8 @@ def test_the_policies_of_an_identity_add_up():
 
 def test_the_tls_policies_of_classic_load_balancers_are_judged():
     policies = {'tls': {'PolicyTypeName': 'SSLNegotiationPolicyType', 'PolicyAttributeDescriptions': [
-        {'AttributeName': 'Protocol-TLSv1', 'AttributeValue': 'true'}]}, 'other': {'PolicyTypeName': 'AppCookieStickinessPolicyType'}}
+        {'AttributeName': 'Protocol-TLSv1', 'AttributeValue': 'true'}]},
+        'other': {'PolicyTypeName': 'AppCookieStickinessPolicyType'}}
     found = join({'elb': regional(elb_policies=policies)})['elb']['regions'][REGION]['elb_policies']
     assert found['tls']['protocols'] == {'Protocol-TLSv1': 'true'} and 'reference_security_policy' in found['tls']
     assert found['other'] == {'PolicyTypeName': 'AppCookieStickinessPolicyType'}

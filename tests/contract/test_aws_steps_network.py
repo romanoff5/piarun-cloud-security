@@ -34,7 +34,8 @@ def test_networks_get_their_names(tmp_path):
     found = place(join(services, ranges=(file, 'name')), 'ec2', 'security_groups', 'sg-1', 'rules')
     names = {side: [(grant['CIDR'], grant['CIDRName']) for port in found[side]['protocols']['TCP']['ports'].values()
                     for grant in port['cidrs']] for side in ('ingress', 'egress')}
-    assert names == {'ingress': [('192.0.2.7/32', 'Lab'), ('0.0.0.0/0', 'All')], 'egress': [('198.51.100.0/24', 'Unknown CIDR')]}
+    assert names == {'ingress': [('192.0.2.7/32', 'Lab'), ('0.0.0.0/0', 'All')],
+                     'egress': [('198.51.100.0/24', 'Unknown CIDR')]}
     without = place(join(services), 'ec2', 'security_groups', 'sg-1', 'rules', 'egress', 'protocols', 'TCP', 'ports', '53')
     assert without == {'cidrs': [{'CIDR': '198.51.100.0/24'}]}
 
@@ -69,7 +70,8 @@ def test_an_acl_that_opens_everything_names_the_rule(ingress, expected):
 
 
 def test_a_subnet_names_its_acl():
-    acl = {'id': 'acl-1', 'Associations': [{'SubnetId': 'subnet-1'}, {'SubnetId': 'subnet-2'}], 'rules': {'ingress': {}, 'egress': {}}}
+    acl = {'id': 'acl-1', 'Associations': [{'SubnetId': 'subnet-1'}, {'SubnetId': 'subnet-2'}],
+           'rules': {'ingress': {}, 'egress': {}}}
     subnets = place(join({'vpc': network(('subnet-1', 'subnet-2', 'subnet-3'), acls={'acl-1': acl})}), 'vpc', 'subnets')
     assert [subnet.get('network_acl') for subnet in subnets.values()] == ['acl-1', 'acl-1', None]
 

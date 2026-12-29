@@ -14,7 +14,8 @@ def account():
     """Every service that a step joins, complete."""
     one = instance('i-1', profile=PROFILE)
     return {
-        'ec2': ec2([group('sg-1', {'443': ['0.0.0.0/0']})], [one], volumes={'vol-1': {'id': 'vol-1'}, 'vol-2': {'id': 'vol-2'}},
+        'ec2': ec2([group('sg-1', {'443': ['0.0.0.0/0']})], [one],
+                   volumes={'vol-1': {'id': 'vol-1'}, 'vol-2': {'id': 'vol-2'}},
                    snapshots={'s-1': snapshot('vol-1', '01')}),
         'vpc': network(flow_logs={'fl-1': {'id': 'fl-1', 'resource_id': VPC}}, peering_connections={}),
         'iam': iam({'Action': allowed('s3:*', '*')}, r1=role('used', PROFILE)),

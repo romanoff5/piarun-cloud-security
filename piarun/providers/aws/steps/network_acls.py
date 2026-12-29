@@ -8,7 +8,8 @@ EVERYTHING = {'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535', 'protocol': 'AL
 
 
 def join_network_acls(data):
-    join_each('The network ACL', data.services['vpc'], 'regions.*.vpcs.*.network_acls.*', partial(_join_acl, data), fails=EMPTY)
+    join_each('The network ACL', data.services['vpc'], 'regions.*.vpcs.*.network_acls.*',
+              partial(_join_acl, data), fails=EMPTY)
 
 
 def _join_acl(data, keys, acl):

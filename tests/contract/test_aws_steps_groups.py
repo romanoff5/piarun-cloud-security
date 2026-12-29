@@ -61,7 +61,8 @@ def test_an_unread_group_costs_only_what_names_it(service, kind, resource, statu
 
 
 def test_a_resource_without_groups_uses_none():
-    services = with_users('rds', 'instances', {'DBInstanceStatus': 'available'}, {'DBInstanceStatus': 'x', 'VpcSecurityGroups': []})
+    services = with_users('rds', 'instances', {'DBInstanceStatus': 'available'},
+                          {'DBInstanceStatus': 'x', 'VpcSecurityGroups': []})
     assert used_by(join(services)) is None
 
 
