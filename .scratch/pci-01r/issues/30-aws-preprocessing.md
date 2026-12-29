@@ -42,6 +42,7 @@ There are 715 inherited lines less (`PCI-05`: 2,504 to 1,789).
 | `1a9819030` | A missing input is a gap and does not stop the scan |
 | `94ac768e5` | X-07 is repaired (approved with E-50) |
 | `b7fcb1480` | The record of evidence follows both |
+| `4c2a16350` | X-78 is repaired (E-63) |
 
 ### What is different
 
@@ -50,6 +51,8 @@ There are 715 inherited lines less (`PCI-05`: 2,504 to 1,789).
 3. **The report says which step is incomplete.** Before, a failure of a step made every finding incomplete, but if there was another gap, the report did not name this one, and the coverage matrix called other services complete. Now it names the step, and **all rows of the matrix are incomplete, as the findings already were**. The findings of the 44 scans are the same.
    The gap has the name of the step in place of `UnclassifiedError`.
 4. **X-07: a network ACL that denies a part and then opens everything is reported.** `vpc-custom-network-acls-allow-all-ingress` and `-egress`, and `vpc-subnet-with-allow-all-ingress-acls` and `-egress-acls` can find more. The filter for instances with open network ACLs can show more.
+5. **X-78: what was deleted does not make the scan incomplete.** A flow log of a deleted subnet, the deleted security group of a terminated EMR cluster, and an EMR cluster that names several subnets were failures. Every finding was incomplete then, and now none is for this reason. Clusters after one with several subnets are no longer shown twice.
+   An unknown group of a cluster that is not terminated stays a gap, and so do subnets and groups that AWS refuses.
 
 No new permission, no other request, the same exit codes, resource IDs, exception IDs and report keys. Reports of earlier versions can be read as before.
 
@@ -73,14 +76,14 @@ Not checked: a real AWS account. The comparison knows only synthetic inventories
 
 ### Open, for the owner
 
-All are as before this ticket, and none is repaired. Details: [DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md).
+All are as before this ticket, and none of these is repaired. Details: [DISAGREEMENTS](../../../docs/pci/PCI-02/DISAGREEMENTS.md).
 
 | Fault | Recommendation |
 |---|---|
-| X-78: a terminated EMR cluster with a deleted security group, or a flow log of a deleted subnet, makes every finding incomplete | **Repair first.** It can happen in every account with old EMR clusters, and it hides real gaps |
 | X-68: a group is reported as unused although a service that can use it was refused | Repair: the finding is unknown then |
 | X-59: an EMR cluster is shown in the VPC of another one | Repair: use only the group and subnets of the cluster itself; otherwise its VPC is unknown |
 | X-79: a network ACL that is open for IPv6 only looks closed | Repair together with X-06. Can bring new findings |
 | X-71, X-72, X-74: the attack surface misses rules for one port and shows internal load balancers | Repair together: the page can make a public database look closed. No finding changes |
 | X-73: the page of a bucket misses identities whose policy names the bucket | Repair, or say on the page what is missing |
+| X-80: a peering connection of a deleted VPC makes the scan incomplete | Low priority: only for a while after the VPC was deleted |
 | X-75, X-76, X-77: relations without data, functions with the same name, double entries with `--local` | Low priority; X-75 with ticket 31 |
