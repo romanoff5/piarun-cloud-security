@@ -72,6 +72,24 @@ kind and namespace layout against old reports, comparison, exports and exception
 covers a pair of dotted names and retained evidence through the schema mapping. Historical Kubernetes shapes require the separate external-contract
 inventory. Keep report templates offline, with existing escaping, data-only decoding and loopback/origin protections.
 
+#### PCI-10A.13 engine integration evidence
+
+The existing Assessment Engine evaluates all 47 coverage v1.1 rule IDs from projected evidence. Synthetic scenarios verified deterministic
+findings, all four outcome counts, local and cross-service collection gaps, and actionable evidence for observed violations. A denied
+ServiceAccount or NetworkPolicy list leaves the dependent workload decision unknown while other observed declarations remain usable.
+
+| Contract | Verified behavior and reporting dependency |
+|---|---|
+| Modern identity | The typed resource reference includes the cluster, kind, namespace and name. The evidence retains the UID, API version and policy revision. A Pod and a controller template with the same dotted name remain separate subjects. A matching path after recreation cannot establish the same instance. |
+| List members | Container names identify members within their container category. Reordering leaves typed findings unchanged. Duplicate names make the affected decision unknown. Schema 1 groups insecure observations per object, which can attribute one container's attributes to another. Unknown siblings sharing an item path can collapse into one unknown and an unlisted secure count on readback. |
+| Exceptions | An exact modern service, rule and resource path accepts only the matching insecure item in the tested object-level case. Unknowns stay unknown. A raw container name is distinct from the shared exception key format, and sibling containers can share a path. Member-level exceptions require an unambiguous key and count/evidence round-trip before activation. |
+| Historical comparison | All 181 records and 169 enabled historical identities have dispositions. Historical IDs and exceptions stay with their source. Two historical host-namespace checks can relate to one modern decision, and historical RBAC aggregates can split across controls. Treat scope or evidence changes as coverage changes until per-item equivalence is verified. |
+
+[PCI-10A.14](issues/14-reporting.md) owns the reporting and exception interoperability gaps. Require distinguishable member paths or keys,
+individual observed attributes, and lossless outcome counts through the shared report contract before advertising per-container
+reporting or exceptions. The typed Assessment Engine and schema 1 code were reused for this isolated verification. See
+[PCI-10A.13 acceptance](issues/13-engine.md) and the [historical disposition](historical-disposition-v1.md#identity-exceptions-and-comparison).
+
 ## Parallel development and shared ownership
 
 | Classification | Files and owner | Rationale, alternative and compatibility | Required verification |
