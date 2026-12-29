@@ -132,7 +132,8 @@
      "peering_connections_count": 4,
      "region": "eu-west-1",
      "vpcs": {},
-     "vpcs_count": 0
+     "vpcs_count": 0,
+     "vpcs_inventory_status": "failed"
     }
    },
    "regions_count": 1
@@ -299,7 +300,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "eb67216b29a53a3d"
+   "resources": "9364d34c746a4caf"
   }
  },
  "requests": {
@@ -2512,6 +2513,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "229ec12208808149"
+  "resources": "3121fa8a6b0a0701"
  }
 }

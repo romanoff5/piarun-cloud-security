@@ -23,3 +23,4 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | X-59 | – | No finding changes. A cluster whose VPC nothing tells is shown without one |
 | X-79 | `vpc-custom-network-acls-allow-all-ingress`, `-egress`, `vpc-subnet-with-allow-all-ingress-acls`, `-egress-acls`; filter of instances with open network ACLs | More: an ACL that is open for `::/0` alone. The level "warning" stays |
 | X-06 | `ec2-security-group-opens-icmp-to-all` | More: ICMPv6 from `::/0`, also in parts. The level "warning" stays |
+| X-80 | – | Findings are not incomplete any more only because of an ended peering connection |

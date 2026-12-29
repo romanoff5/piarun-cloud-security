@@ -5,7 +5,8 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/test_aws_incomplete_lists.py",
-    "tests/contract/test_aws_steps_clusters.py"
+    "tests/contract/test_aws_steps_clusters.py",
+    "tests/contract/test_aws_steps_peering.py"
   ],
   "sources": [
     {
