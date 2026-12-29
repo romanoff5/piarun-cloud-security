@@ -1,5 +1,37 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.08
+
+- Resumed isolated `ticket-58` from `b1e8cb12a88e4348f6764f3f20e5c2acbf97e059` with the local `origin/main` tracking ref at
+  `c1112d05db200b3b2cd8f92e3795a7f89f138754`. Implementation `60e7802b0e7ed2e002e3fe7c29669602ce2072dc` adds the seven
+  [identity and access rules](../../piarun/rules/kubernetes/identity.py) and their profile, RBAC, evidence and token declaration modules.
+  The provider identifies returned identity records in incomplete projections. The identity and existing workload rules reuse one
+  Pod/template projection reader. Updated [coverage](coverage-v1.md) and [permissions](permissions-v1.md) evidence notes.
+  Added three synthetic test files and branch-local [component](../../docs/pci/ledger/pci10a-kubernetes-identity.json) and
+  [test](../../docs/pci/ledger/pci10a-kubernetes-identity-tests.json) provenance. This local commit records [acceptance](issues/08-identity.md).
+- Before this slice the projected inventory had no identity rule decisions. Profiles now restrict administrative and broad-group grants,
+  wildcard, credential-bearing and delegated role declarations, automatic mounts and explicit token projections. Exact approvals use
+  the role, subject, binding scope, workload or projected volume as appropriate. Observed resource-wide grants and explicitly classified
+  roles are in administrative scope. Aggregate roles use materialized rules, with collection gaps for missing observations. These
+  decisions preserve actionable declarations. Effective authorization, admission effects, audience/expiry at issuance and live mounts
+  remain unverified. There are no changes to the 24 permissions, transport, result format or registration.
+- Ran the repository offline guard under Windows Python 3.14.4 with `kubernetes 37.0.3`, `pytest 9.2.0`, `mccabe 0.7.0`,
+  `boto3 1.43.123`, `botocore 1.43.127`, `azure-identity 1.27.1`, `google-auth 2.62.0` and `grpcio 1.85.1`. A fresh
+  `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before invoking `pytest.main` on this selection.
+  Python expanded the Kubernetes test pattern into explicit paths. **458 passed**, including **40 new cases**. No skips, xfails or warnings.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- The scoped architecture ratchet and dependency check covered 47 independent Kubernetes source/test files. Three overlong lines from
+  the initial check were wrapped. The final gate reported zero problems. `python -B tools/pci_ledger.py` passed with 659 governed files
+  and 107 entries. `python -m pip check` and `git diff --check` passed. No inherited Kubernetes implementation, rule text, templates or
+  fixtures were inspected. The provenance records link the approved matrix and verified Kubernetes v1.37 API and security references.
+- [PCI-10A.09](issues/09-network.md) is eligible and remains unstarted. Production needs the approved upstream projection and later
+  managed capability, package, registration and reporting gates. The AWS checkout was preserved, and no live assessment, workflow,
+  deployment, push or merge ran. A local revert restores the preceding isolated checkpoint without affecting external state.
+
 ## 2026-12-29 · PCI-10A.07
 
 - Resumed isolated `ticket-58` from `33cb8b80fc97b41df02fb50de68c9f1e4e916ed9` with the local `origin/main` tracking ref at
