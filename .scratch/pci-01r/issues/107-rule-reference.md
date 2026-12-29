@@ -38,7 +38,7 @@ Not in scope: a change of a rule, ruleset or condition file.
 - 32 cases for the 29 kept rules, in an insecure, a careful, a refused and an empty account. They have no evidence policy, so a report never calls their service complete.
 - Too close to the original project: texts in 148 files and conditions in 131, all inherited. No own rule file is among them.
 - Found: [X-82 to X-85](../../../docs/pci/PCI-02/DISAGREEMENTS.md), open for the owner. None concerns a rule of the default ruleset.
-- Not done: a run in the CI, which needs a push.
+- [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52622513236) on `fe1e8ca9c`: passed on Linux and Windows. Both tools run in the Linux job; the comparison took 16 seconds.
 
 ## Rollback
 
