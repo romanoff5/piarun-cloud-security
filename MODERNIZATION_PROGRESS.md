@@ -46,6 +46,10 @@ Older documents may still name the former repository, its branch `master`, or co
 - Push of tickets 27 to 29 with the repairs up to `301856c35` (2026-12-28), [CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52405546665): all 6,710 tests passed on Linux
   and Windows, and every other gate, but the Linux check of the inherited lines failed. The commit `4712d6392` had removed 22 inherited lines without an update of the record. Corrected in `b42078bcf`;
   no counting rule and no scanner code changed. The CI run for the push of the correction fails in the same check once, because it compares with the record of `301856c35`.
+- [Ticket 30](.scratch/pci-01r/issues/30-aws-preprocessing.md) (2026-12-29): 37 named steps in `piarun` join the AWS services. **Before:** one inherited class with a fixed order, 750 inherited lines, and a missing field ended the scan without a report. **After:** 35 inherited lines (the shell of the provider, until ticket 31);
+  a missing input is a gap with the name of the step, and the other steps run. Results of undamaged inventories are the same in 562 joins and 44 scans. **With such a gap every row of the coverage matrix is incomplete**, as every finding already was.
+  X-07 is repaired (E-50): a network ACL that denies a part and then opens everything is reported. **Accounts can have more findings.** Same permissions, requests and exit codes.
+  Commits `5c7168686` to `94ac768e5`. Open for the owner: X-59, X-68, X-71 to X-79. Rollback: revert the commits, the last one first.
 - X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** [X-45](docs/pci/PCI-02/DISAGREEMENTS.md) was recorded then and is repaired since 2026-12-28.
 - X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.
