@@ -73,6 +73,17 @@ def test_a_refused_description_costs_only_itself(problem, status, code):
     assert gaps == [(status, 'emr', 'DescribeCluster' + code, REGION)] and account.messages == 1
 
 
-def test_a_cluster_without_a_name_is_a_gap():
-    found, gaps, _ = collect_clusters('j-1', DescribeCluster={'Cluster': {'Id': 'j-1', 'ClusterArn': arn('j-1')}})
-    assert found == {} and gaps == [('failed', 'emr', 'ResourceFetchFailed.clusters', REGION)]
+def test_a_cluster_without_a_name_or_an_arn_stays():
+    """X-70. The list and the description each have both, the ARN is made of the ID, and the ID stands for the name."""
+    found, gaps, _ = collect_clusters('j-1', DescribeCluster={'Cluster': {'Id': 'j-1'}})
+    assert found == {'j-1': known('j-1')} and gaps == []
+    listing = {'Clusters': [{'Id': 'j-1'}, listed('j-2')]}
+    found, gaps, _ = collect_clusters(ListClusters=listing, DescribeCluster=lambda request: {'Cluster': {'Id': request['ClusterId']}})
+    assert found == {'j-1': {'id': 'j-1', 'name': 'j-1', 'arn': arn('j-1')}, 'j-2': known('j-2')} and gaps == []
+
+
+def test_a_cluster_without_an_id_costs_only_itself():
+    listing = {'Clusters': [listed('j-1'), {'Name': 'lost'}, listed('j-2')]}
+    found, gaps, _ = collect_clusters(ListClusters=listing)
+    assert found == {key: whole(key) for key in ('j-1', 'j-2')}
+    assert ('failed', 'emr', 'ResourceFetchFailed.clusters', REGION) in gaps

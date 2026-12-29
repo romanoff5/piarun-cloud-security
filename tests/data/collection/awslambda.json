@@ -5,19 +5,215 @@
   "exit_code": 200,
   "gaps": [
    [
-    "awslambda",
-    "failed",
-    "ResourceFetchFailed.functions",
+    "lambda",
+    "partial",
+    "FunctionWithoutRole",
     "eu-west-1"
    ]
   ],
   "resources": {
-   "functions_count": 0,
+   "functions_count": 4,
    "regions": {
     "eu-west-1": {
-     "functions": {},
-     "functions_count": 0,
-     "functions_inventory_status": "failed",
+     "functions": {
+      "scoutid-08d5324f270cd62f6f6b769b0834a98564133ea0": {
+       "access_policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:function/22",
+       "code_sha256": null,
+       "code_size": null,
+       "description": null,
+       "env_secret_detections": [],
+       "env_secret_status": "no_variables",
+       "env_variable_names": [],
+       "env_variables": {},
+       "env_variables_status": "complete",
+       "execution_role": null,
+       "execution_role_collection_status": "failed",
+       "handler": null,
+       "last_modified": null,
+       "memory_size": null,
+       "name": "FunctionName-22",
+       "package_type": null,
+       "revision_id": "RevisionId-22",
+       "role_arn": null,
+       "runtime": null,
+       "runtime_lifecycle_status": "unknown",
+       "secret_detector_version": "rc9-secret-detection-v2",
+       "timeout": null,
+       "tracing_config": null,
+       "version": null
+      },
+      "scoutid-62c9751eb791f740c3e801e001cc456b6e0598e4": {
+       "access_policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:function/21",
+       "code_sha256": null,
+       "code_size": null,
+       "description": null,
+       "env_secret_detections": [],
+       "env_secret_status": "no_variables",
+       "env_variable_names": [],
+       "env_variables": {},
+       "env_variables_status": "complete",
+       "execution_role": null,
+       "execution_role_collection_status": "failed",
+       "handler": null,
+       "last_modified": null,
+       "memory_size": null,
+       "name": "FunctionName-21",
+       "package_type": null,
+       "revision_id": "RevisionId-21",
+       "role_arn": null,
+       "runtime": null,
+       "runtime_lifecycle_status": "unknown",
+       "secret_detector_version": "rc9-secret-detection-v2",
+       "timeout": null,
+       "tracing_config": null,
+       "version": null
+      },
+      "scoutid-828940f5ce64eb93e68e6b7fe98c39473f28b31f": {
+       "access_policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:function/12",
+       "code_sha256": null,
+       "code_size": null,
+       "description": null,
+       "env_secret_detections": [],
+       "env_secret_status": "no_variables",
+       "env_variable_names": [],
+       "env_variables": {},
+       "env_variables_status": "complete",
+       "execution_role": null,
+       "execution_role_collection_status": "failed",
+       "handler": null,
+       "last_modified": null,
+       "memory_size": null,
+       "name": "FunctionName-12",
+       "package_type": null,
+       "revision_id": "RevisionId-12",
+       "role_arn": null,
+       "runtime": null,
+       "runtime_lifecycle_status": "unknown",
+       "secret_detector_version": "rc9-secret-detection-v2",
+       "timeout": null,
+       "tracing_config": null,
+       "version": null
+      },
+      "scoutid-aa6f19370535b5b3e81a4efa63cb4d2425112920": {
+       "access_policy": {
+        "Statement": [
+         {
+          "Action": [
+           "s3:GetObject"
+          ],
+          "Condition": {
+           "Bool": {
+            "aws:SecureTransport": "true"
+           }
+          },
+          "Effect": "Allow",
+          "Principal": {
+           "AWS": "arn:aws:iam::111111111111:root"
+          },
+          "Resource": [
+           "arn:aws:s3:::reports/*"
+          ],
+          "Sid": "Read"
+         }
+        ],
+        "Version": "2012-10-17"
+       },
+       "arn": "arn:aws:iam::111111111111:function/11",
+       "code_sha256": null,
+       "code_size": null,
+       "description": null,
+       "env_secret_detections": [],
+       "env_secret_status": "no_variables",
+       "env_variable_names": [],
+       "env_variables": {},
+       "env_variables_status": "complete",
+       "execution_role": null,
+       "execution_role_collection_status": "failed",
+       "handler": null,
+       "last_modified": null,
+       "memory_size": null,
+       "name": "FunctionName-11",
+       "package_type": null,
+       "revision_id": "RevisionId-11",
+       "role_arn": null,
+       "runtime": null,
+       "runtime_lifecycle_status": "unknown",
+       "secret_detector_version": "rc9-secret-detection-v2",
+       "timeout": null,
+       "tracing_config": null,
+       "version": null
+      }
+     },
+     "functions_count": 4,
      "id": "eu-west-1",
      "name": "eu-west-1",
      "region": "eu-west-1"
@@ -43,61 +239,61 @@
    "exit_code": 200,
    "gaps": [
     [
-     "awslambda",
-     "partial",
-     "UnclassifiedError",
-     null
+     "lambda",
+     "denied",
+     "Iam.GetPolicyAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "9be946c4de03f56f"
+   "resources": "75b9485e48804b8c"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
    "gaps": [
     [
-     "awslambda",
-     "partial",
-     "UnclassifiedError",
-     null
+     "lambda",
+     "denied",
+     "Iam.GetPolicyVersionAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "9be946c4de03f56f"
+   "resources": "75b9485e48804b8c"
   },
   "iam:GetRole": {
    "exit_code": 200,
    "gaps": [
     [
-     "awslambda",
-     "partial",
-     "UnclassifiedError",
-     null
+     "lambda",
+     "denied",
+     "Iam.GetRoleAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "9be946c4de03f56f"
+   "resources": "75b9485e48804b8c"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 200,
    "gaps": [
     [
-     "awslambda",
-     "partial",
-     "UnclassifiedError",
-     null
+     "lambda",
+     "denied",
+     "Iam.ListAttachedRolePoliciesAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "9be946c4de03f56f"
+   "resources": "75b9485e48804b8c"
   },
   "lambda:GetPolicy": {
    "exit_code": 200,
    "gaps": [
     [
-     "awslambda",
-     "partial",
-     "UnclassifiedError",
-     null
+     "lambda",
+     "denied",
+     "GetPolicyAccessDenied",
+     "eu-west-1"
     ]
    ],
-   "resources": "489f628a9598ec8d"
+   "resources": "4580f9d82d33aa56"
   },
   "lambda:ListFunctions": {
    "exit_code": 200,
@@ -1291,10 +1487,16 @@
    [
     "lambda",
     "failed",
+    "Iam.ListAttachedRolePoliciesThrottlingException",
+    "eu-west-1"
+   ],
+   [
+    "lambda",
+    "failed",
     "ListFunctionsThrottlingException",
     "eu-west-1"
    ]
   ],
-  "resources": "c773ae6976ff83ee"
+  "resources": "85c5e84311e838e3"
  }
 }

@@ -16,7 +16,8 @@ class EMRFacade(AWSBaseFacade):
     async def _get_cluster(self, listed, region):
         try:
             client = AWSFacadeUtils.get_client('emr', self.session, region)
-            return (await run_concurrently(lambda: client.describe_cluster(ClusterId=listed['Id'])))['Cluster']
+            answer = await run_concurrently(lambda: client.describe_cluster(ClusterId=listed['Id']))
+            return {**listed, **answer['Cluster']}
         except Exception as error:
             AWSFacadeUtils.record_listing_failure('emr', error, 'DescribeCluster', region)
             report_failure(f'Failed to read the cluster {listed.get("Id")} in {region}: {type(error).__name__}: {error}')

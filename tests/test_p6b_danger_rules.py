@@ -439,7 +439,7 @@ def test_single_statement_object_equals_a_one_item_list(rule, build, statement, 
 
 def test_lambda_execution_role_keeps_a_single_statement_object():
     facade = SimpleNamespace(awslambda=SimpleNamespace(get_role_with_managed_policies=AsyncMock(
-        return_value={'policies': [{'Document': {'Statement': allow('*')}}]})))
+        return_value=({'policies': [{'Document': {'Statement': allow('*')}}]}, 'complete'))))
     function = {}
     asyncio.run(Functions(facade, REGION)._add_role_information(function, 'arn:aws:iam::%s:role/demo' % ACCOUNT))
     assert function['execution_role']['policy_statements'] == [allow('*')]

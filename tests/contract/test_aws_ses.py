@@ -89,12 +89,20 @@ def test_an_answer_without_the_identity_is_unknown():
 
 @PROBLEMS
 def test_refused_policies_cost_only_themselves(problem, status, code):
-    """The gap has the same name for the list and for the content; without the content the service has a second one."""
-    gap = (status, 'ses', 'IdentityPolicies' + code, REGION)
-    names = {'ListIdentityPolicies': {'PolicyNames': ['send']}}
+    """The identity stays, and its policies are unknown and not none (X-69). The gap names the operation."""
+    unknown = known('one', policies=None, policies_count=None, policies_inventory_status='failed')
     found, gaps, account = collect_identities('one', ListIdentityPolicies=problem)
-    assert found == {'one': known('one')} and gaps == [gap] and account.messages == 1
-    assert account.requests['ses:GetIdentityPolicies'] == 0
-    found, gaps, account = collect_identities('one', **names, GetIdentityPolicies=problem)
-    assert found == {'one': known('one')} and gaps == [gap, ('failed', 'ses', 'ResourceFetchFailed.policies', REGION)]
-    assert account.messages == 2
+    assert found == {'one': unknown} and gaps == [(status, 'ses', 'ListIdentityPolicies' + code, REGION)]
+    assert account.requests['ses:GetIdentityPolicies'] == 0 and account.messages == 1
+    names = {'PolicyNames': ['send']}
+    found, gaps, account = collect_identities('one', ListIdentityPolicies=names, GetIdentityPolicies=problem)
+    assert found == {'one': unknown} and gaps == [(status, 'ses', 'GetIdentityPolicies' + code, REGION)]
+    assert account.messages == 1
+
+
+def test_an_unreadable_policy_costs_only_itself():
+    texts = {'Policies': {'send': json.dumps({'Statement': STATEMENT}), 'broken': 'no json', 'raw': json.dumps({'Statement': STATEMENT})}}
+    found, gaps, _ = collect_identities(
+        'one', ListIdentityPolicies={'PolicyNames': list(texts['Policies'])}, GetIdentityPolicies=texts)
+    assert list(found['one']['policies']) == ['send', 'raw'] and found['one']['policies_inventory_status'] == 'failed'
+    assert gaps == [('failed', 'ses', 'ResourceFetchFailed.policies', REGION)]

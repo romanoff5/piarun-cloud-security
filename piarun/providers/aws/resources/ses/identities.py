@@ -13,6 +13,9 @@ class Identities(ListedInRegion, AWSCompositeResources):
         await self._keep(self.facade.ses.get_identities(self.region), self._parse_identity)
         await self._fetch_children_of_all_resources(resources=self, scopes={
             key: {'region': self.region, 'identity_name': identity['name']} for key, identity in self.items()})
+        for identity in self.values():
+            if identity.get('policies_inventory_status') == 'failed' and not identity['policies']:
+                identity.update(policies=None, policies_count=None)  # Nobody knows whether there are any.
 
     def _parse_identity(self, raw_identity):
         name, dkim = raw_identity

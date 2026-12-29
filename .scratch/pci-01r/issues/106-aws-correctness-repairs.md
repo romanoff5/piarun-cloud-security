@@ -25,3 +25,5 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | X-06 | `ec2-security-group-opens-icmp-to-all` | More: ICMPv6 from `::/0`, also in parts. The level "warning" stays |
 | X-80 | – | Findings are not incomplete any more only because of an ended peering connection |
 | X-65 | Rules about metric filters and alarms | A security event that only the hidden filter watched counts as watched |
+| X-69 | `ses-identity-world-*-policy`, `sns-topic-world-*-policy` | An identity or a topic whose policies were not read counts as unknown and not as checked. No other finding changes |
+| X-70 | Every rule | More, if AWS returns a resource that cannot be read: those after it in its list are judged now |
