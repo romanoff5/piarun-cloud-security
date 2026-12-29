@@ -21,9 +21,11 @@ def _join_log(data, keys, log):
         else:
             logging.getLogger('scout').debug('The flow log %s is for the deleted VPC %s', key, resource)
     elif resource.startswith('subnet-'):
-        # Open question: a subnet that was deleted is a failure, unlike a VPC.
-        place = data.subnet_places[resource]
-        _add_log(regions[place['region']]['vpcs'][place['vpc_id']]['subnets'][resource], key)
+        place = data.subnet_places.get(resource)
+        if place is None:  # If the subnets could not be read, the collector has left a gap.
+            logging.getLogger('scout').debug('The flow log %s is for the deleted subnet %s', key, resource)
+        else:
+            _add_log(regions[place['region']]['vpcs'][place['vpc_id']]['subnets'][resource], key)
     else:
         logging.getLogger('scout').warning('The flow log %s is for %s, which is neither a VPC nor a subnet', key, resource)
 

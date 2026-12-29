@@ -114,8 +114,8 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 - **What a cluster that names one of them does not say is taken from the clusters before it in the same Region** *(open question, X-59)*: the last named group and the last named subnets are remembered, each until another cluster names one, also if they are unknown.
 - The VPC is that of the remembered group in `group_places`; if the group is not there, that of the last of the remembered subnets that is in `subnet_places`. With neither: a warning in the log, and the cluster stays.
 - With a VPC, the cluster is added to `vpcs[VPC]['clusters'][ID]`, the same object. After all clusters of the Region were looked at, those that were added are taken out of `EMR-UNKNOWN-VPC`, in their order.
-- If a cluster got its VPC from subnets and two or more of them are known, taking out ends after this cluster, and that is a failure *(open question)*: those after it are in both places.
-- `EMR-UNKNOWN-VPC` goes away if no cluster is left in it, also if there was none, but not after such a failure.
+- It is normal that a cluster names several subnets that are known: AWS chooses one of them, and all are in the same VPC. No failure (X-78; the first version stopped there).
+- `EMR-UNKNOWN-VPC` goes away if no cluster is left in it, also if there was none.
 - A Region without `vpcs` or without `EMR-UNKNOWN-VPC` stays as it is. `clusters` is necessary; a failure costs the Region.
 
 **16. Names of networks** *(walk)*: `network_names.add_to(port)` for every port of every rule, in both directions. A failure costs the other ports of the same protocol.
@@ -155,7 +155,8 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 
 - In a state `.` becomes `_`. Without a kind of state, and if the state is empty or `None`, the list is directly under the kind. If the kind already has the other form, that is a failure.
 - The state is necessary, also for a resource without groups. If the field with the groups is missing, the resource uses none, without a failure. A single value in place of a list is one group.
-- The group is that of the same Region and VPC. An unknown group is a failure that ends the groups of this resource; those before it stay. The only exception: in `elb`, an unknown group of the VPC `ec2_classic` (a constant of `piarun.providers.aws`) is no failure.
+- The group is that of the same Region and VPC. An unknown group is a failure that ends the groups of this resource; those before it stay. The first exception: in `elb`, an unknown group of the VPC `ec2_classic` (a constant of `piarun.providers.aws`) is no failure.
+- A cluster of EMR in the state `TERMINATED` or `TERMINATED_WITH_ERRORS` uses no group any more, and AWS still lists it when its groups are deleted. For such a cluster an unknown group is no failure either: a debug message in the log, and the next field follows (X-78). A group that is known still names the cluster. In every other state, also `TERMINATING`, an unknown group stays a failure.
 - For `emr`, a failure with the first field does not cost the second one.
 
 **20. Roles of stacks** *(walk)* (`regions.REGION.stacks`). `RoleARN` leaves the stack, and `iam_role` is `{'name': …, 'id': …}` of the role in IAM with this `arn`; both `None` if there is none, also if IAM was not selected. If the roles cannot be read at all, `iam_role` is `None`, and that is a failure. One role without `arn` or `name` is a failure too and costs only itself: the stacks with other roles get them; a stack whose role has no `name` gets `None` as `iam_role`.
@@ -169,7 +170,7 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 **21. Flow logs** *(walk)* (`regions.REGION.flow_logs`), by the necessary `resource_id`. Lists are `flow_logs`, and each ID is in them once. A failure costs only this log.
 
 - `vpc-…`: the VPC in the same Region and every one of its `subnets`, which are necessary. An unknown VPC was deleted: a debug message in the log, no failure.
-- `subnet-…`: the subnet at its place in `subnet_places`. An unknown one is a failure *(open question)*.
+- `subnet-…`: the subnet at its place in `subnet_places`. An unknown one was deleted, like an unknown VPC: a debug message in the log, no failure (X-78). If the subnets could not be read, the collector has left a gap for `vpc`.
 - Anything else: a warning in the log, no failure.
 
 **21. Peering connections** *(walk)* (`regions.REGION.peering_connections`). A failure costs only this one, and it has no `peer_info` then.

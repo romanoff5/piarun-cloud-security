@@ -1,7 +1,6 @@
 """The VPC of EMR clusters. AWS does not name it, but the security group or the subnets of a cluster tell it."""
 import logging
 
-from piarun.providers.aws import report_failure
 from piarun.providers.aws.resources.emr.vpcs import UNKNOWN_VPC
 from piarun.providers.aws.steps.walk import join_each
 
@@ -10,13 +9,13 @@ def place_clusters(data):
     """Move the clusters of each Region into their VPC."""
     def join(_, vpcs):
         if UNKNOWN_VPC in vpcs:
-            placed = _add_to_vpcs(vpcs, _possible_vpcs(data, vpcs[UNKNOWN_VPC]['clusters']))
+            placed = _add_to_vpcs(vpcs, _with_vpcs(data, vpcs[UNKNOWN_VPC]['clusters']))
             _take_out(vpcs, placed)
     join_each('The EMR clusters', data.services['emr'], 'regions.*.vpcs', join)
 
 
-def _possible_vpcs(data, clusters):
-    """Every cluster that names a group or subnets, with its ID and its VPC, or with the VPC of each subnet that is known."""
+def _with_vpcs(data, clusters):
+    """Every cluster that names a group or subnets, with its ID and its VPC, or None if the VPC is unknown."""
     # Open question (X-59): what a cluster does not name is taken from the clusters before it.
     group, subnets = None, []
     for key, cluster in clusters.items():
@@ -28,35 +27,33 @@ def _possible_vpcs(data, clusters):
         else:
             logging.getLogger('scout').warning('The EMR cluster %s names neither a security group nor subnets', key)
             continue
-        yield key, cluster, _vpcs_of(data, group, subnets)
+        yield key, cluster, _vpc_of(data, group, subnets)
 
 
-def _vpcs_of(data, group, subnets):
+def _vpc_of(data, group, subnets):
+    """The VPC of the group, or else of the subnets: a cluster can name several, all in one VPC, and AWS chooses one."""
     if group in data.group_places:
-        return [data.group_places[group]['vpc_id']]
-    return [data.subnet_places[subnet]['vpc_id'] for subnet in subnets if subnet in data.subnet_places]
+        return data.group_places[group]['vpc_id']
+    known = [data.subnet_places[subnet]['vpc_id'] for subnet in subnets if subnet in data.subnet_places]
+    return known[-1] if known else None
 
 
 def _add_to_vpcs(vpcs, clusters):
-    """Add each cluster to the last of its VPCs. Returns the IDs of the added ones, each with the number of its VPCs."""
+    """Add each cluster to its VPC. Returns the IDs of the added ones."""
     placed = []
-    for key, cluster, found in clusters:
-        if found:
-            vpcs.setdefault(found[-1], {}).setdefault('clusters', {})[key] = cluster
-            placed.append((key, len(found)))
-        else:
+    for key, cluster, vpc in clusters:
+        if vpc is None:
             logging.getLogger('scout').warning('The VPC of the EMR cluster %s is unknown', key)
+        else:
+            vpcs.setdefault(vpc, {}).setdefault('clusters', {})[key] = cluster
+            placed.append(key)
     return placed
 
 
 def _take_out(vpcs, placed):
     """Remove the placed clusters from those without a VPC."""
     clusters = vpcs[UNKNOWN_VPC]['clusters']
-    for key, count in placed:
+    for key in placed:
         del clusters[key]
-        if count > 1:  # Open question: the clusters after this one stay here too.
-            report_failure(f'The EMR clusters after {key} are also shown without a VPC: {count} subnets of {key} are known, '
-                           'and only one was expected')
-            return
     if not clusters:
         del vpcs[UNKNOWN_VPC]

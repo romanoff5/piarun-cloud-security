@@ -1,5 +1,6 @@
 """Which resources use a security group."""
 from functools import partial
+import logging
 from typing import NamedTuple
 
 from piarun.providers.aws import ec2_classic, report_failure
@@ -27,6 +28,8 @@ USES = (
     Use('rds', 'instances', 'DBInstanceStatus', ('VpcSecurityGroups',), 'VpcSecurityGroupId'),
     Use('redshift', 'clusters', 'ClusterStatus', ('VpcSecurityGroups',), 'VpcSecurityGroupId'))
 
+ENDED = ('TERMINATED', 'TERMINATED_WITH_ERRORS')  # AWS still lists such a cluster when its groups are deleted.
+
 
 def name_users_of_groups(data):
     for use in USES:
@@ -43,7 +46,7 @@ def _name_user(data, use, keys, resource):
     state = state.replace('.', '_') if state else None
     for field in use.groups:
         with reported(f'{field} of {key} in {use.service}, {region}, {vpc}'):
-            for group in _groups(data, use, (region, vpc), _group_ids(resource, field, use.group_id)):
+            for group in _groups(data, use, state, (region, vpc), _group_ids(resource, field, use.group_id)):
                 _users(group, use, state).append({'id': key, 'name': resource['name']})
 
 
@@ -63,15 +66,25 @@ def _group_ids(resource, field, group_id):
         yield entry[group_id] if group_id else entry
 
 
-def _groups(data, use, place, group_ids):
+def _groups(data, use, state, place, group_ids):
     for group_id in group_ids:
         try:
             group = security_group(data, *place, group_id)
         except LookupError:
             if use.service == 'elb' and place[1] == ec2_classic:
                 continue  # Without a VPC, a load balancer has a group of AWS that EC2 does not list.
+            if use.service == 'emr' and state in ENDED and _is_deleted(data, place, group_id):
+                logging.getLogger('scout').debug('A terminated EMR cluster names the deleted security group %s', group_id)
+                continue
             raise
         yield group
+
+
+def _is_deleted(data, place, group_id):
+    """Whether EC2 was read and does not have the group. The VPC of a cluster can be unknown, and EC2 does not have it then."""
+    region, vpc = place
+    vpcs = data.services['ec2']['regions'][region]['vpcs']
+    return group_id is not None and (vpc not in vpcs or 'security_groups' in vpcs[vpc])
 
 
 def _users(group, use, state):

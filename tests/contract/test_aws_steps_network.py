@@ -99,9 +99,8 @@ def test_a_vpc_and_its_subnets_name_their_flow_logs(resources, vpc, subnets):
     assert [subnet.get('flow_logs') for subnet in found['subnets'].values()] == subnets
 
 
-def test_a_flow_log_of_an_unknown_subnet_costs_no_other_one():
-    services = join_with_failure(flow_logs('subnet-deleted', 'subnet-1'))
-    assert place(services, 'vpc', 'subnets', 'subnet-1', 'flow_logs') == ['fl-1']
+def test_a_flow_log_of_a_deleted_subnet_is_no_failure():
+    assert place(join(flow_logs('subnet-deleted', 'subnet-1')), 'vpc', 'subnets', 'subnet-1', 'flow_logs') == ['fl-1']
 
 
 def side(vpc, owner=ACCOUNT, region=REGION):

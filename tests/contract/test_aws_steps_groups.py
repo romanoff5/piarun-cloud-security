@@ -147,6 +147,33 @@ def test_a_cluster_with_an_unread_group_stays_without_a_vpc():
     assert emr(one=cluster(EmrManagedMasterSecurityGroup='unread'))[0] == {'EMR-UNKNOWN-VPC': ['one']}
 
 
+@pytest.mark.parametrize('state,fails', [
+    ('TERMINATED', False), ('TERMINATED_WITH_ERRORS', False), ('TERMINATING', True), ('RUNNING', True)])
+def test_only_a_terminated_cluster_may_name_deleted_groups(state, fails):
+    names = {'EmrManagedMasterSecurityGroup': 'gone', 'EmrManagedSlaveSecurityGroup': 'gone too'}
+    one, other = {**cluster(**names), 'Status': {'State': state}}, cluster(EmrManagedMasterSecurityGroup='sg-1')
+    services = {'ec2': ec2([group('sg-1')]), 'vpc': network(),
+                'emr': in_vpc('EMR-UNKNOWN-VPC', clusters={'one': one, 'other': other})}
+    joined = (join_with_failure if fails else join)(services)
+    assert used_by(joined) == {'emr': {'resource_type': {'clusters': {'WAITING': [{'id': 'other', 'name': 'c'}]}}}}
+
+
+def test_a_terminated_cluster_still_names_a_group_that_is_there():
+    one = {**cluster(EmrManagedMasterSecurityGroup='sg-1', EmrManagedSlaveSecurityGroup='gone'),
+           'Status': {'State': 'TERMINATED'}}
+    services = join({'ec2': ec2([group('sg-1')]), 'vpc': network(),
+                     'emr': in_vpc('EMR-UNKNOWN-VPC', clusters={'one': one})})
+    assert used_by(services) == {'emr': {'resource_type': {'clusters': {'TERMINATED': [{'id': 'one', 'name': 'c'}]}}}}
+
+
+def test_clusters_that_name_several_subnets_are_shown_once():
+    several = cluster(RequestedEc2SubnetIds=['subnet-1', 'subnet-2'])
+    services = join({'ec2': ec2(), 'vpc': network(('subnet-1', 'subnet-2')),
+                     'emr': in_vpc('EMR-UNKNOWN-VPC', clusters={'one': several, 'two': several, 'three': several})})
+    found = services['emr']['regions'][REGION]['vpcs']
+    assert {vpc: list(inside['clusters']) for vpc, inside in found.items()} == {VPC: ['one', 'two', 'three']}
+
+
 def test_without_clusters_no_unknown_vpc_is_shown():
     assert emr()[0] == {}
 
