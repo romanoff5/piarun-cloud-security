@@ -1,0 +1,37 @@
+{
+  "component": "Kubernetes read-only RBAC contract and operation allowlist",
+  "ticket": ".scratch/pci-10a/issues/05-rbac.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": ["piarun/providers/kubernetes/rbac.py", ".scratch/pci-10a/rbac/kspm-read-only.yaml"],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/permissions-v1.md",
+      "used_for": "Approved resource, scope, verb and non-resource path grants"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+      "used_for": "Role and binding scope, exact non-resource rules and additive authorization"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/reference/using-api/api-concepts/",
+      "used_for": "Collection URLs, namespace scoping and pagination parameters"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/kubernetes/capabilities.py, discovery.py and transport.py",
+      "used_for": "Reuse the approved resource catalog and enforce the operation boundary before authenticated transport"
+    }
+  ],
+  "decisions": [
+    "Ship distinct role definitions for namespace binding and cluster binding without binding an identity.",
+    "Allow only exact approved GET routes with scoped list pagination through the existing transport."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.05 and read-only permissions matrix"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Branch-local provenance. Roles were not applied. Read-side field projection and live authorization remain later gates."
+}

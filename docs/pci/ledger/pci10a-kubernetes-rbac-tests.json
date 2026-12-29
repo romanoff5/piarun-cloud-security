@@ -1,0 +1,24 @@
+{
+  "component": "Kubernetes RBAC manifest parity and offline authorization checks",
+  "ticket": ".scratch/pci-10a/issues/05-rbac.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": ["tests/test_pci_10a_rbac_manifest.py", "tests/test_pci_10a_rbac_transport.py"],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/05-rbac.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Expected manifest grants, deny-by-default operations and unknown evidence on denial"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/reference/access-authn-authz/authorization/",
+      "used_for": "Resource versus non-resource request attributes and synthetic denial cases"
+    }
+  ],
+  "decisions": ["Check the role definitions against the approved matrix and exercise forbidden requests with a mocked connector."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.05 and independent expected outcomes"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "reviewer": "pending",
+  "limits": "No RBAC object creation, Kubernetes authentication, API deployment or real cluster traffic."
+}

@@ -26,6 +26,7 @@ _MESSAGES = {
     'sdk_unavailable': 'Install the locally approved Kubernetes SDK 37.0.3 environment.',
     'client_start_failed': 'The Kubernetes client could not be opened.',
     'request_outside_session': 'The request must be a read at the approved HTTPS origin.',
+    'operation_not_allowed': 'The Kubernetes operation is outside the approved read-only scope.',
     'credential_override': 'The request attempted to override the session credentials.',
     'redirect_refused': 'The Kubernetes endpoint redirected the request. Verify the approved server origin.',
     'unauthenticated': 'The Kubernetes API rejected the credential. Check its validity, expiry and scope.',

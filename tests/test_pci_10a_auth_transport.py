@@ -139,13 +139,13 @@ def test_real_http_middleware_blocks_unapproved_requests_and_closes_pool(pair, m
 
     async def read(client):
         try:
-            return await client.call_api(method, url + '/synthetic')
+            return await client.call_api(method, url + '/version')
         finally:
             pools.append(client.rest_client.pool_manager)
 
     async def run():
         async with open_session(TARGET, token_credentials(pair)) as session:
-            with pytest.raises(SessionError, match='approved HTTPS origin'):
+            with pytest.raises(SessionError, match='read-only scope' if method == 'POST' else 'approved HTTPS origin'):
                 await session.call(read)
         assert pools[0].closed and not pools[0].trust_env
 
@@ -158,7 +158,7 @@ def test_transport_closes_rejected_response_before_sdk_decodes_it(status, code):
     response = Mock(status=status, headers={'location': 'https://foreign.invalid/' + CANARY})
     handler = AsyncMock(return_value=response)
     middleware = transport._bound_read(URL(TARGET.origin))
-    request = SimpleNamespace(method='GET', url=URL(TARGET.origin + '/synthetic'), headers=CIMultiDict())
+    request = SimpleNamespace(method='GET', url=URL(TARGET.origin + '/version'), headers=CIMultiDict(), body=b'')
     with pytest.raises(SessionError) as error:
         asyncio.run(middleware(request, handler))
     assert error.value.code == code and CANARY not in str(error.value)
@@ -170,7 +170,7 @@ def test_transport_rejects_replaced_or_duplicate_authorization():
     bearer = 'Bearer ' + CANARY
     handler = AsyncMock(return_value=Mock(status=200))
     middleware = transport._bound_read(URL(TARGET.origin), bearer)
-    request = SimpleNamespace(method='GET', url=URL(TARGET.origin + '/synthetic'), headers=CIMultiDict())
+    request = SimpleNamespace(method='GET', url=URL(TARGET.origin + '/version'), headers=CIMultiDict(), body=b'')
     asyncio.run(middleware(request, handler))
     assert request.headers['Authorization'] == bearer
     handler.reset_mock()

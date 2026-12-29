@@ -11,8 +11,9 @@ from typing import TYPE_CHECKING
 from piarun.providers.kubernetes.auth import SessionError
 from piarun.providers.kubernetes.capabilities import ApiResource, Capability, CapabilityState, RESOURCE_SCOPES
 from piarun.providers.kubernetes.discovery_formats import (
-    InvalidDiscovery, advertised, group_catalog, group_offer, group_version, resource_list,
+    InvalidDiscovery, advertised, group_catalog, group_offer, resource_list,
 )
+from piarun.providers.kubernetes.rbac import version_path
 
 if TYPE_CHECKING:
     from kubernetes.aio.client import ApiClient
@@ -81,7 +82,7 @@ async def _group(session: KubernetesSession, group: str, names: set[str], entry:
         return _all({group: names}, _unavailable(_STATE.UNSUPPORTED, 'DiscoveryStableVersionUnavailable', path))
     if offer.resources is not None:
         return _capabilities(group, names, offer.resources, path, aggregated=True)
-    return await _unaggregated(session, group, names, f'{path}/{group_version(group)}')
+    return await _unaggregated(session, group, names, version_path(group))
 
 
 async def _unaggregated(

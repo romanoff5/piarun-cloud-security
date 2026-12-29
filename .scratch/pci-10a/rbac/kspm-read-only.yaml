@@ -1,0 +1,52 @@
+# Bind this role with a RoleBinding in each approved namespace.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: piarun-kspm-namespaced-read
+rules:
+  - apiGroups: [""]
+    resources: [persistentvolumeclaims, pods, serviceaccounts, services]
+    verbs: [list]
+  - apiGroups: [apps]
+    resources: [daemonsets, deployments, statefulsets]
+    verbs: [list]
+  - apiGroups: [batch]
+    resources: [cronjobs, jobs]
+    verbs: [list]
+  - apiGroups: [networking.k8s.io]
+    resources: [ingresses, networkpolicies]
+    verbs: [list]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [rolebindings, roles]
+    verbs: [list]
+---
+# Bind this role at cluster scope only for the approved scan identity.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: piarun-kspm-cluster-read
+rules:
+  - apiGroups: [""]
+    resources: [namespaces, nodes, persistentvolumes]
+    verbs: [list]
+  - apiGroups: [admissionregistration.k8s.io]
+    resources: [validatingadmissionpolicies, validatingadmissionpolicybindings]
+    verbs: [list]
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [clusterrolebindings, clusterroles]
+    verbs: [list]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [list]
+  - nonResourceURLs:
+      - /version
+      - /api
+      - /apis
+      - /api/v1
+      - /apis/admissionregistration.k8s.io/v1
+      - /apis/apps/v1
+      - /apis/batch/v1
+      - /apis/networking.k8s.io/v1
+      - /apis/rbac.authorization.k8s.io/v1
+      - /apis/storage.k8s.io/v1
+    verbs: [get]
