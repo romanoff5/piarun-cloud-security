@@ -1,5 +1,38 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.06
+
+- Resumed isolated `ticket-58` from `f0bdf5595a08c9dcbf4681b615a35800e6672243`, with `origin/main` at
+  `feb7b9a9d2f1c786afc2828cf4976bbd592a7ff9`. Implementation `99b9ecf0c963d49c87efccf699da3c43ae98ed53` adds
+  `provider.py`, `projection.py`, `pages.py`, `collection_stream.py`, `normalize.py`, `resource_fields.py`, `workload_fields.py`,
+  `cluster_version.py` and `responses.py` under `piarun/providers/kubernetes`. `discovery.py` reuses the bounded response reader.
+  Added `tests/test_pci_10a_collection.py` and `tests/test_pci_10a_collection_boundaries.py`, and the branch-local
+  [component](../../docs/pci/ledger/pci10a-kubernetes-collection.json) and
+  [test](../../docs/pci/ledger/pci10a-kubernetes-collection-tests.json) ledger entries. The following local commit records
+  [ticket acceptance](issues/06-collection.md). AWS remains in its separate worktree.
+- The approved 21 resource list routes yield typed and scope-stable inventory when a trusted read-side projection is supplied.
+  RBAC alone permits response fields that could include credentials or raw workload contents. The adapter limits native SDK reads to
+  the approved discovery and version endpoints and emits explicit gaps when a safe projection is unavailable. The 24 grants, 47 controls,
+  shared interfaces, SDK pin and package configuration are preserved. Independent provenance uses approved planning, official Kubernetes
+  documentation and previously accepted Piarun code. Reviewer signoff belongs to the later provenance gate.
+- Reused the isolated Python 3.14.4 environment on Windows with `kubernetes 37.0.3`, `pytest 9.2.0` and `mccabe 0.7.0`.
+  The repository offline guard and a fresh `python -B -` process rejecting `ScoutSuite` and `piarun.providers.aws` imports ran
+  `pytest.main` with this selection. **335 tests passed**, including 21 new cases. No skips, xfails or warnings were reported.
+  The run exercised contracts and guards without measuring unrelated providers' rule coverage.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+  PowerShell expanded `tests/test_pci_10a_*.py` before starting Python. Scoped architecture ratchet and import-boundary checks passed for
+  28 independent Kubernetes files and tests, including the 200-line new-source limit. `python -B tools/pci_ledger.py` passed with
+  645 governed files and 103 entries. `python -m pip check` and `git diff --check` passed. The first runs identified two functions over
+  the cognitive limit, a test checking a code as exception text, and missing ledger entries. All were resolved before committing.
+  Whole-tree source checks that would read inherited Kubernetes material stayed outside this session.
+- [PCI-10A.07](issues/07-workloads.md) is eligible for offline work. Cluster deployments still require an approved upstream projection and
+  separate validation of effective RBAC and managed compatibility. No live assessment, GitHub Actions, workload rules, deployment, push
+  or merge ran. A local revert restores the preceding isolated checkpoint without changing external state.
+
 ## 2026-12-29 · PCI-10A.05
 
 - Resumed the isolated `ticket-58` worktree from `fb299270a1ed31dd38a1b6a48bbe89ba4b2ad45e`. Verified `origin/main` on GitHub at
