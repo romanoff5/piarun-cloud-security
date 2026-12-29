@@ -1,5 +1,35 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.07
+
+- Resumed isolated `ticket-58` from `33cb8b80fc97b41df02fb50de68c9f1e4e916ed9` with the local `origin/main` tracking ref at
+  `c1112d05db200b3b2cd8f92e3795a7f89f138754`. Implementation `9c5b72c7cc28f1eed9d0c581eb12b528e763d4fa` adds `workloads.py`,
+  `workload_profile.py`, `workload_rule.py`, `workload_evidence.py`, `isolation.py`, `confinement.py`, `images.py` and `budgets.py`
+  under `piarun/rules/kubernetes`. The only provider changes are `pages.py` and `workload_fields.py`, which identify incomplete workload
+  projections and distinguish long-lived sidecars. Updated the [coverage](coverage-v1.md) and [evidence](permissions-v1.md) matrices.
+  Added `tests/test_pci_10a_workloads.py` and `tests/test_pci_10a_workload_boundaries.py` plus branch-local
+  [component](../../docs/pci/ledger/pci10a-kubernetes-workloads.json) and
+  [test](../../docs/pci/ledger/pci10a-kubernetes-workloads-tests.json) provenance. This local commit records [acceptance](issues/07-workloads.md).
+- Covered all 20 assigned declaration controls using the existing assessment engine. Linux/Windows applicability, scope and field conflicts
+  are handled explicitly. The rules preserve evidence from the original Pod or controller without contacting a registry or reading raw
+  workload content. All 24 read-only grants and the other 27 controls remain in place. The independent reviewer gate remains separate.
+- Ran the repository offline guard under Python 3.14.4 on Windows with `kubernetes 37.0.3`, `pytest 9.2.0` and `mccabe 0.7.0`.
+  A fresh `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before invoking `pytest.main`.
+  **418 passed**, including 69 new cases. No skips, xfails or warnings were reported.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+  PowerShell expanded `tests/test_pci_10a_*.py` before starting Python. The initial wider selection included `tests/contract/test_engine.py`,
+  whose legacy bridge import was correctly blocked. The approved independent tests exercise the engine directly. Two test imports were
+  wrapped to meet the line limit. The scoped architecture ratchet and import checks passed for 38 files. `python -B tools/pci_ledger.py`
+  passed with 653 governed files and 105 entries. `python -m pip check` and `git diff --check` passed. No inherited Kubernetes source,
+  fixtures or rule text were inspected. Full-tree gates that read inherited Kubernetes material stayed outside this session.
+- [PCI-10A.08](issues/08-identity.md) is eligible and remains unstarted. Production requires the authorized upstream projection and later
+  managed capability, packaging, registration and report gates. Kubernetes 1.38 is unverified. A local revert restores the preceding
+  implementation. The AWS worktree remained separate. No live assessment, workflow, deployment, push or merge ran.
+
 ## 2026-12-29 · PCI-10A.06
 
 - Resumed isolated `ticket-58` from `f0bdf5595a08c9dcbf4681b615a35800e6672243`, with `origin/main` at
