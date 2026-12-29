@@ -1,5 +1,45 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.03
+
+- Resumed `ticket-58` from `18044491b08f7d3e23e219dbb64decac73659996`. Verified `origin/main` at
+  `97d6e9bec538853ad880db917999329d97eb813d` without changing the concurrent AWS worktree or reconciling the branch. Implementation commit
+  `9c07db5bbf74a08ef09a47ccd1d84a109f9640b7`. The following local commit records [ticket acceptance](issues/03-auth.md).
+- Added the [Kubernetes authentication and session package](../../piarun/providers/kubernetes/), synthetic [configuration](../../tests/test_pci_10a_auth_config.py),
+  [transport](../../tests/test_pci_10a_auth_transport.py) and [lifecycle](../../tests/test_pci_10a_auth_lifecycle.py) tests, and new
+  branch-local [component](../../docs/pci/ledger/pci10a-kubernetes-auth.json) and [test](../../docs/pci/ledger/pci10a-kubernetes-auth-tests.json)
+  ledgers. Reconciliation of provenance with current `main` remains a later integration step. This slice implements independent behavior,
+  compatibility and recorded provenance under the [programme charter](../pci-programme/spec.md). Rollback is a local revert.
+- Authentication binds a caller-assigned cluster account to an explicit context and pinned HTTPS origin. The provider accepts approved
+  inline kubeconfig or explicit static bearer/certificate credentials with an explicit CA. File references, exec/plugin auth, cloud
+  helpers, TLS bypass and ambient discovery are rejected. Initialization is entirely local. Reads use bounded, run-scoped clients and
+  sanitized diagnostics. SDK close cancels and drains active work. Temporary client-key files are removed before the client is yielded.
+- **Local SDK setup.** Used a dedicated Python 3.14.4 Windows AMD64 virtual environment. Installed published wheels with
+  `--isolated --disable-pip-version-check --no-input --only-binary=:all: --index-url https://pypi.org/simple`. Requested
+  `kubernetes==37.0.3`, `python-dateutil==2.9.0.post0`, `pytest==9.2.0`, `pytest-cov==7.1.0`, `mccabe==0.7.0`,
+  `boto3==1.43.123`, `azure-identity==1.27.1`, `google-auth==2.62.0` and `grpcio==1.85.1`. The relevant resolved additions were
+  `aiohttp==3.14.5`, `aiohttp-retry==2.9.1`, `PyYAML==6.0.5`, `cryptography==51.0.1` for the synthetic certificate tests and
+  `botocore==1.43.127` for the guard. `python -m pip check` passed. This is an isolated development environment, with packaging and
+  the licence/advisory assessment of the final distribution deferred. The earlier Python/dateutil constraints and SDK pin still apply.
+- **Offline test selection.** 217 passed, including 59 new cases. Ran the selection below under the repository offline guard, using
+  `python -B -` to install a fresh import finder rejecting `ScoutSuite` and `piarun.providers.aws` before calling `pytest.main` with
+  these arguments. No tests skipped, xfailed or emitted warnings. The coverage footer reflects fixture catalog validation only.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_auth_config.py tests/test_pci_10a_auth_transport.py tests/test_pci_10a_auth_lifecycle.py tests/test_pci_10a_contract.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- **Quality and provenance.** The architecture ratchet, import boundary check and 127-character check passed for all eight added Python
+  files. The first run identified an overlong test line and six test parameters. Both were corrected. `python -B tools/pci_ledger.py`
+  passed with 632 governed files and 97 entries. `git diff --check` passed. Whole-tree source checks that would read inherited
+  Kubernetes material were kept outside this session. Codex used the approved Piarun contracts, official kubeconfig and authentication
+  documentation, and the tag `v37.0.3` async SDK interface. No inherited Kubernetes implementation or reviewer source notes were read.
+- **Remaining gates.** Ticket 04 may start with this session boundary. The 47 controls and 24 grants are unchanged planning requirements.
+  Verify actual discovery and collection separately. Static opaque credentials without local expiry depend on API authentication.
+  Verify live identity and managed compatibility only under the later approved gates. A hard exit during temporary TLS-file setup
+  remains a host-side residual risk. Distribution, compatibility integration, the AWS Independence Gate and the default switch remain
+  separate. No live assessment, deployment or CI ran. No push or merge.
+
 ## 2026-12-29 · PCI-10A.02 closeout
 
 - Resumed `ticket-58` from `bcf4cf857e4d0ee1555a280141e5085314a60db6` in the existing isolated worktree. The matrix and review handoff
