@@ -18,8 +18,9 @@ from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.ecr_public import ECRPublicFacade
 from piarun.providers.aws.facade.ecs_public import ECSPublicFacade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
+from piarun.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
 from piarun.providers.aws.resources.eks_public.clusters import Clusters
 
 
@@ -110,10 +111,9 @@ def test_ecs_task_definition_stubber_and_no_environment_secrets_in_output():
                     rows = await ECSPublicFacade(object(), ACCOUNT).get_task_definitions(REGION)
                 stub.assert_no_pending_responses()
             assert len(rows) == 1
-            collection = TaskDefinitions(SimpleNamespace(), REGION)
             # Normalized output is intentionally not a copy of the AWS response.
-            collection.facade = SimpleNamespace(
-                ecs=SimpleNamespace(get_task_definitions=AsyncMock(return_value=rows)))
+            tasks = SimpleNamespace(get_task_definitions=AsyncMock(return_value=rows))
+            collection = TaskDefinitions(SimpleNamespace(secret_detector=SECRET_DETECTOR, ecs=tasks), REGION)
             await collection.fetch_all()
             resource = next(iter(collection.values()))
             data = json.dumps(resource)

@@ -5,8 +5,8 @@ from ScoutSuite.bridge.aws_collectors import (
     EKSPublic, ElastiCache, ELB, ELBv2, EMR, EventBridge, GlueAudit, GuardDutyPublic, IAM, IdentityCenter, Inspector2,
     Kinesis, KMS, Lambdas, MaciePublic, MSK, NetworkFirewallPublic, OpenSearch, Organizations, RDS, Redshift, Route53,
     S3, SecretsManager, SecurityHubPublic, SES, SNS, SQS, SSMPublic, StepFunctions, VPC, WAFv2Public)
-from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
-from ScoutSuite.providers.aws.resources.sagemaker.base import SageMaker
+from ScoutSuite.bridge.aws_collectors import ECSPublic
+from ScoutSuite.bridge.aws_collectors import SageMaker
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
 # Try to import proprietary services

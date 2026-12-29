@@ -1,5 +1,4 @@
-from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_base import Regions
+from piarun.providers.aws import Regions
 
 from .notebooks import Notebooks
 from .domains import Domains
@@ -13,5 +12,5 @@ class SageMaker(Regions):
         (Models, 'models'),
     ]
 
-    def __init__(self, facade: AWSFacade):
+    def __init__(self, facade):
         super().__init__('sagemaker', facade)

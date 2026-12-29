@@ -47,6 +47,7 @@ from piarun.providers.aws.facade.redshift import RedshiftFacade
 from piarun.providers.aws.facade.route53 import Route53Facade
 from piarun.providers.aws.facade.s3 import S3Facade
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
+from piarun.providers.aws.facade.sagemaker import SageMakerFacade
 from piarun.providers.aws.facade.secretsmanager import SecretsManagerFacade
 from piarun.providers.aws.facade.securityhub import SecurityHubPublicFacade
 from piarun.providers.aws.facade.ses import SESFacade
@@ -79,6 +80,7 @@ from piarun.providers.aws.resources.ec2.direct_https import (
 from piarun.providers.aws.resources.ec2.p2_checks import annotate_egress, annotate_ssh_key_reuse, assess_account_imds_defaults
 from piarun.providers.aws.resources.ec2.p4a_monitoring import classify_detailed_monitoring
 from piarun.providers.aws.resources.ecr_public.base import ECRPublic
+from piarun.providers.aws.resources.ecs_public.base import ECSPublic
 from piarun.providers.aws.resources.efs.base import EFS
 from piarun.providers.aws.resources.eks_public.base import EKSPublic
 from piarun.providers.aws.resources.elasticache.base import ElastiCache
@@ -109,6 +111,7 @@ from piarun.providers.aws.resources.rds.base import RDS
 from piarun.providers.aws.resources.redshift.base import Redshift
 from piarun.providers.aws.resources.route53.base import Route53
 from piarun.providers.aws.resources.s3.base import S3
+from piarun.providers.aws.resources.sagemaker.base import SageMaker
 from piarun.providers.aws.resources.secret_detector import SecretDetector
 from piarun.providers.aws.resources.secretsmanager.base import SecretsManager
 from piarun.providers.aws.resources.securityhub.base import SecurityHubPublic
@@ -127,8 +130,8 @@ __all__ = [
     'AthenaAuditFacade', 'BackupPublic', 'BackupPublicFacade', 'BedrockFacade', 'BedrockPublic', 'Certificates',
     'CloudFormation', 'CloudFormationFacade', 'CloudFront', 'CloudFrontFacade', 'CloudTrail', 'CloudTrailFacade',
     'CloudWatch', 'CloudWatchFacade', 'CodeBuild', 'CodeBuildFacade', 'CognitoPublic', 'CognitoPublicFacade',
-    'Config', 'ConfigFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade',
-    'DynamoDB', 'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublicFacade', 'EFS',
+    'Config', 'ConfigFacade', 'DirectConnect', 'DirectConnectFacade', 'DocDBPublic', 'DocDBPublicFacade', 'DynamoDB',
+    'DynamoDBFacade', 'EC2', 'EC2Facade', 'ECRPublic', 'ECRPublicFacade', 'ECSPublic', 'ECSPublicFacade', 'EFS',
     'EFSFacade', 'EKSPublic', 'EKSPublicFacade', 'ELB', 'ELBFacade', 'ELBv2', 'ELBv2Facade', 'EMR', 'EMRFacade',
     'ElastiCache', 'ElastiCacheFacade', 'EventBridge', 'EventBridgeFacade', 'GlueAudit', 'GlueAuditFacade',
     'GuardDutyPublic', 'GuardDutyPublicFacade', 'IAM', 'IAMFacade', 'IdentityCenter', 'IdentityCenterFacade',
@@ -137,9 +140,9 @@ __all__ = [
     'NetworkFirewallPublic', 'OpenSearch', 'OpenSearchFacade', 'Organizations', 'OrganizationsFacade',
     'PaginationError', 'RDS', 'RDSFacade', 'Redshift', 'RedshiftFacade', 'Route53', 'Route53Facade', 'S3',
     'S3AdvancedFacade', 'S3Facade', 'SES', 'SESFacade', 'SNS', 'SNSFacade', 'SQS', 'SQSFacade', 'SSMPublic',
-    'SSMPublicFacade', 'SecretDetector', 'SecretsManager', 'SecretsManagerFacade', 'SecurityHubPublic',
-    'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs', 'WAFv2Public',
-    'WAFv2PublicFacade', '_public_ipv6', 'analyze_policy', 'annotate_egress', 'annotate_ssh_key_reuse',
+    'SSMPublicFacade', 'SageMaker', 'SageMakerFacade', 'SecretDetector', 'SecretsManager', 'SecretsManagerFacade',
+    'SecurityHubPublic', 'SecurityHubPublicFacade', 'StepFunctions', 'StepFunctionsFacade', 'VPC', 'Vpcs',
+    'WAFv2Public', 'WAFv2PublicFacade', '_public_ipv6', 'analyze_policy', 'annotate_egress', 'annotate_ssh_key_reuse',
     'assess_account_imds_defaults', 'build_aws_coverage_matrix', 'build_relationship_graph', 'check_domains',
     'classify_default_vpc_gateway', 'classify_detailed_monitoring', 'classify_direct_public_https',
     'collect_token_pages', 'disabled_catalog', 'disabled_result', 'exit_code', 'extend_relationship_graph_b2',

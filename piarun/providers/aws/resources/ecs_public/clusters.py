@@ -1,13 +1,9 @@
 """Preserve ECS cluster identifiers and operational security metadata."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
+from piarun.providers.aws import RegionResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
 
 
-class Clusters(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Clusters(RegionResources):
     async def fetch_all(self):
         for row in await self.facade.ecs.get_clusters(self.region):
             parsed = self._parse_cluster(row)

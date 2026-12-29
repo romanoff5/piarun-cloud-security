@@ -3,11 +3,8 @@ from importlib import import_module
 
 from ScoutSuite.bridge import aws_collectors
 from ScoutSuite.bridge.aws_base import AWSBaseFacade, build_region_list, get_aws_account_id, get_partition_name
-from ScoutSuite.providers.aws.resources.secret_detection import (
-    DETECTOR_VERSION, detect_in_text, detect_in_variables, summarize_variable)
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 
-# The collectors in piarun get the detector from the program, because its patterns are inherited.
-SECRET_DETECTOR = aws_collectors.SecretDetector(DETECTOR_VERSION, detect_in_text, detect_in_variables, summarize_variable)
 ACCOUNT = ('owner_id',)
 # service: module in this folder or the same one of piarun, class, and the attributes of AWSFacade after the session.
 SERVICES = {
@@ -55,7 +52,7 @@ SERVICES = {
     'route53': ('route53', 'Route53Facade', ()),
     's3': ('s3', 'S3Facade', ()),
     's3_advanced': ('s3_advanced', 'S3AdvancedFacade', ACCOUNT),
-    'sagemaker': ('sagemaker', 'SageMakerFacade', ()),
+    'sagemaker': ('sagemaker', 'SageMakerFacade', ('secret_detector',)),
     'secretsmanager': ('secretsmanager', 'SecretsManagerFacade', ()),
     'securityhub': ('securityhub', 'SecurityHubPublicFacade', ()),
     'ses': ('ses', 'SESFacade', ()),

@@ -292,12 +292,6 @@
     "parameters": 6
    }
   },
-  "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
-   "TaskDefinitions.fetch_all": {
-    "cognitive": 61,
-    "function_lines": 112
-   }
-  },
   "ScoutSuite/providers/aws/services.py": {
    "AWSServicesConfig.__init__": {
     "cyclomatic": 13,
@@ -1222,6 +1216,12 @@
     "cognitive": 20
    }
   },
+  "piarun/providers/aws/resources/ecs_public/task_definitions.py": {
+   "TaskDefinitions.fetch_all": {
+    "cognitive": 61,
+    "function_lines": 112
+   }
+  },
   "piarun/providers/aws/resources/eks_public/clusters.py": {
    "Clusters": {
     "class_lines": 158
@@ -2052,7 +2052,7 @@
   },
   "tests/test_rc9_config_secrets.py": {
    "": {
-    "file_lines": 253
+    "file_lines": 252
    }
   },
   "tests/test_rc9_secretsmanager.py": {

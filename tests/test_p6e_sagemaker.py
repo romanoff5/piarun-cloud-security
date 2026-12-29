@@ -1,12 +1,14 @@
 """SageMaker: collection, normalisation without secret values, and rules on collected resources."""
+from functools import partial
 import json
 
 import pytest
 
-from ScoutSuite.providers.aws.facade.sagemaker import SageMakerFacade
-from ScoutSuite.providers.aws.resources.sagemaker.domains import Domains
-from ScoutSuite.providers.aws.resources.sagemaker.models import Models
-from ScoutSuite.providers.aws.resources.sagemaker.notebooks import Notebooks
+from piarun.providers.aws.facade.sagemaker import SageMakerFacade
+from piarun.providers.aws.resources.sagemaker.domains import Domains
+from piarun.providers.aws.resources.sagemaker.models import Models
+from piarun.providers.aws.resources.sagemaker.notebooks import Notebooks
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 from tests.aws_collect import REGION, check_partial, check_rule, check_unknown, collect, denied, gaps, only, regional
 
 ARN = f'arn:aws:sagemaker:{REGION}:111111111111:'
@@ -15,7 +17,7 @@ SECRET = 'Sup3rSecretValue!'
 
 def scan(notebook=None, domain=None, model=None, **answers):
     """One notebook instance, one domain and one model, unless answers say otherwise."""
-    return collect('sagemaker', SageMakerFacade, {'notebooks': Notebooks, 'domains': Domains, 'models': Models}, {
+    return collect('sagemaker', partial(SageMakerFacade, secret_detector=SECRET_DETECTOR), {'notebooks': Notebooks, 'domains': Domains, 'models': Models}, {
         'ListNotebookInstances': {'NotebookInstances': [] if notebook is None else [{
             'NotebookInstanceName': 'demo', 'NotebookInstanceArn': ARN + 'notebook-instance/demo',
             'DefaultCodeRepository': f'https://user:{SECRET}@git.example.com/repo'}]},

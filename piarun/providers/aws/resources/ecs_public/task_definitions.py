@@ -1,14 +1,9 @@
 """Bounded active ECS task definitions with no secret/environment values."""
-from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.bridge.aws_base import AWSResources, get_non_provider_id
-from ScoutSuite.providers.aws.resources.secret_detection import DETECTOR_VERSION, detect_in_variables
+from piarun.providers.aws import RegionResources, get_non_provider_id
+from piarun.providers.run_context import get_current_run_context
 
 
-class TaskDefinitions(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class TaskDefinitions(RegionResources):
     @staticmethod
     def issue(reason):
         context = get_current_run_context()
@@ -70,7 +65,7 @@ class TaskDefinitions(AWSResources):
                         row['name'] for row in environment
                         if isinstance(row, dict) and isinstance(row.get('name'), str)],
                     # RC9: values are scanned in memory; only masked detections are kept.
-                    'environment_secret_detections': detect_in_variables(
+                    'environment_secret_detections': self.facade.secret_detector.find_in_variables(
                         (row.get('name'), row.get('value')) for row in environment if isinstance(row, dict)),
                     'secret_references': [
                         {'name': row.get('name'), 'value_from': row.get('valueFrom')}
@@ -121,7 +116,7 @@ class TaskDefinitions(AWSResources):
                 'has_privileged_container': any(p is True for p in privilege),
                 'writable_root_filesystem_status': filesystem_status,
                 'writable_root_filesystem_observation_complete': filesystem_known,
-                'secret_detector_version': DETECTOR_VERSION,
+                'secret_detector_version': self.facade.secret_detector.version,
                 'environment_secret_status': (
                     'detected' if any(c['environment_secret_detections'] for c in safe_containers) else
                     'unknown' if malformed or not environment_known or not safe_containers else

@@ -1,6 +1,6 @@
 import re
 
-from ScoutSuite.bridge.aws_base import AWSResources
+from piarun.providers.aws import RegionResources
 
 
 def without_credentials(url):
@@ -8,11 +8,7 @@ def without_credentials(url):
     return re.sub(r'(?<=://)[^/@]*@', '', url) if url else url
 
 
-class Notebooks(AWSResources):
-    def __init__(self, facade, region):
-        super().__init__(facade)
-        self.region = region
-
+class Notebooks(RegionResources):
     async def fetch_all(self):
         for raw in await self.facade.sagemaker.get_notebooks(self.region):
             self[raw['NotebookInstanceName']] = self._parse_notebook(raw)

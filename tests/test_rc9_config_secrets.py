@@ -23,9 +23,8 @@ from piarun.providers.aws.facade.ec2 import EC2Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.awslambda.function_evidence import add_environment
 from piarun.providers.aws.resources.ec2.user_data import user_data_evidence
-from ScoutSuite.providers.aws.facade.base import SECRET_DETECTOR
-from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
-from ScoutSuite.providers.aws.resources.secret_detection import detect_in_text, detect_in_variables
+from piarun.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR, detect_in_text, detect_in_variables
 
 ROOT = Path(__file__).resolve().parents[1]
 REGION = 'eu-central-1'
@@ -186,7 +185,7 @@ def ecs_task(containers):
             item = {'taskDefinitionArn': 'arn:aws:ecs:eu-central-1:000000000000:task-definition/app:1',
                     'family': 'app', 'revision': 1, 'status': 'ACTIVE', 'containerDefinitions': containers}
             resources = TaskDefinitions(SimpleNamespace(ecs=SimpleNamespace(
-                get_task_definitions=AsyncMock(return_value=[item]))), REGION)
+                get_task_definitions=AsyncMock(return_value=[item])), secret_detector=SECRET_DETECTOR), REGION)
             await resources.fetch_all()
             return list(resources.values())[0]
         finally:

@@ -1,11 +1,14 @@
 """Read-only configuration of SageMaker AI notebook instances, Studio domains and models."""
-from ScoutSuite.bridge.aws_collectors import ListingFacade
-from ScoutSuite.bridge.aws_base import AWSFacadeUtils, map_concurrently
-from ScoutSuite.providers.aws.resources.secret_detection import detect_in_variables
+from piarun.providers.aws import AWSFacadeUtils, map_concurrently
+from piarun.providers.aws.facade.listing import ListingFacade
 
 
 class SageMakerFacade(ListingFacade):
     SCOPE = 'sagemaker'
+
+    def __init__(self, session, secret_detector):
+        super().__init__(session)
+        self._detector = secret_detector
 
     async def get_notebooks(self, region):
         client = AWSFacadeUtils.get_client('sagemaker', self.session, region)
@@ -31,13 +34,12 @@ class SageMakerFacade(ListingFacade):
     async def _describe(self, row, region, client, method, name):
         row['_details'] = await self._read(client, region, method, **{name: row[name]})
 
-    @staticmethod
-    def _containers(details):
+    def _containers(self, details):
         """Containers without the values of their environment variables, which do not leave this module."""
         containers = [details.pop('PrimaryContainer', None), *(details.pop('Containers', None) or [])]
         return [{
             'image': container.get('Image'), 'model_data_url': container.get('ModelDataUrl'),
             'model_package': container.get('ModelPackageName'),
             'variable_names': sorted(container.get('Environment') or {}),
-            'secret_detections': detect_in_variables((container.get('Environment') or {}).items()),
+            'secret_detections': self._detector.find_in_variables((container.get('Environment') or {}).items()),
         } for container in containers if container]

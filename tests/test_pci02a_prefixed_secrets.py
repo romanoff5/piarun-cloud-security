@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from ScoutSuite.providers.aws.resources.secret_detection import detect_in_text
+from ScoutSuite.bridge.aws_secrets import detect_in_text
 
 
 VALUE = 'synthetic-Pa55'

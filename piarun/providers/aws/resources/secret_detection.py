@@ -5,9 +5,10 @@ secret value: AWS access key IDs are identifiers and are kept so the key can be
 located and rotated; private keys show only their PEM header; everything else
 is reduced to its length. Raw input text is never returned.
 """
+from functools import partial
 import re
 
-from ScoutSuite.providers.utils import secret_patterns
+from piarun.providers.aws.resources.secret_detector import SecretDetector
 
 DETECTOR_VERSION = 'rc9-secret-detection-v2'
 
@@ -49,7 +50,7 @@ def _assignments(text):
     return [pair for pair in ASSIGNMENT.findall(text) if not is_reference(pair[1]) and not SWITCH_VALUE.match(pair[1])]
 
 
-def _scan(text, location, found):
+def _scan(patterns, text, location, found):
     for match in ACCESS_KEY_ID.finditer(text):
         _add(found, 'AWS access key ID', location, match.group(1))
     for match in SECRET_ACCESS_KEY.finditer(text):
@@ -64,12 +65,12 @@ def _scan(text, location, found):
             match.group(1), match.group(2), _redacted(match.group(3)), match.group(4)))
     for name, value in _assignments(text):
         _add(found, 'Secret assignment (%s)' % name.lower(), location, _redacted(value))
-    for name, pattern in secret_patterns.items():
+    for name, pattern in patterns.items():
         if name not in SKIPPED_CATALOG and pattern.search(text):
             _add(found, name, location, '[redacted]')
 
 
-def detect_in_text(text):
+def _find(patterns, text):
     """Scan multi-line text (e.g. user data); locations are 1-based line numbers."""
     found = []
     if not isinstance(text, str) or not text:
@@ -81,7 +82,7 @@ def detect_in_text(text):
     for number, line in enumerate(text.splitlines(), 1):
         if 'PRIVATE KEY-----' in line:
             continue
-        _scan(line, 'line %d' % number, found)
+        _scan(patterns, line, 'line %d' % number, found)
     return found
 
 
@@ -89,7 +90,7 @@ def is_reference(value):
     return isinstance(value, str) and REFERENCE_VALUE.match(value) is not None
 
 
-def detect_in_variables(variables):
+def _find_in_variables(patterns, variables):
     """Scan name/value pairs; the location is the variable name, never its value."""
     found = []
     for name, value in variables:
@@ -97,7 +98,7 @@ def detect_in_variables(variables):
             continue
         location = 'environment: %s' % name
         before = len(found)
-        _scan(value, location, found)
+        _scan(patterns, value, location, found)
         if len(found) == before and SENSITIVE_NAME.search(name) and not NON_SECRET_NAME_SUFFIX.search(name) \
                 and not PLACEHOLDER_VALUE.match(value.strip()):
             _add(found, 'Sensitive variable name with literal value', location, _redacted(value))
@@ -109,3 +110,8 @@ def summarize_variable(value):
     if not isinstance(value, str):
         return '[redacted]'
     return value if is_reference(value) else _redacted(value)
+
+
+def secret_detector(patterns):
+    """The detector with its own checks and with more patterns, {name: compiled pattern}, which the program gives."""
+    return SecretDetector(DETECTOR_VERSION, partial(_find, patterns), partial(_find_in_variables, patterns), summarize_variable)
