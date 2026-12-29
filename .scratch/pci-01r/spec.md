@@ -44,7 +44,7 @@ They apply to each ticket below and are not repeated there.
 ## Tickets
 
 Sizes: S, M, L are relative. Phases without a table row have no tickets yet: PCI-11, PCI-12 and any work
-that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KSPM implementation and will be decomposed before it starts. They get them with their own specification. When a phase starts, its specification links its tickets here.
+that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KSPM implementation and will be decomposed before it starts. E-64 permits its isolated work on the owner's explicit assignment before the AWS gate; integration into `main` and the default switch remain gated. Other phases get tickets with their own specification. When a phase starts, its specification links its tickets here.
 
 | Tickets | Phase | Content |
 |---|---|---|
@@ -55,10 +55,10 @@ that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KS
 | 32-38 | PCI-06 | [Reasoned rule list and guide for texts](issues/32-rule-list-and-texts.md); [AWS rules: IAM and KMS](issues/33-rules-iam-kms.md); [AWS rules: network services](issues/34-rules-network.md); [AWS rules: storage and databases](issues/35-rules-storage-databases.md); [AWS rules: logging and configuration](issues/36-rules-logging.md); [AWS rules: messaging and certificates](issues/37-rules-messaging-compute.md); [AWS rulesets, profiles, conditions and filters](issues/38-rulesets-profiles-filters.md) |
 | 39-46 | PCI-07 | [Visual regression gate](issues/39-visual-regression-gate.md); [Results writer and reader](issues/40-results-writer.md); [Viewer: frame, navigation, dashboard](issues/41-viewer-shell.md); [Viewer: resource pages](issues/42-resource-renderer.md); [Viewer: findings and evidence](issues/43-finding-pages.md); [Report server](issues/44-report-server.md); [Exports, comparison and historical reports](issues/45-exports-history.md); [Large reports](issues/46-large-reports.md) |
 | 47-48 | PCI-08 | [Scan stages and command line](issues/47-scan-application.md); [Two distributions](issues/48-two-distributions.md) |
-| 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md) |
+| 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md); independent of parallel PCI-10A work, required before its integration |
 | 50-53 | PCI-09A | [Azure: SDK choice, authentication, fixtures](issues/50-azure-foundation.md); [Azure: collectors, part 1](issues/51-azure-collectors-1.md); [Azure: collectors, part 2](issues/52-azure-collectors-2.md); [Azure: rules](issues/53-azure-rules.md) |
 | 54-57 | PCI-09B | [Google Cloud: SDK choice, authentication, fixtures](issues/54-gcp-foundation.md); [Google Cloud: collectors, part 1](issues/55-gcp-collectors-1.md); [Google Cloud: collectors, part 2](issues/56-gcp-collectors-2.md); [Google Cloud: rules](issues/57-gcp-rules.md) |
-| 58 | PCI-10A | [Kubernetes: independent KSPM implementation](issues/58-kubernetes-evaluation.md); [specification](../pci-10a/spec.md) |
+| 58 | PCI-10A | [Kubernetes: independent KSPM implementation](issues/58-kubernetes-evaluation.md); [specification](../pci-10a/spec.md); isolated work eligible before ticket 49, integration and switch after it (E-64) |
 | 59 | PCI-10B | [Alibaba Cloud: evaluation](issues/59-aliyun-evaluation.md) |
 | 60 | PCI-10C | [Oracle Cloud: evaluation](issues/60-oci-evaluation.md) |
 | 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
