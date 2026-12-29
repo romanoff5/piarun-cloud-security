@@ -8,7 +8,7 @@ FIELDS = {
     'name': 'FunctionName', 'arn': 'FunctionArn', 'runtime': 'Runtime', 'package_type': 'PackageType', 'handler': 'Handler',
     'code_size': 'CodeSize', 'description': 'Description', 'timeout': 'Timeout', 'memory_size': 'MemorySize',
     'last_modified': 'LastModified', 'code_sha256': 'CodeSha256', 'version': 'Version', 'tracing_config': 'TracingConfig',
-    'revision_id': 'RevisionId'}
+    'revision_id': 'RevisionId', 'vpc_config': 'VpcConfig'}
 
 NO_POLICY = {'Version': '2012-10-17', 'Id': 'default'}  # What the report shows if AWS says that there is none.
 

@@ -1,4 +1,4 @@
-"""The Lambda functions and CloudFormation stacks that use a role."""
+"""The Lambda functions, CloudFormation stacks and flow logs that use a role."""
 from piarun.providers.aws.steps.walk import EMPTY, MISSING, failure_count, join_each, reported
 
 
@@ -44,11 +44,27 @@ def name_roles_of_stacks(data):
         stack['iam_role'] = role and dict(role)
 
 
+def name_roles_of_flow_logs(data):
+    """Add name and ID of the role that delivers a flow log. The ARN stays: the role can be in another account or deleted."""
+    logs = []
+
+    def add(_, log):
+        log.pop('delivery_role', None)
+        if log.get('deliver_logs_permission_arn'):
+            logs.append(log)
+    join_each('The role of the flow log', data.services['vpc'], 'regions.*.flow_logs.*', add, fails=EMPTY)
+    known = _names_by_arn(data.services['iam']['roles']) if logs else {}
+    for log in logs:
+        role = known.get(log['deliver_logs_permission_arn'])
+        if role:
+            log['delivery_role'] = dict(role)
+
+
 def _names_by_arn(roles):
     """Name and ID of every role by its ARN, or None for a role without a name."""
     found = {}
     for key, role in roles.items():
-        with reported(f'The role {key} with its stacks'):
+        with reported(f'The name of the role {key}'):
             arn = role['arn']
             if arn not in found:
                 found[arn] = None  # It stays if there is no name: the role exists, so the stack must not say that it has none.

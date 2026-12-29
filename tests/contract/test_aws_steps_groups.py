@@ -116,8 +116,8 @@ def test_a_cluster_is_shown_in_the_vpc_of_its_group_or_subnet(attributes, vpc):
 
 def test_a_group_names_the_clusters_that_use_it():
     _, services = emr(one=cluster(EmrManagedMasterSecurityGroup='sg-1', EmrManagedSlaveSecurityGroup='sg-1'))
-    user = {'id': 'one', 'name': 'c'}  # Once for each of the two groups that a cluster has.
-    assert used_by(services) == {'emr': {'resource_type': {'clusters': {'WAITING': [user, user]}}}}
+    user = {'id': 'one', 'name': 'c'}  # Once, although the cluster has the group for two purposes.
+    assert used_by(services) == {'emr': {'resource_type': {'clusters': {'WAITING': [user]}}}}
 
 
 def test_a_cluster_with_an_unread_group_stays_without_a_vpc():

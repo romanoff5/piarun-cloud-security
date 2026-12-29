@@ -43,6 +43,11 @@ def instance(name, subnet='subnet-1', profile=None, zone='a', interfaces=None):
             'IamInstanceProfile': profile and {'Id': profile}, 'network_interfaces': interfaces or {}}
 
 
+def interface_of(*groups, public='192.0.2.1'):
+    """The network interfaces of an instance: one with a public address."""
+    return {'eni-0': {'Groups': [{'GroupId': name} for name in groups], 'Association': {'PublicIp': public}}}
+
+
 def network(subnets=('subnet-1',), region=REGION, vpc=VPC, acls=None, **more):
     """The service VPC with one VPC."""
     return regional(region, vpcs={vpc: {'subnets': {name: {'id': name} for name in subnets}, 'network_acls': acls or {}}}, **more)

@@ -19,14 +19,20 @@ def join_identities(iam):
 def permissions_of(iam):
     """Action or NotAction, action, kind, effect, identity, Resource or NotResource, resource, source and policy: condition."""
     tree = {}
+    for policy, source, holders in policies_of(iam):
+        _add_policy(tree, policy, source, holders)
+    return tree
+
+
+def policies_of(iam):
+    """Every policy with its place, (`inline_policies` or `policies`, ID), and with the identities that have it: (kind, ID)."""
     for kind in KINDS:
         for identity, resource in iam.get(kind, {}).items():
             for policy_id, policy in (resource.get('inline_policies') or {}).items():
-                _add_policy(tree, policy, ('inline_policies', policy_id), [(kind, identity)])
+                yield policy, ('inline_policies', policy_id), [(kind, identity)]
     for policy_id, policy in iam.get('policies', {}).items():
         holders = [(kind, entity['id']) for kind, entity in _attached(policy) if entity['id'] is not None and _grants(policy)]
-        _add_policy(tree, policy, ('policies', policy_id), holders)
-    return tree
+        yield policy, ('policies', policy_id), holders
 
 
 def _attached(policy):

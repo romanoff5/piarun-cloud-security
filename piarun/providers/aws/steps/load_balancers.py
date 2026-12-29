@@ -24,6 +24,15 @@ def _join_groups(balancer, regions_of_ec2, region, vpc):
         balancer['security_groups'][index] = {**entry, **_verdicts(entry, listeners)}
 
 
+def add_later_details(data):
+    """Give the entries of the load balancers what later steps added to the groups in EC2, such as their users."""
+    def add(keys, balancer):
+        vpc = data.services['ec2']['regions'].get(keys[0], {}).get('vpcs', {}).get(keys[1], {})
+        for entry in balancer['security_groups']:
+            entry.update(vpc.get('security_groups', {}).get(entry.get('GroupId'), {}))
+    join_each('The details of the security groups of', data.services['elbv2'], 'regions.*.vpcs.*.lbs.*', add)
+
+
 def _verdicts(group, listeners):
     """For each direction with rules: whether one of them has the port of a listener. This is no finding."""
     found = {}

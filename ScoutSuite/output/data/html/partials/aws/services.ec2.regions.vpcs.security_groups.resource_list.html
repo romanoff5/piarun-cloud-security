@@ -22,10 +22,11 @@
                 {{else}}
                   {{#each resources}}
                   <li class="list-group-item-text">
+                    {{#if this.path}}<a href="javascript:showObject('services.{{this.path}}')">{{this.name}}</a>{{else}}{{#ifEqual ../service 'efs'}}<samp>{{this.name}}</samp> ({{this.id}}){{else}}
                     <a
                       href="javascript:showObject('services.{{../service}}.regions.{{../region}}.vpcs.{{../vpc}}.{{../resource_type}}.{{this.id}}')">
                       {{this.name}}
-                    </a>
+                    </a>{{/ifEqual}}{{/if}}
                   </li>
                   {{/each}}
                 {{/if}}

@@ -31,3 +31,6 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | X-71 | – | No finding changes. The attack surface shows open ports that were missing |
 | X-72 | – | No finding changes |
 | X-74 | – | No finding changes. The attack surface has other addresses. `DescribeCacheClusters` also asks for the nodes, with the same number of requests |
+| X-73 | – | No finding changes. A bucket names more identities, and none of another partition |
+| X-75 | `ec2-unused-security-group`, `ec2-default-security-group-in-use` | A group that only an idle Lambda function names is not unused any more. A default group that such a function uses is in use |
+| X-77 | – | No finding changes |

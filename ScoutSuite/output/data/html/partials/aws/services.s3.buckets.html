@@ -41,6 +41,7 @@
             {{/if}}
         </div>
         {{> services.s3.acls resource_type = 'bucket' resource_path = (concat 's3.buckets' @key)}}
+        <div class="list-group-item">Users, groups and roles below have an IAM policy that can apply to this bucket. This is not proof of access: denials, conditions, the bucket policy, permissions boundaries and the organization are not checked.{{#if iam_policies_unread}} Incomplete: {{iam_policies_unread}} IAM policies could not be read.{{/if}}</div>
         {{> services.s3.bucket_iam_policies resource_type = 'groups' resource_count = groups_count}}
         {{> services.s3.bucket_iam_policies resource_type = 'roles' resource_count = roles_count}}
         {{> services.s3.bucket_iam_policies resource_type = 'users' resource_count = users_count}}

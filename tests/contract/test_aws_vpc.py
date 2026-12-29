@@ -9,7 +9,7 @@ from tests.contract.network_collection import broken_later, collect, paged, vpc
 THROTTLED = error('Throttling')
 REFUSED = [(denied(), 'denied'), (THROTTLED, 'failed')]
 TOKEN = ('NextToken', 'NextToken')
-LOG = {'FlowLogId': 'fl-1', 'CreationTime': days_ago(5), 'DeliverLogsStatus': 'SUCCESS', 'FlowLogStatus': 'ACTIVE',
+LOG = {'DeliverLogsPermissionArn': 'arn:aws:iam::111111111111:role/deliver', 'FlowLogId': 'fl-1', 'CreationTime': days_ago(5), 'DeliverLogsStatus': 'SUCCESS', 'FlowLogStatus': 'ACTIVE',
        'ResourceId': 'vpc-1', 'TrafficType': 'ALL', 'LogDestinationType': 's3', 'LogDestination': 'arn:aws:s3:::logs',
        'LogFormat': '${srcaddr}', 'Tags': [], 'MaxAggregationInterval': 600}
 
@@ -66,7 +66,8 @@ def test_a_flow_log():
         'id': 'fl-1', 'name': 'fl-1', 'creation_time': LOG['CreationTime'], 'deliver_logs_error_message': None,
         'deliver_logs_status': 'SUCCESS', 'flow_log_status': 'ACTIVE', 'resource_id': 'vpc-1', 'traffic_type': 'ALL',
         'log_destination_type': 's3', 'log_destination': 'arn:aws:s3:::logs', 'log_format': '${srcaddr}', 'tags': [],
-        'max_aggregation_interval': 600, 'arn': f'arn:aws:vpc:{REGION}::flow-log/fl-1'}
+        'max_aggregation_interval': 600, 'deliver_logs_permission_arn': 'arn:aws:iam::111111111111:role/deliver',
+        'deliver_cross_account_role': None, 'arn': f'arn:aws:vpc:{REGION}::flow-log/fl-1'}
     assert set(region['flow_logs']['fl-2'].values()) == {'fl-2', None, f'arn:aws:vpc:{REGION}::flow-log/fl-2'}
 
 

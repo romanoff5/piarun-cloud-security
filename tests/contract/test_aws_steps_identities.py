@@ -109,39 +109,6 @@ def test_a_stack_names_its_role(arn, services, expected):
     assert found == {'with': {'name': 'with', 'iam_role': expected}, 'without': {'name': 'without'}}
 
 
-def allowed(action, resource, effect='Allow', policy='p1'):
-    return {action: {'roles': {effect: {'r1': {'Resource': {resource: {'policies': {policy: {'condition': None}}}}}}}}}
-
-
-def buckets(*permissions):
-    """What two buckets say about roles that may use them."""
-    tree = {'Action': {action: kinds for permission in permissions for action, kinds in permission.items()}}
-    services = join({'iam': iam(tree, r1=role('r1')),
-                     's3': {'buckets': {'scoutid-1': {'name': 'one'}, 'scoutid-2': {'name': 'two'}}}})
-    return [(bucket.get('roles'), bucket.get('roles_count')) for bucket in services['s3']['buckets'].values()]
-
-
-ANYONE = ({'r1': {'policies': {'p1': {'condition': None}}}}, 1)
-NOBODY = (None, None)
-
-
-@pytest.mark.parametrize('permission,expected', [
-    (allowed('s3:GetObject', '*'), ANYONE), (allowed('*', '*'), ANYONE), (allowed('s3:*', 'arn:aws:s3:::*'), ANYONE),
-    (allowed('s3:GetObject', 'arn:aws:s3:::*/reports'), ANYONE), (allowed('s3:ListAllMyBuckets', '*'), NOBODY),
-    (allowed('sqs:*', '*'), NOBODY), (allowed('s3:GetObject', '*', effect='Deny'), NOBODY),
-    (allowed('s3:GetObject', 'arn:aws:sqs:::*'), NOBODY), (allowed('s3:GetObject', 'arn:aws:s3:::other'), NOBODY)])
-def test_a_bucket_names_who_may_use_every_bucket(permission, expected):
-    assert buckets(permission) == [expected, expected]
-
-
-def test_the_policies_of_an_identity_add_up():
-    inline = {'s3:PutObject': {'roles': {'Allow': {'r1': {
-        'Resource': {'*': {'inline_policies': {'i1': {'condition': None}}}}}}}}}
-    found, count = buckets(allowed('s3:GetObject', '*'), allowed('s3:GetBucketAcl', '*', policy='p2'), inline)[0]
-    assert (count, found) == (1, {'r1': {'policies': {'p1': {'condition': None}, 'p2': {'condition': None}},
-                                         'inline_policies': {'i1': {'condition': None}}}})
-
-
 def test_the_tls_policies_of_classic_load_balancers_are_judged():
     policies = {'tls': {'PolicyTypeName': 'SSLNegotiationPolicyType', 'PolicyAttributeDescriptions': [
         {'AttributeName': 'Protocol-TLSv1', 'AttributeValue': 'true'}]},

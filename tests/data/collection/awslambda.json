@@ -63,7 +63,8 @@
        "secret_detector_version": "rc9-secret-detection-v2",
        "timeout": null,
        "tracing_config": null,
-       "version": null
+       "version": null,
+       "vpc_config": null
       },
       "scoutid-62c9751eb791f740c3e801e001cc456b6e0598e4": {
        "access_policy": {
@@ -112,7 +113,8 @@
        "secret_detector_version": "rc9-secret-detection-v2",
        "timeout": null,
        "tracing_config": null,
-       "version": null
+       "version": null,
+       "vpc_config": null
       },
       "scoutid-828940f5ce64eb93e68e6b7fe98c39473f28b31f": {
        "access_policy": {
@@ -161,7 +163,8 @@
        "secret_detector_version": "rc9-secret-detection-v2",
        "timeout": null,
        "tracing_config": null,
-       "version": null
+       "version": null,
+       "vpc_config": null
       },
       "scoutid-aa6f19370535b5b3e81a4efa63cb4d2425112920": {
        "access_policy": {
@@ -210,7 +213,8 @@
        "secret_detector_version": "rc9-secret-detection-v2",
        "timeout": null,
        "tracing_config": null,
-       "version": null
+       "version": null,
+       "vpc_config": null
       }
      },
      "functions_count": 4,
@@ -233,7 +237,7 @@
      null
     ]
    ],
-   "resources": "8b427dcae9f887bf"
+   "resources": "a3c79d81c2f3be79"
   },
   "iam:GetPolicy": {
    "exit_code": 200,
@@ -245,7 +249,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "75b9485e48804b8c"
+   "resources": "e5f3984b1fb56216"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
@@ -257,7 +261,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "75b9485e48804b8c"
+   "resources": "e5f3984b1fb56216"
   },
   "iam:GetRole": {
    "exit_code": 200,
@@ -269,7 +273,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "75b9485e48804b8c"
+   "resources": "e5f3984b1fb56216"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 200,
@@ -281,7 +285,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "75b9485e48804b8c"
+   "resources": "e5f3984b1fb56216"
   },
   "lambda:GetPolicy": {
    "exit_code": 200,
@@ -293,7 +297,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "4580f9d82d33aa56"
+   "resources": "1dbd855df5c93f76"
   },
   "lambda:ListFunctions": {
    "exit_code": 200,
@@ -608,7 +612,17 @@
       "tracing_config": {
        "Mode": "Active"
       },
-      "version": "Version-22-742"
+      "version": "Version-22-742",
+      "vpc_config": {
+       "Ipv6AllowedForDualStack": false,
+       "SecurityGroupIds": [
+        "sg-00000022"
+       ],
+       "SubnetIds": [
+        "subnet-00000022"
+       ],
+       "VpcId": "vpc-00000022"
+      }
      },
      "scoutid-62c9751eb791f740c3e801e001cc456b6e0598e4": {
       "access_policy": {
@@ -895,7 +909,17 @@
       "tracing_config": {
        "Mode": "Active"
       },
-      "version": "Version-21-742"
+      "version": "Version-21-742",
+      "vpc_config": {
+       "Ipv6AllowedForDualStack": false,
+       "SecurityGroupIds": [
+        "sg-00000021"
+       ],
+       "SubnetIds": [
+        "subnet-00000021"
+       ],
+       "VpcId": "vpc-00000021"
+      }
      },
      "scoutid-828940f5ce64eb93e68e6b7fe98c39473f28b31f": {
       "access_policy": {
@@ -1182,7 +1206,17 @@
       "tracing_config": {
        "Mode": "PassThrough"
       },
-      "version": "Version-12-742"
+      "version": "Version-12-742",
+      "vpc_config": {
+       "Ipv6AllowedForDualStack": true,
+       "SecurityGroupIds": [
+        "sg-00000012"
+       ],
+       "SubnetIds": [
+        "subnet-00000012"
+       ],
+       "VpcId": "vpc-00000012"
+      }
      },
      "scoutid-aa6f19370535b5b3e81a4efa63cb4d2425112920": {
       "access_policy": {
@@ -1469,7 +1503,17 @@
       "tracing_config": {
        "Mode": "PassThrough"
       },
-      "version": "Version-11-742"
+      "version": "Version-11-742",
+      "vpc_config": {
+       "Ipv6AllowedForDualStack": true,
+       "SecurityGroupIds": [
+        "sg-00000011"
+       ],
+       "SubnetIds": [
+        "subnet-00000011"
+       ],
+       "VpcId": "vpc-00000011"
+      }
      }
     },
     "functions_count": 4,
@@ -1497,6 +1541,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "85c5e84311e838e3"
+  "resources": "f1190bd68368c5e8"
  }
 }

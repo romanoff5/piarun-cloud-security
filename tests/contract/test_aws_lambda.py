@@ -14,12 +14,13 @@ ROLE = {'Path': '/service/', 'RoleName': 'worker', 'RoleId': 'AROASYNTHETIC0001'
         'Arn': f'arn:aws:iam::{ACCOUNT}:role/service/worker'}
 GRANTS = [{'Effect': 'Allow', 'Action': f's3:{name}', 'Resource': '*'} for name in ('GetObject', 'PutObject', 'ListBucket')]
 DOCUMENTS = {'one': {'Statement': GRANTS[0]}, 'two': {'Statement': GRANTS[1:]}}  # AWS accepts one statement without a list.
+NETWORK = {'VpcId': 'vpc-1', 'SubnetIds': ['subnet-1'], 'SecurityGroupIds': ['sg-1']}
 FIELDS = {'Runtime': 'python3.14', 'PackageType': 'Zip', 'Handler': 'a.b', 'CodeSize': 7, 'Description': 'd', 'Timeout': 3,
           'MemorySize': 128, 'LastModified': '2026-12-01T00:00:00.000+0000', 'CodeSha256': 'x', 'Version': '$LATEST',
-          'TracingConfig': {'Mode': 'Active'}, 'RevisionId': 'r'}
+          'TracingConfig': {'Mode': 'Active'}, 'RevisionId': 'r', 'VpcConfig': NETWORK}
 SHOWN = {'runtime': 'python3.14', 'package_type': 'Zip', 'handler': 'a.b', 'code_size': 7, 'description': 'd', 'timeout': 3,
          'memory_size': 128, 'last_modified': '2026-12-01T00:00:00.000+0000', 'code_sha256': 'x', 'version': '$LATEST',
-         'tracing_config': {'Mode': 'Active'}, 'revision_id': 'r', 'runtime_lifecycle_status': 'supported'}
+         'tracing_config': {'Mode': 'Active'}, 'revision_id': 'r', 'vpc_config': NETWORK, 'runtime_lifecycle_status': 'supported'}
 
 
 def function(name, **fields):

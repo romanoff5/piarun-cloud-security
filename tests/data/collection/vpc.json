@@ -26,7 +26,9 @@
       "FlowLogId-11": {
        "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-11",
        "creation_time": null,
+       "deliver_cross_account_role": null,
        "deliver_logs_error_message": null,
+       "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/11",
        "deliver_logs_status": null,
        "flow_log_status": null,
        "id": "FlowLogId-11",
@@ -42,7 +44,9 @@
       "FlowLogId-12": {
        "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-12",
        "creation_time": null,
+       "deliver_cross_account_role": null,
        "deliver_logs_error_message": null,
+       "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/12",
        "deliver_logs_status": null,
        "flow_log_status": null,
        "id": "FlowLogId-12",
@@ -58,7 +62,9 @@
       "FlowLogId-21": {
        "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-21",
        "creation_time": null,
+       "deliver_cross_account_role": null,
        "deliver_logs_error_message": null,
+       "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/21",
        "deliver_logs_status": null,
        "flow_log_status": null,
        "id": "FlowLogId-21",
@@ -74,7 +80,9 @@
       "FlowLogId-22": {
        "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-22",
        "creation_time": null,
+       "deliver_cross_account_role": null,
        "deliver_logs_error_message": null,
+       "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/22",
        "deliver_logs_status": null,
        "flow_log_status": null,
        "id": "FlowLogId-22",
@@ -174,7 +182,7 @@
      null
     ]
    ],
-   "resources": "2d848c776b85043a"
+   "resources": "a7fd1074f7c9167f"
   },
   "ec2:DescribeNetworkAcls": {
    "exit_code": 200,
@@ -192,7 +200,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "1bd35070f8664b1e"
+   "resources": "b533642b86db1b37"
   },
   "ec2:DescribeNetworkInterfaces": {
    "exit_code": 0,
@@ -210,7 +218,7 @@
      null
     ]
    ],
-   "resources": "2d848c776b85043a"
+   "resources": "a7fd1074f7c9167f"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -222,7 +230,7 @@
      null
     ]
    ],
-   "resources": "c1c46bcedc30fbad"
+   "resources": "f8808a3e59ec7af1"
   },
   "ec2:DescribeRouteTables": {
    "exit_code": 200,
@@ -240,7 +248,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "711b749892887eab"
+   "resources": "08ac9eca5e77e3d7"
   },
   "ec2:DescribeSubnets": {
    "exit_code": 200,
@@ -264,7 +272,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "deba820935bd1294"
+   "resources": "a50da5a0e3997c00"
   },
   "ec2:DescribeVpcPeeringConnections": {
    "exit_code": 200,
@@ -282,7 +290,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "9a6b670e9bacff80"
+   "resources": "ee23e3aee7ebad80"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -300,7 +308,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "9364d34c746a4caf"
+   "resources": "d003a3abf3c3b6aa"
   }
  },
  "requests": {
@@ -324,7 +332,9 @@
      "FlowLogId-11": {
       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-11",
       "creation_time": "2020-02-21 03:04:05+00:00",
+      "deliver_cross_account_role": "DeliverCrossAccountRole-11-831",
       "deliver_logs_error_message": "DeliverLogsErrorMessage-11-381",
+      "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/11",
       "deliver_logs_status": "DeliverLogsStatus-11-519",
       "flow_log_status": "FlowLogStatus-11-229",
       "id": "FlowLogId-11",
@@ -345,7 +355,9 @@
      "FlowLogId-12": {
       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-12",
       "creation_time": "2020-06-30 03:04:05+00:00",
+      "deliver_cross_account_role": "DeliverCrossAccountRole-12-831",
       "deliver_logs_error_message": "DeliverLogsErrorMessage-12-381",
+      "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/12",
       "deliver_logs_status": "DeliverLogsStatus-12-519",
       "flow_log_status": "FlowLogStatus-12-229",
       "id": "FlowLogId-12",
@@ -366,7 +378,9 @@
      "FlowLogId-21": {
       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-21",
       "creation_time": "2020-08-10 03:04:05+00:00",
+      "deliver_cross_account_role": "DeliverCrossAccountRole-21-831",
       "deliver_logs_error_message": "DeliverLogsErrorMessage-21-381",
+      "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/21",
       "deliver_logs_status": "DeliverLogsStatus-21-519",
       "flow_log_status": "FlowLogStatus-21-229",
       "id": "FlowLogId-21",
@@ -387,7 +401,9 @@
      "FlowLogId-22": {
       "arn": "arn:aws:vpc:eu-west-1::flow-log/FlowLogId-22",
       "creation_time": "2020-09-25 03:04:05+00:00",
+      "deliver_cross_account_role": "DeliverCrossAccountRole-22-831",
       "deliver_logs_error_message": "DeliverLogsErrorMessage-22-381",
+      "deliver_logs_permission_arn": "arn:aws:iam::111111111111:deliverlogspermission/22",
       "deliver_logs_status": "DeliverLogsStatus-22-519",
       "flow_log_status": "FlowLogStatus-22-229",
       "id": "FlowLogId-22",
@@ -2513,6 +2529,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "3121fa8a6b0a0701"
+  "resources": "7fecf8b38d895ef0"
  }
 }
