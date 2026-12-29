@@ -98,6 +98,45 @@ Unverified configurations include arbitrary Kubernetes distributions and API ext
 provider fleet/proxy workflows, high-availability mixed API servers, and auxiliary authentication plugins. [Kubeconfig trust](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/),
 [ticket 03](issues/03-auth.md), [ticket 12](issues/12-managed.md).
 
+## Offline validation from PCI-10A.12
+
+Verified on 2026-12-29 with Python 3.14.4 and Kubernetes Python SDK 37.0.3. Every row below ran synthetic Kubernetes 1.36.8
+and 1.37.4 responses through the explicit session, discovery, projected list reader and assessment engine. The EKS and GKE
+suffixes represent build formats. Vendor patch, region, channel and rollout availability still require verification. The
+conditions in the last column were injected independently of each platform name.
+
+| Synthetic mode | Version shape | Observed evidence and limitations exercised |
+|---|---|---|
+| Self-managed Linux | Upstream versions | Aggregated discovery and GA lists. Observed versions, local RBAC, network, workload, admission and storage declarations. API-server, etcd, node and CNI internals remain unknown. |
+| EKS Standard, managed EC2 nodes | `-eks-ab123cd` | Aggregated discovery and projected Node metadata. AWS control-plane settings, EKS access entries and IAM remain outside the Kubernetes evidence. |
+| EKS Standard, self-managed EC2 nodes | `-eks-bc234de` | Unaggregated discovery, limited to GA paths. Node version declarations remain observable within the selected cluster. |
+| EKS Auto Mode | `-eks-cd345ef` | Denied Node list and unverified CNI direction support. Version observation remains available with an incomplete cluster result. |
+| EKS Fargate | `-eks-de456fa` | Empty Node list with visibility unverified, denied PV list and absent NetworkPolicy advertisement. Each leaves the dependent control unknown. |
+| AKS Standard | Unsuffixed versions | Kubernetes RBAC and projected objects remain observable. Entra identities and Azure RBAC authorization are outside that evidence. |
+| AKS Automatic | Unsuffixed versions | Denied Role list and beta-only admission advertisement. Required admission evidence stays unknown and no beta endpoint is queried. |
+| GKE Standard | `-gke.10000` | Aggregated GA discovery and projected Kubernetes declarations. Cloud IAM, Dataplane and control-plane internals remain outside the assessment. |
+| GKE Autopilot | `-gke.10001` | Partial Node projection and unverified CNI and per-PV CSI capabilities. Visible NetworkPolicy and PVC/PV declarations cannot establish those capabilities. |
+
+- Separate Linux and Windows decision fixtures cover AppArmor and Seccomp, non-root and primary-group precedence, probe hosts,
+  HostProcess and OS applicability across both target minors and the 1.38.0 forward fixture. Pod-level budgets require explicit
+  capability and verified version semantics. An explicit container budget supplies independent evidence.
+- The pinned SDK decoded synthetic stable PodList fields and pagination metadata across 1.36.8, 1.37.4 and 1.38.0.
+  The forward fixture demonstrates that a generated model may discard an unknown field. An external projection must independently
+  establish field completeness before a declaration can prove absence. A stable discovery/read intersection also worked in the
+  1.35.12 and 1.39.0 boundary fixtures. These versions remain outside the initial target.
+- The 1.38 fixture leaves version-dependent AppArmor, probe, Pod-budget substitution, Service `externalIPs` and omitted admission
+  failure defaults unknown. It preserves applicable explicit declarations. NetworkPolicy selection, CSI access mode and
+  visible admission settings do not establish packet enforcement, runtime volume isolation or effective admission.
+- Standard EKS, AKS and GKE kubeconfig exec shapes were rejected before SDK construction. The existing explicit-token,
+  trusted-context, inline-client-certificate, TLS and expiry fixtures passed. Provider-issued identity end-to-end,
+  private connectivity, actual managed defaults, and real managed or self-managed assessments remain unverified.
+
+Sources checked on 2026-12-29 include the [Kubernetes v1.37 API and discovery guide](https://v1-37.docs.kubernetes.io/docs/concepts/overview/kubernetes-api/),
+[Pod Security Standards](https://v1-37.docs.kubernetes.io/docs/concepts/security/pod-security-standards/),
+[validating admission policy](https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/),
+[SDK v37.0.3 compatibility](https://github.com/kubernetes-client/python/blob/v37.0.3/README.md#compatibility)
+and the official platform links above. The existing 24 read-only grants and separately approved projection boundary still apply.
+
 ## CIS edition screening
 
 | Deployment | Edition advertised in the CIS catalog on the verification date |

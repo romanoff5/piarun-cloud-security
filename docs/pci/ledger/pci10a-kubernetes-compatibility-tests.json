@@ -1,0 +1,27 @@
+{
+  "component": "Kubernetes managed and self-managed compatibility contract tests",
+  "ticket": ".scratch/pci-10a/issues/12-managed.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci_10a_compatibility.py",
+    "tests/test_pci_10a_compatibility_features.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/compatibility-v1.md, .scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Target versions, control expectations, projected fields and approved reads"},
+    {"type": "sdk-model", "reference": "https://github.com/kubernetes-client/python/tree/v37.0.3", "used_for": "Pinned 37.0.3 generated PodList model and JSON decoding compatibility"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/overview/kubernetes-api/", "used_for": "Versioned discovery and stable API fixture shapes"},
+    {"type": "provider-documentation", "reference": "https://docs.aws.amazon.com/eks/latest/best-practices/data-plane.html", "used_for": "EKS EC2, Auto Mode and Fargate scenario boundaries"},
+    {"type": "provider-documentation", "reference": "https://learn.microsoft.com/en-us/azure/aks/intro-aks-automatic", "used_for": "Separate AKS Standard and Automatic scenarios"},
+    {"type": "provider-documentation", "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/shared-responsibility", "used_for": "GKE Standard and Autopilot responsibility boundaries"},
+    {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and tests/test_pci_10a_auth_config.py", "used_for": "Guarded projected read and explicit auth contracts, including vendor exec rejection"}
+  ],
+  "decisions": [
+    "Exercise independent synthetic version and mode rows through discovery, projected collection and representative rules.",
+    "Keep API availability, list readability, observed declarations and runtime capability separate."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.12 compatibility matrix and projected evidence"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes implementation, rule text, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Synthetic evidence only. Provider rollout and authentication, runtime capabilities and a production projection remain unverified."
+}

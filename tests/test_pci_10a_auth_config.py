@@ -131,6 +131,18 @@ def test_rejected_fields_never_open_client(config, monkeypatch, case):
     reject(monkeypatch, serialized(config), code)
 
 
+@pytest.mark.parametrize(('command', 'args'), (
+    ('aws', ['eks', 'get-token', '--cluster-name', 'synthetic']),
+    ('kubelogin', ['get-token', '--login', 'azurecli']),
+    ('gke-gcloud-auth-plugin', []),
+), ids=('eks', 'aks', 'gke'))
+def test_managed_kubeconfig_exec_requires_a_separately_approved_auth_path(config, monkeypatch, command, args):
+    config['users'][0]['user'] = {'exec': {
+        'apiVersion': 'client.authentication.k8s.io/v1beta1', 'command': command, 'args': args,
+    }}
+    reject(monkeypatch, serialized(config), 'unsupported_authentication')
+
+
 @pytest.mark.parametrize(('credential', 'code'), [
     (Credentials(CA), 'invalid_credentials'),
     (Credentials(CA, client_cert=b'only-cert'), 'invalid_credentials'),
