@@ -4,7 +4,7 @@ from functools import partial
 from piarun.providers.aws.steps.security_groups import SIDES
 from piarun.providers.aws.steps.walk import EMPTY, join_each, reported
 
-EVERYTHING = {'RuleAction': 'allow', 'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535', 'protocol': 'ALL'}
+EVERYTHING = {'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535', 'protocol': 'ALL'}
 
 
 def join_network_acls(data):
@@ -29,8 +29,7 @@ def _rule_for_everything(rules):
     """The number of the first rule that lets everything through, or 0."""
     for number in sorted(rules, key=int):
         rule = rules[number]
-        if rule['RuleAction'] == 'deny':
-            return 0  # Open question (X-07): the rule can deny less than the later one allows.
-        if all(rule[field] == value for field, value in EVERYTHING.items()):
-            return number
+        action, traffic = rule['RuleAction'], {field: rule[field] for field in EVERYTHING}
+        if traffic == EVERYTHING:  # A rule for less, also a deny, leaves the rest to the rules after it.
+            return number if action == 'allow' else 0
     return 0

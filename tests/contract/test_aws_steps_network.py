@@ -57,7 +57,12 @@ def verdicts(ingress, egress=None):
     ({'32767': entry('deny'), '100': entry()}, ('100', True)), ({'9': entry(), '10': entry('deny')}, ('9', False)),
     ({'100': entry('deny'), '200': entry()}, (0, False)), ({'100': entry(ports='443'), '200': entry()}, ('200', False)),
     ({'100': entry(protocol='TCP')}, (0, False)), ({'100': entry(cidr='10.0.0.0/8')}, (0, False)),
-    ({'100': entry(cidr='::/0')}, (0, False))])
+    ({'100': entry(cidr='::/0')}, (0, False)),
+    # A rule that denies a part does not close the rest, and one that denies everything does.
+    ({'50': entry('deny', ports='23'), '100': entry(), '32767': entry('deny')}, ('100', False)),
+    ({'50': entry('deny', cidr='198.51.100.0/24'), '100': entry()}, ('100', True)),
+    ({'50': entry('deny', protocol='UDP'), '60': entry('deny', cidr='::/0'), '100': entry()}, ('100', False)),
+    ({'50': entry('deny', ports='23'), '60': entry('deny'), '100': entry()}, (0, False))])
 def test_an_acl_that_opens_everything_names_the_rule(ingress, expected):
     assert verdicts(ingress) == [expected, (0, False)]
     assert verdicts({}, ingress) == [(0, False), expected]

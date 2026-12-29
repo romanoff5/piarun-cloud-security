@@ -23,9 +23,9 @@ def plain_port(service, name):
                 {name, 'sg-openrange'}, PORTS, {'sg-openrange'}, differs='X-05')
 
 
-def open_acls(kind, names, missed=()):
+def open_acls(kind, names):
     return [Case(f'vpc-{kind}-network-acls-allow-all', f'vpc-{kind}-network-acls-allow-all-{direction}', 'warning',
-                 names, ACLS, frozenset(missed), differs='X-07' if missed else '') for direction in ('ingress', 'egress')]
+                 names, ACLS) for direction in ('ingress', 'egress')]
 
 
 CASES = [
@@ -64,11 +64,11 @@ CASES = [
     Case('ec2-security-group-whitelists-aws', 'ec2-security-group-whitelists-aws', 'danger', {'sg-aws'},
          VPC + 'aws-ip-ranges.html'),
     Case('ec2-unused-security-group', 'ec2-unused-security-group', 'warning', {'sg-unused'}, GROUPS),
-    *open_acls('custom', {'acl-open', 'acl-denyone'}, missed={'acl-denyone'}), *open_acls('default', {'acl-newdefault'}),
+    *open_acls('custom', {'acl-open', 'acl-denyone'}), *open_acls('default', {'acl-newdefault'}),
     Case('vpc-network-acl-not-used', 'vpc-network-acl-not-used', 'warning', {'acl-unused'}, VPC + 'vpc-network-acls.html'),
     Case('vpc-routing-tables-with-peering', 'vpc-routing-tables-with-peering', 'warning', {'pcx-whole'},
          'https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html'),
-    *[Case('vpc-subnet-with-bad-acls', f'vpc-subnet-with-allow-all-{direction}-acls', 'warning', OPEN_SUBNETS, ACLS,
-           {'subnet-denyone'}, differs='X-07') for direction in ('ingress', 'egress')],
+    *[Case('vpc-subnet-with-bad-acls', f'vpc-subnet-with-allow-all-{direction}-acls', 'warning', OPEN_SUBNETS, ACLS)
+      for direction in ('ingress', 'egress')],
     Case('vpc-subnet-without-flow-log', 'vpc-subnet-without-flow-log', 'warning', {'subnet-nolog'}, VPC + 'flow-logs.html'),
 ]

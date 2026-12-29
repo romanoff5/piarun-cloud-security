@@ -163,7 +163,7 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 **21. Network ACLs** *(walk)* (`vpcs.VPC.network_acls`), two parts for each ACL; a failure in one does not cost the other:
 
 - Each subnet in `Associations[].SubnetId`, in the same VPC, gets `network_acl`: the ID of the ACL. An unknown subnet is a failure that ends the list.
-- For `ingress` and `egress`: `allow_all_ingress_traffic` is the key of the first rule, in numeric order, that lets everything in: `RuleAction` `allow`, `CidrBlock` `0.0.0.0/0`, `port_range` `1-65535`, `protocol` `ALL`; otherwise the number 0. A `deny` before it ends the search *(open question, X-07)*.
+- For `ingress` and `egress`: `allow_all_ingress_traffic` is the key of the first rule, in numeric order, that lets everything in: `RuleAction` `allow`, `CidrBlock` `0.0.0.0/0`, `port_range` `1-65535`, `protocol` `ALL`; otherwise the number 0. A `deny` before it ends the search only if it denies all of this, so with the same three values: then nothing gets through. Any other `deny` closes a part, and the search goes on. (X-07; the first version stopped at every `deny`. Approved with E-50.)
   Then `use_default_ingress_rules`: whether there are exactly two rules and the number of this rule is 100. The same with `egress`.
 
 **21. Flow logs** *(walk)* (`regions.REGION.flow_logs`), by the necessary `resource_id`. Lists are `flow_logs`, and each ID is in them once. A failure costs only this log.

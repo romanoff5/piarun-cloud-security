@@ -262,12 +262,12 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "63c32f8065fb7b58",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "6171fb70a1ade958",
     "synthetic.html": "86dac220d981a0a0",
     "account_id": "f86a2f4ddc74ed84",
-    "collection_status": "4b80cfaf62d018c6",
+    "collection_status": "e3bf9b3333e8a599",
     "environment": "74234e98afe7498f",
-    "last_run": "d829b33f16ba9fd0",
+    "last_run": "ee22f409a1543fbc",
     "metadata": "bc356950caa8dcc1",
     "partition": "8fc6b8330d93456d",
     "provider_code": "8fc6b8330d93456d",
@@ -281,9 +281,9 @@
     "services.ec2.findings": "3e76da2d988766f9",
     "services.ec2.filters": "880135752d5da698",
     "services.ec2": "b3793171124e930f",
-    "services.vpc.findings": "2cc3e879fe3e938a",
+    "services.vpc.findings": "9676e599dc7b43e9",
     "services.vpc.filters": "44136fa355b3678a",
-    "services.vpc": "a9b8fe5e5ebb37ee",
+    "services.vpc": "1b5119ca009f2d71",
     "other services": "477ec1c52fb73671"
    }
   },

@@ -453,13 +453,13 @@ def test_network_acl_rules_apply_in_numeric_order_live_and_from_a_saved_report(t
         assert len(flagged(evaluate('vpc-default-network-acls-allow-all', services, tmp_path))) == 2
 
 
-def test_an_earlier_deny_still_hides_a_later_allow_all():
-    acl = {'rules': {'ingress': {200: {'RuleAction': 'allow', 'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535',
-                                       'protocol': 'ALL'},
-                                 50: {'RuleAction': 'deny'}}, 'egress': {}}, 'Associations': []}
-    services = {'vpc': regional(vpcs={'vpc-1': {'network_acls': {'acl-1': acl}}})}
-    join_network_acls(ScanData(services, ['vpc'], ACCOUNT))
-    assert acl['allow_all_ingress_traffic'] == 0
+@pytest.mark.parametrize('denied,expected', [('1-65535', 0), (23, 200)])
+def test_only_a_deny_of_everything_hides_a_later_allow_all(denied, expected):
+    ports = {'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535', 'protocol': 'ALL'}
+    rules = {200: {'RuleAction': 'allow', **ports}, 50: {'RuleAction': 'deny', **ports, 'port_range': denied}}
+    acl = {'rules': {'ingress': rules, 'egress': {}}, 'Associations': []}
+    join_network_acls(ScanData({'vpc': regional(vpcs={'vpc-1': {'network_acls': {'acl-1': acl}}})}, ['vpc'], ACCOUNT))
+    assert acl['allow_all_ingress_traffic'] == expected
 
 
 def test_missing_origins_are_unknown_not_an_empty_list():
