@@ -7,6 +7,8 @@ requirements for independently specified, least-privilege collection and actiona
 and [RBAC authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), with version eligibility in the
 [compatibility matrix](compatibility-v1.md). `core/v1` denotes the empty RBAC API group and `/api/v1` in HTTP paths.
 The [v1.1 coverage matrix](coverage-v1.md) changes evidence projections only. All 24 grants, verbs, endpoints and scopes are preserved.
+The [RBAC manifest](rbac/kspm-read-only.yaml) implements these rows. The [ticket 05 binding and request contract](issues/05-rbac.md#accepted-interface)
+describes the separate namespace and cluster grants and the runtime operation allowlist.
 
 ## Namespaced resources
 

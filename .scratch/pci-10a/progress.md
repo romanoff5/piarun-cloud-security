@@ -1,5 +1,37 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.05
+
+- Resumed the isolated `ticket-58` worktree from `fb299270a1ed31dd38a1b6a48bbe89ba4b2ad45e`. Verified `origin/main` on GitHub at
+  `feb7b9a9d2f1c786afc2828cf4976bbd592a7ff9`. The AWS checkout was outside the change scope. Implementation commit
+  `6ffd96d9d57ac96e07c435b062faaf3a266b8b0d`. The following local commit records [ticket acceptance](issues/05-rbac.md).
+- Added the [Kubernetes manifest](rbac/kspm-read-only.yaml) and [operation allowlist](../../piarun/providers/kubernetes/rbac.py). The
+  existing [authenticated transport](../../piarun/providers/kubernetes/transport.py) enforces the route before sending credentials,
+  and [discovery](../../piarun/providers/kubernetes/discovery.py) reuses the stable path builder. The two roles match the approved 24
+  matrix rows with 13 scoped namespace lists, eight cluster lists and ten exact non-resource URLs. No binding objects are included.
+  A denied discovery request remains a gap. Actual resource evidence requires the later safe read-side projection.
+- Added [matrix](../../tests/test_pci_10a_rbac_manifest.py) and [transport](../../tests/test_pci_10a_rbac_transport.py) tests and moved the
+  existing authentication transport checks to the approved `/version` route while preserving their checks. Added branch-local
+  [component](../../docs/pci/ledger/pci10a-kubernetes-rbac.json) and [test](../../docs/pci/ledger/pci10a-kubernetes-rbac-tests.json) provenance.
+  Reused the shared session and official Kubernetes RBAC and API references without inspecting inherited Kubernetes material. This slice
+  implements least privilege, explicit coverage gaps and recorded provenance under the [programme charter](../pci-programme/spec.md).
+- Reused the isolated PCI-10A.03 Python 3.14.4 Windows environment, pinned SDK 37.0.3 and the repository offline guard. A fresh
+  `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before invoking `pytest.main` with the arguments below.
+  **314 tests passed**, including 72 new cases. No tests skipped, xfailed or emitted warnings. `python -m pip check` passed.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_rbac_manifest.py tests/test_pci_10a_rbac_transport.py tests/test_pci_10a_discovery.py tests/test_pci_10a_discovery_boundaries.py tests/test_pci_10a_auth_config.py tests/test_pci_10a_auth_transport.py tests/test_pci_10a_auth_lifecycle.py tests/test_pci_10a_contract.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- Scoped architecture metrics, Python line lengths and import checks passed for all seven affected Python files.
+  `python -B tools/pci_ledger.py` passed with 636 governed files and 101 entries. `git diff --check` passed. The initial focused run
+  used a generic synthetic TLS failure whose wrapping differed from an SDK connector error, and the manifest test exceeded the
+  cognitive limit. The final run uses the correct mocked failure and flattened test traversal. Whole-tree source checks that would read
+  inherited Kubernetes material stayed outside this session.
+- [PCI-10A.06](issues/06-collection.md) is eligible. Ticket 06 owns actual resource collection, namespace selection and safe field
+  projection. Live authorization and existing grants for a given identity remain outside this offline proof. Rollback is a local revert.
+  No manifest deployment, live assessment, cloud API, GitHub Actions, push or merge ran.
+
 ## 2026-12-29 · PCI-10A.04
 
 - Resumed the isolated `ticket-58` worktree from `29db69114caf7a3a97e235fd0df43a38af6e9945`. Verified `origin/main` on GitHub at
