@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Kubernetes independence requirements (2026-12-29)
+
+- Decision E-62: [PCI-10A](.scratch/pci-10a/spec.md) replaces the evaluation-only scope of [ticket 58](.scratch/pci-01r/issues/58-kubernetes-evaluation.md).
+  The future implementation is an independent KSPM capability for managed and self-managed clusters, based on modern security coverage rather than inherited feature parity.
+- Requirements: official Kubernetes SDK, API Discovery, read-only RBAC, reuse of the Piarun Assessment Engine, independently authored rules and provenance, preserved external contracts,
+  existing quality gates and licensing obligations. No implementation or other provider decision changed. Implementation remains blocked by the AWS gate and explicit owner start.
+- Checks: documentation links, Markdown, decision and tracker consistency, documentation-only diff. No scanner tests, live scan, CI or deployment for this documentation change.
+  Rollback: revert the documentation commit.
+
 ## Azure and Google Cloud are no longer frozen (2026-12-26)
 
 - Decision E-56: SDKs, collectors and rules of these providers may be updated. The larger work is in tickets 50 to 57.

@@ -1,0 +1,103 @@
+# PCI-10A — Independent Kubernetes Security Posture Management (KSPM)
+
+Date: 2026-12-29. Status: **requirements approved by the owner; implementation not started** (E-62).
+Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-10A](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-10a-independent-kubernetes-security-posture-management---effort-xl).
+Tracker: [ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Before implementation, decompose this phase into independently reviewable tickets with dependencies and acceptance evidence.
+
+## Objective and boundaries
+
+Build a new, independently specified Kubernetes adapter and security rules from scratch, not a translation or line-by-line replacement of the inherited ScoutSuite Kubernetes implementation.
+Kubernetes is a container orchestration platform, not a cloud provider; KSPM is a distinct security assessment capability of Piarun Cloud Security. In the scanner architecture a Kubernetes adapter is
+still registered through the provider contract, and one cluster is the account of one scan. The same capability must cover self-managed/on-premises clusters and managed clusters (EKS, AKS, GKE);
+cloud-provider API checks of the managed control plane remain in their corresponding cloud adapters. Do not infer cloud configuration from the Kubernetes API or double-count evidence.
+
+The old 174-rule inventory and the audited inherited line count are historical scope indicators, not implementation targets. Modern, evidenced security coverage replaces mandatory feature-for-feature
+or rule-for-rule parity with ScoutSuite. Do not reproduce obsolete checks merely to match old counts. Preserve compatible external contracts and existing independently authored Piarun code,
+tests, and useful rules (E-47); do not rewrite them without a justified separate change. Keep the existing Kubernetes adapter working until the replacement passes its gate and is switched over under
+owner approval. No provider or supported capability is silently removed.
+
+This approval changes future requirements only. The AWS Independence Gate and the owner's explicit instruction to start PCI-10A still precede implementation; PCI-09A/B and PCI-10B–D retain
+their existing scope and order decisions. No running scanner, dependencies, permissions, CLI, result schema, license, or deployment is changed by this specification.
+
+## Requirements and independent sources
+
+Use the maintained [official Kubernetes Python client](https://github.com/kubernetes-client/python), the [Kubernetes API concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/),
+[Security Checklist](https://kubernetes.io/docs/concepts/security/security-checklist/), [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/),
+and [RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/) as starting points. At implementation time, verify supported server versions, the client compatibility
+matrix, API lifecycle/deprecations, current security guidance and SDK advisories against official sources. Record the date, exact source versions and links, dependency pin, licensing review and
+supported version matrix. Use current applicable CIS Kubernetes Benchmark controls where permitted by their terms; record benchmark/version and control mapping independently rather than copying
+benchmark prose. Distinguish managed-cluster responsibility and controls that require evidence outside the API; never present a mapping as proof of compliance.
+
+| Charter requirement | Application here |
+|---|---|
+| Independent requirements, no inherited expression | Independently author the collection contract, rules, rule text, remediation, fixtures and tests from the sources above and product requirements; isolated implementer session without inherited Kubernetes source, rule text, templates or fixtures |
+| Retain own work and compatibility | Reuse the Piarun model, provider contract, Assessment Engine, evidence policies and report pipeline; preserve CLI, result and exception contracts |
+| Correctness and regressions | Explicit security coverage matrix, four outcomes, independent synthetic cases, compatibility and cross-provider gates |
+| Incremental, reversible | Separate requirements, adapter, rules, reports and switch into reviewable slices; retain old implementation until acceptance |
+| Provenance and license | Record sources, design decisions, author/tool, source exposure, reviewer, commit and tests in the ledger; retain applicable GPL and notices, third-party obligations and historical licenses |
+
+## Architecture and collection
+
+- Implement under `piarun` in accordance with [ADR 1](../../docs/adr/0001-separate-package-with-a-bridge.md), [ADR 2](../../docs/adr/0002-internal-model-and-external-formats.md) and
+  [ADR 3](../../docs/adr/0003-outcomes-are-derived-and-unknown-is-one.md). SDK calls stay in the adapter; reuse typed inventory, collection gaps, Assessment Engine, rules, evidence and reporting.
+  New code must not import ScoutSuite. Do not add a competing engine, report format or independent application just for KSPM.
+- Use Kubernetes API Discovery (available API groups, versions, resources and scopes) and supported stable APIs. Negotiate capability per cluster, avoid removed APIs, document supported
+  version/distro matrix and test resources that are unavailable, optional, deprecated or denied. An unavailable API is not automatically a security pass; distinguish not applicable and unknown.
+- Select an explicit cluster/context and approved authentication mechanism. Support explicit kubeconfig/context and documented appropriate token/certificate mechanisms; cloud authentication
+  integrations are separately reviewed where necessary. Never accidentally select a different or ambient cluster. Validate TLS and hostname; no insecure mode or credential leakage. Treat kubeconfig
+  executable credential plugins as an explicit trust boundary; do not execute arbitrary commands implicitly. Do not publish config, credentials or customer data.
+- Publish a least-privilege read-only RBAC manifest and an operation-to-permission matrix for namespaced and cluster-scoped resources. Use only necessary read/discovery operations and
+  narrowly scoped `get`/`list` permissions. No wildcard access, privilege escalation, impersonation, token creation, writes, admission dry-run, exec, attach, port forwarding or log retrieval.
+  Never retrieve secret values, service-account tokens, private keys or raw workload contents. Assess references and permitted security metadata; do not get/list Secret objects by default.
+  Any future metadata-only access must be separately reviewed and tested to reject fallback to full objects; unavailable secret evidence is unknown.
+- Collect paginated inventories with stable cluster/namespace/kind/object identifiers, version-aware normalization, bounded concurrency, timeouts, retry/backoff, cancellation and explicit
+  partial collection gaps. Handle denied resources, unavailable API groups, missing fields, malformed responses, pagination failures and throttling without dropping unrelated resources.
+  Keep actionable, non-secret evidence; do not silently truncate or count incomplete data as secure.
+
+## Initial security coverage
+
+Before writing rules, document a versioned requirements-to-rule-to-evidence matrix with collection operations, permissions, applicability, source/version, expected outcomes, and rationale
+for coverage gaps. Prioritise observed risky configuration rather than reproducing inherited rules. At least the following domains must be covered or explicitly marked unsupported with reason
+and owner-reviewed scope; optional extensions are not a blanket claim of complete Kubernetes security.
+
+| Domain | Expected coverage (where evidence is available) |
+|---|---|
+| Identity and RBAC | Roles, ClusterRoles, bindings, service accounts, overly broad permissions, privileged access relationships, token automount configuration |
+| Workload isolation | Pod security standards (privileged containers, host namespaces and mounts, added capabilities, privilege escalation, non-root settings, seccomp); representative workload controllers and Pods |
+| Network exposure and isolation | Services, Ingress, NetworkPolicies, namespace and workload isolation; distinguish configuration from actual enforcement and provider-managed networking |
+| Admission and namespace policy | Pod Security Admission labels and observable policy/admission resources; limitations for unavailable managed control-plane settings or optional extensions |
+| Workload and image hygiene | Image reference policy, unsafe runtime configuration, resource requests/limits where security-relevant; no registry credential reads or image vulnerability scanning |
+| Sensitive configuration and storage | Secret references, service-account configuration, persistent volume and storage settings where observable; no secret values or raw application content |
+| Cluster posture | Observable cluster/node/version security metadata, relevant configuration and API availability; do not claim inaccessible API server, etcd, node filesystem or cloud control-plane checks |
+
+No active exploitation, runtime agent, image scanning, remediation, admission mutation, node shell access, cloud resource enumeration or arbitrary custom-resource scanning is part of this phase.
+Any new capability that requires a different permission or data boundary needs a separate reviewed scope.
+
+## Compatibility, verification and retirement
+
+- Inventory existing independently authored Kubernetes functionality and the external compatibility surface without exposing inherited implementation to the independent implementer.
+  Preserve stable CLI flags/exit codes, schema 1, historical reports, rule IDs and exception meanings for equivalent rules. If a legacy rule is not equivalent to the modern requirement, record
+  the mapping (retained, changed, replaced, redundant, obsolete, unsupported or retired), reason, expected judgement change, and impact on saved exceptions, comparisons, exports and old reports.
+  A non-equivalent rule must not silently reuse an ID or exception meaning; intentional incompatible changes need a separately documented, owner-approved migration and rollback.
+- Test each rule against independently specified insecure, secure, unknown and not applicable cases; assert evidence, resource identity, finding status and counts. Use synthetic API responses
+  and mocked authentication/transport for managed and self-managed cluster scenarios across the supported version matrix. Include discovery, optional API groups, RBAC denial, expired
+  credentials, TLS failure, pagination, rate limits, partial responses, malformed inputs, cancellation, malicious report values and forbidden operation/secret retrieval negative tests.
+  Prove new/retained coverage with the versioned coverage matrix and independent expectations, not exact parity with obsolete rule results.
+- Run the architecture ratchet, import boundaries, provenance ledger, inherited-lines ratchet, dependency/license/advisory review, regression and offline security checks required by
+  [AGENTS.md](../../AGENTS.md). Preserve unrelated AWS, Azure, GCP and other registered provider behavior and tests. Verify offline JSON/SQLite report round trips, complete evidence,
+  old-report reading, exception/comparison behavior, secure escaping, packaging and installed-artifact checks, and representative performance/completeness budgets.
+- No live cluster test without separate explicit approval naming a disposable non-production cluster, scope, permitted operations, cost and cleanup. Full CI is an implementation gate,
+  not a requirement to execute on this documentation-only planning change.
+- Before switching, record the coverage matrix, legacy rule disposition, compatibility evidence and limitations, permission matrix, version matrix, provenance and test results. Keep legacy
+  implementation available until the new adapter passes and the owner approves the switch; retain rollback as required by the roadmap. Remove only replaced inherited components after
+  independent acceptance, replacement test-strength evidence, and the applicable retirement decision. Preserve license, notices and historical obligations; no claim of licensing autonomy here.
+
+## Planned implementation slices
+
+1. Requirements, selected SDK, capability/version matrix, read-only permission matrix, compatibility inventory and independently specified coverage targets.
+2. Authentication, API Discovery, adapter runtime and typed collection, with synthetic response contracts.
+3. Independent rule groups and evidence coverage, using the existing Assessment Engine; complete the rule disposition and exception mapping.
+4. Integration with existing reports, explicit incomplete coverage, packaging, security/quality gates and owner-reviewed acceptance.
+5. Controlled default switch and legacy retirement evidence, with rollback and preserved old reports.
+
+The phase specification and its future tickets must keep these gates; split the implementation into smaller tickets before starting, not one large rewrite.

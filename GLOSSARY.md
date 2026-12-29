@@ -12,8 +12,11 @@ One run of the scanner against one account. It reads the account and never chang
 _Avoid_: Audit, assessment run, launch
 
 **Provider**:
-A cloud platform that can be scanned, such as AWS, Azure or GCP.
+A cloud platform that can be scanned, such as AWS, Azure or GCP. The provider adapter contract also accommodates Kubernetes as a non-cloud scan target.
 _Avoid_: Vendor, platform
+
+**Kubernetes Security Posture Management (KSPM)**:
+Security assessment of a Kubernetes cluster through its Kubernetes API, whether self-managed or managed by a cloud provider. It is separate from the cloud provider's control-plane assessment.
 
 **Account**:
 The unit that one scan covers: an AWS account, an Azure subscription, a GCP project or a Kubernetes cluster.

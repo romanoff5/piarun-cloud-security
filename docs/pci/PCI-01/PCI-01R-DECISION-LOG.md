@@ -90,6 +90,7 @@ Further instructions of the same day:
 | E-59 | Owner, 2026-12-28: X-62 to X-64 are repaired as recommended. X-65 stays open, because another ID would break saved exceptions | [Ticket 28](../../../.scratch/pci-01r/issues/28-aws-collectors-logging.md) |
 | E-60 | Owner, 2026-12-28: X-58 is repaired. If two RDS snapshots of a VPC have the same name, the cluster snapshot keeps its ID and the instance snapshot, which was missing, gets another one. No saved exception changes its meaning | [Ticket 27](../../../.scratch/pci-01r/issues/27-aws-collectors-storage-databases.md) |
 | E-61 | Owner, 2026-12-28: X-66 and X-67 are repaired. If AWS refuses the trails of a Region or the description of a stack, what depends on them is unknown | [Ticket 28](../../../.scratch/pci-01r/issues/28-aws-collectors-logging.md) |
+| E-62 | Owner, 2026-12-29: PCI-10A becomes a new independently specified KSPM implementation for managed and self-managed clusters, not a requirement to reproduce ScoutSuite Kubernetes features and rules. Modern security coverage, official SDK with API Discovery, read-only RBAC, shared Piarun components, independent provenance and existing external contracts, quality gates and licensing obligations govern the replacement. This approves requirements only; it does not start implementation or authorize retirement. PCI-10B to PCI-10D remain evaluations. | [Specification](../../../.scratch/pci-10a/spec.md), [ticket 58](../../../.scratch/pci-01r/issues/58-kubernetes-evaluation.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
@@ -97,7 +98,7 @@ Still open, not needed for these phases: **A-10**, which questions a lawyer shou
 
 | ID | Question | Needed for | How to answer |
 |---|---|---|---|
-| Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; note in a release |
+| Q-01 | Who uses Kubernetes, Alibaba Cloud, Oracle Cloud and DigitalOcean support? | PCI-10A to PCI-10D | Owner's knowledge; for Kubernetes informs coverage prioritisation, not the replacement decision (E-62); note in a release |
 | Q-02 | What happens to the accepted `azure-identity` advisory after 2027-03-31? | PCI-09A comes later than that | **Answered 2026-12-26 (E-56):** fixed by an update, [ticket 62](../../../.scratch/pci-01r/issues/62-azure-identity-advisory.md) |
 | Q-03 | How large are real reports, and how does the browser handle them? | Budgets of PCI-07 | [Measured](../PCI-02/BUDGETS.md) up to 6,000 resources; the owner names a typical account size |
 | Q-04 | Are the 36 inherited AWS rules that are not enabled by default still wanted? | PCI-06 | Owner, with the list in the ticket |
