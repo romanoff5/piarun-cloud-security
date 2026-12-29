@@ -43,6 +43,10 @@ distinct subjects. Standalone ReplicaSet and PodTemplate definitions and arbitra
 | Images and resources | Container identity and kind, including the init container's `restartPolicy` to identify a long-lived sidecar, declared registry/repository/digest fields, CPU and memory requests and memory limit indicators supported by the selected container or Pod-level policy. No registry calls. |
 | Volume sources | Volume identity and source type, Secret/projected source reference names and bounded key-selector shape, and mount association when needed. Exclude host paths, mounted bytes and CSI driver parameters. |
 
+ID-03 resolves the ServiceAccount in the workload namespace through P01 when required. ID-03 and ID-06 use the observed P21 server
+version only for versioned defaults. A projected audience class must be supplied by the approved reader when needed for a decision.
+Identity list pages marked incomplete keep the page gap and mark their returned role, binding and ServiceAccount evidence incomplete.
+
 ## Cluster-scoped resources
 
 Each row requires a ClusterRole grant for the resource and an appropriate cluster-scoped binding for this identity when enabled. Use

@@ -9,8 +9,8 @@ import re
 
 from piarun.model import CheckedItem, Evidence, Inventory, Level, Place, Resource, RuleText
 from piarun.rules.kubernetes.workload_evidence import (
-    ABSENT, CONTAINER_FIELDS, POD_FIELDS, Decision, Observation, Unobserved, document, entries,
-    inapplicable, minor_version, unknown,
+    ABSENT, CONTAINER_FIELDS, POD_FIELDS, Decision, Observation, Unobserved, entries,
+    inapplicable, minor_version, pod_spec, unknown,
 )
 from piarun.rules.kubernetes.workload_profile import WorkloadProfile
 
@@ -39,7 +39,7 @@ class WorkloadRule:
             return
         path = POD_FIELDS[subject.ref.kind]
         try:
-            spec = _pod_spec(subject, path)
+            spec = pod_spec(subject)
         except Unobserved as error:
             yield self._item(subject, unknown(str(error)), '.'.join(path))
             return
@@ -86,15 +86,6 @@ class WorkloadRule:
         }
         source = f'{subject.ref.kind}:{setting}'
         return CheckedItem(subject.ref, result.outcome, Evidence(values, source), setting, container)
-
-
-def _pod_spec(subject: Resource, path: tuple[str, ...]) -> Mapping:
-    if subject.properties.get('projectionComplete', True) is not True:
-        raise Unobserved('IncompleteWorkloadProjection')
-    current = subject.properties
-    for key in path:
-        current = document(current.get(key, ABSENT), optional=False)
-    return current
 
 
 def _container_group(spec: Mapping, category: str) -> tuple[tuple[str, Mapping], ...]:

@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 import re
 
-from piarun.model import Marker, Outcome
+from piarun.model import Marker, Outcome, Resource
 from piarun.rules.kubernetes.workload_profile import WorkloadProfile
 
 
@@ -75,6 +75,16 @@ def names(parent: Mapping, name: str) -> tuple[str, ...]:
 def minor_version(value: object) -> int | None:
     match = _VERSION.fullmatch(value) if type(value) is str and len(value) < 128 else None
     return int(match[1]) if match else None
+
+
+def pod_spec(subject: Resource) -> Mapping:
+    """Use the normalized Pod or controller path only when its projection is complete."""
+    if subject.properties.get('projectionComplete', True) is not True:
+        raise Unobserved('IncompleteWorkloadProjection')
+    current = subject.properties
+    for key in POD_FIELDS[subject.ref.kind]:
+        current = document(current.get(key, ABSENT), optional=False)
+    return current
 
 
 @dataclass(frozen=True, slots=True)

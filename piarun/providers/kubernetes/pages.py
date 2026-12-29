@@ -118,7 +118,7 @@ def _records(place: Place, request: ListRequest, page: ProjectedPage, snapshot: 
         except InvalidProjection:
             invalid = True
             continue
-        if not page.complete and place.service == 'workloads':
+        if not page.complete and place.service in ('workloads', 'identity'):
             resource = replace(resource, properties={**resource.properties, 'projectionComplete': False})
         if snapshot.unique(resource):
             yield resource

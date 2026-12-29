@@ -1,0 +1,30 @@
+{
+  "component": "Kubernetes identity and access rules",
+  "ticket": ".scratch/pci-10a/issues/08-identity.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/rules/kubernetes/identity.py",
+    "piarun/rules/kubernetes/identity_bindings.py",
+    "piarun/rules/kubernetes/identity_evidence.py",
+    "piarun/rules/kubernetes/identity_profile.py",
+    "piarun/rules/kubernetes/identity_tokens.py",
+    "piarun/rules/kubernetes/rbac_permissions.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Seven identity decisions, applicable scopes and projected inputs"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/rbac/", "used_for": "Role and binding scope, wildcards, delegated permissions and materialized aggregation"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/", "used_for": "ServiceAccount assignment and automount precedence"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/", "used_for": "Projected token configuration and requested duration"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/authentication/", "used_for": "Declared subjects and impersonation resources"},
+    {"type": "local-code", "reference": "piarun/rules/contract.py and piarun/providers/kubernetes/resource_fields.py", "used_for": "Independent Rule, Inventory and evidence projection contracts"}
+  ],
+  "decisions": [
+    "Scope approvals to exact role permissions, binding subjects and workload token declarations.",
+    "Use normalized inventory and retain confirmed findings alongside gaps. Never collect credential values or probe authorization."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.08 matrix and projected evidence"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Declaration evidence only. Managed authorization, group expansion, token issuance and current runtime access are unverified."
+}
