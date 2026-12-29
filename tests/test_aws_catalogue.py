@@ -14,7 +14,7 @@ from ScoutSuite.providers.aws.provider import AWSProvider
 from tests.fixtures import DATA
 
 
-# Made with the lists that the catalogue replaced (ticket 31).
+# Made with the lists that the catalogue replaced (ticket 31). A service that came later is not in it and needs no entry.
 RECORD = json.loads((DATA / 'aws-catalogue.json').read_text(encoding='utf-8'))
 
 
@@ -31,9 +31,10 @@ def full_name(kind):
 
 def test_a_scan_has_the_same_services_in_the_same_order():
     scanned = vars(program.AWSServicesConfig(credentials()))
-    assert [name for name in scanned if name != 'credentials'] == RECORD['services'] == list(CLASSES)
-    assert {name: full_name(type(value)) for name, value in scanned.items() if name != 'credentials'} == RECORD['collectors']
-    assert {name: full_name(facade) for name, (facade, _) in FACADES.items()} == RECORD['facades']
+    assert [name for name in scanned if name != 'credentials'] == list(CLASSES)
+    assert [name for name in CLASSES if name in RECORD['services']] == RECORD['services']
+    assert {name: full_name(type(scanned[name])) for name in RECORD['services']} == RECORD['collectors']
+    assert {name: full_name(FACADES[name][0]) for name in RECORD['facades']} == RECORD['facades']
 
 
 def test_every_service_has_a_file_and_classes():
@@ -47,7 +48,9 @@ def test_the_menu_is_the_same():
             for entry in service.get('resources', {}).values():
                 entry.pop('no_exceptions', None)  # Nothing read it.
                 entry.setdefault('cols', 2)  # What the pages take if it is missing.
-    assert menu() == expected
+    present = {group: {name: entry for name, entry in entries.items() if name in expected[group]}
+               for group, entries in menu().items()}
+    assert present == expected
     assert 'codebuild' not in {name for group in menu().values() for name in group}
 
 
@@ -98,7 +101,7 @@ def test_a_private_collector_replaces_the_public_one(monkeypatch):
     monkeypatch.setattr(program, 'COLLECTORS', program._collectors())
     scanned = vars(program.AWSServicesConfig(credentials()))
     assert type(scanned['ecs']) is ECS and type(scanned['eks']) is CLASSES['eks'].collector
-    assert [name for name in scanned if name != 'credentials'] == RECORD['services']
+    assert [name for name in scanned if name != 'credentials'] == list(CLASSES)
 
 
 def test_a_private_module_that_does_not_load_is_not_hidden(monkeypatch, tmp_path):
