@@ -1,0 +1,15 @@
+{
+  "group": "compute",
+  "resources": {
+    "elbs": "regions.id.vpcs.id",
+    "elb_policies": "regions.id"
+  },
+  "summaries": ["external attack surface"],
+  "operations": {
+    "elb:DescribeLoadBalancerAttributes": {"elasticloadbalancing:DescribeLoadBalancerAttributes": "Read"},
+    "elb:DescribeLoadBalancerPolicies": {"elasticloadbalancing:DescribeLoadBalancerPolicies": "Read"},
+    "elb:DescribeLoadBalancers": {"elasticloadbalancing:DescribeLoadBalancers": "List"},
+    "elb:DescribeTags": {"elasticloadbalancing:DescribeTags": "Read"}
+  },
+  "also_needs": ["ec2:DescribeVpcs"]
+}

@@ -10,6 +10,7 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.macie import (
     MacieFacade, PAGE_SIZE, PageRows, STALE_DAYS, bucket_coverage,
@@ -214,8 +215,7 @@ def test_resource_normalization_scheduled_vs_one_time_and_incomplete():
 
 def test_metadata_templates_and_privacy_guards():
     root = Path(__file__).resolve().parents[1]
-    metadata = json.loads((root / 'ScoutSuite/providers/aws/metadata.json').read_text())
-    assert {'regions', 'jobs', 'buckets'} <= set(metadata['security']['macie']['resources'])
+    assert {'regions', 'jobs', 'buckets'} <= set(menu()['security']['macie']['resources'])
     for name in ('services.macie.regions.html', 'services.macie.regions.id.jobs.html',
                  'services.macie.regions.id.buckets.html'):
         text = (root / 'ScoutSuite/output/data/html/partials/aws' / name).read_text()

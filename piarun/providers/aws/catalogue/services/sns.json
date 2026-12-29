@@ -1,0 +1,11 @@
+{
+  "group": "messaging",
+  "resources": {
+    "topics": "regions.id"
+  },
+  "operations": {
+    "sns:GetTopicAttributes": {"sns:GetTopicAttributes": "Read"},
+    "sns:ListSubscriptions": {"sns:ListSubscriptions": "List"},
+    "sns:ListTopics": {"sns:ListTopics": "List"}
+  }
+}

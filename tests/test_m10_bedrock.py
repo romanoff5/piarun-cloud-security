@@ -9,6 +9,7 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.bedrock import BedrockFacade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
@@ -160,7 +161,7 @@ def test_resources_preserve_names_and_fail_closed():
 
 def test_report_catalog_and_safe_templates():
     root = Path(__file__).resolve().parents[1]
-    metadata = json.loads((root / 'ScoutSuite/providers/aws/metadata.json').read_text())
+    metadata = menu()
     assert 'bedrock' in metadata['security']
     resources = metadata['security']['bedrock']['resources']
     for kind in ('regions', 'guardrails', 'enforced_guardrails', 'agents',

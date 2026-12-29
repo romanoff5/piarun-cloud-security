@@ -1,0 +1,10 @@
+{
+  "group": "management",
+  "resources": {
+    "state_machines": "regions.id"
+  },
+  "operations": {
+    "stepfunctions:DescribeStateMachine": {"states:DescribeStateMachine": "Read"},
+    "stepfunctions:ListStateMachines": {"states:ListStateMachines": "List"}
+  }
+}

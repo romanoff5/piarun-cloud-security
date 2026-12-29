@@ -1,0 +1,11 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "detectors": "regions.id"
+  },
+  "operations": {
+    "guardduty:GetDetector": {"guardduty:GetDetector": "Read"},
+    "guardduty:ListDetectors": {"guardduty:ListDetectors": "List"}
+  }
+}

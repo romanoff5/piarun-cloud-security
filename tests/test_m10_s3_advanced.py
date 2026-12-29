@@ -8,6 +8,7 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.s3_advanced import S3AdvancedFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
@@ -148,7 +149,7 @@ def test_verified_empty_region_and_unknown_detail_are_distinct():
 
 def test_metadata_templates_no_html_sinks_or_object_reads():
     root = Path(__file__).resolve().parents[1]
-    data = json.loads((root / 'ScoutSuite/providers/aws/metadata.json').read_text())
+    data = menu()
     s3 = data['storage']['s3']['resources']
     assert {'access_points', 'directory_access_points', 'directory_buckets',
             'access_grants_instances', 'access_grants_locations',

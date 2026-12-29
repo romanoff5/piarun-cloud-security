@@ -1,0 +1,14 @@
+{
+  "group": "database",
+  "resources": {
+    "clusters": "regions.id",
+    "snapshots": "regions.id"
+  },
+  "operations": {
+    "docdb:DescribeDBClusterParameters": {"rds:DescribeDBClusterParameters": "List"},
+    "docdb:DescribeDBClusterSnapshotAttributes": {"rds:DescribeDBClusterSnapshotAttributes": "List"},
+    "docdb:DescribeDBClusterSnapshots": {"rds:DescribeDBClusterSnapshots": "List"},
+    "docdb:DescribeDBClusters": {"rds:DescribeDBClusters": "List"},
+    "docdb:ListTagsForResource": {"rds:ListTagsForResource": "Read"}
+  }
+}

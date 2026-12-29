@@ -220,7 +220,7 @@ def test_optin_selection_and_html_escaping_and_no_scanning_false_positive():
         selected = AWSProvider(credentials=creds, services=['ecr'])
     assert 'ecr' in default.service_list
     assert selected.service_list == ['ecr']
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    metadata = AWSProvider(fetch_local=True).metadata
     assert metadata['containers']['ecr']['resources']['repositories']['path'] == (
         'services.ecr.regions.id.repositories')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

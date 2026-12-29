@@ -1,150 +1,30 @@
+"""The AWS services of a scan, each with its collector."""
+from ScoutSuite.bridge.aws_catalogue import CLASSES, installed_class
 from ScoutSuite.providers.aws.facade.base import AWSFacade
-from ScoutSuite.bridge.aws_collectors import (
-    AccessAnalyzer, APIGateway, AthenaAudit, BackupPublic, BedrockPublic, Certificates, CloudFormation, CloudFront,
-    CloudTrail, CloudWatch, CodeBuild, CognitoPublic, Config, DirectConnect, DocDBPublic, DynamoDB, EC2, ECRPublic, EFS,
-    EKSPublic, ElastiCache, ELB, ELBv2, EMR, EventBridge, GlueAudit, GuardDutyPublic, IAM, IdentityCenter, Inspector2,
-    Kinesis, KMS, Lambdas, MaciePublic, MSK, NetworkFirewallPublic, OpenSearch, Organizations, RDS, Redshift, Route53,
-    S3, SecretsManager, SecurityHubPublic, SES, SNS, SQS, SSMPublic, StepFunctions, VPC, WAFv2Public)
-from ScoutSuite.bridge.aws_collectors import ECSPublic
-from ScoutSuite.bridge.aws_collectors import SageMaker
 from ScoutSuite.providers.base.services import BaseServicesConfig
 
-# Try to import proprietary services
-try:
-    from ScoutSuite.providers.aws.resources.private_cognito.base import Cognito
-except ImportError:
-    pass
-try:
-    from ScoutSuite.providers.aws.resources.private_docdb.base import DocDB
-except ImportError:
-    pass
-try:
-    from ScoutSuite.providers.aws.resources.private_ecr.base import ECR
-except ImportError:
-    pass
-try:
-    from ScoutSuite.providers.aws.resources.private_ecs.base import ECS
-except ImportError:
-    pass
-try:
-    from ScoutSuite.providers.aws.resources.private_eks.base import EKS
-except ImportError:
-    pass
-try:
-    from ScoutSuite.providers.aws.resources.private_guardduty.base import GuardDuty
-except ImportError:
-    pass
+# Collectors of the modules resources/private_<service>, which a private installation can add. They replace the public ones.
+PRIVATE = {'cognito': 'Cognito', 'docdb': 'DocDB', 'ecr': 'ECR', 'ecs': 'ECS', 'eks': 'EKS', 'guardduty': 'GuardDuty'}
+
+
+def _collectors():
+    """{service: the class of its collector}, in the order of the catalogue."""
+    private = {service: installed_class(f'{__package__}.resources.private_{service}.base', name)
+               for service, name in PRIVATE.items()}
+    return {service: private.get(service) or classes.collector for service, classes in CLASSES.items()}
+
+
+COLLECTORS = _collectors()
 
 
 class AWSServicesConfig(BaseServicesConfig):
-    """
-    Object that holds the necessary AWS configuration for all services in scope.
-
-    :ivar cloudtrail:                   CloudTrail configuration
-    :ivar cloudwatch:                   CloudWatch configuration:
-    :ivar cloudfront:                   CloudFront configuration
-    :ivar config:                       Config configuration
-    :ivar dynamodb:                     DynamoDB configuration
-    :ivar ec2:                          EC2 configuration
-    :ivar ecs:                          ECS configuration
-    :ivar ecr:                          ECR configuration
-    :ivar eks:                          EKS configuration
-    :ivar guarduty:                     GuardDuty configuration
-    :ivar iam:                          IAM configuration
-    :ivar kms:                          KMS configuration
-    :ivar rds:                          RDS configuration
-    :ivar redshift:                     Redshift configuration
-    :ivar s3:                           S3 configuration
-    :ivar ses:                          SES configuration:
-    :ivar sns:                          SNS configuration
-    :ivar sqs:                          SQS configuration
-    """
+    """The base takes every attribute as a service, except `credentials`. So there is no other one, not even the facade."""
 
     def __init__(self, credentials=None, **kwargs):
-
         super().__init__(credentials)
-
         facade = AWSFacade(credentials)
-
-        self.acm = Certificates(facade)
-        self.athena = AthenaAudit(facade)
-        self.glue = GlueAudit(facade)
-        self.accessanalyzer = AccessAnalyzer(facade)
-        self.awslambda = Lambdas(facade)
-        self.cloudformation = CloudFormation(facade)
-        self.cloudtrail = CloudTrail(facade)
-        self.cloudwatch = CloudWatch(facade)
-        self.cloudfront = CloudFront(facade)
-        self.codebuild = CodeBuild(facade)
-        self.config = Config(facade)
-        self.directconnect = DirectConnect(facade)
-        self.dynamodb = DynamoDB(facade)
-        self.ec2 = EC2(facade)
-        self.efs = EFS(facade)
-        self.elasticache = ElastiCache(facade)
-        self.elb = ELB(facade)
-        self.elbv2 = ELBv2(facade)
-        self.emr = EMR(facade)
-        self.iam = IAM(facade)
-        self.kms = KMS(facade)
-        self.rds = RDS(facade)
-        self.redshift = Redshift(facade)
-        self.route53 = Route53(facade)
-        self.s3 = S3(facade)
-        self.ses = SES(facade)
-        self.sns = SNS(facade)
-        self.sqs = SQS(facade)
-        self.vpc = VPC(facade)
-        self.secretsmanager = SecretsManager(facade)
-        self.apigateway = APIGateway(facade)
-        self.opensearch = OpenSearch(facade)
-        self.stepfunctions = StepFunctions(facade)
-        self.eventbridge = EventBridge(facade)
-        self.kinesis = Kinesis(facade)
-        self.msk = MSK(facade)
-        self.sagemaker = SageMaker(facade)
-        self.cognito = CognitoPublic(facade)
-        self.docdb = DocDBPublic(facade)
-        self.guardduty = GuardDutyPublic(facade)
-        self.ecr = ECRPublic(facade)
-        self.ecs = ECSPublic(facade)
-        self.eks = EKSPublic(facade)
-        self.inspector2 = Inspector2(facade)
-        self.securityhub = SecurityHubPublic(facade)
-        self.wafv2 = WAFv2Public(facade)
-        self.backup = BackupPublic(facade)
-        self.bedrock = BedrockPublic(facade)
-        self.macie = MaciePublic(facade)
-        self.networkfirewall = NetworkFirewallPublic(facade)
-        self.ssm = SSMPublic(facade)
-        self.identitycenter = IdentityCenter(facade)
-        self.organizations = Organizations(facade)
-
-        # Instantiate proprietary services
-        try:
-            self.cognito = Cognito(facade)
-        except NameError as _:
-            pass
-        try:
-            self.docdb = DocDB(facade)
-        except NameError as _:
-            pass
-        try:
-            self.ecr = ECR(facade)
-        except NameError as _:
-            pass
-        try:
-            self.ecs = ECS(facade)
-        except NameError as _:
-            pass
-        try:
-            self.eks = EKS(facade)
-        except NameError as _:
-            pass
-        try:
-            self.guardduty = GuardDuty(facade)
-        except NameError as _:
-            pass
+        for service, collector in COLLECTORS.items():
+            setattr(self, service, collector(facade))
 
     def _is_provider(self, provider_name):
         return provider_name == 'aws'

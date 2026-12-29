@@ -64,7 +64,7 @@
   },
   "ScoutSuite/core/evidence_snapshot.py": {
    "": {
-    "file_lines": 434
+    "file_lines": 431
    },
    "_finding_projection": {
     "cognitive": 25,
@@ -264,38 +264,9 @@
     "cognitive": 17
    }
   },
-  "ScoutSuite/providers/aws/facade/utils.py": {
-   "": {
-    "file_lines": 211
-   },
-   "AWSFacadeUtils": {
-    "class_lines": 193
-   },
-   "AWSFacadeUtils.get_client": {
-    "cognitive": 49,
-    "cyclomatic": 19,
-    "function_lines": 78
-   },
-   "AWSFacadeUtils.get_client.create": {
-    "cognitive": 37,
-    "cyclomatic": 14,
-    "function_lines": 55
-   },
-   "AWSFacadeUtils.get_multiple_entities_from_all_pages": {
-    "cognitive": 20,
-    "cyclomatic": 13,
-    "function_lines": 52
-   }
-  },
   "ScoutSuite/providers/aws/provider.py": {
    "AWSProvider.__init__": {
     "parameters": 6
-   }
-  },
-  "ScoutSuite/providers/aws/services.py": {
-   "AWSServicesConfig.__init__": {
-    "cyclomatic": 13,
-    "function_lines": 85
    }
   },
   "ScoutSuite/providers/azure/authentication_strategy.py": {
@@ -422,7 +393,7 @@
   },
   "ScoutSuite/providers/do/facade/spaces.py": {
    "": {
-    "file_lines": 211
+    "file_lines": 210
    },
    "SpacesFacade": {
     "class_lines": 203
@@ -593,7 +564,7 @@
   },
   "piarun/providers/aws/coverage_matrix.py": {
    "": {
-    "file_lines": 263
+    "file_lines": 244
    },
    "_collector_gaps": {
     "cognitive": 25,

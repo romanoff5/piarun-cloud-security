@@ -1,0 +1,16 @@
+{
+  "group": "management",
+  "resources": {
+    "regions": "",
+    "alarms": "regions.id",
+    "metric_filters": "regions.id",
+    "log_groups": "regions.id"
+  },
+  "also_known_as": ["logs"],
+  "operations": {
+    "cloudwatch:DescribeAlarms": {"cloudwatch:DescribeAlarms": "Read"},
+    "cloudwatch:GetMetricData": {"cloudwatch:GetMetricData": "Read"},
+    "logs:DescribeLogGroups": {"logs:DescribeLogGroups": "List"},
+    "logs:DescribeMetricFilters": {"logs:DescribeMetricFilters": "List"}
+  }
+}

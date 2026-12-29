@@ -1,0 +1,22 @@
+{
+  "group": "compute",
+  "resources": {
+    "lbs": "regions.id.vpcs.id",
+    "dns_domains": ""
+  },
+  "summaries": ["external attack surface"],
+  "also_known_as": ["elasticloadbalancing"],
+  "operations": {
+    "elbv2:DescribeListenerCertificates": {"elasticloadbalancing:DescribeListenerCertificates": "Read"},
+    "elbv2:DescribeListeners": {"elasticloadbalancing:DescribeListeners": "Read"},
+    "elbv2:DescribeLoadBalancerAttributes": {"elasticloadbalancing:DescribeLoadBalancerAttributes": "Read"},
+    "elbv2:DescribeLoadBalancers": {"elasticloadbalancing:DescribeLoadBalancers": "List"},
+    "elbv2:DescribeTags": {"elasticloadbalancing:DescribeTags": "Read"},
+    "elbv2:DescribeTargetGroups": {"elasticloadbalancing:DescribeTargetGroups": "Read"},
+    "elbv2:DescribeTargetHealth": {"elasticloadbalancing:DescribeTargetHealth": "Read"}
+  },
+  "also_needs": ["ec2:DescribeManagedPrefixLists", "ec2:DescribeVpcs"],
+  "probes": {
+    "elbv2:DescribeListeners": {"skip": "needs a load balancer"}
+  }
+}

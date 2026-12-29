@@ -15,17 +15,21 @@ OF_RULES = RULE_EVALUATION_REASON_CODES | {NOT_COLLECTED, NOT_EVALUATED}
 
 
 def _known_services(provider):
-    with open(provider.metadata_path, encoding='utf-8') as file:
-        groups = json.load(file)
-    return {service for group in groups.values() for service in group} | set(provider.service_list)
+    if provider.provider_code == 'aws':
+        from ScoutSuite.bridge.aws_catalogue import services  # Only here, because it loads the SDK.
+        known = set(services())
+    else:
+        with open(provider.metadata_path, encoding='utf-8') as file:
+            known = {service for group in json.load(file).values() for service in group}
+    return known | set(provider.service_list)
 
 
 def _scopes(name, provider, known):
     """Services that a gap concerns. Collectors use the name of the SDK, and one SDK service can fill several services."""
     names = {getattr(provider, 'COLLECTION_SCOPE_ALIASES', {}).get(name, name)}
     if provider.provider_code == 'aws':
-        from piarun.providers.aws.preflight import scout_services
-        names = scout_services(*names)
+        from ScoutSuite.bridge.aws_catalogue import services_of
+        names = services_of(*names)
     return sorted(names) if names <= known else [WHOLE_ACCOUNT]
 
 

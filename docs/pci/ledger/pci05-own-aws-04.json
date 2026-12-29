@@ -11,9 +11,7 @@
     "piarun/providers/aws/facade/securityhub.py",
     "piarun/providers/aws/facade/ssm_public.py",
     "piarun/providers/aws/facade/stepfunctions.py",
-    "piarun/providers/aws/facade/wafv2_associations.py",
-    "piarun/providers/aws/policy_actions.json",
-    "piarun/providers/aws/policy_actions.py"
+    "piarun/providers/aws/facade/wafv2_associations.py"
   ],
   "sources": [
     {

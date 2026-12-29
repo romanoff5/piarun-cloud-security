@@ -1,0 +1,29 @@
+{
+  "group": "database",
+  "resources": {
+    "instances": "regions.id.vpcs.id",
+    "security_groups": "regions.id",
+    "snapshots": "regions.id.vpcs.id",
+    "parameter_groups": "regions.id",
+    "subnet_groups": "regions.id.vpcs.id",
+    "clusters": "regions.id"
+  },
+  "summaries": ["external attack surface"],
+  "operations": {
+    "rds:DescribeDBClusterSnapshotAttributes": {"rds:DescribeDBClusterSnapshotAttributes": "List"},
+    "rds:DescribeDBClusterSnapshots": {"rds:DescribeDBClusterSnapshots": "List"},
+    "rds:DescribeDBClusters": {"rds:DescribeDBClusters": "List"},
+    "rds:DescribeDBInstances": {"rds:DescribeDBInstances": "List"},
+    "rds:DescribeDBParameterGroups": {"rds:DescribeDBParameterGroups": "List"},
+    "rds:DescribeDBParameters": {"rds:DescribeDBParameters": "List"},
+    "rds:DescribeDBProxies": {"rds:DescribeDBProxies": "List"},
+    "rds:DescribeDBProxyTargets": {"rds:DescribeDBProxyTargets": "List"},
+    "rds:DescribeDBSecurityGroups": {"rds:DescribeDBSecurityGroups": "List"},
+    "rds:DescribeDBSnapshotAttributes": {"rds:DescribeDBSnapshotAttributes": "List"},
+    "rds:DescribeDBSnapshots": {"rds:DescribeDBSnapshots": "List"},
+    "rds:DescribeDBSubnetGroups": {"rds:DescribeDBSubnetGroups": "List"},
+    "rds:DescribeEventSubscriptions": {"rds:DescribeEventSubscriptions": "List"},
+    "rds:ListTagsForResource": {"rds:ListTagsForResource": "Read"}
+  },
+  "also_needs": ["ec2:DescribeVpcs"]
+}

@@ -113,6 +113,24 @@ def provider_catalog(provider, root=ROOT):
     """Structural inventory only; optional declarations do not establish support."""
     root = Path(root)
     base = root / 'ScoutSuite/providers' / provider
+    core, optional, groups = _aws_services() if provider == 'aws' else _declared_services(base)
+    rules = json.loads((base / 'rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+    templates = root / 'ScoutSuite/output/data/html'
+    return {'core_services': sorted(core), 'optional_declarations': sorted(optional),
+            'metadata_services': sorted({name for group in groups.values() for name in group}),
+            'default_rule_keys': sorted(rules),
+            'templates': sorted(path.relative_to(templates).as_posix() for kind in ('partials', 'summaries')
+                                for path in (templates / kind / provider).glob('*.html'))}
+
+
+def _aws_services():
+    from piarun.providers.aws.catalogue.classes import CLASSES
+    from piarun.providers.aws.catalogue.menu import menu
+    return CLASSES, (), menu()
+
+
+def _declared_services(base):
+    """What the source of the other providers assigns, and the menu file."""
     tree = ast.parse((base / 'services.py').read_text(encoding='utf-8'))
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef))
     init = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == '__init__')
@@ -123,12 +141,4 @@ def provider_catalog(provider, root=ROOT):
                 and isinstance(node.targets[0].value, ast.Name) and node.targets[0].value.id == 'self'}
 
     core = names(init.body)
-    all_services = names(ast.walk(init))
-    metadata = json.loads((base / 'metadata.json').read_text(encoding='utf-8'))
-    rules = json.loads((base / 'rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
-    templates = root / 'ScoutSuite/output/data/html'
-    return {'core_services': sorted(core), 'optional_declarations': sorted(all_services - core),
-            'metadata_services': sorted({name for group in metadata.values() for name in group}),
-            'default_rule_keys': sorted(rules),
-            'templates': sorted(path.relative_to(templates).as_posix() for kind in ('partials', 'summaries')
-                                for path in (templates / kind / provider).glob('*.html'))}
+    return core, names(ast.walk(init)) - core, json.loads((base / 'metadata.json').read_text(encoding='utf-8'))

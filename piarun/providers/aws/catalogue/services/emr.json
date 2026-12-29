@@ -1,0 +1,10 @@
+{
+  "group": "analytics",
+  "resources": {
+    "clusters": "regions.id.vpcs.id"
+  },
+  "operations": {
+    "emr:DescribeCluster": {"elasticmapreduce:DescribeCluster": "Read"},
+    "emr:ListClusters": {"elasticmapreduce:ListClusters": "List"}
+  }
+}

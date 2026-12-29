@@ -209,7 +209,7 @@ def test_optin_and_escaped_html():
         chosen = AWSProvider(credentials=credentials, services=['ecs'])
     assert 'ecs' in baseline.service_list
     assert chosen.service_list == ['ecs']
-    meta = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    meta = AWSProvider(fetch_local=True).metadata
     assert meta['containers']['ecs']['resources']['clusters']['path'] == (
         'services.ecs.regions.id.clusters')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

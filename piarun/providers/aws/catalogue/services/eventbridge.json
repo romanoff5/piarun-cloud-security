@@ -1,0 +1,12 @@
+{
+  "group": "messaging",
+  "resources": {
+    "buses": "regions.id"
+  },
+  "also_known_as": ["events"],
+  "operations": {
+    "events:ListEventBuses": {"events:ListEventBuses": "List"},
+    "events:ListRules": {"events:ListRules": "List"},
+    "events:ListTargetsByRule": {"events:ListTargetsByRule": "List"}
+  }
+}

@@ -73,14 +73,11 @@ def _identity(key, account, service, rule, raw, label):
 @lru_cache(maxsize=1)
 def _installed_services():
     """Service names are known package metadata, never untrusted report labels."""
-    file = Path(__file__).resolve().parents[1] / "providers" / "aws" / "metadata.json"
+    from ScoutSuite.bridge.aws_catalogue import services
     try:
-        metadata = json.loads(file.read_text(encoding="utf-8"))
-        return frozenset(name for group in metadata.values() if isinstance(group, dict)
-                         for name, record in group.items()
-                         if name != "summaries" and isinstance(record, dict))
+        return frozenset(services())
     except (OSError, ValueError, TypeError):
-        raise SnapshotError("AWS service metadata unavailable")
+        raise SnapshotError("AWS service catalogue unavailable")
 
 
 def _account_scope(payload):

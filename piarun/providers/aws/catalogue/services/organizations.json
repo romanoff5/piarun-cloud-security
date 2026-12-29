@@ -1,0 +1,20 @@
+{
+  "group": "management",
+  "resources": {
+    "organizations": "",
+    "roots": "",
+    "accounts": ""
+  },
+  "details_only": ["organizations"],
+  "also_known_as": ["account"],
+  "operations": {
+    "account:GetAlternateContact": {"account:GetAlternateContact": "Read"},
+    "account:ListRegions": {"account:ListRegions": "List"},
+    "organizations:DescribeOrganization": {"organizations:DescribeOrganization": "Read"},
+    "organizations:DescribePolicy": {"organizations:DescribePolicy": "Read"},
+    "organizations:ListAccounts": {"organizations:ListAccounts": "List"},
+    "organizations:ListParents": {"organizations:ListParents": "List"},
+    "organizations:ListPoliciesForTarget": {"organizations:ListPoliciesForTarget": "List"},
+    "organizations:ListRoots": {"organizations:ListRoots": "List"}
+  }
+}

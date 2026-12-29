@@ -1,0 +1,13 @@
+{
+  "group": "database",
+  "resources": {
+    "tables": "regions.id"
+  },
+  "operations": {
+    "dynamodb:DescribeContinuousBackups": {"dynamodb:DescribeContinuousBackups": "Read"},
+    "dynamodb:DescribeTable": {"dynamodb:DescribeTable": "Read"},
+    "dynamodb:ListBackups": {"dynamodb:ListBackups": "List"},
+    "dynamodb:ListTables": {"dynamodb:ListTables": "List"},
+    "dynamodb:ListTagsOfResource": {"dynamodb:ListTagsOfResource": "Read"}
+  }
+}

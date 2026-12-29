@@ -9,6 +9,7 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.backup import (
     BackupPublicFacade, BoundedResults, PAGE_SIZE)
@@ -234,10 +235,9 @@ def test_missing_or_partial_inventory_cannot_assert_absence():
 
 def test_escaped_report_templates_registered_and_no_raw_html():
     root = Path(__file__).resolve().parents[1]
-    metadata = json.loads((root / 'ScoutSuite/providers/aws/metadata.json').read_text())
     names = ['backup_jobs', 'restore_jobs', 'protected_resources', 'restore_testing_plans']
     for name in names:
-        assert name in metadata['storage']['backup']['resources']
+        assert name in menu()['storage']['backup']['resources']
         file = root / 'ScoutSuite/output/data/html/partials/aws' / (
             'services.backup.regions.id.' + name + '.html')
         source = file.read_text()

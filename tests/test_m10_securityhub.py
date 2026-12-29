@@ -226,7 +226,7 @@ def test_opt_in_metadata_template_and_aws_only_preservation():
         selected = AWSProvider(credentials=credentials, services=['securityhub'])
     assert 'securityhub' in default.service_list
     assert selected.service_list == ['securityhub']
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    metadata = AWSProvider(fetch_local=True).metadata
     assert metadata['security']['securityhub']['resources']['hubs']['path'] == (
         'services.securityhub.regions.id.hubs')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

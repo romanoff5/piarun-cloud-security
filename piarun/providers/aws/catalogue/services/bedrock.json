@@ -1,0 +1,36 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "guardrails": "regions.id",
+    "enforced_guardrails": "regions.id",
+    "agents": "regions.id",
+    "knowledge_bases": "regions.id",
+    "data_sources": "regions.id.knowledge_bases.id",
+    "flows": "regions.id",
+    "prompts": "regions.id",
+    "inference_profiles": "regions.id",
+    "provisioned_models": "regions.id",
+    "model_jobs": "regions.id"
+  },
+  "also_known_as": ["bedrock-agent"],
+  "operations": {
+    "bedrock-agent:GetAgent": {"bedrock:GetAgent": "Read"},
+    "bedrock-agent:GetDataSource": {"bedrock:GetDataSource": "Read"},
+    "bedrock-agent:GetKnowledgeBase": {"bedrock:GetKnowledgeBase": "Read"},
+    "bedrock-agent:ListAgentActionGroups": {"bedrock:ListAgentActionGroups": "List"},
+    "bedrock-agent:ListAgentAliases": {"bedrock:ListAgentAliases": "List"},
+    "bedrock-agent:ListAgents": {"bedrock:ListAgents": "List"},
+    "bedrock-agent:ListDataSources": {"bedrock:ListDataSources": "List"},
+    "bedrock-agent:ListFlows": {"bedrock:ListFlows": "List"},
+    "bedrock-agent:ListKnowledgeBases": {"bedrock:ListKnowledgeBases": "List"},
+    "bedrock-agent:ListPrompts": {"bedrock:ListPrompts": "List"},
+    "bedrock:GetGuardrail": {"bedrock:GetGuardrail": "Read"},
+    "bedrock:GetModelInvocationLoggingConfiguration": {"bedrock:GetModelInvocationLoggingConfiguration": "Read"},
+    "bedrock:ListEnforcedGuardrailsConfiguration": {"bedrock:ListEnforcedGuardrailsConfiguration": "List"},
+    "bedrock:ListGuardrails": {"bedrock:ListGuardrails": "List"},
+    "bedrock:ListInferenceProfiles": {"bedrock:ListInferenceProfiles": "List"},
+    "bedrock:ListModelCustomizationJobs": {"bedrock:ListModelCustomizationJobs": "List"},
+    "bedrock:ListProvisionedModelThroughputs": {"bedrock:ListProvisionedModelThroughputs": "List"}
+  }
+}

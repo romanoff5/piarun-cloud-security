@@ -1,0 +1,49 @@
+{
+  "group": "storage",
+  "resources": {
+    "buckets": "",
+    "access_points": "advanced.regions.id",
+    "directory_access_points": "advanced.regions.id",
+    "directory_buckets": "advanced.regions.id",
+    "access_grants_instances": "advanced.regions.id",
+    "access_grants_locations": "advanced.regions.id",
+    "access_grants": "advanced.regions.id",
+    "multi_region_access_points": "advanced"
+  },
+  "also_known_as": ["s3control"],
+  "operations": {
+    "s3:GetBucketAcl": {"s3:GetBucketAcl": "Read"},
+    "s3:GetBucketEncryption": {"s3:GetEncryptionConfiguration": "Read", "s3express:GetEncryptionConfiguration": "Read"},
+    "s3:GetBucketLocation": {"s3:GetBucketLocation": "Read"},
+    "s3:GetBucketLogging": {"s3:GetBucketLogging": "Read"},
+    "s3:GetBucketOwnershipControls": {"s3:GetBucketOwnershipControls": "Read"},
+    "s3:GetBucketPolicy": {"s3:GetBucketPolicy": "Read", "s3express:GetBucketPolicy": "Read"},
+    "s3:GetBucketPolicyStatus": {"s3:GetBucketPolicyStatus": "Read"},
+    "s3:GetBucketTagging": {"s3:GetBucketTagging": "Read"},
+    "s3:GetBucketVersioning": {"s3:GetBucketVersioning": "Read"},
+    "s3:GetBucketWebsite": {"s3:GetBucketWebsite": "Read"},
+    "s3:GetObjectLockConfiguration": {"s3:GetBucketObjectLockConfiguration": "Read"},
+    "s3:GetPublicAccessBlock": {"s3:GetBucketPublicAccessBlock": "Read"},
+    "s3:ListBuckets": {"s3:ListAllMyBuckets": "List"},
+    "s3:ListDirectoryBuckets": {"s3express:ListAllMyDirectoryBuckets": "List"},
+    "s3control:GetAccessGrantsInstance": {"s3:GetAccessGrantsInstance": "Read"},
+    "s3control:GetAccessGrantsInstanceResourcePolicy": {"s3:GetAccessGrantsInstanceResourcePolicy": "Read"},
+    "s3control:GetAccessPoint": {"s3:GetAccessPoint": "Read", "s3express:GetAccessPoint": "Read"},
+    "s3control:GetAccessPointPolicy": {"s3:GetAccessPointPolicy": "Read", "s3express:GetAccessPointPolicy": "Read"},
+    "s3control:GetAccessPointPolicyStatus": {"s3:GetAccessPointPolicyStatus": "Read"},
+    "s3control:GetAccessPointScope": {"s3express:GetAccessPointScope": "Read"},
+    "s3control:GetMultiRegionAccessPoint": {"s3:GetMultiRegionAccessPoint": "Read"},
+    "s3control:GetMultiRegionAccessPointPolicy": {"s3:GetMultiRegionAccessPointPolicy": "Read"},
+    "s3control:GetMultiRegionAccessPointPolicyStatus": {"s3:GetMultiRegionAccessPointPolicyStatus": "Read"},
+    "s3control:GetPublicAccessBlock": {"s3:GetAccountPublicAccessBlock": "Read"},
+    "s3control:ListAccessGrants": {"s3:ListAccessGrants": "List"},
+    "s3control:ListAccessGrantsInstances": {"s3:ListAccessGrantsInstances": "List"},
+    "s3control:ListAccessGrantsLocations": {"s3:ListAccessGrantsLocations": "List"},
+    "s3control:ListAccessPoints": {"s3:ListAccessPoints": "List"},
+    "s3control:ListAccessPointsForDirectoryBuckets": {"s3express:ListAccessPointsForDirectoryBuckets": "List"},
+    "s3control:ListMultiRegionAccessPoints": {"s3:ListMultiRegionAccessPoints": "List"}
+  },
+  "probes": {
+    "s3control:ListMultiRegionAccessPoints": {"region": "us-west-2"}
+  }
+}

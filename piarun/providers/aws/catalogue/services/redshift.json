@@ -1,0 +1,16 @@
+{
+  "group": "database",
+  "resources": {
+    "clusters": "regions.id.vpcs.id",
+    "parameter_groups": "regions.id",
+    "security_groups": "regions.id"
+  },
+  "summaries": ["external attack surface"],
+  "operations": {
+    "redshift:DescribeClusterParameterGroups": {"redshift:DescribeClusterParameterGroups": "Read"},
+    "redshift:DescribeClusterParameters": {"redshift:DescribeClusterParameters": "Read"},
+    "redshift:DescribeClusterSecurityGroups": {"redshift:DescribeClusterSecurityGroups": "Read"},
+    "redshift:DescribeClusters": {"redshift:DescribeClusters": "List"}
+  },
+  "also_needs": ["ec2:DescribeVpcs"]
+}

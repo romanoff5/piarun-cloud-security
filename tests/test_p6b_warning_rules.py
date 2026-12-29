@@ -80,8 +80,7 @@ def trails(count=1, delivered=None):
 
 
 def alarm(actions):
-    _, item = Alarms(FACADE, REGION)._parse_alarm({
-        'AlarmArn': 'arn:alarm', 'AlarmName': 'demo', 'AlarmActions': actions, 'ActionsEnabled': True})
+    _, item = Alarms(FACADE, REGION)._parse_alarm(dict(AlarmArn='a', AlarmName='demo', AlarmActions=actions, ActionsEnabled=True))
     return {'cloudwatch': regional(alarms={'demo': item})}
 
 

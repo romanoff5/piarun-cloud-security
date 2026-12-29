@@ -203,7 +203,7 @@ def test_guardduty_and_access_analyzer_default_and_html_safe():
     assert 'guardduty' in default.service_list
     assert 'accessanalyzer' in default.service_list
     assert chosen.service_list == ['guardduty']
-    meta = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    meta = AWSProvider(fetch_local=True).metadata
     assert meta['security']['guardduty']['resources']['detectors']['path'] == (
         'services.guardduty.regions.id.detectors')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

@@ -2,8 +2,6 @@
 
 import asyncio
 import json
-import re
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -15,10 +13,10 @@ import ScoutSuite.__main__ as main
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.bridge import aws_collectors
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.providers.aws import services
 from piarun.providers.aws import preflight
+from piarun.providers.aws.catalogue import (
+    actions_for, common, operations, probes as catalogued_probes, services, services_of)
 from piarun.providers.aws.coverage_matrix import build_aws_coverage_matrix
-from piarun.providers.aws.policy_actions import actions_for, load_operations
 
 
 ACCOUNT = '111111111111'
@@ -61,16 +59,16 @@ def run(answer, **options):
 
 def test_every_policy_operation_is_probed_or_has_a_reason():
     probes, skipped = preflight.build_probes(session(), ACCOUNT)
-    assert names(probes) | set(skipped) == set(load_operations())
+    assert names(probes) | set(skipped) == set(operations())
     assert not names(probes) & set(skipped)
-    assert set(preflight.NOT_PROBED) | set(preflight.PARAMETERS) | set(preflight.SHARED) | preflight.ALWAYS \
-        | set(preflight.FIXED_REGION) <= set(load_operations())
+    shared = {name for service in services().values() for name in service.also_needs}
+    assert set(catalogued_probes()) | shared | set(common()['always']) <= set(operations())
     assert len(names(probes)) > 120
 
 
 def test_probes_use_valid_small_requests_and_stay_inside_the_policy():
     outcome, calls = run(lambda *_: {})
-    assert {f'{service}:{operation}' for service, operation, _, _ in calls} <= set(load_operations())
+    assert {f'{service}:{operation}' for service, operation, _, _ in calls} <= set(operations())
     assert 'iam:GenerateCredentialReport' not in {f'{call[0]}:{call[1]}' for call in calls}
     requests = {f'{service}:{operation}': parameters for service, operation, _, parameters in calls}
     assert requests['glue:GetConnections']['HidePassword'] is True
@@ -122,7 +120,7 @@ def test_no_results_is_not_a_success():
 
 def test_service_and_region_selection():
     probes, _ = preflight.build_probes(session(), ACCOUNT, services=['sqs'], regions=['eu-west-1', 'us-east-2'])
-    assert names(probes) == {'sqs:ListQueues'} | preflight.ALWAYS
+    assert names(probes) == {'sqs:ListQueues'} | set(common()['always'])
     assert {probe.region for probe in probes if probe.service == 'sqs'} == {'eu-west-1', 'us-east-2'}
     probes, _ = preflight.build_probes(session(), ACCOUNT, services=['iam', 'route53', 's3'])
     assert {probe.region for probe in probes if probe.service in ('iam', 'route53domains')} == {'us-east-1'}
@@ -133,9 +131,7 @@ def test_service_and_region_selection():
 
 
 def test_every_operation_belongs_to_a_real_scoutsuite_service():
-    source = Path(services.__file__).read_text(encoding='utf-8')
-    known = set(re.findall(r'self\.([a-z0-9]+) = ', source))
-    orphans = {name for name in load_operations() if not preflight.scout_services(name) & known}
+    orphans = {name for name in operations() if not services_of(name) & set(services())}
     assert orphans == {'sts:GetCallerIdentity'}
 
 

@@ -9,6 +9,7 @@ import boto3
 from botocore.session import get_session
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_backup_vault_lock
 from ScoutSuite.bridge.rulesets import Ruleset
@@ -187,7 +188,7 @@ def test_lock_rule_only_flags_explicit_unlocked_and_preserves_unknown(tmp_path):
 
 
 def test_dashboard_metadata_and_escaped_templates():
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text())
+    metadata = menu()
     assert metadata['storage']['backup']['resources']['vaults']['path'] == (
         'services.backup.regions.id.vaults')
     for kind, expected in [('vaults', '{{backup_vault_arn}}'),

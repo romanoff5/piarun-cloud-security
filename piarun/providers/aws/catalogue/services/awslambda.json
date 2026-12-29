@@ -1,0 +1,11 @@
+{
+  "group": "compute",
+  "resources": {
+    "functions": "regions.id"
+  },
+  "also_known_as": ["lambda"],
+  "operations": {
+    "lambda:GetPolicy": {"lambda:GetPolicy": "Read"},
+    "lambda:ListFunctions": {"lambda:ListFunctions": "List"}
+  }
+}

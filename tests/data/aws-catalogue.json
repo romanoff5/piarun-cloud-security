@@ -1,0 +1,522 @@
+{
+ "services": ["acm", "athena", "glue", "accessanalyzer", "awslambda", "cloudformation", "cloudtrail", "cloudwatch", "cloudfront", "codebuild", "config", "directconnect", "dynamodb", "ec2", "efs", "elasticache", "elb", "elbv2", "emr", "iam", "kms", "rds", "redshift", "route53", "s3", "ses", "sns", "sqs", "vpc", "secretsmanager", "apigateway", "opensearch", "stepfunctions", "eventbridge", "kinesis", "msk", "sagemaker", "cognito", "docdb", "guardduty", "ecr", "ecs", "eks", "inspector2", "securityhub", "wafv2", "backup", "bedrock", "macie", "networkfirewall", "ssm", "identitycenter", "organizations"],
+ "groups": {
+  "analytics": ["emr", "athena", "glue", "kinesis", "msk", "sagemaker"],
+  "management": ["cloudformation", "cloudtrail", "cloudwatch", "config", "ssm", "organizations", "stepfunctions"],
+  "messaging": ["sns", "ses", "sqs", "eventbridge"],
+  "network": ["networkfirewall", "vpc", "route53", "directconnect", "cloudfront", "apigateway"],
+  "compute": ["ec2", "elb", "elbv2", "awslambda"],
+  "containers": ["ecr", "ecs", "eks"],
+  "security": ["identitycenter", "accessanalyzer", "iam", "cognito", "acm", "securityhub", "guardduty", "kms", "secretsmanager", "inspector2", "wafv2", "macie", "bedrock"],
+  "database": ["dynamodb", "docdb", "elasticache", "rds", "redshift", "opensearch"],
+  "storage": ["backup", "efs", "s3"]
+ },
+ "menu": {
+  "analytics": {
+   "emr": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.emr.regions.id.vpcs.id.clusters"}
+    }
+   },
+   "athena": {
+    "resources": {
+     "work_groups": {"cols": 2, "path": "services.athena.regions.id.work_groups"}
+    }
+   },
+   "glue": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.glue.regions"}
+    }
+   },
+   "kinesis": {
+    "resources": {
+     "streams": {"cols": 2, "path": "services.kinesis.regions.id.streams"}
+    }
+   },
+   "msk": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.msk.regions.id.clusters"}
+    }
+   },
+   "sagemaker": {
+    "resources": {
+     "notebooks": {"cols": 2, "path": "services.sagemaker.regions.id.notebooks"},
+     "domains": {"cols": 2, "path": "services.sagemaker.regions.id.domains"},
+     "models": {"cols": 2, "path": "services.sagemaker.regions.id.models"}
+    }
+   }
+  },
+  "management": {
+   "cloudformation": {
+    "resources": {
+     "stacks": {"cols": 2, "path": "services.cloudformation.regions.id.stacks"}
+    }
+   },
+   "cloudtrail": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.cloudtrail.regions"},
+     "trails": {"cols": 2, "path": "services.cloudtrail.regions.id.trails"}
+    }
+   },
+   "cloudwatch": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.cloudwatch.regions"},
+     "alarms": {"cols": 2, "path": "services.cloudwatch.regions.id.alarms"},
+     "metric_filters": {"cols": 2, "path": "services.cloudwatch.regions.id.metric_filters"},
+     "log_groups": {"cols": 2, "path": "services.cloudwatch.regions.id.log_groups"}
+    }
+   },
+   "config": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.config.regions"},
+     "recorders": {"path": "services.config.regions.id.recorders"},
+     "rules": {"path": "services.config.regions.id.rules"}
+    }
+   },
+   "ssm": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.ssm.regions"},
+     "managed_nodes": {"cols": 2, "path": "services.ssm.regions.id.managed_nodes"},
+     "patch_baselines": {"cols": 2, "path": "services.ssm.regions.id.patch_baselines"},
+     "patch_groups": {"cols": 2, "path": "services.ssm.regions.id.patch_groups"},
+     "documents": {"cols": 2, "path": "services.ssm.regions.id.documents"}
+    }
+   },
+   "organizations": {
+    "resources": {
+     "organizations": {"cols": 1, "path": "services.organizations.organizations"},
+     "roots": {"cols": 2, "path": "services.organizations.roots"},
+     "accounts": {"cols": 2, "path": "services.organizations.accounts"}
+    }
+   },
+   "stepfunctions": {
+    "resources": {
+     "state_machines": {"cols": 2, "path": "services.stepfunctions.regions.id.state_machines"}
+    }
+   }
+  },
+  "messaging": {
+   "sns": {
+    "resources": {
+     "topics": {"cols": 2, "path": "services.sns.regions.id.topics"}
+    }
+   },
+   "ses": {
+    "resources": {
+     "identities": {"cols": 2, "path": "services.ses.regions.id.identities"}
+    }
+   },
+   "sqs": {
+    "resources": {
+     "queues": {"cols": 2, "path": "services.sqs.regions.id.queues"}
+    }
+   },
+   "eventbridge": {
+    "resources": {
+     "buses": {"cols": 2, "path": "services.eventbridge.regions.id.buses"}
+    }
+   }
+  },
+  "network": {
+   "networkfirewall": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.networkfirewall.regions"},
+     "firewalls": {"cols": 2, "path": "services.networkfirewall.regions.id.firewalls"},
+     "policies": {"cols": 2, "path": "services.networkfirewall.regions.id.policies"},
+     "rule_groups": {"cols": 2, "path": "services.networkfirewall.regions.id.rule_groups"}
+    }
+   },
+   "vpc": {
+    "resources": {
+     "network_acls": {"cols": 2, "path": "services.vpc.regions.id.vpcs.id.network_acls"},
+     "vpcs": {"cols": 2, "path": "services.vpc.regions.id.vpcs"},
+     "flow_logs": {"path": "services.vpc.regions.id.flow_logs"},
+     "subnets": {"cols": 2, "path": "services.vpc.regions.id.vpcs.id.subnets"},
+     "peering_connections": {"path": "services.vpc.regions.id.peering_connections"}
+    }
+   },
+   "route53": {
+    "resources": {
+     "domains": {"cols": 2, "path": "services.route53.regions.id.domains"},
+     "hosted_zones": {"cols": 2, "path": "services.route53.regions.id.hosted_zones"}
+    }
+   },
+   "directconnect": {
+    "resources": {
+     "connections": {"cols": 2, "path": "services.directconnect.connections"}
+    }
+   },
+   "cloudfront": {
+    "resources": {
+     "distributions": {"cols": 2, "path": "services.cloudfront.distributions"}
+    }
+   },
+   "apigateway": {
+    "resources": {
+     "apis": {"cols": 2, "path": "services.apigateway.regions.id.apis"},
+     "domains": {"cols": 2, "path": "services.apigateway.regions.id.domains"}
+    }
+   }
+  },
+  "compute": {
+   "summaries": {
+    "external attack surface": {"cols": 1, "path": "service_groups.compute.summaries.external_attack_surface"}
+   },
+   "ec2": {
+    "resources": {
+     "instances": {"cols": 2, "path": "services.ec2.regions.id.vpcs.id.instances"},
+     "security_groups": {"cols": 2, "path": "services.ec2.regions.id.vpcs.id.security_groups"},
+     "volumes": {"cols": 2, "path": "services.ec2.regions.id.volumes"},
+     "snapshots": {"cols": 2, "path": "services.ec2.regions.id.snapshots"},
+     "network_interfaces": {"path": "services.ec2.regions.id.vpcs.id.network_interfaces", "hidden": true},
+     "images": {"cols": 2, "path": "services.ec2.regions.id.images"},
+     "regional_settings": {"cols": 2, "path": "services.ec2.regions.id.regional_settings"}
+    },
+    "summaries": {
+     "external attack surface": {"cols": 1, "path": "services.ec2.external_attack_surface"}
+    }
+   },
+   "elb": {
+    "resources": {
+     "elbs": {"cols": 2, "path": "services.elb.regions.id.vpcs.id.elbs"},
+     "elb_policies": {"cols": 2, "path": "services.elb.regions.id.elb_policies"}
+    },
+    "summaries": {
+     "external attack surface": {"cols": 1, "path": "services.elb.external_attack_surface"}
+    }
+   },
+   "elbv2": {
+    "resources": {
+     "lbs": {"cols": 2, "path": "services.elbv2.regions.id.vpcs.id.lbs"},
+     "dns_domains": {"cols": 2, "path": "services.elbv2.dns_domains"}
+    },
+    "summaries": {
+     "external attack surface": {"cols": 1, "path": "services.elbv2.external_attack_surface"}
+    }
+   },
+   "awslambda": {
+    "resources": {
+     "functions": {"path": "services.awslambda.regions.id.functions"}
+    }
+   }
+  },
+  "containers": {
+   "ecr": {
+    "resources": {
+     "images": {"cols": 2, "path": "services.ecr.regions.id.images"},
+     "repositories": {"cols": 2, "path": "services.ecr.regions.id.repositories"},
+     "registry_scanning": {"cols": 2, "path": "services.ecr.regions.id.registry_scanning"}
+    }
+   },
+   "ecs": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.ecs.regions"},
+     "clusters": {"cols": 2, "path": "services.ecs.regions.id.clusters"},
+     "task_definitions": {"cols": 2, "path": "services.ecs.regions.id.task_definitions"}
+    }
+   },
+   "eks": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.eks.regions.id.clusters"},
+     "access_entries": {"cols": 2, "path": "services.eks.regions.id.clusters.id.access_entries"}
+    }
+   }
+  },
+  "security": {
+   "identitycenter": {
+    "resources": {
+     "instances": {"cols": 2, "path": "services.identitycenter.regions.id.instances"},
+     "permission_sets": {"cols": 2, "path": "services.identitycenter.regions.id.instances.id.permission_sets"},
+     "assignments": {"cols": 2, "path": "services.identitycenter.regions.id.instances.id.permission_sets.id.assignments"},
+     "users": {"cols": 2, "path": "services.identitycenter.regions.id.instances.id.users"},
+     "groups": {"cols": 2, "path": "services.identitycenter.regions.id.instances.id.groups"}
+    },
+    "summaries": {
+     "organization_coverage": {"cols": 1, "path": "services.identitycenter.organization_coverage"}
+    }
+   },
+   "accessanalyzer": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.accessanalyzer.regions"},
+     "analyzers": {"cols": 2, "path": "services.accessanalyzer.regions.id.analyzers"}
+    }
+   },
+   "iam": {
+    "resources": {
+     "groups": {"cols": 2, "path": "services.iam.groups"},
+     "policies": {"cols": 2, "path": "services.iam.policies"},
+     "roles": {"cols": 2, "path": "services.iam.roles"},
+     "users": {"cols": 2, "path": "services.iam.users"},
+     "credential_reports": {"cols": 2, "path": "services.iam.credential_reports"},
+     "security_contacts": {"cols": 2, "path": "services.iam.security_contacts"},
+     "support_access": {"cols": 2, "path": "services.iam.support_access"}
+    },
+    "summaries": {
+     "permissions": {"cols": 1, "path": "services.iam.permissions"},
+     "password_policy": {"cols": 1, "path": "services.iam.password_policy"}
+    }
+   },
+   "cognito": {
+    "resources": {
+     "identity_pools": {"cols": 2, "path": "services.cognito.regions.id.identity_pools"},
+     "user_pools": {"cols": 2, "path": "services.cognito.regions.id.user_pools"}
+    }
+   },
+   "acm": {
+    "resources": {
+     "certificates": {"cols": 2, "path": "services.acm.regions.id.certificates"}
+    }
+   },
+   "securityhub": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.securityhub.regions"},
+     "hubs": {"cols": 2, "path": "services.securityhub.regions.id.hubs"}
+    }
+   },
+   "guardduty": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.guardduty.regions"},
+     "detectors": {"path": "services.guardduty.regions.id.detectors"}
+    }
+   },
+   "kms": {
+    "resources": {
+     "keys": {"path": "services.kms.regions.id.keys"}
+    }
+   },
+   "secretsmanager": {
+    "resources": {
+     "secrets": {"cols": 2, "path": "services.secretsmanager.regions.id.secrets"}
+    }
+   },
+   "inspector2": {
+    "resources": {
+     "accounts": {"cols": 2, "path": "services.inspector2.regions.id.accounts"},
+     "coverage": {"cols": 2, "path": "services.inspector2.regions.id.coverage"},
+     "members": {"cols": 2, "path": "services.inspector2.regions.id.organization.members"}
+    }
+   },
+   "wafv2": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.wafv2.regions"},
+     "web_acls": {"cols": 2, "path": "services.wafv2.regions.id.web_acls"}
+    }
+   },
+   "macie": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.macie.regions"},
+     "jobs": {"cols": 2, "path": "services.macie.regions.id.jobs"},
+     "buckets": {"cols": 2, "path": "services.macie.regions.id.buckets"}
+    }
+   },
+   "bedrock": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.bedrock.regions"},
+     "guardrails": {"cols": 2, "path": "services.bedrock.regions.id.guardrails"},
+     "enforced_guardrails": {"cols": 2, "path": "services.bedrock.regions.id.enforced_guardrails"},
+     "agents": {"cols": 2, "path": "services.bedrock.regions.id.agents"},
+     "knowledge_bases": {"cols": 2, "path": "services.bedrock.regions.id.knowledge_bases"},
+     "data_sources": {"cols": 2, "path": "services.bedrock.regions.id.knowledge_bases.id.data_sources"},
+     "flows": {"cols": 2, "path": "services.bedrock.regions.id.flows"},
+     "prompts": {"cols": 2, "path": "services.bedrock.regions.id.prompts"},
+     "inference_profiles": {"cols": 2, "path": "services.bedrock.regions.id.inference_profiles"},
+     "provisioned_models": {"cols": 2, "path": "services.bedrock.regions.id.provisioned_models"},
+     "model_jobs": {"cols": 2, "path": "services.bedrock.regions.id.model_jobs"}
+    }
+   }
+  },
+  "database": {
+   "summaries": {
+    "external attack surface": {"cols": 1, "path": "service_groups.database.summaries.external_attack_surface"}
+   },
+   "dynamodb": {
+    "resources": {
+     "tables": {"path": "services.dynamodb.regions.id.tables"}
+    }
+   },
+   "docdb": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.docdb.regions.id.clusters"},
+     "snapshots": {"cols": 2, "path": "services.docdb.regions.id.snapshots"}
+    }
+   },
+   "elasticache": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.elasticache.regions.id.vpcs.id.clusters"},
+     "parameter_groups": {"cols": 2, "path": "services.elasticache.regions.id.parameter_groups"},
+     "security_groups": {"no_exceptions": true, "cols": 2, "path": "services.elasticache.regions.id.security_groups"},
+     "subnet_groups": {"cols": 2, "path": "services.elasticache.regions.id.vpcs.id.subnet_groups"}
+    }
+   },
+   "rds": {
+    "resources": {
+     "instances": {"cols": 2, "path": "services.rds.regions.id.vpcs.id.instances"},
+     "security_groups": {"no_exceptions": true, "cols": 2, "path": "services.rds.regions.id.security_groups"},
+     "snapshots": {"cols": 2, "path": "services.rds.regions.id.vpcs.id.snapshots"},
+     "parameter_groups": {"cols": 2, "path": "services.rds.regions.id.parameter_groups"},
+     "subnet_groups": {"cols": 2, "path": "services.rds.regions.id.vpcs.id.subnet_groups"},
+     "clusters": {"cols": 2, "path": "services.rds.regions.id.clusters"}
+    },
+    "summaries": {
+     "external attack surface": {"cols": 1, "path": "services.rds.external_attack_surface"}
+    }
+   },
+   "redshift": {
+    "resources": {
+     "clusters": {"cols": 2, "path": "services.redshift.regions.id.vpcs.id.clusters"},
+     "parameter_groups": {"cols": 2, "path": "services.redshift.regions.id.parameter_groups"},
+     "security_groups": {"cols": 2, "path": "services.redshift.regions.id.security_groups"}
+    },
+    "summaries": {
+     "external attack surface": {"cols": 1, "path": "services.redshift.external_attack_surface"}
+    }
+   },
+   "opensearch": {
+    "resources": {
+     "domains": {"cols": 2, "path": "services.opensearch.regions.id.domains"}
+    }
+   }
+  },
+  "storage": {
+   "backup": {
+    "resources": {
+     "regions": {"cols": 2, "path": "services.backup.regions"},
+     "vaults": {"cols": 2, "path": "services.backup.regions.id.vaults"},
+     "plans": {"cols": 2, "path": "services.backup.regions.id.plans"},
+     "protected_resources": {"cols": 2, "path": "services.backup.regions.id.protected_resources"},
+     "backup_jobs": {"cols": 2, "path": "services.backup.regions.id.backup_jobs"},
+     "restore_jobs": {"cols": 2, "path": "services.backup.regions.id.restore_jobs"},
+     "restore_testing_plans": {"cols": 2, "path": "services.backup.regions.id.restore_testing_plans"}
+    }
+   },
+   "efs": {
+    "hidden": true,
+    "resources": {
+     "file_systems": {"path": "services.efs.regions.id.file_systems"}
+    }
+   },
+   "s3": {
+    "resources": {
+     "buckets": {"cols": 2, "path": "services.s3.buckets"},
+     "access_points": {"cols": 2, "path": "services.s3.advanced.regions.id.access_points"},
+     "directory_access_points": {"cols": 2, "path": "services.s3.advanced.regions.id.directory_access_points"},
+     "directory_buckets": {"cols": 2, "path": "services.s3.advanced.regions.id.directory_buckets"},
+     "access_grants_instances": {"cols": 2, "path": "services.s3.advanced.regions.id.access_grants_instances"},
+     "access_grants_locations": {"cols": 2, "path": "services.s3.advanced.regions.id.access_grants_locations"},
+     "access_grants": {"cols": 2, "path": "services.s3.advanced.regions.id.access_grants"},
+     "multi_region_access_points": {"cols": 2, "path": "services.s3.advanced.multi_region_access_points"}
+    }
+   }
+  }
+ },
+ "collectors": {
+  "accessanalyzer": "piarun.providers.aws.resources.accessanalyzer.base.AccessAnalyzer",
+  "acm": "piarun.providers.aws.resources.acm.base.Certificates",
+  "apigateway": "piarun.providers.aws.resources.apigateway.base.APIGateway",
+  "athena": "piarun.providers.aws.resources.athena_audit.AthenaAudit",
+  "awslambda": "piarun.providers.aws.resources.awslambda.base.Lambdas",
+  "backup": "piarun.providers.aws.resources.backup.base.BackupPublic",
+  "bedrock": "piarun.providers.aws.resources.bedrock.base.BedrockPublic",
+  "cloudformation": "piarun.providers.aws.resources.cloudformation.base.CloudFormation",
+  "cloudfront": "piarun.providers.aws.resources.cloudfront.base.CloudFront",
+  "cloudtrail": "piarun.providers.aws.resources.cloudtrail.base.CloudTrail",
+  "cloudwatch": "piarun.providers.aws.resources.cloudwatch.base.CloudWatch",
+  "codebuild": "piarun.providers.aws.resources.codebuild.base.CodeBuild",
+  "cognito": "piarun.providers.aws.resources.cognito.base.CognitoPublic",
+  "config": "piarun.providers.aws.resources.config.base.Config",
+  "directconnect": "piarun.providers.aws.resources.directconnect.base.DirectConnect",
+  "docdb": "piarun.providers.aws.resources.docdb.base.DocDBPublic",
+  "dynamodb": "piarun.providers.aws.resources.dynamodb.base.DynamoDB",
+  "ec2": "piarun.providers.aws.resources.ec2.base.EC2",
+  "ecr": "piarun.providers.aws.resources.ecr_public.base.ECRPublic",
+  "ecs": "piarun.providers.aws.resources.ecs_public.base.ECSPublic",
+  "efs": "piarun.providers.aws.resources.efs.base.EFS",
+  "eks": "piarun.providers.aws.resources.eks_public.base.EKSPublic",
+  "elasticache": "piarun.providers.aws.resources.elasticache.base.ElastiCache",
+  "elb": "piarun.providers.aws.resources.elb.base.ELB",
+  "elbv2": "piarun.providers.aws.resources.elbv2.base.ELBv2",
+  "emr": "piarun.providers.aws.resources.emr.base.EMR",
+  "eventbridge": "piarun.providers.aws.resources.eventbridge.base.EventBridge",
+  "glue": "piarun.providers.aws.resources.glue_audit.GlueAudit",
+  "guardduty": "piarun.providers.aws.resources.guardduty.base.GuardDutyPublic",
+  "iam": "piarun.providers.aws.resources.iam.base.IAM",
+  "identitycenter": "piarun.providers.aws.resources.identitycenter.base.IdentityCenter",
+  "inspector2": "piarun.providers.aws.resources.inspector2.base.Inspector2",
+  "kinesis": "piarun.providers.aws.resources.kinesis.base.Kinesis",
+  "kms": "piarun.providers.aws.resources.kms.base.KMS",
+  "macie": "piarun.providers.aws.resources.macie.base.MaciePublic",
+  "msk": "piarun.providers.aws.resources.msk.base.MSK",
+  "networkfirewall": "piarun.providers.aws.resources.networkfirewall.base.NetworkFirewallPublic",
+  "opensearch": "piarun.providers.aws.resources.opensearch.base.OpenSearch",
+  "organizations": "piarun.providers.aws.resources.organizations.base.Organizations",
+  "rds": "piarun.providers.aws.resources.rds.base.RDS",
+  "redshift": "piarun.providers.aws.resources.redshift.base.Redshift",
+  "route53": "piarun.providers.aws.resources.route53.base.Route53",
+  "s3": "piarun.providers.aws.resources.s3.base.S3",
+  "sagemaker": "piarun.providers.aws.resources.sagemaker.base.SageMaker",
+  "secretsmanager": "piarun.providers.aws.resources.secretsmanager.base.SecretsManager",
+  "securityhub": "piarun.providers.aws.resources.securityhub.base.SecurityHubPublic",
+  "ses": "piarun.providers.aws.resources.ses.base.SES",
+  "sns": "piarun.providers.aws.resources.sns.base.SNS",
+  "sqs": "piarun.providers.aws.resources.sqs.base.SQS",
+  "ssm": "piarun.providers.aws.resources.ssm.base.SSMPublic",
+  "stepfunctions": "piarun.providers.aws.resources.stepfunctions.base.StepFunctions",
+  "vpc": "piarun.providers.aws.resources.vpc.base.VPC",
+  "wafv2": "piarun.providers.aws.resources.wafv2.base.WAFv2Public"
+ },
+ "facades": {
+  "accessanalyzer": "piarun.providers.aws.facade.accessanalyzer.AccessAnalyzerFacade",
+  "acm": "piarun.providers.aws.facade.acm.AcmFacade",
+  "apigateway": "piarun.providers.aws.facade.apigateway.APIGatewayFacade",
+  "athena": "piarun.providers.aws.facade.athena_audit.AthenaAuditFacade",
+  "awslambda": "piarun.providers.aws.facade.awslambda.LambdaFacade",
+  "backup": "piarun.providers.aws.facade.backup.BackupPublicFacade",
+  "bedrock": "piarun.providers.aws.facade.bedrock.BedrockFacade",
+  "cloudformation": "piarun.providers.aws.facade.cloudformation.CloudFormationFacade",
+  "cloudfront": "piarun.providers.aws.facade.cloudfront.CloudFrontFacade",
+  "cloudtrail": "piarun.providers.aws.facade.cloudtrail.CloudTrailFacade",
+  "cloudwatch": "piarun.providers.aws.facade.cloudwatch.CloudWatchFacade",
+  "codebuild": "piarun.providers.aws.facade.codebuild.CodeBuildFacade",
+  "cognito": "piarun.providers.aws.facade.cognito.CognitoPublicFacade",
+  "config": "piarun.providers.aws.facade.config.ConfigFacade",
+  "directconnect": "piarun.providers.aws.facade.directconnect.DirectConnectFacade",
+  "docdb": "piarun.providers.aws.facade.docdb.DocDBPublicFacade",
+  "dynamodb": "piarun.providers.aws.facade.dynamodb.DynamoDBFacade",
+  "ec2": "piarun.providers.aws.facade.ec2.EC2Facade",
+  "ecr": "piarun.providers.aws.facade.ecr_public.ECRPublicFacade",
+  "ecs": "piarun.providers.aws.facade.ecs_public.ECSPublicFacade",
+  "efs": "piarun.providers.aws.facade.efs.EFSFacade",
+  "eks": "piarun.providers.aws.facade.eks_public.EKSPublicFacade",
+  "elasticache": "piarun.providers.aws.facade.elasticache.ElastiCacheFacade",
+  "elb": "piarun.providers.aws.facade.elb.ELBFacade",
+  "elbv2": "piarun.providers.aws.facade.elbv2.ELBv2Facade",
+  "emr": "piarun.providers.aws.facade.emr.EMRFacade",
+  "eventbridge": "piarun.providers.aws.facade.eventbridge.EventBridgeFacade",
+  "glue": "piarun.providers.aws.facade.glue_audit.GlueAuditFacade",
+  "guardduty": "piarun.providers.aws.facade.guardduty.GuardDutyPublicFacade",
+  "iam": "piarun.providers.aws.facade.iam.IAMFacade",
+  "identitycenter": "piarun.providers.aws.facade.identitycenter.IdentityCenterFacade",
+  "inspector2": "piarun.providers.aws.facade.inspector2.Inspector2Facade",
+  "kinesis": "piarun.providers.aws.facade.kinesis.KinesisFacade",
+  "kms": "piarun.providers.aws.facade.kms.KMSFacade",
+  "macie": "piarun.providers.aws.facade.macie.MacieFacade",
+  "msk": "piarun.providers.aws.facade.msk.MSKFacade",
+  "networkfirewall": "piarun.providers.aws.facade.networkfirewall.NetworkFirewallFacade",
+  "opensearch": "piarun.providers.aws.facade.opensearch.OpenSearchFacade",
+  "organizations": "piarun.providers.aws.facade.organizations.OrganizationsFacade",
+  "rds": "piarun.providers.aws.facade.rds.RDSFacade",
+  "redshift": "piarun.providers.aws.facade.redshift.RedshiftFacade",
+  "route53": "piarun.providers.aws.facade.route53.Route53Facade",
+  "s3": "piarun.providers.aws.facade.s3.S3Facade",
+  "s3_advanced": "piarun.providers.aws.facade.s3_advanced.S3AdvancedFacade",
+  "sagemaker": "piarun.providers.aws.facade.sagemaker.SageMakerFacade",
+  "secretsmanager": "piarun.providers.aws.facade.secretsmanager.SecretsManagerFacade",
+  "securityhub": "piarun.providers.aws.facade.securityhub.SecurityHubPublicFacade",
+  "ses": "piarun.providers.aws.facade.ses.SESFacade",
+  "sns": "piarun.providers.aws.facade.sns.SNSFacade",
+  "sqs": "piarun.providers.aws.facade.sqs.SQSFacade",
+  "ssm": "piarun.providers.aws.facade.ssm_public.SSMPublicFacade",
+  "stepfunctions": "piarun.providers.aws.facade.stepfunctions.StepFunctionsFacade",
+  "wafv2": "piarun.providers.aws.facade.wafv2.WAFv2PublicFacade"
+ }
+}

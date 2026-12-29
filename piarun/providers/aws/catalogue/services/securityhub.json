@@ -1,0 +1,11 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "hubs": "regions.id"
+  },
+  "operations": {
+    "securityhub:DescribeHub": {"securityhub:DescribeHub": "Read"},
+    "securityhub:GetEnabledStandards": {"securityhub:GetEnabledStandards": "List"}
+  }
+}

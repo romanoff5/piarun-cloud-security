@@ -1,0 +1,20 @@
+{
+  "group": "security",
+  "resources": {
+    "identity_pools": "regions.id",
+    "user_pools": "regions.id"
+  },
+  "also_known_as": ["cognito-idp", "cognito-identity"],
+  "operations": {
+    "cognito-identity:DescribeIdentityPool": {"cognito-identity:DescribeIdentityPool": "Read"},
+    "cognito-identity:GetIdentityPoolRoles": {"cognito-identity:GetIdentityPoolRoles": "Read"},
+    "cognito-identity:ListIdentityPools": {"cognito-identity:ListIdentityPools": "List"},
+    "cognito-idp:DescribeUserPool": {"cognito-idp:DescribeUserPool": "Read"},
+    "cognito-idp:ListUserPoolClients": {"cognito-idp:ListUserPoolClients": "List"},
+    "cognito-idp:ListUserPools": {"cognito-idp:ListUserPools": "List"}
+  },
+  "probes": {
+    "cognito-identity:ListIdentityPools": {"parameters": {"MaxResults": 1}},
+    "cognito-idp:ListUserPools": {"parameters": {"MaxResults": 1}}
+  }
+}

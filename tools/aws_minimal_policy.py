@@ -2,7 +2,7 @@
 """Keep the least-privilege AWS policy in step with the SDK calls the collectors make.
 
 The AWS provider source is parsed (never imported or run) and every SDK operation it names
-is looked up in ``policy_actions.json``, which records the IAM actions and access level
+is looked up in the catalogue of services, which records the IAM actions and access level
 of each operation. ``--check`` (the default) fails when a call has no entry, an entry has no
 call, or the published policy is stale; ``--write`` regenerates the policy files.
 
@@ -20,8 +20,11 @@ import botocore.session
 from botocore import xform_name
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.aws_catalogue_files import read_catalogue  # noqa: E402
+
 PROVIDER, SHARED = ROOT / 'ScoutSuite/providers/aws', ROOT / 'piarun/providers/aws'  # The collectors, and what they share.
-ACTIONS = SHARED / 'policy_actions.json'
 POLICY_DIR = ROOT / 'docs/aws-policy'
 POLICY_NAME = 'scoutsuite-read-only-{}.json'
 # IAM limit for one customer managed policy, counted without whitespace.
@@ -145,9 +148,9 @@ def scan(*folders):
 
 def find_drift(operations, catalogue):
     known, ignored = catalogue['operations'], catalogue['not_called']
-    problems = [f'{name} is called by {", ".join(files)} but has no entry in {ACTIONS.name}'
+    problems = [f'{name} is called by {", ".join(files)} but has no entry in the catalogue'
                 for name, files in sorted(operations.items()) if name not in known and name not in ignored]
-    problems += [f'{name} has an entry in {ACTIONS.name} but no collector calls it'
+    problems += [f'{name} has an entry in the catalogue but no collector calls it'
                  for name in sorted(set(known) | set(ignored)) if name not in operations]
     problems += [f'{name} is listed both as called and as not called' for name in sorted(set(known) & set(ignored))]
     return problems
@@ -170,7 +173,8 @@ def build_policies(catalogue):
     actions = sorted({action for entry in catalogue['operations'].values() for action in entry})
     documents, current = [], []
     for action in actions:
-        if len(_compact(_document(current + [action], len(documents) + 1))) > POLICY_LIMIT:
+        document = _document(current + [action], len(documents) + 1)
+        if len(json.dumps(document, separators=(',', ':'))) > POLICY_LIMIT:
             documents.append(_document(current, len(documents) + 1))
             current = []
         current.append(action)
@@ -183,10 +187,6 @@ def _document(actions, number):
         {'Sid': f'ScoutSuiteReadOnly{number}', 'Effect': 'Allow', 'Action': general, 'Resource': '*'},
         *[{'Sid': 'ScoutSuite' + ''.join(part.title() for part in action.split(':')), 'Effect': 'Allow',
            'Action': [action], 'Resource': SCOPED_RESOURCES[action]} for action in actions if action in SCOPED_RESOURCES]]}
-
-
-def _compact(document):
-    return json.dumps(document, separators=(',', ':'))
 
 
 def expected_files(catalogue):
@@ -210,7 +210,7 @@ def main(argv=None):
     group.add_argument('--check', action='store_true', help='verify the policy (default)')
     group.add_argument('--write', action='store_true', help='regenerate the policy files from the catalogue')
     args = parser.parse_args(argv)
-    catalogue = json.loads(ACTIONS.read_text(encoding='utf-8'))
+    catalogue = read_catalogue()
     if args.write:
         POLICY_DIR.mkdir(parents=True, exist_ok=True)
         expected = expected_files(catalogue)

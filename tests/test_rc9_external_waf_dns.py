@@ -129,7 +129,7 @@ def test_disabled_by_default_and_not_counted_as_inventory():
 
 
 def test_report_lists_checked_domains_with_escaped_template():
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    metadata = AWSProvider(fetch_local=True).metadata
     assert metadata['compute']['elbv2']['resources']['dns_domains']['path'] == 'services.elbv2.dns_domains'
     text = (ROOT / 'ScoutSuite/output/data/html/partials/aws/services.elbv2.dns_domains.html').read_text(
         encoding='utf-8')

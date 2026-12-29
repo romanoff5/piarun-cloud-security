@@ -1,0 +1,14 @@
+{
+  "group": "analytics",
+  "resources": {
+    "streams": "regions.id"
+  },
+  "operations": {
+    "kinesis:DescribeStreamSummary": {"kinesis:DescribeStreamSummary": "Read"},
+    "kinesis:GetResourcePolicy": {"kinesis:GetResourcePolicy": "Read"},
+    "kinesis:ListStreams": {"kinesis:ListStreams": "List"}
+  },
+  "probes": {
+    "kinesis:DescribeStreamSummary": {"skip": "needs a stream"}
+  }
+}

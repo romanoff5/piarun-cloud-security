@@ -13,6 +13,7 @@ from unittest.mock import AsyncMock, patch
 import boto3
 from botocore.stub import Stubber
 
+from piarun.providers.aws.catalogue.menu import menu
 from tests.rule_runs import run_rules
 from ScoutSuite.core.rule_evidence import classify_accessanalyzer_region, classify_guardduty_region
 from ScoutSuite.bridge.rulesets import Ruleset
@@ -217,9 +218,8 @@ def test_rules_enabled_by_default_with_escaped_region_templates():
         rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
         for name in ('guardduty-not-enabled.json', 'accessanalyzer-not-configured.json'):
             assert rules[name] == [{'enabled': True, 'level': 'warning'}], (ruleset, name)
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text())['security']
-    assert metadata['guardduty']['resources']['regions']['path'] == 'services.guardduty.regions'
-    assert metadata['accessanalyzer']['resources']['regions']['path'] == 'services.accessanalyzer.regions'
+    for service in ('guardduty', 'accessanalyzer'):
+        assert menu()['security'][service]['resources']['regions']['path'] == f'services.{service}.regions'
     partials = ROOT / 'ScoutSuite/output/data/html/partials/aws'
     for name, field in (('guardduty', 'guardduty_status'), ('accessanalyzer', 'analyzer_status')):
         text = (partials / ('services.%s.regions.html' % name)).read_text(encoding='utf-8')

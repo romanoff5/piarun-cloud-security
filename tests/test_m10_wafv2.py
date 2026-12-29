@@ -314,7 +314,7 @@ def test_wafv2_is_selected_by_default_and_html_is_escaped():
     assert 'wafv2' in default.service_list
     assert chosen.service_list == ['wafv2']
     assert 'wafv2' not in skipped.service_list
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text())
+    metadata = AWSProvider(fetch_local=True).metadata
     assert metadata['security']['wafv2']['resources']['web_acls']['path'] == (
         'services.wafv2.regions.id.web_acls')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'
