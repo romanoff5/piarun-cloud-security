@@ -40,7 +40,7 @@ distinct subjects. Standalone ReplicaSet and PodTemplate definitions and arbitra
 |---|---|
 | Pod and container isolation | Scoped identity, OS, host namespace flags and port/protocol, privilege/HostProcess and escalation flags, numeric runAsUser/runAsGroup and runAsNonRoot, capability adds/drops, structured seccomp/AppArmor type and approved profile identifier, readOnlyRootFilesystem, procMount, sysctl names, SELinux type and relevant override presence, and host override presence/field for probes or lifecycle hooks. |
 | Workload identity and sensitive references | ServiceAccount reference, effective automount inputs, explicit token projection presence, policy-relevant audience classification/requested duration, Secret reference names and bounded key-selector shape. Never retrieve a token, a Secret object, an arbitrary env value, a probe host value or an annotation payload. |
-| Images and resources | Container identity and kind, declared registry/repository/digest fields, CPU and memory requests and memory limit indicators supported by the selected container or Pod-level policy. No registry calls. |
+| Images and resources | Container identity and kind, including the init container's `restartPolicy` to identify a long-lived sidecar, declared registry/repository/digest fields, CPU and memory requests and memory limit indicators supported by the selected container or Pod-level policy. No registry calls. |
 | Volume sources | Volume identity and source type, Secret/projected source reference names and bounded key-selector shape, and mount association when needed. Exclude host paths, mounted bytes and CSI driver parameters. |
 
 ## Cluster-scoped resources

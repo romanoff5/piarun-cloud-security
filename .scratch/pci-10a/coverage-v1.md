@@ -22,6 +22,14 @@ changed decisions and review their rule and exception mappings before publishing
 
 ## Requirements
 
+### Implementation evidence
+
+[PCI-10A.07](issues/07-workloads.md) implements `KSPM-WI-01`–`KSPM-WI-16` and `KSPM-WH-01`–`KSPM-WH-04` as rule IDs.
+The tests cover all four outcomes for each rule and use the read-only W projection. The Pod and controller declarations remain separate
+check subjects. Profiles target Kubernetes 1.36 and 1.37 policy semantics. Version-dependent structured AppArmor, proc mount, probe host
+and Pod-level budget rules use observed P21 version evidence when required. An explicit deployment profile is required for origin policy
+and any budget substitution. Live and managed enforcement, historical exception equivalence and production registration are separate gates.
+
 The 47 controls below distinguish decisions that expose different evidence or require different remediation. They operate on common
 normalized workload types across Pods and the representative templates in `W`. Live Pods and templates remain separate subjects.
 Read-only root filesystems and primary-group declarations extend the profile beyond PSS. Splitting the original 18 planning controls

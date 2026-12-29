@@ -1,0 +1,57 @@
+{
+  "component": "Kubernetes workload isolation and image hygiene rules",
+  "ticket": ".scratch/pci-10a/issues/07-workloads.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/rules/kubernetes/budgets.py",
+    "piarun/rules/kubernetes/confinement.py",
+    "piarun/rules/kubernetes/images.py",
+    "piarun/rules/kubernetes/isolation.py",
+    "piarun/rules/kubernetes/workload_evidence.py",
+    "piarun/rules/kubernetes/workload_profile.py",
+    "piarun/rules/kubernetes/workload_rule.py",
+    "piarun/rules/kubernetes/workloads.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md",
+      "used_for": "Twenty security decisions, read-only workload field projection and explicit platform scope"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/security/pod-security-standards/",
+      "used_for": "Pod and container constraints, versioned sysctl policy and probe host fields"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+      "used_for": "Container precedence and escalation with privileged mode or SYS_ADMIN"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/concepts/containers/images/",
+      "used_for": "Immutable digest declaration and interpretation of registry and repository components"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/",
+      "used_for": "Conditional use of Pod-level requests and limits"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/rules/contract.py and piarun/model/finding.py",
+      "used_for": "Stable rule identities, checked evidence, outcomes and derived finding status"
+    }
+  ],
+  "decisions": [
+    "Evaluate projected declarations under an explicit profile; keep Pod and controller identities distinct.",
+    "Require known scope before interpreting absence and use only approved data in findings.",
+    "Reuse the existing assessment engine without provider, SDK or registry access in the rules."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.07 and Piarun contracts"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Synthetic declaration-policy coverage. Production projection, managed capability, runtime enforcement and report integration remain separate."
+}

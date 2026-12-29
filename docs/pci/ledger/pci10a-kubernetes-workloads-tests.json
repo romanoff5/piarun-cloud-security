@@ -1,0 +1,24 @@
+{
+  "component": "Offline Kubernetes workload and image assessments",
+  "ticket": ".scratch/pci-10a/issues/07-workloads.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": ["tests/test_pci_10a_workloads.py", "tests/test_pci_10a_workload_boundaries.py"],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/coverage-v1.md",
+      "used_for": "Expected four outcomes, subject scopes, permissions and limitations"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/test_pci_10a_collection.py and piarun/engine/evaluation.py",
+      "used_for": "Independent mocked provider boundaries and shared finding behavior"
+    }
+  ],
+  "decisions": ["Assert independent expectations using synthetic settings, projection pages and the shared engine."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.07 and independent expected outcomes"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "reviewer": "pending",
+  "limits": "No live clusters, registries, credentials or runtime workloads used."
+}

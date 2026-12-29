@@ -34,7 +34,8 @@ POD = {
     'os': {'name': str}, 'hostNetwork': bool, 'hostPID': bool, 'hostIPC': bool,
     'securityContext': {**_SECURITY, 'sysctls': ({'name': str},)},
     'serviceAccountName': str, 'automountServiceAccountToken': bool,
-    'containers': (_CONTAINER,), 'initContainers': (_CONTAINER,), 'ephemeralContainers': (_CONTAINER,),
+    'containers': (_CONTAINER,), 'initContainers': ({**_CONTAINER, 'restartPolicy': str},),
+    'ephemeralContainers': (_CONTAINER,),
     'volumes': (_VOLUME,), 'resources': _RESOURCES,
 }
 TEMPLATE = {'template': {'spec': POD}}
