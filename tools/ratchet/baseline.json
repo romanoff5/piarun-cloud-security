@@ -288,67 +288,8 @@
    }
   },
   "ScoutSuite/providers/aws/provider.py": {
-   "": {
-    "file_lines": 978
-   },
-   "AWSProvider": {
-    "class_lines": 961
-   },
    "AWSProvider.__init__": {
     "parameters": 6
-   },
-   "AWSProvider._add_security_group_data_to_elbv2": {
-    "cognitive": 34,
-    "cyclomatic": 11,
-    "nesting": 6
-   },
-   "AWSProvider._get_ec2_instances_details": {
-    "cognitive": 25,
-    "nesting": 5
-   },
-   "AWSProvider._match_iam_policies_and_buckets": {
-    "cognitive": 72,
-    "cyclomatic": 13,
-    "nesting": 10
-   },
-   "AWSProvider._match_instances_and_roles": {
-    "cognitive": 37,
-    "nesting": 6
-   },
-   "AWSProvider._match_lambdas_and_roles": {
-    "cognitive": 17
-   },
-   "AWSProvider._security_group_to_attack_surface": {
-    "cognitive": 67,
-    "cyclomatic": 18,
-    "function_lines": 59,
-    "nesting": 9
-   },
-   "AWSProvider._update_bucket_permissions": {
-    "cognitive": 17,
-    "parameters": 8
-   },
-   "AWSProvider._update_iam_permissions": {
-    "cognitive": 19
-   },
-   "AWSProvider._update_sg_usage_codebuild": {
-    "nesting": 5
-   },
-   "AWSProvider.match_security_groups_and_resources_callback": {
-    "cognitive": 48,
-    "cyclomatic": 18,
-    "function_lines": 78,
-    "nesting": 5
-   },
-   "AWSProvider.preprocessing": {
-    "cognitive": 28,
-    "cyclomatic": 21,
-    "function_lines": 105
-   },
-   "AWSProvider.set_emr_vpc_ids_callback": {
-    "cognitive": 32,
-    "cyclomatic": 13,
-    "nesting": 5
    }
   },
   "ScoutSuite/providers/aws/resources/ecs_public/task_definitions.py": {
@@ -2062,7 +2003,7 @@
   },
   "tests/test_p6b_warning_rules.py": {
    "": {
-    "file_lines": 471
+    "file_lines": 466
    },
    "network": {
     "parameters": 6

@@ -12,6 +12,7 @@ from pathlib import Path
 from piarun.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage,
 )
+from piarun.providers.aws.steps.order import STEPS
 from ScoutSuite.providers.aws.services import AWSServicesConfig
 
 
@@ -100,14 +101,9 @@ def test_m10q_and_m10s_rules_remain_enabled_by_default():
 
 
 def test_postprocessing_occurs_once_after_inspector_without_sdk_collection():
-    from ScoutSuite.providers.aws.provider import AWSProvider
-
-    source = inspect.getsource(AWSProvider.preprocessing)
-    inspector = source.index("reconcile_inspector_inventory(")
-    m10q = source.index("reconcile_m10q_coverage(")
-    cloudtrail = source.index("reconcile_cloudtrail_organization_coverage(")
-    assert inspector < m10q < cloudtrail
-    assert source.count("reconcile_m10q_coverage(") == 1
+    names = [step.name for step in STEPS]
+    correlations = ["inspector-inventory", "service-coverage", "trail-coverage"]
+    assert [name for name in names if name in correlations] == correlations
 
 
 def test_partial_or_unselected_inspector_never_becomes_a_negative_finding():

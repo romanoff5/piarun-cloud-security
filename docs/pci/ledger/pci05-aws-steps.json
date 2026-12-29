@@ -1,0 +1,61 @@
+{
+  "component": "Steps that join the AWS services",
+  "ticket": ".scratch/pci-01r/issues/30-aws-preprocessing.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/steps/buckets.py",
+    "piarun/providers/aws/steps/emr_clusters.py",
+    "piarun/providers/aws/steps/exposed_balancers.py",
+    "piarun/providers/aws/steps/exposed_databases.py",
+    "piarun/providers/aws/steps/exposed_instances.py",
+    "piarun/providers/aws/steps/flow_logs.py",
+    "piarun/providers/aws/steps/group_users.py",
+    "piarun/providers/aws/steps/instances.py",
+    "piarun/providers/aws/steps/load_balancers.py",
+    "piarun/providers/aws/steps/network_acls.py",
+    "piarun/providers/aws/steps/order.py",
+    "piarun/providers/aws/steps/peering.py",
+    "piarun/providers/aws/steps/places.py",
+    "piarun/providers/aws/steps/roles.py",
+    "piarun/providers/aws/steps/rule_names.py",
+    "piarun/providers/aws/steps/scan_data.py",
+    "piarun/providers/aws/steps/security_groups.py",
+    "piarun/providers/aws/steps/snapshots.py",
+    "piarun/providers/aws/steps/step.py",
+    "piarun/providers/aws/steps/surface.py",
+    "piarun/providers/aws/steps/walk.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/joining-requirement.md",
+      "used_for": "Fields, order and failures. The contract tests of the same ticket have the expected results and are older than the steps"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws",
+      "used_for": "Failures, names of networks, inventories of instances"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html and the API references of the services",
+      "used_for": "Forms of the resources"
+    }
+  ],
+  "decisions": [
+    "Each step names the services that it needs. The order is a list in order.py and not a file of the report pages",
+    "A damaged resource costs only itself, with a message"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement and the contract tests"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "A helper agent wrote this. It did not open the inherited files, the Git history or the provenance tools. After its steps were written, the output of tools/architecture_ratchet.py showed it three names of methods of the inherited class with their metrics, and no code. The author of the requirement has read the inherited file and compared the results of both programs, and named differences by input and output only"
+  },
+  "reviewer": "pending",
+  "limits": "The comparison used synthetic inventories"
+}

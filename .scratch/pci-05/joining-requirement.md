@@ -35,8 +35,9 @@ Everything is new in `piarun/providers/aws/steps/`. "There" are files with own c
 
 - **"Failure"** below means: a message with `report_failure` of `piarun.providers.aws` (what could not be joined, with type and text of the error), and the step goes on with the next one of what the text names. The message becomes a gap of the scan. Without a failure there is no message.
 - An error that this page does not call a failure leaves the step. **"Necessary"** means: read so that it raises if it is missing.
-- **Missing names on the way** to the resources of a step (a Region without `vpcs`, a VPC without `network_acls`) are no failure: there is nothing. A Region, VPC or resource that is `None` is a failure and costs only itself. This holds for the steps marked *walk*; for the others the way is necessary.
-  An empty Region or VPC on the way: either is fine.
+- **Missing names on the way** to the resources of a step (a Region without `vpcs`, a VPC without `network_acls`) are no failure: there is nothing. `None` in any of these places, also for `regions`, is a failure and costs only itself. This holds for the steps marked *walk*; for the others the way is necessary.
+  An empty dictionary in place of the data of a selected service, a Region or a VPC: nothing in steps 1 to 16, a failure in steps 19 to 22, because every collected one has fields.
+- **"If the field is there"** means the key, also if its value is `None`. An address that is `None` is a failure.
 
 ## Order
 
@@ -85,37 +86,37 @@ The three lists of `correlations.py` hold `Step`s already. `Step` is imported th
 
 A failure costs the other grants of the same port.
 
-**4. Zones.** `ec2.number_of_regions_with_instances`: how many Regions have an `instances_count` above 0. In each Region `instances_availability_zones`: how many different `availability_zone` its instances have; a missing one counts as one value.
+**4. Zones.** `ec2.number_of_regions_with_instances`: how many Regions have an `instances_count`, which is necessary, above 0. In each Region `instances_availability_zones`: how many different `availability_zone` its instances have; a missing one counts as one value.
 
-**5. Snapshots.** Every volume of a Region gets `LastSnapshotDate`: the latest `start_time`, compared as text, of the snapshots of this Region with its ID as `volume_id` and the `state` `completed`; `None` without one.
+**5. Snapshots.** Every volume of a Region gets `LastSnapshotDate`: the latest `start_time`, compared as text, of the snapshots of this Region with its ID as `volume_id` and the `state` `completed`; `None` without one. `state` and `volume_id` of every snapshot are necessary, and `start_time` of a completed one.
 
 **6. Instances of roles.** For each instance with a truthy `IamInstanceProfile` that has a truthy `Id`: `{profile ID: [instance IDs]}`, in the order of Regions, VPCs and instances. A VPC without `instances` has none; the field `IamInstanceProfile` is necessary. Then `add_instances` for every role, and `add_inventory_status` with `inventory_status`.
 
-**7. Instances of networks.** Every instance of a Region and VPC whose `instances_count` are above 0, once: if an ID appears twice, the last Region and VPC count, at the place of the first in the order. In the service `vpc` its Region and VPC are necessary; the VPC gets the ID in the list `instances`, once. The list is not made for a VPC without instances. Then `add_to_subnets` with the `regions` of `vpc` and
-the instances as dictionaries with `id`, `region`, `vpc`, `SubnetId`.
+**7. Instances of networks.** Every instance of a Region and VPC whose `instances_count`, both necessary, are above 0, once: if an ID appears twice, the last Region and VPC count, at the place of the first in the order. In the service `vpc` its Region and VPC are necessary; the VPC gets the ID in the list `instances`, once. The list is not made for a VPC without instances. Then `add_to_subnets` with the `regions` of `vpc` and
+the instances as dictionaries with `id`, `region`, `vpc`, `SubnetId`; `id` and `SubnetId` are necessary.
 
-**8. Build projects.** For every project (`regions.REGION.build_projects`) that has both `vpc` and `security_groups`: each of these groups in EC2, same Region and this VPC, gets in `used_by.resource_type.codebuild_project` the entry `{'id': arn, 'name': name}`. `used_by.resource_type` is without the name of the service, unlike in step 19. The first failure ends the whole step.
+**8. Build projects.** For every project (`regions.REGION.build_projects`) in which both fields `vpc` and `security_groups` are there, also with `None`, which then is a failure: each of these groups in EC2, same Region and this VPC, gets in `used_by.resource_type.codebuild_project` the entry `{'id': arn, 'name': name}`. `used_by.resource_type` is without the name of the service, unlike in step 19. The first failure ends the whole step.
 
-**9. Functions of roles.** Every function gets `region`. Every role gets `awslambdas_count`, and if there are functions whose `role_arn` is its `arn`, `awslambdas`: `{name of the function: function}`. Two functions with the same name in two Regions are one entry, the last one *(open question)*.
+**9. Functions of roles.** Without `regions` in `awslambda` there are no functions, and every role gets the count 0. `role_arn` and `name` of a function and `arn` of a role are necessary. Every function gets `region`. Every role gets `awslambdas_count`, and if there are functions whose `role_arn` is its `arn`, `awslambdas`: `{name of the function: function}`. Two functions with the same name in two Regions are one entry, the last one *(open question)*.
 
 **10. Groups of load balancers** (`regions.REGION.vpcs.VPC.lbs.ID.security_groups`, a list). An entry whose `GroupId` is a group of EC2 in the same Region and VPC is replaced by **the same object** that EC2 has, not a copy, and this gets `GroupId`. Region and VPC are necessary in EC2.
-Then the entry gets `valid_inbound_rules` from its `ingress` rules and `valid_outbound_rules` from `egress`: whether the port is one of the keys of the `listeners` of the load balancer, or is `N/A`. The last port of all protocols decides *(open question)*; without a port there is no field. An entry that EC2 does not know has no rules.
+Then the entry gets `valid_inbound_rules` from its `ingress` rules and `valid_outbound_rules` from `egress`: whether the port is one of the keys of the `listeners` of the load balancer, or is `N/A`. The last port of all protocols decides *(open question)*; without a port there is no field. `ports` of a protocol is necessary, and so is `GroupId` if the VPC has groups in EC2. An entry that EC2 does not know has no rules.
 
 **12. Buckets.** `services.iam.permissions` is a tree: `Action`, action, kind (`users`, `groups`, `roles`), `Allow` or `Deny`, identity, `Resource`, resource, source (`inline_policies`, `policies`), policy: `{'condition': …}`. Only `Action`, `Allow` and `Resource` count here. Actions: `*` and those that begin with `s3:`, without `s3:ListAllMyBuckets`.
 Resources: `*` and those that begin with `arn:aws:s3:`. The bucket is the text before the first `/` and after the last `:` in it. `*` means every bucket; otherwise it is the ID of a bucket, not its name, so a bucket that is named is not found *(open question)*. An unknown bucket is no failure.
-Each such bucket gets under the kind `{identity: {source: {policy: {'condition': …}}}}`, all sources and policies together; for the same policy the last condition stays, in the order of the tree. `KIND_count` is the number of identities under the kind.
+Each such bucket gets under the kind `{identity: {source: {policy: {'condition': …}}}}`, all sources and policies together; for the same policy the last entry stays, in the order of the tree; what stands under a policy is taken as it is. `permissions` and `buckets` are necessary. `KIND_count` is the number of identities under the kind.
 
 **14. TLS policies** *(walk)*: `describe_tls_policies(region)` for every Region. A failure costs the Regions after it too.
 
-**15. VPC of EMR clusters.** All clusters of a Region are in the entry `EMR-UNKNOWN-VPC` of its `vpcs`, a dictionary with `clusters`. For each, in their order, look at `Ec2InstanceAttributes`:
+**15. VPC of EMR clusters** *(walk)*. All clusters of a Region are in the entry `EMR-UNKNOWN-VPC` of its `vpcs`, a dictionary with `clusters`. For each, in their order, look at `Ec2InstanceAttributes`; if it is missing, as after a refused detail, it counts as empty.
 
-- `EmrManagedMasterSecurityGroup` is the group of the cluster if the field is there. Otherwise `RequestedEc2SubnetIds` are its subnets if the field is there. With neither: a warning in the log, and the cluster stays.
-- **What a cluster does not say is taken from the clusters before it in the same Region** *(open question, X-59)*: group, subnets and the VPC that was found are remembered from one cluster to the next.
-- The VPC is that of the group in `group_places`; if the group is not there, that of the last of the subnets that is in `subnet_places`. With neither: a warning in the log, and the cluster stays.
-- With a VPC, the cluster moves to `vpcs[VPC]['clusters'][ID]`, the same object.
-- If two or more of the subnets are known, the cluster is shown in the VPC, but nothing more is taken out of `EMR-UNKNOWN-VPC` in this Region, and that is a failure *(open question)*: clusters that were taken out before stay out, this one is taken out too, those after it are in both places.
-- `EMR-UNKNOWN-VPC` goes away if no cluster is left in it, also if there was none.
-- A Region without `EMR-UNKNOWN-VPC` stays as it is. `clusters` is necessary; a failure costs the Region.
+- A cluster with the field `EmrManagedMasterSecurityGroup` names a group. Otherwise, one with `RequestedEc2SubnetIds` names subnets. One with neither: a warning in the log, and it stays, whatever clusters before it said.
+- **What a cluster that names one of them does not say is taken from the clusters before it in the same Region** *(open question, X-59)*: the last named group and the last named subnets are remembered, each until another cluster names one, also if they are unknown.
+- The VPC is that of the remembered group in `group_places`; if the group is not there, that of the last of the remembered subnets that is in `subnet_places`. With neither: a warning in the log, and the cluster stays.
+- With a VPC, the cluster is added to `vpcs[VPC]['clusters'][ID]`, the same object. After all clusters of the Region were looked at, those that were added are taken out of `EMR-UNKNOWN-VPC`, in their order.
+- If a cluster got its VPC from subnets and two or more of them are known, taking out ends after this cluster, and that is a failure *(open question)*: those after it are in both places.
+- `EMR-UNKNOWN-VPC` goes away if no cluster is left in it, also if there was none, but not after such a failure.
+- A Region without `vpcs` or without `EMR-UNKNOWN-VPC` stays as it is. `clusters` is necessary; a failure costs the Region.
 
 **16. Names of networks** *(walk)*: `network_names.add_to(port)` for every port of every rule, in both directions. A failure costs the other ports of the same protocol.
 
@@ -123,14 +124,15 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 
 - 18 removes it from the selected ones of `ec2`, `elb`, `elbv2`, `rds`, `redshift`. That of `elasticache` stays, and grows if a saved report is joined again *(open question)*.
 - **"Shown with the groups"**: the address is there, also without ports. If `ec2` is selected, the `ingress` rules of each group in EC2, same Region and VPC, are added in the order of the groups. Only ports with `cidrs` count, and their networks are appended to those that are there.
-  - Without listeners: every port, under its own text.
+  - Without listeners, also if a load balancer has an empty `listeners`: every port, under its own text.
   - With listeners: for a port text of two numbers, `FROM-TO`, each listener with FROM < listener < TO, under the text of the listener. The ends do not count, FROM or TO of 0 never matches, and **a rule for one port or for `ALL` never matches** *(open question)*. Other texts match nothing.
-  - An unknown group is a failure that ends the groups of this address. What was added stays.
+  - **An address is there only if what belongs to it could be read**: the address, the IDs of all its groups, its port. So an address is never shown without ports because its groups could not be read; that would look closed. It is missing then, with a failure.
+  - An unknown group is a failure that ends the groups of this address and nothing else: the address and what was added stay, it gets its other fields, and the next address follows.
 - **`ec2`** *(walk)*: interfaces at `instances.ID.network_interfaces.ID`. For each entry of its list `PrivateIpAddresses`, so nothing without one, and twice with two *(open question)*: the `PublicIp` of a truthy `Association` of the interface, then each `Ipv6Address` in `Ipv6Addresses`, shown with the groups `Groups[].GroupId`, without listeners.
-  The address also gets `InstanceName`, the `name` of the instance, and `PublicDnsName` if the `Association` has one. The field `external_attack_surface` is there as soon as there was one such entry. A failure costs only this entry.
+  The address also gets `InstanceName`, the `name` of the instance or `None` without one, and `PublicDnsName` if the `Association` has one. The field `external_attack_surface` is there as soon as there was one such entry. A failure costs only one address: if the `PublicIp` cannot be used, those of `Ipv6Addresses` are still shown.
 - **`elb`** (`elbs`) and **`elbv2`** (`lbs`) *(walk)*, for each load balancer. A failure costs only this one. `DNSName` is necessary and is the address; with it the field `external_attack_surface` is there.
   - A balancer of the `Type` `gateway` without `DNSName` or without `Scheme` is skipped, without a failure.
-  - `elbv2` of the `Type` `network` (`Type` is necessary in `elbv2`): for each listener, `{'CIDR': '0.0.0.0/0'}` at its `Protocol` and its port, also if the balancer is internal *(open question)*.
+  - `elbv2` of the `Type` `network` (`Type` is necessary in `elbv2`): for each listener, `{'CIDR': '0.0.0.0/0'}` at its `Protocol` and its port, also if the balancer is internal *(open question)*. The address is there also without a listener. A listener whose `Protocol` is missing or `None` is a failure and costs only itself, because what the others open is known; if none of them can be read, or `listeners` is missing, the address is missing.
   - `elbv2` with the `Scheme` `internet-facing`: a new address, shown with the groups `security_groups[].GroupId` and the keys of `listeners`.
   - `elb` with this `Scheme`: `{'CIDR': '0.0.0.0/0'}` at `TCP` and the key of each listener. `TCP` is there also without a listener.
   - `Scheme` is necessary for all but `network`. Another one shows nothing.
@@ -156,7 +158,7 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 - The group is that of the same Region and VPC. An unknown group is a failure that ends the groups of this resource; those before it stay. The only exception: in `elb`, an unknown group of the VPC `ec2_classic` (a constant of `piarun.providers.aws`) is no failure.
 - For `emr`, a failure with the first field does not cost the second one.
 
-**20. Roles of stacks** *(walk)* (`regions.REGION.stacks`). `RoleARN` leaves the stack, and `iam_role` is `{'name': …, 'id': …}` of the role in IAM with this `arn`; both `None` if there is none, also if IAM was not selected. If the roles cannot be read, `iam_role` is `None`, and that is a failure.
+**20. Roles of stacks** *(walk)* (`regions.REGION.stacks`). `RoleARN` leaves the stack, and `iam_role` is `{'name': …, 'id': …}` of the role in IAM with this `arn`; both `None` if there is none, also if IAM was not selected. If the roles cannot be read at all, `iam_role` is `None`, and that is a failure. One role without `arn` or `name` is a failure too and costs only itself: the stacks with other roles get them; a stack whose role has no `name` gets `None` as `iam_role`.
 
 **21. Network ACLs** *(walk)* (`vpcs.VPC.network_acls`), two parts for each ACL; a failure in one does not cost the other:
 
@@ -172,7 +174,7 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 
 **21. Peering connections** *(walk)* (`regions.REGION.peering_connections`). A failure costs only this one, and it has no `peer_info` then.
 
-- Our side is `AccepterVpcInfo` if its `OwnerId` is the account, otherwise `RequesterVpcInfo`. Its `VpcId` is our VPC, in the Region of the connection. If this Region does not have the VPC, the Region is the `Region` of `AccepterVpcInfo`, whichever side is ours.
+- Our side is `AccepterVpcInfo` if its `OwnerId` is the account, otherwise `RequesterVpcInfo`. `OwnerId` of `AccepterVpcInfo` is necessary. The `VpcId` of our side is our VPC, in the Region of the connection. If this Region does not have the VPC, the Region is the `Region` of `AccepterVpcInfo`, whichever side is ours.
 - If the report has this Region, the VPC is necessary there and gets the ID of the connection in the list `peering_connections`, once.
 - `peer_info` is a deep copy of the other side without `PeeringOptions`, with `name`: its `OwnerId`.
 
@@ -182,7 +184,27 @@ Metadata names three more relations that never have data, so nothing is lost: gr
 
 ## Second version
 
-The acceptance of the ticket, a missing input is a gap and does not stop the scan, comes in a commit of its own after the first version was compared. Until then an error ends the scan with exit code 105, as today.
+The acceptance of the ticket: a missing input is a gap and does not stop the scan. It comes in a commit of its own, after the first version was compared. Until then an error ends the scan with exit code 105, as before.
+
+- **No error of a step leaves `join_services`.** It becomes a message with `report_failure`, and the next step runs. This holds for the own steps of `correlations.py` too, whose code stays as it is.
+- **A step with at least one failure leaves one gap**: `record_gap('partial', 'assessment', 'StepIncomplete.NAME')` with the name of the step. Also if the failure was reported inside a step and the step went on, or by a module that the step calls. The messages stay. The gap has no Region, because a joined value can matter to rules of several services.
+- **A service that is needed and selected but has no data**, `None` or `{}`, is such a gap: the step does not run, and one message names the step and the service. A service that was not selected is no gap, as before.
+  For `group-users` this also holds for each service whose resources use groups: the others are still joined. The same for `subnet-places`, `old-surfaces` and `surface-summaries`, which need no service: `None` in place of a service counts as nothing there, without a gap, because the step that needs the service has it.
+- **A failure costs only the smallest thing** in the steps that are no walk too:
+
+| Step | One failure costs |
+| --- | --- |
+| 1, 2 places, 3 names | The Region, the VPC or the group that has it |
+| 4 zones, 5 snapshots | The Region. `number_of_regions_with_instances` counts the Regions that could be read |
+| 6 role instances | The instance or the role. With any failure in this step, `inventory_status` is `failed` where it is not `None`: a role must not look unused |
+| 7 network instances | The instance or the VPC |
+| 8 build projects | The group. The other groups of the project and the other projects are joined |
+| 9 role functions | The function or the role |
+| 10 balancer groups | The load balancer |
+| 12 buckets | The entry of the tree or the bucket |
+
+- **A value that could not be found out is missing**, not `None`, 0 or empty: without `snapshots` a Region has no `LastSnapshotDate`, because `None` means that there is no snapshot.
+- What a complete inventory gives does not change.
 
 ## Done when
 

@@ -21,6 +21,8 @@ from piarun.providers.aws.resources.elbv2.vpcs import ELBv2Vpcs
 from piarun.providers.aws.resources.rds.vpcs import RDSVpcs
 from piarun.providers.aws.resources.redshift.vpcs import RedshiftVpcs
 from piarun.providers.aws.resources.vpc.vpcs import RegionalVpcs
+from piarun.providers.aws.steps.instances import name_instances_of_roles
+from piarun.providers.aws.steps.scan_data import ScanData
 from ScoutSuite.providers.base.services import BaseServicesConfig
 from tests.fixtures import ROOT
 from tests.test_p6b_danger_rules import DEFAULT, assume, evaluate, role
@@ -220,13 +222,11 @@ def test_roles_are_not_without_instances_if_some_were_not_read(broken, limited, 
     services = role(assume({'Service': 'ec2.amazonaws.com'}))
     services['iam']['roles']['AROA1']['instance_profiles'] = {}
     services['ec2'] = ec2_inventory(broken)
-    provider = SimpleNamespace(services=services, service_list=['ec2', 'iam'], _regions_limited=limited)
-    provider._instance_inventory_status = lambda config: AWSProvider._instance_inventory_status(provider, config)
     context = RunContext('aws').setup()
     try:
         if issue:
             context.record_collection_issue('denied', 'ec2', issue, region=REGION)
-        AWSProvider._match_instances_and_roles(provider)
+        name_instances_of_roles(ScanData(services, ['ec2', 'iam'], '1', limited))
     finally:
         context.cleanup()
     assert services['iam']['roles']['AROA1'].get('instances_inventory_status') == status

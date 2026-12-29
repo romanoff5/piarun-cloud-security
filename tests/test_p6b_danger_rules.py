@@ -21,7 +21,6 @@ from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.awslambda.functions import Functions
 from piarun.providers.aws.resources.cloudformation.stacks import Stacks
 from piarun.providers.aws.resources.cloudtrail.trails import Trails
@@ -44,6 +43,8 @@ from piarun.providers.aws.resources.route53.domains import Domains
 from piarun.providers.aws.resources.ses.identity_policies import IdentityPolicies
 from piarun.providers.aws.resources.sns.topics import Topics
 from piarun.providers.aws.resources.sqs.queues import Queues
+from piarun.providers.aws.steps.roles import name_roles_of_stacks
+from piarun.providers.aws.steps.scan_data import ScanData
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,10 +103,9 @@ def stack(role):
         raw['RoleARN'] = 'arn:aws:iam::%s:role/deploy' % ACCOUNT
     name, item = Stacks(FACADE, REGION)._parse_stack(raw)
     roles = {'AROA1': {'arn': 'arn:aws:iam::%s:role/deploy' % ACCOUNT, 'name': 'deploy'}}
-    provider = SimpleNamespace(services={'iam': {'roles': roles}})
-    provider._get_role_info = lambda *args: AWSProvider._get_role_info(provider, *args)
-    AWSProvider.match_roles_and_cloudformation_stacks_callback(provider, item, None, None, name, None)
-    return {'cloudformation': regional(stacks={'demo': item})}
+    services = {'cloudformation': regional(stacks={'demo': item}), 'iam': {'roles': roles}}
+    name_roles_of_stacks(ScanData(services, ['cloudformation'], ACCOUNT))
+    return {'cloudformation': services['cloudformation']}
 
 
 def trail(**changes):

@@ -14,7 +14,6 @@ import pytest
 from piarun.providers.aws.facade.iam import IAMFacade
 from piarun.providers.aws.facade.s3 import S3Facade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from ScoutSuite.providers.aws.provider import AWSProvider
 from piarun.providers.aws.resources.acm.certificates import Certificates
 from piarun.providers.aws.resources.cloudfront.distributions import Distributions
 from piarun.providers.aws.resources.cloudfront.origins import origin_protocol_policies
@@ -41,6 +40,10 @@ from piarun.providers.aws.resources.vpc.flow_logs import FlowLogs
 from piarun.providers.aws.resources.vpc.network_acls import NetworkACLs
 from piarun.providers.aws.resources.vpc.peering_connections import PeeringConnections
 from piarun.providers.aws.resources.vpc.subnets import Subnets
+from piarun.providers.aws.steps.flow_logs import join_flow_logs
+from piarun.providers.aws.steps.group_users import name_users_of_groups
+from piarun.providers.aws.steps.network_acls import join_network_acls
+from piarun.providers.aws.steps.scan_data import ScanData
 from tests.rule_runs import nothing_of
 from tests.test_p6b_danger_rules import (
     ACCOUNT, FACADE, REGION, assume, aws_call, evaluate, flagged, in_vpc, load_balancer, regional, role, root_account)
@@ -96,10 +99,7 @@ def group(used=False, **options):
         name, interface = NetworkInterfaces(FACADE, REGION, 'vpc-1')._parse_network_interface(
             {'NetworkInterfaceId': 'eni-1', 'OwnerId': ACCOUNT, 'Groups': [{'GroupId': 'sg-1'}]})
         services['ec2']['regions'][REGION]['vpcs']['vpc-1']['network_interfaces'] = {name: interface}
-        provider = SimpleNamespace(services=services, service_list=['ec2'])
-        AWSProvider.match_security_groups_and_resources_callback(
-            provider, interface, None, ['services', 'ec2', 'regions', REGION, 'vpcs', 'vpc-1', 'network_interfaces'], name,
-            {'sg_list_attribute_name': ['Groups'], 'sg_id_attribute_name': 'GroupId'})
+        name_users_of_groups(ScanData(services, ['ec2'], ACCOUNT))
     return services
 
 
@@ -189,7 +189,7 @@ def acl_entry(number, action, egress):
 
 
 def network(allow=(100,), is_default=False, associated=True, flow_log=False, known_acl=True, reverse=False):
-    """One VPC with a network ACL and a subnet, linked by the real preprocessing callbacks."""
+    """One VPC with a network ACL and a subnet, linked by the real steps."""
     entries = [acl_entry(number, 'allow', egress) for number in allow for egress in (False, True)]
     entries += [acl_entry(32767, 'deny', egress) for egress in (False, True)]
     acl_id, acl = NetworkACLs(FACADE, REGION, 'vpc-1')._parse_network_acl(
@@ -200,17 +200,12 @@ def network(allow=(100,), is_default=False, associated=True, flow_log=False, kno
          'flow_logs_inventory_status': 'complete'})
     vpc = {'network_acls': {acl_id: acl} if known_acl else {}, 'subnets': {subnet_id: subnet}}
     services = {'vpc': regional(vpcs={'vpc-1': vpc})}
-    provider = SimpleNamespace(
-        services=services, _process_network_acls_check_for_allow_all=AWSProvider._process_network_acls_check_for_allow_all,
-        _process_network_acls_check_for_aws_default=AWSProvider._process_network_acls_check_for_aws_default)
-    path = ['services', 'vpc', 'regions', REGION, 'vpcs', 'vpc-1', 'network_acls']
-    if known_acl:
-        AWSProvider.match_network_acls_and_subnets_callback(provider, acl, None, path, acl_id, {})
-        AWSProvider.process_network_acls_callback(provider, acl, None, path, acl_id, {})
+    data = ScanData(services, ['vpc'], ACCOUNT)
+    join_network_acls(data)
     if flow_log:
         log_id, log = FlowLogs(FACADE, REGION)._parse_log({'FlowLogId': 'fl-1', 'ResourceId': 'vpc-1'})
-        AWSProvider.sort_vpc_flow_logs_callback(
-            provider, log, None, ['services', 'vpc', 'regions', REGION, 'flow_logs'], log_id, {})
+        services['vpc']['regions'][REGION]['flow_logs'] = {log_id: log}
+        join_flow_logs(data)
     return services
 
 
@@ -452,9 +447,8 @@ def test_network_acl_rules_apply_in_numeric_order_live_and_from_a_saved_report(t
     """A saved report has string rule numbers; AWS does not promise an order."""
     import json
     for services in (network(reverse=True), json.loads(json.dumps(network()))):
+        join_network_acls(ScanData(services, ['vpc'], ACCOUNT))
         acl = services['vpc']['regions'][REGION]['vpcs']['vpc-1']['network_acls']['acl-1']
-        AWSProvider._process_network_acls_check_for_allow_all(acl, 'ingress')
-        AWSProvider._process_network_acls_check_for_aws_default(acl, 'ingress')
         assert acl['use_default_ingress_rules'] is True
         assert len(flagged(evaluate('vpc-default-network-acls-allow-all', services, tmp_path))) == 2
 
@@ -462,8 +456,9 @@ def test_network_acl_rules_apply_in_numeric_order_live_and_from_a_saved_report(t
 def test_an_earlier_deny_still_hides_a_later_allow_all():
     acl = {'rules': {'ingress': {200: {'RuleAction': 'allow', 'CidrBlock': '0.0.0.0/0', 'port_range': '1-65535',
                                        'protocol': 'ALL'},
-                                 50: {'RuleAction': 'deny'}}}}
-    AWSProvider._process_network_acls_check_for_allow_all(acl, 'ingress')
+                                 50: {'RuleAction': 'deny'}}, 'egress': {}}, 'Associations': []}
+    services = {'vpc': regional(vpcs={'vpc-1': {'network_acls': {'acl-1': acl}}})}
+    join_network_acls(ScanData(services, ['vpc'], ACCOUNT))
     assert acl['allow_all_ingress_traffic'] == 0
 
 
