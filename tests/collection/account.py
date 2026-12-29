@@ -1,6 +1,5 @@
 """The generated AWS account, whole or with one thing wrong."""
 import collections
-import threading
 
 from tests.collection import model_answers
 from tests.collection.corrections import CORRECTIONS
@@ -18,12 +17,12 @@ class GeneratedAccount(SyntheticAccount):
     def __init__(self, sparse=False, refused=None, second_page_throttled=False):
         super().__init__({'ec2:DescribeRegions': {'Regions': []}})  # Every Region is switched on; the scan chooses one.
         self.sparse, self.refused, self.second_page_throttled = sparse, refused or {}, second_page_throttled
-        self.pages, self._lock = collections.defaultdict(set), threading.Lock()
+        self.pages = collections.defaultdict(set)
 
     def answer(self, model, operation, parameters):
         name = f'{model.service_name}:{operation}'
         page = model_answers.page_of(model, operation, parameters)
-        with self._lock:  # Collectors ask from several threads.
+        with self._lock:
             self.pages[name].add(page)
         if name in self.refused:
             return self._error(self.refused[name], name)
@@ -34,12 +33,12 @@ class GeneratedAccount(SyntheticAccount):
         return self._generated(model, operation, name, parameters)
 
     def _error(self, problem, name):
-        self.requests[name] += 1
+        self._requested(name)
         raise problem
 
     def _generated(self, model, operation, name, parameters):
         shapes = model.operation_model(operation)
-        self.requests[name] += 1
+        self._requested(name)
         self._check(parameters, shapes.input_shape, 'Request ' + name)
         result = model_answers.answer(model, operation, parameters, self.sparse)
         try:

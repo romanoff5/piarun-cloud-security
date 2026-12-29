@@ -73,6 +73,8 @@ Older documents may still name the former repository, its branch `master`, or co
   Commits `54561ff88` to `1278cab17`. Rollback: revert them, or install an earlier revision.
 - Checks of tickets 106 and 31: [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52519933362) at `1278cab17`: every gate and all 7,229 tests passed on Linux and Windows. After it only documents changed.
   An [earlier run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52514171951) at `ea522ddac` failed in one test: a synthetic alarm lacked `ActionsEnabled`, which AWS always sends and the repaired rule for X-16 needs. The sample was corrected (`f4971ebfc`).
+- The [CI of the push](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52521451036) (`c7bee3014`) failed on Linux in one test: 806 requests in place of 807. The scan had sent all 807; the synthetic account counted without a lock, so two threads could count as one. Shown with 12 scans that were counted both ways.
+  The account counts under a lock now, with a test. No scanner code changed.
 - **PCI-05 is not closed:** its [acceptance](.scratch/pci-05/spec.md#acceptance-of-the-phase) has two open points for the owner, the 33 lines and the look at the results. No real AWS account was scanned.
 - X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** [X-45](docs/pci/PCI-02/DISAGREEMENTS.md) was recorded then and is repaired since 2026-12-28.
 - X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
