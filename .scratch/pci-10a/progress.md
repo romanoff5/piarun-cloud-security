@@ -6,6 +6,7 @@
   `romanoff5/piarun-cloud-security`. The AWS checkout retained its divergent `main` and uncommitted changes.
 - Deliverables are the [architecture and shared-file inventory](architecture.md), the [synthetic contract test](../../tests/test_pci_10a_contract.py),
   this record and the [ticket](issues/01-architecture.md). Production integration and remote publication are pending their separate gates.
+- Implementation commit `cc9aa4f8b9e146850e0eaa2ddd2a374a2beed59e`. The following local commit records acceptance on `ticket-58`.
 - Meets the [programme charter](../pci-programme/spec.md) requirements for independently specified behavior, durable evidence, compatibility,
   incremental rollback and recorded provenance. Reverting the local changes removes this slice without a migration.
 
@@ -36,7 +37,8 @@
 - Applied the existing architecture ratchet to the changed test with the matching baseline scope. The first scoped invocation compared the
   one-file result to the entire baseline and reported unrelated paths as absent. Matching the baseline and source scopes yielded 88 physical
   lines, zero violations across the ratchet metrics, and no lines exceeding 127 characters. Baseline and exceptions were unedited.
-- `python -B tools/pci_ledger.py` passed with 627 governed files and 95 entries. Production paths and the inherited-lines baseline are untouched.
+- `python -B tools/pci_ledger.py` passed with 627 governed files and 95 entries. Inherited-line classification found zero changed production
+  paths. The inherited-lines baseline is untouched.
   Full-tree source checks that would read inherited Kubernetes material were kept outside this independent session. No live scan, deployment,
   GitHub Actions, browser/SQLite integration suite, package build or full-provider acceptance run took place for this slice.
 - Resolved validation tools and direct guard dependencies were `pytest 9.2.0`, `pytest-cov 7.1.0`, `coverage 7.18.1`, `mccabe 0.7.0`,
