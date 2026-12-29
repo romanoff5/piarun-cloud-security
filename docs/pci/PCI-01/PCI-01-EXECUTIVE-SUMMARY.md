@@ -53,6 +53,8 @@ A new `piarun` package grows beside the old one, never imports it, and takes ove
 | PCI-10A to PCI-10D | Kubernetes, Alibaba Cloud, Oracle Cloud, DigitalOcean: evaluated one by one, 25.7% |
 | PCI-11, PCI-12 | Retirement; final gate with two separate answers: technical independence and licensing autonomy |
 
+The table reflects the original audit and approved roadmap at that date. Subsequent owner decisions E-62 and E-64 replace the PCI-10A evaluation with an independent Kubernetes KSPM implementation; isolated development may run in parallel with AWS, but integration and switching remain gated by the AWS Independence Gate. See the current [PCI-10A specification](../../../.scratch/pci-10a/spec.md).
+
 [Roadmap](PCI-01-ROADMAP.md), [risks](PCI-01-RISK-REGISTER.md), [decisions and open questions](PCI-01R-DECISION-LOG.md).
 
 ## Approval

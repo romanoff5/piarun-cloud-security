@@ -1,8 +1,8 @@
 # 58 — Kubernetes: independent KSPM implementation
 
-Status: needs-triage
-Phase: PCI-10A. Size: XL (split before implementation). Blocked by: [49](49-aws-gate.md).
-Approval: requirements approved by the owner (E-62); implementation starts only on the owner's explicit instruction.
+Status: ready-for-agent
+Phase: PCI-10A. Size: XL (split before implementation). Blocked by: none for isolated planning and implementation; integration into `main` and the default switch remain blocked by [49](49-aws-gate.md).
+Approval: requirements approved (E-62); the owner permits a parallel, isolated workstream (E-64). Implementation starts only on the owner's separate explicit instruction; this documentation update does not start it.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 Specification: [PCI-10A](../../pci-10a/spec.md).
 
@@ -19,6 +19,12 @@ Kubernetes is not a cloud provider; cloud configuration checks remain with the c
 - Treat historical rule and line counts as legacy inventory, not mandatory feature parity. Preserve existing external contracts, historical reports and exception semantics; require separate owner
   approval and a documented migration for incompatible changes. Document every legacy rule disposition.
 - Follow the specification's planned slices, independent provenance, offline tests, regression gates, and retirement conditions; split into implementation tickets before starting.
+
+## Parallel work boundary (E-64)
+
+- Decompose into reviewable tickets first. Start from the latest `origin/main` when assigned; record the base commit and verify the existing provider, inventory, engine and rule contracts before implementation. Use a separate clone or worktree and `ticket-58` (or its approved split-ticket branches), never the AWS agent's working tree.
+- Implement using the existing Piarun contracts in provider-specific modules, rules and tests; no dependency on AWS adapters or reuse of inherited Kubernetes expression. Keep changes to shared runtime, model, engine, reporting, registration, CLI, packaging, lockfiles and central provenance/acceptance records out of the parallel lane unless coordinated and indispensable. Record integration proposals and provenance evidence on the isolated branch; do not land competing shared changes.
+- Isolated synthetic tests and integration prototypes may run on the branch. Do not merge the replacement into `main`, change defaults, include it in AWS-only artefacts, or retire the legacy adapter before the AWS gate passes. After the gate, reconcile the branch with current `main`, shared contracts and provenance records; run all acceptance gates and obtain owner approval before switching.
 
 ## Tests and acceptance
 

@@ -17,6 +17,12 @@ A decision, with evidence, whether the delivered AWS artefacts contain inherited
 - Licenses, advisories and notices.
 - Boundaries of dependencies: declared, resolved and imported packages; no import, entry point, plugin or data file leads from `piarun` to an inherited or other-provider part.
 
+## Parallel Kubernetes work (E-64)
+
+- This gate is independent of [ticket 58](58-kubernetes-evaluation.md): isolated PCI-10A planning, implementation and testing may proceed in parallel, and neither its progress nor its completion is a prerequisite for the AWS gate.
+- Assess the AWS-only artefacts from a clean, recorded commit of `main` after ticket 48, without merging the KSPM work branch or adding its code, SDK, dependencies, plugins, entry points or data to the AWS-only distribution.
+- A pass remains mandatory before integrating the new KSPM capability into `main` or switching its default adapter. It does not itself approve Kubernetes integration, acceptance, retirement or licensing autonomy.
+
 ## Tests
 
 - A planted inherited file, renamed and reformatted, is found in each artefact.

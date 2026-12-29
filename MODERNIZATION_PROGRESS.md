@@ -4,12 +4,18 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Kubernetes parallel development boundary (2026-12-29)
+
+- Decision E-64: [ticket 58](.scratch/pci-01r/issues/58-kubernetes-evaluation.md) may be decomposed and implemented in an isolated branch/worktree in parallel with the AWS workstream on the owner's separate start instruction. The existing provider, inventory and engine contracts provide a starting foundation; verify them against the recorded branch base. Keep shared changes coordinated and deferred to integration.
+- [Ticket 49](.scratch/pci-01r/issues/49-aws-gate.md) remains mandatory for integration into `main` and switching the KSPM adapter, but does not block isolated implementation or depend on it. [Ticket 48](.scratch/pci-01r/issues/48-two-distributions.md) keeps the AWS-only artefacts independent of the new KSPM implementation and SDK. All existing quality, provenance, licensing, rollback and owner acceptance gates remain in force.
+- Checks: documentation links, Markdown, decision and tracker consistency, documentation-only diff. No scanner implementation, tests, live scan, CI or deployment for this documentation change. Rollback: revert the documentation commit.
+
 ## Kubernetes independence requirements (2026-12-29)
 
 - Decision E-62: [PCI-10A](.scratch/pci-10a/spec.md) replaces the evaluation-only scope of [ticket 58](.scratch/pci-01r/issues/58-kubernetes-evaluation.md).
   The future implementation is an independent KSPM capability for managed and self-managed clusters, based on modern security coverage rather than inherited feature parity.
 - Requirements: official Kubernetes SDK, API Discovery, read-only RBAC, reuse of the Piarun Assessment Engine, independently authored rules and provenance, preserved external contracts,
-  existing quality gates and licensing obligations. No implementation or other provider decision changed. Implementation remains blocked by the AWS gate and explicit owner start.
+  existing quality gates and licensing obligations. No implementation or other provider decision changed. At E-62, implementation remained blocked by the AWS gate and explicit owner start; E-64 above supersedes the first dependency for isolated work only.
 - Checks: documentation links, Markdown, decision and tracker consistency, documentation-only diff. No scanner tests, live scan, CI or deployment for this documentation change.
   Rollback: revert the documentation commit.
 

@@ -1,6 +1,6 @@
 # PCI-10A — Independent Kubernetes Security Posture Management (KSPM)
 
-Date: 2026-12-29. Status: **requirements approved by the owner; implementation not started** (E-62).
+Date: 2026-12-29. Status: **requirements and parallel development approved by the owner; implementation not started** (E-62, E-64).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-10A](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-10a-independent-kubernetes-security-posture-management---effort-xl).
 Tracker: [ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Before implementation, decompose this phase into independently reviewable tickets with dependencies and acceptance evidence.
 
@@ -16,8 +16,26 @@ or rule-for-rule parity with ScoutSuite. Do not reproduce obsolete checks merely
 tests, and useful rules (E-47); do not rewrite them without a justified separate change. Keep the existing Kubernetes adapter working until the replacement passes its gate and is switched over under
 owner approval. No provider or supported capability is silently removed.
 
-This approval changes future requirements only. The AWS Independence Gate and the owner's explicit instruction to start PCI-10A still precede implementation; PCI-09A/B and PCI-10B–D retain
-their existing scope and order decisions. No running scanner, dependencies, permissions, CLI, result schema, license, or deployment is changed by this specification.
+This approval changes future requirements only. E-64 permits isolated PCI-10A development in parallel with the AWS workstream, on the owner's separate explicit instruction to start. The
+[AWS Independence Gate](../pci-01r/issues/49-aws-gate.md) still precedes integration into `main` and the default switch; PCI-09A/B and PCI-10B–D retain their existing scope and order
+decisions. No running scanner, dependencies, permissions, CLI, result schema, license, or deployment is changed by this specification.
+
+## Parallel implementation and integration boundary (E-64)
+
+- The existing [provider contract](../../piarun/providers/contract.py), [inventory model](../../piarun/model/inventory.py) and [engine contract](../../piarun/engine/contract.py)
+  provide the starting boundaries, not proof of completed integration. At implementation start, record the latest `origin/main` base commit, verify the actual contracts and import boundaries,
+  and identify shared integration needs. Do not depend on the AWS adapter or wait for its collectors, rules, reporting or packaging to be rewritten.
+- Use an independent session and a separate clone or worktree on `ticket-58` or the approved split-ticket branches. Do not share the AWS agent's working tree. Follow branch/publish policy
+  and coordinate before touching shared files. Keep the new collection, normalization, rules, fixtures and tests provider-specific and use existing Piarun abstractions; do not introduce a
+  duplicate engine, runtime or reporting stack.
+- Defer shared registry, CLI, model, engine, runtime, report pipeline, packaging, dependency manifest/lockfile and canonical ledger changes to coordinated integration. If a contract change
+  is indispensable, record the proposed change, rationale, affected files and tests, coordinate with the AWS workstream and owner, and keep it isolated until resolved. Maintain branch-specific
+  provenance, dependency and acceptance evidence for subsequent reconciliation. No conflicting edits, weakened gates, or inherited Kubernetes implementation access to solve integration.
+- Slices 1–3 and isolated integration/contract testing from slice 4 may proceed before ticket 49. No merge of the replacement into `main`, inclusion in AWS-only artefacts, shared production
+  registration, default switch or retirement before ticket 49 passes. The AWS gate remains independently testable and is not blocked by PCI-10A.
+- After the AWS gate, reconcile the branch with current `main` without rewriting published history; integrate in reviewable commits, resolve contract drift, reconcile provenance, review
+  dependencies and rerun the full existing acceptance and cross-provider gates. The owner must separately approve the Kubernetes switch; preserve the legacy adapter and rollback until
+  its retirement criteria are met.
 
 ## Requirements and independent sources
 
@@ -97,7 +115,7 @@ Any new capability that requires a different permission or data boundary needs a
 1. Requirements, selected SDK, capability/version matrix, read-only permission matrix, compatibility inventory and independently specified coverage targets.
 2. Authentication, API Discovery, adapter runtime and typed collection, with synthetic response contracts.
 3. Independent rule groups and evidence coverage, using the existing Assessment Engine; complete the rule disposition and exception mapping.
-4. Integration with existing reports, explicit incomplete coverage, packaging, security/quality gates and owner-reviewed acceptance.
-5. Controlled default switch and legacy retirement evidence, with rollback and preserved old reports.
+4. Isolated report/contract testing and integration preparation may proceed on the branch; after ticket 49 passes, integrate against current `main`, verify explicit incomplete coverage, packaging, security/quality gates and owner-reviewed acceptance.
+5. Controlled default switch after acceptance and explicit owner approval, and legacy retirement evidence, with rollback and preserved old reports.
 
 The phase specification and its future tickets must keep these gates; split the implementation into smaller tickets before starting, not one large rewrite.

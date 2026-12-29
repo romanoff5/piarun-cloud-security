@@ -29,7 +29,9 @@ flowchart TD
     P --> I{{AWS Independence Gate}}
     I --> AZ[PCI-09A Azure]
     I --> GC[PCI-09B Google Cloud]
-    I --> KS[PCI-10A independent KSPM]
+    E --> KD[PCI-10A isolated KSPM development]
+    KD --> KS[PCI-10A integration and switch]
+    I --> KS
     I --> K[PCI-10B-D evaluation of three providers]
     AZ --> L[PCI-11 Retirement]
     GC --> L
@@ -41,6 +43,8 @@ flowchart TD
 AWS comes first. Azure and Google Cloud are strategic future providers: their present adapters stay and stay frozen until PCI-09A and PCI-09B
 replace them. Kubernetes is a separate KSPM capability, independently implemented from modern requirements (E-62); Alibaba Cloud, Oracle Cloud
 and DigitalOcean are evaluated one by one. **No provider is removed without explicit approval of the owner.**
+E-64 allows PCI-10A isolated work in parallel after the engine foundation, on the owner's explicit assignment; AWS-only artefacts and the AWS gate remain independent of it. The gate must
+pass before the KSPM replacement is integrated into `main` or switched by the owner.
 
 ## Size
 
@@ -236,7 +240,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
   and a sample of files without hits. Then the installed artefact runs a synthetic scan in an environment without `ScoutSuite`.
 - **Result:** pass or fail for each artefact, with the list of findings. A failure returns to its phase.
 - **Not decided here:** the repository, its history and the compatibility distribution still contain inherited code. Licensing autonomy is decided in PCI-12.
-- **Then the owner decides** on the order of PCI-09A, PCI-09B and PCI-10.
+- **Parallel KSPM work (E-64):** the AWS gate neither waits for ticket 58 nor includes the unmerged replacement or its SDK in AWS-only artefacts. A pass is required for subsequent KSPM integration into `main` and the default switch.
+- **Then the owner decides** on the order of PCI-09A, PCI-09B and PCI-10 integration; isolated PCI-10A work may already be underway under E-64.
 
 ### PCI-09A Azure and PCI-09B Google Cloud - effort XL each
 
@@ -251,10 +256,11 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Objective:** build a new independent KSPM capability for managed and self-managed clusters, not a feature-by-feature rewrite of ScoutSuite. Kubernetes is an orchestration platform, not a cloud provider.
 - **Scope:** current official Kubernetes SDK, API Discovery, version-aware read-only collection, modern security rules and evidence, using the Piarun model, Assessment Engine and reporting.
   Preserve independently authored components and existing external contracts; review legacy rule dispositions and approve any incompatible migration. Cloud control-plane checks stay with the cloud adapters.
-- **Prerequisites:** AWS Independence Gate and owner's explicit instruction to start; decompose the approved [specification](../../../.scratch/pci-10a/spec.md) into tickets before implementation.
+- **Prerequisites for isolated work:** existing Piarun contracts and Assessment Engine foundation, owner's explicit instruction to start; decompose the approved [specification](../../../.scratch/pci-10a/spec.md) into tickets before implementation. Work in a separate branch/worktree, without AWS adapter dependencies or uncoordinated shared changes.
+- **Prerequisites for integration and switch:** AWS Independence Gate, reconciliation with current `main`, all existing acceptance gates and explicit owner approval of the switch.
 - **Acceptance:** versioned modern security coverage and permissions matrices, synthetic four-outcome and compatibility tests, existing quality gates, independent provenance, owner-approved switch and rollback.
   Exact parity with inherited Kubernetes rule results is not the target; no legacy capability is silently removed. Preserve license/notice obligations.
-- **Plan:** [ticket 58](../../../.scratch/pci-01r/issues/58-kubernetes-evaluation.md), decision E-62. Requirements approved; implementation not started.
+- **Plan:** [ticket 58](../../../.scratch/pci-01r/issues/58-kubernetes-evaluation.md), decisions E-62 and E-64. Requirements and parallel development approved; implementation not started.
 
 ### PCI-10B Alibaba Cloud, PCI-10C Oracle Cloud, PCI-10D DigitalOcean
 
