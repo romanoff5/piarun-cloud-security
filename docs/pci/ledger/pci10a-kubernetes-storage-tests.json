@@ -1,0 +1,21 @@
+{
+  "component": "Kubernetes sensitive configuration and storage contract tests",
+  "ticket": ".scratch/pci-10a/issues/11-storage.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci_10a_storage.py",
+    "tests/test_pci_10a_storage_collection.py",
+    "tests/test_pci_10a_volume_claims.py",
+    "tests/test_pci_10a_workload_storage.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent outcomes, scope and evidence expectations"},
+    {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Synthetic collection and shared assessment contracts"}
+  ],
+  "decisions": ["Use synthetic fixtures to check outcomes, incomplete scope and absence of forbidden fields through schema 1."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.11 controls and synthetic projector contract"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes implementation or fixture material was inspected."},
+  "reviewer": "pending",
+  "limits": "Offline synthetic verification. Runtime volume behavior and managed compatibility remain separate gates."
+}

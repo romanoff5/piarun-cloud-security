@@ -56,6 +56,14 @@ AD-02 and AD-04 use existing P14/P15 list completion and P11 Namespace labels as
 separately from independently established Node visibility. AD-04 can use P21 to resolve the documented failurePolicy default. List
 completion adds typed evidence only after the projected list succeeds without a gap. It adds no requests or permission grants.
 
+For SC-01 the approved reader distinguishes `envFrom` from `secretKeyRef` in the projected `source` field. For SC-03 that reader
+supplies `keys` for each direct or projected Secret reference, with an empty list for observed absent or empty items. A missing
+classification or list whose meaning cannot be established from the old projection remains unknown. SC-03 checks the P21 version
+before interpreting an empty key list. SC-02 uses successful P18 list completion when resolving a default, and SC-06 gets CSI
+capability from the explicit profile for the verified PV UID. A partial storage projection retains its gap and marks affected
+records as incomplete. These checks add no read routes. The reader excludes raw environment values, Secret objects, driver parameters,
+mount paths and mounted data.
+
 ## Cluster-scoped resources
 
 Each row requires a ClusterRole grant for the resource and an appropriate cluster-scoped binding for this identity when enabled. Use

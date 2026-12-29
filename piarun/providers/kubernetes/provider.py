@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 _NAMESPACES = ApiResource('', 'namespaces')
 _NETWORK_POLICIES = ApiResource('networking.k8s.io', 'networkpolicies')
 _VERIFIED_LISTS = frozenset({ApiResource('', 'nodes'),
+                            ApiResource('storage.k8s.io', 'storageclasses'),
                             ApiResource('admissionregistration.k8s.io', 'validatingadmissionpolicies'),
                             ApiResource('admissionregistration.k8s.io', 'validatingadmissionpolicybindings')})
 _NAMESPACED = Scope.NAMESPACED

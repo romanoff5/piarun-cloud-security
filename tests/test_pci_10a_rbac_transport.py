@@ -96,6 +96,8 @@ def test_collection_path_cannot_expand_scope(resource, namespace):
 
 @pytest.mark.parametrize(('path', 'headers'), [
     ('/api/v1/namespaces/synthetic/secrets', {}),
+    ('/api/v1/namespaces/synthetic/secrets/synthetic', {}),
+    ('/api/v1/namespaces/synthetic/secrets', {'Accept': 'application/json;as=PartialObjectMetadataList;g=meta.k8s.io;v=v1'}),
     (PODS + '?watch=true', {}),
     (PODS, {'X-HTTP-Method-Override': 'DELETE'}),
     (PODS, {'Impersonate-User': 'synthetic-other'}),

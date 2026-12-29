@@ -1,0 +1,33 @@
+{
+  "component": "Kubernetes sensitive configuration and storage rules",
+  "ticket": ".scratch/pci-10a/issues/11-storage.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/rules/kubernetes/claim_controls.py",
+    "piarun/rules/kubernetes/storage.py",
+    "piarun/rules/kubernetes/storage_evidence.py",
+    "piarun/rules/kubernetes/storage_profile.py",
+    "piarun/rules/kubernetes/volume_claims.py",
+    "piarun/rules/kubernetes/workload_secrets.py",
+    "piarun/rules/kubernetes/workload_volumes.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Six controls, scoped policy and admissible projected evidence"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/", "used_for": "Secret environment and volume references, optional fields and key selection"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/storage/projected-volumes/", "used_for": "Native projected Secret volume sources"},
+    {"type": "provider-documentation", "reference": "v1.37 Pod API reference with upstream behavior evidence at https://github.com/kubernetes/kubernetes/blob/v1.36.8/pkg/volume/secret/secret.go and https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/secret/secret.go", "used_for": "Verify that empty item lists select all keys in these Kubernetes versions"},
+    {"type": "provider-documentation", "reference": "Projected Volumes documentation with upstream behavior evidence at https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/projected/projected.go", "used_for": "Verify the same selection behavior for native projected Secret volumes"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/", "used_for": "PVC/PV binding, reclaim policy, and CSI single-Pod access requirements"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/storage/storage-classes/", "used_for": "Class selection, reclaim defaults and ambiguous multiple defaults without timestamps"},
+    {"type": "local-code", "reference": "piarun/rules/contract.py and piarun/providers/kubernetes/workload_fields.py", "used_for": "Existing rule, projected evidence and collection contracts"}
+  ],
+  "decisions": [
+    "Keep only scoped reference names and key selectors for Secret exposure decisions.",
+    "Require reciprocal PVC and PV identity. Separate intended class policy from bound reclaim and verify CSI support by PV identity."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.11 matrix and storage projection contract"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected. Tagged upstream Kubernetes code was used only to verify API behavior."},
+  "reviewer": "pending",
+  "limits": "Declarations only. No Secret data, mounted data, driver parameters or cloud storage API requests."
+}
