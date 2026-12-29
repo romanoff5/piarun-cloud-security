@@ -1,4 +1,4 @@
-# KSPM preliminary read-only permissions v1.0
+# KSPM preliminary read-only permissions v1.1
 
 Verified 2026-12-29 for [PCI-10A.02](issues/02-coverage.md). This matrix implements the [programme charter](../pci-programme/spec.md)
 requirements for independently specified, least-privilege collection and actionable evidence. It is the requirements input for
@@ -6,6 +6,7 @@ requirements for independently specified, least-privilege collection and actiona
 [API reference](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.38/), [API concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/)
 and [RBAC authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), with version eligibility in the
 [compatibility matrix](compatibility-v1.md). `core/v1` denotes the empty RBAC API group and `/api/v1` in HTTP paths.
+The [v1.1 coverage matrix](coverage-v1.md) changes evidence projections only. All 24 grants, verbs, endpoints and scopes are preserved.
 
 ## Namespaced resources
 
@@ -20,7 +21,7 @@ requires separate cluster-wide authorization for the namespaced resource and is 
 | P04 | `core/v1` | `services` | `list` | Identity, type, requested exposure, NodePorts, source ranges, load balancer class and `externalIPs` where served. |
 | P05 | `networking.k8s.io/v1` | `ingresses` | `list` | Identity, class, host, route/default backend, TLS hosts and reference name. |
 | P06 | `networking.k8s.io/v1` | `networkpolicies` | `list` | Identity, Pod selectors, policy directions, peers, IP blocks and ports. |
-| P07 | `core/v1` | `persistentvolumeclaims` | `list` | Identity, phase, class and bound volume name. Scope sensitivity classification comes from the profile. |
+| P07 | `core/v1` | `persistentvolumeclaims` | `list` | Identity, phase, class, bound volume name and declared access modes. Scope sensitivity classification comes from the profile. |
 | P08 | `apps/v1` | `deployments` | `list` | Object identity and the workload-template fields in `W` below. |
 | P09 | `apps/v1` | `statefulsets` | `list` | Object identity and the workload-template fields in `W` below. |
 | P10 | `apps/v1` | `daemonsets` | `list` | Object identity and the workload-template fields in `W` below. |
@@ -30,10 +31,15 @@ requires separate cluster-wide authorization for the namespaced resource and is 
 | P20 | `batch/v1` | `cronjobs` | `list` | Object identity and the nested job workload-template fields in `W` below. |
 | P22 | `core/v1` | `pods` | `list` | Live Pod equivalents of `W` and the Pod labels required by network selection. |
 
-`W` denotes P08, P09, P10, P19, P20 and P22. The evidence projection includes object identity, Pod/container OS and security context,
-host namespace flags, sensitive volume type and Secret/ServiceAccount reference selectors, automount and explicit projected-token
-configuration, container names, declared images and resource bounds. Templates and live Pods are distinct subjects. Other workload types
-and arbitrary CRDs remain outside v1. Collect only the evidence needed by enabled controls.
+`W` denotes P08, P09, P10, P19, P20 and P22. Project only the applicable fields below for enabled controls. Templates and live Pods are
+distinct subjects. Standalone ReplicaSet and PodTemplate definitions and arbitrary CRDs are outside v1.1.
+
+| Evidence family | Allowlisted projection |
+|---|---|
+| Pod and container isolation | Scoped identity, OS, host namespace flags and port/protocol, privilege/HostProcess and escalation flags, numeric runAsUser/runAsGroup and runAsNonRoot, capability adds/drops, structured seccomp/AppArmor type and approved profile identifier, readOnlyRootFilesystem, procMount, sysctl names, SELinux type and relevant override presence, and host override presence/field for probes or lifecycle hooks. |
+| Workload identity and sensitive references | ServiceAccount reference, effective automount inputs, explicit token projection presence, policy-relevant audience classification/requested duration, Secret reference names and bounded key-selector shape. Never retrieve a token, a Secret object, an arbitrary env value, a probe host value or an annotation payload. |
+| Images and resources | Container identity and kind, declared registry/repository/digest fields, CPU and memory requests and memory limit indicators supported by the selected container or Pod-level policy. No registry calls. |
+| Volume sources | Volume identity and source type, Secret/projected source reference names and bounded key-selector shape, and mount association when needed. Exclude host paths, mounted bytes and CSI driver parameters. |
 
 ## Cluster-scoped resources
 
@@ -45,10 +51,10 @@ their cluster collection endpoint with RBAC `list`. Do not add a resource `get` 
 | P02 | `rbac.authorization.k8s.io/v1` | `clusterroles` | `list` | Identity, policy rules and aggregate selectors/effective rules. |
 | P03 | `rbac.authorization.k8s.io/v1` | `clusterrolebindings` | `list` | Identity, subject references and `roleRef`. |
 | P11 | `core/v1` | `namespaces` | `list` | Identity, label selectors needed for policy applicability and Pod Security Admission labels. Also resolves scope enumeration when required. |
-| P14 | `admissionregistration.k8s.io/v1` | `validatingadmissionpolicies` | `list` | Policy identity, declarative matching, failure and parameter configuration for the selected policy. Do not retain CEL or messages. |
-| P15 | `admissionregistration.k8s.io/v1` | `validatingadmissionpolicybindings` | `list` | Policy references, scope selectors, validation actions and parameter reference handling. |
+| P14 | `admissionregistration.k8s.io/v1` | `validatingadmissionpolicies` | `list` | Policy identity, declarative matching, failurePolicy and parameter configuration for the selected policy. Do not retain CEL or messages. |
+| P15 | `admissionregistration.k8s.io/v1` | `validatingadmissionpolicybindings` | `list` | Policy references, scope selectors, validation actions and parameter omission handling. |
 | P16 | `core/v1` | `nodes` | `list` | Identity and kubelet version. No node proxy or host access. |
-| P17 | `core/v1` | `persistentvolumes` | `list` | Identity, class, claim reference and reclaim policy. Exclude volume contents, parameters and driver-specific credential data. |
+| P17 | `core/v1` | `persistentvolumes` | `list` | Identity, class, claim reference, reclaim policy, backing volume type and access modes. Exclude volume contents, local paths, parameters and driver-specific credential data. |
 | P18 | `storage.k8s.io/v1` | `storageclasses` | `list` | Identity, approved default indicator and reclaim policy. Driver-specific parameters are outside the projection. |
 
 ## Exact non-resource permissions

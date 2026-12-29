@@ -1,4 +1,4 @@
-# KSPM SDK and platform compatibility matrix v1.0
+# KSPM SDK and platform compatibility matrix v1.1
 
 Source verification date 2026-12-29. [PCI-10A.02](issues/02-coverage.md) follows the [programme charter](../pci-programme/spec.md)
 requirements for independently specified behavior, compatibility, dependency provenance and reversible integration. Every platform below
@@ -64,6 +64,19 @@ synthetic fixtures for the boundary and the platform under [PCI-10A.12](issues/1
   and PSS decisions. Pin their applicability before declaring a result. [Service deprecation](https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/),
   [Pod-level resource configuration](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/),
   [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/).
+
+### Coverage projection compatibility
+
+| Version-sensitive case | Required evidence before claiming coverage |
+|---|---|
+| Pod and container policies | Verify OS applicability, subject types, Pod/container precedence, field absence and documented defaults across the 1.36/1.37 target fixtures and 1.38 forward fixtures. In particular test structured AppArmor, Seccomp, non-root choices, Windows HostProcess, group defaults and probe/lifecycle host overrides. Unsupported declarations stay unknown when required. An explicit declaration does not prove kernel or admission enforcement. |
+| Resources, networking and admission | Test Pod-level resource support separately from per-container requests and limits. Preserve unknown for unavailable network implementation facts, Service external IP behavior and vendor-managed admission. Resolve default/omitted policy fields from the served version and keep policy declarations separate from effective admission or packet behavior. |
+| Storage and managed platforms | Verify CSI access mode and backing-type capability when required using the approved PVC/PV projections and synthetic fixtures. A supported mode or a declared reclaim policy does not prove runtime mount isolation, sanitization or cloud recovery. Verify platform-specific evidence and authentication in ticket 12. |
+
+The extended evidence uses the existing 24 read-only grants and creates no new API permission. The [historical disposition](historical-disposition-v1.md)
+and [migration requirements](historical-disposition-v1.md#identity-exceptions-and-comparison) define a separate modern baseline. Saved-report,
+export and historical CLI interoperability are unverified pending [ticket 14](issues/14-reporting.md). Exception equivalence requires the
+engine and report stages plus explicit approval for each translation. The SDK pin and package-resolution evidence above are unchanged.
 
 ## Platform and authentication targets
 

@@ -1,8 +1,9 @@
 # PCI-10A historical external-contract inventory request
 
-Status as of 2026-12-29 is **awaiting a separately prepared inventory from an independent reviewer**. This request implements the
+Status as of 2026-12-29 is **fulfilled by the [independent review handoff](historical-compatibility-inventory.md)**. This request implements the
 [programme charter](../pci-programme/spec.md) requirements for compatibility, independently specified behavior, retained Piarun work,
-recorded provenance and rollback. It is the missing input for [PCI-10A.02](issues/02-coverage.md).
+recorded provenance and rollback. The handoff is an input to [PCI-10A.02](issues/02-coverage.md) and its
+[historical disposition](historical-disposition-v1.md).
 
 ## Reviewer submission
 
@@ -35,7 +36,6 @@ retirement belong to later tickets and approval.
 - The deliverable must identify the reviewed release and applicable surface coverage, associate each historical rule and exception contract
   with a supported mapping or explicitly named owner decision, and record unresolved compatibility and provenance for later implementation.
   Counts, where useful to show inventory completeness, are never coverage targets for the new capability.
-- No separately prepared inventory was found in the workstream or supplied with this assignment. There are no verified historical
-  Kubernetes rule/exception mappings in this slice. Request the artifact from a reviewer separate from the independent implementation session
-  and reconcile it against the [coverage matrix](coverage-v1.md) before closing PCI-10A.02. The [execution plan](execution-plan.md) makes
-  PCI-10A.03 dependent on that closure.
+- The previous PCI-10A.02 checkpoint lacked a separate inventory. An independent reviewer produced the handoff in a detached worktree
+  against `bcf4cf857e4d0ee1555a280141e5085314a60db6`. The branch retains only the sanitized inventory and the planning disposition.
+  Runtime equivalence and applying migrated exceptions remain later, separately approved decisions under the [execution plan](execution-plan.md).
