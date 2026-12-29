@@ -1,5 +1,38 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · PCI-10A.13
+
+- Resumed isolated `ticket-58` from `0b25bdf28294375ad72165f219be529b185f9888` with local `origin/main` at
+  `fe1e8ca9c98fb642cb2605b4f0a80b4d3e9add8c`. Implementation `7f1397ab0450699b0eeff308d4cf97a322a7382c` adds tests for
+  [engine integration](../../tests/test_pci_10a_engine_integration.py), [identity and exceptions](../../tests/test_pci_10a_engine_identities.py),
+  and [historical disposition](../../tests/test_pci_10a_engine_disposition.py). It updates the [architecture](architecture.md#pci-10a13-engine-integration-evidence)
+  and [provenance ledger](../../docs/pci/ledger/pci10a-kubernetes-engine-tests.json). This follow-up records
+  [acceptance](issues/13-engine.md#acceptance-evidence--2026-12-30).
+- Coverage v1.1 and the shared engine now have an isolated composition check for all 47 rules. Four outcomes, incomplete scope and
+  observed violations remain distinct. The historical disposition v1.0 accounts for all 181 records and 169 enabled identities in the
+  independent reviewer inventory at `bcf4cf857e4d0ee1555a280141e5085314a60db6`. Resource paths, instance UID and named members
+  support engine evidence. Historical IDs and exceptions retain their source scope.
+- Ran the repository offline guard under Windows Python 3.14.4 with `kubernetes 37.0.3`, `pytest 9.2.0`, `mccabe 0.7.0`,
+  `boto3 1.43.123`, `botocore 1.43.127`, `azure-identity 1.27.1`, `google-auth 2.62.0` and `grpcio 1.85.1`.
+  A fresh `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports and passed the following file selection
+  to `pytest.main`. **610 tests passed**, including **19 new cases**. No skips, xfails or pytest warnings were reported.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- The initial focused run found a test assumption about the sort order of secure and insecure items. The test now compares independent
+  expected identities and outcomes, with determinism verified separately across submission orders. The scoped architecture ratchet,
+  dependency direction and 127-character check passed on 88 independent Kubernetes source/test files.
+  `python -B tools/pci_ledger.py` passed with 683 governed files and 115 entries. `python -B -m pip --disable-pip-version-check check`,
+  the local Markdown links and `git diff --check` passed. No inherited Kubernetes implementation, rule text, templates or fixtures
+  were inspected.
+- [PCI-10A.14](issues/14-reporting.md) is eligible for isolated preparation and remains unstarted. Schema 1 may lose per-container
+  evidence and counts when item paths collide, and raw container names do not satisfy the shared exception key format. Resolve
+  these before treating saved evidence or member-level exceptions as equivalent. Legacy report interoperability, a production
+  projection, registration, and packaging remain separate gates. The 24 grants and pinned SDK carry forward. No live assessment,
+  workflow, push or merge took place. Ticket 49 still gates integration into `main`.
+
 ## 2026-12-29 · PCI-10A.12
 
 - Resumed isolated `ticket-58` from `c7585cfc30420f80787b4e2b08b2899cd4fee2d9` with local `origin/main` at
