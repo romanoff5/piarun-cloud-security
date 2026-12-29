@@ -1,5 +1,36 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.02 closeout
+
+- Resumed `ticket-58` from `bcf4cf857e4d0ee1555a280141e5085314a60db6` in the existing isolated worktree. The matrix and review handoff
+  commit is `5625c8e258b9291baef129ec421fa7c254f4f26d`. The following local commit records [ticket acceptance](issues/02-coverage.md).
+  The AWS worktree, production code, dependency manifests, lockfiles, notices and shared acceptance gates were preserved. No push or merge.
+- [Historical disposition](historical-disposition-v1.md) accounts for 181 records and 169 enabled result identities with 50 changed,
+  41 replaced, 76 unsupported, 10 retired and four obsolete. Preserve archived IDs and reports, use an independent modern baseline,
+  and hold exception translation until individually approved and independently verified. AWS, Azure and GCP own their respective cloud
+  findings. Missing evidence or changed coverage cannot resolve a historical finding.
+- [Coverage v1.1](coverage-v1.md) defines 47 controls. Identity/RBAC 7, workload isolation 16, network 7, admission 4, workload/image
+  hygiene 4, sensitive configuration/storage 6, cluster/node 3. Separate controls carry distinct evidence, such as user versus group,
+  seccomp versus AppArmor, and ingress versus egress, while remaining shared across supported normalized workload types. The
+  [24 permission grants](permissions-v1.md) are unchanged. Only the allowlisted evidence projection is expanded.
+- Known gaps include standalone ReplicaSet/PodTemplate definitions, CPU cap policy, host/runtime or registry evidence, ConfigMap and
+  Secret contents, and cloud-managed settings outside the Kubernetes API. A projection that cannot provide approved evidence safely
+  yields a collection gap. The [compatibility matrix](compatibility-v1.md) preserves the pin and records version-specific evidence tests.
+- **Provenance.** Codex used the owner-approved policy, the [sanitized independent inventory](historical-compatibility-inventory.md),
+  and authoritative sources identified in the modern matrix. The reviewer handoff is unchanged and recorded at normalized SHA-256
+  `070e275fdf6b1febd5a6db990e840aad3e2eeba3ff2ef9da5d09797fc04e863c`. The implementation session used neither source-level reviewer notes
+  nor inherited Kubernetes implementation. This closes the planning requirements for independent behavior, compatibility and recorded
+  provenance under the [programme charter](../pci-programme/spec.md).
+- **Offline validation.** Ran a local Markdown/table check with `py -3.14 -B -` on Python 3.14.4. Verified exact inventory-to-disposition
+  set equality, variants/disabled/unlisted/family accounting, modern uniqueness and seven domain assignments, outcome and source keys,
+  minimum permission references, byte-equivalent staged reviewer text, relative links and anchors. Eight malformed examples were rejected.
+  An initial validation delimiter matched introductory prose and was scoped to the correct table before rerunning. The existing
+  `python -B -m pytest -q tests/test_pci_10a_contract.py` passed all five under the repository offline guard. `git diff --check` passed.
+- **Deferred verification.** Tickets 04–06 own capability and safe read-side evidence, and 07–11 own rule behavior. Ticket 12 owns
+  managed-cluster runtime compatibility, 13/14 own exception/identity and historical-report interoperability, and 15/16 own independent
+  review and any controlled switch. No live assessment, deployment or CI run was performed. [PCI-10A.03](issues/03-auth.md) is
+  eligible. Ticket 49 still gates production integration, and a default switch requires separate owner approval.
+
 ## 2026-12-29 · PCI-10A.02
 
 - Continued in the isolated `ticket-58` worktree from accepted checkpoint `06fbd811303286421a008f3c0ef181316cdbeb5f`, with

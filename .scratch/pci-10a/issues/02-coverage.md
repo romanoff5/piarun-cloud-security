@@ -1,6 +1,6 @@
 # PCI-10A.02 — Coverage and compatibility matrices
 
-Status: blocked
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.01](01-architecture.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). This slice specifies independent coverage, compatibility and source provenance.
@@ -31,10 +31,12 @@ Record changed files, source/version references, provenance, test commands and r
 
 | Criterion | Result |
 |---|---|
-| Every required domain has a source, applicability, evidence, outcome and gap disposition. | Met. [Coverage v1.0](../coverage-v1.md) defines 18 controls across seven domains, four outcomes per control and assignments to tickets 07–11. The [preliminary permissions matrix](../permissions-v1.md) records 24 read-only entries, scope and excluded operations. |
-| SDK pin and licence/advisory review recorded. | Met for specification. [Compatibility v1.0](../compatibility-v1.md) proposes `kubernetes==37.0.3`, documents the platform/auth test targets, records a Windows Python 3.14.4 wheel metadata resolution, license considerations and OSV results. SDK execution and managed compatibility require later tests. |
-| Legacy IDs and exceptions mapped or flagged for owner decision. | **Blocked.** No separately prepared independent Kubernetes inventory was supplied or found in the workstream. No historical IDs or exceptions could be assessed individually. The [inventory request](../historical-inventory-contract.md) specifies the reviewer's deliverable. |
+| Every required domain has a source, applicability, evidence, outcome and gap disposition. | Met. [Coverage v1.1](../coverage-v1.md) defines 47 controls across seven domains, four outcomes per control and assignments to tickets 07–11. The [permissions matrix](../permissions-v1.md) expands evidence projections within the existing 24 read-only grants. |
+| SDK pin and licence/advisory review recorded. | Met for specification. [Compatibility v1.1](../compatibility-v1.md) retains the recommended `kubernetes==37.0.3` pin and its Python 3.14 metadata and license/advisory review. Version-specific projection and managed runtime compatibility require later tests. |
+| Legacy IDs and exceptions mapped or flagged for owner decision. | Met for planning. The [independent review](../historical-compatibility-inventory.md) and [disposition matrix](../historical-disposition-v1.md) account for all 181 historical records and 169 enabled identities. Every unverified historical identity remains in its old baseline. Any future exception translation or identity reuse needs proven equivalence and explicit owner approval. |
 
-Started from `06fbd811303286421a008f3c0ef181316cdbeb5f` on `ticket-58`. Matrix implementation commit
-`fe62b98be51410b9ba0efc509d17a77707704bdd`. [Branch progress](../progress.md#2026-12-29--pci-10a02) records provenance,
-validation and risks. [PCI-10A.03](03-auth.md) remains blocked by this ticket's third acceptance criterion.
+Started from `06fbd811303286421a008f3c0ef181316cdbeb5f` on `ticket-58`. Resumed from
+`bcf4cf857e4d0ee1555a280141e5085314a60db6` after receipt of the independent review. The disposition and expanded matrices are in
+`5625c8e258b9291baef129ec421fa7c254f4f26d`. [Branch progress](../progress.md#2026-12-29--pci-10a02-closeout) records provenance,
+validation, residual gaps and deferred verification. [PCI-10A.03](03-auth.md) is the next eligible isolated ticket. Historical report
+interoperability, exception migration equivalence and managed-cluster runtime compatibility remain unverified.
