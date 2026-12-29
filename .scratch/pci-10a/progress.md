@@ -1,5 +1,41 @@
 # PCI-10A branch progress
 
+## 2026-12-29 · PCI-10A.09
+
+- Resumed isolated `ticket-58` from `bd74d957ac0bba88e0d63cca45f9cf7c1123abc2` with the local `origin/main` tracking ref at
+  `c1112d05db200b3b2cd8f92e3795a7f89f138754`. Implementation `8c42920f0788230dccdbd56a35f2ba9c4b476012` adds the seven
+  [network rules](../../piarun/rules/kubernetes/network.py), their explicit profiles and declaration parsers, and four synthetic test
+  files. Updated [coverage](coverage-v1.md) and [permissions](permissions-v1.md) and added branch-local
+  [component](../../docs/pci/ledger/pci10a-kubernetes-network.json) and [test](../../docs/pci/ledger/pci10a-kubernetes-network-tests.json)
+  provenance. This local commit records [acceptance](issues/09-network.md).
+- Before this slice the projected inventory had no network decisions or affirmative proof that an empty policy list was read.
+  The provider now preserves the namespace-specific P06 list-completion observation and marks incomplete network and Namespace projection
+  records. The seven rules use authorized projected fields and assess Service exposure, Ingress TLS, ingress and egress selection,
+  broad rules, external IPs and LoadBalancer source ranges. Scope and permissions are unchanged. The schema 1 mapper preserves the
+  additional inventory setting without a format change. There are no new read endpoints, transport, dependency or registry changes.
+- The assessment profile identifies protected namespaces and independently established policy directions. A label-based scope uses
+  observed Namespace records from `admission`. Service external IP field semantics use the existing server version observation for
+  Kubernetes 1.36/1.37 or independently established profile evidence. Approval of a broad rule binds its namespace, name, direction
+  and complete declaration. Explicit controller policies determine optional wildcard, default-route TLS and LoadBalancer range use.
+  The scan does not verify actual reachability, traffic rules, cloud load balancers, packet paths, live TLS or certificate contents.
+- Ran the repository offline guard under Windows Python 3.14.4 with `kubernetes 37.0.3`, `pytest 9.2.0`, `mccabe 0.7.0`,
+  `boto3 1.43.123`, `botocore 1.43.127`, `azure-identity 1.27.1`, `google-auth 2.62.0` and `grpcio 1.85.1`. A fresh
+  `python -B -` process rejected `ScoutSuite` and `piarun.providers.aws` imports before invoking `pytest.main` on the explicit files
+  expanded from this selection. **487 tests passed**, including **29 new cases**. No skips, xfails or warnings were reported.
+
+  ```text
+  -q --tb=short tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- The scoped architecture ratchet and dependency check covered 59 independent Kubernetes files and reported zero problems after
+  reducing two functions' cognitive complexity, removing an extra test parameter and wrapping overlong lines. The nine exposure
+  cases also passed after the final formatting correction. `python -B tools/pci_ledger.py` passed with 667 governed files and 109 entries.
+  `python -m pip check` and `git diff --check` passed. Verified sources include the official Kubernetes v1.37 API references and the
+  v1.36 external-IP deprecation notice. No inherited Kubernetes implementation, rule text, templates or fixtures were inspected.
+- [PCI-10A.10](issues/10-cluster.md) is eligible and remains unstarted. Production needs an approved projection and later managed,
+  package, registration and report gates. The AWS checkout was preserved, and no live assessment, workflow, deployment, push or merge
+  ran. A local revert restores the preceding isolated checkpoint without affecting external state.
+
 ## 2026-12-29 · PCI-10A.08
 
 - Resumed isolated `ticket-58` from `b1e8cb12a88e4348f6764f3f20e5c2acbf97e059` with the local `origin/main` tracking ref at
