@@ -1,0 +1,21 @@
+{
+  "component": "Kubernetes network exposure and isolation contract tests",
+  "ticket": ".scratch/pci-10a/issues/09-network.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci_10a_network.py",
+    "tests/test_pci_10a_network_collection.py",
+    "tests/test_pci_10a_network_exposure.py",
+    "tests/test_pci_10a_network_policies.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for network decisions and permission limits"},
+    {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Guarded synthetic projection, assessment and collection contracts"}
+  ],
+  "decisions": ["Use synthetic namespace, Service, Ingress and policy objects for the four outcomes, boundaries and schema 1 evidence."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.09 controls and synthetic projector contract"},
+  "exposure": {"level": "none", "detail": "Fixtures are synthetic and independently authored. No inherited Kubernetes implementation or fixture material was inspected."},
+  "reviewer": "pending",
+  "limits": "Offline data, no actual network traffic and no managed environment verification."
+}

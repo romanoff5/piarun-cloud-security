@@ -8,7 +8,7 @@ from dataclasses import replace
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
-from piarun.model import GLOBAL, Gap, GapStatus, Place, Resource
+from piarun.model import GLOBAL, Gap, GapStatus, Place, Resource, Setting
 from piarun.providers.kubernetes.capabilities import ApiResource, Capability, RESOURCE_SCOPES, Scope
 from piarun.providers.kubernetes.cluster_version import PATH, server_version
 from piarun.providers.kubernetes.collection_stream import Stream, concurrent
@@ -24,6 +24,7 @@ if TYPE_CHECKING:
 
 
 _NAMESPACES = ApiResource('', 'namespaces')
+_NETWORK_POLICIES = ApiResource('networking.k8s.io', 'networkpolicies')
 _NAMESPACED = Scope.NAMESPACED
 _SERVICES = frozenset(service for service, _ in RESOURCE_FIELDS.values())
 _SCOPE_OPERATION = 'NamespaceScope'
@@ -126,9 +127,15 @@ class KubernetesProvider:
             yield replace(gap, operation=request.path)
             return
         assert self._reader is not None
+        complete = True
         async with aclosing(collect_pages(self._session, self._reader, place, request)) as stream:
             async for record in stream:
+                if isinstance(record, Gap):
+                    complete = False
                 yield record
+        if complete and key == _NETWORK_POLICIES and namespace is not None:
+            # Only a completed list establishes that no policy selected an observed Pod.
+            yield Setting(place, ('networkPolicyLists', namespace), True)
 
     def _place(self, service: str) -> Place:
         return replace(self._session.account, service=service, region=GLOBAL)

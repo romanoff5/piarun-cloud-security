@@ -47,6 +47,11 @@ ID-03 resolves the ServiceAccount in the workload namespace through P01 when req
 version only for versioned defaults. A projected audience class must be supplied by the approved reader when needed for a decision.
 Identity list pages marked incomplete keep the page gap and mark their returned role, binding and ServiceAccount evidence incomplete.
 
+NET-03 and NET-05 use P22 Pod evidence and a namespace-specific P06 completion observation. It is emitted only after the existing
+policy list completes without a gap. Use P11 Namespace labels when the explicit protection profile selects namespaces by label.
+NET-06 may use the existing P21 version observation for field semantics. Partial network and Namespace projections retain their gap
+and identify affected records as incomplete. None of these decisions adds a read route or fetches a certificate or Secret object.
+
 ## Cluster-scoped resources
 
 Each row requires a ClusterRole grant for the resource and an appropriate cluster-scoped binding for this identity when enabled. Use

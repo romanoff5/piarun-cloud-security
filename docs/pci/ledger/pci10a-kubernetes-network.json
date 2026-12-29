@@ -1,0 +1,33 @@
+{
+  "component": "Kubernetes network exposure and isolation rules",
+  "ticket": ".scratch/pci-10a/issues/09-network.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/rules/kubernetes/network.py",
+    "piarun/rules/kubernetes/network_evidence.py",
+    "piarun/rules/kubernetes/network_ingress.py",
+    "piarun/rules/kubernetes/network_peers.py",
+    "piarun/rules/kubernetes/network_policies.py",
+    "piarun/rules/kubernetes/network_profile.py",
+    "piarun/rules/kubernetes/network_selectors.py",
+    "piarun/rules/kubernetes/network_services.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Seven network decisions, applicable scopes and allowed evidence"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/", "used_for": "Direction defaults, selector scope, peers, IP blocks and ports"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/overview/working-with-objects/labels/", "used_for": "Set-based and equality label selector semantics"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/ingress/", "used_for": "Ingress host matching and TLS secret reference semantics"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/core/service-v1/", "used_for": "Service type, load balancer NodePort allocation and source-range fields"},
+    {"type": "provider-documentation", "reference": "https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/", "used_for": "Versioned Service external IP deprecation and interpretation"},
+    {"type": "local-code", "reference": "piarun/rules/contract.py and piarun/providers/kubernetes/resource_fields.py", "used_for": "Shared rule, inventory and accepted projection contracts"}
+  ],
+  "decisions": [
+    "Require namespace-specific P06 completion before inferring absence of a selecting policy.",
+    "Keep declared selectors, ranges, backends and approved certificate references distinct from enforcement evidence."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.09 matrix and projected evidence"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Offline declarations only. No live routing, CNI enforcement, cloud firewall, TLS endpoint or credential checks."
+}

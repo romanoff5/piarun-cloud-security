@@ -87,6 +87,15 @@ def pod_spec(subject: Resource) -> Mapping:
     return current
 
 
+def workload_namespace(resource: Resource) -> str:
+    within = resource.ref.within
+    if len(within) != 2 or within[0] != 'namespaces' or not within[1]:
+        raise Unobserved('InvalidNamespaceScope')
+    if resource.properties.get('namespace', within[1]) != within[1]:
+        raise Unobserved('InvalidNamespaceScope')
+    return within[1]
+
+
 @dataclass(frozen=True, slots=True)
 class Observation:
     pod: Mapping
