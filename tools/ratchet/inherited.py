@@ -24,7 +24,13 @@ COMMON = re.compile(rb"import [\w.]+( as \w+)?|from [\w.]+ import \w+( as \w+)?(
                     rb"|async def fetch_all\(self, regions=None, excluded_regions=None, partition_name='aws', \*\*kwargs\):")
 # Decision A of PCI-04 (E-39): text output, reading files and exception types are no part of the rule engine. They are replaced
 # with the application. The inventory of the audit still names the phase from before the decision.
-MOVED = {f'ScoutSuite/core/{name}.py': 'PCI-08' for name in ('console', 'fs', 'exceptions')}
+# Decision A of PCI-05 (E-50): the base that all providers share stays for the others, and goes when none needs it any more. That
+# includes is_throttled in aws/utils.py, which only the shared base calls.
+SHARED_BASE = ('__init__', 'utils', 'providers/__init__', 'providers/utils', 'providers/aws/utils', 'providers/base/provider',
+               'providers/base/services', 'providers/base/authentication_strategy',
+               'providers/base/authentication_strategy_factory', 'providers/base/configs/browser', 'providers/base/resources/base')
+MOVED = {**{f'ScoutSuite/core/{name}.py': 'PCI-08' for name in ('console', 'fs', 'exceptions')},
+         **{f'ScoutSuite/{name}.py': 'PCI-11' for name in SHARED_BASE}}
 WORKERS = min(8, (os.cpu_count() or 1) + 2)
 
 

@@ -31,15 +31,25 @@
     "PCI-04": -325,
     "PCI-08": 325
    }
+  },
+  {
+   "date": "2026-12-29",
+   "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+   "approval": "Owner, 2026-12-26 (decision A of PCI-05, E-50)",
+   "reason": "Eleven files are the base of all providers: ScoutSuite/__init__.py and utils.py, ScoutSuite/providers/__init__.py and utils.py, the files of ScoutSuite/providers/base, and is_throttled in ScoutSuite/providers/aws/utils.py, which only this base calls. The plan named ten of them. AWS modules have a base of their own in piarun. These files stay for the other providers and go with the last of them. Nothing is replaced by this",
+   "lines": {
+    "PCI-05": -934,
+    "PCI-11": 934
+   }
   }
  ],
  "rollbacks": [],
- "rules": "ac0dace0b8a608643cadcaf3801778963102029a349b5fd50401c8b9233ae881",
+ "rules": "8d64286ed4b7c20e50c5b8b789d58c70d22683b86b46c3fb009f534413913df4",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-05": 967,
+  "PCI-05": 33,
   "PCI-06": 9603,
   "PCI-07": 5949,
   "PCI-08": 963,
@@ -48,6 +58,7 @@
   "PCI-10A": 10566,
   "PCI-10B": 2045,
   "PCI-10C": 990,
-  "PCI-10D": 1769
+  "PCI-10D": 1769,
+  "PCI-11": 934
  }
 }
