@@ -1,0 +1,39 @@
+{
+  "component": "Contract of the steps that join the AWS services",
+  "ticket": ".scratch/pci-01r/issues/30-aws-preprocessing.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/joined_services.py",
+    "tests/contract/test_aws_steps_groups.py",
+    "tests/contract/test_aws_steps_identities.py",
+    "tests/contract/test_aws_steps_network.py",
+    "tests/contract/test_aws_steps_surface.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/joining-requirement.md",
+      "used_for": "Fields, order and failures"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html and the API references of the services",
+      "used_for": "Order of the rules of a network ACL, forms of the resources"
+    }
+  ],
+  "decisions": [
+    "Every test passed with the inherited code before it was removed. The tests call the program and not a step, so they do not depend on how the steps are written"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The inherited code and ticket 30"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session that did this has read the inherited file"
+  },
+  "reviewer": "pending",
+  "limits": "The inventories are synthetic"
+}

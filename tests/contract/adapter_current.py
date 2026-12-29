@@ -15,8 +15,10 @@ from ScoutSuite import __main__ as scan
 from ScoutSuite.__main__ import run_async
 from ScoutSuite.bridge import aws_base
 from ScoutSuite.core.findings_report import compare_results, finding_rows
+from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
+from ScoutSuite.providers.aws.provider import AWSProvider
 from tests.contract.aws_account import REGION
 from tests.contract.aws_transport import connected
 
@@ -119,6 +121,29 @@ def scan_gcp_storage(buckets, folder, **options):
 def replay(folder, provider='aws', **options):
     """Evaluate a saved report again, without any provider."""
     return _run(provider, folder, fetch_local=True, **options)
+
+
+def joined(services, selected=None, limited=False, ranges=None):
+    """What a scan makes of collected services when it joins them: (provider, gaps, messages for the user).
+
+    Services without data were not selected. ranges: a file with names of networks, and the key of the name."""
+    provider = AWSProvider(fetch_local=True)
+    provider.services = {name: {} for group in provider.metadata.values() for name in group if name != 'summaries'}
+    provider.services.update(copy.deepcopy(services))
+    provider.service_list = [name for name, data in services.items() if data] if selected is None else list(selected)
+    provider.account_id, provider._regions_limited = ACCOUNT, limited
+    with run_context('aws') as context:
+        provider.preprocessing(*(([str(ranges[0])], ranges[1]) if ranges else ()))
+        return provider, list(context.collection_issues), [error['exception'] for error in context.errors]
+
+
+@contextlib.contextmanager
+def run_context(provider):
+    context = RunContext(provider).setup()
+    try:
+        yield context
+    finally:
+        context.cleanup()
 
 
 @contextlib.contextmanager
