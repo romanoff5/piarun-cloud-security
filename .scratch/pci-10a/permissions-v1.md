@@ -52,6 +52,10 @@ policy list completes without a gap. Use P11 Namespace labels when the explicit 
 NET-06 may use the existing P21 version observation for field semantics. Partial network and Namespace projections retain their gap
 and identify affected records as incomplete. None of these decisions adds a read route or fetches a certificate or Secret object.
 
+AD-02 and AD-04 use existing P14/P15 list completion and P11 Namespace labels as needed. CL-02 and CL-03 use P16 list completion
+separately from independently established Node visibility. AD-04 can use P21 to resolve the documented failurePolicy default. List
+completion adds typed evidence only after the projected list succeeds without a gap. It adds no requests or permission grants.
+
 ## Cluster-scoped resources
 
 Each row requires a ClusterRole grant for the resource and an appropriate cluster-scoped binding for this identity when enabled. Use
@@ -72,7 +76,7 @@ their cluster collection endpoint with RBAC `list`. Do not add a resource `get` 
 
 | ID | Scope | HTTP/RBAC verb | Exact non-resource paths | Required observation |
 |---|---|---|---|---|
-| P21 | Server | `get` | `/version` | Version evidence for CL-01 and CL-02. |
+| P21 | Server | `get` | `/version` | Observed server version for CL-01 and CL-03, and supported default semantics where a control needs them. |
 | P23 | Discovery | `get` | `/api`, `/apis` | Discover served group/versions and resources through supported discovery content types. |
 | P24 | Discovery fallback | `get` | `/api/v1`, `/apis/apps/v1`, `/apis/batch/v1`, `/apis/rbac.authorization.k8s.io/v1`, `/apis/networking.k8s.io/v1`, `/apis/admissionregistration.k8s.io/v1`, `/apis/storage.k8s.io/v1` | Read discovery for an enabled, exact group/version when top-level discovery is unaggregated or insufficient. Never follow arbitrary discovered APIs. |
 

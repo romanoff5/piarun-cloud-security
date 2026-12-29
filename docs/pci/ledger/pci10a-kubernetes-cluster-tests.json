@@ -1,0 +1,21 @@
+{
+  "component": "Kubernetes cluster and admission contract tests",
+  "ticket": ".scratch/pci-10a/issues/10-cluster.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci_10a_cluster.py",
+    "tests/test_pci_10a_admission_scope.py",
+    "tests/test_pci_10a_cluster_versions.py",
+    "tests/test_pci_10a_cluster_collection.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for outcomes, coverage and scope"},
+    {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Synthetic collection and shared assessment fixtures"}
+  ],
+  "decisions": ["Use synthetic declarations and version strings for all four outcomes, unavailable observations and report evidence."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.10 controls and synthetic projector contract"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes implementation or fixture material was inspected."},
+  "reviewer": "pending",
+  "limits": "Offline synthetic verification. Managed and actual Kubernetes behavior remain separate gates."
+}

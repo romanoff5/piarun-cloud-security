@@ -25,6 +25,9 @@ if TYPE_CHECKING:
 
 _NAMESPACES = ApiResource('', 'namespaces')
 _NETWORK_POLICIES = ApiResource('networking.k8s.io', 'networkpolicies')
+_VERIFIED_LISTS = frozenset({ApiResource('', 'nodes'),
+                            ApiResource('admissionregistration.k8s.io', 'validatingadmissionpolicies'),
+                            ApiResource('admissionregistration.k8s.io', 'validatingadmissionpolicybindings')})
 _NAMESPACED = Scope.NAMESPACED
 _SERVICES = frozenset(service for service, _ in RESOURCE_FIELDS.values())
 _SCOPE_OPERATION = 'NamespaceScope'
@@ -136,6 +139,8 @@ class KubernetesProvider:
         if complete and key == _NETWORK_POLICIES and namespace is not None:
             # Only a completed list establishes that no policy selected an observed Pod.
             yield Setting(place, ('networkPolicyLists', namespace), True)
+        if complete and key in _VERIFIED_LISTS:
+            yield Setting(place, ('verifiedLists', key.name), True)
 
     def _place(self, service: str) -> Place:
         return replace(self._session.account, service=service, region=GLOBAL)

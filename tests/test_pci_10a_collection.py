@@ -95,7 +95,9 @@ def test_paginated_full_scope_preserves_distinct_stable_ids_and_versions(monkeyp
     result, paths = collect(monkeypatch, reader, {'workloads', 'cluster', 'admission'})
     assert set(paths) == {'/version', '/api', '/apis'}
     assert result.is_complete and len(result.resources) == 6
-    assert result.settings[0].value == 'v1.37.4-eks.example'
+    cluster = Place('kubernetes', TARGET.account_id, 'cluster', 'global')
+    assert result.look_up(cluster, 'serverVersion').value == 'v1.37.4-eks.example'
+    assert result.look_up(cluster, 'verifiedLists', 'nodes').value is True
     pods = [part for part in result.resources if part.ref.kind == 'core/pods']
     assert [pod.ref for pod in pods] == [
         ResourceRef(Place('kubernetes', TARGET.account_id, 'workloads', 'global'), 'core/pods', name,

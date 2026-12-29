@@ -5,7 +5,7 @@ from contextlib import aclosing
 
 import pytest
 
-from piarun.model import Gap, GapStatus, Resource
+from piarun.model import Gap, GapStatus, Resource, Setting
 from piarun.providers.contract import Selection
 from piarun.providers.kubernetes.auth import SessionError
 from piarun.providers.kubernetes.provider import KubernetesProvider
@@ -60,7 +60,9 @@ def test_discovery_denial_blocks_list_and_preserves_version(monkeypatch):
 def test_invalid_or_denied_version_does_not_remove_node_evidence(monkeypatch, value, status, reason):
     result, _ = collect(monkeypatch, Reader({NODES: [page(item('node', 'a'))]}), {'cluster'},
                         overrides={'/version': value})
-    assert [r.ref.id for r in result.resources] == ['node'] and not result.settings
+    observed, = result.resources
+    assert observed.ref.id == 'node'
+    assert result.settings == (Setting(observed.ref.place, ('verifiedLists', 'nodes'), True),)
     assert [(g.status, g.reason, g.operation) for g in result.gaps] == [(status, reason, '/version')]
 
 
