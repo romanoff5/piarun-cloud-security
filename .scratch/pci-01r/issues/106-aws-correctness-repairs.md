@@ -20,3 +20,4 @@ Missing data never looks like a passed check, and a harmless condition never mak
 | Fault | Rule | Change |
 |---|---|---|
 | X-68 | `ec2-unused-security-group` | Fewer: a group is unknown, and the finding incomplete, if EMR, CodeBuild or Lambda was not read completely in its Region |
+| X-59 | – | No finding changes. A cluster whose VPC nothing tells is shown without one |
