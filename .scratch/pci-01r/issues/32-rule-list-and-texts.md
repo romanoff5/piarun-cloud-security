@@ -1,9 +1,11 @@
 # 32 — Reasoned rule list and guide for texts
 
 Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: phase PCI-04.
-Approval: with the phase.
+Phase: PCI-06. Size: M. Blocked by: [107](107-rule-reference.md).
+Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+
+**Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** Own rules are only listed with source and level, and not rewritten. The terms of the sources were read for the [plan](../../pci-06/spec.md#terms-of-the-sources); this ticket records version and date. The ten sample rules go to the owner before any other rule is written. Where this ticket says otherwise, the plan applies.
 
 ## Goal
 
@@ -22,7 +24,7 @@ The rule set follows from requirements, not from the inherited collection (L-11)
 ## Acceptance
 
 - Every rule ID of today is in the list. None disappears without approval.
-- The owner decides on the 36 inherited rules that are not enabled by default.
+- The owner decided on the [36 inherited rules](../../pci-06/spec.md#the-36-rules-that-are-not-enabled) that are not enabled by default: 29 are kept and 7 retired.
 
 ## Rollback
 

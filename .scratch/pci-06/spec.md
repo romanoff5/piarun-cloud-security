@@ -1,6 +1,6 @@
 # PCI-06 — AWS rules
 
-Date: 2026-12-29. Status: **proposed, waits for the owner's [decisions](#decisions-of-the-owner)**. Nothing is implemented, and no rule, ruleset or code has changed.
+Date: 2026-12-29. Status: **approved by the owner on 2026-12-29 with all seven recommendations (E-68)**. Nothing is implemented yet, and no rule, ruleset or code has changed.
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-06](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-06-aws-rules-and-compliance---effort-xl). Before it: [PCI-05](../pci-05/spec.md#acceptance-of-the-phase), closed by E-67.
 
 ## First rule: own rules are not written a second time
@@ -47,9 +47,9 @@ Every AWS rule has a public source, a reason for its level, and conditions and t
 
 | Step | Ticket | Delivers | Blocked by | Way back |
 |---|---|---|---|---|
-| A. Reference | **107, new** | Record of today's outcomes, the comparison tool, cases for the inherited rules that have none, the check for copied text | - | Tests only |
+| A. Reference | [107](../pci-01r/issues/107-rule-reference.md), new | Record of today's outcomes, the comparison tool, cases for the inherited rules that have none, the check for copied text | - | Tests only |
 | B. List and guide | [32](../pci-01r/issues/32-rule-list-and-texts.md) | List of all 340 rule files with requirement, source and reason for the level; notes on the terms of the sources; writing guide; ten sample rules for the owner to read | 107 | Revert |
-| C. Shared parts | **108, new**, taken out of ticket 38 | 10 condition files and 5 display filters | 32 | Revert |
+| C. Shared parts | [108](../pci-01r/issues/108-shared-conditions.md), new, taken out of ticket 38 | 10 condition files and 5 display filters | 32 | Revert |
 | D. Rules | [37](../pci-01r/issues/37-rules-messaging-compute.md) messaging and certificates | 8 files, 215 inherited lines. First, because it is small and has the [policy check](#left-by-earlier-phases) | 108 | Revert one batch |
 | | [35](../pci-01r/issues/35-rules-storage-databases.md) storage and databases | 24 files, 553 lines | 37 | Same |
 | | [36](../pci-01r/issues/36-rules-logging.md) logging and configuration | 26 files, 816 lines | 37 | Same |
@@ -66,13 +66,13 @@ flowchart LR
     D --> T38[38 rulesets and end]
 ```
 
-**Before the start:** the owner approves this plan, and confirms the last open point of [PCI-04](../pci-04/spec.md#acceptance-of-the-phase), that its results were seen before PCI-06 starts.
+**Before the start:** the plan is approved. The owner still confirms the last open point of [PCI-04](../pci-04/spec.md#acceptance-of-the-phase), that its results were seen before PCI-06 starts.
 
 Tickets 33 to 36 touch different files and can run side by side. One after the other is recommended: what one batch teaches goes into the guide.
 
 ### Corrections of the tickets
 
-They are written into the tickets after the approval, together with the files for 107 and 108. The numbers of files in tickets 33 to 38 were checked and are right.
+They are in the tickets since the approval, together with the files for 107 and 108. The table shows what the tickets said before. The numbers of files in tickets 33 to 38 were checked and are right.
 
 | Ticket | What it says | What is true now |
 |---|---|---|
@@ -140,7 +140,7 @@ Reports that were written before keep their texts.
 
 ## Decisions of the owner
 
-| ID | Question | Recommendation |
+| ID | Question | Accepted on 2026-12-29 |
 |---|---|---|
 | A | **Q-04:** what happens to the 36 inherited rules that are not enabled by default? [List](#the-36-rules-that-are-not-enabled) | Write 29 anew and retire 7. The default scan does not change |
 | B | **Q-06:** which sources may be used, and how? [Terms](#terms-of-the-sources) | AWS documentation as source of facts, with a link and without its sentences. CIS by control number only, without benchmark text or a claim of compliance. Numbers of CIS 1.0.0 and 1.1.0 are dropped if they cannot be checked against the original; 1.2.0 and 7.1.0 stay |

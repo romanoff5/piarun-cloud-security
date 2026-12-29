@@ -1,13 +1,15 @@
 # 37 — AWS rules: messaging and certificates
 
 Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: [32](32-rule-list-and-texts.md), [29](29-aws-collectors-messaging-compute.md).
-Approval: with the phase.
+Phase: PCI-06. Size: M. Blocked by: [108](108-shared-conditions.md).
+Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+
+**Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** This is the first ticket with rules. After the replacement, and in its own commit, the rules for world-open policies of SNS, SQS and SES get the operator `allowsEveryone` (decision C). **Accounts can have more findings of level "danger", and fewer false ones.** Where this ticket says otherwise, the plan applies.
 
 ## Goal
 
-8 inherited rule files get independent conditions and texts.
+8 inherited rule files lose what is inherited; what we added or changed in them stays.
 
 ## Scope
 
@@ -19,7 +21,7 @@ Not in scope: new coverage.
 ## Tests
 
 - The rule cases of PCI-02, extended to rules that are not enabled by default.
-- Canonical comparison with the inherited rule.
+- The comparison of [ticket 107](107-rule-reference.md) with the rules at `c1112d05d`.
 
 ## Acceptance
 
@@ -28,4 +30,4 @@ Not in scope: new coverage.
 
 ## Rollback
 
-Select the former ruleset version.
+Revert the commit of a batch. A ruleset only names rule files, so an older ruleset does not bring an old rule back.

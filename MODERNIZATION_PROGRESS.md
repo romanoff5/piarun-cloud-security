@@ -4,9 +4,9 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
-## PCI-06 is planned and waits for the owner (2026-12-29)
+## PCI-06 is planned and approved (2026-12-29)
 
-- [Plan](.scratch/pci-06/spec.md) for the AWS rules, tickets 32 to 38 and two new ones. Seven decisions are open, among them the 36 rules that are not enabled by default (Q-04) and the terms of the sources (Q-06). **Nothing has started, and no rule, ruleset or code changed.**
+- [Plan](.scratch/pci-06/spec.md) for the AWS rules, tickets 32 to 38, [107](.scratch/pci-01r/issues/107-rule-reference.md) and [108](.scratch/pci-01r/issues/108-shared-conditions.md). The owner approved all seven recommendations (E-68), among them the 36 rules that are not enabled by default (Q-04) and the terms of the sources (Q-06). **Nothing has started, and no rule, ruleset or code changed.**
 - Counted at `c1112d05d`: 9,603 inherited lines in 366 files. 193 rule files are our own and are not rewritten (E-47); of the 147 inherited ones only titles, reasons, conditions and references are replaced, and what we added to them stays.
 - Checks: links of the plan, ratchet, boundaries, ledger, inherited lines. Documentation only; no scan, no CI run. Rollback: revert the commit.
 

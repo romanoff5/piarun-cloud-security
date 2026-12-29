@@ -74,6 +74,7 @@ that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KS
 | 102 | PCI-02A, owner's decision | [D-26: other forms of a policy](issues/102-d26-other-forms-of-a-policy.md) |
 | 103 | PCI-02A, owner's decision | [D-27: Google Cloud without projects is a gap](issues/103-d27-no-projects-is-a-gap.md) |
 | 104 | PCI-05 | [Record of today's AWS collection](issues/104-collection-reference.md); [plan](../pci-05/spec.md) for tickets 22-31 and 104 |
+| 107-108 | PCI-06 | [Record of today's rule outcomes](issues/107-rule-reference.md); [AWS shared conditions and display filters](issues/108-shared-conditions.md); [plan](../pci-06/spec.md) for tickets 32-38, 107 and 108 |
 | 105 | PCI-05, owner's decision | [X-40 to X-43: pages that nobody read, and scans without a report](issues/105-collection-repairs.md) |
 
 ## Review

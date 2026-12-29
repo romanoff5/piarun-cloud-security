@@ -294,7 +294,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ## Next step
 
-**PCI-02 and PCI-02A are done. PCI-03 is accepted ([results](../PCI-03/ACCEPTANCE.md), [verification](../PCI-03/VERIFICATION.md)). [PCI-04](../../../.scratch/pci-04/spec.md) and [PCI-05](../../../.scratch/pci-05/spec.md#acceptance-of-the-phase) are done. PCI-06 is next and has not started.** X-08, X-10, X-12 and X-19 to X-23 are repaired. Still to decide: the other
+**PCI-02 and PCI-02A are done. PCI-03 is accepted ([results](../PCI-03/ACCEPTANCE.md), [verification](../PCI-03/VERIFICATION.md)). [PCI-04](../../../.scratch/pci-04/spec.md) and [PCI-05](../../../.scratch/pci-05/spec.md#acceptance-of-the-phase) are done. [PCI-06](../../../.scratch/pci-06/spec.md) is planned and approved (E-68), and has not started.** X-08, X-10, X-12 and X-19 to X-23 are repaired. Still to decide: the other
 [disagreements](../PCI-02/DISAGREEMENTS.md).
 
 ## Relation to the improvement plan
