@@ -93,7 +93,7 @@ def test_a_failure_costs_only_the_resource_that_lacks_something():
     assert incomplete(gaps) == {'group-build-projects', 'role-functions', 'flow-logs'}
     users = place(joined, 'ec2', 'security_groups', 'sg-1')['used_by']
     assert users['resource_type']['codebuild_project'] == [{'id': 'b', 'name': 'name of b'}]
-    assert list(joined['iam']['roles']['r1']['awslambdas']) == ['two']
+    assert [found['name'] for found in joined['iam']['roles']['r1']['awslambdas'].values()] == ['two']
     assert place(joined, 'vpc', 'flow_logs') == ['fl-1']
 
 

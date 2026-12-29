@@ -64,19 +64,40 @@ def test_a_volume_shows_when_it_was_last_copied(snapshots, date):
     assert join(services)['ec2']['regions'][REGION]['volumes']['vol-1']['LastSnapshotDate'] == date
 
 
-def function(name, role_name):
-    return {'name': name, 'role_arn': f'arn:aws:iam::{ACCOUNT}:role/{role_name}', 'runtime': 'python3.14'}
+def function(name, role_name, region=REGION, partition='aws'):
+    return {'name': name, 'arn': f'arn:{partition}:lambda:{region}:{ACCOUNT}:function:{name}', 'role_arn': f'arn:aws:iam::{ACCOUNT}:role/{role_name}', 'runtime': 'python3.14'}
 
 
 def test_a_role_names_its_functions():
     services = {'iam': iam(used=role('used'), unused=role('unused')), 'awslambda': both(
         regional(functions={'f-1': function('one', 'used'), 'f-2': function('two', 'deleted')}),
-        regional(FAR, functions={'f-3': function('three', 'used')}))}
+        regional(FAR, functions={'f-3': function('three', 'used', FAR)}))}
     joined = join(services)
     used, unused = joined['iam']['roles'].values()
-    assert {name: found['region'] for name, found in used['awslambdas'].items()} == {'one': REGION, 'three': FAR}
+    assert {key: (found['name'], found['region']) for key, found in used['awslambdas'].items()} == {
+        f'arn:aws:lambda:{REGION}:{ACCOUNT}:function:one': ('one', REGION), f'arn:aws:lambda:{FAR}:{ACCOUNT}:function:three': ('three', FAR)}
     assert (used['awslambdas_count'], unused['awslambdas_count'], 'awslambdas' in unused) == (2, 0, False)
     assert joined['awslambda']['regions'][FAR]['functions']['f-3']['region'] == FAR
+
+
+@pytest.mark.parametrize('partition,regions', [
+    ('aws', (REGION, FAR)), ('aws-us-gov', ('us-gov-west-1', 'us-gov-east-1')), ('aws-cn', ('cn-north-1', 'cn-northwest-1'))])
+def test_functions_with_the_same_name_in_two_regions_are_two(partition, regions):
+    """X-76. The ARN names the partition, too."""
+    functions = [regional(region, functions={'same': function('same', 'used', region, partition)}) for region in regions]
+    services = join({'iam': iam(used=role('used')), 'awslambda': both(*functions)})
+    for _ in range(2):  # A saved report has the functions already.
+        used = services['iam']['roles']['used']
+        assert used['awslambdas_count'] == 2 and list(used['awslambdas']) == [
+            f'arn:{partition}:lambda:{region}:{ACCOUNT}:function:same' for region in regions]
+        services['iam']['roles']['used']['awslambdas']['same'] = {'name': 'same'}  # The key of older reports.
+        services = join(services)
+
+
+def test_a_function_without_a_known_role_can_use_any():
+    functions = {'f-1': function('one', 'used'), 'f-2': {**function('two', 'used'), 'role_arn': None}}
+    roles = join({'iam': iam(used=role('used'), other=role('other')), 'awslambda': regional(functions=functions)})['iam']['roles']
+    assert roles['used']['awslambdas_count'] == 1 and 'awslambdas_count' not in roles['other']
 
 
 @pytest.mark.parametrize('arn,services,expected', [

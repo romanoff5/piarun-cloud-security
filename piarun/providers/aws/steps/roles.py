@@ -3,16 +3,22 @@ from piarun.providers.aws.steps.walk import EMPTY, MISSING, failure_count, join_
 
 
 def name_functions_of_roles(data):
-    functions, roles, before = {}, data.services['iam']['roles'], failure_count()
+    """Each role gets its functions by ARN: a name can exist in every Region (X-76)."""
+    functions, unknown, roles = {}, [], data.services['iam']['roles']
+    before = failure_count()
 
     def add(keys, function):
         function['region'] = keys[0]
-        # Open question: of functions with the same name in several Regions only the last one is shown.
-        functions.setdefault(function['role_arn'], {})[function['name']] = function
+        if function['role_arn'] is None:
+            unknown.append(function)  # The collector has recorded the gap.
+        else:
+            key = function.get('arn') or f'{keys[0]}/{function["name"]}'
+            functions.setdefault(function['role_arn'], {})[key] = function
     join_each('The function', data.services['awslambda'].get('regions', {}), '*.functions.*', add, fails=MISSING)
-    all_known = failure_count() == before
+    all_known = failure_count() == before and not unknown
     for key, role in roles.items():
         with reported(f'The functions of the role {key}'):
+            role.pop('awslambdas', None)  # A saved report has them already, by name in older ones.
             used = functions.get(role['arn'], {})
             if used:
                 role['awslambdas'] = used
