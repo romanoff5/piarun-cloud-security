@@ -34,7 +34,7 @@ A level says how much is still between the configuration and the damage. It does
 
 ## Questions for the owner: approved
 
-50 rows have a level that does not fit its reason. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of ticket 35. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
+45 rows have a level that does not fit its reason, of 50 at first. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of ticket 35, which have no proposal in the list any more. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
 [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default`, `detailed` and `cis-1.2.0`; our own profiles keep their levels.
 
 | ID | Rules | Today | Approved | Why | Ticket |
@@ -50,7 +50,7 @@ A level says how much is still between the configuration and the damage. It does
 
 `efs-filesystem-not-encrypted` and `msk-cluster-publicly-accessible` are our own rules. Only their level in the rulesets changes, not the rule files.
 
-`s3-bucket-AllUsers-read` becomes "danger" by E-68 already.
+`s3-bucket-AllUsers-read` became "danger" in ticket 35, by E-68.
 
 Some levels stay above those of Security Hub on purpose: a user without MFA (IAM.5, medium), a changed log file that nobody can notice (CloudTrail.4, low), unencrypted listeners (ELB.1, medium) and a database without any backup (RDS.11, medium). The reason in the list says why.
 
