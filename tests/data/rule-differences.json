@@ -218,17 +218,17 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 27,
-    "digest": "741d24b954bcaf54",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 22 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "number": 37,
+    "digest": "7b98e8cf6da57b67",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 27,
-    "digest": "bb2d3a6ac6531e9a",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 22 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "number": 37,
+    "digest": "9b1c5a2347a86d5a",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
@@ -570,10 +570,10 @@
   {
     "rule": "ec2-security-group-whitelists-non-elastic-ips",
     "kind": "setting",
-    "number": 1,
-    "digest": "c2f8dccdf9a62577",
-    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
-    "decision": "E-85, X-84"
+    "number": 2,
+    "digest": "b5f08661e8663b5a",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user. The level changes, too",
+    "decision": "E-85, X-84; L6 of E-71"
   },
   {
     "rule": "ec2-instance-type-beefy",
@@ -730,10 +730,10 @@
   {
     "rule": "ec2-security-group-whitelists-non-elastic-ips",
     "kind": "finding",
-    "number": 16,
-    "digest": "357fb9dc51747be8",
-    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
-    "decision": "E-85, X-84"
+    "number": 32,
+    "digest": "b6e1ed4dca632347",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user. The level changes, too",
+    "decision": "E-85, X-84; L6 of E-71"
   },
   {
     "rule": "ec2-instance-in-security-group",
@@ -750,5 +750,149 @@
     "digest": "7172ffa77e3d2543",
     "reason": "The rule is retired",
     "decision": "E-68, decision A"
+  },
+  {
+    "rule": "ec2-ebs-snapshot-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "77b01356794ed448",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-t2micro",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f807b2d520d90b32",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "7a41cd742b575f0c",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws",
+    "kind": "setting",
+    "number": 1,
+    "digest": "99df9652bb386882",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-aws",
+    "kind": "setting",
+    "number": 1,
+    "digest": "c456c2351ab1952f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-cidrs",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2f387ecd969dea47",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "elb-older-ssl-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a4cca34b6b2978c2",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "elbv2-http-request-smuggling",
+    "kind": "setting",
+    "number": 1,
+    "digest": "efda4c0cd3fdcebe",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "setting",
+    "number": 1,
+    "digest": "62be36e88a888273",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-ebs-snapshot-not-encrypted",
+    "kind": "finding",
+    "number": 35,
+    "digest": "b624c9a326bf6cf5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-t2micro",
+    "kind": "finding",
+    "number": 27,
+    "digest": "382c31bce4fcae55",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "finding",
+    "number": 26,
+    "digest": "184bdfadf41fc65a",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws",
+    "kind": "finding",
+    "number": 33,
+    "digest": "66718f20e3290a68",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-aws",
+    "kind": "finding",
+    "number": 27,
+    "digest": "73a49296821c223c",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-cidrs",
+    "kind": "finding",
+    "number": 29,
+    "digest": "b3927df9f9cb7e78",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "elb-older-ssl-policy",
+    "kind": "finding",
+    "number": 24,
+    "digest": "86d6bd7948b10127",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "elbv2-http-request-smuggling",
+    "kind": "finding",
+    "number": 19,
+    "digest": "a4f4c683bbf5652d",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "finding",
+    "number": 30,
+    "digest": "34eebc169f16ec79",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
   }
 ]

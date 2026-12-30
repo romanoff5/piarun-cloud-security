@@ -34,7 +34,7 @@ A level says how much is still between the configuration and the damage. It does
 
 ## Questions for the owner: approved
 
-29 rows have a level that does not fit its reason, of 50 at first. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of the tickets 35 and 36, which have no proposal in the list any more. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
+18 rows have a level that does not fit its reason, of 50 at first. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of the tickets 34, 35 and 36, which have no proposal in the list any more. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
 [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default`, `detailed` and `cis-1.2.0`; our own profiles keep their levels.
 
 | ID | Rules | Today | Approved | Why | Ticket |

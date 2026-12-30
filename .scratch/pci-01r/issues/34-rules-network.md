@@ -1,7 +1,7 @@
 # 34 — AWS rules: network services
 
-Status: ready-for-agent
-Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started on 2026-12-30 by the owner's word.
+Status: done
+Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30, and done on 2026-12-31, with X-83, X-84, X-104, X-105 and X-107 (E-85).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -11,7 +11,7 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `ec2-security-group-opens-known-port-to-all` goes in here unchanged. The levels of [L1 (EBS), L4 (stack and instance types), L6 and L7 (load balancers)](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
 
-**Found on 2026-12-30:** [X-104 to X-108](../../../docs/pci/PCI-02/DISAGREEMENTS.md). X-104, X-105 and X-107 concern conditions that are written here, so the owner decides first, as for X-83 and X-84. The [requirements](../../pci-06/network-requirement.md) come in four batches; the five files wait for the decision.
+**Found on 2026-12-30:** [X-104 to X-108](../../../docs/pci/PCI-02/DISAGREEMENTS.md). X-104, X-105 and X-107 concern conditions that are written here, as X-83 and X-84 do, and are repaired with them (E-85). X-106 and X-108 are open. The [requirements](../../pci-06/network-requirement.md) came in five batches, with [notes](../../pci-06/network-notes.md) of the writer.
 
 ## Goal
 

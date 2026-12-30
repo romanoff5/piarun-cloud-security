@@ -1,6 +1,6 @@
 {
  "rules": {
-  "UNCLASSIFIED_LEGACY_RULE": 466,
+  "UNCLASSIFIED_LEGACY_RULE": 464,
   "OBSERVED_CONFIGURATION": 278,
   "RESOURCE_POLICY_REVIEW": [
    "aws awslambda-p5d-external-privileged-invoke-review"

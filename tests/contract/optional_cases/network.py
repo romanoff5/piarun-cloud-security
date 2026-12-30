@@ -11,14 +11,14 @@ AWS_RANGES = 'https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.htm
 DEFAULT_ACL = 'https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html'
 
 CASES = [
-    Case('ec2-instance-type', 'ec2-instance-type-t2micro', 'warning', {'i-small'}, TYPES),
-    Case('ec2-instance-types', 'ec2-instance-type-beefy', 'warning', {'i-large'}, TYPES),
+    Case('ec2-instance-type', 'ec2-instance-type-t2micro', 'review', {'i-small'}, TYPES),
+    Case('ec2-instance-types', 'ec2-instance-type-beefy', 'review', {'i-large'}, TYPES),
     Case('ec2-instance-with-public-ip', 'ec2-instance-with-public-ip', 'warning', {'i-public'}, ADDRESSES),
-    Case('ec2-security-group-whitelists-non-elastic-ips', 'ec2-security-group-whitelists-non-elastic-ips', 'danger',
+    Case('ec2-security-group-whitelists-non-elastic-ips', 'ec2-security-group-whitelists-non-elastic-ips', 'warning',
          {'sg-office'}, ELASTIC),
-    Case('ec2-security-group-whitelists-unknown-aws', 'ec2-security-group-whitelists-unknown-aws', 'danger',
+    Case('ec2-security-group-whitelists-unknown-aws', 'ec2-security-group-whitelists-unknown-aws', 'warning',
          {'sg-aws'}, AWS_RANGES),
-    Case('ec2-security-group-whitelists-unknown-cidrs', 'ec2-security-group-whitelists-unknown-cidrs', 'danger',
+    Case('ec2-security-group-whitelists-unknown-cidrs', 'ec2-security-group-whitelists-unknown-cidrs', 'warning',
          {'sg-stranger'}, GROUPS),
     *[Case('vpc-subnet-with-default-acls', f'vpc-subnet-with-default-{side}-acls', 'warning', {'subnet-default'}, DEFAULT_ACL)
       for side in ('ingress', 'egress')]]

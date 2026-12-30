@@ -3,7 +3,7 @@
 [Ticket 34](../pci-01r/issues/34-rules-network.md), 2026-12-30. For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). The specifier has read the inherited rules. Nothing here quotes or describes an inherited text.
 
 - `given/34/<file>.json` has the fields that stay, because they are ours or are data. A given remediation, rationale or condition stays word for word, and the new texts have to fit it. Whoever finds that a source contradicts it writes that in the notes.
-- Of the 47 files, two are retired and one is an [accepted sample](samples.md), `ec2-security-group-opens-known-port-to-all`. The other 44 come in four batches: EC2 and CloudFront, load balancers and Route 53, security groups, VPC.
+- Of the 47 files, two are retired and one is an [accepted sample](samples.md), `ec2-security-group-opens-known-port-to-all`. The other 44 come in five batches: EC2 and CloudFront, load balancers and Route 53, security groups, VPC, and the rules whose answers the owner repaired.
 - Write every one of `description`, `rationale`, `remediation`, `references` and `conditions` that is not given.
 - **Unknown** means: nobody can tell, and it is neither secure nor insecure. "No value" is an absent entry and also `null`.
 - "Level" is the level that counts after this ticket, so write the text for it.
@@ -67,7 +67,7 @@ The item is a distribution, `cloudfront.distributions.id`. Conditions and remedi
 
 ## Batch 2: load balancers and Route 53
 
-Two rules of this group wait for a decision of the owner and are not part of the batch: `elb-listener-allowing-cleartext` ([X-105](../../docs/pci/PCI-02/DISAGREEMENTS.md)) and `route53-domain-transferlock-not-authorized` ([X-104](../../docs/pci/PCI-02/DISAGREEMENTS.md)).
+Two rules of this group needed a decision of the owner and are in batch 5: `elb-listener-allowing-cleartext` ([X-105](../../docs/pci/PCI-02/DISAGREEMENTS.md)) and `route53-domain-transferlock-not-authorized` ([X-104](../../docs/pci/PCI-02/DISAGREEMENTS.md)).
 
 ### One value
 
@@ -110,7 +110,7 @@ Only a part of the text is missing, see `given/34/`. `elb-older-ssl-policy` beco
 
 ## Batch 3: security groups and instance types
 
-Three rules wait for a decision of the owner and are not part of the batch: `ec2-instance-types` ([X-83](../../docs/pci/PCI-02/DISAGREEMENTS.md)), `ec2-security-group-whitelists-non-elastic-ips` ([X-84](../../docs/pci/PCI-02/DISAGREEMENTS.md)) and `ec2-security-group-opens-port-to-all` ([X-107](../../docs/pci/PCI-02/DISAGREEMENTS.md)).
+Three rules needed a decision of the owner and are in batch 5: `ec2-instance-types` ([X-83](../../docs/pci/PCI-02/DISAGREEMENTS.md)), `ec2-security-group-whitelists-non-elastic-ips` ([X-84](../../docs/pci/PCI-02/DISAGREEMENTS.md)) and `ec2-security-group-opens-port-to-all` ([X-107](../../docs/pci/PCI-02/DISAGREEMENTS.md)).
 
 ### How a security group looks in the data
 

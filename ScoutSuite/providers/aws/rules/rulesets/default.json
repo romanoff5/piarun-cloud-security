@@ -214,7 +214,7 @@
         "ec2-ebs-snapshot-not-encrypted.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-ebs-snapshot-public.json": [
@@ -226,7 +226,7 @@
         "ec2-ebs-volume-not-encrypted.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-ebs-default-encryption-disabled.json": [
@@ -241,7 +241,7 @@
                     "t2.micro"
                 ],
                 "enabled": false,
-                "level": "warning"
+                "level": "review"
             }
         ],
         "ec2-instance-types.json": [
@@ -255,7 +255,7 @@
                     ]
                 ],
                 "enabled": false,
-                "level": "warning"
+                "level": "review"
             }
         ],
         "ec2-instance-with-public-ip.json": [
@@ -431,25 +431,25 @@
         "ec2-security-group-whitelists-aws.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-security-group-whitelists-non-elastic-ips.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-security-group-whitelists-unknown-aws.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-security-group-whitelists-unknown-cidrs.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "ec2-unused-security-group.json": [
@@ -473,13 +473,13 @@
         "elb-older-ssl-policy.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "elbv2-http-request-smuggling.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "elbv2-listener-allowing-cleartext.json": [
@@ -1082,7 +1082,7 @@
         "route53-domain-transferlock-not-authorized.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "s3-bucket-allowing-cleartext.json": [
