@@ -5,6 +5,10 @@ Phase: PCI-09A. Size: L. Blocked by: [49](49-aws-gate.md).
 Approval: The owner ended the deferral on 2026-12-26 (E-56).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+Under the owner-approved PCI-09A-01 exception and explicit foundation assignment, isolated foundation development and offline
+testing may run on `ticket-50` before ticket 49. Ticket 49 remains mandatory for integration, parent acceptance and any default
+switch. Follow the [child plan](../../pci-09a/execution.md), including the credential compatibility decisions.
+
 ## Goal
 
 A base for an independent Azure adapter.

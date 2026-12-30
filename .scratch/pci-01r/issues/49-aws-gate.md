@@ -23,6 +23,12 @@ A decision, with evidence, whether the delivered AWS artefacts contain inherited
 - Assess the AWS-only artefacts from a clean, recorded commit of `main` after ticket 48, without merging the KSPM work branch or adding its code, SDK, dependencies, plugins, entry points or data to the AWS-only distribution.
 - A pass remains mandatory before integrating the new KSPM capability into `main` or switching its default adapter. It does not itself approve Kubernetes integration, acceptance, retirement or licensing autonomy.
 
+## Parallel Azure work (PCI-09A-01)
+
+- The AWS independence gate is independent of [PCI-09A](../../pci-09a/spec.md). On explicit owner assignment, isolated Azure work and offline testing may proceed on `ticket-50` before the gate.
+- Assess the AWS-only artefacts from a clean, recorded commit of `main` after ticket 48. Exclude the Azure work branch, new Azure implementation, SDK/Graph dependencies, plugins, entry points and data.
+- A pass remains mandatory for Azure integration into `main` and any default switch. Azure acceptance, retirement, live testing and licensing autonomy have separate approvals.
+
 ## Tests
 
 - A planted inherited file, renamed and reformatted, is found in each artefact.

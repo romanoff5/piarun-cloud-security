@@ -5,6 +5,9 @@ Phase: PCI-09A. Size: L. Blocked by: [50](50-azure-foundation.md).
 Approval: As for the foundation ticket.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
+Under PCI-09A-01 and explicit assignment, isolated collector work may start after the required [foundation children](../../pci-09a/execution.md)
+pass in `ticket-50`. Ticket 50 remains the parent dependency for integration and acceptance. New services beyond the approved matrix require scope review.
+
 ## Goal
 
 Independent collectors for SQL, PostgreSQL, MySQL, Security Center, logging, App Service.

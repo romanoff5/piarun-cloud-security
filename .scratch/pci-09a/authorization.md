@@ -1,10 +1,11 @@
-# Proposed Azure parallel development authorization
+# Azure parallel development authorization
 
-Status: needs-triage
+Status: approved for isolated foundation work (PCI-09A-01, 2026-12-30)
 [Spec](spec.md) · [Programme charter](../pci-programme/spec.md) · [Existing decisions E-56 and E-64](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md)
 
-Proposed decision text is below. Apply it only after an explicit owner decision, record the assigned decision ID, and link it from
-the [PCI roadmap](../pci-01r/spec.md). This follows the isolation pattern of E-64 for Azure without changing the Kubernetes decision.
+The owner approved the isolation exception and assigned foundation work on `ticket-50`. The amendments below are applied on that
+branch. This assignment is offline only, with no push or merge. Ticket 49 still gates integration and any default switch. The
+[PCI roadmap](../pci-01r/spec.md) and [decision log](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md#azure-workstream-decision) record the decision.
 
 ## Proposed AGENTS.md addition
 
@@ -46,7 +47,7 @@ owner chooses an explicit compatibility period for the current committed-main de
 
 | Decision | Proposal | What waits |
 | --- | --- | --- |
-| Isolation exception and assignment | Approve exact patch wording above and explicitly assign `ticket-50` isolated development, or retain existing sequence. Separate working folder and implementation writer roles. | All implementation before ticket 49 absent the exception. No edits to these governance files are part of planning. |
+| Isolation exception and assignment | Approved for isolated foundation on `ticket-50`. Separate working folder and implementation writer roles. | Further implementation beyond the assigned foundation, integration and default switch remain subject to the applicable approval and gates. |
 | First supported profile and evidence | Azure Public and Python 3.14, MCSB v1 with current service guidance, scoped reads, legacy reader/profile retained, owner review of changes to exceptions and historical behavior. | Enabled scope for materially changed rules, new provider capabilities, sovereign support and any confirmed preview-only API needed for a supported capability. |
 | Authentication compatibility and scope | Explicit CLI, device-code, service principal, file and managed identity paths; keep password auth only in compatibility through the approved window. Confirm tenant/subscription selector design and separate Graph/PIM/management group grants. | Any auth default change, deprecation deadline, extra credential mode, external app registration or additional grant bundle. |
 | Packaging, fallback and switching | Keep AWS-only independent, use ticket 48 conventions for Azure profile, switch opt-in first. Agree fallback window and decision records before default switch, retirement or licence change. | Shared integration, production default and legacy retirement. Technical approval does not authorize distribution or licensing changes. |

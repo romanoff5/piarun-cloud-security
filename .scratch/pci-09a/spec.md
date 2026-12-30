@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: needs-triage
+Status: isolated foundation assigned, integration gated
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).
@@ -15,7 +15,8 @@ ended the provider freeze and kept ticket 50's dependency on the [AWS independen
 Parent tickets remain [50 — foundation](../pci-01r/issues/50-azure-foundation.md),
 [51 — collectors 1](../pci-01r/issues/51-azure-collectors-1.md), [52 — collectors 2](../pci-01r/issues/52-azure-collectors-2.md) and
 [53 — rules and acceptance](../pci-01r/issues/53-azure-rules.md). [Execution plan](execution.md) maps their child tickets and gates.
-[Proposed authorization](authorization.md) is for owner review. This planning commit authorizes no implementation.
+[Authorization PCI-09A-01](authorization.md) approves isolated foundation work on `ticket-50` and retains ticket 49 for integration
+and default switch. The other decisions in that record remain open.
 
 ## Boundaries and reuse
 

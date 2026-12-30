@@ -108,6 +108,12 @@ Further instructions of the same day:
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 
+## Azure workstream decision
+
+| ID | Owner decision | Evidence |
+| --- | --- | --- |
+| PCI-09A-01 | 2026-12-30. Approves the isolated PCI-09A exception and assigns foundation work on a separate `ticket-50` worktree. Offline only. No push or merge. Keep AWS and Kubernetes worktrees untouched. Ticket 49 remains mandatory before integration or default switch. Other Azure scope, credential and transition decisions remain open. | [Authorization](../../../.scratch/pci-09a/authorization.md), [foundation ticket](../../../.scratch/pci-01r/issues/50-azure-foundation.md), [AWS independence gate](../../../.scratch/pci-01r/issues/49-aws-gate.md) |
+
 ## Open questions
 
 | ID | Question | Needed for | How to answer |

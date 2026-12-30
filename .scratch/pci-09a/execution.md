@@ -2,10 +2,10 @@
 
 [Spec](spec.md) · [Programme charter](../pci-programme/spec.md) · [Owner authorization proposal](authorization.md)
 
-All child tickets are proposals with status `needs-triage`. Current dependencies remain 49 → 50 → 51 and 52 → 53 (both collector
-parents required for 53). No implementation currently proceeds on the basis of this plan. If the owner adopts the exception and
-explicitly assigns the work, use a separate `ticket-50` worktree rooted at a recorded clean `origin/main`, with reversible
-Azure-only commits. This documentation worktree is separate from that proposed implementation worktree.
+Parent integration dependencies remain 49 → 50 → 51 and 52 → 53 (both collector parents required for 53). The owner has approved
+isolated foundation work (01–07 as prerequisites allow) on `ticket-50` under PCI-09A-01. The worktree starts from the reviewed
+`origin/main` commit `e8628361d` and the planning commit `4ab6f8e46`. Keep reversible Azure-only commits and consult child
+ticket statuses for actual progress. Collector and rules work has its own assignment.
 
 ## Order and classification
 
