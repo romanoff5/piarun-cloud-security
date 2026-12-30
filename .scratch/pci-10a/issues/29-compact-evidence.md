@@ -1,6 +1,6 @@
 # PCI-10A.29 — Store report evidence once
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.13](13-engine.md), [PCI-10A.25](25-exception-identity.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-14 (Medium).
@@ -54,3 +54,21 @@ The candidate exists only in tests. No report uses it. Revert the commit to roll
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+The v2 candidate retains a subject table, an evidence table, and every item row, including exact member and exception state. The old
+v1 candidate still reads. The shared schema 1 reader preserves counts, status and finding paths. The detailed v2 reader rejects unknown
+and unused table entries, duplicates, incompatible counts and ambiguous versions. The guarded report selection passed 69 cases,
+including 17 compact-candidate cases. The new cases exercise both data-only codecs, hostile text and stable exception identity.
+
+| Pods / policies | Candidate | Containers per Pod | Collect | Assess | Write | Read | Size | Items |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1,500 / 20 | v2 | 1 | 0.66 s | 2.87 s | 1.86 s | 3.13 s | 8.20 MiB | 43,525 |
+| 6,000 / 80 | v1 | 1 | 0.81 s | 18.15 s | 4.51 s | 11.93 s | 84.07 MiB | 174,085 |
+| 6,000 / 80 | v2 | 1 | 1.08 s | 20.01 s | 5.15 s | 7.89 s | 32.99 MiB | 174,085 |
+| 6,000 / 80 | v2, 90 templates | 3 | 0.92 s | 25.40 s | 15.27 s | 16.78 s | 51.90 MiB | 383,575 |
+
+These are Windows Python 3.14.4 single runs with SDK 37.0.3. The standard v2 payload is below the 45 MB reference. The larger
+fixture informs the later production report budget. Chromium 153.0.8010.12 and the private 124-entry installed wheel both passed.
+Run the [guarded scale script](../measure-projected-assessment.py) with `--candidate`, `--inline`, or `--candidate --multi`.

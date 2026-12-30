@@ -15,11 +15,12 @@ _PATHS = (
     'piarun/*.py', 'piarun/contracts/*.py', 'piarun/engine/*.py', 'piarun/model/*.py', 'piarun/rules/*.py',
     'piarun/providers/__init__.py', 'piarun/providers/contract.py',
     'piarun/providers/kubernetes/*.py', 'piarun/rules/kubernetes/*.py',
-    'tests/pci_10a_schema1_candidate.py', 'tests/pci_10a_archive_candidate.py',
+    'tests/pci_10a_schema1_candidate.py', 'tests/pci_10a_compact_candidate.py', 'tests/pci_10a_archive_candidate.py',
     'tests/pci_10a_member_candidate.py', 'tests/pci_10a_cli_candidate.py', 'LICENSE', 'NOTICE.md',
 )
 _EXPECTED_FILES = {
-    'pci_10a_schema1_candidate.py', 'pci_10a_archive_candidate.py', 'pci_10a_member_candidate.py', 'pci_10a_cli_candidate.py',
+    'pci_10a_schema1_candidate.py', 'pci_10a_compact_candidate.py', 'pci_10a_archive_candidate.py',
+    'pci_10a_member_candidate.py', 'pci_10a_cli_candidate.py',
     'piarun/providers/kubernetes/provider.py',
     'piarun/providers/kubernetes/transport.py', 'piarun/rules/kubernetes/workloads.py',
 }
@@ -36,7 +37,10 @@ license = "GPL-2.0-only"
 license-files = ["LICENSE", "NOTICE.md"]
 
 [tool.setuptools]
-py-modules = ["pci_10a_schema1_candidate", "pci_10a_archive_candidate", "pci_10a_member_candidate", "pci_10a_cli_candidate"]
+py-modules = [
+    "pci_10a_schema1_candidate", "pci_10a_compact_candidate", "pci_10a_archive_candidate",
+    "pci_10a_member_candidate", "pci_10a_cli_candidate",
+]
 
 [tool.setuptools.packages.find]
 include = ["piarun*"]
@@ -75,6 +79,7 @@ target = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(target))
 import pci_10a_archive_candidate as archive
 import pci_10a_cli_candidate as cli
+import pci_10a_compact_candidate as compact
 import pci_10a_member_candidate as member
 import pci_10a_schema1_candidate as candidate
 import piarun
@@ -86,7 +91,7 @@ from piarun.rules.kubernetes.workload_profile import WorkloadProfile
 from piarun.rules.kubernetes.workloads import workload_rules
 
 assert Path(piarun.__file__).is_relative_to(target)
-assert all(Path(module.__file__).is_relative_to(target) for module in (candidate, archive, cli, member))
+assert all(Path(module.__file__).is_relative_to(target) for module in (candidate, archive, cli, compact, member))
 assert distribution('piarun-kspm-reporting-test').requires == ['kubernetes==37.0.3']
 assert version('kubernetes') == '37.0.3'
 assert 'workloads' in KubernetesProvider.permissions

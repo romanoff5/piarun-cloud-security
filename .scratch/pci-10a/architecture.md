@@ -96,10 +96,11 @@ reporting or exceptions. The typed Assessment Engine and schema 1 code were reus
 
 ## PCI-10A.14 reporting integration proposal
 
-The [schema 1 candidate](../../tests/pci_10a_schema1_candidate.py) adds optional `evaluation_summary.kspm_items_v1` rows for
-explicitly selected modern Kubernetes findings. Each row carries its subject, setting, member key, outcome, exception state and
-evidence. The reader validates the projection against existing counts and flagged, excepted and unknown paths. The unmodified
-typed schema 1 decoder retains the finding shape and counts. It can omit precise member evidence where object-level observations would conflate it.
+The [schema 1 candidate](../../tests/pci_10a_schema1_candidate.py) writes optional `evaluation_summary.kspm_items_v2` tables for
+explicitly selected modern Kubernetes findings and can read v1 rows. Each v2 item references its subject and evidence and preserves its
+setting, member name, outcome and exception state. Subjects carry shared UID, API version and profile values. The reader validates the
+tables against existing counts and flagged, excepted and unknown paths. The unmodified typed schema 1 decoder retains the finding shape
+and counts through the compatibility fields. Detailed v2 evidence requires the candidate reader.
 Candidate readback rejects old KSPM evidence when recorded counts show a loss that cannot be reconstructed. Older
 synthetic object-level schema 1 fixtures still use the existing behavior. Historical schema 0 restoration and old-report parity
 remain subject to integration tests. Keep original archives immutable.

@@ -12,7 +12,7 @@ from piarun.contracts.findings import read_finding
 from piarun.contracts.json_text import dump, thaw
 from piarun.engine.evaluation import AssessmentEngine
 from piarun.model import CheckedItem, Evidence, FindingStatus, Outcome, Results
-from tests.pci_10a_schema1_candidate import FIELD, read_candidate, write_candidate
+from tests.pci_10a_schema1_candidate import FIELD, read_candidate, write_candidate_v1 as write_candidate
 from tests.test_pci_10a_engine_identities import _assess, _two_containers, _USER
 from tests.test_pci_10a_engine_integration import RULES, RUN
 from tests.test_pci_10a_workloads import ACCOUNT, pod, subject
