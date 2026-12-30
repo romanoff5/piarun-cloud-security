@@ -28,6 +28,14 @@ user opens the viewer.
 | Side effects during viewing | `showObject`, `showIAMManagedPolicy`, `showIAMInlinePolicy`, `showS3Object` and ACL detail popup augmented saved objects | Use shallow display-context copies rather than adding keys to saved evidence |
 | Historical intentional HTML | `{{{good_bad_icon ...}}}` produces an icon helper's fixed `<i>` element | Retained under a narrowly validated, static `SafeString` exception. The helper strips unsafe class-name characters |
 
+## Formatting in the texts of rules (2026-12-30)
+
+`inc-scoutsuite/rule_text.js` formats the rationale and remediation of a finding (X-92). These texts stay untrusted, because a
+ruleset can come from anybody. The helper `rule_text` keeps only `code`, `samp`, `b`, `ul`, `ol`, `li` and `br` without any
+attribute, and the entities `&lt;`, `&gt;` and `&amp;`. It escapes everything between them and closes what is open. The result
+is a second, narrow `SafeString` exception, and it still goes through `sanitizeReportHTML()`. `tools/verify_rule_texts.js`
+checks hostile texts and the texts of all rules, in the same CI gate as the other checks.
+
 ## Browser boundary and design decisions
 
 `inc-scoutsuite/report_sanitizer.js` is loaded before `scoutsuite.js`.

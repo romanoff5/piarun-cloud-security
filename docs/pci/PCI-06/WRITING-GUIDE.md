@@ -67,7 +67,7 @@ No claim of compliance with a benchmark, and no text, title or order of one. Con
 
 ## Form
 
-- `rationale` and `remediation` may use `<code>`, `<b>`, `<br>`, `<ul>` and `<li>`. Nothing else, no links, no attributes. Write `&lt;` for `<`.
+- `rationale` and `remediation` may use `<code>`, `<b>`, `<br>`, `<ul>` and `<li>`. Nothing else, no links, no attributes. Write `&lt;` for `<`. The report shows any other tag as text, except `<ol>` and `<samp>` of older texts.
 - Names of fields, values and actions stand in `<code>`.
 - The title is plain text.
 - JSON in UTF-8 with four spaces.

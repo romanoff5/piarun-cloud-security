@@ -4,6 +4,12 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Formatting of rule texts in the report (2026-12-30)
+
+- X-92 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), for all providers. **Before:** the report showed tags such as `<code>` in rationales and remediations as text, in 150 rule files. **After:** seven plain tags without attributes are shown as formatting. Everything else stays escaped, see the [audit](docs/modernization/M09_B_XSS_AUDIT.md#formatting-in-the-texts-of-rules-2026-12-30).
+- No rule, text, finding or report field changed, only the display.
+- Checks: `tools/verify_rule_texts.js` with 18 hostile texts and all 1,213 texts of rules, new in the XSS gate; four deliberate faults make it fail. A synthetic report in Chrome: the formatting is right, a hostile text runs nothing, no external request. The XSS and end-to-end gates passed on Windows, where the DOM check in Chromium is not available. Rollback: revert the commit.
+
 ## AWS rules about messaging and certificates (2026-12-30)
 
 - [Ticket 37](.scratch/pci-01r/issues/37-rules-messaging-compute.md), done in two steps. **Step 1, before:** seven rule files for ACM, SES, SNS and SQS had texts and conditions of Scout Suite. **After:** a separate session wrote them anew from a [requirement](.scratch/pci-06/messaging-requirement.md), without seeing the old files. Two of them are accepted samples. The eighth file, `acm-certificate-with-close-expiration-date`, is our own rule and stays.
