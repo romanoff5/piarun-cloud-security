@@ -25,7 +25,9 @@ LIMITS = [
     {'IpAddress': {'aws:SourceIp': '198.51.100.0/24'}}, {'IpAddress': {'aws:SourceIp': ['10.0.0.0/8', '2001:db8::/32']}},
     {'IpAddress': {'aws:SourceIp': ['8.8.8.0/24', '8.0.0.0/8', '2600::/32']}}, {'IpAddress': {'aws:SourceIp': 'fc00::/7'}},
     {'Bool': {'aws:SecureTransport': 'true'}, 'StringEquals': {'aws:SourceVpc': 'vpc-1'}},
-    {'Unreadable': 'x', 'StringEquals': {'aws:SourceVpc': 'vpc-1'}}]
+    {'Unreadable': 'x', 'StringEquals': {'aws:SourceVpc': 'vpc-1'}},
+    {'ArnLike': {'aws:SourceArn': f'arn:aws:sns:*:{ACCOUNT}:*'}}, {'ArnEquals': {'aws:SourceArn': f'arn:aws:sns:eu-*:{ACCOUNT}:x'}},
+    {'ForAnyValue:ArnLike': {'aws:SourceArn': [f'arn:aws:sns:*:{ACCOUNT}:*', f'arn:aws:sqs:eu-west-1:{ACCOUNT}:*']}}]
 OPEN = [
     {}, None, {'ArnLike': {'aws:SourceArn': 'arn:aws:sns:*:*:x'}}, {'Bool': {'aws:SecureTransport': 'true'}},
     {'StringEquals': {'s3:x-amz-acl': 'private'}},
@@ -38,7 +40,12 @@ OPEN = [
     {'IpAddress': {'aws:SourceIp': '0.0.0.0/0'}}, {'IpAddress': {'aws:SourceIp': '0.0.0.0/1'}},
     {'IpAddress': {'aws:SourceIp': ['198.51.100.0/24', '::/0']}}, {'IpAddress': {'aws:VpcSourceIp': '10.0.0.0/8'}},
     {'IpAddress': {'aws:SourceIp': '64.0.0.0/7'}}, {'IpAddress': {'aws:SourceIp': '2600::/31'}},
-    {'IpAddress': {'aws:SourceIp': []}}]
+    {'IpAddress': {'aws:SourceIp': []}},
+    {'StringLike': {'aws:SourceArn': f'arn:aws:sns:*:{ACCOUNT}:*'}},  # Here "*" also matches ":" and another account.
+    {'ArnLike': {'aws:SourceArn': 'arn:aws:sns:*:1111*:*'}}, {'ArnLike': {'aws:SourceArn': f'arn:aws:*:*:{ACCOUNT}:*'}},
+    {'ArnLike': {'aws:SourceArn': 'arn:aws:s3:*:*:bucket'}}, {'ArnLike': {'aws:SourceArn': f'arn:aws:sns:*:*:{ACCOUNT}:x'}},
+    {'ArnLike': {'aws:SourceArn': [f'arn:aws:sns:*:{ACCOUNT}:*', 'arn:aws:sns:*:*:*']}},
+    {'ArnLike': {'aws:PrincipalArn': f'arn:aws:iam:*:{ACCOUNT}:user/${{aws:username}}'}}]
 
 
 @pytest.mark.parametrize('condition', LIMITS, ids=str)

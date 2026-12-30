@@ -136,7 +136,7 @@ whose `AWS` holds one or several.
 | `containAtLeastOneAction` | It covers one of several actions |
 | `isCrossAccount`, `isSameAccount` | At least one principal does not belong to the expected account, or at least one does. `*` belongs to no account |
 | `isAccountRoot` | The principal is the expected account as a whole, by its number or as `root` |
-| `allowsEveryone` | The principal is everyone, and no condition limits who it is. A condition such as `aws:SecureTransport` limits nobody |
+| `allowsEveryone` | The principal is everyone, and no condition limits who it is. A limit is a fixed value of a key that names the caller or its network. A wildcard may follow a fixed account or organization; with `ArnEquals` and `ArnLike`, it may also stand for the Region before the account. A condition such as `aws:SecureTransport` limits nobody |
 
 A statement without what the operator asks for is unknown.
 

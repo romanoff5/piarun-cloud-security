@@ -13,6 +13,7 @@ The rules for public Get, List, Put and Delete skipped every statement with a co
 
 - New operator `allowsEveryone`. It follows the definition of "public" of AWS: only a fixed value of a key that names the caller or its network limits a statement.
 - A wildcard after a fixed account or organization counts as a limit, although AWS calls some of these public. `s3-bucket-effective-public-exposure` shows the answer of AWS.
+- Since 2026-12-30 (E-73), a wildcard for the Region before a fixed account is a limit too, with `ArnEquals` and `ArnLike` only.
 - Not in scope: the rule for all actions and the rules for SNS, SQS, SES and IAM, which keep their own list of keys (X-11).
 
 ## Tests
