@@ -952,7 +952,7 @@
         "rds-instance-single-az.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "rds-instance-storage-not-encrypted.json": [
@@ -982,13 +982,13 @@
         "redshift-cluster-no-version-upgrade.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "redshift-cluster-publicly-accessible.json": [
             {
                 "enabled": true,
-                "level": "warning"
+                "level": "danger"
             }
         ],
         "redshift-parameter-group-logging-disabled.json": [
@@ -1066,7 +1066,7 @@
                     "warning"
                 ],
                 "enabled": true,
-                "level": "warning"
+                "level": "danger"
             },
             {
                 "args": [
@@ -1745,7 +1745,7 @@
         "efs-filesystem-not-encrypted.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "s3-bucket-public-access-block-incomplete.json": [
@@ -2357,7 +2357,7 @@
         "msk-cluster-publicly-accessible.json": [
             {
                 "enabled": true,
-                "level": "warning"
+                "level": "danger"
             }
         ],
         "msk-cluster-unauthenticated-access.json": [

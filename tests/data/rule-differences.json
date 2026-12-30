@@ -88,19 +88,67 @@
     "decision": "E-68, decision A"
   },
   {
+    "rule": "msk-cluster-publicly-accessible",
+    "kind": "setting",
+    "number": 1,
+    "digest": "626ae82ce41b5936",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-no-version-upgrade",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0ae0c88594d5fe93",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-publicly-accessible",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f63bed4bfc98d169",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 1,
-    "digest": "0c8411d2076d8599",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, so its entry is gone",
-    "decision": "E-68, decision A"
+    "number": 7,
+    "digest": "074a18aacb816a38",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, and six levels change",
+    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 1,
-    "digest": "e18cd9e33654c889",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, so its entry is gone",
-    "decision": "E-68, decision A"
+    "number": 7,
+    "digest": "c623119049a3bb49",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, and six levels change",
+    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71"
+  },
+  {
+    "rule": "msk-cluster-publicly-accessible",
+    "kind": "finding",
+    "number": 4,
+    "digest": "ccf26973142287a3",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-no-version-upgrade",
+    "kind": "finding",
+    "number": 23,
+    "digest": "b231ea4180803e22",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-publicly-accessible",
+    "kind": "finding",
+    "number": 23,
+    "digest": "91854f65809bd4af",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
   }
 ]
