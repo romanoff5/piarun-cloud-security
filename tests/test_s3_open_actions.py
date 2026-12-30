@@ -42,7 +42,7 @@ def outcomes(ruleset, **statement):
     return {short[name]: finding.items[0].outcome for name, finding in findings.items()}
 
 
-@pytest.mark.parametrize(('actions', 'reported'), CASES, ids=lambda value: str(value)[:40])
+@pytest.mark.parametrize(('actions', 'reported'), CASES, ids=[str(actions) for actions, _ in CASES])
 def test_an_open_statement_is_reported_once_for_what_it_allows(ruleset, actions, reported):
     found = outcomes(ruleset, **actions)
     assert {name for name, outcome in found.items() if outcome is Outcome.INSECURE} == reported

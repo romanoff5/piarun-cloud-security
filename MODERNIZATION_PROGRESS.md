@@ -10,7 +10,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **New permissions, approved by the owner:** `logs:DescribeDeliverySources` and `logs:DescribeDeliveries`, both of the level "List". **Replace both files of the [policy](docs/aws-policy/README.md):** one other action moved from the first to the second. With the old policy the finding stays, and the report names the refused question as a gap.
 - New fields of a bucket: `log_delivery_status` (`configured`, `none`, `unknown`) and `log_delivery_destinations`. One request for each Region with buckets, and a second one only where S3 access logs have a source. Older reports have no such field and keep their findings.
 - The writer session changed texts and condition from a [requirement](.scratch/pci-06/log-delivery-requirement.md). Three approved differences, all from one made-up bucket.
-- Checks, Python 3.14 on Windows: `tests/contract/test_aws_s3_log_delivery.py`, the recorded collection of S3 (only the new fields and the new request), the tests of policy and catalogue, all tests that read rule files, and the gates of ticket 35. Not tried with a real account. The full CI has not run for this yet. Rollback: revert the commit, and the policy with it.
+- Checks, Python 3.14 on Windows: `tests/contract/test_aws_s3_log_delivery.py`, the recorded collection of S3 (only the new fields and the new request), the tests of policy and catalogue, all tests that read rule files, and the gates of ticket 35. Not tried with a real account. Pushed to `main` with the two entries below. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52807938278): **failed on Linux and Windows**, although all 7,938 tests passed on each. The test of X-96 made names from a set, whose order differs between processes, so the check that no process loses a test refused the run. The names are fixed now, and the whole suite has the same names with different hash seeds. Rollback: revert the commit, and the policy with it.
 
 ## Better advice for RDS, and every action of Amazon S3 (2026-12-30)
 
@@ -19,7 +19,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **X-96, before:** an open bucket policy statement with `S3:*` or with `NotAction` had four findings of `s3-bucket-world-policy-arg`; the rule for all actions had none or was unknown. **After:** one finding of `s3-bucket-world-policy-star`. **Accounts with such statements have fewer findings of level "danger" for the same fault**, and their saved exceptions for the four rules have no effect on the new finding.
 - The new operator `containEveryAction` is in the [rule format](docs/pci/RULE-FORMAT.md). Old operators answer as before. A user's own ruleset does not have to change.
 - X-97 is repaired, see above. X-98 is new and open: open statements with only rare actions.
-- Checks, Python 3.14 on Windows: `tests/test_s3_open_actions.py`, the operator tests, all tests that read rule files, the comparison (no new difference; its made-up data has neither form), and the gates of ticket 35. The full CI has not run for this yet. Rollback: revert the commit of each repair.
+- Checks, Python 3.14 on Windows: `tests/test_s3_open_actions.py`, the operator tests, all tests that read rule files, the comparison (no new difference; its made-up data has neither form), and the gates of ticket 35. The full CI is named in the entry about S3 access logs above. Rollback: revert the commit of each repair.
 
 ## Two repaired rules for RDS instances (2026-12-30)
 
@@ -27,7 +27,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **X-93, before:** `rds-instance-no-minor-upgrade` skipped SQL Server Standard. **After:** it judges every engine. **Accounts can have new findings of level "danger"**, and an instance of this edition without a value is unknown and no longer secure.
 - **X-94, before:** an instance of a new Aurora cluster could look unencrypted, because `StorageEncrypted` is false with a key that AWS owns. **After:** `StorageEncryptionType` is collected from the same answer of `DescribeDBInstances`, without a new request or permission, and the report shows it. `sse-rds` is no finding of `rds-instance-storage-not-encrypted`. Without a type, as in older reports or with an older SDK, the finding stays.
 - **Differences:** three approved ones for each rule, all from one made-up instance each. The recorded collection of RDS has the new field and nothing else. No rule about DocumentDB, Neptune or snapshots is affected.
-- Checks, Python 3.14 on Windows: `tests/test_rds_rule_repairs.py`, all tests that read rule files, the comparison, and the gates of ticket 35. The full CI has not run for this yet. Rollback: revert the commit of each repair.
+- Checks, Python 3.14 on Windows: `tests/test_rds_rule_repairs.py`, all tests that read rule files, the comparison, and the gates of ticket 35. The full CI is named in the entry about S3 access logs above. Rollback: revert the commit of each repair.
 
 ## AWS rules about storage and databases (2026-12-30)
 
