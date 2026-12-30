@@ -25,6 +25,9 @@ if TYPE_CHECKING:
 
 _NAMESPACES = ApiResource('', 'namespaces')
 _NETWORK_POLICIES = ApiResource('networking.k8s.io', 'networkpolicies')
+_POD_CONTROLLERS = frozenset({
+    ApiResource('apps', 'daemonsets'), ApiResource('apps', 'statefulsets'), ApiResource('batch', 'jobs'),
+})
 _VERIFIED_LISTS = frozenset({ApiResource('', 'nodes'),
                             ApiResource('storage.k8s.io', 'storageclasses'),
                             ApiResource('admissionregistration.k8s.io', 'validatingadmissionpolicies'),
@@ -142,6 +145,8 @@ class KubernetesProvider:
             yield Setting(place, ('networkPolicyLists', namespace), True)
         if complete and key in _VERIFIED_LISTS:
             yield Setting(place, ('verifiedLists', key.name), True)
+        if complete and key in _POD_CONTROLLERS and namespace is not None:
+            yield Setting(place, ('workloadControllerLists', namespace, key.name), True)
 
     def _place(self, service: str) -> Place:
         return replace(self._session.account, service=service, region=GLOBAL)

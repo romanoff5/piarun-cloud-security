@@ -1,6 +1,6 @@
 # PCI-10A.28 — Approve intended workload privileges exactly
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.07](07-workloads.md). The owner approved the decision below on 2026-12-30.
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-13 (Medium).
@@ -62,3 +62,17 @@ A profile without approvals gives the present results. Revert the commit to roll
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+The guarded workload, collection, compatibility and engine selection passed 263 tests, including 18 new cases. Architecture passed.
+Exact approvals bind the control and workload kind, namespace, name and each applicable flag or member. A Pod-level HostProcess
+declaration requires approvals for all affected containers. Inherited writable-root approval requires the template to declare the same
+value. An incomplete list cannot establish controller approval.
+
+The Kubernetes 1.37.4 [DaemonSet](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/controller/daemon/daemon_controller.go),
+[StatefulSet](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/controller/statefulset/stateful_set_utils.go) and
+[Job](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/controller/job/job_controller.go) controllers own Pods directly. The
+[controller reference helper](https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/apimachinery/pkg/apis/meta/v1/controller_ref.go)
+sets kind, API version, name, UID and the controller flag. The projection retains those fields only. Reports explicitly retain the
+declared-reference nature of the evidence. The [permission matrix](../permissions-v1.md) uses the already approved lists.

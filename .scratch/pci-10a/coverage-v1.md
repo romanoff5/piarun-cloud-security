@@ -39,6 +39,10 @@ Explicit unapproved WI-10, WI-14, WI-16 and NET-06 declarations remain flagged w
 [PCI-10A.20](issues/20-label-coverage.md) adds explicit Pod and Namespace label coverage. A selector or enforcement check that needs an
 uncovered key remains unknown unless observed evidence already determines the decision. Known empty selectors still match.
 
+[PCI-10A.28](issues/28-workload-approvals.md) implements exact approval scope for WI-01, WI-03, WI-04, WI-05 and WI-11. A Pod may
+inherit an approved setting from a same-namespace DaemonSet, StatefulSet or Job with a matching UID, complete collection and a matching
+template declaration. The reference does not establish runtime origin. Deployment-owned ReplicaSets are outside the collection boundary.
+
 [PCI-10A.07](issues/07-workloads.md) implements `KSPM-WI-01`–`KSPM-WI-16` and `KSPM-WH-01`–`KSPM-WH-04` as rule IDs.
 The tests cover all four outcomes for each rule and use the read-only W projection. The Pod and controller declarations remain separate
 check subjects. Profiles target Kubernetes 1.36 and 1.37 policy semantics. Version-dependent structured AppArmor, proc mount, probe host

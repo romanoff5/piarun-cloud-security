@@ -5,10 +5,11 @@ from __future__ import annotations
 from piarun.rules.kubernetes.workload_evidence import (
     ABSENT, Decision, Observation, decision, document, entries, field, names, unknown,
 )
+from piarun.rules.kubernetes.workload_profile import HOST_NAMESPACE_FLAGS
 
 
 def host_namespaces(observed: Observation) -> Decision:
-    flags = {name: field(observed.pod, name, bool) for name in ('hostNetwork', 'hostPID', 'hostIPC')}
+    flags = {name: field(observed.pod, name, bool) for name in HOST_NAMESPACE_FLAGS}
     return decision(not any(value is True for value in flags.values()), **flags)
 
 

@@ -31,7 +31,7 @@ requires separate cluster-wide authorization for the namespaced resource and is 
 | P13 | `rbac.authorization.k8s.io/v1` | `rolebindings` | `list` | Identity, subject references and `roleRef`. |
 | P19 | `batch/v1` | `jobs` | `list` | Object identity and the workload-template fields in `W` below. |
 | P20 | `batch/v1` | `cronjobs` | `list` | Object identity and the nested job workload-template fields in `W` below. |
-| P22 | `core/v1` | `pods` | `list` | Live Pod equivalents of `W` and the Pod labels required by network selection. |
+| P22 | `core/v1` | `pods` | `list` | Live Pod equivalents of `W`, the label keys needed for network selection, and the declared controlling owner kind, API version, name, UID and controller flag for exact approval scope. |
 
 `W` denotes P08, P09, P10, P19, P20 and P22. Project only the applicable fields below for enabled controls. Templates and live Pods are
 distinct subjects. Standalone ReplicaSet and PodTemplate definitions and arbitrary CRDs are outside v1.1.

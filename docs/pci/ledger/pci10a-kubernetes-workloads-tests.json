@@ -3,8 +3,10 @@
   "ticket": ".scratch/pci-10a/issues/07-workloads.md",
   "date": "2026-12-30",
   "kind": "contract-test",
-  "files": ["tests/test_pci_10a_workloads.py", "tests/test_pci_10a_workload_boundaries.py", "tests/test_pci_10a_workload_os.py"],
+  "files": ["tests/test_pci_10a_workloads.py", "tests/test_pci_10a_workload_boundaries.py", "tests/test_pci_10a_workload_os.py",
+            "tests/test_pci_10a_workload_approvals.py"],
   "sources": [
+    {"type": "provider-documentation", "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/", "used_for": "Exact same-namespace owner identity and declared evidence limits in PCI-10A.28"},
     {
       "type": "requirement",
       "reference": ".scratch/pci-10a/coverage-v1.md",

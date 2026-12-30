@@ -14,6 +14,8 @@ from piarun.providers.kubernetes.resource_fields import LABELED, LABELS, RESOURC
 
 
 _NAMESPACES = ApiResource('', 'namespaces')
+_PODS = ApiResource('', 'pods')
+_OWNER_REFERENCE = {'apiVersion': str, 'kind': str, 'name': str, 'uid': str, 'controller': bool}
 
 
 class InvalidProjection(ValueError):
@@ -27,6 +29,8 @@ def normalize(place: Place, request: ListRequest, item: Mapping[str, object],
     metadata = {'name': str, 'uid': str, 'namespace': str}
     if key in LABELED:
         metadata['labels'] = LABELS
+    if key == _PODS:
+        metadata['ownerReference'] = _OWNER_REFERENCE
     _, fields = RESOURCE_FIELDS[key]
     _validate(item, {'metadata': metadata, 'apiVersion': str, **fields})
     meta = item.get('metadata', {})
@@ -44,6 +48,8 @@ def normalize(place: Place, request: ListRequest, item: Mapping[str, object],
         properties['namespace'] = request.namespace
     if key in LABELED:
         properties['labelCoverage'] = _label_coverage(meta.get('labels', {}), label_coverage)
+    if 'ownerReference' in meta:
+        properties['ownerReference'] = meta['ownerReference']
     return Resource(ref, name=name, tags=meta.get('labels'), properties=properties)
 
 

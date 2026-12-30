@@ -4,6 +4,7 @@
   "date": "2026-12-30",
   "kind": "component",
   "files": [
+    "piarun/rules/kubernetes/workload_approvals.py",
     "piarun/rules/kubernetes/budgets.py",
     "piarun/rules/kubernetes/confinement.py",
     "piarun/rules/kubernetes/images.py",
@@ -14,6 +15,7 @@
     "piarun/rules/kubernetes/workloads.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/28-workload-approvals.md", "used_for": "Exact approvals and same-instance controller template evidence"},
     {
       "type": "requirement",
       "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md",
