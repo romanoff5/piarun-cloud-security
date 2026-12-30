@@ -44,7 +44,8 @@ class ScaleReader(Reader):
             'podSelector': {} if dense else {'matchLabels': {'cohort': str(i)}},
             'policyTypes': ['Ingress', 'Egress'],
         }) for i in range(cohorts)]
-        super().__init__({NAMESPACES: [page(item('team-a', 'namespace-uid'))], _POLICIES: [page(*policies)]})
+        super().__init__({NAMESPACES: [page(item('team-a', 'namespace-uid'), label_coverage='all')],
+                          _POLICIES: [page(*policies)]})
         self.pods, self.cohorts = pods, cohorts
 
     async def read_page(self, request):
@@ -55,7 +56,7 @@ class ScaleReader(Reader):
         start = int(request.continuation or '0')
         stop = min(start + PAGE_SIZE, self.pods)
         pods = tuple(_pod(number, self.cohorts) for number in range(start, stop))
-        return page(*pods, continuation=str(stop) if stop < self.pods else None)
+        return page(*pods, continuation=str(stop) if stop < self.pods else None, label_coverage=frozenset({'cohort'}))
 
 
 def measure(pods, cohorts, memory, dense, candidate):

@@ -63,6 +63,10 @@ reporting depends on `model` and `contracts`. The compatibility bridge stays on 
 
 ### Assessment and saved evidence
 
+Pod and Namespace pages declare either all label keys or a set of keys covered by the projection. Unspecified coverage proves no keys.
+Covered but omitted keys are known absent. A returned key outside the declared coverage invalidates the item. Network and admission
+selectors preserve unknown coverage unless a covered requirement already makes the conjunction false.
+
 Rules decide from normalized observations and record `CheckedItem` evidence with source and observed attributes. For evidence required from
 another service, its gap must make the item unknown and any emitted finding gap must belong to the finding's service. The engine already adds
 local service and account gaps. Unreadable inventory can hide an insecure resource, so report incompleteness independently of the flagged count.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 from urllib.parse import urlencode
 
 from piarun.providers.kubernetes.capabilities import ApiResource
@@ -12,6 +12,7 @@ from piarun.providers.kubernetes.rbac import collection_path
 
 
 PAGE_SIZE = 250
+LabelCoverage = frozenset[str] | Literal['all'] | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,12 +35,19 @@ class ListRequest:
 
 @dataclass(frozen=True, slots=True)
 class ProjectedPage:
-    """Only approved fields, projected before receipt. A missing continuation terminates the list."""
+    """Projected list page. Unspecified label coverage does not attest to any key."""
 
     items: tuple[Mapping[str, object], ...]
     resource_version: str
     continuation: str | None = None
     complete: bool = True
+    label_coverage: LabelCoverage = None
+
+
+def valid_label_coverage(coverage: object) -> bool:
+    return coverage is None or (type(coverage) is str and coverage == 'all') or (
+        type(coverage) is frozenset and all(type(key) is str and key and key.isprintable() for key in coverage)
+    )
 
 
 class ProjectedListReader(Protocol):

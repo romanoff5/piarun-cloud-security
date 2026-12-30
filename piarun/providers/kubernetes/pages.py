@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from piarun.model import Gap, GapStatus, Place, Resource
 from piarun.providers.kubernetes.auth import SessionError
 from piarun.providers.kubernetes.normalize import InvalidProjection, normalize
-from piarun.providers.kubernetes.projection import ListRequest, ProjectedListReader, ProjectedPage
+from piarun.providers.kubernetes.projection import ListRequest, ProjectedListReader, ProjectedPage, valid_label_coverage
 from piarun.providers.kubernetes.rbac import require_read
 
 if TYPE_CHECKING:
@@ -107,6 +107,7 @@ def _valid_page(page: ProjectedPage) -> bool:
         and type(page.resource_version) is str and bool(page.resource_version)
         and (page.continuation is None or type(page.continuation) is str and bool(page.continuation))
         and type(page.complete) is bool
+        and valid_label_coverage(page.label_coverage)
     )
 
 
@@ -114,7 +115,7 @@ def _records(place: Place, request: ListRequest, page: ProjectedPage, snapshot: 
     invalid = False
     for item in page.items:
         try:
-            resource = normalize(place, request, item)
+            resource = normalize(place, request, item, page.label_coverage)
         except InvalidProjection:
             invalid = True
             continue

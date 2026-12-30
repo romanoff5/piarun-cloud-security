@@ -34,11 +34,12 @@ PROFILE = ClusterProfile('cluster-v1.1-test', AS_OF, NamespacePolicy(
 def projected(resource, name, **fields):
     group = ADMISSION_GROUP if resource.startswith('validatingadmissionpolic') else ''
     labels = fields.pop('labels', None)
+    coverage = fields.pop('label_coverage', 'all')
     meta = {'name': name, 'uid': f'uid-{name}'}
     if labels is not None:
         meta['labels'] = labels
     place = CLUSTER if resource == 'nodes' else ADMISSION
-    return normalize(place, ListRequest(ApiResource(group, resource), None), {'metadata': meta, **fields})
+    return normalize(place, ListRequest(ApiResource(group, resource), None), {'metadata': meta, **fields}, coverage)
 
 
 def namespace(name='team-a', **settings):

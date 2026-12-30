@@ -8,7 +8,7 @@ from piarun.model import Place, Resource, ResourceRef
 from piarun.providers.kubernetes.auth import SessionError
 from piarun.providers.kubernetes.capabilities import ApiResource
 from piarun.providers.kubernetes.discovery_formats import group_version
-from piarun.providers.kubernetes.projection import ListRequest
+from piarun.providers.kubernetes.projection import LabelCoverage, ListRequest, valid_label_coverage
 from piarun.providers.kubernetes.rbac import collection_path
 from piarun.providers.kubernetes.resource_fields import LABELED, LABELS, RESOURCE_FIELDS
 
@@ -20,7 +20,8 @@ class InvalidProjection(ValueError):
     """The reader returned evidence outside its declared shape or scope."""
 
 
-def normalize(place: Place, request: ListRequest, item: Mapping[str, object]) -> Resource:
+def normalize(place: Place, request: ListRequest, item: Mapping[str, object],
+              label_coverage: LabelCoverage = None) -> Resource:
     """Map an approved object using account, API resource, scope and name, preserving the object UID."""
     key = request.resource
     metadata = {'name': str, 'uid': str, 'namespace': str}
@@ -41,7 +42,20 @@ def normalize(place: Place, request: ListRequest, item: Mapping[str, object]) ->
     properties.update({'uid': uid, 'apiVersion': api_version})
     if request.namespace is not None:
         properties['namespace'] = request.namespace
+    if key in LABELED:
+        properties['labelCoverage'] = _label_coverage(meta.get('labels', {}), label_coverage)
     return Resource(ref, name=name, tags=meta.get('labels'), properties=properties)
+
+
+def _label_coverage(labels: Mapping, coverage: LabelCoverage) -> str | tuple[str, ...]:
+    if not valid_label_coverage(coverage):
+        raise InvalidProjection()
+    if coverage == 'all':
+        return coverage
+    keys = coverage or frozenset()
+    if not keys.issuperset(labels):
+        raise InvalidProjection()
+    return tuple(sorted(keys))
 
 
 def _valid_identity(key: ApiResource, name: str, uid: str) -> bool:

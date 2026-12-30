@@ -32,7 +32,7 @@ PROFILE = NetworkProfile('network-v1.1-test', ServicePolicy(frozenset(), frozens
 ))
 
 
-def projected(resource, spec, *, scope=('team-a', 'app'), labels=None):
+def projected(resource, spec, *, scope=('team-a', 'app'), labels=None, label_coverage='all'):
     namespace, name = scope
     place = {'pods': WORKLOADS, 'namespaces': ADMISSION}.get(resource, NETWORK)
     group = 'networking.k8s.io' if resource in ('ingresses', 'networkpolicies') else ''
@@ -42,7 +42,7 @@ def projected(resource, spec, *, scope=('team-a', 'app'), labels=None):
     if labels is not None:
         metadata['labels'] = labels
     item = {'metadata': metadata} if spec is None else {'metadata': metadata, 'spec': spec}
-    return normalize(place, ListRequest(ApiResource(group, resource), namespace), item)
+    return normalize(place, ListRequest(ApiResource(group, resource), namespace), item, label_coverage)
 
 
 def assess(control, resources, *, profile=PROFILE, complete=('team-a',), version='v1.37.4'):

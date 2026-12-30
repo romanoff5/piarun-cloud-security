@@ -31,8 +31,8 @@ def item(name, uid, namespace=None, **fields):
     return {'metadata': metadata, **fields}
 
 
-def page(*items, version='35', continuation=None, complete=True):
-    return ProjectedPage(items, version, continuation, complete)
+def page(*items, version='35', continuation=None, complete=True, label_coverage=None):
+    return ProjectedPage(items, version, continuation, complete, label_coverage)
 
 
 class Reader:

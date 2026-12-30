@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from piarun.model import Inventory, Resource
 from piarun.model.tree import Branch
+from piarun.rules.kubernetes.label_evidence import LabelEvidence, UncoveredLabels, read_labels
 from piarun.rules.kubernetes.network_evidence import POLICY, declaration, name_of, spec_of, value_or
 from piarun.rules.kubernetes.network_peers import breadth
 from piarun.rules.kubernetes.network_profile import BroadRuleApproval, Direction, NamespacedName, NetworkPolicyProfile
@@ -44,7 +45,7 @@ def _list_complete(resource: Resource, inventory: Inventory, namespace: str) -> 
     return observed is True and not any(gap.operation in (None, path) for gap in inventory.gaps_of('network'))
 
 
-def _selects(policy: Resource, labels: Mapping, direction: Direction) -> dict | None:
+def _selects(policy: Resource, labels: LabelEvidence, direction: Direction) -> dict | None:
     spec = spec_of(policy)
     types = _directions(spec)
     if direction not in types:
@@ -56,6 +57,21 @@ def _selects(policy: Resource, labels: Mapping, direction: Direction) -> dict | 
             'podSelector': {} if definition is ABSENT else definition}
 
 
+def _selection_evidence(policies: Iterator[Resource], labels: LabelEvidence, direction: Direction) -> dict:
+    selected, unresolved = [], []
+    for policy in policies:
+        try:
+            match = _selects(policy, labels, direction)
+            if match is not None:
+                selected.append(match)
+        except UncoveredLabels as error:
+            unresolved.append({'policy': policy.ref.id, 'reason': str(error), 'uncoveredLabelKeys': error.keys})
+        except Unobserved as error:
+            unresolved.append({'policy': policy.ref.id, 'reason': str(error)})
+    return {'direction': direction, 'podLabels': labels.values, 'selectingPolicies': tuple(selected),
+            'unresolvedPolicies': tuple(unresolved)}
+
+
 def pod_isolation(resource: Resource, inventory: Inventory, profile: NetworkPolicyProfile, direction: Direction) -> Decision:
     spec, namespace = spec_of(resource), name_of(resource).namespace
     if value_or(spec, 'hostNetwork', bool, False):
@@ -64,19 +80,10 @@ def pod_isolation(resource: Resource, inventory: Inventory, profile: NetworkPoli
         return inapplicable('NamespaceOutsideNetworkPolicy', direction=direction)
     if profile.supported_directions is None or direction not in profile.supported_directions:
         return unknown('NetworkPolicyCapabilityUnavailable', direction=direction)
-    labels, selected, unresolved = resource.tags or {}, [], []
-    for policy in _namespace_policies(resource, inventory, namespace):
-        try:
-            match = _selects(policy, labels, direction)
-            if match is not None:
-                selected.append(match)
-        except Unobserved as error:
-            unresolved.append({'policy': policy.ref.id, 'reason': str(error)})
-    evidence = {'direction': direction, 'podLabels': labels, 'selectingPolicies': tuple(selected),
-                'unresolvedPolicies': tuple(unresolved)}
-    if selected:
+    evidence = _selection_evidence(_namespace_policies(resource, inventory, namespace), read_labels(resource), direction)
+    if evidence['selectingPolicies']:
         return decision(True, **evidence)
-    if unresolved or not _list_complete(resource, inventory, namespace):
+    if evidence['unresolvedPolicies'] or not _list_complete(resource, inventory, namespace):
         return unknown('NetworkPolicySelectionIncomplete', **evidence)
     return decision(False, reason='PodUnselected', **evidence)
 

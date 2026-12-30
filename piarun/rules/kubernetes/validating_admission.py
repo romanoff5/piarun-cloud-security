@@ -10,6 +10,7 @@ from piarun.rules.kubernetes.admission_bindings import (
 )
 from piarun.rules.kubernetes.cluster_evidence import POLICY, observations, server_version, verified_list
 from piarun.rules.kubernetes.cluster_profile import ValidatingPolicy
+from piarun.rules.kubernetes.label_evidence import UncoveredLabels
 from piarun.rules.kubernetes.workload_evidence import (
     ABSENT, Decision, Unobserved, decision, field, inapplicable, minor_version, unknown,
 )
@@ -66,6 +67,9 @@ def _assess_targets(observed: ObservedPolicy, inventory: Inventory, policy: Vali
             scope = validation_scope(observed, inventory, target.request, policy.parameter_kinds)
             result = check(scope)
             row = {'request': request, **scope.evidence(), **result.values}
+        except UncoveredLabels as error:
+            result = unknown(str(error), uncoveredLabelKeys=error.keys)
+            row = {'request': request, **result.values}
         except Unobserved as error:
             result = unknown(str(error))
             row = {'request': request, **result.values}

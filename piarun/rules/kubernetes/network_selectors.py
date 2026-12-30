@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from piarun.model import Inventory, Resource
 from piarun.model.tree import Branch
+from piarun.rules.kubernetes.label_evidence import LabelEvidence, UncoveredLabels, read_labels
 from piarun.rules.kubernetes.network_evidence import name_of, value_or
 from piarun.rules.kubernetes.network_profile import NetworkPolicyProfile
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Unobserved, document, entries
@@ -45,8 +46,16 @@ def _match(labels: Mapping, key: str, op: str, values: tuple[str, ...]) -> bool:
     return (key in labels) if op == 'Exists' else (key not in labels)
 
 
-def matches(value: object, labels: Mapping) -> bool:
-    return all(_match(labels, key, op, values) for key, op, values in selector(value))
+def matches(value: object, labels: LabelEvidence) -> bool:
+    uncovered = []
+    for key, op, values in selector(value):
+        if not labels.covers(key):
+            uncovered.append(key)
+        elif not _match(labels.values, key, op, values):
+            return False
+    if uncovered:
+        raise UncoveredLabels(uncovered)
+    return True
 
 
 def protected(resource: Resource, inventory: Inventory, profile: NetworkPolicyProfile) -> bool:
@@ -62,4 +71,4 @@ def protected(resource: Resource, inventory: Inventory, profile: NetworkPolicyPr
     record = entry.resource if isinstance(entry, Branch) else None
     if record is None or record.ref.place != admission or record.properties.get('projectionComplete', True) is not True:
         raise Unobserved('NamespaceLabelsUnavailable')
-    return matches({'matchLabels': profile.namespace_labels}, record.tags or {})
+    return matches({'matchLabels': profile.namespace_labels}, read_labels(record))

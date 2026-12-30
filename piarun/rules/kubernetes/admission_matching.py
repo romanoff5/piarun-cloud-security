@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from piarun.rules.kubernetes.cluster_profile import AdmissionRequest
+from piarun.rules.kubernetes.label_evidence import LabelEvidence
 from piarun.rules.kubernetes.network_selectors import matches, selector
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Unobserved, document, entries, field, names
 
@@ -61,7 +62,8 @@ def _resource_scope(rules: Mapping, request: AdmissionRequest, binding: bool) ->
     return None if included is None or excluded is None else True
 
 
-def match_request(value: object, request: AdmissionRequest, labels: Mapping | None, *, binding: bool = False) -> bool | None:
+def match_request(value: object, request: AdmissionRequest, labels: LabelEvidence | None,
+                  *, binding: bool = False) -> bool | None:
     """Prove scope only where resource matching and all declared selectors permit it."""
     if value is ABSENT:
         return True if binding else None

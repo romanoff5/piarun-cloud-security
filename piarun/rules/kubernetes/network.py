@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from piarun.model import CheckedItem, Evidence, Gap, GapStatus, Inventory, Level, Outcome, Place, Resource, RuleText
 from piarun.rules.kubernetes import network_ingress, network_policies, network_services
+from piarun.rules.kubernetes.label_evidence import UncoveredLabels
 from piarun.rules.kubernetes.network_evidence import INGRESS, POD, POLICY, SERVICE, name_of
 from piarun.rules.kubernetes.network_profile import NetworkProfile
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Decision, Unobserved, inapplicable, unknown
@@ -69,6 +70,8 @@ class NetworkRule:
             if namespace in self.profile.excluded_namespaces:
                 return inapplicable('NamespaceOutsideNetworkProfile', namespace=namespace)
             return self.control.evaluate(resource, inventory, self.profile)
+        except UncoveredLabels as error:
+            return unknown(str(error), uncoveredLabelKeys=error.keys)
         except Unobserved as error:
             return unknown(str(error))
 

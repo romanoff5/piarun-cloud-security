@@ -1,6 +1,6 @@
 # PCI-10A.20 — Let a projection state which labels it covers
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.06](06-collection.md), [PCI-10A.09](09-network.md), [PCI-10A.10](10-cluster.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-05 (Medium).
@@ -56,3 +56,14 @@ The page contract changes. Only test readers implement it today. Revert the comm
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+Pods and Namespaces carry coverage through normalized evidence without changes to the common model. All selector operators treat
+elided keys as unknown, while a known false conjunct decides non-selection. Empty selectors and definitely selecting network policies
+retain their outcomes. Namespace and admission checks include the missing keys in the item evidence. Extra projected label keys invalidate
+the item and make collection partial. AD-04 retains the earlier owner decision on missing deny evidence.
+
+The full guarded selection passed 1,108 tests, including 21 new label-coverage cases. Architecture passed for 1,790 files.
+The [architecture](../architecture.md#assessment-and-saved-evidence) and [coverage matrix](../coverage-v1.md) record the new contract.
+The projector trust boundary and grants are unchanged.

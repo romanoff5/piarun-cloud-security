@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from piarun.model import Inventory, Place, Resource
 from piarun.model.tree import Branch
+from piarun.rules.kubernetes.label_evidence import LabelEvidence, read_labels
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Decision, Unobserved, decision, document, unknown
 
 
@@ -40,12 +41,12 @@ def verified_list(place: Place, inventory: Inventory, kind: str) -> bool:
     return seen is True and not any(gap.operation in (None, route) for gap in inventory.gaps_of(place.service))
 
 
-def namespace_labels(place: Place, inventory: Inventory, name: str) -> Mapping | None:
+def namespace_labels(place: Place, inventory: Inventory, name: str) -> LabelEvidence | None:
     entry = inventory.look_up(place, NAMESPACE, name).value
     namespace = entry.resource if isinstance(entry, Branch) else None
     if namespace is None or namespace.ref.place != place or namespace.properties.get('projectionComplete', True) is not True:
         return None
-    return namespace.tags or {}
+    return read_labels(namespace)
 
 
 def observations(violations: tuple[Mapping, ...], unresolved: tuple[Mapping, ...], **evidence) -> Decision:

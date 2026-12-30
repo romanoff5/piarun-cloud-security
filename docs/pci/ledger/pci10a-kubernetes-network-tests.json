@@ -4,12 +4,14 @@
   "date": "2026-12-29",
   "kind": "contract-test",
   "files": [
+    "tests/test_pci_10a_label_coverage.py",
     "tests/test_pci_10a_network.py",
     "tests/test_pci_10a_network_collection.py",
     "tests/test_pci_10a_network_exposure.py",
     "tests/test_pci_10a_network_policies.py"
   ],
   "sources": [
+    {"type": "provider-documentation", "reference": "https://kubernetes.io/docs/reference/kubernetes-api/definitions/label-selector-v1-meta/", "used_for": "Independently specified label selector conjunction and collection boundaries for PCI-10A.20"},
     {"type": "requirement", "reference": ".scratch/pci-10a/issues/26-unregistered-load-balancers.md", "used_for": "Expected source-range decisions for IPv4, IPv6 and invalid declarations"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for network decisions and permission limits"},
     {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Guarded synthetic projection, assessment and collection contracts"}

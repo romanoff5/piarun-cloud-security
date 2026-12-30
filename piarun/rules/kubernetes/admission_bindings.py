@@ -9,6 +9,7 @@ from piarun.model import Inventory, Resource
 from piarun.rules.kubernetes.admission_matching import match_request
 from piarun.rules.kubernetes.admission_parameters import parameter_handling
 from piarun.rules.kubernetes.cluster_evidence import BINDING, namespace_labels, projected_spec, verified_list
+from piarun.rules.kubernetes.label_evidence import LabelEvidence, UncoveredLabels
 from piarun.rules.kubernetes.cluster_profile import AdmissionRequest, ParameterKind
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Unobserved, field, names
 
@@ -56,7 +57,7 @@ def _actions(binding: Mapping) -> tuple[str, ...]:
     return actions
 
 
-def _binding(policy: Mapping, binding: Resource, request: AdmissionRequest, labels: Mapping | None,
+def _binding(policy: Mapping, binding: Resource, request: AdmissionRequest, labels: LabelEvidence | None,
              kinds: tuple[ParameterKind, ...]) -> BindingObservation:
     evidence = {'binding': binding.ref.id, 'bindingUid': binding.properties.get('uid', ABSENT)}
     try:
@@ -73,6 +74,8 @@ def _binding(policy: Mapping, binding: Resource, request: AdmissionRequest, labe
             raise Unobserved('BindingMatchUnresolved')
         evidence.update(parameter_handling(policy, spec, kinds, request.namespace))
         return BindingObservation('Deny', evidence)
+    except UncoveredLabels as error:
+        return BindingObservation('Unknown', {**evidence, 'reason': str(error), 'uncoveredLabelKeys': error.keys})
     except Unobserved as error:
         return BindingObservation('Unknown', {**evidence, 'reason': str(error)})
 
@@ -82,11 +85,11 @@ class ValidationScope:
     policy_matches: bool | None
     bindings_complete: bool
     bindings: tuple[BindingObservation, ...]
-    namespace_labels: Mapping | None
+    namespace_labels: LabelEvidence | None
 
     def evidence(self) -> dict:
         return {'policyMatches': self.policy_matches, 'bindingListComplete': self.bindings_complete,
-                'namespaceLabels': self.namespace_labels if self.namespace_labels is not None else ABSENT,
+                'namespaceLabels': self.namespace_labels.values if self.namespace_labels is not None else ABSENT,
                 'bindings': tuple({'scopeResult': record.status, **record.evidence} for record in self.bindings)}
 
 
