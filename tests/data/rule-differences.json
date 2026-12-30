@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "5104ea9703e555ad",
+    "reason": "X-82: an instance behind an open network ACL is listed now",
+    "decision": "E-72"
+  },
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "exception",
+    "number": 1,
+    "digest": "529e4102fe6568ea",
+    "reason": "X-82: the finding has an item now, so there is something that an exception could name",
+    "decision": "E-72"
+  },
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "unknown looks clean",
+    "number": 1,
+    "digest": "8f829d2a3012cc58",
+    "reason": "X-82: an instance behind a closed network ACL is decided now, and is not listed",
+    "decision": "E-72"
+  }
+]

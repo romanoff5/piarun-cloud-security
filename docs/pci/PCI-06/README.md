@@ -33,7 +33,7 @@ The data is made up from the conditions of both versions, so a new branch in eit
 
 An approved difference is an entry in `tests/data/rule-differences.json`. `--entries` prints it without its reason and decision. It holds the digest of the differences, so one that comes later is not covered. An entry that nothing needs is a problem.
 
-**Limits.** For two entries no made-up data shows an insecure answer, because of faults that they have today: `ec2-security-group-whitelists-non-elastic-ips` (X-84) and the display filter `ec2-instance-with-open-nacls` (X-82). The tool names a further one. An equal answer for made-up data is no proof for every configuration.
+**Limits.** For one rule no made-up data shows an insecure answer, because of a fault that it has today: `ec2-security-group-whitelists-non-elastic-ips` (X-84). The tool names a further one. An equal answer for made-up data is no proof for every configuration.
 
 **Time:** 10 to 12 seconds without a changed rule, about 2 minutes if all 147 inherited rules have changed, measured on the owner's computer.
 
@@ -41,6 +41,6 @@ An approved difference is an entry in `tests/data/rule-differences.json`. `--ent
 
 Titles, reasons and remediations are compared with the rules of all providers of the original project. An equal sentence of three words or more counts, and so do six equal words in a row. A name of several words counts as one word.
 
-`inherited-rules.json` names the files that are still too close: 144 with texts and 127 with conditions on 2026-12-30, all of them inherited or, with a reason, asked in the only possible way. No own rule file has a hit, and none can be put on the list. Conditions count as equal also in another order or with another form of the paths. A ticket that writes a file anew removes its entry. A condition that stays equal, because a fact can be asked in one way only, keeps its entry with the reason.
+`inherited-rules.json` names the files that are still too close: 143 with texts and 126 with conditions on 2026-12-30, all of them inherited or, with a reason, asked in the only possible way. No own rule file has a hit, and none can be put on the list. Conditions count as equal also in another order or with another form of the paths. A ticket that writes a file anew removes its entry. A condition that stays equal, because a fact can be asked in one way only, keeps its entry with the reason.
 
 **Limit:** passing proves nothing by itself. A text that says the same in other words is for the review.

@@ -1,7 +1,7 @@
 # 37 — AWS rules: messaging and certificates
 
 Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: [108](108-shared-conditions.md).
+Phase: PCI-06. Size: M. Blocked by: nothing; [108](108-shared-conditions.md) is done. Waits for the owner's word.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 

@@ -71,4 +71,5 @@ CASES = {
             'default-rules': _subnet(**_both_directions(True)), 'own-rules': _subnet(**_both_directions(False)),
             'rules-not-read': _subnet()},
         'ec2-instance-with-open-nacls': {
-            'open': _reachable(allow_all_ingress_traffic='100'), 'closed': _reachable(allow_all_ingress_traffic='0')}}}
+            'open': _reachable(allow_all_ingress_traffic='100'), 'closed': _reachable(allow_all_ingress_traffic='0'),
+            'not-read': _reachable()}}}
