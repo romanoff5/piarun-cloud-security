@@ -43,8 +43,7 @@ def test_linux_declarations_and_os_applicability(version, minor, verified):
     probe = subject(pod(containers=[{'name': 'app', 'hostOverrides': [
         {'hook': 'livenessProbe', 'field': 'httpGet.host'},
     ]}]))
-    assert assess('WI-16', [probe], profile=profile, version=version).status is (
-        _FLAGGED if verified is _SECURE else _UNKNOWN)
+    assert assess('WI-16', [probe], profile=profile, version=version).status is _FLAGGED
 
 
 @pytest.mark.parametrize(('version', 'minor'), [(case.values[0], case.values[1]) for case in _VERSIONS])
@@ -78,7 +77,7 @@ def test_external_ips_and_admission_default_stay_unknown_on_forward_shapes(versi
     omitted = network_object('services', {'type': 'ClusterIP'})
     address = network_object('services', {'externalIPs': ['192.0.2.4']})
     assert network('06', [omitted], version=version).status is verified
-    assert network('06', [address], version=version).status is (_FLAGGED if verified is _SECURE else _UNKNOWN)
+    assert network('06', [address], version=version).status is _FLAGGED
     removed = replace(NETWORK, services=replace(NETWORK.services, external_ips_served=False))
     assert network('06', [omitted], version=version, profile=removed).status is _NA
     assert network('06', [address], version=version, profile=removed).status is _UNKNOWN

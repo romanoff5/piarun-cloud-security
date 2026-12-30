@@ -75,3 +75,4 @@ decision. An unresolved account with a potential approval stays unknown. Scope e
 The guarded workload, token, storage, network and condition selection passed 346 cases, including 29 new declaration cases.
 The prior default assertions now distinguish the verified versions from unreadable, 1.34 and 1.39. No permissions or shared contracts change.
 The [test ledger](../../../docs/pci/ledger/pci10a-kubernetes-version-observations.json) records the source evidence.
+The subsequent full guarded run also verifies the updated forward-1.38 compatibility assertions for explicit WI-16 and NET-06 violations.
