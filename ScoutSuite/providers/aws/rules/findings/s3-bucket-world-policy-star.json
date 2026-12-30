@@ -1,7 +1,7 @@
 {
     "description": "Bucket Policy Statement With Every S3 Action for Everyone",
     "rationale": "No action of Amazon S3 is held back in this statement, and its principal is everyone, so strangers need no AWS account to use it. If its <code>Resource</code> covers the objects, they can read, replace and delete them; if it covers the bucket itself, they can list what is inside. S3 Block Public Access or a <code>Deny</code> elsewhere can still prevent that, and the rule checks neither.",
-    "remediation": "Find out who uses the statement before you change it, for example in the server access logs, because they can lose access. Then edit the policy on the <b>Permissions</b> tab of the bucket: name the accounts, roles or AWS services in <code>Principal</code>, and list only the actions that they need in place of <code>s3:*</code> or <code>*</code>. If the principal has to stay <code>*</code>, add a <code>Condition</code> with a fixed value, such as <code>aws:PrincipalOrgID</code> for your organization, or <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> for an AWS service. Unless the content is meant for the public, switch on the four settings of S3 Block Public Access as well, and look in IAM Access Analyzer for access that is left.",
+    "remediation": "Find out who uses the statement before you change it, for example in the server access logs, because they can lose access. Then edit the policy on the <b>Permissions</b> tab of the bucket: name the accounts, roles or AWS services in <code>Principal</code>, and allow only what they need with an <code>Action</code> list, in place of <code>s3:*</code>, <code>*</code> or a <code>NotAction</code>. If the principal has to stay <code>*</code>, add a <code>Condition</code> with a fixed value, such as <code>aws:PrincipalOrgID</code> for your organization, or <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> for an AWS service. Unless the content is meant for the public, switch on the four settings of S3 Block Public Access as well, and look in IAM Access Analyzer for access that is left.",
     "references": [
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
@@ -55,12 +55,9 @@
             "Allow"
         ],
         [
-            "s3.buckets.id.policy.Statement.id.Action",
-            "containAtLeastOneOf",
-            [
-                "s3:*",
-                "*"
-            ]
+            "s3.buckets.id.policy.Statement.id.",
+            "containEveryAction",
+            "s3:*"
         ],
         [
             "_INCLUDE_(conditions/policy-statement-any-principal.json)",

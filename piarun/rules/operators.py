@@ -33,9 +33,9 @@ UNKNOWN_WITHOUT: Mapping[str, Operator] = {
     'isPublicSubnet': addresses.is_public_subnet, 'openToEveryoneWith': addresses.open_to_everyone_with,
     'portsInPortList': addresses.ports_in_port_list,
     'containAction': policies.contain_action, 'notContainAction': policies.not_contain_action,
-    'containAtLeastOneAction': policies.contain_one_action, 'isCrossAccount': policies.is_cross_account,
-    'isSameAccount': policies.is_same_account, 'isAccountRoot': policies.is_account_root,
-    'allowsEveryone': public.allows_everyone}
+    'containAtLeastOneAction': policies.contain_one_action, 'containEveryAction': policies.contain_every_action,
+    'isCrossAccount': policies.is_cross_account, 'isSameAccount': policies.is_same_account,
+    'isAccountRoot': policies.is_account_root, 'allowsEveryone': public.allows_everyone}
 SINCE: Mapping[str, Callable[[Any, Any, datetime.datetime], bool]] = {
     'olderThan': dates.older_than, 'newerThan': dates.newer_than}
 KNOWN = frozenset((*ABOUT_ABSENCE, *MET_WITHOUT, *UNKNOWN_WITHOUT, *SINCE))

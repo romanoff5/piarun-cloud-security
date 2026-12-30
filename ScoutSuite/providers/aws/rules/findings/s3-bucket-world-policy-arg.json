@@ -49,11 +49,11 @@
             "_ARG_1_"
         ],
         [
-            "s3.buckets.id.policy.Statement.id.Action",
-            "containNoneOf",
+            "not",
             [
-                "s3:*",
-                "*"
+                "s3.buckets.id.policy.Statement.id.",
+                "containEveryAction",
+                "s3:*"
             ]
         ],
         [

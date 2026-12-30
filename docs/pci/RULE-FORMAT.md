@@ -132,8 +132,9 @@ whose `AWS` holds one or several.
 
 | Operator | Met if |
 |---|---|
-| `containAction`, `notContainAction` | The statement covers the expected action, or does not. `*` and `?` are [wildcards](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html) (X-26), case does not matter, `NotAction` covers everything else. `Effect` is a question of its own |
+| `containAction`, `notContainAction` | The statement covers the expected action, or does not. `*` and `?` are [wildcards](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html) (X-26), case does not matter, `NotAction` covers everything else. An expected action with a wildcard means many, and one of them is enough. `Effect` is a question of its own |
 | `containAtLeastOneAction` | It covers one of several actions |
+| `containEveryAction` | It covers all actions that the expected one means, such as `s3:*`: one pattern of `Action` does so alone, or `NotAction` names none of them. Patterns that do so only together do not count |
 | `isCrossAccount`, `isSameAccount` | At least one principal does not belong to the expected account, or at least one does. `*` belongs to no account |
 | `isAccountRoot` | The principal is the expected account as a whole, by its number or as `root` |
 | `allowsEveryone` | The principal is everyone, and no condition limits who it is. A limit is a fixed value of a key that names the caller or its network. A wildcard may follow a fixed account or organization; with `ArnEquals` and `ArnLike`, it may also stand for the Region before the account. A condition such as `aws:SecureTransport` limits nobody |

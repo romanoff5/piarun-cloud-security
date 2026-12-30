@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Better advice for RDS, and every action of Amazon S3 (2026-12-30)
+
+- X-95 and X-96 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-75. The writer session changed texts and conditions from a [requirement](.scratch/pci-06/advice-and-actions-requirement.md).
+- **X-95:** only the remediations and references of `rds-instance-single-az` and `rds-instance-no-minor-upgrade` changed. The first advised to convert a production instance directly, which AWS advises against. Both now have a way for Aurora.
+- **X-96, before:** an open bucket policy statement with `S3:*` or with `NotAction` had four findings of `s3-bucket-world-policy-arg`; the rule for all actions had none or was unknown. **After:** one finding of `s3-bucket-world-policy-star`. **Accounts with such statements have fewer findings of level "danger" for the same fault**, and their saved exceptions for the four rules have no effect on the new finding.
+- The new operator `containEveryAction` is in the [rule format](docs/pci/RULE-FORMAT.md). Old operators answer as before. A user's own ruleset does not have to change.
+- X-97 is open: the scan would need `logs:DescribeDeliverySources` and `logs:DescribeDeliveries`. X-98 is new and open: open statements with only rare actions.
+- Checks, Python 3.14 on Windows: `tests/test_s3_open_actions.py`, the operator tests, all tests that read rule files, the comparison (no new difference; its made-up data has neither form), and the gates of ticket 35. The full CI has not run for this yet. Rollback: revert the commit of each repair.
+
 ## Two repaired rules for RDS instances (2026-12-30)
 
 - X-93 and X-94 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-74. The writer session changed texts and conditions from a [requirement](.scratch/pci-06/rds-repairs-requirement.md).
@@ -19,7 +28,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **Levels** in `default` and `detailed`, as approved (E-68, E-71). **Now "danger":** `redshift-cluster-publicly-accessible`, `msk-cluster-publicly-accessible` and `s3-bucket-AllUsers-read`. **Now "warning":** `efs-filesystem-not-encrypted`, `rds-instance-single-az` and `redshift-cluster-no-version-upgrade`. Our own profiles keep their levels.
 - Otherwise the outcomes are the same: no new difference with made-up data and all synthetic accounts. No copied text. The conditions that were written ask the same as before, each with a reason in the record.
 - **Report and evidence:** only titles, rationales and references of these rules differ, the remediations of `s3-bucket-no-logging` and `s3-bucket-world-policy-star`, and the levels above. **Inherited lines:** PCI-06 has 9,010 instead of 9,239.
-- Found on the way, mostly by the writer: X-93 to X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), X-93 and X-94 are repaired, see above; the others are open.
+- Found on the way, mostly by the writer: X-93 to X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), X-93 to X-96 are repaired, see above; X-97 is open.
 - Commit `ab93cd221` left the list of rules with proposals that were already done, so seven tests of the list failed. `47c45d7e2` repairs it. Neither was pushed alone.
 - Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, `verify_rule_texts.js`, and the tests that use these rules. Commits `a79160e10` to `a8e53d09f`, pushed to `main`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52786225292): **failed on Linux and Windows** in two tests that count rule files and did not know the retired rule. All others passed. `e614e7df6` repairs the two counts. Rollback: revert the commits; the retired rule, the levels and each batch have their own.
 

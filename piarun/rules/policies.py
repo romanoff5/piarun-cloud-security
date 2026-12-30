@@ -4,7 +4,7 @@ https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.htm
 """
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 import re
 from typing import Any
 
@@ -82,23 +82,38 @@ def _elements(value: Any) -> list[Any]:
     return list(value) if isinstance(value, (tuple, list)) else [value]
 
 
+def _actions(value: Any) -> tuple[str, list[Any]]:
+    """The element that names actions, and its patterns."""
+    statement = _statement(value)
+    for field in ('Action', 'NotAction'):
+        if not is_missing(statement.get(field)):
+            return field, _elements(statement[field])
+    raise Undecided('a statement without actions')
+
+
+def _named(patterns: list[Any], action: str, meets: Callable[[str, str], bool]) -> bool:
+    return any_element(patterns, lambda pattern: meets(plain_text(pattern, 'an action that is no text').lower(), action))
+
+
 def contain_one_action(value: Any, expected: Any) -> bool:
     """Whether the statement covers one of the actions. NotAction covers everything that it does not name.
 
     An expected action with a wildcard means many. Then one of them is enough.
     """
-    statement, wanted = _statement(value), [name.lower() for name in texts_of(expected)]
-    field = next((name for name in ('Action', 'NotAction') if not is_missing(statement.get(name))), None)
-    if field is None:
-        raise Undecided('a statement without actions')
-
+    field, patterns = _actions(value)
     meets = overlap if field == 'Action' else covers
+    return any_element([name.lower() for name in texts_of(expected)],
+                       lambda action: _named(patterns, action, meets) is (field == 'Action'))
 
-    def named(action: str) -> bool:
-        return any_element(_elements(statement[field]), lambda pattern: meets(
-            plain_text(pattern, 'an action that is no text').lower(), action))
 
-    return any_element(wanted, lambda action: named(action) is (field == 'Action'))
+def contain_every_action(value: Any, expected: Any) -> bool:
+    """Whether the statement covers all actions that the expected one means, such as s3:*.
+
+    One pattern of Action has to do it alone. NotAction does it if it names none of them.
+    """
+    field, patterns = _actions(value)
+    action = plain_text(expected, 'an expected action that is no text').lower()
+    return _named(patterns, action, covers if field == 'Action' else overlap) is (field == 'Action')
 
 
 def contain_action(value: Any, expected: Any) -> bool:

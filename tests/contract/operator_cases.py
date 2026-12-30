@@ -134,6 +134,11 @@ _POLICIES = {
         (MISSING, UNKNOWN)],
     ('containAtLeastOneAction', ('iam:PassRole', 's3:GetObject')): [
         (_actions(Action='s3:*'), MET), (_actions(Action='ec2:RunInstances'), NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN)],
+    ('containEveryAction', 's3:*'): [
+        (_actions(Action='s3:*'), MET), (_actions(Action=['ec2:Run*', 'S3:*']), MET), (_actions(Action='*'), MET),
+        (_actions(NotAction='iam:*'), MET), (_actions(NotAction=['iam:*', 's3:DeleteBucket']), NOT_MET),
+        (_actions(NotAction='s3:*'), NOT_MET), (_actions(Action='s3:GetObject'), NOT_MET),
+        (_actions(Action=['s3:Get*', 's3:Put*']), NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN), (_actions(), UNKNOWN)],
     ('isCrossAccount', ACCOUNT): [({'AWS': OTHER_ROOT}, MET), ({'AWS': ROOT}, NOT_MET), ({'AWS': ACCOUNT}, NOT_MET),
                                   ({'AWS': [ROOT, OTHER_ROOT]}, Other(MET, UNKNOWN, LOOSE)),
                                   ({'Service': 'ec2.amazonaws.com'}, UNKNOWN), (OTHER_ROOT, MET), (ELSEWHERE, MET),
