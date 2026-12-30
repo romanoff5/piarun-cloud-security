@@ -91,13 +91,14 @@ def test_a_rule_without_flagged_items_is_only_counted_once(tmp_path, data, categ
 
 def test_flagged_and_unknown_and_excepted_items_of_one_rule(tmp_path):
     """The flagged item is a finding, the unknown one a gap, and the excepted one is nowhere in the file."""
-    buckets = {name: bucket(name) for name in ('b-1', 'b-2', 'b-3')}
-    data = finding([B1], 3, undetermined_items=[B2], excepted_items=['s3.buckets.b-3'], assessment_status='incomplete')
+    # The document has a random batch_id, so the name must not be one that a UUID can contain.
+    buckets = {name: bucket(name) for name in ('b-1', 'b-2', 'accepted-one')}
+    data = finding([B1], 3, undetermined_items=[B2], excepted_items=['s3.buckets.accepted-one'], assessment_status='incomplete')
     document = exported(tmp_path, results({'rule': data}, buckets=buckets))
     row, = document['findings']
     assert [resource['resource_id'] for resource in row['resources']] == ['arn:aws:s3:::b-1']
     assert row['source_status'] == 'incomplete' and gaps(document) == [('s3', 'global', 'unknown_item', 'rule')]
-    assert document['scan']['excluded']['unknown_item_count'] == 1 and 'b-3' not in str(document)
+    assert document['scan']['excluded']['unknown_item_count'] == 1 and 'accepted-one' not in str(document)
 
 
 def test_review_needs_flagged_items_and_keeps_its_status(tmp_path):
