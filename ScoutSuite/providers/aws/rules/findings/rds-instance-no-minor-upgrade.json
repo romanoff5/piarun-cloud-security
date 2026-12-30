@@ -1,11 +1,13 @@
 {
     "description": "RDS DB Instance Left Out of Automatic Minor Upgrades",
     "rationale": "Minor versions can bring security fixes for the database engine, and this DB instance does not get them automatically. Until somebody installs them, a person who can reach the database can use a fault that is already publicly known; Amazon RDS steps in by itself only for grave security problems or when support for a version ends. The rule does not see which version runs, or whether the setting can work at all: for Aurora global databases, and for Aurora MySQL that replicates to another Region, it has no effect.",
-    "remediation": "Enable automatic minor version upgrades and choose a maintenance window that suits the application. If upgrades must be tested first, keep the setting off, record an exception and define who applies minor versions and how soon.",
+    "remediation": "<ul><li><b>Instance outside Aurora:</b> turn on <b>Auto minor version upgrade</b> and pick a maintenance window in which the application can be down, because each upgrade interrupts it.</li><li><b>Amazon Aurora:</b> change the setting on the DB cluster and not on one instance after the other, because a single instance that has it off keeps the whole cluster from being upgraded.</li><li><b>No effect:</b> an Aurora global database, or an Aurora MySQL cluster with replicas in another Region, has to be upgraded by hand.</li><li><b>Tests first:</b> keep the setting off if you have to try out new versions before production gets them, and record an exception, as for clusters without automatic upgrades, that names who installs minor versions and how soon.</li></ul>",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html",
         "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.SQLServer.html",
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html"
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/rds-controls.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.Maintenance.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Updates.AMVU.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
@@ -19,6 +21,10 @@
     },
     "conditions": [
         "and",
-        ["AutoMinorVersionUpgrade", "false", ""]
+        [
+            "AutoMinorVersionUpgrade",
+            "false",
+            ""
+        ]
     ]
 }
