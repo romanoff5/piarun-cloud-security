@@ -1,0 +1,38 @@
+{
+  "component": "Whether the selectors of a trail record every data event, and its tests",
+  "ticket": ".scratch/pci-01r/issues/36-rules-logging.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/resources/cloudtrail/data_coverage.py",
+    "tests/contract/test_aws_data_event_coverage.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html, https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_EventSelector.html, https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedFieldSelector.html, https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DataResource.html, https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html",
+      "used_for": "The fields that leave events out, what is recorded without them, and that an event has to match any one selector"
+    },
+    {
+      "type": "local-code",
+      "reference": "Own functions that were in piarun/providers/aws/resources/cloudtrail/event_logging.py",
+      "used_for": "The ARNs that stand for every bucket or function, and the reading of field selectors"
+    }
+  ],
+  "decisions": [
+    "Reading and writing are counted apart for each service, and have to be complete for one of them (X-102, E-81)",
+    "A field that is not known to be harmless counts as a limit, so a new one of AWS cannot give a false pass",
+    "Selectors that cover every call only by naming calls count as partial"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "X-101 and X-102 in docs/pci/PCI-02/DISAGREEMENTS.md, and the pages above"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session has read inherited rules. The upstream code for this question was not read for this change"
+  },
+  "reviewer": "pending",
+  "limits": "Not tried with a real account. The pages do not say that ReadWriteType counts for data events in basic selectors too; the example of the console does"
+}

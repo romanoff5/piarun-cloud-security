@@ -1,4 +1,5 @@
 """Which events a trail records, and whether its status is known."""
+from piarun.providers.aws.resources.cloudtrail.data_coverage import records_every_data_event, selector_values
 
 
 def add_event_logging(trail):
@@ -44,14 +45,6 @@ def add_missing_status(trail):
         trail.setdefault('LatestCloudWatchLogsDeliveryTime', None)
 
 
-def selector_values(selector, field, operator):
-    values = []
-    for item in selector.get('FieldSelectors', []):
-        if item.get('Field') == field:
-            values.extend(item.get(operator, []) or [])
-    return values
-
-
 def data_logging_status(trail):
     """Whether the trail records the data events of every bucket or function now.
 
@@ -59,38 +52,4 @@ def data_logging_status(trail):
     """
     if not trail.get('IsLogging'):
         return False
-    return (any(_basic_covers_all(selector) for selector in trail.get('EventSelectors') or [])
-            or any(_advanced_covers_all(selector) for selector in trail.get('AdvancedEventSelectors') or []))
-
-
-def _basic_covers_all(selector):
-    for resource in selector.get('DataResources') or []:
-        if resource.get('Type') in ('AWS::S3::Object', 'AWS::Lambda::Function'):
-            arn_values = resource.get('Values') or []
-            if any(value in ('arn:aws:s3', 'arn:aws:lambda',
-                             'arn:aws-us-gov:s3', 'arn:aws-cn:s3',
-                             'arn:aws-us-gov:lambda', 'arn:aws-cn:lambda')
-                   for value in arn_values):
-                return True
-    return False
-
-
-def _advanced_covers_all(selector):
-    if 'Data' not in selector_values(selector, 'eventCategory', 'Equals'):
-        return False
-    kinds = selector_values(selector, 'resources.type', 'Equals')
-    if not any(kind in ('AWS::S3::Object', 'AWS::Lambda::Function')
-               for kind in kinds):
-        return False
-    # An explicit resources.ARN restriction cannot prove wildcard
-    # coverage unless it starts at the service-wide prefix.
-    filters = [
-        item for item in selector.get('FieldSelectors', [])
-        if item.get('Field') == 'resources.ARN'
-    ]
-    return not filters or any(
-        value in ('arn:aws:s3:::', 'arn:aws-us-gov:s3:::',
-                  'arn:aws-cn:s3:::', 'arn:aws:lambda:',
-                  'arn:aws-us-gov:lambda:',
-                  'arn:aws-cn:lambda:')
-        for item in filters for value in item.get('StartsWith', []) or [])
+    return records_every_data_event(trail)
