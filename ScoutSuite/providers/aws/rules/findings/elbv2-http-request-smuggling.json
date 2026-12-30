@@ -1,29 +1,14 @@
 {
-    "description": "Drop Invalid Header Fields Disabled",
-    "rationale": "Dropping invalid header fields should be enabled in order to mitigate the risk of request smuggling attacks.",
+    "description": "Application Load Balancer That Forwards Invalid Header Names",
+    "rationale": "The load balancer hands header fields to the application even if their names are not valid. An application that reads such a request in another way than the load balancer could let somebody hide a second request inside the first, past the checks in front of it. No such weakness was found here: the rule sees one setting, and neither the application nor <code>routing.http.desync_mitigation_mode</code>, which protects against the same attack.",
     "remediation": "Set the load balancer attribute routing.http.drop_invalid_header_fields.enabled to true. Before that, check whether any client or application relies on header names outside letters, digits and hyphens, because those headers will be dropped.",
     "references": [
-        "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_LoadBalancerAttribute.html",
-        "https://medium.com/@emilefugulin/http-desync-attacks-with-python-and-aws-1ba07d2c860f",
-        "https://99designs.com/blog/engineering/request-smuggling/",
-        "https://portswigger.net/web-security/request-smuggling"
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html"
     ],
     "dashboard_name": "Load Balancer Attributes",
     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
     "path": "elbv2.regions.id.vpcs.id.lbs.id.attributes.id",
-    "conditions": [
-        "and",
-        [
-            "Key",
-            "equal",
-            "routing.http.drop_invalid_header_fields.enabled"
-        ],
-        [
-            "Value",
-            "equal",
-            "false"
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "elbv2.regions.id.vpcs.id.lbs.id",
@@ -35,5 +20,10 @@
                 "application"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["Key", "equal", "routing.http.drop_invalid_header_fields.enabled"],
+        ["Value", "equal", "false"]
+    ]
 }

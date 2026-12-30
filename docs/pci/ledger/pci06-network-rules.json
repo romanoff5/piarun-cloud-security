@@ -14,7 +14,16 @@
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-volume-not-encrypted.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-type.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-public-ip.json",
-    "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-user-data-secrets.json"
+    "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-user-data-secrets.json",
+    "ScoutSuite/providers/aws/rules/findings/elb-no-access-logs.json",
+    "ScoutSuite/providers/aws/rules/findings/elb-older-ssl-policy.json",
+    "ScoutSuite/providers/aws/rules/findings/elbv2-http-request-smuggling.json",
+    "ScoutSuite/providers/aws/rules/findings/elbv2-listener-allowing-cleartext.json",
+    "ScoutSuite/providers/aws/rules/findings/elbv2-no-access-logs.json",
+    "ScoutSuite/providers/aws/rules/findings/elbv2-no-deletion-protection.json",
+    "ScoutSuite/providers/aws/rules/findings/elbv2-older-ssl-policy.json",
+    "ScoutSuite/providers/aws/rules/findings/route53-domain-no-autorenew.json",
+    "ScoutSuite/providers/aws/rules/findings/route53-domain-no-transferlock.json"
   ],
   "sources": [
     {

@@ -1,20 +1,14 @@
 {
-    "description": "Domain Transfer Not Locked",
-    "rationale": "A domain lock prevents someone from transferring your domain to another registrar without your permission.",
+    "description": "Domain Without a Transfer Lock",
+    "rationale": "The registry does not hold back a request to move this domain to another registrar, and whoever completes such a move controls the name afterwards, with everything that depends on it. For most domains, the authorization code is still needed, which somebody with enough rights in your AWS account can fetch. Some top-level domains have no lock at all; this rule does not say whether yours is one of them.",
     "remediation": "Enable the transfer lock for the domain in Route 53. Restrict the route53domains:DisableDomainTransferLock and RetrieveDomainAuthCode permissions to the domain administrators.",
     "references": [
-        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-lock.html"
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-lock.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-transfer-from-route-53.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html"
     ],
     "dashboard_name": "Domains",
     "path": "route53.regions.id.domains.id",
-    "conditions": [
-        "and",
-        [
-            "transfer_lock",
-            "false",
-            ""
-        ]
-    ],
     "id_suffix": "transfer_lock",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -22,5 +16,9 @@
         "fields": {
             "transfer_lock": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["transfer_lock", "false", ""]
+    ]
 }

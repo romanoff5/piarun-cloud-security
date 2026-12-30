@@ -1,25 +1,22 @@
 {
-    "description": "Lack of ELB Access Logs",
-    "rationale": "Elastic Load Balancing provides access logs that capture detailed information about requests sent to your load balancer. Each log contains information such as the time the request was received, the client's IP address, latencies, request paths, and server responses. You can use these access logs to analyze traffic patterns and identify security issues.",
+    "description": "Classic Load Balancer Without Access Logs",
+    "rationale": "After an incident, nobody can look up at this load balancer which client sent which request, at what time, and how it was answered. The servers behind it may write logs of their own that show a part of this. The rule reads the setting and nothing else; with logging turned on, files may still fail to arrive or be deleted early.",
     "remediation": "Enable access logs to an S3 bucket in the same Region whose policy allows log delivery. Restrict access to that bucket and set a lifecycle rule for the retention you need.",
     "references": [
-        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html"
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-access-logs.html"
     ],
     "dashboard_name": "Load Balancers",
     "path": "elb.regions.id.vpcs.id.elbs.id",
-    "conditions": [
-        "and",
-        [
-            "elb.regions.id.vpcs.id.elbs.id.attributes.AccessLog.Enabled",
-            "false",
-            ""
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "elb.regions.id.vpcs.id.elbs.id",
         "fields": {
             "attributes.AccessLog.Enabled": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["attributes.AccessLog.Enabled", "false", ""]
+    ]
 }

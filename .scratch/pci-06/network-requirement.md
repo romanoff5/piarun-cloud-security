@@ -99,7 +99,7 @@ The protocols of the listeners are a list, `listener_protocols`, at the load bal
 | Fields | `Protocol`: `HTTP`, `HTTPS`, `TCP`, `TLS`, `UDP`, `TCP_UDP` and others. `DefaultActions`: a list of objects. A redirect is `{'Type': 'redirect', 'RedirectConfig': {'Protocol': 'HTTPS', 'Port': '443', …}}`, and `Protocol` can also be `HTTP` or `#{protocol}`, the one of the request |
 | Insecure | `Protocol` is `HTTP`, and the default actions have no redirect, or have none that goes to HTTPS |
 | Secure | `HTTP` with a redirect to HTTPS, and every other protocol |
-| Unknown | `Protocol` or, for HTTP, `DefaultActions` has no value |
+| Unknown | `Protocol` has no value. For HTTP, `DefaultActions` without a value counts as no redirect, so it is insecure |
 | Level | danger, `D-LEAK` |
 | Limit | Only the default action is asked, not the other rules of the listener. A listener with TCP or UDP is no finding, although the load balancer does not encrypt there: it cannot tell what travels in the connection |
 | Source | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html, https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html |
@@ -145,7 +145,7 @@ Sources for all: https://docs.aws.amazon.com/vpc/latest/userguide/security-group
 | `ec2-security-group-opens-all-ports-to-all` | A network, `….cidrs.id.CIDR` | The network is all addresses, and the permission is for all ports | danger, `D-OPEN` | Everybody can try every service behind the group |
 | `ec2-security-group-opens-all-ports-to-self` | An entry of `….ports.id.security_groups.id` | The permission is for all ports, and `GroupId` is the ID of the group itself, `_GET_VALUE_AT_(GROUP)` | warning, `W-BROAD` | Whoever takes over one member can try every port of the others. AWS writes such a rule into a new default group |
 | `ec2-security-group-opens-all-ports` | The ports, `….ports.id` | The permission is for all ports | warning, `W-BROAD` | For any source, also a narrow one. The text must not say that everybody has access |
-| `ec2-security-group-opens-port-range` | The ports, `….ports.id` | The direction is `ingress`, the protocol is `ALL`, `TCP` or `UDP`, and the key is a range such as `8000-8100`, but neither `0-65535` nor `1-65535` | warning, `W-BROAD` | Ports are open that perhaps nobody needs. Some services need a range |
+| `ec2-security-group-opens-port-range` | The ports, `….ports.id` | The direction is `ingress`, the protocol is `ALL`, `TCP` or `UDP`, and the key begins with a range such as `8000-8100`, but is neither `0-65535` nor `1-65535` | warning, `W-BROAD` | Ports are open that perhaps nobody needs. Some services need a range |
 | `ec2-security-group-opens-plaintext-port` | The ports, `….ports.id`, conditions given | A port of a protocol without encryption is let in. Arguments: 0 its name, such as FTP or Telnet, 1 `TCP`, 2 the port | danger, `D-LEAK` | The protocol sends passwords and data as plain text. From any source, also a narrow one. The rule knows the port only, not what listens there |
 | `ec2-security-group-opens-icmp-to-all` | A network, `….cidrs.id.CIDR`, conditions given | ICMP is let in from all addresses, or ICMPv6 from all IPv6 addresses | warning, `W-LAYER` | Everybody can find out which addresses answer, and learn about the network. ICMP has uses that connections need: read which |
 
@@ -156,7 +156,7 @@ A path that is unknown to the item gives unknown. For every other item the answe
 | File | Item | Insecure | Unknown | Level | What the text has to say, and its limit | Source |
 |---|---|---|---|---|---|---|
 | `ec2-default-security-group-in-use` | A group, `GROUP` | It is called `default`, `used_by` is there, and `is_default_configuration` is `true` | The first two hold, and the third has no value | warning, `W-BROAD` | Resources get this group if nobody names another one. All its members can reach each other on every port | https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html |
-| `ec2-default-security-group-with-rules` | A direction, `GROUP.rules.id` | The group is called `default`, `protocols` of this direction is not empty, and `is_default_configuration` is `true` | As above | warning, `W-BROAD` | A finding for each direction. Nobody can delete the group, but its rules can be removed. Whether something uses it is not asked here | As above |
+| `ec2-default-security-group-with-rules` | A direction, `GROUP.rules.id` | The group is called `default`, `protocols` of this direction is not empty, and `is_default_configuration` is `true`. `protocols` without a value counts as not empty | As above | warning, `W-BROAD` | A finding for each direction. Nobody can delete the group, but its rules can be removed. Whether something uses it is not asked here | As above |
 | `ec2-unused-security-group` | A group, conditions given | Nothing that was read uses it, it is no default group, and every service that could use it was read | | warning, `W-LEFT` | A forgotten group is easily attached again with its old rules. Launch templates and other uses that the scan does not read are not seen | https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html |
 
 The remediation of the first two is to be written too: move the resources to a group of their own first, and then remove the rules, not the other way round.
@@ -192,7 +192,7 @@ Say in all three that the list of AWS changes and that the scanner uses a copy, 
 | `vpc-default-network-acls-allow-all` | `ACL` | The first is not `0`, and the second is `true` | As above | warning, `W-LAYER` | As above, with the rules that AWS writes. An ACL that is not the default one can have them too | As above |
 | `vpc-subnet-with-bad-acls` | `SUBNET`, conditions given | The ACL of the subnet lets everything pass | | warning, `W-LAYER` | As above, seen from the subnet | As above |
 | `vpc-subnet-with-default-acls` | `SUBNET` | `use_default__ARG_0__rules` of its ACL is `true` | The subnet has no known ACL, or the field has no value | warning, `W-LAYER` | As above. The remediation is to be written too; an ACL is stateless, so answers need rules of their own | https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html |
-| `vpc-network-acl-not-used` | `ACL` | `IsDefault` is `false`, and `Associations` is empty or absent | A value is `null` | warning, `W-LEFT` | The rules do nothing now. Whoever attaches the ACL later gets old rules | https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html |
+| `vpc-network-acl-not-used` | `ACL` | `IsDefault` is `false`, and `Associations` is an empty list | One of the two has no value, also if it is absent | warning, `W-LEFT` | The rules do nothing now. Whoever attaches the ACL later gets old rules | https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html |
 | `vpc-subnet-without-flow-log` | `SUBNET`, conditions given | No flow log is there for the subnet or its VPC, and the flow logs of the Region were read | | warning, `W-WATCH` | Nobody can look up later which connections there were. The rule does not check whether the log delivers, and which traffic it records | https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html |
 | `vpc-routing-tables-with-peering` | A peering connection. Only what `given/34/` lacks | | | warning, `W-BROAD` | | https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html |
 
@@ -245,9 +245,9 @@ The owner decided on 2026-12-30 (E-85) that these rules give other answers than 
 |---|---|
 | Item | A listener of a Classic Load Balancer, `elb.regions.id.vpcs.id.elbs.id.listeners.id` |
 | Fields | `Protocol`: `HTTP`, `HTTPS`, `TCP` or `SSL`. `LoadBalancerPort`: a number |
-| Insecure | `HTTP` on every port, and `TCP` on every port but 443 |
+| Insecure | `HTTP` on every port, and `TCP` on every port but 443. A protocol that is none of the four counts as `TCP` |
 | Secure | `HTTPS`, `SSL`, and `TCP` on port 443, because there the instances normally do the encryption |
-| Unknown | `Protocol` has no value, or for `TCP` the port has none |
+| Unknown | `Protocol` has no value, or for `TCP` or another protocol the port has none |
 | Level | danger, `D-LEAK` |
 | Limit | With TCP the load balancer passes on what it gets. If the application encrypts by itself on another port, the finding is wrong, and on port 443 nobody checks that it does. The title has to be true for HTTP and TCP |
 | Source | https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html |
