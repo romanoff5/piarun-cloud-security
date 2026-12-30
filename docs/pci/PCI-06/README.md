@@ -37,6 +37,14 @@ An approved difference is an entry in `tests/data/rule-differences.json`. `--ent
 
 **Time:** 10 to 12 seconds without a changed rule, about 2 minutes if all 147 inherited rules have changed, measured on the owner's computer.
 
+## Before a push of new rule files
+
+A new rule file changes three records. Each is renewed only after the difference was looked at and explained:
+
+1. `python tools/pci_inherited_lines.py update --base origin/main`, and `check` with the same base. **Not against `HEAD`:** an earlier commit that missed its update is not noticed there.
+2. `python -B -m tests.default_output FOLDER` for both commits, then a diff. Titles of rules and filters are in the report. `--record` writes the new values.
+3. `python -B -m tests.evidence_record FOLDER`, the same way. The made-up data comes from the conditions, so other conditions give other data. To show that the evidence itself is the same, let the new rules judge the old data.
+
 ## Copied texts and conditions
 
 Titles, reasons and remediations are compared with the rules of all providers of the original project. An equal sentence of three words or more counts, and so do six equal words in a row. A name of several words counts as one word.
