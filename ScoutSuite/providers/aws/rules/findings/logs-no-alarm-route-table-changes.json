@@ -1,7 +1,13 @@
 {
-    "description": "No CloudWatch Alarm for \"Route Table Changes\"",
-    "rationale": "There was no CloudWatch alarm to monitor changes in route tables. Monitoring for route table changes will help ensure that all VPC traffic flows thorough an expected path.",
-    "remediation": "Enable a CloudWatch alarm to detect route table changes.",
+    "description": "Region Without the Expected Metric Filter for Route Table Changes",
+    "rationale": "A changed route sends traffic another way: around the firewall appliance that should inspect it, to an internet gateway, or into nothing. Applications can keep working all the while, so an unwanted route is easy to miss, and no metric filter with a pattern known to the rule counts such changes in this Region. The rule reads filter texts only; it cannot recognise a similar filter, one that belongs to a different account or Region, or an answer built with Amazon EventBridge, and it does not ask for an alarm.",
+    "remediation": "AWS recommends a pattern for <code>CloudWatch.13</code> that counts only calls to Amazon EC2: in the CloudWatch console, create a metric filter from it for your trail's log group. The alarm for this metric is the second step. Your own deployments change routes too, so tell the recipients how to compare a message with planned work. Record an exception if route tables are already watched, for example from a Region where the trail has its log group.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +28,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.route_table_changes",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.route_table_changes", "false", ""]
     ]
 }

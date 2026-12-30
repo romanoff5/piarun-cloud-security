@@ -1,7 +1,13 @@
 {
-    "description": "No CloudWatch Alarm for \"Network Access Control Lists Changes\"",
-    "rationale": "There was no CloudWatch alarm to detect changes to NACL. Monitoring for NACL changes will help ensure that no service or resource is unintentionally exposed.",
-    "remediation": "Enable a CloudWatch alarm to detect NACL changes.",
+    "description": "Region Without the Expected Metric Filter for Network ACL Changes",
+    "rationale": "A network ACL filters the traffic of a whole subnet. Somebody who adds an allow rule before a deny rule, or gives the subnet a different ACL, removes a limit for everything in it, although security groups still apply. Without other monitoring this can stay unnoticed, since none of the filters in this Region matches what the rule expects for it; it did not search for equivalents, for filters outside the Region or account, or for alarms.",
+    "remediation": "Choose your trail's log group in the CloudWatch console, create a metric filter from the text of <code>CloudWatch.11</code>, and then an alarm for its metric. If network ACLs seldom change in your account, a message for every single event is practical. A filter ignores what happened before it existed: compare the current ACLs with your plan once by hand. Record an exception if changes are already reported to you by other means.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +28,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.nacl_changes",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.nacl_changes", "false", ""]
     ]
 }

@@ -3,7 +3,7 @@
 [Ticket 36](../pci-01r/issues/36-rules-logging.md), 2026-12-30. For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). The specifier has read the inherited rules. Nothing here quotes or describes an inherited text.
 
 - `given/36/<file>.json` has the fields that stay. A remediation there is ours, and the rationale has to fit it. Two files have a rationale that is ours too.
-- Of the 26 files, two are [accepted samples](samples.md): `cloudtrail-no-log-file-validation` and `logs-no-alarm-root-usage`. `cloudtrail-not-configured` is our own text and condition already. Ten are written in batch 1. The 13 others about metric filters follow in batch 2, after the owner's decision about X-86.
+- Of the 26 files, two are [accepted samples](samples.md): `cloudtrail-no-log-file-validation` and `logs-no-alarm-root-usage`. `cloudtrail-not-configured` is our own text and condition already. Ten are written in batch 1. The 13 others about metric filters are batch 2 ([notes](filter-notes.md)).
 - Write every one of `description`, `rationale`, `remediation`, `references` and `conditions` that is not given.
 - **Unknown** in a table always means: nobody can tell, and it is neither secure nor insecure. "No value" is an absent entry and also `null`.
 - "Level" is the level that counts after this ticket, so write the text for it.

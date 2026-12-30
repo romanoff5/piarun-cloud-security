@@ -6,6 +6,9 @@ import pytest
 
 from piarun.providers.aws.resources.cloudwatch.filter_patterns import add_security_categories
 from piarun.providers.aws.resources.cloudwatch.security_alerting import assess_security_metric_alerting
+from tests.contract.declared import evaluate, inventory_of, product_reader
+from tests.contract.network_collection import collect
+from tests.contract.test_aws_cloudwatch import metric_filter
 
 
 def one_of(names):
@@ -86,3 +89,19 @@ def test_an_alarm_can_be_matched_to_a_filter_with_the_pattern_of_aws(metric, sta
     alarm = {'ActionsEnabled': True, 'AlarmActions': ['arn:aws:sns:eu-west-1:111111111111:t'],
              'Namespace': 'LogMetrics', 'MetricName': metric}
     assert assess_security_metric_alerting({'f': found}, {'a': alarm}) == status
+
+
+RULES = {category: 'logs-no-alarm-' + category.replace('_', '-') for category in AWS} | {
+    'console_login_mfa': 'logs-no-alarm-signin-without-mfa'}
+
+
+@pytest.mark.parametrize('category', AWS)
+def test_the_filter_of_aws_answers_the_rule_for_its_event_only(category):
+    found, gaps, _ = collect('cloudwatch', {
+        'cloudwatch:DescribeAlarms': {'MetricAlarms': []}, 'logs:DescribeLogGroups': {'logGroups': []},
+        'logs:DescribeMetricFilters': {'metricFilters': [metric_filter('one', AWS[category])]}}, finalize=True)
+    rules = product_reader('aws')[1].read(
+        {'rules': {f'{name}.json': [{'enabled': True, 'level': 'warning'}] for name in RULES.values()}}, 'the 14 rules')
+    outcomes = evaluate(rules, inventory_of({'cloudwatch': found}))
+    assert gaps == [] and {name: outcome.status.value for name, outcome in outcomes.items()} == {
+        name: 'secure' if name == RULES[category] else 'flagged' for name in RULES.values()}

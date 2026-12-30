@@ -1,7 +1,13 @@
 {
-    "description": "No CloudWatch Alarm for \"Disabled or Deleted Master Keys\"",
-    "rationale": "There was no CloudWatch alarm to alert about disabled or deleted master keys. Monitoring for disabled or deleted master keys can prevent permanent loss of data encrypted with such keys.",
-    "remediation": "Enable a CloudWatch alarm to detect recently disabled or deleted master keys.",
+    "description": "Region Without the Expected Metric Filter for KMS Key Disabling or Deletion",
+    "rationale": "Data that was encrypted with a KMS key can normally not be read again once the key is deleted, and a disabled key is of no use until somebody enables it. AWS waits 7 to 30 days before it deletes a key, and the deletion can be cancelled in this time, but only if somebody hears of it. No filter in this Region counts these two actions with a pattern that the rule has on its list; it does not see other wording, other places or other tools, and it did not look for alarms.",
+    "remediation": "Your trail has to cover all Regions in which you have KMS keys. In the CloudWatch console, add the metric filter to its log group, and use the pattern from <code>CloudWatch.7</code> as it stands, which counts <code>DisableKey</code> and <code>ScheduleKeyDeletion</code>. Send the alarm for its metric to people who are allowed to cancel a deletion, and test that it arrives, since the waiting period can be as short as 7 days. Where another filter or service already reports both actions, record an exception instead.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +28,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.cmk_deletion",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.cmk_deletion", "false", ""]
     ]
 }

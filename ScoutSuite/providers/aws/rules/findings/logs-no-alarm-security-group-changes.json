@@ -1,7 +1,13 @@
 {
-    "description": "No CloudWatch Alarm for \"Security Group Changes\"",
-    "rationale": "There was no CloudWatch alarm to monitor changes to security groups. Monitoring for security group changes will help ensure that no service or resource is unintentionally exposed.",
-    "remediation": "Enable a CloudWatch alarm to monitor security group changes.",
+    "description": "Region Without the Expected Metric Filter for Security Group Changes",
+    "rationale": "One new inbound rule in a security group can make a server or a database reachable from outside, on purpose or by mistake. This may escape everybody's attention, because the metric filters of this Region contain no pattern from the list of the rule for changes to security groups. That is a comparison of texts: your own version of the filter, a filter kept in a separate Region or account, and Amazon EventBridge remain invisible, and so does the question whether anybody gets an alarm.",
+    "remediation": "The CloudWatch console lists the log group that receives the events of your trail; create a metric filter there, whose text is the one shown for <code>CloudWatch.10</code>. AWS describes the filter and its alarm step by step for exactly this event. Edits to an existing rule through <code>ModifySecurityGroupRules</code> are not in the pattern, so count them with a second filter. No change is needed if a different filter or service already covers security groups; record that as an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySecurityGroupRules.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +28,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.security_group_changes",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.security_group_changes", "false", ""]
     ]
 }

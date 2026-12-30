@@ -1,7 +1,13 @@
 {
-    "description": "No CloudWatch Alarm for \"VPC Changes\"",
-    "rationale": "There was no CloudWatch alarm to monitor VPC changes. Monitoring for VPC changes will help ensure authentication and authorization controls remain intact.",
-    "remediation": "Enable a CloudWatch alarm to detect VPC changes.",
+    "description": "Region Without the Expected Metric Filter for VPC and VPC Peering Changes",
+    "rationale": "A peering connection can join two networks that were separate until then, also between accounts, as soon as routes lead through it. If somebody accepts such a connection, or creates or deletes a VPC, this may come to light late, because this Region has none of the metric filters that the rule expects for these events. It would not find one with different wording or in a second Region or account, nor a solution with Amazon EventBridge, and alarms are not its subject.",
+    "remediation": "See first whether an existing filter or tool already reports these events, in which case an exception is enough. If none does, extend your trail's log group in the CloudWatch console by a metric filter that has the pattern given for <code>CloudWatch.14</code>; any extra term makes it unknown to the rule. An alarm for the metric completes it. Only events from then on are counted, so review once which peering connections exist today and who asked for them.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +28,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.vpc_changes",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.vpc_changes", "false", ""]
     ]
 }

@@ -1,7 +1,12 @@
 {
-    "description": "No CloudWatch Alarm for \"Root Account Usage\"",
-    "rationale": "There was no CloudWatch alarm for the usage of the root account. Monitoring for root account log ins will provide visibility into the use of a fully privileged account.",
-    "remediation": "Enable a CloudWatch alarm to monitor the usage of the root account.",
+    "description": "Region Without the Expected Metric Filter for Root User Activity",
+    "rationale": "In this Region, no metric filter has the exact text from the CIS AWS Foundations Benchmark for watching the root user. If nothing else watches for it, a person who signs in as root, with unrestricted access to the account, can stay unnoticed for longer. The rule compares text and nothing more, so it misses a filter with the same purpose but different wording, and it says nothing about alarms.",
+    "remediation": "First check whether a filter with another text, or one in another Region, already covers the root user; if so, record an exception. Otherwise open the log group of your trail in the CloudWatch console, choose <b>Create metric filter</b>, and enter the pattern that AWS gives for the control <code>CloudWatch.1</code> without any change. The filter counts only events that arrive after you create it. It sends no message by itself, so create an alarm for its metric as well.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,11 +27,7 @@
     "dashboard_name": "Alarms",
     "path": "cloudwatch.regions.id.metric_filters.id",
     "conditions": [
-        "or",
-        [
-            "cloudwatch.regions.id.metric_filters_pattern_checks.root_usage",
-            "false",
-            ""
-        ]
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.root_usage", "false", ""]
     ]
 }

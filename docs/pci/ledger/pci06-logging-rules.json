@@ -14,7 +14,21 @@
     "ScoutSuite/providers/aws/rules/findings/cloudtrail-no-logging.json",
     "ScoutSuite/providers/aws/rules/findings/cloudtrail-partial-data-logging.json",
     "ScoutSuite/providers/aws/rules/findings/cloudwatch-alarm-without-actions.json",
-    "ScoutSuite/providers/aws/rules/findings/config-recorder-not-configured.json"
+    "ScoutSuite/providers/aws/rules/findings/config-recorder-not-configured.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-aws-configuration-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-cloudtrail-configuration-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-cmk-deletion.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-console-authentication-failures.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-iam-policy-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-nacl-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-network-gateways-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-root-usage.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-route-table-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-s3-policy-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-security-group-changes.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-signin-without-mfa.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-unauthorized-api-calls.json",
+    "ScoutSuite/providers/aws/rules/findings/logs-no-alarm-vpc-changes.json"
   ],
   "sources": [
     {
@@ -25,13 +39,13 @@
     {
       "type": "provider-documentation",
       "reference": "https://docs.aws.amazon.com/index.html: guides and API pages of AWS CloudTrail, Amazon CloudWatch, AWS Config and AWS CloudFormation",
-      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/logging-notes.md"
+      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/logging-notes.md and .scratch/pci-06/filter-notes.md"
     }
   ],
   "decisions": [
     "Outcomes stay the same, with made-up data and all synthetic accounts, except for two rules in tests/data/rule-differences.json",
     "cloudtrail-partial-data-logging no longer repeats the findings of two other rules (X-101, E-81)",
-    "cloudtrail-no-log-file-validation was accepted by the owner (E-71), and goes in unchanged",
+    "cloudtrail-no-log-file-validation and logs-no-alarm-root-usage were accepted by the owner (E-71), and go in unchanged",
     "Fields that are ours or are data stay: evidence, IDs, items, mappings. Four of our own texts contradicted a page of AWS and are repaired with few words, see the requirement",
     "The levels of the rules change in an own commit, as the owner approved"
   ],
