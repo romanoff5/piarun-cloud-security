@@ -12,6 +12,7 @@
     "piarun/providers/kubernetes/transport.py"
   ],
   "sources": [
+    {"type": "sdk-model", "reference": "Installed aiohttp 3.14.5, aiohttp/client.py", "used_for": "Prevent automatic idempotent connection replays beneath the PCI-10A.27 scan budget"},
     {"type": "provider-documentation", "reference": "https://kubernetes.io/docs/reference/using-api/api-concepts/", "used_for": "PCI-10A.27 Retry-After handling for approved reads"},
     {
       "type": "requirement",

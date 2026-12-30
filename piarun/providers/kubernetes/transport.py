@@ -111,7 +111,7 @@ def _bound_read(origin: URL, bearer: str | None = None) -> aiohttp.ClientMiddlew
             raise SessionError('credential_override')
         if bearer is not None:
             request.headers['Authorization'] = bearer
-        response = await handler(request)
+        response = await _send_once(request, handler)
         if response.status >= 300:
             failure = http_failure(response.status, getattr(response, 'headers', None))
             response.close()
@@ -119,6 +119,15 @@ def _bound_read(origin: URL, bearer: str | None = None) -> aiohttp.ClientMiddlew
         return response
 
     return read
+
+
+async def _send_once(request, handler):
+    # aiohttp can replay idempotent methods on these connection errors. The scan owns the retry budget.
+    try:
+        return await handler(request)
+    except (aiohttp.ClientOSError, aiohttp.ServerDisconnectedError) as error:
+        failure = _request_failure(error)
+    raise failure
 
 
 def _request_failure(error: Exception) -> SessionError:

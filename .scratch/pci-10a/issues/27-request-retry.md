@@ -68,3 +68,7 @@ Read slots are released during backoff, and closure cancels waits. The per-reque
 The guarded metadata, collection, authorization and SDK selection passed 204 tests, including 40 new cases. Architecture passed.
 The bounded policy preserves paginated snapshots and distinct gap reasons, and adds no permitted operation or dependency.
 [API conventions](https://kubernetes.io/docs/reference/using-api/api-concepts/).
+
+Combined acceptance found that aiohttp 3.14.5 could replay particular connection failures inside each adapter attempt. Two real-SDK
+regressions with a mocked connector initially counted six attempts. The transport now translates those errors before aiohttp's replay
+handler, so the shared policy makes exactly three connector attempts. The backoff budget covers the replays as well.
