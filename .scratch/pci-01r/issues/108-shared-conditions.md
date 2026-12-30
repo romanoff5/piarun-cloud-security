@@ -1,7 +1,7 @@
 # 108 — AWS shared conditions and display filters
 
 Status: needs-triage
-Phase: PCI-06. Size: S. Blocked by: nothing; [32](32-rule-list-and-texts.md) is done. Waits for the owner's word and the decision about X-82.
+Phase: PCI-06. Size: S. Blocked by: nothing; [32](32-rule-list-and-texts.md) is done. Started by the owner on 2026-12-30, with the repair of X-82 (E-72).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -23,6 +23,15 @@ The 10 shared condition files and 5 display filters, 288 inherited lines, are re
 ## Acceptance
 
 - No outcome changes. A condition that equals the inherited one has a written reason.
+
+## State on 2026-12-30
+
+- [Requirement](../../pci-06/shared-requirement.md), [notes of the writer](../../pci-06/shared-notes.md), [ledger entry](../../../docs/pci/ledger/pci06-shared-conditions.json).
+- **Files:** a further condition file, `policy-condition-operator-has-limiting-key.json`, asks for one operator what `policy-statement-poor-condition.json` asked six times. Together 49 lines instead of 153.
+- **Outcomes:** 0 differences for the 58 rules and filters that use the files. The first version of `policy-statement-any-principal.json` gave another answer for a principal that no provider sends, and the writer wrote it again.
+- **Copied texts:** none. Eight conditions still ask the same as the inherited ones; [the record](../../../docs/pci/PCI-06/inherited-rules.json) says why for each.
+- **Found:** [X-87 and X-88](../../../docs/pci/PCI-02/DISAGREEMENTS.md), two display filters, open for the owner.
+- **For decision C** (tickets 37 and 33), from the writer: `aws:ResourceTag` never matches, because the real key has a tag name behind it; the values of a condition are not looked at, so `StringLike` with `*` counts as a limit; operators with `IfExists` and keys such as `aws:SourceIp` and `aws:SourceVpce` are not known.
 
 ## Rollback
 

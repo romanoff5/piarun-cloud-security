@@ -5,6 +5,7 @@ import shutil
 import pytest
 
 from tests.contract.declared import PRODUCT
+from tests.contract.rule_inventories import _candidates
 from tests.rule_comparison import approved, outcomes, versions
 from tests.rule_comparison.everything import UNDECIDED, compare_folders
 from tests.rule_comparison.versions import Difference
@@ -116,3 +117,8 @@ def test_only_the_approved_differences_pass(differences, entries, message):
 def test_the_list_and_the_undecided_rules_have_reasons():
     assert all(one['reason'] and one['decision'] for one in approved.read())
     assert all(reason for _, reason in UNDECIDED.values())
+
+
+def test_the_generator_finds_a_text_for_a_pattern_with_an_optional_group():
+    """Without one, no data would show that a rule with this pattern finds anything."""
+    assert '*' in _candidates('(.*/)?\\*$')

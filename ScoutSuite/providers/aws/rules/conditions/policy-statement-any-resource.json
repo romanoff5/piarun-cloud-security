@@ -1,23 +1,7 @@
 {
     "conditions": [
         "and",
-        [
-            "_STATEMENT_.",
-            "withKey",
-            "Resource"
-        ],
-        [
-            "or",
-            [
-                "_STATEMENT_.Resource",
-                "containAtLeastOneOf",
-                "*"
-            ],
-            [
-                "_STATEMENT_.Resource",
-                "containAtLeastOneMatching",
-                ".*\/[*]$"
-            ]
-        ]
+        ["_STATEMENT_.", "withKey", "Resource"],
+        ["_STATEMENT_.Resource", "containAtLeastOneMatching", "(.*/)?\\*$"]
     ]
 }

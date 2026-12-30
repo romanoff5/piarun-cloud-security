@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Shared conditions and display filters of the AWS rules (2026-12-30)
+
+- [Ticket 108](.scratch/pci-01r/issues/108-shared-conditions.md). **Before:** 10 condition files and 5 display filters came from Scout Suite, and 58 rules and filters use them. **After:** a separate session wrote 9 conditions and 4 filters anew from a [requirement](.scratch/pci-06/shared-requirement.md), without seeing the old files. One further condition file avoids a repetition: 49 lines instead of 153. The last two files belong to X-82 and follow in an own commit.
+- Outcomes are the same: 0 differences with made-up data and all synthetic accounts. No copied text. Eight conditions ask the same as before, because the fields and outcomes leave no other way; each has its reason in the record.
+- The titles of four display filters in the report are new. File names, IDs and items stay.
+- The generator of made-up data now understands an optional group in a pattern. Without this, no data showed an insecure answer for eight rules.
+- Checks: `tools/compare_rules.py`, `pci_rule_texts.py`, ledger, boundaries, ratchet, links, and the tests that use these rules. No CI run for this commit. Rollback: revert the commit.
+
 ## List of the AWS rules and guide for their texts (2026-12-29)
 
 - [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), done. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.

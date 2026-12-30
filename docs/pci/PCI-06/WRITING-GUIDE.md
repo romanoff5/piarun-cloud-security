@@ -81,6 +81,8 @@ No claim of compliance with a benchmark, and no text, title or order of one. Con
 5. Use the shared conditions that the requirement names, with `_INCLUDE_`.
 6. A path that ends in `id` gives the name of the entry, such as `ingress`.
 7. `withKey` asks whether an entry is there, also one without a value. `notNull` asks whether it has a value. The requirement says which one is meant. If it does not, ask.
+8. A path to another service cannot use `id` for "the one of this item": it would mean all entries, and the outcome is unknown. Ask for the name with `_GET_VALUE_AT_`. For a path of the item that ends in `id`, it gives the name of that object.
+9. `containAtLeastOneOf` and `containNoneOf` look at a text or at the elements of a list. An object counts as one element that equals no expected text, and its names are not looked at. `withKey` does look at them.
 
 ## Before you hand it over
 
