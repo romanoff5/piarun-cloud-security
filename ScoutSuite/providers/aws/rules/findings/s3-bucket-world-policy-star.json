@@ -1,7 +1,13 @@
 {
-    "description": "All Actions Authorized to All Principals",
-    "rationale": "Allowing IAM actions to all principals is contrary to the principle of least privilege and presents an opportunity for abuse. This policy should be reviewed to ensure it is secure and in line with the resource's intended use.",
-    "remediation": "Remove any Statement having an Effect set to Allow and a Principal set to \"*\" or {\"AWS\":\"*\"} in the affected bucket policy",
+    "description": "Bucket Policy Statement With Every S3 Action for Everyone",
+    "rationale": "No action of Amazon S3 is held back in this statement, and its principal is everyone, so strangers need no AWS account to use it. If its <code>Resource</code> covers the objects, they can read, replace and delete them; if it covers the bucket itself, they can list what is inside. S3 Block Public Access or a <code>Deny</code> elsewhere can still prevent that, and the rule checks neither.",
+    "remediation": "Find out who uses the statement before you change it, for example in the server access logs, because they can lose access. Then edit the policy on the <b>Permissions</b> tab of the bucket: name the accounts, roles or AWS services in <code>Principal</code>, and list only the actions that they need in place of <code>s3:*</code> or <code>*</code>. If the principal has to stay <code>*</code>, add a <code>Condition</code> with a fixed value, such as <code>aws:PrincipalOrgID</code> for your organization, or <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> for an AWS service. Unless the content is meant for the public, switch on the four settings of S3 Block Public Access as well, and look in IAM Access Analyzer for access that is left.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -22,6 +28,20 @@
     "dashboard_name": "Bucket Policy Statements",
     "display_path": "s3.buckets.id",
     "path": "s3.buckets.id.policy.Statement.id",
+    "arg_names": [
+        "Action shortname",
+        "Service:Action"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "policy_collection_status": [
+                "success",
+                "absent"
+            ]
+        }
+    },
     "conditions": [
         "and",
         [
@@ -51,20 +71,10 @@
                 "s3.buckets.id.policy.Statement.id"
             ]
         ],
-        ["s3.buckets.id.policy.Statement.id.", "allowsEveryone", ""]
-    ],
-    "arg_names": [
-        "Action shortname",
-        "Service:Action"
-    ],
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "s3.buckets.id",
-        "fields": {
-            "policy_collection_status": [
-                "success",
-                "absent"
-            ]
-        }
-    }
+        [
+            "s3.buckets.id.policy.Statement.id.",
+            "allowsEveryone",
+            ""
+        ]
+    ]
 }

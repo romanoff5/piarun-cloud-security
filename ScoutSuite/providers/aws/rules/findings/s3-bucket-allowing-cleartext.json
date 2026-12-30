@@ -1,5 +1,5 @@
 {
-    "description": "Bucket Allowing Clear Text (HTTP) Communication",
+    "description": "S3 Bucket Without a Policy That Refuses Plain HTTP",
     "rationale": "A bucket policy should deny HTTP (aws:SecureTransport=false) across bucket and object resources. An Allow with aws:SecureTransport=true does not prove that other HTTP requests are denied. Denied/unavailable policy reads are incomplete evidence, not verified enforcement.",
     "remediation": "Add a bucket policy statement that denies s3:* to all principals on the bucket and its objects when aws:SecureTransport is \"false\". Check server access logs or CloudTrail data events for clients that still use HTTP before applying it.",
     "references": [
@@ -7,14 +7,10 @@
     ],
     "dashboard_name": "Buckets",
     "path": "s3.buckets.id",
+    "id_suffix": "secure_transport_enabled",
+    "evidence_policy": "s3-secure-transport-v1",
     "conditions": [
         "and",
-        [
-            "s3.buckets.id.secure_transport_enabled",
-            "false",
-            ""
-        ]
-    ],
-    "id_suffix": "secure_transport_enabled",
-    "evidence_policy": "s3-secure-transport-v1"
+        ["secure_transport_enabled", "false", ""]
+    ]
 }

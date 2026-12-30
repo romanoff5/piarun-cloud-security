@@ -1,7 +1,7 @@
 # 35 — AWS rules: storage and databases
 
-Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30. Done so far: the retired rule, the six levels, and the rules for RDS and Redshift.
+Status: done
+Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30, and done on the same day. X-93 to X-97, found on the way, are open.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -29,6 +29,8 @@ Not in scope: new coverage.
 
 - No inherited condition or text is left.
 - Every changed judgement is listed and approved.
+
+**Result (2026-12-30):** 21 files are written anew, among them the three samples. `rds-instance-ca-certificate-deprecated` and `s3-bucket-no-default-encryption` were our own in text and condition already, and stay. One file is retired. What the rules ask is in the [requirement](../../pci-06/storage-requirement.md), and what the writer found in its [notes](../../pci-06/storage-notes.md).
 
 ## Rollback
 

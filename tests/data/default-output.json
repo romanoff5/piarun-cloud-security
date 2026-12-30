@@ -336,7 +336,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "f1f30758c3735f47",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "3509b50d784ddde2",
     "synthetic.html": "1f89850c4c9cd5a5",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "93f7d47581d60f2d",
@@ -352,7 +352,7 @@
     "service_list": "247757826e5313f1",
     "sg_map": "44136fa355b3678a",
     "subnet_map": "44136fa355b3678a",
-    "services.s3.findings": "5bc1a143d40eac86",
+    "services.s3.findings": "193ca03162a7f5eb",
     "services.s3.filters": "26aa7e9d50d99730",
     "services.s3": "1744f95861c0bd3a",
     "other services": "225cf03f48da063c"

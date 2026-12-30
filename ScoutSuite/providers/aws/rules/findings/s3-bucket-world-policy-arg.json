@@ -1,10 +1,36 @@
 {
-    "description": "_ARG_0_ Actions Authorized to All Principals",
-    "rationale": "Allowing IAM actions to all principals is contrary to the principle of least privilege and presents an opportunity for abuse. This policy should be reviewed to ensure it is secure and in line with the resource's intended use.",
+    "description": "S3 Bucket Policy That Opens _ARG_0_ Actions to Everyone",
+    "rationale": "Everyone, also a person without an AWS account, can use a <code>_ARG_0_</code> action that this statement allows. In Amazon S3, <code>Get</code> stands for reading, <code>List</code> for seeing what is there, <code>Put</code> for storing or overwriting and <code>Delete</code> for removing; the exact action and the <code>Resource</code> decide whether this concerns objects or settings of the bucket. The rule judges this statement alone, so it does not know whether a <code>Deny</code> in another one or S3 Block Public Access refuses the request.",
     "remediation": "Replace the \"*\" principal with the accounts, roles or services that need access. Where a wildcard principal is unavoidable, restrict the statement with aws:PrincipalOrgID, aws:SourceArn or aws:SourceAccount. Then check the resource with IAM Access Analyzer. Turn on S3 Block Public Access unless the bucket is public by design.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html"
+    ],
     "dashboard_name": "Bucket Policy Statements",
     "display_path": "s3.buckets.id",
     "path": "s3.buckets.id.policy.Statement.id",
+    "key": "s3-bucket-world-_ARG_0_-policy",
+    "keys": [
+        "s3.buckets.id",
+        "this",
+        "s3.buckets.id.policy.Statement.id.Principal"
+    ],
+    "arg_names": [
+        "Action shortname",
+        "Service:Action"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "policy_collection_status": [
+                "success",
+                "absent"
+            ]
+        }
+    },
     "conditions": [
         "and",
         [
@@ -44,25 +70,5 @@
             "allowsEveryone",
             ""
         ]
-    ],
-    "key": "s3-bucket-world-_ARG_0_-policy",
-    "keys": [
-        "s3.buckets.id",
-        "this",
-        "s3.buckets.id.policy.Statement.id.Principal"
-    ],
-    "arg_names": [
-        "Action shortname",
-        "Service:Action"
-    ],
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "s3.buckets.id",
-        "fields": {
-            "policy_collection_status": [
-                "success",
-                "absent"
-            ]
-        }
-    }
+    ]
 }

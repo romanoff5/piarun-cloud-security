@@ -1,28 +1,14 @@
 {
-    "description": "_ARG_2_",
-    "rationale": "An S3 bucket has been found that was accessible for _ARG_0_. If sensitive information is stored in this bucket, it could be at risk of being accessed by potential attackers.",
+    "description": "S3 Bucket ACL That Grants _ARG_1_ to the Group _ARG_0_",
+    "rationale": "The group <code>AllUsers</code> is anyone on the internet, and <code>AuthenticatedUsers</code> is everybody with any AWS account, not just yours. On a bucket, <code>read</code> shows the list of objects but not their content, <code>write</code> stores new objects at your expense, <code>read_acp</code> shows who has which rights in the bucket ACL, and <code>write_acp</code> changes this ACL, so that strangers can give themselves the other three. The rule knows only the ACL that Amazon S3 returned for the bucket: it does not look at the ACLs of single objects, or at S3 Block Public Access, which can make Amazon S3 ignore such a grant.",
     "remediation": "Turn on S3 Block Public Access for the bucket and, where possible, the account. Set Object Ownership to \"Bucket owner enforced\" to disable ACLs, after moving any ACL that is still needed to the bucket policy. Serve intentionally public content through CloudFront with origin access control.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    ],
     "dashboard_name": "Bucket ACLs",
     "display_path": "s3.buckets.id",
     "path": "s3.buckets.id.grantees.id",
-    "conditions": [
-        "and",
-        [
-            "s3.buckets.id.grantees.id.",
-            "withKey",
-            "URI"
-        ],
-        [
-            "s3.buckets.id.grantees.id.URI",
-            "equal",
-            "http://acs.amazonaws.com/groups/global/_ARG_0_"
-        ],
-        [
-            "s3.buckets.id.grantees.id.permissions._ARG_1_",
-            "true",
-            ""
-        ]
-    ],
     "key": "s3-bucket-_ARG_0_-_ARG_1_",
     "arg_names": [
         "Grantee",
@@ -39,5 +25,11 @@
                 "success"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["this", "withKey", "URI"],
+        ["URI", "equal", "http://acs.amazonaws.com/groups/global/_ARG_0_"],
+        ["permissions._ARG_1_", "true", ""]
+    ]
 }

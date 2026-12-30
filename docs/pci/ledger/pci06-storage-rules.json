@@ -17,7 +17,14 @@
     "ScoutSuite/providers/aws/rules/findings/redshift-cluster-publicly-accessible.json",
     "ScoutSuite/providers/aws/rules/findings/redshift-parameter-group-logging-disabled.json",
     "ScoutSuite/providers/aws/rules/findings/redshift-parameter-group-ssl-not-required.json",
-    "ScoutSuite/providers/aws/rules/findings/redshift-security-group-whitelists-all.json"
+    "ScoutSuite/providers/aws/rules/findings/redshift-security-group-whitelists-all.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-allowing-cleartext.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-logging.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-mfa-delete.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-versioning.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-world-acl.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-world-policy-arg.json",
+    "ScoutSuite/providers/aws/rules/findings/s3-bucket-world-policy-star.json"
   ],
   "sources": [
     {
