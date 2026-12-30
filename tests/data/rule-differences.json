@@ -78,5 +78,29 @@
     "digest": "a519fef636b31b01",
     "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
     "decision": "E-68, decision C"
+  },
+  {
+    "rule": "rds-postgres-instance-with-invalid-certificate",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "282e99100b04ea2c",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "default.json",
+    "kind": "ruleset",
+    "number": 1,
+    "digest": "0c8411d2076d8599",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, so its entry is gone",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "detailed.json",
+    "kind": "ruleset",
+    "number": 1,
+    "digest": "e18cd9e33654c889",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, so its entry is gone",
+    "decision": "E-68, decision A"
   }
 ]

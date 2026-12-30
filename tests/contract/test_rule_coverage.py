@@ -18,6 +18,7 @@ RETIRED = dict.fromkeys((
     'ec2-instance-in-security-group', 'ec2-security-group-whitelists-aws-ip-from-banned-region', 'iam-human-user-with-policies',
     'iam-service-user-with-password', 'iam-user-not-in-category-group', 'iam-user-not-in-common-group',
     'rds-postgres-instance-with-invalid-certificate'), 1)
+REMOVED = {'rds-postgres-instance-with-invalid-certificate'}  # The part of them that is done.
 
 
 def rules_of_inherited_files(enabled=True):
@@ -46,7 +47,9 @@ def test_every_rule_has_one_case():
 def test_every_rule_that_is_not_enabled_has_a_case_or_goes():
     found = all_cases(optional_cases)
     counts = collections.Counter(case.file for case in found)
-    assert {**counts, **RETIRED} == rules_of_inherited_files(enabled=False)
+    left = {name: number for name, number in RETIRED.items() if name not in REMOVED}
+    assert {**counts, **left} == rules_of_inherited_files(enabled=False)
+    assert not [name for name in REMOVED if (ROOT / RULES / 'findings' / f'{name}.json').exists()]
     assert (len(counts), len(found), len(RETIRED)) == (29, 32, 7)
 
 

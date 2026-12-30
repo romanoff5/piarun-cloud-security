@@ -961,12 +961,6 @@
                 "level": "warning"
             }
         ],
-        "rds-postgres-instance-with-invalid-certificate.json": [
-            {
-                "enabled": true,
-                "level": "warning"
-            }
-        ],
         "rds-security-group-allows-all.json": [
             {
                 "enabled": true,
