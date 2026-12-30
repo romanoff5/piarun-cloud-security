@@ -7,8 +7,8 @@
   [PCI-10A.18](issues/18-admission-subresource-wildcard.md) `5115c016e04832ba0cc304b48e203b7d3c1d0e70`,
   [PCI-10A.17](issues/17-pod-os-scope.md) `c8aea520f8f91fe0dfef3eba1fa7acd6df52c96c`,
   [PCI-10A.19](issues/19-constrained-impersonation.md) `ff87b09fcf306cf498ab3f9b785270e3cfa495c6`.
-  This follow-up records acceptance. 17 and 19 are done. **18 stays open**: its matcher is corrected, but one criterion on AD-04 contradicts
-  the coverage matrix and needs a [decision](issues/18-admission-subresource-wildcard.md#open-question).
+  This follow-up records acceptance. All three are done. One criterion of 18 contradicted the coverage matrix. The owner
+  [corrected it](issues/18-admission-subresource-wildcard.md#decision-on-ad-04): AD-04 stays incomplete when no deny binding covers a request.
 - Changed product files: `admission_matching.py`, `workload_rule.py`, `workload_evidence.py`, `workload_profile.py` (docstring) and
   `rbac_permissions.py` in `piarun/rules/kubernetes`. New tests: `tests/test_pci_10a_admission_resources.py`,
   `tests/test_pci_10a_workload_os.py`, `tests/test_pci_10a_impersonation.py`. The Pod fixture declares no OS by default, and five other test

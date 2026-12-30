@@ -1,6 +1,6 @@
 # PCI-10A.18 — Match the subresource wildcard as the API server does
 
-Status: needs-info
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: S.
 Dependencies: [PCI-10A.10](10-cluster.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-03 (High).
@@ -43,7 +43,8 @@ assessments and integration into `main`.
 ## Acceptance criteria and required tests
 
 - A table test covers all twelve cells above through the public rule, not through the private function.
-- AD-02 and AD-04 are flagged when `pods/*` is excluded in the policy, and when it is excluded in the binding.
+- AD-02 is flagged and AD-04 is incomplete when `pods/*` is excluded in the policy, and when it is excluded in the binding. (Corrected by the
+  owner on 2026-12-30. The first version asked for a flagged AD-04, see [below](#decision-on-ad-04).)
 - AD-02 is secure when `pods/*` is included in the policy, and when it is included in the binding.
 - An excluded `pods/status` or `*/status` still leaves a Pod `CREATE` validation secure.
 - The existing test `test_resource_wildcards_distinguish_base_and_subresource_requests` still passes unchanged.
@@ -66,21 +67,20 @@ Implementation `5115c016e` (full SHA in progress). Shared checks, environment an
 | Criterion | Result |
 |---|---|
 | Twelve cells through the public rule | Passed, through AD-02. |
-| AD-02 flagged when `pods/*` is excluded in the policy or in the binding | Passed. |
-| **AD-04 flagged in the same cases** | **Not met as written.** AD-04 is incomplete, no longer secure. See the open question. |
+| AD-02 flagged and AD-04 incomplete when `pods/*` is excluded in the policy or in the binding | Passed, against the corrected criterion. |
 | AD-02 secure when `pods/*` is included in the policy or in the binding | Passed. AD-04 is secure too. |
 | Excluded `pods/status` or `*/status` leaves a Pod `CREATE` secure | Passed for AD-02 and AD-04, in the policy and in the binding. |
 | `test_resource_wildcards_distinguish_base_and_subresource_requests` | Passes unchanged. |
 | Expected results by hand from the source | Yes. The v1.37.4 matcher was read and agrees with all twelve cells. |
 | New tests fail without the correction | Yes. Six of 15 fail, before the correction and again when it is removed. |
 
-### Open question
+### Decision on AD-04
+
+The owner accepted on 2026-12-30 that AD-04 stays incomplete when no deny binding covers the request.
 
 AD-04 judges failure handling of the deny bindings that cover a request. If none covers it, AD-04 is unknown by design. An exclusion of plain
 `pods` gave this result before this ticket. The [coverage matrix](../coverage-v1.md#admission-and-namespace-policy) says the same: an unresolved
-binding is unknown, and the control is separate from binding scope. A flagged AD-04 would need a change of that requirement and of
+binding is unknown, and the control is separate from binding scope. A flagged AD-04 would have needed a change of that requirement and of
 `validating_admission.py`. This ticket excludes both: its scope is the matcher, and it says that the matrix does not change.
 
-Recommendation: correct the criterion to "AD-02 is flagged, AD-04 is incomplete". AD-02 already reports the missing protection. The present
-result is fixed by `test_failure_handling_of_an_excluded_pod_is_never_secure`. The ticket is done when the owner accepts this, or decides that
-AD-04 shall flag a missing scope.
+AD-02 already reports the missing protection. `test_failure_handling_of_an_excluded_pod_is_never_secure` fixes the result.
