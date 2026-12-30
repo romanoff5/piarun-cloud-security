@@ -1,4 +1,6 @@
-"""X-96 and X-98: a bucket policy statement for everyone is reported by one of three rules, however it names the actions."""
+"""X-96, X-98, ticket 111: an open bucket policy statement has a finding for each kind of actions, or one for all actions."""
+import fnmatch
+import itertools
 import re
 
 import pytest
@@ -34,19 +36,24 @@ CASES = (
     ({'NotAction': ['iam:*', 'sts:*']}, {'star'}),
     ({'Action': 's3:GetObject'}, {'Get'}),
     ({'Action': ['S3:getobject', 's3:PutObject']}, {'Get', 'Put'}),
-    ({'NotAction': 's3:DeleteBucket'}, KINDS),
-    ({'NotAction': 's3:Delete*'}, KINDS - {'Delete'}),
+    ({'NotAction': 's3:DeleteBucket'}, KINDS | {'other'}),
+    ({'NotAction': 's3:Delete*'}, KINDS - {'Delete'} | {'other'}),
+    ({'NotAction': list(OTHERS)}, KINDS),
     ({'NotAction': 's3:*'}, set()),
     ({'Action': 'sns:Publish'}, set()),
     *[({'Action': name}, {'other'}) for name in OTHERS],
     ({'Action': 'S3:restoreOBJECT'}, {'other'}),
     ({'Action': 's3:Re*'}, {'other'}),
     ({'Action': ['s3:TagResource', 'ec2:*']}, {'other'}),
-    ({'Action': ['s3:GetObject', 's3:RestoreObject']}, {'Get'}),  # The other action has no finding: ticket 111.
+    ({'Action': ['s3:GetObject', 's3:RestoreObject']}, {'Get', 'other'}),
+    ({'Action': ['s3:GetObject', 's3:ReplicateObject', 's3:BypassGovernanceRetention']}, {'Get', 'other'}),
+    ({'Action': [*FOUR, 's3:Re*']}, KINDS | {'other'}),
+    ({'Action': ['s3:GetObject', 's3:RestoreObject', 's3:*']}, {'star'}),  # Every action is one finding and not six.
     ({'NotAction': FOUR}, {'other'}),
     ({'NotAction': [*FOUR, 's3:R*']}, {'other'}),
     ({'NotAction': [*FOUR, *OTHERS]}, set()),
     ({'Action': 's3:CreateJob'}, set()),  # A bucket policy cannot allow it.
+    ({'Action': 's3:?*'}, KINDS | {'other'}),  # It does not count as every action: ticket 109.
     ({'Action': 's3:RestoreNothing'}, set()),  # AWS has no such action: ticket 109.
 )
 
@@ -71,16 +78,35 @@ def outcomes(ruleset, **statement):
 
 
 @pytest.mark.parametrize(('actions', 'reported'), CASES, ids=[str(actions) for actions, _ in CASES])
-def test_an_open_statement_is_reported_once_for_what_it_allows(ruleset, actions, reported):
+def test_an_open_statement_is_reported_for_each_kind_that_it_allows(ruleset, actions, reported):
     found = outcomes(ruleset, **actions)
     assert {name for name, outcome in found.items() if outcome is Outcome.INSECURE} == reported
     assert Outcome.UNKNOWN not in found.values()
 
 
-def test_a_pattern_with_actions_of_several_kinds_is_left_to_the_rules_beside_it(ruleset):
-    """It is also reported as List, which is wrong: X-99, ticket 109. The rules beside it are not repaired here."""
-    found = outcomes(ruleset, Action='s3:*Object')
-    assert {found[kind] for kind in ('Get', 'Put', 'Delete')} == {Outcome.INSECURE} and found['other'] is Outcome.SECURE
+def test_each_kind_is_judged_as_if_the_others_were_not_there(ruleset):
+    """All 31 mixtures of the five: no kind hides another one, and the order of the actions does not matter."""
+    single = {'s3:GetObject': 'Get', 's3:ListBucket': 'List', 's3:PutObject': 'Put', 's3:DeleteObject': 'Delete',
+              's3:RestoreObject': 'other'}
+    for number in range(1, len(single) + 1):
+        for chosen in itertools.combinations(single, number):
+            found = outcomes(ruleset, Action=list(chosen))
+            reported = {name for name, outcome in found.items() if outcome is Outcome.INSECURE}
+            assert reported == {single[name] for name in chosen}
+            assert found == outcomes(ruleset, Action=list(reversed(chosen)))
+
+
+@pytest.mark.parametrize('pattern', [
+    's3:Re*', 's3:re????eobject', 'S3:*OBJECT', 's3:*Replication', 's3:*MultipartUpload', 's3:*Restore*', '*:RestoreObject',
+    's3:Tag*', 's3:Get*', 's3:Create*', 's3:CreateJob', 's3:RestoreNothing', 's3:Restore?Object'])
+def test_a_wildcard_means_the_same_other_actions_alone_beside_a_kind_and_in_notaction(ruleset, pattern):
+    """The expected answer is that of fnmatch, not of the operators. The four kinds get some patterns wrong: ticket 109."""
+    meant = {name for name in OTHERS if fnmatch.fnmatchcase(name.lower(), pattern.lower())}
+    expected = Outcome.INSECURE if meant else Outcome.SECURE
+    assert outcomes(ruleset, Action=pattern)['other'] is expected
+    assert outcomes(ruleset, Action=[pattern, 's3:GetObject'])['other'] is expected
+    left = Outcome.SECURE if meant == set(OTHERS) else Outcome.INSECURE
+    assert outcomes(ruleset, NotAction=pattern)['other'] is left
 
 
 def test_the_table_of_actions_is_that_of_the_rule_and_says_what_is_proven():
@@ -103,9 +129,10 @@ def test_a_statement_without_actions_is_unknown(ruleset):
     assert set(outcomes(ruleset).values()) == {Outcome.UNKNOWN}
 
 
-def test_a_condition_that_cannot_be_read_is_unknown(ruleset):
-    found = outcomes(ruleset, Action='s3:RestoreObject', Condition={'StringEquals': 'unreadable'})
-    assert found['other'] is Outcome.UNKNOWN
+@pytest.mark.parametrize('actions', ['s3:RestoreObject', ['s3:GetObject', 's3:RestoreObject']], ids=str)
+@pytest.mark.parametrize('unreadable', [{'Condition': {'StringEquals': 'unreadable'}}, {'Principal': {'AWS': 5}}], ids=str)
+def test_a_statement_that_cannot_be_read_is_unknown_also_beside_another_kind(ruleset, actions, unreadable):
+    assert outcomes(ruleset, Action=actions, **unreadable)['other'] is Outcome.UNKNOWN
 
 
 def test_a_single_statement_is_read_from_the_answer_of_aws(tmp_path):

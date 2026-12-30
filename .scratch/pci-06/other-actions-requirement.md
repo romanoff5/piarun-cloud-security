@@ -2,6 +2,8 @@
 
 X-98 in the [disagreements](../../docs/pci/PCI-02/DISAGREEMENTS.md). The owner chose a rule of its own on 2026-12-30 (E-77). For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). Scout Suite has no such rule.
 
+**Changed since by [ticket 111](several-kinds-requirement.md) (E-79):** a statement with an action of the four kinds is not left out any more.
+
 ## `s3-bucket-world-policy-other`
 
 **Write** `description`, `rationale`, `remediation`, `references` and `conditions`. The other fields are given.

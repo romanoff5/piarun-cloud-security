@@ -1,12 +1,11 @@
 # The 18 actions of `s3-bucket-world-policy-other`
 
-Read in the documentation of AWS on 2026-12-30, for X-98 (E-77, E-78). `tests/test_s3_open_actions.py` compares this table with the rule file.
+Read in the documentation of AWS on 2026-12-30, for X-98 (E-77, E-78). How the rule treats statements with actions of several kinds is that of [ticket 111](../../../.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md) (E-79). `tests/test_s3_open_actions.py` compares this table with the rule file.
 
 **What the rule proves:** a statement of a bucket policy names the action for everyone, without a condition that limits who that is. **It does not prove** that a caller from outside gets through. Nothing here was tried with a real account.
 
 **Limits of the rule**
 
-- **A statement that also has an action of the kinds `Get`, `List`, `Put` or `Delete` has the finding of that kind only** (E-77). The other actions are in the statement that the report shows, but no finding speaks of them, and an exception for that kind covers them too. [Ticket 111](../../../.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md)
 - The list is that of 2026-12-30. An action that AWS adds later has no finding until the list is renewed. It is looked at again with [ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md), and on 2027-06-30 at the latest.
 - `Allow` with `NotPrincipal` cannot be decided today. [Ticket 112](../../../.scratch/pci-01r/issues/112-allow-with-notprincipal.md)
 
@@ -41,6 +40,29 @@ The column "Resource" names buckets and objects only. `TagResource` and `UntagRe
 
 **Permission-only actions:** the reference has a table of its own for `InitiateReplication` and `PauseReplication`, and says that they can only be used in statements of IAM policies. A bucket policy is written in the same language, so this is no clear no. It is the closest that AWS comes to one.
 
+## Statements with actions of several kinds
+
+Since 2026-12-30 (E-79). Each finding is about something of its own:
+
+| Finding | The statement lets everyone do |
+|---|---|
+| `s3-bucket-world-policy-star` | every action of Amazon S3: `*`, `s3:*`, or a `NotAction` that names none of S3. One pattern has to do it alone: `s3:?*`, or `s3:A*` to `s3:Z*` together, have the findings below instead (ticket 109) |
+| `s3-bucket-world-Get-policy`, `-List-`, `-Put-`, `-Delete-` | an action of this kind, and not every action |
+| `s3-bucket-world-policy-other` | an action of the list above, and not every action |
+
+- **Apart from a statement for every action, no finding depends on another one**, so a statement can have up to five. Before, `s3-bucket-world-policy-other` was silent beside the four kinds.
+- **Every action is one finding and not six**, because it is one mistake with one remedy (E-75). It belongs to `s3-bucket-world-policy-star` also in a ruleset that switches this rule off: then nobody reports such a statement. The rulesets `default` and `detailed` have all six entries on. `cis-1.2.0` has `star` only.
+- **Actions are read by the same operators in all three rule files.** No rule has a list of patterns of its own to leave something to another rule.
+
+| Exceptions | |
+|---|---|
+| For one finding of a statement | It hides this finding only |
+| Saved before this change, with a key | It still holds for the same statement. It does not cover the new finding |
+| The statement changes, also by one more action | It ends, because the [key](../../../GLOSSARY.md) is made from the whole statement. Every finding of the statement comes back |
+| An old entry without a key | It names a position and hides the finding of its own rule there, whatever the statement says now. For `s3-bucket-world-policy-other`, this can be a finding that is new since this change. The report calls it uncertain |
+
+**More findings are expected.** A statement with `s3:GetObject` and `s3:RestoreObject` had one and has two; `NotAction` with `s3:DeleteBucket` had four and has five. This corrects the coverage and is no regression: the statement was open before. If the principal or the condition of such a statement cannot be read, this rule now says "unknown" and the check is incomplete; before, it called the statement secure without looking.
+
 ## Pages
 
 | | |
@@ -72,4 +94,4 @@ The column "Resource" names buckets and objects only. `TagResource` and `UntagRe
 | fits only an action that a bucket policy cannot allow, such as `s3:CreateJob` | It does not count |
 | fits no action that AWS has, such as `s3:RestoreNothing` | **It has no finding today.** S3 Block Public Access calls a bucket with such an open statement public, because AWS may add the action later, and AWS advises to remove it (BPA). Ticket 109 |
 | fits an action whose resource is not in the statement, for example `s3:RestoreObject` with the ARN of the bucket only | **It counts, although it opens nothing.** The rules beside it do the same. [Ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md) |
-| has a wildcard before the part that tells the kind, such as `s3:*Replication`, `s3:*Restore*` or `s3:??????eObject` | **The rules beside it report it as `Get`, `List`, `Put` and `Delete`, which it does not open.** This rule is silent then. [X-99](../PCI-02/DISAGREEMENTS.md), ticket 109 |
+| has a wildcard before the part that tells the kind, such as `s3:*Replication`, `s3:*Restore*` or `s3:??????eObject` | **The rules beside it report it as `Get`, `List`, `Put` and `Delete`, which it does not open.** Since ticket 111, this rule reports it too if the pattern fits an action of the list, whatever the rules beside it say. [X-99](../PCI-02/DISAGREEMENTS.md), ticket 109 |

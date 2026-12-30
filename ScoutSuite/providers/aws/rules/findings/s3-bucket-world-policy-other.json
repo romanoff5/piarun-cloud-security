@@ -1,7 +1,7 @@
 {
     "description": "Bucket Policy With S3 Actions Besides Get, List, Put and Delete for Everyone",
-    "rationale": "The statement addresses everyone, also callers who have nothing to do with the account, and its actions decide what they can do: with <code>ReplicateObject</code> they can replicate objects of their own bucket into this one, which needs versioning in both, and with <code>AbortMultipartUpload</code> they can stop an unfinished upload if they know its key and upload ID. Some actions work only with further permissions, such as those for AWS KMS with <code>UpdateObjectEncryption</code>, and for others, such as <code>TagResource</code> and <code>PauseReplication</code>, the AWS documentation does not confirm that a bucket policy can give them to outsiders. Whichever action it names, the statement should be removed or limited, even if S3 Block Public Access or another statement with <code>Deny</code>, neither of which is checked here, refuses the calls today.",
-    "remediation": "First find out who relies on the statement, above all a replication from another AWS account, because it depends on a permission in this policy. If nobody does, remove the statement under <b>Bucket policy</b> on the <b>Permissions</b> tab. Otherwise enter only those who need it as <code>Principal</code>, for a replication the account of the source bucket or, narrower, its IAM role for this task, and write down each action they need; a <code>NotAction</code> opens all that it does not name. S3 Block Public Access can protect the bucket in addition, but as long as AWS counts the policy as public, <code>RestrictPublicBuckets</code> also shuts out the other accounts that the policy names.",
+    "rationale": "The statement allows everyone actions besides <code>Get</code>, <code>List</code>, <code>Put</code> and <code>Delete</code>, and only these are meant here: the four kinds have findings and exceptions of their own. With <code>ReplicateObject</code> strangers can replicate objects of their own bucket into this one if both have versioning, and with <code>AbortMultipartUpload</code> they can stop an unfinished upload if they know its key and upload ID. AWS does not confirm for some actions, such as <code>TagResource</code>, that a bucket policy can give them to outsiders, and it is not checked here whether S3 Block Public Access or a <code>Deny</code> elsewhere refuses the calls; the actions should go all the same.",
+    "remediation": "First find out who relies on the statement for any of its actions, also for reading or for a replication from another AWS account, because all of them can lose access. For every action that somebody still needs and that is not meant for everyone, add a statement with only those who need it as <code>Principal</code>; for a replication, this is the account of the source bucket or, narrower, its IAM role for this task. Then edit the public statement under <b>Bucket policy</b> on the <b>Permissions</b> tab: keep only what is public on purpose, such as reading, with each action named instead of a wildcard or a <code>NotAction</code>, or remove the statement if nothing is left. S3 Block Public Access can protect the bucket in addition, but as long as AWS counts the policy as public, <code>RestrictPublicBuckets</code> shuts out the public readers and also the other accounts that the policy names.",
     "references": [
         "https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html",
@@ -62,13 +62,8 @@
             "not",
             [
                 "this",
-                "containAtLeastOneAction",
-                [
-                    "s3:Get*",
-                    "s3:List*",
-                    "s3:Put*",
-                    "s3:Delete*"
-                ]
+                "containEveryAction",
+                "s3:*"
             ]
         ]
     ]

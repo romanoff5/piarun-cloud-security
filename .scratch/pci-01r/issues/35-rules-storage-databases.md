@@ -38,4 +38,4 @@ Revert the commit of a batch. A ruleset only names rule files, so an older rules
 
 ## Comments
 
-- 2026-12-30, X-98: the new rule `s3-bucket-world-policy-other`, with an exception of six inherited lines (E-77, E-78). Open points: [109](109-wildcards-of-actions.md), [110](110-s3-actions-not-confirmed.md), [111](111-s3-statements-of-several-kinds.md), [112](112-allow-with-notprincipal.md).
+- 2026-12-30, X-98: the new rule `s3-bucket-world-policy-other`, with an exception of six inherited lines (E-77, E-78). Open points: [109](109-wildcards-of-actions.md), [110](110-s3-actions-not-confirmed.md), [111](111-s3-statements-of-several-kinds.md) (done, E-79), [112](112-allow-with-notprincipal.md).

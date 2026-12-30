@@ -9,7 +9,7 @@
   "sources": [
     {
       "type": "requirement",
-      "reference": ".scratch/pci-06/other-actions-requirement.md with its section of changes, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "reference": ".scratch/pci-06/other-actions-requirement.md with its section of changes, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md; for ticket 111 .scratch/pci-06/several-kinds-requirement.md",
       "used_for": "Items, actions and outcomes; form of the file"
     },
     {
@@ -20,21 +20,22 @@
   ],
   "decisions": [
     "A new rule ID (E-77). Scout Suite has no such rule",
-    "A statement that a rule beside it reports is not reported twice",
+    "Until ticket 111, a statement that a rule beside it reports was not reported twice (E-77)",
     "The first version had 34 lines that Git also finds upstream. Two checks were taken over from the rules beside it and were unnecessary: whether there is a policy, and a shared file for the principal. The writer removed them, and wrote the rest of the conditions, with paths relative to the statement, and dashboard_name anew from the requirement and the rule format. 7,560 synthetic statements have the same outcome in both versions. One difference is known: a principal that is no text cannot be decided now and was secure before. Six lines are left: the recorded number goes from 50,003 to 50,009, that of the audited commit stays",
     "Exception for these six lines (owner, 2026-12-30, E-78; once, no precedent; to be looked at again after ticket 36). Compared with the audited revision 7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d: findings/s3-bucket-world-policy-other.json lines 13 and 14, display_path and path, found in s3-bucket-world-policy-star.json lines 23 and 24; rulesets/default.json lines 1247 and 1248, \"enabled\": true and \"level\": \"danger\", found in the same file at lines 1295 and 1296; rulesets/detailed.json lines 1178 and 1179, the same two, found at lines 1324 and 1325. Paths are given below ScoutSuite/providers/aws/rules",
     "The six lines are names and values that the rule format and the tree of the report prescribe. None is a condition, a text or an algorithm. The licence of the repository and the notices for Scout Suite stay as they are",
-    "Seven of the 18 actions are not confirmed for bucket policies; the text of the rule says so (ticket 110)"
+    "Seven of the 18 actions are not confirmed for bucket policies; the text of the rule says so (ticket 110)",
+    "Ticket 111 (E-79): the finding does not depend on the four kinds any more. Only a statement for every action is left to s3-bucket-world-policy-star, asked with the shared operator containEveryAction. The list of four patterns in this file is gone. The writer changed one condition, the rationale and the remediation; the six lines stay where they are, and no line was added to them"
   ],
   "author": {
     "responsible": "Repository owner",
     "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
-    "input": "The requirement, the guide, RULE-FORMAT.md, the two rules beside it, and the public pages"
+    "input": "The requirement, the guide, RULE-FORMAT.md, the two rules beside it, and the public pages. For ticket 111, another separate session (Claude Code, subagent) with the two requirements, the guide, RULE-FORMAT.md, GLOSSARY.md, the version of X-98 and the public pages: .scratch/pci-06/several-kinds-notes.md"
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The writer opened no inherited file, no history and no other checkout. For the first version it was given the two rules beside this one, written in this project; the conditions of the second version come from the requirement and the rule format. The specifier and the checker are one session that has read inherited rules; it wrote no text and no condition"
+    "detail": "The writer opened no inherited file, no history and no other checkout. For the first version it was given the two rules beside this one, written in this project; the conditions of the second version come from the requirement and the rule format. The specifier and the checker are one session that has read inherited rules; it wrote no text and no condition. For ticket 111 the writer also had, without asking for it, AGENTS.md and the last commit titles of a checkout in its context; they contain no text or condition of a rule"
   },
-  "reviewer": "A separate agent without the history of this work (Claude Code), 2026-12-30: accept after fixes. Its findings are in .scratch/pci-06/other-actions-review.md. Review by a person: pending",
+  "reviewer": "A separate agent without the history of this work (Claude Code), 2026-12-30: accept after fixes. Its findings are in .scratch/pci-06/other-actions-review.md. Review by a person: pending. Ticket 111: .scratch/pci-06/several-kinds-review.md",
   "limits": "The list of actions is that of 2026-12-30"
 }

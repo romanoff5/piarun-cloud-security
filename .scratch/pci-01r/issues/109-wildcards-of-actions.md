@@ -22,6 +22,15 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 No open statement with an action that exists was found that is missed for this reason. The finding has the wrong name, or there is one too many. An exception for one kind can hide it.
 
+**Since [ticket 111](111-s3-statements-of-several-kinds.md) (E-79):** `s3-bucket-world-policy-other` reports the first five rows as well, because it is not silent any more beside the four kinds. It compares names of actions and not patterns, so this part is right. **What is left for S3 is to take the wrong findings of the four kinds away**, and the last row. "Reported today" shows the state before.
+
+## Agreed with ticket 111
+
+- One way to read patterns for all rules, in the shared operators of `piarun/rules/policies.py`. No rule file gets patterns of its own to leave a statement to another rule.
+- Wrong classifications are not kept for the sake of old results (E-79). Which findings change is still listed for the owner, because exceptions depend on rule IDs.
+- A statement for every action stays one finding. Several patterns that cover every action only together, such as `s3:A*` to `s3:Z*`, do not count as every action today, and neither does `s3:?*`: they get the findings of the kinds and of the other actions. To be decided here, with the table of actions.
+- `tests/test_s3_open_actions.py` compares the other actions with an answer that does not come from the operators. The four kinds get the same once the table is there.
+
 ## Rules concerned
 
 - Patterns in `containAction`: `s3-bucket-world-policy-arg`, `ses-identity-world-policy`, `sns-topic-world-policy`, `sqs-queue-world-policy`, `iam-inline-policy-for-role`, `iam-managed-policy-for-role`. To be read one by one: a full name instead of a pattern has no such problem.

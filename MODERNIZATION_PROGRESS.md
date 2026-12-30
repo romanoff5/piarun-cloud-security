@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## An open bucket policy statement with actions of several kinds (2026-12-30)
+
+- [Ticket 111](.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md), E-79. **Before:** a statement for everyone with `s3:GetObject` and `s3:RestoreObject` had the finding of `Get` only, and an exception for it hid the rest. **After:** `s3-bucket-world-policy-other` reports the other actions too, as a finding of its own. `s3:*` stays one finding, of `s3-bucket-world-policy-star`. **A ruleset of a user that switches this rule off has no finding for `s3:*`, as since E-75.**
+- **Accounts can have more findings of level "danger" in `default` and `detailed`. That corrects the coverage; the statements were open before.** If the principal or condition of such a statement cannot be read, the rule now says so and does not call it secure.
+- Rule IDs, item names, item keys and levels stay. Saved exceptions with a key hold for what they were given for, and for nothing new. An old entry without a key names a position, and the report calls it uncertain. [Table](docs/pci/PCI-06/S3-OTHER-ACTIONS.md#statements-with-actions-of-several-kinds). No new permission. Azure, Google Cloud and Kubernetes are not touched.
+- A separate session wrote the condition and the texts from a [requirement](.scratch/pci-06/several-kinds-requirement.md). Inherited lines stay at 50,009.
+- Ticket 109 is not done by this: the four kinds still report patterns such as `s3:*Replication`. What both tickets agree on is written there.
+- Checks, Python 3.14 on Windows: the whole test suite in six processes (8,014 of 8,015 tests pass; the one about symbolic links cannot run on this laptop, a missing Windows right, the same on `main`); 20,060 made-up statements with the old and the new rule: 2,525 more findings, none lost, 3,016 that were called secure are unknown now, because nobody can read who is meant; architecture, ledger, inherited lines and rule texts without a problem. An [independent review](.scratch/pci-06/several-kinds-review.md) by a separate agent: accept. Not tried with a real account or in a browser, and the CI has not run for this. Rollback: revert the commit.
+
 ## AWS rules about logging and configuration (2026-12-30)
 
 - [Ticket 36](.scratch/pci-01r/issues/36-rules-logging.md) is done: 25 rule files for CloudTrail, CloudWatch, AWS Config and CloudFormation have new titles, reasons, advice and conditions. Two of them are accepted samples. `cloudtrail-not-configured` was ours already. IDs, items and saved exceptions stay.
