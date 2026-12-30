@@ -10,7 +10,7 @@ from piarun.rules.kubernetes.identity_evidence import (
     CLUSTER_ROLE, RBAC, ROLE, identity_resource, namespace_of, summarize, text_field,
 )
 from piarun.rules.kubernetes.identity_profile import BindingGrant, BindingPolicy, Principal, RoleIdentity
-from piarun.rules.kubernetes.rbac_permissions import administrative, read_role
+from piarun.rules.kubernetes.rbac_permissions import RoleRules, administrative, read_role
 from piarun.rules.kubernetes.workload_evidence import ABSENT, Decision, Unobserved, document, entries, field, unknown
 
 
@@ -79,15 +79,23 @@ def administrative_binding(resource: Resource, inventory: Inventory, policy: Bin
     evidence = binding.evidence()
     kind = ROLE if binding.role.namespace is not None else CLUSTER_ROLE
     role = identity_resource(inventory, resource.ref.place, kind, binding.role.name, binding.role.namespace)
-    if role is None:
+    classified = binding.role in policy.administrative_roles
+    if role is None and not classified:
         return unknown('ReferencedRoleUnavailable', **evidence)
-    projected = read_role(role)
-    broad = tuple(rule.evidence() for rule in projected.rules if administrative(rule))
-    classified = binding.role in policy.administrative_roles and not projected.unresolved
-    candidates = binding.principals if broad or classified else ()
-    return summarize(binding.unapproved(policy.administrative, candidates), binding.unresolved + projected.unresolved,
-                     **evidence, roleUid=role.properties.get('uid', ABSENT), aggregated=projected.aggregated,
-                     administrativeRules=broad, profileClassified=classified)
+    projected = read_role(role) if role is not None else RoleRules((), False, ('ReferencedRoleUnavailable',))
+    conditions = administrative(projected.rules, namespaced=binding.namespace is not None)
+    candidates = binding.principals if conditions or classified else ()
+    violations = binding.unapproved(policy.administrative, candidates)
+    unresolved = binding.unresolved + (projected.unresolved if violations or not classified else ())
+    evidence['roleUid'] = role.properties.get('uid', ABSENT) if role is not None else ABSENT
+    evidence['aggregated'] = projected.aggregated
+    evidence['administrativeRules'] = tuple(rule.evidence() for rule in dict.fromkeys(
+        rule for rules in conditions.values() for rule in rules
+    ))
+    evidence['administrativeConditions'] = {
+        condition: tuple(rule.evidence() for rule in rules) for condition, rules in conditions.items()
+    }
+    return summarize(violations, unresolved, **evidence, profileClassified=classified, roleEvidenceGaps=projected.unresolved)
 
 
 def broad_group_binding(resource: Resource, policy: BindingPolicy) -> Decision:

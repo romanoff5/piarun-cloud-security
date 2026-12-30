@@ -1,6 +1,6 @@
 # PCI-10A.23 — Detect roles that are administrative in effect
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.08](08-identity.md), [PCI-10A.19](19-constrained-impersonation.md). The owner approved the decision below on 2026-12-30.
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-08 (Medium).
@@ -68,3 +68,14 @@ More bindings are flagged. Rule ID and permissions do not change. Revert the com
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+ID-01 combines unrestricted role rules and records the rules for each matched condition. `escalate` and mutation must apply to the same
+role resource. A ClusterRoleBinding cannot refer to a Role. A namespaced binding does not confer writes to cluster-scoped objects.
+These are scope constraints from [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), with no dependency
+on authorization probes. Profile classification settles an exact approved grant even if the role could not be read. An actual collection
+gap remains incomplete. An unapproved classified grant stays flagged alongside unresolved role evidence.
+
+The guarded identity and condition selection passed 228 tests, including 27 new cases. Architecture passed. Role and binding scope,
+evidence, the existing danger level and grants are preserved. [Provenance](../../../docs/pci/ledger/pci10a-kubernetes-identity-tests.json).

@@ -60,9 +60,50 @@ def wildcard(rule: PolicyRule) -> bool:
             or any(url.endswith('*') for url in rule.non_resource_urls))
 
 
-def administrative(rule: PolicyRule) -> bool:
-    """Detect an unrestricted resource grant. Binding kind determines its actual scope."""
-    return '*' in rule.api_groups and '*' in rule.resources and '*' in rule.verbs and not rule.resource_names
+_RESOURCE_VERBS = frozenset({'get', 'list', 'watch', 'create', 'update', 'patch', 'delete', 'deletecollection'})
+_ROLE_WRITES = frozenset({'update', 'patch'})
+_BINDING_WRITES = _ROLE_WRITES | {'create'}
+
+
+def administrative(rules: tuple[PolicyRule, ...], *, namespaced: bool) -> dict[str, tuple[PolicyRule, ...]]:
+    """Return the role rules supporting each administrative condition within the binding scope."""
+    unrestricted = tuple(rule for rule in rules if not rule.resource_names)
+    universal = tuple(rule for rule in unrestricted if '*' in rule.api_groups and '*' in rule.resources)
+    verbs = frozenset(verb for rule in universal for verb in rule.verbs)
+    conditions = {}
+    if '*' in verbs or _RESOURCE_VERBS <= verbs:
+        conditions['AllResources'] = universal
+    escalation = _role_expansion(unrestricted, ('roles',) if namespaced else ('roles', 'clusterroles'))
+    if escalation:
+        conditions['RoleEscalation'] = escalation
+    delegation = _binding_expansion(unrestricted, namespaced)
+    if delegation:
+        conditions['RoleBinding'] = delegation
+    return conditions
+
+
+def _role_expansion(rules: tuple[PolicyRule, ...], targets: tuple[str, ...]) -> tuple[PolicyRule, ...]:
+    evidence = []
+    for role in targets:
+        escalate = _rbac_grants(rules, role, frozenset({'escalate'}))
+        writes = _rbac_grants(rules, role, _ROLE_WRITES)
+        if escalate and writes:
+            evidence.extend(escalate + writes)
+    return tuple(dict.fromkeys(evidence))
+
+
+def _binding_expansion(rules: tuple[PolicyRule, ...], namespaced: bool) -> tuple[PolicyRule, ...]:
+    roles = _rbac_grants(rules, 'roles', frozenset({'bind'}))
+    cluster_roles = _rbac_grants(rules, 'clusterroles', frozenset({'bind'}))
+    bindings = _rbac_grants(rules, 'rolebindings', _BINDING_WRITES)
+    cluster_bindings = () if namespaced else _rbac_grants(rules, 'clusterrolebindings', _BINDING_WRITES)
+    local = roles + cluster_roles + bindings if bindings and (roles or cluster_roles) else ()
+    cluster = cluster_roles + cluster_bindings if cluster_roles and cluster_bindings else ()
+    return tuple(dict.fromkeys(local + cluster))
+
+
+def _rbac_grants(rules: tuple[PolicyRule, ...], resource: str, verbs: frozenset[str]) -> tuple[PolicyRule, ...]:
+    return tuple(rule for rule in rules if rule.verbs & (verbs | {'*'}) and _allows(rule, RBAC, resource))
 
 
 def _allows(rule: PolicyRule, group: str, resource: str) -> bool:

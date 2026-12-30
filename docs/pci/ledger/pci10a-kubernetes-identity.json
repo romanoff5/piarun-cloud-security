@@ -12,6 +12,7 @@
     "piarun/rules/kubernetes/rbac_permissions.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/23-administrative-in-effect.md", "used_for": "Administrative rule combinations and profile classification with partial role visibility"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Seven identity decisions, applicable scopes and projected inputs"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/rbac/", "used_for": "Role and binding scope, wildcards, delegated permissions and materialized aggregation"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/", "used_for": "ServiceAccount assignment and automount precedence"},
