@@ -7,9 +7,66 @@ import pytest
 
 from piarun.model import FindingStatus
 from piarun.rules.kubernetes.network_profile import (
-    ExposureApproval, ExternalAddressApproval, LoadBalancerRanges, NamespacedName,
+    ExposureApproval, ExternalAddressApproval, LoadBalancerClassRanges, LoadBalancerRanges, NamespacedName, ServicePolicy,
 )
 from tests.test_pci_10a_network import BACKEND, HTTP, IPV4, LB, PROFILE, ROUTE, SAMPLE, TLS, assess, projected
+
+
+@pytest.mark.parametrize(('open_range', 'narrow'), (('0.0.0.0/0', '192.0.2.0/24'), ('::/0', '2001:db8:1::/48')))
+def test_unregistered_load_balancer_range_decisions(open_range, narrow):
+    evaluate = replace(PROFILE, services=ServicePolicy())
+    cases = (
+        ([], FindingStatus.INCOMPLETE), ([narrow], FindingStatus.INCOMPLETE),
+        ([narrow, open_range], FindingStatus.FLAGGED), (['invalid', open_range], FindingStatus.FLAGGED),
+    )
+    for ranges, expected in cases:
+        observed = projected('services', {**LB, 'loadBalancerSourceRanges': ranges})
+        finding = assess('07', [observed], profile=evaluate)
+        assert finding.status is expected
+        assert finding.items[0].evidence.values['rangePolicy'] == 'none'
+        if expected is FindingStatus.FLAGGED:
+            assert finding.flagged[0].evidence.values['violations'][0]['range'] == open_range
+            assert finding.lacks_data == ('invalid' in ranges)
+
+
+@pytest.mark.parametrize(('open_range', 'narrow'), (('0.0.0.0/0', '192.0.2.0/24'), ('::/0', '2001:db8:1::/48')))
+def test_load_balancer_service_policy_overrides_class_defaults(open_range, narrow):
+    default = LoadBalancerClassRanges('edge', (ip_network(narrow),))
+    cases = (
+        (None, default, FindingStatus.FLAGGED),
+        (LoadBalancerRanges(SAMPLE, 'edge', (ip_network(open_range),)), default, FindingStatus.SECURE),
+        (LoadBalancerRanges(SAMPLE, 'edge', (ip_network(narrow),)),
+         LoadBalancerClassRanges('edge', (ip_network(open_range),)), FindingStatus.FLAGGED),
+    )
+    observed = projected('services', {**LB, 'loadBalancerSourceRanges': [open_range]})
+    for scoped, by_class, status in cases:
+        policy = ServicePolicy(load_balancer_ranges=(scoped,) if scoped else None, load_balancer_defaults=(by_class,))
+        profile = replace(PROFILE, services=policy)
+        finding = assess('07', [observed], profile=profile)
+        assert finding.status is status
+        assert finding.items[0].evidence.values['rangePolicy'] == ('service' if scoped else 'classDefault')
+        assert assess('07', [projected('services', LB)], profile=profile).status is FindingStatus.FLAGGED
+
+
+def test_load_balancer_class_default_is_exact_including_unset():
+    for configured in ('edge', None):
+        policy = ServicePolicy(load_balancer_defaults=(LoadBalancerClassRanges(configured, (IPV4,)),))
+        profile = replace(PROFILE, services=policy)
+        for observed in ('edge', 'other', None):
+            spec = {'type': 'LoadBalancer', 'loadBalancerSourceRanges': ['192.0.2.0/24']}
+            if observed is not None:
+                spec['loadBalancerClass'] = observed
+            finding = assess('07', [projected('services', spec)], profile=profile)
+            assert finding.status is (FindingStatus.SECURE if configured == observed else FindingStatus.INCOMPLETE)
+
+
+def test_duplicate_range_policy_entries_are_rejected():
+    scoped = LoadBalancerRanges(SAMPLE, 'edge', (IPV4,))
+    default = LoadBalancerClassRanges(None, (IPV4,))
+    with pytest.raises(ValueError, match='Service'):
+        ServicePolicy(load_balancer_ranges=(scoped, scoped))
+    with pytest.raises(ValueError, match='class'):
+        ServicePolicy(load_balancer_defaults=(default, default))
 
 
 def test_load_balancer_can_also_request_node_ports_and_retain_them_after_disabling_allocation():

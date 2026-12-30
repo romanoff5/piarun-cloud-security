@@ -9,7 +9,9 @@ from piarun.model import Inventory, Resource
 from piarun.rules.kubernetes.network_evidence import (
     cidr, declaration, name_of, recorded_version, spec_of, value_or, within_ranges,
 )
-from piarun.rules.kubernetes.network_profile import ExposureApproval, ExternalAddressApproval, NamespacedName, ServicePolicy
+from piarun.rules.kubernetes.network_profile import (
+    ExposureApproval, ExternalAddressApproval, IPNetwork, NamespacedName, ServicePolicy,
+)
 from piarun.rules.kubernetes.workload_evidence import (
     Decision, Unobserved, document, entries, inapplicable, minor_version, unknown,
 )
@@ -98,18 +100,34 @@ def source_ranges(resource: Resource, policy: ServicePolicy) -> Decision:
     controller = value_or(spec, 'loadBalancerClass', str, None)
     target = name_of(resource)
     declared = entries(spec, 'loadBalancerSourceRanges')
-    evidence = {'serviceType': kind, 'controllerClass': controller, 'sourceRanges': declared}
-    approvals = tuple(item for item in policy.load_balancer_ranges or ()
-                      if item.service == target and item.controller_class == controller)
-    if len(approvals) != 1:
-        return unknown('LoadBalancerRangePolicyUnavailable', **evidence)
-    if not declared:
+    source, ranges = _range_policy(target, controller, policy)
+    evidence = {'serviceType': kind, 'controllerClass': controller, 'sourceRanges': declared, 'rangePolicy': source}
+    if not declared and ranges is not None:
         return declaration(({'reason': 'MissingSourceRanges'},), **evidence)
+    violations, unresolved = _range_violations(declared, ranges)
+    if ranges is None and not violations:
+        return unknown('LoadBalancerRangePolicyUnavailable', unresolved=unresolved, **evidence)
+    return declaration(violations, unresolved, **evidence)
+
+
+def _range_policy(target: NamespacedName, controller: str | None, policy: ServicePolicy) -> tuple[str, tuple | None]:
+    for item in policy.load_balancer_ranges or ():
+        if item.service == target and item.controller_class == controller:
+            return 'service', item.ranges
+    for item in policy.load_balancer_defaults:
+        if item.controller_class == controller:
+            return 'classDefault', item.ranges
+    return 'none', None
+
+
+def _range_violations(declared: tuple, ranges: tuple[IPNetwork, ...] | None) -> tuple[tuple[dict, ...], tuple[str, ...]]:
     violations, unresolved = [], []
     for raw in declared:
         try:
-            if not within_ranges(cidr(raw), approvals[0].ranges):
+            network = cidr(raw)
+            unapproved = network.prefixlen == 0 if ranges is None else not within_ranges(network, ranges)
+            if unapproved:
                 violations.append({'range': raw})
         except Unobserved as error:
             unresolved.append(str(error))
-    return declaration(tuple(violations), tuple(unresolved), **evidence)
+    return tuple(violations), tuple(unresolved)

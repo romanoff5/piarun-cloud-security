@@ -10,6 +10,7 @@
     "tests/test_pci_10a_network_policies.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/26-unregistered-load-balancers.md", "used_for": "Expected source-range decisions for IPv4, IPv6 and invalid declarations"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for network decisions and permission limits"},
     {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Guarded synthetic projection, assessment and collection contracts"}
   ],

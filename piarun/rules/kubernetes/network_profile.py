@@ -41,11 +41,25 @@ class LoadBalancerRanges:
 
 
 @dataclass(frozen=True, slots=True)
+class LoadBalancerClassRanges:
+    controller_class: str | None
+    ranges: tuple[IPNetwork, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class ServicePolicy:
     exposure: frozenset[ExposureApproval] | None = None
     external_addresses: frozenset[ExternalAddressApproval] | None = None
     external_ips_served: bool | None = None
     load_balancer_ranges: tuple[LoadBalancerRanges, ...] | None = None
+    load_balancer_defaults: tuple[LoadBalancerClassRanges, ...] = ()
+
+    def __post_init__(self) -> None:
+        scoped = self.load_balancer_ranges or ()
+        if len({(rule.service, rule.controller_class) for rule in scoped}) != len(scoped):
+            raise ValueError('Duplicate load balancer Service range policy.')
+        if len({rule.controller_class for rule in self.load_balancer_defaults}) != len(self.load_balancer_defaults):
+            raise ValueError('Duplicate load balancer class range policy.')
 
 
 @dataclass(frozen=True, slots=True)

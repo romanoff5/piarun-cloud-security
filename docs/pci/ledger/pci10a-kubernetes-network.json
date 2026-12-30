@@ -14,6 +14,7 @@
     "piarun/rules/kubernetes/network_services.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/26-unregistered-load-balancers.md", "used_for": "Service override, class default and unrestricted declaration precedence"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Seven network decisions, applicable scopes and allowed evidence"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/", "used_for": "Direction defaults, selector scope, peers, IP blocks and ports"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/overview/working-with-objects/labels/", "used_for": "Set-based and equality label selector semantics"},
