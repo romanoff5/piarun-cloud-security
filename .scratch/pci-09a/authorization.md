@@ -1,0 +1,53 @@
+# Proposed Azure parallel development authorization
+
+Status: needs-triage
+[Spec](spec.md) · [Programme charter](../pci-programme/spec.md) · [Existing decisions E-56 and E-64](../../docs/pci/PCI-01/PCI-01R-DECISION-LOG.md)
+
+Proposed decision text is below. Apply it only after an explicit owner decision, record the assigned decision ID, and link it from
+the [PCI roadmap](../pci-01r/spec.md). This follows the isolation pattern of E-64 for Azure without changing the Kubernetes decision.
+
+## Proposed AGENTS.md addition
+
+Insert after the existing PCI-10A exception in Development workflow.
+
+> **Exception for PCI-09A only (owner, [date and decision ID]):** On separate explicit assignment, isolated Azure work in
+> `.scratch/pci-09a/spec.md` may be implemented and tested before ticket 49 in a separate clone or worktree on
+> `ticket-50`, based on a recorded clean commit of `origin/main`. Restrict it to Azure-owned code, fixtures, tests, rules, docs,
+> and isolated packaging/bridge prototypes. Reuse shared Piarun contracts. Coordinate required shared changes as separately
+> scoped work after the gate; never modify the AWS or Kubernetes worktrees, and keep AWS-only artifacts free of new Azure code,
+> dependencies, plugins, entry points and data. Ticket 49 remains mandatory before integrating the replacement into `main`
+> or switching its default adapter. Existing offline, provenance, quality, branch, push, hook and acceptance rules apply.
+> This exception alone authorizes neither implementation without assignment nor live testing or default switch.
+
+## Proposed ticket 49 addition
+
+Insert a separate **Parallel Azure work** subsection adjacent to the existing Parallel Kubernetes work subsection.
+
+> The AWS independence gate does not depend on PCI-09A. After explicit owner assignment and approval of the PCI-09A exception,
+> isolated Azure implementation and offline testing may proceed on `ticket-50` before this gate. Assess AWS-only artifacts from a
+> recorded clean commit of `main` after ticket 48. Exclude the Azure work branch, new Azure implementation, SDK/Graph dependencies,
+> plugins, entry points and data. A gate pass remains mandatory for Azure integration into `main` and any default switch. It does
+> not approve Azure acceptance, retirement, live testing or licensing autonomy.
+
+## Proposed parent-ticket additions
+
+Keep the existing `Blocked by` lines and IDs. Add the paragraphs below under each parent approval line, clarifying which parts its
+formal dependencies bind. Link the child plan from each. Replace the three existing “one release” fallback clauses only after the
+owner chooses an explicit compatibility period for the current committed-main delivery model.
+
+| Parent | Proposed text |
+| --- | --- |
+| [50](../pci-01r/issues/50-azure-foundation.md) | Under the approved PCI-09A exception and separate owner assignment, isolated foundation development and offline testing may run on `ticket-50` before ticket 49. Ticket 49 remains mandatory for integration, parent acceptance and any default switch. Follow the child plan at `../../pci-09a/execution.md`, including the credential compatibility decisions. |
+| [51](../pci-01r/issues/51-azure-collectors-1.md) | Isolated collector work may start after the required foundations in `../../pci-09a/execution.md` have passed in `ticket-50`. Ticket 50 remains the parent dependency for integration and acceptance. Keep AWS and Kubernetes paths and artifacts separate. |
+| [52](../pci-01r/issues/52-azure-collectors-2.md) | Isolated collector work may start after the required foundations in `../../pci-09a/execution.md` have passed in `ticket-50`. Ticket 50 remains the parent dependency for integration and acceptance. Any new service beyond the approved matrix requires scope review. |
+| [53](../pci-01r/issues/53-azure-rules.md) | A separated writer may develop rules for independently specified capabilities after the corresponding collector contract is accepted in `ticket-50`. Both collector parents remain required for parent acceptance. Only verified equivalence keeps an exception association. Changed, historical-only and added rules have explicit dispositions. Independent artifact evidence, ticket 49 and owner switch approval remain necessary for any default change. See `../../pci-09a/execution.md`. |
+
+## Decisions for the owner
+
+| Decision | Proposal | What waits |
+| --- | --- | --- |
+| Isolation exception and assignment | Approve exact patch wording above and explicitly assign `ticket-50` isolated development, or retain existing sequence. Separate working folder and implementation writer roles. | All implementation before ticket 49 absent the exception. No edits to these governance files are part of planning. |
+| First supported profile and evidence | Azure Public and Python 3.14, MCSB v1 with current service guidance, scoped reads, legacy reader/profile retained, owner review of changes to exceptions and historical behavior. | Enabled scope for materially changed rules, new provider capabilities, sovereign support and any confirmed preview-only API needed for a supported capability. |
+| Authentication compatibility and scope | Explicit CLI, device-code, service principal, file and managed identity paths; keep password auth only in compatibility through the approved window. Confirm tenant/subscription selector design and separate Graph/PIM/management group grants. | Any auth default change, deprecation deadline, extra credential mode, external app registration or additional grant bundle. |
+| Packaging, fallback and switching | Keep AWS-only independent, use ticket 48 conventions for Azure profile, switch opt-in first. Agree fallback window and decision records before default switch, retirement or licence change. | Shared integration, production default and legacy retirement. Technical approval does not authorize distribution or licensing changes. |
+| External verification | Continue offline by default. If desired later, name disposable account/tenant, operations, regions, cost and cleanup on a separate authorization. | Any live assessment. A branch approval never authorizes one. |

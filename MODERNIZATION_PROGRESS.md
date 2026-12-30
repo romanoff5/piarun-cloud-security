@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Azure independent workstream plan (2026-12-30)
+
+- [PCI-09A](.scratch/pci-09a/spec.md) records the current Azure provenance, shared Piarun reuse, Microsoft coverage, permissions, historical rule mapping and 32 ordered tickets. The plan is on local branch `docs/azure-parallel-planning`, based on `e8628361d`. Integration and push are outside the assignment.
+- Checked the Markdown links and tables, child dependency order, 81 rule IDs and stored profile entries, `git diff --check` and the architecture ratchet with Python 3.14.4 and `mccabe==0.7.0` in an isolated environment. This was documentation validation. Implementation tests, installed wheels and live conditions remain unverified. The [isolation and switch decisions](.scratch/pci-09a/authorization.md) await owner review.
+
 ## S3 access logs through CloudWatch Logs (2026-12-30)
 
 - X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-76. **Before:** `s3-bucket-no-logging` knew only a target bucket, so a bucket whose access logs go to CloudWatch Logs was reported. **After:** such a bucket has no finding, and the report shows where its deliveries go.
