@@ -1,4 +1,4 @@
-"""Explicit policy inputs for the v1.1 workload coverage requirements."""
+"""Explicit policy inputs for the v1.2 workload coverage requirements."""
 
 from __future__ import annotations
 

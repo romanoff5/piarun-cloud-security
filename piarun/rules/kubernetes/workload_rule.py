@@ -18,6 +18,7 @@ from piarun.rules.kubernetes.workload_profile import WorkloadProfile
 POD = 'pod'
 CONTAINER = 'container'
 BOTH = 'both'
+_NOT_DECLARED = 'NotDeclared'  # A word, because a saved report shows an absent value as null.
 _CONTAINER_NAME = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 
 
@@ -68,21 +69,25 @@ class WorkloadRule:
                     yield self._item(subject, self._result(observed), setting, name)
 
     def _result(self, observation: Observation) -> Decision:
+        """Only a declared other OS takes a workload out of scope. Without a declaration the setting itself decides."""
+        declared = {}
         try:
             if self.os is not None:
                 os_name = observation.os
-                if os_name not in ('linux', 'windows'):
+                declared = {'os': _NOT_DECLARED if os_name is ABSENT else os_name}
+                if os_name not in (ABSENT, 'linux', 'windows'):
                     return unknown('WorkloadOSUnavailable', os=os_name)
-                if os_name != self.os:
+                if os_name not in (ABSENT, self.os):
                     return inapplicable('WorkloadOSExcluded', os=os_name)
-            return self.check(observation)
+            result = self.check(observation)
         except Unobserved as error:
-            return unknown(str(error))
+            result = unknown(str(error))
+        return replace(result, values={**declared, **result.values})
 
     def _item(self, subject: Resource, result: Decision, setting: str, container: str = '') -> CheckedItem:
         values = {
             'uid': subject.properties.get('uid', ABSENT), 'apiVersion': subject.properties.get('apiVersion', ABSENT),
-            'profile': f'workload-v1.1-kubernetes-1.{self.profile.minor}', **result.values,
+            'profile': f'workload-v1.2-kubernetes-1.{self.profile.minor}', **result.values,
         }
         source = f'{subject.ref.kind}:{setting}'
         return CheckedItem(subject.ref, result.outcome, Evidence(values, source), setting, container)

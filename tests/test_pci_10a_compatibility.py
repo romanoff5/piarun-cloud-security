@@ -103,7 +103,7 @@ def reader_for(mode, version):
         NAMESPACES: [page(item('team-a', 'ns-1'))],
         NODES: [page(node)],
         PODS_A: [page(item('app', 'pod-1', 'team-a', spec={
-            'os': {'name': 'linux'}, 'containers': [{'name': 'app', 'securityContext': {'runAsNonRoot': True}}],
+            'containers': [{'name': 'app', 'securityContext': {'runAsNonRoot': True}}],
         }))],
         _ROLES: [page(item('pod-reader', 'role-1', 'team-a', rules=[READ_PODS]))],
         _POLICIES: [page(item('isolate', 'net-1', 'team-a', spec={'podSelector': {}, 'policyTypes': ['Ingress']}))],

@@ -27,7 +27,7 @@
     "Preserve synthetic historical archive bytes and require exact instance-scoped member keys before modern exceptions apply.",
     "Build a private allowlisted wheel from the isolated branch without adding deployment or publishing instructions."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.14, the five in-progress files and accepted PCI-10A.13 checkpoint"},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex; Claude Code (Claude Opus 5.6) (PCI-10A.17: the OS declaration in one fixture)", "input": "Approved PCI-10A.14, the five in-progress files and accepted PCI-10A.13 checkpoint"},
   "exposure": {"level": "none", "detail": "No inherited Kubernetes source, CLI implementation, rule text, report templates or fixtures were inspected."},
   "reviewer": "pending",
   "limits": "Synthetic preparation only. Ticket 49 and later coordination govern the actual compatibility and AWS-only distributions, registration, report interoperability and cross-provider gates."

@@ -116,7 +116,7 @@ def test_schema_one_object_observation_is_insufficient_for_container_evidence():
 
 
 def test_schema_one_shared_item_path_cannot_represent_multiple_undetermined_members():
-    undecided = subject({'containers': [{'name': 'app'}, {'name': 'sidecar'}]})
+    undecided = subject(pod(os='unrecognized', containers=[{'name': 'app'}, {'name': 'sidecar'}]))
     finding, inventory = _assess(_USER, undecided)
     results = Results(ACCOUNT, RUN, ('workloads',), inventory, (finding,))
     restored, = from_schema_1(to_schema_1(results)).results.findings

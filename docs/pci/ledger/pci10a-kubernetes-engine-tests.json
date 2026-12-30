@@ -19,7 +19,7 @@
     "Verify independent modern identities and historical disposition completeness without translating legacy exceptions.",
     "Record per-container evidence, count and exception compatibility limits as reporting integration requirements."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.13 scope and accepted PCI-10A.12 checkpoint"},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex; Claude Code (Claude Opus 5.6) (PCI-10A.17: the OS declaration in the fixtures of two files)", "input": "Approved PCI-10A.13 scope and accepted PCI-10A.12 checkpoint"},
   "exposure": {"level": "none", "detail": "Historical inputs came from the independent external-contract handoff and approved dispositions. No inherited Kubernetes implementation, rule text, templates or fixtures were inspected."},
   "reviewer": "pending",
   "limits": "Offline typed-engine and in-memory schema 1 characterization. Production reporting, historical report compatibility and exception migration remain unverified."

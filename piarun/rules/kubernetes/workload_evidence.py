@@ -114,7 +114,13 @@ class Observation:
 
     @property
     def os(self) -> object:
-        return field(document(self.pod.get('os', ABSENT)), 'name', str)
+        """The declared name, or ABSENT if the Pod has no `os` at all. An `os` without a name is malformed."""
+        if 'os' not in self.pod:
+            return ABSENT
+        name = field(document(self.pod['os']), 'name', str)
+        if name is ABSENT:
+            raise Unobserved('WorkloadOSUnavailable')
+        return name
 
     def effective(self, name: str, *types: type) -> object:
         value = field(self.security, name, *types)

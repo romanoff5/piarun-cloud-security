@@ -36,7 +36,7 @@ def candidate(monkeypatch):
 
 @pytest.fixture
 def result_set():
-    pending = subject({'containers': [{'name': 'helper'}, {'name': 'sidecar'}]}, name='uncertain.app')
+    pending = subject(pod(os='unrecognized', containers=[{'name': 'helper'}, {'name': 'sidecar'}]), name='uncertain.app')
     win = subject(pod(os='windows'), name='excluded.app')
     secure = subject(pod({'runAsNonRoot': True, 'runAsUser': 101}), name='observed.app')
     result, inventory = _assess(_USER, _two_containers(), pending, win, secure)

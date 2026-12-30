@@ -26,8 +26,10 @@ def container(security=None, **fields):
     return result
 
 
-def pod(security=None, *, os='linux', **fields):
-    return {'os': {'name': os}, 'containers': [container(security)], **fields}
+def pod(security=None, *, os=None, **fields):
+    """A Pod declares no operating system unless the test names one."""
+    declared = {} if os is None else {'os': {'name': os}}
+    return {**declared, 'containers': [container(security)], **fields}
 
 
 def with_container(**fields):

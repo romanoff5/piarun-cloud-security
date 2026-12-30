@@ -38,8 +38,8 @@ API version, container identity where applicable, setting location, profile vers
 exception mapping, CLI registration or default adapter changes are required.
 
 The caller selects a declaration policy pinned to Kubernetes 1.36 or 1.37. The profile defaults prohibit host namespace sharing, direct
-hostPath declarations, privileged and HostProcess declarations, host ports and probe host overrides. Linux checks require explicit known OS,
-use observed Pod/container precedence, and use the pinned sysctl list. Host port approvals use protocol/port pairs. Seccomp and AppArmor
+hostPath declarations, privileged and HostProcess declarations, host ports and probe host overrides. Linux checks require explicit known OS
+(superseded by [PCI-10A.17](17-pod-os-scope.md): an undeclared OS is assessed), use observed Pod/container precedence, and use the pinned sysctl list. Host port approvals use protocol/port pairs. Seccomp and AppArmor
 allow RuntimeDefault or an explicitly approved local profile. Structured AppArmor, proc mount defaults and probe host checks use the
 observed supported server version. The SELinux check covers type and user/role override declarations. These decisions do not certify
 admission or kernel enforcement. The versioned standards and precedence were checked on 2026-12-29. [PSS 1.36](https://v1-36.docs.kubernetes.io/docs/concepts/security/pod-security-standards/),

@@ -28,13 +28,13 @@ def _pods():
     return {
         PODS_A: [page(
             item('sample.app', 'pod-a', 'team-a', spec={
-                'os': {'name': 'linux'}, 'serviceAccountName': 'worker', 'containers': [
+                'serviceAccountName': 'worker', 'containers': [
                     {'name': 'app', 'securityContext': {'runAsNonRoot': True, 'runAsUser': 101}},
                     {'name': 'helper', 'securityContext': {'runAsNonRoot': False, 'runAsUser': 0}},
                 ],
             }),
             item('undecided', 'pod-unknown', 'team-a', spec={
-                'automountServiceAccountToken': False, 'containers': [{'name': 'app'}],
+                'os': {'name': 'unrecognized'}, 'automountServiceAccountToken': False, 'containers': [{'name': 'app'}],
             }),
         )],
         PODS_B: [page(item('sample.app', 'pod-b', 'team-b', spec={
@@ -78,7 +78,7 @@ def test_engine_keeps_observed_items_and_all_four_counts(mixed_result):
     assert flagged.evidence.values['runAsUser'] == 0
     assert flagged.evidence.values['runAsNonRoot'] is False
     assert flagged.evidence.values['apiVersion'] == 'v1'
-    assert flagged.evidence.values['profile'] == 'workload-v1.1-kubernetes-1.37'
+    assert flagged.evidence.values['profile'] == 'workload-v1.2-kubernetes-1.37'
     assert flagged.evidence.source == 'core/pods:spec.containers'
     assert finding.text.remediation and finding.text.references
     saved = from_schema_1(to_schema_1(results)).results

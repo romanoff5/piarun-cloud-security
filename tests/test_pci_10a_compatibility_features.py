@@ -32,12 +32,12 @@ _VERSIONS = (
 def test_linux_declarations_and_os_applicability(version, minor, verified):
     profile = replace(PROFILE, minor=minor)
     inherited = {'appArmorProfile': _RUNTIME, 'seccompProfile': _RUNTIME, 'runAsNonRoot': True, 'runAsGroup': 100}
-    linux = subject(pod(securityContext=inherited))
+    linux = subject(pod(os='linux', securityContext=inherited))
     for control, expected in (('WI-02', _SECURE), ('WI-04', _NA), ('WI-09', _SECURE), ('WI-10', verified),
                               ('WI-12', _SECURE), ('WI-16', verified)):
         assert assess(control, [linux], profile=profile, version=version).status is expected
     override = {'seccompProfile': {'type': 'Unconfined'}, 'runAsUser': 0, 'runAsGroup': 0}
-    bypass = subject(pod(override, securityContext=inherited))
+    bypass = subject(pod(override, os='linux', securityContext=inherited))
     for control in ('WI-02', 'WI-09', 'WI-12'):
         assert assess(control, [bypass], profile=profile, version=version).status is _FLAGGED
     probe = subject(pod(containers=[{'name': 'app', 'hostOverrides': [
@@ -97,7 +97,7 @@ def test_stable_discovery_intersection_without_eligibility_claim(monkeypatch, ve
     docs = discovery('self-managed', version)
     reader = Reader({NAMESPACES: [page(item('team-a', 'ns-1'))],
                      PODS_A: [page(item('app', 'pod-1', 'team-a', apiVersion='v1', spec={
-                         'os': {'name': 'linux'}, 'containers': [{'name': 'app'}],
+                         'containers': [{'name': 'app'}],
                      }))]})
     inventory, paths = collect(monkeypatch, reader, {'cluster', 'workloads'}, overrides=docs)
     assert set(paths) == {'/version', '/api', '/apis'}

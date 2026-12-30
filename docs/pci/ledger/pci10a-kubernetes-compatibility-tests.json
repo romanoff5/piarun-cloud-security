@@ -1,7 +1,7 @@
 {
   "component": "Kubernetes managed and self-managed compatibility contract tests",
   "ticket": ".scratch/pci-10a/issues/12-managed.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "contract-test",
   "files": [
     "tests/test_pci_10a_compatibility.py",
@@ -20,7 +20,7 @@
     "Exercise independent synthetic version and mode rows through discovery, projected collection and representative rules.",
     "Keep API availability, list readability, observed declarations and runtime capability separate."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.12 compatibility matrix and projected evidence"},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex; Claude Code (Claude Opus 5.6) (PCI-10A.17: the OS declaration in the fixtures of two files)", "input": "Approved PCI-10A.12 compatibility matrix and projected evidence"},
   "exposure": {"level": "none", "detail": "No inherited Kubernetes implementation, rule text, templates or fixtures were inspected."},
   "reviewer": "pending",
   "limits": "Synthetic evidence only. Provider rollout and authentication, runtime capabilities and a production projection remain unverified."

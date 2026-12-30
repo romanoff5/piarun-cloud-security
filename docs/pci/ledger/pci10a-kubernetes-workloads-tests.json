@@ -1,14 +1,19 @@
 {
   "component": "Offline Kubernetes workload and image assessments",
   "ticket": ".scratch/pci-10a/issues/07-workloads.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "contract-test",
-  "files": ["tests/test_pci_10a_workloads.py", "tests/test_pci_10a_workload_boundaries.py"],
+  "files": ["tests/test_pci_10a_workloads.py", "tests/test_pci_10a_workload_boundaries.py", "tests/test_pci_10a_workload_os.py"],
   "sources": [
     {
       "type": "requirement",
       "reference": ".scratch/pci-10a/coverage-v1.md",
       "used_for": "Expected four outcomes, subject scopes, permissions and limitations"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/17-pod-os-scope.md",
+      "used_for": "Expected results for an absent, declared, malformed and unknown operating system"
     },
     {
       "type": "local-code",
@@ -17,8 +22,8 @@
     }
   ],
   "decisions": ["Assert independent expectations using synthetic settings, projection pages and the shared engine."],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.07 and independent expected outcomes"},
-  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used."},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex (PCI-10A.07); Claude Code (Claude Opus 5.6) (test_pci_10a_workload_os.py and the OS default of the pod fixture)", "input": "Approved PCI-10A.07 and independent expected outcomes; ticket PCI-10A.17"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes tests, data or source were used. The session of PCI-10A.17 had also read the implementation it repairs; its expected results come from the ticket table."},
   "reviewer": "pending",
   "limits": "No live clusters, registries, credentials or runtime workloads used."
 }

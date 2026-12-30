@@ -1,7 +1,7 @@
 {
   "component": "Kubernetes workload isolation and image hygiene rules",
   "ticket": ".scratch/pci-10a/issues/07-workloads.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "component",
   "files": [
     "piarun/rules/kubernetes/budgets.py",
@@ -40,6 +40,16 @@
       "used_for": "Conditional use of Pod-level requests and limits"
     },
     {
+      "type": "requirement",
+      "reference": ".scratch/pci-10a/issues/17-pod-os-scope.md",
+      "used_for": "Owner decision of 2026-12-30: assess workloads that declare no operating system"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://github.com/kubernetes/kubernetes/tree/v1.37.4/staging/src/k8s.io/pod-security-admission/policy",
+      "used_for": "PCI-10A.17: OS handling of the checks behind the twelve controls, on 2026-12-30. Three of them were read in full, the others searched for an OS condition"
+    },
+    {
       "type": "local-code",
       "reference": "piarun/rules/contract.py and piarun/model/finding.py",
       "used_for": "Stable rule identities, checked evidence, outcomes and derived finding status"
@@ -48,10 +58,11 @@
   "decisions": [
     "Evaluate projected declarations under an explicit profile; keep Pod and controller identities distinct.",
     "Require known scope before interpreting absence and use only approved data in findings.",
+    "PCI-10A.17: only a declared other OS takes a workload out of scope; evidence says NotDeclared as a word, because schema 1 writes an absent value as null.",
     "Reuse the existing assessment engine without provider, SDK or registry access in the rules."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.07 and Piarun contracts"},
-  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex (PCI-10A.07); Claude Code (Claude Opus 5.6) (PCI-10A.17 in workload_rule.py, workload_evidence.py and workload_profile.py)", "input": "Approved PCI-10A.07 and Piarun contracts; ticket PCI-10A.17"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected. The session of PCI-10A.17 read the independent Piarun rules and tests, the ticket and the Kubernetes sources named above. It opened no inherited file or history; whole-tree gates processed those files and printed only counts."},
   "reviewer": "pending",
   "limits": "Synthetic declaration-policy coverage. Production projection, managed capability, runtime enforcement and report integration remain separate."
 }
