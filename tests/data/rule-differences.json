@@ -174,5 +174,29 @@
     "digest": "89077da6662c2643",
     "reason": "An instance that a key owned by AWS encrypts has no finding any more",
     "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "other item",
+    "number": 1,
+    "digest": "bfa5822d012f8455",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "d2db086866acc5c4",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "exception",
+    "number": 1,
+    "digest": "68bd6a3f4d2e3123",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
   }
 ]

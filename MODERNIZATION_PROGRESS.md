@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Two repaired rules for RDS instances (2026-12-30)
+
+- X-93 and X-94 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-74. The writer session changed texts and conditions from a [requirement](.scratch/pci-06/rds-repairs-requirement.md).
+- **X-93, before:** `rds-instance-no-minor-upgrade` skipped SQL Server Standard. **After:** it judges every engine. **Accounts can have new findings of level "danger"**, and an instance of this edition without a value is unknown and no longer secure.
+- **X-94, before:** an instance of a new Aurora cluster could look unencrypted, because `StorageEncrypted` is false with a key that AWS owns. **After:** `StorageEncryptionType` is collected from the same answer of `DescribeDBInstances`, without a new request or permission, and the report shows it. `sse-rds` is no finding of `rds-instance-storage-not-encrypted`. Without a type, as in older reports or with an older SDK, the finding stays.
+- **Differences:** three approved ones for each rule, all from one made-up instance each. The recorded collection of RDS has the new field and nothing else. No rule about DocumentDB, Neptune or snapshots is affected.
+- Checks, Python 3.14 on Windows: `tests/test_rds_rule_repairs.py`, all tests that read rule files, the comparison, and the gates of ticket 35. The full CI has not run for this yet. Rollback: revert the commit of each repair.
+
 ## AWS rules about storage and databases (2026-12-30)
 
 - [Ticket 35](.scratch/pci-01r/issues/35-rules-storage-databases.md), for Amazon RDS, Amazon Redshift and Amazon S3. **Before:** 22 of the 24 rule files had texts or conditions of Scout Suite. **After:** a separate session wrote 21 anew from a [requirement](.scratch/pci-06/storage-requirement.md), without seeing the old files; three of them are accepted samples. The other two files are our own rules and stay.
@@ -11,9 +19,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - **Levels** in `default` and `detailed`, as approved (E-68, E-71). **Now "danger":** `redshift-cluster-publicly-accessible`, `msk-cluster-publicly-accessible` and `s3-bucket-AllUsers-read`. **Now "warning":** `efs-filesystem-not-encrypted`, `rds-instance-single-az` and `redshift-cluster-no-version-upgrade`. Our own profiles keep their levels.
 - Otherwise the outcomes are the same: no new difference with made-up data and all synthetic accounts. No copied text. The conditions that were written ask the same as before, each with a reason in the record.
 - **Report and evidence:** only titles, rationales and references of these rules differ, the remediations of `s3-bucket-no-logging` and `s3-bucket-world-policy-star`, and the levels above. **Inherited lines:** PCI-06 has 9,010 instead of 9,239.
-- Found on the way, mostly by the writer: X-93 to X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), all open. The two that matter most: automatic minor upgrades are not judged for SQL Server Standard, and new Aurora clusters can look unencrypted. The texts of the rules name both limits.
+- Found on the way, mostly by the writer: X-93 to X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), X-93 and X-94 are repaired, see above; the others are open.
 - Commit `ab93cd221` left the list of rules with proposals that were already done, so seven tests of the list failed. `47c45d7e2` repairs it. Neither was pushed alone.
-- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, `verify_rule_texts.js`, and the tests that use these rules. The full CI has not run yet. Rollback: revert the commits; the retired rule, the levels and each batch have their own.
+- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, `verify_rule_texts.js`, and the tests that use these rules. Commits `a79160e10` to `a8e53d09f`, pushed to `main`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52786225292): **failed on Linux and Windows** in two tests that count rule files and did not know the retired rule. All others passed. `e614e7df6` repairs the two counts. Rollback: revert the commits; the retired rule, the levels and each batch have their own.
 
 ## Formatting of rule texts in the report (2026-12-30)
 

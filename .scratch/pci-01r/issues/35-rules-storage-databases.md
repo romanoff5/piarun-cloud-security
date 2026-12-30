@@ -1,7 +1,7 @@
 # 35 — AWS rules: storage and databases
 
 Status: done
-Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30, and done on the same day. X-93 to X-97, found on the way, are open.
+Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30, and done on the same day. Of X-93 to X-97, found on the way, X-93 and X-94 are repaired (E-74); the others are open.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
