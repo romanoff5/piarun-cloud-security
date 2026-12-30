@@ -23,6 +23,17 @@ Parent: [Ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Approved req
 | [PCI-10A.17](issues/17-pod-os-scope.md) | Audit repair: workloads without a declared OS | PCI-10A.07 |
 | [PCI-10A.18](issues/18-admission-subresource-wildcard.md) | Audit repair: admission subresource wildcard | PCI-10A.10 |
 | [PCI-10A.19](issues/19-constrained-impersonation.md) | Audit repair: constrained impersonation | PCI-10A.08 |
+| [PCI-10A.20](issues/20-label-coverage.md) | Audit repair: label coverage of a projection | PCI-10A.06, PCI-10A.09, PCI-10A.10 |
+| [PCI-10A.21](issues/21-violation-before-version.md) | Audit repair: violations before the server version | PCI-10A.07, PCI-10A.08, PCI-10A.09, PCI-10A.11 |
+| [PCI-10A.22](issues/22-shared-access-mode.md) | Audit repair: shared access modes without a CSI attestation | PCI-10A.11 |
+| [PCI-10A.23](issues/23-administrative-in-effect.md) | Audit repair: roles that are administrative in effect | PCI-10A.08, PCI-10A.19 |
+| [PCI-10A.24](issues/24-broad-identities.md) | Audit repair: anonymous and other broad identities | PCI-10A.08 |
+| [PCI-10A.25](issues/25-exception-identity.md) | Audit repair: exception identity | PCI-10A.13 |
+| [PCI-10A.26](issues/26-unregistered-load-balancers.md) | Audit repair: unregistered load balancers | PCI-10A.09 |
+| [PCI-10A.27](issues/27-request-retry.md) | Audit repair: retry of transient failures | PCI-10A.03, PCI-10A.04, PCI-10A.06 |
+| [PCI-10A.28](issues/28-workload-approvals.md) | Audit repair: exact workload approvals | PCI-10A.07 |
+| [PCI-10A.29](issues/29-compact-evidence.md) | Audit repair: compact report evidence | PCI-10A.13, PCI-10A.25 |
+| [PCI-10A.30](issues/30-condition-tests.md) | Audit repair: tests of security conditions | PCI-10A.07 to PCI-10A.10 |
 
 ## Agent workflow
 
