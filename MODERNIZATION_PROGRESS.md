@@ -14,7 +14,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - **Step 2 changes findings** (decision C of E-68, and E-73). The three rules for open policies of SES, SNS and SQS ask the operator `allowsEveryone`, and not only for names of condition keys. **New findings of level "danger":** conditions that hold only a wildcard, a role name in any account, or a key that names no caller, such as `aws:CalledVia`. **No finding any more:** a fixed IP range, VPC, VPC endpoint or source organization. A statement without a principal, or with an unreadable condition, is unknown.
 - The operator takes a fixed account with any Region for a limit, with the ARN operators only. This is a commit of its own and also holds for the S3 rules.
 - Seven approved differences for synthetic accounts, all for statements without a principal. The report of the synthetic scans is the same; the evidence differs only for these three rule files.
-- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. The full suite runs in the CI after a push. Rollback: revert the commits, step 2 alone or both.
+- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. Rollback: revert the commits, step 2 alone or both.
+- Commits `56535ddba`, `71b94bfc9` and `7b297915f`, pushed to `main`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52763088459) for `7b297915f`: **passed on Linux and Windows**, 7,864 tests on each.
 
 ## Shared conditions and display filters of the AWS rules (2026-12-30)
 
