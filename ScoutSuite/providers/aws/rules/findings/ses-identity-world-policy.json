@@ -1,7 +1,7 @@
 {
     "description": "SES Identity Policy With _ARG_0_ for Everyone",
     "rationale": "The statement allows <code>_ARG_0_</code> for everyone, so a stranger with an AWS account can send mail that has your domain or address as the sender. If Easy DKIM is on for the identity, Amazon SES signs this mail like your own, so a DKIM check finds nothing wrong with it. The rule weighs no other statement, so a <code>Deny</code> elsewhere can still stop the request, and so can a <code>Condition</code> that it does not take for a limit.",
-    "remediation": "Replace the \"*\" principal with the accounts, roles or services that need access. Where a wildcard principal is unavoidable, restrict the statement with aws:PrincipalOrgID, aws:SourceArn or aws:SourceAccount. Then check the resource with IAM Access Analyzer.",
+    "remediation": "Open the <b>Authorization</b> tab of the identity and edit the policy: in <code>Principal</code>, replace <code>*</code> with each account, role or AWS service that has to send. Find out first who sends today, because a sender you leave out can lose the permission. If a whole organization has to send, <code>*</code> can stay, but only with a <code>Condition</code> in the same statement that compares <code>aws:PrincipalOrgID</code> with the ID of your organization. For an AWS service, let the <code>Condition</code> compare <code>aws:SourceAccount</code> with your account ID and <code>aws:SourceArn</code> with the ARN of the resource it sends for.",
     "references": [
         "https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html",
         "https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-policy-examples.html",

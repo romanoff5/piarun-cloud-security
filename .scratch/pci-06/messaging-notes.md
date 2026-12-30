@@ -4,11 +4,11 @@ Written 2026-12-30. The files in `out/37/` and `out/37/step-2/` are the final ve
 
 ## Please look at these first
 
-1. **Given remediation of `ses-identity-world-policy` does not fit Amazon SES.**
+1. **Given remediation of `ses-identity-world-policy` does not fit Amazon SES.** *(Corrected, see "Correction of points 1 and 2" at the end: the keys are fine, only the advice on IAM Access Analyzer is wrong.)*
    - It advises `aws:PrincipalOrgID`, `aws:SourceArn` or `aws:SourceAccount`. The SES page on policy elements says that SES implements only these AWS-wide keys: `aws:CurrentTime`, `aws:EpochTime`, `aws:SecureTransport`, `aws:SourceIp`, `aws:SourceVpc`, `aws:SourceVpce`, `aws:UserAgent`, `aws:VpcSourceIp`. None of the three is there.
    - It advises IAM Access Analyzer. SES identities are not in its list of supported resources; SNS topics and SQS queues are.
    - For the same reason the shared condition for `Condition` can call an SES statement limited because of a key that SES does not implement. This is a case of a missed problem.
-2. **SES and `*`.** The same page names as valid principals an account ID, a role ARN, a user ARN or an AWS service, and not `*`. I did not find a page that says whether SES accepts a policy with `*`. If it does not, the rule flags nothing.
+2. **SES and `*`.** *(Corrected, see the same section: AWS has an example with `*`.)* The same page names as valid principals an account ID, a role ARN, a user ARN or an AWS service, and not `*`. I did not find a page that says whether SES accepts a policy with `*`. If it does not, the rule flags nothing.
 3. **Given remediation of the ACM rule is outdated.** It says to turn logging on with `update-certificate-options`. AWS calls the parameter deprecated, and the page of the operation says that it can now change only the validation method and the export option. The remediation is also a complete command, which the guide does not want. My rationale says that AWS no longer offers the choice, so the two do not fit well together. The question is whether the rule still has a purpose.
 4. **Given remediation of `ses-identity-dkim-not-verified`.** It says that SES stops looking after 72 hours. The API page says only that the detection can take up to 72 hours. I found no source for "stops". It also speaks only of CNAME records; an identity with its own key (BYODKIM) uses a TXT record.
 
@@ -86,3 +86,18 @@ For SQS I wrote "can", because a queue with encryption at rest refuses anonymous
 - "Recorded" is there on purpose: the value `DISABLED` is what ACM has stored. It does not show that the certificate is missing in a log.
 - The first title used the words of the field and of the file name. I had not recognised it as a title of Scout Suite.
 - Answer received: the conditions of both steps give the same outcomes in the engine of the product.
+
+## Correction of points 1 and 2, 2026-12-30
+
+Points 1 and 2 at the top were partly wrong. I had taken the page on policy elements (`policy-anatomy`) as complete, and had read `sending-authorization-policy-examples` without comparing the two. Both pages were opened again:
+
+- **Keys.** The page with the examples limits an organization with `aws:PrincipalOrgID`, and Amazon Cognito as sender with `aws:SourceAccount` and `aws:SourceArn`. It also says that any AWS-wide key can be used. `policy-anatomy` still lists only eight keys, without these three, so the two pages of AWS contradict each other. I follow the examples. The case of a missed problem in the third part of point 1 falls away with this.
+- **`*`.** The example for an organization has `"Principal": "*"`, so `*` is a principal that SES knows. The example always has the condition with it. I found no example of `*` without a condition, and did not try it in an account.
+- **Still right:** SES identities are not among the resource types of IAM Access Analyzer.
+
+New text in `out/37/remediation/ses-identity-world-policy.json`, only the field `remediation`:
+
+- Advice in the order of the requirement: name the senders, then the organization, then a service. What can break stands in the second sentence and not in the first, because the requirement wants the names first.
+- The **Authorization** tab is named in `managing-policies` and `sending-authorization-identity-owner-tasks-policy` of the SES guide. Neither is in the `references` of the rule, which stay as they are.
+- A statement changed in one of the three ways is no longer flagged in step 1: either the principal is not everyone, or the condition has a key of the shared file. In step 2 this depends on what `allowsEveryone` takes for a limit.
+- The text names no action, so it holds for `SendEmail` and `SendRawEmail`.

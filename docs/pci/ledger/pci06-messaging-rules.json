@@ -27,7 +27,7 @@
   "decisions": [
     "First step: outcomes stay the same, 0 differences for the rule IDs of the seven files, with made-up data and all synthetic accounts",
     "Two files are samples that the owner accepted (E-71), and go in unchanged",
-    "Remediation, evidence, IDs, items and levels were ours or are data, and stay",
+    "Remediation, evidence, IDs, items and levels were ours or are data, and stay. Only the remediation of ses-identity-world-policy.json is new, by the same writer (X-90)",
     "acm-certificate-with-close-expiration-date.json is our own rule and is not touched",
     "Second step: the three rules for open policies ask the operator allowsEveryone (decision C of E-68, E-73). Seven approved differences for synthetic accounts: statements without a principal are unknown now"
   ],

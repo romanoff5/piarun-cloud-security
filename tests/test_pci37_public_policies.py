@@ -19,6 +19,8 @@ CONDITIONS = (
     pytest.param({'ArnLike': {'aws:SourceArn': f'arn:aws:sns:*:{ACCOUNT}:*'}}, Outcome.SECURE, id='fixed-account-any-region'),
     pytest.param({'StringLike': {'aws:PrincipalArn': '*'}}, Outcome.INSECURE, id='only-a-wildcard'),
     pytest.param({'StringEquals': {'aws:CalledVia': 'cloudformation.amazonaws.com'}}, Outcome.INSECURE, id='names-no-caller'),
+    # AWS shows this one for SES: docs.aws.amazon.com/ses/latest/dg/sending-authorization-policy-examples.html
+    pytest.param({'StringEquals': {'aws:PrincipalOrgID': 'o-a1b2c3d4e5'}}, Outcome.SECURE, id='fixed-organization'),
     pytest.param({'StringEquals': {'aws:SourceVpce': 'vpce-1'}}, Outcome.SECURE, id='fixed-endpoint'),
     pytest.param({'Bool': {'aws:SecureTransport': 'true'}}, Outcome.INSECURE, id='tls-only'),
     pytest.param(None, Outcome.INSECURE, id='no-condition'),
