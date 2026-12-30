@@ -1,22 +1,13 @@
 {
-    "description": "Unused Network ACLs",
-    "rationale": "Maintaining unused resources increases risks of misconfigurations and increases the difficulty of audits.",
+    "description": "Network ACL Without a Subnet",
+    "rationale": "No subnet is associated with this ACL, so its rules filter nothing now. Whoever associates it with a subnet later puts old rules into force there, and these can let through too much or block something important. It may also wait for a subnet that is still planned, which the rule cannot know.",
     "remediation": "Delete the network ACL if no subnet will use it. Check infrastructure code first, or it will be created again.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html"
+    ],
     "dashboard_name": "Network ACLs",
     "path": "vpc.regions.id.vpcs.id.network_acls.id",
-    "conditions": [
-        "and",
-        [
-            "IsDefault",
-            "false",
-            ""
-        ],
-        [
-            "Associations",
-            "empty",
-            ""
-        ]
-    ],
     "id_suffix": "unused",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -25,5 +16,10 @@
             "IsDefault": "boolean",
             "Associations": "list"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["vpc.regions.id.vpcs.id.network_acls.id.IsDefault", "false", ""],
+        ["vpc.regions.id.vpcs.id.network_acls.id.Associations", "empty", ""]
+    ]
 }

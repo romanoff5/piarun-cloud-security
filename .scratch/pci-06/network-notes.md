@@ -147,3 +147,49 @@ After the run in the engine of the product, only `conditions` changed in two fil
 - **`ec2-security-group-opens-port-range`.** The pattern is `[0-9]+-[0-9]+` without `$`. The key only has to begin with a range; what follows does not matter. `0-65535` and `1-65535` are still left out if they are the whole key.
 
 All 2743 outcomes of batches 2 to 4 and the 3118 of batch 5 agree with the updated tables in my own evaluator. The corrected conditions have not run in the engine of the product.
+
+## Batch 4: VPC
+
+Six files. `vpc-routing-tables-with-peering` has no file, because all its fields are given and no text needed a repair.
+
+### Open question
+
+**A deny rule with a lower number.** AWS applies the first rule that matches, starting with the lowest number. An ACL can have a deny rule 90 and an allow-all rule 100, and then it does stop something. The field `allow_all__ARG_0__traffic` names the number of the allow-all rule. I do not know whether the scanner looks at deny rules before it. The titles and texts say only that there is a rule for all traffic, and the two rationales about such rules name the limit. If the scanner already takes care of this, the limit can go.
+
+It does not hold up a file.
+
+### Given texts
+
+No source contradicts one. Incomplete: the rationale of `vpc-routing-tables-with-peering` says that resources reach the whole peer network "as far as security groups and network ACLs allow". The peer VPC also needs a route back, as the page of AWS says. The page that the requirement names, `vpc-peering-routing`, is not in the given `references`; there is another page of the same guide.
+
+### What I found
+
+- **IPv4 and IPv6 are separate.** A rule for all IPv4 traffic does nothing for IPv6. The field is not `0` if one of the two is open, and the texts say "IPv4 or IPv6".
+- **What an ACL does not filter.** Traffic within the subnet, DNS requests to the resolver of the VPC and the instance metadata service. The texts leave this out to stay short.
+- **An ACL without a subnet.** Every subnet always has an ACL, so nothing is left without one if an unused ACL is deleted.
+- **Flow logs.** They cannot be edited, only replaced. They can also be made for a single network interface. The rule looks at the subnet and its VPC only, and the rationale says so.
+
+### Conditions
+
+- `vpc-network-acl-not-used`: see "Corrections".
+- `vpc-subnet-with-bad-acls`, given: if the ACL of the subnet is not in the results, the condition alone says insecure, because `notEqual` is met without a value. The requirement says that another check makes this unknown.
+- With the two arguments, all four titles have at most 79 characters.
+
+### Checks for batches 2, 3 and 4
+
+- **Conditions.** Own evaluator, written from RULE-FORMAT.md, with whole results and the real paths, macros and shared files from `out/108/conditions/`. 2368 outcomes for 28 rules, also the two without a file, no difference from the tables. They cover every row, absent and `null` values and parents, both directions, both pairs of arguments, and an empty and a filled list of the user. The ranges of AWS were three examples and not the file of the product. **Nothing ran in the engine of the product.**
+- **Titles.** All 39 are different, and none is used elsewhere in `out/`.
+- **Equal words.** No six words in a row match 1117 pages of AWS or the requirements. Two short phrases are shared with the sample `ec2-security-group-opens-known-port-to-all`. Between the texts of this ticket, parts of titles and names of places in the console repeat.
+- **References.** Every address answers with the right page. No rule has more than two beyond those that the requirement names.
+
+### Pages read for batches 2, 3 and 4
+
+At `docs.aws.amazon.com`, on 2026-12-30: all pages in `references`, and `describe-ssl-policies` for both kinds of load balancer, `network-load-balancers`, `API_LoadBalancerAttribute`, `API_RedirectActionConfig`, `domain-restore-expired`, `path_mtu_discovery`, `vpc-peering-routing` and `peering-configurations-partial-access`.
+
+### Corrections
+
+After the run in the engine of the product, only `conditions` changed in one file.
+
+- **`vpc-network-acl-not-used`.** The requirement changed: an absent `Associations` is now unknown, like `null`. The question about an absent entry is gone, and only `empty` is left. By the rule format, `empty` is also met by a list that holds only `null`.
+
+All 2743 outcomes of batches 2 to 4 and the 3118 of batch 5 agree with the updated tables in my own evaluator. The corrected conditions have not run in the engine of the product.

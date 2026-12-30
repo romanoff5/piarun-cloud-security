@@ -35,7 +35,13 @@
     "ScoutSuite/providers/aws/rules/findings/elbv2-no-deletion-protection.json",
     "ScoutSuite/providers/aws/rules/findings/elbv2-older-ssl-policy.json",
     "ScoutSuite/providers/aws/rules/findings/route53-domain-no-autorenew.json",
-    "ScoutSuite/providers/aws/rules/findings/route53-domain-no-transferlock.json"
+    "ScoutSuite/providers/aws/rules/findings/route53-domain-no-transferlock.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-network-acl-not-used.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-bad-acls.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-default-acls.json",
+    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-without-flow-log.json"
   ],
   "sources": [
     {

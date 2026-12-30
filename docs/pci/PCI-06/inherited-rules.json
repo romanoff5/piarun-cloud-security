@@ -50,12 +50,6 @@
     "ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/kms-cmk-rotation-disabled.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/route53-domain-transferlock-not-authorized.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-network-acl-not-used.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-bad-acls.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-default-acls.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-without-flow-log.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/default.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/detailed.json": "Inherited, not written anew yet"
@@ -168,9 +162,9 @@
     "ScoutSuite/providers/aws/rules/findings/ses-identity-dkim-not-enabled.json": "Written anew without the inherited file (ticket 32), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/ses-identity-dkim-not-verified.json": "Written anew without the inherited file (ticket 37), and equal: two fields, and only this operator is also met without a value",
     "ScoutSuite/providers/aws/rules/findings/sqs-queue-server-side-encryption-disabled.json": "Written anew without the inherited file (ticket 32), and equal: two fields for the two kinds of keys",
-    "ScoutSuite/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-network-acl-not-used.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-default-acls.json": "Inherited, not written anew yet"
+    "ScoutSuite/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once",
+    "ScoutSuite/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once",
+    "ScoutSuite/providers/aws/rules/findings/vpc-network-acl-not-used.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once",
+    "ScoutSuite/providers/aws/rules/findings/vpc-subnet-with-default-acls.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once"
   }
 }
