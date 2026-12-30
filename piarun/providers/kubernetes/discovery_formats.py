@@ -44,8 +44,7 @@ def _group_name(entry: dict, core: bool) -> object:
 def group_offer(entry: dict, group: str, *, aggregated: bool, wanted: Collection[str]) -> GroupOffer:
     if not aggregated and group == '':
         return GroupOffer('v1' in _strings(entry.get('versions')))
-    version_list = entry.get('versions', []) if aggregated else entry.get('versions')
-    versions = _indexed(version_list, lambda version: version.get('version'), {'v1'})
+    versions = _indexed(entry.get('versions'), lambda version: version.get('version'), {'v1'})
     stable = versions.get('v1')
     if stable is None:
         return GroupOffer(False)
@@ -56,7 +55,7 @@ def group_offer(entry: dict, group: str, *, aggregated: bool, wanted: Collection
     if stable.get('freshness') != 'Current':
         return GroupOffer(True)
     try:
-        entries = _indexed(stable.get('resources', []), lambda resource: resource.get('resource'), wanted)
+        entries = _indexed(stable.get('resources'), lambda resource: resource.get('resource'), wanted)
     except InvalidDiscovery:
         return GroupOffer(True)
     return GroupOffer(True, entries)

@@ -54,7 +54,7 @@ class KubernetesProvider:
     def __init__(self, session: KubernetesSession, *, reader: ProjectedListReader | None = None,
                  namespaces: Iterable[str] | None = None):
         """None enumerates the full namespace scope via P11. A supplied iterable limits the scope."""
-        if reader is not None and reader.account_id != session.account.account:
+        if reader is not None and (reader.account_id, reader.origin) != (session.account.account, session.origin):
             raise ValueError('The projected reader does not match the selected cluster.')
         if isinstance(namespaces, (str, bytes)):
             raise ValueError('Supply namespace names as an iterable of names.')

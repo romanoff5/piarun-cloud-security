@@ -88,4 +88,4 @@ RESOURCE_FIELDS = {
     }),
 }
 
-LABELED = frozenset({ApiResource('', 'namespaces'), ApiResource('', 'pods'), ApiResource(_RBAC, 'clusterroles')})
+LABELED = frozenset({ApiResource('', 'namespaces'), ApiResource('', 'pods')})

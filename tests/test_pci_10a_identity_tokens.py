@@ -41,7 +41,8 @@ def test_implicit_automount_and_duration_require_observed_supported_version(vers
     assert assess('03', [workload, account()], version=version).status is FindingStatus.INCOMPLETE
     approval = ProjectionApproval(WorkloadIdentity('core/pods', 'team-a', 'widget'), 'api', 'api-server', 3600)
     profile = replace(PROFILE, tokens=replace(PROFILE.tokens, projections=frozenset({approval})))
-    spec = {'volumes': [{'name': 'api', 'sourceType': 'projected', 'serviceAccountTokens': [{'audienceClass': 'api-server'}]}]}
+    token = {'origin': 'explicit', 'audienceClass': 'api-server'}
+    spec = {'volumes': [{'name': 'api', 'sourceType': 'projected', 'serviceAccountTokens': [token]}]}
     assert assess('06', [pod(spec)], profile=profile, version=version).status is FindingStatus.INCOMPLETE
     finding = assess('06', [pod(spec)], profile=profile, version='v1.36.8-vendor')
     assert finding.status is FindingStatus.SECURE
@@ -66,7 +67,7 @@ def test_projection_approval_restricts_audience_volume_and_duration():
     approval = ProjectionApproval(workload, 'api', 'api-server', 1800)
     profile = replace(PROFILE, tokens=replace(PROFILE.tokens, projections=frozenset({approval})))
     assert assess('06', [pod(PROJECTION)], profile=profile).status is FindingStatus.SECURE
-    base = {'audienceClass': 'api-server', 'expirationSeconds': 1800}
+    base = {'origin': 'explicit', 'audienceClass': 'api-server', 'expirationSeconds': 1800}
     for realm, token in (('other', base), ('api', {**base, 'expirationSeconds': 1801}),
                          ('api', {**base, 'audienceClass': 'unapproved'})):
         workload = pod({'volumes': [{'name': realm, 'sourceType': 'projected', 'serviceAccountTokens': [token]}]})
@@ -75,14 +76,42 @@ def test_projection_approval_restricts_audience_volume_and_duration():
         assert evidence['violations'][0]['audienceClass'] == token['audienceClass']
 
 
+def test_pod_volume_name_cannot_establish_token_projection_origin():
+    token = {'audienceClass': 'api-server', 'expirationSeconds': 1800}
+    volume = {'name': 'kube-api-access-example', 'sourceType': 'projected'}
+    unverified = pod({'volumes': [{**volume, 'serviceAccountTokens': [token]}]})
+    unknown = assess('06', [unverified])
+    assert unknown.status is FindingStatus.INCOMPLETE
+    assert unknown.items[0].evidence.values['unresolved'] == ('ProjectionOriginUnverified',)
+    declared = pod({'volumes': [{**volume, 'serviceAccountTokens': [{**token, 'origin': 'explicit'}]}]})
+    result = assess('06', [declared])
+    assert result.status is FindingStatus.FLAGGED
+    assert result.flagged[0].evidence.values['violations'][0]['origin'] == 'explicit'
+    automatic = pod({'volumes': [{**volume, 'serviceAccountTokens': [{**token, 'origin': 'automatic'}]}]})
+    result = assess('06', [automatic])
+    assert result.status is FindingStatus.SECURE
+    assert 'requestedSeconds' not in result.items[0].evidence.values['projections'][0]
+
+
+def test_controller_template_projection_is_an_explicit_declaration():
+    volume = {'name': 'access', 'sourceType': 'projected', 'serviceAccountTokens': [{'audienceClass': 'api-server'}]}
+    controller = projected('deployments', 'widget', 'team-a', group='apps',
+                           spec={'template': {'spec': {'volumes': [volume]}}})
+    assert assess('06', [controller]).status is FindingStatus.FLAGGED
+
+
 def test_partial_projected_collection_preserves_finding_and_drops_token_content(monkeypatch, caplog):
     marker = 'synthetic-forbidden-token-value'
+    unknown_origin = 'synthetic-unclassified-origin-text'
     sa_path = f'{NAMESPACES}/team-a/serviceaccounts'
     resource = item('widget', 'uid-widget', 'team-a', spec=PROJECTION)
     invalid = {'volumes': [{'name': 'api', 'sourceType': 'projected', 'serviceAccountTokens': [{'token': marker}]}]}
+    invalid_origin = {'volumes': [{'name': 'api', 'sourceType': 'projected',
+                                  'serviceAccountTokens': [{'origin': unknown_origin}]}]}
     reader = Reader({
         NAMESPACES: [page(item('team-a', 'ns-a'))],
-        PODS_A: [page(resource, item('rejected', 'uid-rejected', 'team-a', spec=invalid))],
+        PODS_A: [page(resource, item('rejected', 'uid-rejected', 'team-a', spec=invalid),
+                      item('invalid-origin', 'uid-invalid-origin', 'team-a', spec=invalid_origin))],
         sa_path: [page(item('default', 'uid-default', 'team-a'), complete=False)],
     })
     inventory, paths = collect(monkeypatch, reader, {'identity', 'workloads', 'cluster'})
@@ -102,3 +131,4 @@ def test_partial_projected_collection_preserves_finding_and_drops_token_content(
     assert not restored.is_complete and restored.findings[1].flagged[0].resource == explicit.flagged[0].resource
     assert restored.findings[1].flagged[0].evidence.values['violations'][0]['requestedSeconds'] == 1800
     assert all(marker not in repr(evidence) for evidence in (inventory, payload, caplog.text))
+    assert all(unknown_origin not in repr(evidence) for evidence in (inventory, payload, caplog.text))

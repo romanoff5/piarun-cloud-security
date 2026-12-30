@@ -47,6 +47,10 @@ class ProjectedListReader(Protocol):
     def account_id(self) -> str:
         """The stable identity of the explicitly selected cluster served by this reader."""
 
+    @property
+    def origin(self) -> str:
+        """The immutable approved Kubernetes HTTPS origin of the projected cluster."""
+
     async def read_page(self, request: ListRequest) -> ProjectedPage:
         """Read one page from a separately approved projection in this scan's scope.
 

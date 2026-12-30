@@ -22,6 +22,11 @@ changed decisions and review their rule and exception mappings before publishing
 
 ## Requirements
 
+For `KSPM-ID-06`, controller template token projections are explicit declarations. In a live Pod, the same source shape can come
+from an explicit declaration or automatic admission injection. A trusted projection can report the origin only when it can establish
+it independently. A generated-looking volume name supplies no such evidence. Unknown origins yield unknown, and verified automatic
+projections fall under `KSPM-ID-03`. No grants or data sources are added. [Kubernetes ServiceAccount admission](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/).
+
 ### Implementation evidence
 
 [PCI-10A.07](issues/07-workloads.md) implements `KSPM-WI-01`–`KSPM-WI-16` and `KSPM-WH-01`–`KSPM-WH-04` as rule IDs.

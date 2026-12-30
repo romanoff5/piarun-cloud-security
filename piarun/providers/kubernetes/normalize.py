@@ -66,8 +66,14 @@ def _validate(value: object, schema: object) -> None:
             raise InvalidProjection()
         for entry in value:
             _validate(entry, schema[0])
-    elif type(value) not in (schema if type(schema) is tuple else (schema,)):
+    elif not _matches_scalar(value, schema):
         raise InvalidProjection()
+
+
+def _matches_scalar(value: object, schema: object) -> bool:
+    if isinstance(schema, frozenset):
+        return type(value) is str and value in schema
+    return type(value) in (schema if type(schema) is tuple else (schema,))
 
 
 def _fields(value: object, schema: dict) -> None:

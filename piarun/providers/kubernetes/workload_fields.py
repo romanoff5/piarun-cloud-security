@@ -30,7 +30,8 @@ _CONTAINER = {
 }
 _VOLUME = {
     'name': str, 'sourceType': str, 'secretReferences': (_VOLUME_REFERENCE,),
-    'serviceAccountTokens': ({'audienceClass': str, 'expirationSeconds': int},),
+    'serviceAccountTokens': ({'audienceClass': str, 'expirationSeconds': int,
+                              'origin': frozenset({'automatic', 'explicit'})},),
 }
 POD = {
     'os': {'name': str}, 'hostNetwork': bool, 'hostPID': bool, 'hostIPC': bool,

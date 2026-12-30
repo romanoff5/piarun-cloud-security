@@ -18,7 +18,7 @@ from kubernetes.aio.client.exceptions import ApiException
 from yarl import URL
 
 from piarun.providers.kubernetes.auth import ClusterTarget, Credentials, SessionError
-from piarun.providers.kubernetes.rbac import require_read
+from piarun.providers.kubernetes.rbac import require_metadata_read
 
 
 SDK_VERSION = '37.0.3'
@@ -104,8 +104,8 @@ def _bound_read(origin: URL, bearer: str | None = None) -> aiohttp.ClientMiddlew
         hosts = request.headers.getall('Host', [])
         if hosts and hosts != [request.url.host_port_subcomponent]:
             raise SessionError('request_outside_session')
-        require_read(request.method, request.url.raw_path, request.url.raw_query_string,
-                     headers=request.headers, has_body=bool(request.body))
+        require_metadata_read(request.method, request.url.raw_path, request.url.raw_query_string,
+                              headers=request.headers, has_body=bool(request.body))
         supplied = request.headers.getall('Authorization', [])
         if supplied and supplied != [bearer]:
             raise SessionError('credential_override')

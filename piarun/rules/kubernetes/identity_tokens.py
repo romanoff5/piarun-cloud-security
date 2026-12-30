@@ -9,7 +9,7 @@ from piarun.model import Inventory, Outcome, Resource
 from piarun.rules.kubernetes.identity_evidence import SERVICE_ACCOUNT, identity_resource, namespace_of, summarize, text_field
 from piarun.rules.kubernetes.identity_profile import MountApproval, ProjectionApproval, TokenPolicy, WorkloadIdentity
 from piarun.rules.kubernetes.workload_evidence import (
-    ABSENT, Decision, Unobserved, decision, document, entries, field, minor_version, pod_spec, unknown,
+    ABSENT, Decision, Unobserved, decision, document, entries, field, inapplicable, minor_version, pod_spec, unknown,
 )
 from piarun.rules.kubernetes.workload_profile import SUPPORTED_MINORS
 
@@ -89,14 +89,21 @@ def _projected_tokens(volume: Mapping) -> tuple:
     return tokens
 
 
-def _token_result(value: object, volume: str, approvals: tuple[ProjectionApproval, ...], known_defaults: bool) -> Decision:
+def _token_result(value: object, volume: str, approvals: tuple[ProjectionApproval, ...],
+                  known_defaults: bool, live_pod: bool) -> Decision:
     try:
         token = document(value, optional=False)
+        origin = field(token, 'origin', str)
+        if origin == 'automatic' and live_pod:
+            return inapplicable('AutomaticProjection', volume=volume, origin='automatic')
+        if origin != 'explicit' and (live_pod or origin is not ABSENT):
+            return unknown('ProjectionOriginUnverified', volume=volume)
         audience = field(token, 'audienceClass', str)
         requested = field(token, 'expirationSeconds', int)
     except Unobserved as error:
         return unknown(str(error), volume=volume)
-    evidence = {'volume': volume, 'audienceClass': audience, 'requestedSeconds': requested}
+    evidence = {'volume': volume, 'origin': 'explicit', 'originSource': 'projection' if live_pod else 'controllerTemplate',
+                'audienceClass': audience, 'requestedSeconds': requested}
     if not approvals:
         return decision(False, **evidence)
     seconds = _REQUEST_DEFAULT_SECONDS if requested is ABSENT and known_defaults else requested
@@ -107,13 +114,13 @@ def _token_result(value: object, volume: str, approvals: tuple[ProjectionApprova
 
 
 def _volume_decisions(volume: Mapping, approvals: tuple[ProjectionApproval, ...],
-                      known_defaults: bool) -> tuple[Decision, ...]:
+                      known_defaults: bool, live_pod: bool) -> tuple[Decision, ...]:
     tokens = _projected_tokens(volume)
     if not tokens:
         return ()
     name = text_field(volume, 'name')
     allowed = tuple(approval for approval in approvals if approval.volume == name)
-    return tuple(_token_result(token, name, allowed, known_defaults) for token in tokens)
+    return tuple(_token_result(token, name, allowed, known_defaults, live_pod) for token in tokens)
 
 
 def explicit_projections(resource: Resource, inventory: Inventory, policy: TokenPolicy) -> Decision:
@@ -122,10 +129,11 @@ def explicit_projections(resource: Resource, inventory: Inventory, policy: Token
     spec, workload = pod_spec(resource), _workload(resource)
     approvals = tuple(approval for approval in policy.projections if approval.workload == workload)
     known_defaults = _known_defaults(resource, inventory)
+    live_pod = workload.kind == 'core/pods'
     observed, unresolved = [], []
     for data in entries(spec, 'volumes'):
         try:
-            observed.extend(_volume_decisions(document(data, optional=False), approvals, known_defaults))
+            observed.extend(_volume_decisions(document(data, optional=False), approvals, known_defaults, live_pod))
         except Unobserved as error:
             unresolved.append(str(error))
     violations = tuple(item.values for item in observed if item.outcome is Outcome.INSECURE)

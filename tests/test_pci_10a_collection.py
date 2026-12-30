@@ -37,6 +37,7 @@ def page(*items, version='35', continuation=None, complete=True):
 
 class Reader:
     account_id = TARGET.account_id
+    origin = TARGET.origin
 
     def __init__(self, replies):
         self.replies = {path: deque(results) for path, results in replies.items()}

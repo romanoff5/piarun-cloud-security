@@ -52,6 +52,20 @@ def test_discovery_denial_blocks_list_and_preserves_version(monkeypatch):
     assert [(g.status, g.reason, g.operation) for g in result.gaps] == [(GapStatus.DENIED, 'DiscoveryDenied', NODES)]
 
 
+def test_cluster_role_projection_keeps_aggregate_selectors_without_arbitrary_labels(monkeypatch):
+    path = '/apis/rbac.authorization.k8s.io/v1/clusterroles'
+    canary = 'synthetic-unrelated-label'
+    extra = item('extra', 'uid-extra')
+    extra['metadata']['labels'] = {'custom': canary}
+    selector = {'clusterRoleSelectors': [{'matchLabels': {'example.org/bundle': 'reader'}}]}
+    reader = Reader({path: [page(extra, item('accepted', 'uid-approved', aggregationRule=selector))]})
+    result, _ = collect(monkeypatch, reader, {'identity'})
+    role, = result.resources
+    assert role.ref.id == 'accepted' and role.tags is None
+    assert role.properties['aggregationRule']['clusterRoleSelectors'][0]['matchLabels'] == {'example.org/bundle': 'reader'}
+    assert canary not in repr(result) and 'InvalidProjectedItem' in {gap.reason for gap in result.gaps}
+
+
 @pytest.mark.parametrize(('value', 'status', 'reason'), [
     (b'{"gitVersion":"v1.37.1","gitVersion":"v1.37.4"}', GapStatus.FAILED, 'InvalidServerVersion'),
     ({'gitVersion': 'unrecognized'}, GapStatus.FAILED, 'InvalidServerVersion'),
@@ -90,6 +104,10 @@ def test_wrong_cluster_or_namespace_rejected_before_io(monkeypatch):
             with pytest.raises(ValueError, match='does not match'):
                 KubernetesProvider(session, reader=reader)
             reader.account_id = TARGET.account_id
+            reader.origin = 'https://other.invalid'
+            with pytest.raises(ValueError, match='does not match'):
+                KubernetesProvider(session, reader=reader)
+            reader.origin = TARGET.origin
             with pytest.raises(SessionError) as error:
                 KubernetesProvider(session, reader=reader, namespaces=('bad/path',))
             assert error.value.code == 'operation_not_allowed'

@@ -120,7 +120,26 @@ def test_real_sdk_rejects_forbidden_reads_before_connector(pair, monkeypatch, pa
     connector.assert_not_awaited()
 
 
-def test_real_sdk_accepts_scoped_list_with_canonical_host(pair, monkeypatch):
+def test_real_sdk_does_not_fetch_raw_scoped_list_even_when_rbac_allows_it(pair, monkeypatch):
+    connector = AsyncMock(side_effect=AssertionError('raw Kubernetes list reached connector'))
+    monkeypatch.setattr(aiohttp.TCPConnector, 'connect', connector)
+
+    async def request(client):
+        return await client.call_api('GET', TARGET.origin + PODS + '?limit=100&continue=next%3Dpage')
+
+    async def run():
+        credentials = Credentials(pair[0].decode('ascii'), token='synthetic-key')
+        async with open_session(TARGET, credentials) as session:
+            with pytest.raises(SessionError) as caught:
+                await session.call(request)
+            assert caught.value.code == 'operation_not_allowed'
+
+    require_read('GET', PODS, 'limit=100&continue=next%3Dpage')
+    asyncio.run(run())
+    connector.assert_not_awaited()
+
+
+def test_real_sdk_accepts_metadata_with_canonical_host(pair, monkeypatch):
     async def handshake(request, **_):
         raise aiohttp.ClientConnectorSSLError(request.connection_key, ssl.SSLError('synthetic handshake'))
 
@@ -128,7 +147,7 @@ def test_real_sdk_accepts_scoped_list_with_canonical_host(pair, monkeypatch):
     monkeypatch.setattr(aiohttp.TCPConnector, 'connect', connector)
 
     async def request(client):
-        return await client.call_api('GET', TARGET.origin + PODS + '?limit=100&continue=next%3Dpage')
+        return await client.call_api('GET', TARGET.origin + '/version')
 
     async def run():
         credentials = Credentials(pair[0].decode('ascii'), token='synthetic-key')

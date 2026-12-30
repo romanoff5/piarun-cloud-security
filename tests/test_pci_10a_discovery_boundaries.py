@@ -69,6 +69,30 @@ def test_wrong_group_version_on_fallback_cannot_establish_absence(monkeypatch):
     assert result[DEPLOYMENTS].state is CapabilityState.FAILED
 
 
+def test_current_aggregate_omitting_resources_uses_exact_fallback(monkeypatch):
+    offered = group('apps', resource('deployments'))
+    offered['versions'][0].pop('resources')
+    result, calls = perform(monkeypatch, {
+        '/apis': aggregate(offered), '/apis/apps/v1': legacy_list('apps/v1', ('deployments', True)),
+    }, [DEPLOYMENTS])
+    assert paths(calls) == ['/apis', '/apis/apps/v1']
+    assert result[DEPLOYMENTS].state is CapabilityState.AVAILABLE
+
+
+def test_current_aggregate_explicit_empty_resources_remain_absent(monkeypatch):
+    result, calls = perform(monkeypatch, {'/apis': aggregate(group('apps'))}, [DEPLOYMENTS])
+    assert paths(calls) == ['/apis']
+    assert result[DEPLOYMENTS].state is CapabilityState.ABSENT
+
+
+def test_aggregate_omitting_served_versions_cannot_establish_absence(monkeypatch):
+    offered = group('apps')
+    offered.pop('versions')
+    result, calls = perform(monkeypatch, {'/apis': aggregate(offered)}, [DEPLOYMENTS])
+    assert paths(calls) == ['/apis']
+    assert result[DEPLOYMENTS].state is CapabilityState.FAILED
+
+
 def test_malformed_resource_does_not_discard_healthy_sibling(monkeypatch):
     result, calls = perform(monkeypatch, {'/api': aggregate(group('',
         resource('pods', verbs=('list', 7)), resource('services'),

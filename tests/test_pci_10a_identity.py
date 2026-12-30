@@ -66,7 +66,8 @@ ADMIN = {'apiGroups': ['*'], 'resources': ['*'], 'verbs': ['*']}
 SECRET_READ = {'apiGroups': [''], 'resources': ['secrets'], 'verbs': ['get'], 'resourceNames': ['named-secret']}
 BIND = {'apiGroups': [RBAC], 'resources': ['roles'], 'verbs': ['bind']}
 PROJECTION = {'volumes': [{'name': 'api', 'sourceType': 'projected',
-                           'serviceAccountTokens': [{'audienceClass': 'api-server', 'expirationSeconds': 1800}]}]}
+                           'serviceAccountTokens': [{'origin': 'explicit', 'audienceClass': 'api-server',
+                                                     'expirationSeconds': 1800}]}]}
 
 
 @pytest.mark.parametrize(('control', 'secure', 'insecure', 'unknown'), (

@@ -22,15 +22,21 @@ T = TypeVar('T')
 class KubernetesSession:
     """An account and client that share one request budget for the lifetime of a scan."""
 
-    def __init__(self, account: Place, transport: SdkTransport, parallel: int, timeout: float,
+    def __init__(self, target: ClusterTarget, transport: SdkTransport, parallel: int, timeout: float,
                  expires_at: datetime | None):
-        self.account = account
+        self.account = Place('kubernetes', target.account_id)
+        self._target = target
         self._transport = transport
         self._budget = asyncio.Semaphore(parallel)
         self._timeout = timeout
         self._expires_at = expires_at
         self._requests: set[asyncio.Task] = set()
         self._closing: asyncio.Task | None = None
+
+    @property
+    def origin(self) -> str:
+        """The exact approved HTTPS origin used by this session."""
+        return self._target.origin
 
     async def call(self, operation: SdkOperation[T]) -> T:
         """Run one adapter SDK operation, including its response read, within the session limits."""
@@ -71,7 +77,7 @@ async def open_session(target: ClusterTarget, authorized: bytes | Credentials, *
     material = _resolve(authorized, target)
     material.validate()
     transport = _sdk(target, material, parallel)
-    session = KubernetesSession(Place('kubernetes', target.account_id), transport, parallel, timeout, material.expires_at)
+    session = KubernetesSession(target, transport, parallel, timeout, material.expires_at)
     try:
         yield session
     finally:

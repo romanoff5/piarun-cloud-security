@@ -46,6 +46,13 @@ def require_read(method: str, path: str, query: str = '', *, headers: Iterable[s
         raise SessionError('operation_not_allowed')
 
 
+def require_metadata_read(method: str, path: str, query: str, *, headers: Iterable[str], has_body: bool) -> None:
+    """The native SDK may fetch only version and discovery documents, even when RBAC permits a raw list."""
+    if path not in _NON_RESOURCE_PATHS:
+        raise SessionError('operation_not_allowed')
+    require_read(method, path, query, headers=headers, has_body=has_body)
+
+
 def _override_header(name: str) -> bool:
     name = name.lower()
     return name in _OVERRIDE_HEADERS or name.startswith(('impersonate-', 'x-remote-extra-'))
