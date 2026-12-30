@@ -14,7 +14,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - Checks: `tools/compare_rules.py`, `pci_rule_texts.py`, ledger, boundaries, ratchet, links, and the tests that use these rules. Rollback: revert the commits.
 - Commits `36141bd4c` and `969190a1e`, pushed to `main`. [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52731577775): **failed on Linux and Windows**, because three records had not been renewed: the digests of the report, those of the evidence, and the number of inherited lines. No outcome of a rule was wrong.
 - The records are renewed since. **Report:** only the titles of the display filters differ, and one empty text is `null` now. **Evidence:** 20 rules have other made-up data; the new rules give the old evidence for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,385 instead of 9,603.
-- The next push compares the inherited lines with the number that was missed in `969190a1e`, so this one gate must fail there once. A run started by hand compares with the commit before and shows the real result.
+- Commit `70af1fa43`, pushed to `main`. [Full Offline CI, started by hand](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52734181211): **passed on Linux and Windows**.
+- [The run of the push itself](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52734139884) failed on Linux in one gate, as expected: it compares the inherited lines with the number that was missed in `969190a1e`. A run started by hand compares with the commit before. All tests passed in both runs.
 
 ## List of the AWS rules and guide for their texts (2026-12-29)
 
