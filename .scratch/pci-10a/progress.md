@@ -6,6 +6,8 @@
   as `12eaaa2d52ea6c9a6629448d7266f96406d33d60`. The guarded selection repeated 912 passes on 3.14.4 with SDK 37.0.3.
 - [PCI-10A.30](issues/30-condition-tests.md#acceptance-evidence) adds 84 cases and detects all eight scoped evaluator changes.
   The test-source commit and its parent identify the branch-local delta and rollback. No runtime or permission change.
+- The [combined acceptance](remediation-acceptance.md) records all eleven remediations, local commit SHAs and 1,195 passing tests.
+  The isolated branch is ready for independent follow-up. The 47 controls and 24 read-only grants passed their applicable checks.
 
 ## 2026-12-30 · PCI-10A.17-19
 

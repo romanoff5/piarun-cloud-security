@@ -77,7 +77,8 @@ def evaluate(control, workload, observed_controller, member, list_state=True):
     rules = [rule for rule in workload_rules(profile) if rule.id == f'KSPM-{control}']
     resources = (workload, observed_controller) if observed_controller is not None else (workload,)
     setting = Setting(WORKLOADS, ('workloadControllerLists', 'team-a', kind.split('/')[1]), True)
-    uncertain = Gap(WORKLOADS, GapStatus.PARTIAL, 'IncompleteProjection', f'/apis/apps/v1/namespaces/team-a/{kind.split("/")[1]}')
+    operation = f'/apis/apps/v1/namespaces/team-a/{kind.split("/")[1]}'
+    uncertain = Gap(WORKLOADS, GapStatus.PARTIAL, 'IncompleteProjection', operation)
     stream = (*resources, *((setting,) if list_state is not False else ()), *((uncertain,) if list_state is None else ()))
     finding, = AssessmentEngine().evaluate(ACCOUNT, Inventory.of(stream), rules)
     return next(item for item in finding.items if item.resource == workload.ref and (not item.key or item.key == member)

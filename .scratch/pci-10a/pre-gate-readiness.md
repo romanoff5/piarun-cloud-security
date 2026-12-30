@@ -3,6 +3,8 @@
 Status: independent preparation. This record supplements [PCI-10A.14](issues/14-reporting.md), [PCI-10A.15](issues/15-review.md)
 and [PCI-10A.16](issues/16-switch.md) under the [programme charter](../pci-programme/spec.md). Formal acceptance remains open.
 
+See the later [PCI-10A.20–30 acceptance record](remediation-acceptance.md) for updated isolated regression and report measurements.
+
 ## Independent review and disposition
 
 An independent read-only OpenAI Codex reviewer session, `kspm_reviewer`, examined `ticket-58@d3b43ccac` on 2026-12-30. Its scope was

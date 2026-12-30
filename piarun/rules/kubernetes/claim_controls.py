@@ -115,7 +115,8 @@ def single_pod_access(resource: Resource, inventory: Inventory, policy: ClaimPol
     if result.outcome is not Outcome.SECURE:
         return result
     uid = binding.volume.properties.get('uid')
-    if backing == 'csi' and type(uid) is str and uid and SinglePodCapability(binding.volume.ref.id, uid) in policy.single_pod_csi:
+    if (backing == 'csi' and type(uid) is str and uid
+            and SinglePodCapability(binding.volume.ref.id, uid) in policy.single_pod_csi):
         return result
     return unknown('SinglePodCSICapabilityUnverified', **result.values)
 

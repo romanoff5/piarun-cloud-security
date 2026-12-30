@@ -64,6 +64,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - Decision E-64: [ticket 58](.scratch/pci-01r/issues/58-kubernetes-evaluation.md) may be decomposed and implemented in an isolated branch/worktree in parallel with the AWS workstream on the owner's separate start instruction. The existing provider, inventory and engine contracts provide a starting foundation; verify them against the recorded branch base. Keep shared changes coordinated and deferred to integration.
 - [Ticket 49](.scratch/pci-01r/issues/49-aws-gate.md) remains mandatory for integration into `main` and switching the KSPM adapter, but does not block isolated implementation or depend on it. [Ticket 48](.scratch/pci-01r/issues/48-two-distributions.md) keeps the AWS-only artefacts independent of the new KSPM implementation and SDK. All existing quality, provenance, licensing, rollback and owner acceptance gates remain in force.
 - Checks: documentation links, Markdown, decision and tracker consistency, documentation-only diff. No scanner implementation, tests, live scan, CI or deployment for this documentation change. Rollback: revert the documentation commit.
+- The 2026-12-30 [PCI-10A audit remediation](.scratch/pci-10a/remediation-acceptance.md) completed on local `ticket-58` with 1,195 passing
+  guarded tests. The record lists local commits, the verified remote tip, and the remaining Ticket 49 integration dependency.
 
 ## Kubernetes independence requirements (2026-12-29)
 
