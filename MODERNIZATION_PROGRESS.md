@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## AWS rules about messaging and certificates (2026-12-30)
+
+- [Ticket 37](.scratch/pci-01r/issues/37-rules-messaging-compute.md), first of two steps. **Before:** seven rule files for ACM, SES, SNS and SQS had texts and conditions of Scout Suite. **After:** a separate session wrote them anew from a [requirement](.scratch/pci-06/messaging-requirement.md), without seeing the old files. Two of them are accepted samples. The eighth file, `acm-certificate-with-close-expiration-date`, is our own rule and stays.
+- Outcomes are the same: 0 differences with made-up data and all synthetic accounts. No copied text. The seven conditions ask the same as before, each with a reason in the record.
+- **Report:** only titles, rationales and references of these rules differ. **Evidence:** the same for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,239 instead of 9,385.
+- Found on the way and open: X-89 to X-91 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md).
+- Not done: step 2, the operator `allowsEveryone` for the three rules about open policies (decision C). It changes findings and gets its own commit.
+- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. The full suite runs in the CI after a push. Rollback: revert the commit.
+
 ## Shared conditions and display filters of the AWS rules (2026-12-30)
 
 - [Ticket 108](.scratch/pci-01r/issues/108-shared-conditions.md). **Before:** 10 condition files and 5 display filters came from Scout Suite, and 58 rules and filters use them. **After:** a separate session wrote 9 conditions and 4 filters anew from a [requirement](.scratch/pci-06/shared-requirement.md), without seeing the old files. One further condition file avoids a repetition: 49 lines instead of 153. The last two files belong to X-82 and have an own commit.

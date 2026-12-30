@@ -1,41 +1,16 @@
 {
-    "description": "_ARG_0_ Authorized to All Principals",
-    "rationale": "Allowing IAM actions to all principals is contrary to the principle of least privilege and presents an opportunity for abuse. This policy should be reviewed to ensure it is secure and in line with the resource's intended use.",
+    "description": "SES Identity Policy With _ARG_0_ for Everyone",
+    "rationale": "The statement allows <code>_ARG_0_</code> for everyone, so a stranger with an AWS account can send mail that has your domain or address as the sender. If Easy DKIM is on for the identity, Amazon SES signs this mail like your own, so a DKIM check finds nothing wrong with it. The rule weighs no other statement, so a <code>Deny</code> elsewhere can still stop the request, and so can a <code>Condition</code> that it does not take for a limit.",
     "remediation": "Replace the \"*\" principal with the accounts, roles or services that need access. Where a wildcard principal is unavoidable, restrict the statement with aws:PrincipalOrgID, aws:SourceArn or aws:SourceAccount. Then check the resource with IAM Access Analyzer.",
+    "references": [
+        "https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-policy-examples.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/sending-authorization-overview.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html"
+    ],
     "dashboard_name": "Statements",
     "display_path": "ses.regions.id.identities.id",
     "path": "ses.regions.id.identities.id.policies.id.Statement.id",
-    "conditions": [
-        "and",
-        [
-            "ses.regions.id.identities.id.policies.id.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "ses.regions.id.identities.id.policies.id.Statement.id.",
-            "containAction",
-            "ses:_ARG_0_"
-        ],
-        [
-            "_INCLUDE_(conditions/policy-statement-any-principal.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "ses.regions.id.identities.id.policies.id.Statement.id"
-            ]
-        ],
-        [
-            "_INCLUDE_(conditions/policy-statement-poor-condition.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "ses.regions.id.identities.id.policies.id.Statement.id"
-            ]
-        ]
-    ],
     "key": "ses-identity-world-_ARG_0_-policy",
     "arg_names": [
         "SES action"
@@ -46,5 +21,12 @@
         "fields": {
             "policies": "object"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "ses:_ARG_0_"],
+        ["_INCLUDE_(conditions/policy-statement-any-principal.json)", ["_STATEMENT_"], ["ses.regions.id.identities.id.policies.id.Statement.id"]],
+        ["_INCLUDE_(conditions/policy-statement-poor-condition.json)", ["_STATEMENT_"], ["ses.regions.id.identities.id.policies.id.Statement.id"]]
+    ]
 }
