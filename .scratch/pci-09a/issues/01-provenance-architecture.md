@@ -20,3 +20,8 @@ Review the nine changed paths and audit mixed SQL symbols, UI changes and test o
 Every scoped file and package has a classification, source, disposition and limits. Mixed symbols stay unresolved until supported. New writer inputs contain no inherited expression. Existing ledger and notices are traceable.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+2026-12-30. Started in `ticket-50`. The [initial provenance record and limits](../foundation-start.md#01--provenance-and-contract-handoff)
+and [requirements-only handoff](../foundation-requirements.md) are available for review. Mixed-symbol review remains open.

@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Azure foundation starts in isolation (2026-12-30)
+
+- The owner approved [PCI-09A-01](.scratch/pci-09a/authorization.md). Governance amendments are in local `ticket-50` commit `9516ce065`. The [foundation slice](.scratch/pci-09a/foundation-start.md) adds guarded Azure-only characterization for the six legacy credential selections and subscription visibility. It supplies [requirements for a separate author](.scratch/pci-09a/foundation-requirements.md) and records independently authored work to retain. The compatibility adapter and dependency pins are unchanged.
+- Python 3.14.4 focused checks passed (22 tests). Provenance ledger, import boundaries, inherited-lines check and architecture ratchet passed. The combined M11 and full schema baselines remain unverified due to the local GCP SDK's missing `pkg_resources`. The local Azure SDK versions differ from the pins. Independent implementation awaits accepted compatibility and SDK prerequisites. No push or integration SHA. Ticket 49 still gates integration and default switch.
+
 ## Azure independent workstream plan (2026-12-30)
 
 - [PCI-09A](.scratch/pci-09a/spec.md) records the current Azure provenance, shared Piarun reuse, Microsoft coverage, permissions, historical rule mapping and 32 ordered tickets. The plan is on local branch `docs/azure-parallel-planning`, based on `e8628361d`. Integration and push are outside the assignment.

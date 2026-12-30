@@ -20,3 +20,8 @@ Compare footprint/API surface, Python 3.14 wheels, dependency resolution, licenc
 Verify clean install and pip check with compatible resolved versions, scoped mock SDK models and availability matrix. No SDK or Graph dependency is added to AWS-only manifests. Version changes are narrow and reversible.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+2026-12-30. [Offline SDK inventory and limits](../foundation-start.md#04--dependency-evidence) recorded. Acceptance requires a
+compatible offline wheel set and documented version and permissions evidence.

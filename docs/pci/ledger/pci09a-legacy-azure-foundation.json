@@ -1,0 +1,34 @@
+{
+  "component": "Legacy Azure credential selection and subscription characterization",
+  "ticket": ".scratch/pci-09a/issues/03-legacy-characterization.md",
+  "date": "2026-12-30",
+  "kind": "regression-test",
+  "files": ["tests/test_pci09a_legacy_azure_foundation.py"],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/azure/authentication_strategy.py and ScoutSuite/providers/azure/facade/base.py",
+      "used_for": "Mock boundaries and observed compatibility behavior"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/03-legacy-characterization.md",
+      "used_for": "Credential source and account selection characterization"
+    }
+  ],
+  "decisions": [
+    "Keep this reviewer-side suite with the compatibility adapter",
+    "Inject all credential constructors and the ARM subscription listing; test neither authenticates nor asks the cloud for data"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Codex",
+    "input": "PCI-09A foundation assignment, ticket 03 and the named compatibility sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The reviewer read the compatibility adapter to identify its mock boundaries and observable behavior"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic compatibility characterization only. Separate writer tests must derive their expectations from the approved new requirements."
+}

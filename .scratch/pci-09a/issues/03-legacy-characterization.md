@@ -20,3 +20,8 @@ Use owned storage/SQL tests, pinned synthetic reports and safe SDK stubs. Record
 Reviewed Azure JSON/SQLite and legacy HTML inputs are immutable. Canonical and SDK-shape fixtures distinguish supported legacy behavior and known defects. All cloud operations are denied unless intercepted by a strict mock.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+2026-12-30. Started in `ticket-50`. [Initial evidence](../foundation-start.md#03--observed-legacy-behavior)
+covers legacy credential and subscription selection with guarded mocks. Historical exception and HTML evidence remain pending.
