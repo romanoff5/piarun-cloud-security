@@ -377,7 +377,7 @@ CASES = {
         redshift_security_group('0.0.0.0/0'), [redshift_security_group('192.0.2.0/24')], 1),
     'route53-domain-no-autorenew': (domain(AutoRenew=False), [domain()], 1),
     'route53-domain-no-transferlock': (domain(TransferLock=False), [domain()], 1),
-    'route53-domain-transferlock-not-authorized': (domain('example.fr'), [domain()], 1),
+    'route53-domain-transferlock-not-authorized': (domain('example.de'), [domain(), domain('example.fr')], 1),
     's3-bucket-world-acl': (bucket_acl('AllUsers', 'FULL_CONTROL'), [bucket_acl(None, 'FULL_CONTROL')], 4),
     's3-bucket-world-policy-arg': (
         bucket_policy([public(['s3:GetObject', 's3:PutObject', 's3:DeleteObject', 's3:ListBucket'])]),

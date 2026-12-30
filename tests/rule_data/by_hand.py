@@ -52,6 +52,10 @@ def _both_directions(value):
     return {'use_default_ingress_rules': value, 'use_default_egress_rules': value}
 
 
+def _domain(name):
+    return {'route53': {'regions': {'one': {'name': 'one', 'domains': {'one': {'name': name}}}}}}
+
+
 ALL_PORTS = {'ports-all': firewall('0-65535'), 'ports-one': firewall('443')}
 KEYS = {'two-keys': _users('k-1', 'k-2'), 'one-key': _users('k-1'), 'no-key': _users()}
 CASES = {
@@ -63,8 +67,11 @@ CASES = {
     'kubernetes': {'networkpolicy-unrestricted-cluster-network-ingress': {
         'a-rule-for-everything': network_policy([{}]), 'no-rule': network_policy([]),
         'a-rule-with-ports': network_policy([{'ports': [{'port': 443}]}])}},
-    'aws': {'ec2-instance-in-security-group': {
-        'group-is-named': _instance('_LIST_BannedSecurityGroup'), 'group-is-not-named': _instance('web')},
+    'aws': {
+        'route53-domain-transferlock-not-authorized': {
+            name: _domain(name) for name in ('example.de', 'example.nz', 'example.fr', 'example.com')},
+        'ec2-instance-in-security-group': {
+            'group-is-named': _instance('_LIST_BannedSecurityGroup'), 'group-is-not-named': _instance('web')},
         'ec2-security-group-opens-all-ports-to-self': {
             'it-lets-itself-in': _group_that_lets_in('one'), 'it-lets-another-in': _group_that_lets_in('two')},
         'vpc-subnet-with-default-acls': {

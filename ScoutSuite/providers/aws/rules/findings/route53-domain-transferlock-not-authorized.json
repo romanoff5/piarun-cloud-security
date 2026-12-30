@@ -1,41 +1,14 @@
 {
-    "description": "Domain Transfer Lock Not Supported by TLD",
-    "rationale": "A domain lock prevents someone from transferring your domain to another registrar without your permission. Your domain's TLD does not support this feature.",
+    "description": "Domain Whose Top-Level Domain Has No Transfer Lock",
+    "rationale": "Route 53 cannot lock names under this top-level domain against a move to another registrar, so the missing lock is no mistake of yours. Decide whether your other protections are enough: who can fetch the authorization code, who can change the contact data, and who reads the mail that the registrar sends. Which top-level domains are meant was copied from the pages of AWS on 30 December 2026, and AWS can change it.",
     "remediation": "This top-level domain has no transfer lock, so protect the domain in other ways: restrict route53domains permissions, require MFA for the administrators, keep the registrant contact current and alert on domain changes in CloudTrail. Ask the registry about its own lock service for critical domains. Record an exception once done.",
     "references": [
-        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html"
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-lock.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-transfer-from-route-53.html"
     ],
     "dashboard_name": "Domains",
     "path": "route53.regions.id.domains.id",
-    "conditions": [
-        "and",
-        [
-            "name",
-            "match",
-            [
-                ".*\\.ch$",
-                ".*\\.cl$",
-                ".*\\.co.nz$",
-                ".*\\.co.za$",
-                ".*\\.com.ar$",
-                ".*\\.com.au$",
-                ".*\\.de$",
-                ".*\\.es$",
-                ".*\\.eu$",
-                ".*\\.fi$",
-                ".*\\.fr$",
-                ".*\\.it$",
-                ".*\\.jp$",
-                ".*\\.net.au$",
-                ".*\\.net.nz$",
-                ".*\\.nl$",
-                ".*\\.org.nz$",
-                ".*\\.qa$",
-                ".*\\.ru$",
-                ".*\\.se$"
-            ]
-        ]
-    ],
     "id_suffix": "transfer_lock",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -43,5 +16,9 @@
         "fields": {
             "name": "string"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["name", "match", ".+\\.(com\\.ar|au|ch|cl|de|es|eu|fi|it|jp|nl|nz|qa|ru|se)$"]
+    ]
 }

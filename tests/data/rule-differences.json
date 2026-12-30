@@ -218,18 +218,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 24,
-    "digest": "7cd6006b3de0f9c9",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77"
+    "number": 25,
+    "digest": "1dfd989884b11b91",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new, and the list of instance types is a list",
+    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 24,
-    "digest": "6719f796a63eabb8",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77"
+    "number": 25,
+    "digest": "3443509d217e9547",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new, and the list of instance types is a list",
+    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -566,5 +566,173 @@
     "digest": "995961c656d5a2e3",
     "reason": "The profile gets the rule for a stopped trail, with its source and a new version",
     "decision": "E-82"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "setting",
+    "number": 1,
+    "digest": "c2f8dccdf9a62577",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "4a12e15370177a4f",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "exception",
+    "number": 2,
+    "digest": "6adad60309453968",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "newly insecure",
+    "number": 3,
+    "digest": "54adda7ad470455f",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "557bb82abbae3115",
+    "reason": "FTP, Telnet, NFS and all ports together have rules of their own and are not reported a second time",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "exception",
+    "number": 4,
+    "digest": "d3bad6a39cedad80",
+    "reason": "FTP, Telnet, NFS and all ports together have rules of their own and are not reported a second time",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "ea758e88cf200839",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "exception",
+    "number": 5,
+    "digest": "0526b5ccbd5ccff2",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "d9fef4c5ead28ab2",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "newly unknown",
+    "number": 6,
+    "digest": "657d7715f11c3443",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "unknown looks clean",
+    "number": 264,
+    "digest": "a589e7854dc41283",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "other item",
+    "number": 195,
+    "digest": "e564011a9536a9be",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "insecure becomes unknown",
+    "number": 28,
+    "digest": "72d1e6285c92b0d3",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "exception",
+    "number": 8,
+    "digest": "a1a2022c1c0c6c8b",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "aee8db0cbdd42041",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "newly unknown",
+    "number": 10,
+    "digest": "c1bbc822016220f7",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "other item",
+    "number": 2,
+    "digest": "ff9e17d92c11ac02",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "9d6de67ae1c757b2",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "exception",
+    "number": 2,
+    "digest": "8fdc1224e7a7a77b",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "40ce592e71588d13",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "finding",
+    "number": 16,
+    "digest": "357fb9dc51747be8",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
   }
 ]

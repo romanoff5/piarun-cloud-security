@@ -257,7 +257,11 @@
             {
                 "args": [
                     "beefy",
-                    "g3.4xlarge,g3.8xlarge,g3.16xlarge"
+                    [
+                        "g3.4xlarge",
+                        "g3.8xlarge",
+                        "g3.16xlarge"
+                    ]
                 ],
                 "enabled": false,
                 "level": "warning"

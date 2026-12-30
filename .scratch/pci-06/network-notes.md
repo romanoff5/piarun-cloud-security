@@ -193,3 +193,54 @@ After the run in the engine of the product, only `conditions` changed in one fil
 - **`vpc-network-acl-not-used`.** The requirement changed: an absent `Associations` is now unknown, like `null`. The question about an absent entry is gone, and only `empty` is left. By the rule format, `empty` is also met by a list that holds only `null`.
 
 All 2743 outcomes of batches 2 to 4 and the 3118 of batch 5 agree with the updated tables in my own evaluator. The corrected conditions have not run in the engine of the product.
+
+## Batch 5: five rules with repaired answers
+
+Six files: the five rules, and `elbv2-older-ssl-policy` with a repaired `description` and `remediation`. `NOTES-2.md` still says that this last rule has no file; that is out of date now. No other file in `out/34/` was changed.
+
+### Open questions
+
+1. **`route53-domain-transferlock-not-authorized`, capital letters and a dot at the end.** `EXAMPLE.DE` and `example.de.` come out secure, because the pattern has small letters only and ends after the last label. I expect that Route 53 returns names in small letters without that dot, but I have not confirmed it in a source. Does the scanner change names before the rule sees them?
+2. **`ec2-security-group-whitelists-non-elastic-ips`, a range without `is_elastic`.** The requirement says that each range has the field. If one lacks it, my evaluator leaves the range out, so nothing is reported for it. The rule format describes the macro only with an empty filter, so please check this in the engine, together with the filter itself.
+
+Neither holds up a file.
+
+### Repaired given texts
+
+- **`elb-listener-allowing-cleartext`, `remediation`.** "HTTPS or TLS listener" is now "HTTPS or SSL listener": a Classic Load Balancer calls the protocol SSL and has none with the name TLS. "a TLS 1.2 or later security policy" is now "a TLS 1.2 security policy": the table of AWS shows no policy with TLS 1.3 for this kind.
+- **`elbv2-older-ssl-policy`, as asked.** "ALB Listener" is now "Load Balancer Listener", and the field `tls_protocol_version` stands beside `ssl_protocol` for a Network Load Balancer.
+
+The other given texts of this batch agree with the sources.
+
+### What I found
+
+- **Top-level domains.** The page of AWS links to 393 pages with a section about the lock: 373 say "Supported", 20 "Not supported". The 20 are exactly those of the requirement, with `.com.au`, `.net.au`, `.co.nz`, `.net.nz` and `.org.nz`. The pattern gives the right answer for all 393.
+- **`.com.ar` and `.ru`.** Domains under `.com.ar` have no authorization code, so for them only the contact data and the mail matter. AWS no longer renews `.ru` domains and asks their holders to move them to another registrar at once. The texts do not mention either point.
+- **TCP on port 443.** AWS describes TCP listeners with the encryption on the instances, and names port 443 for it. This supports the exception in the table.
+- **Public addresses.** An address that AWS assigned automatically goes back to a pool when the instance stops, and cannot be asked for again.
+
+### Conditions
+
+- `ec2-instance-types`: argument 1 stands alone as the expected value, so that a list stays a list. A single text as argument 1 also works in my evaluator, which treats it as a list of one; the rule format does not say so. An empty list reports nothing.
+- `ec2-security-group-opens-port-to-all`: the ports of TCP and UDP are in two branches. UDP on port 22 and TCP on port 53 are therefore reported, as the table says.
+- `elb-listener-allowing-cleartext`: see "Corrections".
+- `route53-domain-transferlock-not-authorized`: `match` starts at the beginning of the text, so the pattern starts with `.+` and a dot.
+
+### Checks
+
+- **Conditions.** Own evaluator, 3086 outcomes for the five rules, no difference from the tables. They cover every port that the table names, with TCP, UDP, `ALL` and ICMP, in both directions, and others such as `8080`, `20-25` and `1-65534`; the 20 top-level domains and 31 others, with names such as `example.code` and `examplede`; absent and `null` values; argument 1 as a list of three, a list of one, an empty list and a text; and the ranges of the user with and without entries. The 2368 outcomes of batches 2 to 4 were run again without a difference. **Nothing ran in the engine of the product.**
+- **Titles.** All 44 are different, none is used elsewhere in `out/`, and the longest has 77 characters.
+- **Equal words.** No six words in a row match 1524 pages of AWS, the requirements or the other texts, apart from the repaired given fields.
+- **References.** Every address answers with the right page.
+
+### Pages read
+
+At `docs.aws.amazon.com`, on 2026-12-30 and 2026-12-31: all pages in `references`, the pages of all top-level domains in the list, `using-elb-listenerconfig-quickref`, and `API_Listener` for both kinds of load balancer.
+
+### Corrections
+
+After the run in the engine of the product, only `conditions` changed in one file.
+
+- **`elb-listener-allowing-cleartext`.** The requirement now says that a protocol that is none of the four counts as `TCP`. The second branch therefore asks for every protocol that is not `HTTPS` or `SSL`. This is `not` around `containAtLeastOneOf`, because `containNoneOf` would be met without a value. The port is still asked with `not` around `equal`, so a missing port stays unknown.
+
+All 2743 outcomes of batches 2 to 4 and the 3118 of batch 5 agree with the updated tables in my own evaluator. The corrected conditions have not run in the engine of the product.

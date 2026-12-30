@@ -15,18 +15,23 @@
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-snapshot-public.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-volume-not-encrypted.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-type.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-instance-types.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-public-ip.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-user-data-secrets.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-all.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-self.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-icmp-to-all.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-known-port-to-all.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-plaintext-port.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-port-range.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-port-to-all.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-aws.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-non-elastic-ips.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-unknown-aws.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-unknown-cidrs.json",
     "ScoutSuite/providers/aws/rules/findings/ec2-unused-security-group.json",
+    "ScoutSuite/providers/aws/rules/findings/elb-listener-allowing-cleartext.json",
     "ScoutSuite/providers/aws/rules/findings/elb-no-access-logs.json",
     "ScoutSuite/providers/aws/rules/findings/elb-older-ssl-policy.json",
     "ScoutSuite/providers/aws/rules/findings/elbv2-http-request-smuggling.json",
@@ -36,6 +41,7 @@
     "ScoutSuite/providers/aws/rules/findings/elbv2-older-ssl-policy.json",
     "ScoutSuite/providers/aws/rules/findings/route53-domain-no-autorenew.json",
     "ScoutSuite/providers/aws/rules/findings/route53-domain-no-transferlock.json",
+    "ScoutSuite/providers/aws/rules/findings/route53-domain-transferlock-not-authorized.json",
     "ScoutSuite/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json",
     "ScoutSuite/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json",
     "ScoutSuite/providers/aws/rules/findings/vpc-network-acl-not-used.json",
@@ -46,17 +52,19 @@
   "sources": [
     {
       "type": "requirement",
-      "reference": ".scratch/pci-06/network-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "reference": ".scratch/pci-06/network-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
       "used_for": "Fields, values and outcomes; form of the files"
     },
     {
       "type": "provider-documentation",
-      "reference": "https://docs.aws.amazon.com/index.html: guides of Amazon EC2, Amazon EBS, Amazon VPC and Amazon CloudFront",
+      "reference": "https://docs.aws.amazon.com/index.html: guides of Amazon EC2, Amazon EBS, Amazon VPC, Amazon CloudFront, Elastic Load Balancing and Amazon Route 53",
       "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/network-notes.md"
     }
   ],
   "decisions": [
-    "Outcomes stay the same, with made-up data and all synthetic accounts",
+    "Outcomes stay the same, with made-up data and all synthetic accounts, except for the five rules of E-85 in tests/data/rule-differences.json",
+    "ec2-security-group-opens-known-port-to-all was accepted by the owner (E-71), and goes in unchanged",
+    "Four of our own texts contradicted a page of AWS, and two were wrong for one kind of load balancer. They are repaired with few words, see the notes",
     "Fields that are ours or are data stay: evidence, IDs, items, mappings, and the texts and conditions that were not inherited",
     "The levels of the rules change in an own commit, as the owner approved"
   ],
