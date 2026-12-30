@@ -1,5 +1,33 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · PCI-10A.17-19
+
+- Three repairs from the independent audit of `ffa7d452747d3069326b88bff733dac753c8dc24`, on isolated `ticket-58` from that commit:
+  tickets `d108330a482989af5dca20d42e507cc91a8f1c8d`,
+  [PCI-10A.18](issues/18-admission-subresource-wildcard.md) `5115c016e04832ba0cc304b48e203b7d3c1d0e70`,
+  [PCI-10A.17](issues/17-pod-os-scope.md) `c8aea520f8f91fe0dfef3eba1fa7acd6df52c96c`,
+  [PCI-10A.19](issues/19-constrained-impersonation.md) `ff87b09fcf306cf498ab3f9b785270e3cfa495c6`.
+  This follow-up records acceptance. 17 and 19 are done. **18 stays open**: its matcher is corrected, but one criterion on AD-04 contradicts
+  the coverage matrix and needs a [decision](issues/18-admission-subresource-wildcard.md#open-question).
+- Changed product files: `admission_matching.py`, `workload_rule.py`, `workload_evidence.py`, `workload_profile.py` (docstring) and
+  `rbac_permissions.py` in `piarun/rules/kubernetes`. New tests: `tests/test_pci_10a_admission_resources.py`,
+  `tests/test_pci_10a_workload_os.py`, `tests/test_pci_10a_impersonation.py`. The Pod fixture declares no OS by default, and five other test
+  files were adapted. [Coverage](coverage-v1.md) is revised once, to v1.2. Rule IDs, severities, the 24 grants, projected
+  fields, shared engine, model, contracts, dependencies and packaging did not change.
+- **912 tests** pass with the selection of [PCI-10A.14–.16](#2026-12-30--pci-10a1416-independent-readiness) under the offline guard and the
+  import finder that rejects `ScoutSuite` and `piarun.providers.aws`: 699 before, 15 for ticket 18, 123 for ticket 17, 75 for ticket 19. No
+  skips, xfails or pytest warnings. Windows Python 3.14.4, `kubernetes 37.0.3`, packages of the environment unchanged. The new tests failed
+  first: 6, 99 and 29. Afterwards 21 single mutations, made in memory, each failed at least one test.
+- `tools/architecture_ratchet.py check` (1784 files), `tools/pci_boundaries.py` and `tools/pci_ledger.py` (769 governed files, 124 entries)
+  report zero problems. This time the first two ran on the whole tree. They process inherited files as data and printed only counts. The
+  127-character check, `pip check`, local links, offline Chromium and the 120-entry private wheel passed. The scale run with 1,500 Pods and
+  20 policies completed; the large run was not repeated.
+- Provenance: Claude Code (Claude Opus 5.6). The session read the independent Piarun code and tests, these tickets and the v1.37.4 sources
+  linked in the ledger. It opened no inherited Kubernetes file or history. Six ledger entries of rules and tests name what it changed, and
+  three more name the changed fixtures. Independent review is pending.
+- No push, merge, pull request, workflow or live assessment. Ticket 49 and PCI-10A.14 to .16 are unchanged. The version checks of WI-10 and
+  WI-14 (audit finding K8S-06) are not part of this work. To roll back, revert the commit of a ticket.
+
 ## 2026-12-30 · Publication-only reconciliation
 
 - The owner authorized importing `origin/main` into isolated `ticket-58` for publication before Ticket 49. Merge

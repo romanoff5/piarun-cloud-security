@@ -1,6 +1,6 @@
 # PCI-10A.19 — Recognise constrained impersonation grants
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: S.
 Dependencies: [PCI-10A.08](08-identity.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-04 (High).
@@ -67,3 +67,22 @@ provenance, test commands and results, residual gaps and the commit SHA. Mark do
 
 Results change from secure to flagged for these grants. Rule IDs, severity and permissions do not change. No production report or exception
 uses this rule yet. Revert the commit to roll back.
+
+## Acceptance evidence — 2026-12-30
+
+Implementation `ff87b09fc` (full SHA in progress). Shared checks, environment and provenance: [progress](../progress.md#2026-12-30--pci-10a17-19).
+
+| Criterion | Result |
+|---|---|
+| Every pair of the table in a Role and a ClusterRole, exact approval | Passed for seven pairs. A different approval does not cover the grant. |
+| `verbs: ["*"]` on each resource | Passed. |
+| Verb on a resource of another mode | Passed. All 17 other combinations are not flagged. |
+| Action grant alone, `impersonate:*`, invented verb | Passed. Not flagged. |
+| Unrelated and core API group, `apiGroups: ["*"]` | Passed. |
+| `resourceNames` in the evidence | Passed. |
+| Unreadable rule beside a grant | Passed. Flagged, with incomplete coverage. |
+| Mutations | Each verb and each resource was removed from the table in turn, and each resource of the older verb, including `uids`. Every one fails a test. |
+
+Residual gaps: for `impersonate:associated-node` the server asks for the resource name `*`. A rule limited to node names is therefore flagged
+although RBAC never matches it, as the criterion on `resourceNames` requires. Whether an action grant exists is not assessed. The rule text
+and references of ID-05 are unchanged.
