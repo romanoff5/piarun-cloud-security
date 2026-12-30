@@ -39,6 +39,8 @@ def _candidates(expected):
     yield from PLAIN
     yield {'Effect': 'Allow', 'Principal': '*', 'Action': 'x:y'}
     yield {'AWS': 'arn:aws:iam::222222222222:root'}
+    if len(texts) > 1 and all(':' in text for text in texts):  # Actions: one that only the first pattern means.
+        yield {'Effect': 'Allow', 'Principal': '*', 'Action': texts[0].replace('*', 'x')}
 
 
 def _place(question, rule):

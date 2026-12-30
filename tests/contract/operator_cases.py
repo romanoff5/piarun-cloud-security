@@ -139,6 +139,11 @@ _POLICIES = {
         (_actions(NotAction='iam:*'), MET), (_actions(NotAction=['iam:*', 's3:DeleteBucket']), NOT_MET),
         (_actions(NotAction='s3:*'), NOT_MET), (_actions(Action='s3:GetObject'), NOT_MET),
         (_actions(Action=['s3:Get*', 's3:Put*']), NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN), (_actions(), UNKNOWN)],
+    ('containActionBesides', ('s3:*', 's3:Get*')): [
+        (_actions(Action='s3:PutObject'), MET), (_actions(Action='S3:*'), MET), (_actions(Action='s3:NoSuchAction'), MET),
+        (_actions(Action='s3:GetObject'), NOT_MET), (_actions(Action='iam:*'), NOT_MET),
+        (_actions(NotAction='s3:Get*'), MET), (_actions(NotAction='s3:*'), NOT_MET),
+        ('x', UNKNOWN), (MISSING, UNKNOWN), (_actions(), UNKNOWN)],
     ('isCrossAccount', ACCOUNT): [({'AWS': OTHER_ROOT}, MET), ({'AWS': ROOT}, NOT_MET), ({'AWS': ACCOUNT}, NOT_MET),
                                   ({'AWS': [ROOT, OTHER_ROOT]}, Other(MET, UNKNOWN, LOOSE)),
                                   ({'Service': 'ec2.amazonaws.com'}, UNKNOWN), (OTHER_ROOT, MET), (ELSEWHERE, MET),

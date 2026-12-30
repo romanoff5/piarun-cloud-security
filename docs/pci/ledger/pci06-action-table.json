@@ -1,0 +1,39 @@
+{
+  "component": "Table of AWS actions and their resource types",
+  "ticket": ".scratch/pci-01r/issues/109-wildcards-of-actions.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/rules/data/aws-actions.json",
+    "tests/contract/test_aws_action_table.py",
+    "tests/contract/test_action_patterns.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "https://servicereference.us-east-1.amazonaws.com/v1/s3/s3.json, described at https://docs.aws.amazon.com/service-authorization/latest/reference/service-reference.html",
+      "used_for": "Names of the actions of Amazon S3 and the types of resources"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/109-wildcards-of-actions.md",
+      "used_for": "What the table is for, its date and its renewal"
+    }
+  ],
+  "decisions": [
+    "In piarun/rules and not in the catalogue of the provider, because the operators may not import providers",
+    "Amazon S3 only: no other rule asks with a pattern",
+    "The checksum was calculated in the browser from the page of AWS and compared with the table, because the table was written by the session"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The page of AWS, read in a browser, and the ticket"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read conditions of inherited rules. The table holds names and types of AWS only"
+  },
+  "reviewer": "A separate agent without the history of this work (Claude Code), 2026-12-30, which calculated the checksum from the page of AWS itself: .scratch/pci-06/any-other-action-review.md. Review by a person: pending",
+  "limits": "The state of 2026-12-30. An action that AWS adds later is an unknown name for the operators, which count it and do not pass it over"
+}

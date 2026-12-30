@@ -5,7 +5,7 @@ from collections.abc import Callable, Mapping
 import datetime
 from typing import Any
 
-from piarun.rules import addresses, dates, plain, policies, public, texts
+from piarun.rules import actions, addresses, dates, plain, policies, public, texts
 from piarun.rules.answers import Answer, Truth, Undecided, answer_of
 from piarun.rules.reading import is_missing
 
@@ -32,8 +32,9 @@ UNKNOWN_WITHOUT: Mapping[str, Operator] = {
     'isSubnetRange': addresses.is_subnet_range, 'isPrivateSubnet': addresses.is_private_subnet,
     'isPublicSubnet': addresses.is_public_subnet, 'openToEveryoneWith': addresses.open_to_everyone_with,
     'portsInPortList': addresses.ports_in_port_list,
-    'containAction': policies.contain_action, 'notContainAction': policies.not_contain_action,
-    'containAtLeastOneAction': policies.contain_one_action, 'containEveryAction': policies.contain_every_action,
+    'containAction': actions.contain_action, 'notContainAction': actions.not_contain_action,
+    'containAtLeastOneAction': actions.contain_one_action, 'containEveryAction': actions.contain_every_action,
+    'containActionBesides': actions.contain_action_besides,
     'isCrossAccount': policies.is_cross_account, 'isSameAccount': policies.is_same_account,
     'isAccountRoot': policies.is_account_root, 'allowsEveryone': public.allows_everyone}
 SINCE: Mapping[str, Callable[[Any, Any, datetime.datetime], bool]] = {

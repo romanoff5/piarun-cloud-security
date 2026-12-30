@@ -1,12 +1,15 @@
-# The 18 actions of `s3-bucket-world-policy-other`
+# The other actions of Amazon S3: `s3-bucket-world-policy-other`
 
-Read in the documentation of AWS on 2026-12-30, for X-98 (E-77, E-78). How the rule treats statements with actions of several kinds is that of [ticket 111](../../../.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md) (E-79). `tests/test_s3_open_actions.py` compares this table with the rule file.
+Read in the documentation of AWS on 2026-12-30, for X-98 (E-77, E-78). How the rule treats statements with actions of several kinds is that of [ticket 111](../../../.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md) (E-79). `tests/test_s3_open_actions.py` compares the table with the [actions that AWS has](ACTION-TABLE.md).
 
-**What the rule proves:** a statement of a bucket policy names the action for everyone, without a condition that limits who that is. **It does not prove** that a caller from outside gets through. Nothing here was tried with a real account.
+**The rule has no list since ticket 109 (E-84):** it reports every action of Amazon S3 that is none of the kinds `Get`, `List`, `Put` and `Delete`. The 18 below are those that AWS names for a bucket or an object, so the ones that can open something. `CreateBucket` is not among them, because the bucket is there already.
+
+**What the rule proves:** a statement of a bucket policy names such an action for everyone, without a condition that limits who that is. **It does not prove** that a caller from outside gets through. Nothing here was tried with a real account.
 
 **Limits of the rule**
 
-- The list is that of 2026-12-30. An action that AWS adds later has no finding until the list is renewed. It is looked at again with [ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md), and on 2027-06-30 at the latest.
+- **A finding can be about an action that opens nothing today:** one that AWS names for something else, such as `s3:CreateJob`, or one that AWS does not have, such as `s3:RestoreNothing`. The statement is open all the same, and AWS advises to remove it (BPA). The text of the finding says so.
+- The table below is that of 2026-12-30, and is looked at again with the [table of actions](ACTION-TABLE.md).
 - `Allow` with `NotPrincipal` cannot be decided today. [Ticket 112](../../../.scratch/pci-01r/issues/112-allow-with-notprincipal.md)
 
 | Status | Meaning |
@@ -46,12 +49,13 @@ Since 2026-12-30 (E-79). Each finding is about something of its own:
 
 | Finding | The statement lets everyone do |
 |---|---|
-| `s3-bucket-world-policy-star` | every action of Amazon S3: `*`, `s3:*`, or a `NotAction` that names none of S3. One pattern has to do it alone: `s3:?*`, or `s3:A*` to `s3:Z*` together, have the findings below instead (ticket 109) |
+| `s3-bucket-world-policy-star` | every action of Amazon S3: `*`, `s3:*`, or a `NotAction` that names none of S3. One pattern has to do it alone: `s3:A*` to `s3:Z*` together have the findings below instead |
 | `s3-bucket-world-Get-policy`, `-List-`, `-Put-`, `-Delete-` | an action of this kind, and not every action |
-| `s3-bucket-world-policy-other` | an action of the list above, and not every action |
+| `s3-bucket-world-policy-other` | any other action of Amazon S3, and not every action |
 
 - **Apart from a statement for every action, no finding depends on another one**, so a statement can have up to five. Before, `s3-bucket-world-policy-other` was silent beside the four kinds.
 - **Every action is one finding and not six**, because it is one mistake with one remedy (E-75). It belongs to `s3-bucket-world-policy-star` also in a ruleset that switches this rule off: then nobody reports such a statement. The rulesets `default` and `detailed` have all six entries on. `cis-1.2.0` has `star` only.
+- **In a ruleset of a user, a statement can lose its last finding.** Without `s3-bucket-world-policy-other`, an open `s3:*MultipartUpload` has none; before, the four kinds reported it under a wrong name. Without `s3-bucket-world-policy-star`, `s3:?*` has none, like `s3:*`. So switch these two off only if that is wanted.
 - **Actions are read by the same operators in all three rule files.** No rule has a list of patterns of its own to leave something to another rule.
 
 | Exceptions | |
@@ -90,8 +94,8 @@ Since 2026-12-30 (E-79). Each finding is about something of its own:
 
 | A pattern | This rule |
 |---|---|
-| fits an action of the list | It counts, for example `s3:Re*` |
-| fits only an action that a bucket policy cannot allow, such as `s3:CreateJob` | It does not count |
-| fits no action that AWS has, such as `s3:RestoreNothing` | **It has no finding today.** S3 Block Public Access calls a bucket with such an open statement public, because AWS may add the action later, and AWS advises to remove it (BPA). Ticket 109 |
-| fits an action whose resource is not in the statement, for example `s3:RestoreObject` with the ARN of the bucket only | **It counts, although it opens nothing.** The rules beside it do the same. [Ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md) |
-| has a wildcard before the part that tells the kind, such as `s3:*Replication`, `s3:*Restore*` or `s3:??????eObject` | **The rules beside it report it as `Get`, `List`, `Put` and `Delete`, which it does not open.** Since ticket 111, this rule reports it too if the pattern fits an action of the list, whatever the rules beside it say. [X-99](../PCI-02/DISAGREEMENTS.md), ticket 109 |
+| fits an action of none of the four kinds | It counts, for example `s3:Re*` |
+| fits only an action that a bucket policy cannot allow, such as `s3:CreateJob` | It counts (E-84). Before, it had no finding |
+| fits no action that AWS has, such as `s3:RestoreNothing` or `s3:*Nothing` | It counts (E-84), because AWS may add the action later. `s3:GetNothing` is a finding of `Get` |
+| fits an action whose resource is not in the statement, for example `s3:RestoreObject` with the ARN of the bucket only | It counts, although it opens nothing. The rules beside it do the same |
+| has a wildcard before the part that tells the kind, such as `s3:*Restore*` | The [table of actions](ACTION-TABLE.md) says which actions it means. Each rule reports its own (X-99) |

@@ -16,7 +16,8 @@ from piarun.rules.paths import ACCOUNT, Path, Text
 INTO_OBJECTS = frozenset((
     'null', 'notNull', 'empty', 'notEmpty', 'lengthLessThan', 'lengthMoreThan', 'lengthEqual', 'withKey', 'withoutKey',
     'withKeyCaseInsensitive', 'withoutKeyCaseInsensitive', 'openToEveryoneWith', 'containAction', 'notContainAction',
-    'containAtLeastOneAction', 'containEveryAction', 'isCrossAccount', 'isSameAccount', 'isAccountRoot', 'allowsEveryone'))
+    'containAtLeastOneAction', 'containEveryAction', 'containActionBesides', 'isCrossAccount', 'isSameAccount', 'isAccountRoot',
+    'allowsEveryone'))
 
 
 def _expected(value: Any, item: Item) -> Any:

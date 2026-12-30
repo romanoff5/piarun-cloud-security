@@ -36,6 +36,7 @@ COMPARISONS = {
     'notContainAction': ('s3:GetObject', {**POLICY, 'Action': 'ec2:RunInstances'}, POLICY, 'x'),
     'containAtLeastOneAction': (['s3:GetObject'], POLICY, {**POLICY, 'Action': 'ec2:RunInstances'}, 'x'),
     'containEveryAction': ('s3:Get*', {**POLICY, 'Action': 's3:*'}, POLICY, 'x'),
+    'containActionBesides': (['s3:*', 's3:Get*'], {**POLICY, 'Action': 's3:*'}, POLICY, 'x'),
     'isCrossAccount': (ACCOUNT, OTHER, ROLE, 7), 'isSameAccount': (ACCOUNT, ROLE, OTHER, 7),
     'allowsEveryone': ('', POLICY, {**POLICY, 'Condition': {'StringEquals': {'aws:SourceVpc': 'vpc-1'}}}, 'x'),
     'isAccountRoot': (ACCOUNT, {'AWS': ACCOUNT}, {'AWS': OTHER}, {'AWS': [7]}),

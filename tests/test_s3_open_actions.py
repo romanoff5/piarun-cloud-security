@@ -1,6 +1,7 @@
 """X-96, X-98, ticket 111: an open bucket policy statement has a finding for each kind of actions, or one for all actions."""
 import fnmatch
 import itertools
+import json
 import re
 
 import pytest
@@ -27,6 +28,7 @@ NOT_CONFIRMED = (  # No page says that a bucket policy can allow it.
     'AllowVendedLogDeliveryForResource', 'InitiateReplication', 'PauseReplication', 'ReplicateObjectAnnotation', 'TagResource',
     'UntagResource', 'UpdateBucketMetadataAnnotationTableConfiguration')
 OTHERS = tuple('s3:' + name for name in (*DOCUMENTED, *NOT_CONFIRMED))
+AWS = json.loads((ROOT / 'piarun/rules/data/aws-actions.json').read_text(encoding='utf-8'))['services']['s3']['actions']
 CASES = (
     ({'Action': 's3:*'}, {'star'}),
     ({'Action': 'S3:*'}, {'star'}),
@@ -38,7 +40,7 @@ CASES = (
     ({'Action': ['S3:getobject', 's3:PutObject']}, {'Get', 'Put'}),
     ({'NotAction': 's3:DeleteBucket'}, KINDS | {'other'}),
     ({'NotAction': 's3:Delete*'}, KINDS - {'Delete'} | {'other'}),
-    ({'NotAction': list(OTHERS)}, KINDS),
+    ({'NotAction': list(OTHERS)}, KINDS | {'other'}),  # s3:CreateJob and what AWS adds later are still open.
     ({'NotAction': 's3:*'}, set()),
     ({'Action': 'sns:Publish'}, set()),
     *[({'Action': name}, {'other'}) for name in OTHERS],
@@ -51,10 +53,15 @@ CASES = (
     ({'Action': ['s3:GetObject', 's3:RestoreObject', 's3:*']}, {'star'}),  # Every action is one finding and not six.
     ({'NotAction': FOUR}, {'other'}),
     ({'NotAction': [*FOUR, 's3:R*']}, {'other'}),
-    ({'NotAction': [*FOUR, *OTHERS]}, set()),
-    ({'Action': 's3:CreateJob'}, set()),  # A bucket policy cannot allow it.
-    ({'Action': 's3:?*'}, KINDS | {'other'}),  # It does not count as every action: ticket 109.
-    ({'Action': 's3:RestoreNothing'}, set()),  # AWS has no such action: ticket 109.
+    ({'NotAction': [*FOUR, *OTHERS]}, {'other'}),
+    ({'NotAction': [*FOUR, 's3:?*']}, set()),
+    ({'Action': 's3:CreateJob'}, {'other'}),  # In a bucket policy it opens nothing. The statement is open all the same.
+    ({'Action': 's3:RestoreNothing'}, {'other'}),  # AWS has no such action, but may add it.
+    ({'Action': 's3:GetNothing'}, {'Get'}),
+    ({'Action': 's3:*Nothing'}, {'other'}),
+    ({'Action': 's3:*Object'}, {'Get', 'Put', 'Delete', 'other'}),
+    ({'Action': 's3:*Replication'}, {'Get', 'other'}),  # GetObjectVersionForReplication reads the object.
+    ({'Action': 's3:?*'}, {'star'}),
 )
 
 
@@ -100,21 +107,21 @@ def test_each_kind_is_judged_as_if_the_others_were_not_there(ruleset):
     's3:Re*', 's3:re????eobject', 'S3:*OBJECT', 's3:*Replication', 's3:*MultipartUpload', 's3:*Restore*', '*:RestoreObject',
     's3:Tag*', 's3:Get*', 's3:Create*', 's3:CreateJob', 's3:RestoreNothing', 's3:Restore?Object'])
 def test_a_wildcard_means_the_same_other_actions_alone_beside_a_kind_and_in_notaction(ruleset, pattern):
-    """The expected answer is that of fnmatch, not of the operators. The four kinds get some patterns wrong: ticket 109."""
-    meant = {name for name in OTHERS if fnmatch.fnmatchcase(name.lower(), pattern.lower())}
-    expected = Outcome.INSECURE if meant else Outcome.SECURE
+    """The expected answer is that of fnmatch with the names of AWS, not of the operators."""
+    meant = [name for name in AWS if fnmatch.fnmatchcase(f's3:{name}'.lower(), pattern.lower())]
+    expected = Outcome.SECURE if meant and all(name.startswith(tuple(KINDS)) for name in meant) else Outcome.INSECURE
     assert outcomes(ruleset, Action=pattern)['other'] is expected
     assert outcomes(ruleset, Action=[pattern, 's3:GetObject'])['other'] is expected
-    left = Outcome.SECURE if meant == set(OTHERS) else Outcome.INSECURE
-    assert outcomes(ruleset, NotAction=pattern)['other'] is left
+    assert outcomes(ruleset, NotAction=pattern)['other'] is Outcome.INSECURE  # None of them names every action.
 
 
-def test_the_table_of_actions_is_that_of_the_rule_and_says_what_is_proven():
+def test_the_document_has_every_other_action_that_a_bucket_policy_can_concern_and_says_what_is_proven():
+    """CreateBucket is left out: the bucket of a bucket policy is there already."""
     rows = re.findall(ROW, TABLE.read_text(encoding='utf-8'), re.MULTILINE)
     assert sorted(name for name, status in rows if status in ('Example', 'Statement')) == sorted(DOCUMENTED)
     assert sorted(name for name, status in rows if status == 'Not confirmed') == sorted(NOT_CONFIRMED)
-    text = (ROOT / 'ScoutSuite/providers/aws/rules/findings' / FILES[-1]).read_text(encoding='utf-8')
-    assert sorted(set(re.findall(r'"s3:(\w+)"', text))) == sorted(name for name, _ in rows)
+    concerned = {name for name, types in AWS.items() if {'bucket', 'object'} & set(types)}
+    assert {name for name, _ in rows} == {name for name in concerned if not name.startswith(tuple(KINDS))} - {'CreateBucket'}
 
 
 @pytest.mark.parametrize('changed', [

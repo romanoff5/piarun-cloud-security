@@ -1,7 +1,7 @@
 {
   "component": "Operators of rule files",
   "ticket": ".scratch/pci-01r/issues/91-operators.md",
-  "date": "2026-12-26",
+  "date": "2026-12-30",
   "kind": "component",
   "files": [
     "piarun/rules/answers.py",
@@ -10,6 +10,8 @@
     "piarun/rules/texts.py",
     "piarun/rules/dates.py",
     "piarun/rules/addresses.py",
+    "piarun/rules/patterns.py",
+    "piarun/rules/actions.py",
     "piarun/rules/policies.py",
     "piarun/rules/public.py",
     "piarun/rules/operators.py"
@@ -45,9 +47,10 @@
     "An operator raises Undecided with a reason instead of guessing, so no operator can forget the unknown answer",
     "Ranges are sorted and searched by halves, because lists of a cloud provider have thousands of ranges",
     "The time comes from the caller, so the same input gives the same answer",
-    "An expected action with a wildcard is met if the two patterns can mean one common action",
+    "An expected action with a wildcard is met if the two patterns can mean one common action (until ticket 109)",
     "2026-12-26, ticket 95: a principal that is neither a text nor a list is undecided. That session had read inherited code; the change follows the rule on values of another type in RULE-FORMAT.md",
-    "2026-12-26, ticket 100: a range inside of another listed range is not needed by openToEveryoneWith. The specification of ticket 88 and its test say so; the operator had said the opposite"
+    "2026-12-26, ticket 100: a range inside of another listed range is not needed by openToEveryoneWith. The specification of ticket 88 and its test say so; the operator had said the opposite",
+    "Ticket 109 (E-84): the operators for actions and for patterns have files of their own, moved from policies.py. If two patterns overlap only in part, the table of actions decides. Without a table for the service, the comparison of texts decides as before, so that nothing is passed over. This replaces the older decision that a pattern is met if the two patterns can mean one common action. The session of ticket 109 had read conditions of inherited rules; the change comes from the documentation of IAM, the table of actions and the approval of the owner, and moves own code"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -58,6 +61,6 @@
     "level": "observed-output",
     "detail": "A new session that opened no inherited code and no inherited test. It saw the public names in tests/contract/adapter_current.py, log lines of synthetic scans that name inherited files with their messages (utils.py, browser.py, conditions.py, cloudfront.py, cloudwatch.py), and today's results of the cases and of 24 synthetic reports"
   },
-  "reviewer": "pending",
+  "reviewer": "pending. Ticket 109: .scratch/pci-06/any-other-action-review.md",
   "limits": "The pages of AWS are cited and were not opened in this session. The reviewer should compare them with policies.py and public.py"
 }
