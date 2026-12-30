@@ -22,11 +22,6 @@ def network_policy(rules):
     return {'network_policy': {'v1-networking-k8s-io': {'resources': {'one': {'name': 'one', 'data': {'spec': spec}}}}}}
 
 
-def _instance(group):
-    instance = {'name': 'one', 'security_groups': [{'GroupId': 'sg-1', 'GroupName': group}]}
-    return {'ec2': {'regions': {'one': {'name': 'one', 'vpcs': {'one': {'name': 'one', 'instances': {'one': instance}}}}}}}
-
-
 def _group_that_lets_in(group):
     ports = {'0-65535': {'security_groups': [{'GroupId': group}]}}
     rules = {'ingress': {'protocols': {'TCP': {'ports': ports}}, 'count': 1}}
@@ -70,8 +65,6 @@ CASES = {
     'aws': {
         'route53-domain-transferlock-not-authorized': {
             name: _domain(name) for name in ('example.de', 'example.nz', 'example.fr', 'example.com')},
-        'ec2-instance-in-security-group': {
-            'group-is-named': _instance('_LIST_BannedSecurityGroup'), 'group-is-not-named': _instance('web')},
         'ec2-security-group-opens-all-ports-to-self': {
             'it-lets-itself-in': _group_that_lets_in('one'), 'it-lets-another-in': _group_that_lets_in('two')},
         'vpc-subnet-with-default-acls': {

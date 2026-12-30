@@ -145,15 +145,6 @@
                 "level": "warning"
             }
         ],
-        "ec2-instance-in-security-group.json": [
-            {
-                "args": [
-                    "_LIST_(BannedSecurityGroup)"
-                ],
-                "enabled": false,
-                "level": "warning"
-            }
-        ],
         "ec2-instance-type.json": [
             {
                 "args": [
@@ -358,12 +349,6 @@
                 ],
                 "enabled": true,
                 "level": "warning"
-            }
-        ],
-        "ec2-security-group-whitelists-aws-ip-from-banned-region.json": [
-            {
-                "enabled": false,
-                "level": "danger"
             }
         ],
         "ec2-security-group-whitelists-aws.json": [

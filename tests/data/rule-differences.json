@@ -218,17 +218,17 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 25,
-    "digest": "1dfd989884b11b91",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new, and the list of instance types is a list",
+    "number": 27,
+    "digest": "741d24b954bcaf54",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 22 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 25,
-    "digest": "3443509d217e9547",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new, and the list of instance types is a list",
+    "number": 27,
+    "digest": "bb2d3a6ac6531e9a",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 22 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
@@ -734,5 +734,21 @@
     "digest": "357fb9dc51747be8",
     "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
     "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-instance-in-security-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "cb8fe86478bee461",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws-ip-from-banned-region",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "7172ffa77e3d2543",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
   }
 ]

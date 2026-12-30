@@ -18,7 +18,9 @@ RETIRED = dict.fromkeys((
     'ec2-instance-in-security-group', 'ec2-security-group-whitelists-aws-ip-from-banned-region', 'iam-human-user-with-policies',
     'iam-service-user-with-password', 'iam-user-not-in-category-group', 'iam-user-not-in-common-group',
     'rds-postgres-instance-with-invalid-certificate'), 1)
-REMOVED = {'rds-postgres-instance-with-invalid-certificate'}  # The part of them that is done.
+# The part of them that is done.
+REMOVED = {'ec2-instance-in-security-group', 'ec2-security-group-whitelists-aws-ip-from-banned-region',
+           'rds-postgres-instance-with-invalid-certificate'}
 
 
 def rules_of_inherited_files(enabled=True):

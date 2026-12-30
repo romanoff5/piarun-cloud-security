@@ -71,5 +71,6 @@ def test_all_historical_pairs_remain_declared():
     paired = {rule for rule in catalog if (DATA / 'rule-configs' / rule).exists()
               and (DATA / 'rule-results' / rule).exists()}
     declared = {case['rule'] for case in read_manifest()['cases'] if case['kind'] == 'legacy'}
-    assert len(paired) == 19, 'Historical fixture changes require a reviewed coverage update'
+    # 19 at first. The rule about networks of AWS outside of the US is retired (ticket 34, decision A), and its pair with it.
+    assert len(paired) == 18, 'Historical fixture changes require a reviewed coverage update'
     assert declared == paired

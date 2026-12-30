@@ -76,14 +76,6 @@
     },
     {
       "provider": "aws",
-      "rule": "ec2-security-group-whitelists-aws-ip-from-banned-region.json",
-      "id": "legacy",
-      "kind": "legacy",
-      "input": "rule-configs/ec2-security-group-whitelists-aws-ip-from-banned-region.json",
-      "expected": "rule-results/ec2-security-group-whitelists-aws-ip-from-banned-region.json"
-    },
-    {
-      "provider": "aws",
       "rule": "ec2-security-group-whitelists-aws.json",
       "id": "legacy",
       "kind": "legacy",
@@ -339,7 +331,6 @@
       "ec2-ebs-snapshot-public.json",
       "ec2-ebs-volume-not-encrypted.json",
       "ec2-instance-imdsv1-enabled.json",
-      "ec2-instance-in-security-group.json",
       "ec2-instance-type.json",
       "ec2-instance-types.json",
       "ec2-instance-with-public-ip.json",

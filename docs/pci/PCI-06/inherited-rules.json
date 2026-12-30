@@ -1,7 +1,5 @@
 {
   "texts": {
-    "ScoutSuite/providers/aws/rules/findings/ec2-instance-in-security-group.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-aws-ip-from-banned-region.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-assume-role-lacks-external-id-and-mfa.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-assume-role-no-mfa.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-assume-role-policy-allows-all.json": "Inherited, not written anew yet",
@@ -70,13 +68,11 @@
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-snapshot-not-encrypted.json": "Written anew without the inherited file (ticket 34), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-snapshot-public.json": "Written anew without the inherited file (ticket 34), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/ec2-ebs-volume-not-encrypted.json": "Written anew without the inherited file (ticket 34), and equal: one field that is true or false",
-    "ScoutSuite/providers/aws/rules/findings/ec2-instance-in-security-group.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-type.json": "Written anew without the inherited file (ticket 34), and equal: one field, compared with the only argument",
     "ScoutSuite/providers/aws/rules/findings/ec2-instance-types.json": "Written anew without the inherited file (ticket 34), and equal: one field, compared with the list that is the argument",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-all.json": "Written anew without the inherited file (ticket 34), and equal: it only joins shared conditions",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-self.json": "Written anew without the inherited file (ticket 34), and equal: a shared condition, and the ID of the group itself, for which the rule format has one form",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports.json": "Written anew without the inherited file (ticket 34), and equal: it only joins shared conditions",
-    "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-aws-ip-from-banned-region.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-aws.json": "Written anew without the inherited file (ticket 34), and equal: one operator for networks, and the only lists of ranges that there are",
     "ScoutSuite/providers/aws/rules/findings/ec2-security-group-whitelists-unknown-aws.json": "Written anew without the inherited file (ticket 34), and equal: one operator for networks, and the only lists of ranges that there are",
     "ScoutSuite/providers/aws/rules/findings/elb-no-access-logs.json": "Written anew without the inherited file (ticket 34), and equal: one field that is true or false",

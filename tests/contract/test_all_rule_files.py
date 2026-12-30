@@ -22,9 +22,9 @@ TEXTS = {'computeengine-firewall-rule-' + name for name in (
 ALWAYS = {'daemonset-container-allowing-privilege-escalation'}
 # They ask for a value at another object, for address ranges of the user, or for an argument that no ruleset gives.
 ELSEWHERE = {
-    'ec2-instance-in-security-group', 'ec2-security-group-opens-all-ports-to-self',
-    'ec2-security-group-whitelists-non-elastic-ips', 'ec2-security-group-opens-all-ports-to-all',
-    'vpc-subnet-with-allow-all-ingress-acls', 'vpc-subnet-with-default-ingress-acls',
+    'ec2-security-group-opens-all-ports-to-self', 'ec2-security-group-whitelists-non-elastic-ips',
+    'ec2-security-group-opens-all-ports-to-all', 'vpc-subnet-with-allow-all-ingress-acls',
+    'vpc-subnet-with-default-ingress-acls',
     'rds-security-group-allows-all', 'redshift-security-group-whitelists-all', 'iam-assume-role-lacks-external-id-and-mfa'}
 
 
@@ -48,7 +48,7 @@ def rules(request):
 
 def test_every_rule_file_can_be_read():
     read = {provider: rules_of(provider) for provider in PROVIDERS}
-    assert sum(len(ruleset.rules) for ruleset in read.values()) == 771
+    assert sum(len(ruleset.rules) for ruleset in read.values()) == 769
     assert [problem for ruleset in read.values() for problem in ruleset.problems if 'known level' not in problem.message] == []
     assert all(isinstance(rule, DeclaredRule) for ruleset in read.values() for rule in ruleset.rules)
 
