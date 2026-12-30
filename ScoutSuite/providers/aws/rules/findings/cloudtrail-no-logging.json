@@ -1,7 +1,13 @@
 {
-    "description": "Disabled Trails",
-    "rationale": "Logging is disabled for a given Trail. Depending on the configuration, logs for important API activity may be missing.",
-    "remediation": "Configure all Trails to enable Logging, set Apply trail to all regions and ensure that Read/Write Events are set to ALL",
+    "description": "CloudTrail Trail That Is Not Logging",
+    "rationale": "This trail exists but records nothing at the moment, so its log files do not show what somebody does in the account now, and starting it later does not add these actions. AWS keeps a separate event history, but it reaches back 90 days only, is searched one Region at a time, and leaves out data events such as downloads from Amazon S3. Another trail can still record the same activity; the rule looks at this one alone.",
+    "remediation": "First find out why the trail is off: look for <code>StopLogging</code> in the event history, because an intruder may have called it. Consider the cost too, since AWS charges for management events that another trail already delivers in the same Region, and for every data event delivery. Then choose <b>Start logging</b> on the page of the trail in the CloudTrail console, or call <code>StartLogging</code> in the trail's home Region. If nobody needs the trail any more, make sure that another one covers the account before you delete it.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-turning-off-logging.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StartLogging.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -19,24 +25,8 @@
             "reference": "2.1"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html"
-    ],
     "dashboard_name": "Configurations",
     "path": "cloudtrail.regions.id.trails.id",
-    "conditions": [
-        "and",
-        [
-            "cloudtrail.regions.id.trails.id.",
-            "withKey",
-            "IsLogging"
-        ],
-        [
-            "cloudtrail.regions.id.trails.id.IsLogging",
-            "false",
-            ""
-        ]
-    ],
     "class_suffix": "IsLogging",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -47,5 +37,10 @@
         "applies": {
             "scout_link": "absent"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["this", "withKey", "IsLogging"],
+        ["IsLogging", "false", ""]
+    ]
 }

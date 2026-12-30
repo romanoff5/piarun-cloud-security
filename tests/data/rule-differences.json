@@ -230,5 +230,69 @@
     "digest": "b00b6c39e9e3e577",
     "reason": "The rule for PostgreSQL instances from before August 2014 is retired, six levels change, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71; E-77"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "newly unknown",
+    "number": 18,
+    "digest": "014baa1bd1d2ce02",
+    "reason": "A trail that is no link and lacks a field that AWS always sends is unknown, and no longer secure",
+    "decision": "X-101, E-81, ticket 36: correction of the requirement"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "2a9339404ce18b4c",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "other item",
+    "number": 1,
+    "digest": "ce5bffc01e29b9d3",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "exception",
+    "number": 1,
+    "digest": "b43730568bc71e99",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "newly unknown",
+    "number": 33,
+    "digest": "e6f8d9e6fa6e3fb2",
+    "reason": "The rule asks for the status of the trail too, which made-up data leaves out",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "insecure is lost",
+    "number": 22,
+    "digest": "7cc49138e37bbbfa",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "exception",
+    "number": 7,
+    "digest": "7df0fb827b8070e3",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "other item",
+    "number": 8,
+    "digest": "a59affd227a4bc4e",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
   }
 ]

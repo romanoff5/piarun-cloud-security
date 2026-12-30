@@ -1,26 +1,21 @@
 {
-    "description": "Data Logging Configuration Not Covering All Resources",
-    "rationale": "CloudTrail Data Logging is not configured to cover all S3 or Lambda resources, which means that all S3 access and Lambda invocations are not logged. <br><br>Note: S3 bucket logging can be used in place of CloudTrail data events for S3. If that is the case, logs for Lambda invocations may still be missing.",
-    "remediation": "Extend the data event selectors to the uncovered S3 buckets and Lambda functions, or to all current and future resources. Data events are charged per event: exclude high-volume, low-value resources on purpose and record why.",
+    "description": "CloudTrail Data Event Selectors That Cover Neither S3 nor Lambda Fully",
+    "rationale": "This trail logs data events, but its selectors are too narrow for a complete record of Amazon S3 or of AWS Lambda: they can be limited to certain buckets or functions, to reading, to writing or to a few calls, or to other services such as Amazon DynamoDB. If somebody reads or deletes an object that the selection misses, this trail holds no record of it for a later investigation, although the gap itself gives nobody access. A narrow choice can be intended because data events cost extra; for the rule, one of the two services in full is enough, and it also reports a trail that lists all buckets one by one or that reaches every call only by listing the calls.",
+    "remediation": "Extend the data event selectors to the uncovered S3 buckets and Lambda functions, or to all current and future resources, and to all read and write calls. Data events are charged per event: exclude high-volume, low-value resources on purpose and record why.",
     "references": [
-        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/filtering-data-events.html"
     ],
     "dashboard_name": "Configurations",
     "display_path": "cloudtrail.regions.id.trails.id",
     "path": "cloudtrail.regions.id.trails.id",
+    "id_suffix": "cloudtrail-data-events-disabled",
+    "evidence_policy": "cloudtrail-data-coverage-v1",
     "conditions": [
         "and",
-        [
-            "this",
-            "withKey",
-            "wildcard_data_logging"
-        ],
-        [
-            "wildcard_data_logging",
-            "false",
-            ""
-        ]
-    ],
-    "id_suffix": "cloudtrail-data-events-disabled",
-    "evidence_policy": "cloudtrail-data-coverage-v1"
+        ["this", "withoutKey", "scout_link"],
+        ["IsLogging", "true", ""],
+        ["DataEventsEnabled", "true", ""],
+        ["wildcard_data_logging", "false", ""]
+    ]
 }

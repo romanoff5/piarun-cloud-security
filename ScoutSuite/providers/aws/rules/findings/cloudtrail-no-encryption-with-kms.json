@@ -1,7 +1,12 @@
 {
-    "description": "CloudTrail Logs Not Encrypted with KMS Customer Master Keys (CMKs)",
-    "rationale": "Not encrypting CloudTrail logs with SSE-KMS affects the confidentiality of the log data.",
-    "remediation": "Ensure each Trail is encrypted with a KMS key",
+    "description": "CloudTrail Trail With No AWS KMS Key Set for Its Log Files",
+    "rationale": "The log files are still encrypted, but with keys that Amazon S3 manages (SSE-S3), so read permission for the bucket is enough to read them. If a mistake in a policy opens the bucket to somebody, a second barrier is missing: with a KMS key, that person would also need the permission to decrypt. The rule looks at the trail only and does not know who can read the bucket.",
+    "remediation": "First prepare a KMS key, which has to be in the Region of the log bucket: its policy must let CloudTrail use <code>kms:GenerateDataKey*</code> and <code>kms:DescribeKey</code>, and let every person and program that reads the logs use <code>kms:Decrypt</code>. Without the first, CloudTrail cannot deliver log files; without the second, readers are locked out of the new ones. After that, edit <b>General details</b> on the page of the trail, turn on <b>Log file SSE-KMS encryption</b> and select the key. AWS KMS charges for the use of the key, and disabling it later stops the delivery.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-kms-key-policy-for-cloudtrail-update-trail.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -19,41 +24,9 @@
             "reference": "2.7"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html"
-    ],
     "dashboard_name": "Configurations",
     "display_path": "cloudtrail.regions.id.trails.id",
     "path": "cloudtrail.regions.id.trails.id",
-    "conditions": [
-        "and",
-        [
-            "cloudtrail.regions.id.trails.id.",
-            "withoutKey",
-            "scout_link"
-        ],
-        [
-            "or",
-            [
-                "cloudtrail.regions.id.trails.id.",
-                "withoutKey",
-                "KmsKeyId"
-            ],
-            [
-                "and",
-                [
-                    "cloudtrail.regions.id.trails.id.",
-                    "withKey",
-                    "KmsKeyId"
-                ],
-                [
-                    "cloudtrail.regions.id.trails.id.KmsKeyId",
-                    "null",
-                    ""
-                ]
-            ]
-        ]
-    ],
     "id_suffix": "cloudtrail-kms-key-unused",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -64,5 +37,10 @@
         "applies": {
             "scout_link": "absent"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["this", "withoutKey", "scout_link"],
+        ["KmsKeyId", "null", ""]
+    ]
 }
