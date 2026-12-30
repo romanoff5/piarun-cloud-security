@@ -11,14 +11,17 @@ Older documents may still name the former repository, its branch `master`, or co
 - **X-82 is repaired:** the display filter `ec2-instance-with-open-nacls` listed no instance, and now lists those with a public address behind a network ACL that lets everything in. Three approved differences. Open: X-83 to X-88.
 - The titles of the five display filters in the report are new. File names, IDs and items stay.
 - The generator of made-up data now understands an optional group in a pattern. Without this, no data showed an insecure answer for eight rules.
-- Checks: `tools/compare_rules.py`, `pci_rule_texts.py`, ledger, boundaries, ratchet, links, and the tests that use these rules. No CI run for this commit. Rollback: revert the commit.
+- Checks: `tools/compare_rules.py`, `pci_rule_texts.py`, ledger, boundaries, ratchet, links, and the tests that use these rules. Rollback: revert the commits.
+- Commits `36141bd4c` and `969190a1e`, pushed to `main`. [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52731577775): **failed on Linux and Windows**, because three records had not been renewed: the digests of the report, those of the evidence, and the number of inherited lines. No outcome of a rule was wrong.
+- The records are renewed since. **Report:** only the titles of the display filters differ, and one empty text is `null` now. **Evidence:** 20 rules have other made-up data; the new rules give the old evidence for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,385 instead of 9,603.
+- The next push compares the inherited lines with the number that was missed in `969190a1e`, so this one gate must fail there once. A run started by hand compares with the commit before and shows the real result.
 
 ## List of the AWS rules and guide for their texts (2026-12-29)
 
 - [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), done. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.
 - The owner accepted the [ten samples](.scratch/pci-06/samples.md) and all eight changes of levels, L1 to L8, for 50 rule IDs (E-71). Neither is in the product yet: they follow with tickets 33 to 37. Open: X-82 to X-86.
 - The samples have the same outcomes as the rules of today (21 rule IDs, all synthetic accounts) and no copied text. Found on the way: X-86, a false alarm for filters with the patterns of the AWS page.
-- Checks: `tests/test_aws_rule_list.py` compares the list with the rulesets (389 passed); links, ledger, boundaries, ratchet, rule texts. No CI run for this commit. Rollback: revert the commit.
+- Checks: `tests/test_aws_rule_list.py` compares the list with the rulesets (389 passed); links, ledger, boundaries, ratchet, rule texts. In the CI with ticket 108. Rollback: revert the commit.
 
 ## Checks for the new AWS rules (2026-12-29)
 
