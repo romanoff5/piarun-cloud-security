@@ -1,6 +1,6 @@
 # PCI-10A.30 — Protect security conditions with tests
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: S.
 Dependencies: [PCI-10A.07](07-workloads.md) to [PCI-10A.10](10-cluster.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-15 (Medium).
@@ -54,3 +54,23 @@ No product code changes. Revert the commit to roll back.
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+The guarded PCI-10A selection passed 912 tests at handover. The new
+[condition suite](../../../tests/test_pci_10a_security_conditions.py) passed 84 cases under Python 3.14.4 and pytest 9.2.0.
+Each single change was applied to the imported evaluator in a separate guarded process. The cases that failed are listed below.
+
+| Evaluator change | Newly failing case |
+|---|---|
+| Allow `SYS_PTRACE` | `test_restricted_capabilities` for `SYS_PTRACE` |
+| Allow `net.ipv4.tcp_mem` | `test_versioned_sysctl_allowlist` on 1.36 and 1.37 |
+| Allow `spc_t` | `test_selinux_type_allowlist` for `spc_t` |
+| Ignore the resource-name restriction | `test_named_resources_do_not_make_a_role_administrative` |
+| Omit `deletecollection` | `test_each_secret_verb_raises_a_finding` for `deletecollection` |
+| Omit the full port range | `test_effective_port_range_boundary` for 1–65535 |
+| Allow three older minors for kubelet 1.24 | `test_upstream_version_skew_boundary` for 1.24 against 1.27 |
+| Interpret `k` as unity | `test_quantity_conversion_preserves_each_scale` for `1k` |
+
+[Provenance](../../../docs/pci/ledger/pci10a-kubernetes-condition-tests.json) identifies the external expectations. Product files,
+existing tests and permissions are untouched. The test-source commit is recoverable with `git log --follow -- tests/test_pci_10a_security_conditions.py`.

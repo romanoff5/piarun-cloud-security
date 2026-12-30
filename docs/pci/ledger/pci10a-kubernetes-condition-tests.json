@@ -1,0 +1,18 @@
+{
+  "component": "Kubernetes security condition regressions",
+  "ticket": ".scratch/pci-10a/issues/30-condition-tests.md",
+  "date": "2026-12-30",
+  "kind": "regression-test",
+  "files": ["tests/test_pci_10a_security_conditions.py"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md", "used_for": "Settings, expected outcomes and scope"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/security/pod-security-standards/", "used_for": "Capabilities, safe sysctls and SELinux test tables"},
+    {"type": "provider-documentation", "reference": "https://v1-36.docs.kubernetes.io/releases/version-skew-policy/", "used_for": "Kubelet minor skew bounds"},
+    {"type": "provider-documentation", "reference": "https://pkg.go.dev/k8s.io/apimachinery/pkg/api/resource#Quantity", "used_for": "Quantity unit expectations"}
+  ],
+  "decisions": ["Exercise synthetic declarations through the assessment entry points and verify numeric quantity conversion at its own boundary."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.30 and official Kubernetes references"},
+  "exposure": {"level": "none", "detail": "Independent Piarun code, tests, audit findings and official sources only."},
+  "reviewer": "pending",
+  "limits": "Synthetic offline rule outcomes. No live authorization or runtime enforcement claims."
+}

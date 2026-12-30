@@ -1,5 +1,12 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · PCI-10A.20–30 audit remediation
+
+- Handover `4502d9ac70c75eaa91496f1920f1521f3df017ba`; ticket specifications and [review](remediation-review.md) committed
+  as `12eaaa2d52ea6c9a6629448d7266f96406d33d60`. The guarded selection repeated 912 passes on 3.14.4 with SDK 37.0.3.
+- [PCI-10A.30](issues/30-condition-tests.md#acceptance-evidence) adds 84 cases and detects all eight scoped evaluator changes.
+  The test-source commit and its parent identify the branch-local delta and rollback. No runtime or permission change.
+
 ## 2026-12-30 · PCI-10A.17-19
 
 - Three repairs from the independent audit of `ffa7d452747d3069326b88bff733dac753c8dc24`, on isolated `ticket-58` from that commit:
