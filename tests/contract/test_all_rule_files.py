@@ -48,7 +48,7 @@ def rules(request):
 
 def test_every_rule_file_can_be_read():
     read = {provider: rules_of(provider) for provider in PROVIDERS}
-    assert sum(len(ruleset.rules) for ruleset in read.values()) == 770
+    assert sum(len(ruleset.rules) for ruleset in read.values()) == 771
     assert [problem for ruleset in read.values() for problem in ruleset.problems if 'known level' not in problem.message] == []
     assert all(isinstance(rule, DeclaredRule) for ruleset in read.values() for rule in ruleset.rules)
 

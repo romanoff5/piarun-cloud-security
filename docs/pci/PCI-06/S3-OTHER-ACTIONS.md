@@ -1,0 +1,75 @@
+# The 18 actions of `s3-bucket-world-policy-other`
+
+Read in the documentation of AWS on 2026-12-30, for X-98 (E-77, E-78). `tests/test_s3_open_actions.py` compares this table with the rule file.
+
+**What the rule proves:** a statement of a bucket policy names the action for everyone, without a condition that limits who that is. **It does not prove** that a caller from outside gets through. Nothing here was tried with a real account.
+
+**Limits of the rule**
+
+- **A statement that also has an action of the kinds `Get`, `List`, `Put` or `Delete` has the finding of that kind only** (E-77). The other actions are in the statement that the report shows, but no finding speaks of them, and an exception for that kind covers them too. [Ticket 111](../../../.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md)
+- The list is that of 2026-12-30. An action that AWS adds later has no finding until the list is renewed. It is looked at again with [ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md), and on 2027-06-30 at the latest.
+- `Allow` with `NotPrincipal` cannot be decided today. [Ticket 112](../../../.scratch/pci-01r/issues/112-allow-with-notprincipal.md)
+
+| Status | Meaning |
+|---|---|
+| Example | AWS shows a bucket policy that allows the action to another account |
+| Statement | AWS says that this class of operations is allowed in bucket policies, and lists the action in the class. No example with another account was found |
+| Not confirmed | No page that was read says or shows that a bucket policy can allow it, and none says clearly that it cannot. [Ticket 110](../../../.scratch/pci-01r/issues/110-s3-actions-not-confirmed.md) |
+
+The column "Resource" names buckets and objects only. `TagResource` and `UntagResource` also exist for access points, S3 Access Grants and Storage Lens groups, and some object actions for objects behind an access point.
+
+| Action | What it is for | Resource | Status | Limits and prerequisites | Pages |
+|---|---|---|---|---|---|
+| `AbortMultipartUpload` | Stop an upload in parts that is not finished | object | Statement | The caller has to know the key and the ID of the upload | P, MP |
+| `BypassGovernanceRetention` | Pass the governance mode of Object Lock | object | Statement | Has an effect only together with the permission to delete the version or to change its retention, and only with Object Lock | P |
+| `ObjectOwnerOverrideToBucketOwner` | Give replicas to the owner of the destination | object | Example | Only for a replication from another account with this option | RCO |
+| `ReplicateDelete` | Replicate delete markers | object | Example | Not for the deletion of a version | RO, RW |
+| `ReplicateObject` | Replicate objects into the bucket | object | Example | The source has to be set up, and versioning has to be on in both buckets; KMS and Object Lock need more | RO, RW, RR |
+| `ReplicateTags` | Replicate the tags of objects | object | Example | As above | RCO |
+| `RestoreObject` | Restore an archived object for a time | object | Statement | Only for archived objects | P, RST |
+| `UpdateObjectEncryption` | Change the encryption of an object | object | Statement | Needs four permissions of AWS KMS that a bucket policy cannot give; by default only with keys of the account of the bucket | P, UE |
+| `CreateBucketMetadataTableConfiguration` | Set up the metadata tables of a bucket | bucket | Statement | Needs permissions of S3 Tables as well | P, MT |
+| `UpdateBucketMetadataInventoryTableConfiguration` | Switch the inventory table on or off | bucket | Statement | Needs permissions of S3 Tables as well | P, MT |
+| `UpdateBucketMetadataJournalTableConfiguration` | Change how long the journal table keeps records | bucket | Statement | | P, MT |
+| `AllowVendedLogDeliveryForResource` | Set up the delivery of access logs through CloudWatch Logs | bucket | Not confirmed | AWS names it as a permission of the caller, with others of CloudWatch Logs | SAL |
+| `InitiateReplication` | Start the replication of objects that are there already | object | Not confirmed | Shown only for the role of Batch Operations. See the note on permission-only actions | BR, SL |
+| `PauseReplication` | Pause the replication of a bucket | bucket | Not confirmed | Used by AWS FIS together with the permissions to read and write the replication, and shown there in an identity policy only. See the note on permission-only actions | SL, FIS |
+| `ReplicateObjectAnnotation` | Replicate the annotations of objects | object | Not confirmed | A bucket policy is shown with `Deny` only | RO |
+| `TagResource` | Add tags to a bucket | bucket | Not confirmed | AWS names the bucket as a resource, and shows policies of IAM only | TR, SL |
+| `UntagResource` | Remove tags from a bucket | bucket | Not confirmed | As above | UR, SL |
+| `UpdateBucketMetadataAnnotationTableConfiguration` | Change the annotation table of a bucket | bucket | Not confirmed | Not in the table of bucket operations; shown in an identity policy only. Needs permissions of S3 Tables, and `iam:PassRole` if the role is set or changed | MT, UA |
+
+**Permission-only actions:** the reference has a table of its own for `InitiateReplication` and `PauseReplication`, and says that they can only be used in statements of IAM policies. A bucket policy is written in the same language, so this is no clear no. It is the closest that AWS comes to one.
+
+## Pages
+
+| | |
+|---|---|
+| P | https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html |
+| SL | https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html, with the table of permission-only actions |
+| RO | https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html |
+| RCO | https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.html |
+| RW | https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-walkthrough-2.html |
+| RR | https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html |
+| MP | https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html |
+| FIS | https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html, and its [example policy](https://docs.aws.amazon.com/fis/latest/userguide/security_iam_id-based-policy-examples.html), both read by the reviewer |
+| BPA | https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html |
+| BR | https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-policies.html |
+| RST | https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html |
+| UE | https://docs.aws.amazon.com/AmazonS3/latest/userguide/update-sse-encryption.html |
+| MT | https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html |
+| UA | https://docs.aws.amazon.com/AmazonS3/latest/API/API_UpdateBucketMetadataAnnotationTableConfiguration.html |
+| SAL | https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html |
+| TR, UR | https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html, https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html |
+
+## How names of actions are compared
+
+[IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html) reads `*` and `?` as wildcards and no difference between capitals and small letters.
+
+| A pattern | This rule |
+|---|---|
+| fits an action of the list | It counts, for example `s3:Re*` |
+| fits only an action that a bucket policy cannot allow, such as `s3:CreateJob` | It does not count |
+| fits no action that AWS has, such as `s3:RestoreNothing` | **It has no finding today.** S3 Block Public Access calls a bucket with such an open statement public, because AWS may add the action later, and AWS advises to remove it (BPA). Ticket 109 |
+| fits an action whose resource is not in the statement, for example `s3:RestoreObject` with the ARN of the bucket only | **It counts, although it opens nothing.** The rules beside it do the same. [Ticket 109](../../../.scratch/pci-01r/issues/109-wildcards-of-actions.md) |
+| has a wildcard before the part that tells the kind, such as `s3:*Replication`, `s3:*Restore*` or `s3:??????eObject` | **The rules beside it report it as `Get`, `List`, `Put` and `Delete`, which it does not open.** This rule is silent then. [X-99](../PCI-02/DISAGREEMENTS.md), ticket 109 |

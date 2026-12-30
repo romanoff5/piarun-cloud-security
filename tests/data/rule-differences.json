@@ -112,22 +112,6 @@
     "decision": "L8 of E-71"
   },
   {
-    "rule": "default.json",
-    "kind": "ruleset",
-    "number": 7,
-    "digest": "074a18aacb816a38",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, and six levels change",
-    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71"
-  },
-  {
-    "rule": "detailed.json",
-    "kind": "ruleset",
-    "number": 7,
-    "digest": "c623119049a3bb49",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, and six levels change",
-    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71"
-  },
-  {
     "rule": "msk-cluster-publicly-accessible",
     "kind": "finding",
     "number": 4,
@@ -222,5 +206,29 @@
     "digest": "9457226969804815",
     "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
     "decision": "E-76, X-97"
+  },
+  {
+    "rule": "s3-bucket-world-policy-other",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "5cebd506613e0b6b",
+    "reason": "A new rule for open bucket policy statements with other actions than Get, List, Put and Delete",
+    "decision": "E-77, X-98"
+  },
+  {
+    "rule": "default.json",
+    "kind": "ruleset",
+    "number": 8,
+    "digest": "8575ff438434656f",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, six levels change, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71; E-77"
+  },
+  {
+    "rule": "detailed.json",
+    "kind": "ruleset",
+    "number": 8,
+    "digest": "b00b6c39e9e3e577",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, six levels change, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71; E-77"
   }
 ]

@@ -53,13 +53,23 @@
    }
   }
  ],
- "rollbacks": [],
+ "rollbacks": [
+  {
+   "date": "2026-12-30",
+   "ticket": ".scratch/pci-01r/issues/35-rules-storage-databases.md",
+   "approval": "Owner, 2026-12-30 (E-78): once, for X-98 only, no precedent",
+   "reason": "No code returns: a new rule has six lines that the file format prescribes and that Git also finds in upstream files. findings/s3-bucket-world-policy-other.json: display_path and path, the place of the statements in the report. rulesets/default.json and rulesets/detailed.json: \"enabled\": true and \"level\": \"danger\" of its entry in each. No condition, text or algorithm. Exact lines and origins: docs/pci/ledger/x98-s3-other-actions.json. To be looked at again after ticket 36",
+   "lines": {
+    "PCI-06": 6
+   }
+  }
+ ],
  "rules": "36fdd5602b87c0557eeb58dcba88a626944b593c54354bd77a363133e8f7abc2",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-06": 9006,
+  "PCI-06": 9012,
   "PCI-07": 5949,
   "PCI-08": 963,
   "PCI-09A": 8646,

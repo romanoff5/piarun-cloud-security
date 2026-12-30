@@ -31,6 +31,7 @@ Not in scope: new coverage.
 
 - No inherited condition or text is left.
 - Every changed judgement is listed and approved.
+- The exception for six lines of `s3-bucket-world-policy-other` (E-78, in `rollbacks` of `tools/ratchet/inherited_lines.json`) is looked at again: are the lines still needed?
 
 ## Rollback
 

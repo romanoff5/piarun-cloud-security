@@ -310,6 +310,10 @@ def private(action):
     return dict(public(action), Principal={'AWS': 'arn:aws:iam::%s:root' % ACCOUNT})
 
 
+def open_and_limited(build, action, expected):
+    return build([public(action)]), [build([private(action)]), build([public(action, **FROM_ORGANIZATION)])], expected
+
+
 REDIRECT = {'Type': 'redirect', 'RedirectConfig': {'Protocol': 'HTTPS', 'Port': '443', 'StatusCode': 'HTTP_301'}}
 FORWARD = {'Type': 'forward', 'TargetGroupArn': 'arn:tg'}
 FROM_ORGANIZATION = {'StringEquals': {'aws:PrincipalOrgID': 'o-1'}}
@@ -378,15 +382,11 @@ CASES = {
     's3-bucket-world-policy-arg': (
         bucket_policy([public(['s3:GetObject', 's3:PutObject', 's3:DeleteObject', 's3:ListBucket'])]),
         [bucket_policy([private('s3:GetObject')]), bucket_policy([dict(public('s3:GetObject'), Effect='Deny')])], 4),
-    's3-bucket-world-policy-star': (
-        bucket_policy([public('s3:*')]), [bucket_policy([private('s3:*')]), bucket_policy([public('s3:*', **FROM_ORGANIZATION)])], 1),
-    'ses-identity-world-policy': (
-        identity_policy([public('ses:*')]),
-        [identity_policy([private('ses:*')]), identity_policy([public('ses:*', **FROM_ORGANIZATION)])], 2),
-    'sns-topic-world-policy': (
-        topic([public('SNS:*')]), [topic([private('SNS:*')]), topic([public('SNS:*', **FROM_ORGANIZATION)])], 8),
-    'sqs-queue-world-policy': (
-        queue([public('sqs:*')]), [queue([private('sqs:*')]), queue([public('sqs:*', **FROM_ORGANIZATION)])], 7),
+    's3-bucket-world-policy-other': open_and_limited(bucket_policy, 's3:RestoreObject', 1),
+    's3-bucket-world-policy-star': open_and_limited(bucket_policy, 's3:*', 1),
+    'ses-identity-world-policy': open_and_limited(identity_policy, 'ses:*', 2),
+    'sns-topic-world-policy': open_and_limited(topic, 'SNS:*', 8),
+    'sqs-queue-world-policy': open_and_limited(queue, 'sqs:*', 7),
 }
 
 

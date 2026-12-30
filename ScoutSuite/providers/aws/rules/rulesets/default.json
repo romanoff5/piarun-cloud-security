@@ -1242,6 +1242,12 @@
                 "level": "danger"
             }
         ],
+        "s3-bucket-world-policy-other.json": [
+            {
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
         "s3-bucket-world-policy-star.json": [
             {
                 "enabled": true,

@@ -50,7 +50,7 @@ def test_the_plan_is_what_the_owner_approved():
     plans = {row['file']: row['plan'] for row in ROWS}
     assert {file for file, plan in plans.items() if plan != 'keep'} == inherited
     assert {file.removesuffix('.json') for file, plan in plans.items() if plan == 'retire'} == set(RETIRED)
-    assert collections.Counter(plans.values()) == {'keep': 193, 'write': 140, 'retire': 7}
+    assert collections.Counter(plans.values()) == {'keep': 194, 'write': 140, 'retire': 7}
 
 
 def test_levels_are_those_of_the_rulesets():

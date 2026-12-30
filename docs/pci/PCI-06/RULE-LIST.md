@@ -1,7 +1,7 @@
 # List of the AWS rules
 
 [`rule-list.csv`](rule-list.csv) has one row for each AWS rule ID with its arguments: what makes an item insecure, the public source, the level and the reason for it. [Ticket 32](../../../.scratch/pci-01r/issues/32-rule-list-and-texts.md), 2026-12-29.
-392 rows for 340 rule files. `tests/test_aws_rule_list.py` compares it with the rulesets, so a new rule needs a row.
+393 rows for 341 rule files. `tests/test_aws_rule_list.py` compares it with the rulesets, so a new rule needs a row.
 
 | Column | Meaning |
 |---|---|

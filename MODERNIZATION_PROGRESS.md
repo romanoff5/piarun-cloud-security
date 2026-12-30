@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## A rule for the other actions of Amazon S3 (2026-12-30)
+
+- X-98 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-77. **Before:** a bucket policy statement that lets everyone do only something else than `Get`, `List`, `Put` or `Delete`, such as `s3:RestoreObject`, had no finding. **After:** the new rule `s3-bucket-world-policy-other`, level "danger", in `default` and `detailed`. **Accounts can have new findings.** `cis-1.2.0` and our own profiles stay as they are.
+- It knows the 18 actions that AWS defines for a bucket or an object on 2026-12-30. The list is in the rule file and in `tests/test_s3_open_actions.py`, and has to be compared with the [reference of AWS](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html) from time to time. **For 7 of the 18 it is not confirmed that a bucket policy can allow them** ([table](docs/pci/PCI-06/S3-OTHER-ACTIONS.md)); the text of the finding says so, and [ticket 110](.scratch/pci-01r/issues/110-s3-actions-not-confirmed.md) is open.
+- A statement that one of the five entries beside it reports is not reported again. So their IDs, findings and saved exceptions stay. **The price:** a statement with `s3:GetObject` and `s3:ReplicateObject` has the finding of `Get` only ([ticket 111](.scratch/pci-01r/issues/111-s3-statements-of-several-kinds.md)). No new permission.
+- The writer session wrote the texts and the conditions from a [requirement](.scratch/pci-06/other-actions-requirement.md). The first version took two unnecessary checks over from the rules beside it. They are gone, with the same outcome for 7,560 made-up statements.
+- Inherited lines: 50,003 before, 50,009 after, of them PCI-06 9,006 and 9,012. The six are prescribed by the format; the owner approved the exception (E-78, [ledger](docs/pci/ledger/x98-s3-other-actions.json)). The numbers of the audited commit do not change.
+- Found on the way: X-99, patterns such as `s3:*Replication` get the wrong finding ([ticket 109](.scratch/pci-01r/issues/109-wildcards-of-actions.md)), and X-100, `Allow` with `NotPrincipal` cannot be decided ([ticket 112](.scratch/pci-01r/issues/112-allow-with-notprincipal.md)). Not repaired here.
+- Checks, Python 3.14 on Windows: `tests/test_s3_open_actions.py` with vulnerable, secure, absent and unreadable policies, the whole test suite in several processes (7,978 of 7,979 tests pass; one about symbolic links cannot run on this laptop, a missing Windows right, the same before), the same names of all tests with two hash seeds, and the gates of ticket 35. An [independent review](.scratch/pci-06/other-actions-review.md) by a separate agent: accept after fixes, worked in. Not tried with a real account. The full CI has not run for this yet. Rollback: revert the commit.
+
 ## S3 access logs through CloudWatch Logs (2026-12-30)
 
 - X-97 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-76. **Before:** `s3-bucket-no-logging` knew only a target bucket, so a bucket whose access logs go to CloudWatch Logs was reported. **After:** such a bucket has no finding, and the report shows where its deliveries go.
@@ -18,7 +28,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **X-95:** only the remediations and references of `rds-instance-single-az` and `rds-instance-no-minor-upgrade` changed. The first advised to convert a production instance directly, which AWS advises against. Both now have a way for Aurora.
 - **X-96, before:** an open bucket policy statement with `S3:*` or with `NotAction` had four findings of `s3-bucket-world-policy-arg`; the rule for all actions had none or was unknown. **After:** one finding of `s3-bucket-world-policy-star`. **Accounts with such statements have fewer findings of level "danger" for the same fault**, and their saved exceptions for the four rules have no effect on the new finding.
 - The new operator `containEveryAction` is in the [rule format](docs/pci/RULE-FORMAT.md). Old operators answer as before. A user's own ruleset does not have to change.
-- X-97 is repaired, see above. X-98 is new and open: open statements with only rare actions.
+- X-97 and X-98, which was found here, are repaired, see above.
 - Checks, Python 3.14 on Windows: `tests/test_s3_open_actions.py`, the operator tests, all tests that read rule files, the comparison (no new difference; its made-up data has neither form), and the gates of ticket 35. The full CI is named in the entry about S3 access logs above. Rollback: revert the commit of each repair.
 
 ## Two repaired rules for RDS instances (2026-12-30)

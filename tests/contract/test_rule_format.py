@@ -21,8 +21,8 @@ def files(provider, folder):
 
 
 def test_there_are_as_many_rule_files_as_the_plan_says():
-    """The plan names 769. Ticket 95 added two for open SSH, in use and not used, and ticket 35 retired one."""
-    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769 + 2 - 1
+    """The plan names 769. Ticket 95 added two for open SSH, ticket 35 retired one, and X-98 added one for S3."""
+    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769 + 2 - 1 + 1
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)
