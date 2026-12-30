@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Filter patterns of AWS are recognised (2026-12-30)
+
+- X-86 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-80, part of [ticket 36](.scratch/pci-01r/issues/36-rules-logging.md). **Before:** the scan recognised none of the 14 filter patterns that AWS publishes for security events, because it compared every space. Whoever followed the AWS page stayed flagged. **After:** spaces outside quotation marks do not count, and AWS's own form of four patterns is known too, so all 14 are recognised.
+- **Findings change:** those of the 14 rules `logs-no-alarm-*` (`detailed`, `cis-1.2.0`) go away where such a filter exists. `cloudwatch-security-metric-alerting-missing` (`default`) **can have a new finding**, if a filter that is recognised now has no alarm for its metric; before, it said that the pattern is unknown.
+- Order, capitals, operators and further terms still count, so no pattern that can mean something else passes. That spaces mean nothing is not stated by AWS; its pages show the same patterns with different spaces.
+- Not repaired, by decision of the owner: a filter without an alarm still counts for the 14 rules (X-85, [ticket 113](.scratch/pci-01r/issues/113-alarms-for-metric-filters.md)). Found on the way: X-101 and X-102, both about data events of CloudTrail and open.
+- Checks, Python 3.14 on Windows: `tests/contract/test_aws_filter_patterns.py` with the 14 patterns as AWS gives them (18 of its 29 tests failed before the repair) and patterns that must not count, 802 tests in the files that name CloudWatch or metric filters, the ledger, boundary, inherited line and architecture gates. No new permission. Not tried with a real account. Rollback: revert the commit.
+
 ## A rule for the other actions of Amazon S3 (2026-12-30)
 
 - X-98 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), E-77. **Before:** a bucket policy statement that lets everyone do only something else than `Get`, `List`, `Put` or `Delete`, such as `s3:RestoreObject`, had no finding. **After:** the new rule `s3-bucket-world-policy-other`, level "danger", in `default` and `detailed`. **Accounts can have new findings.** `cis-1.2.0` and our own profiles stay as they are.
