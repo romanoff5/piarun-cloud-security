@@ -29,7 +29,7 @@
   "sources": [
     {
       "type": "requirement",
-      "reference": ".scratch/pci-06/storage-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md, .scratch/pci-06/rds-repairs-requirement.md, .scratch/pci-06/advice-and-actions-requirement.md",
+      "reference": ".scratch/pci-06/storage-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md, .scratch/pci-06/rds-repairs-requirement.md, .scratch/pci-06/advice-and-actions-requirement.md, .scratch/pci-06/log-delivery-requirement.md",
       "used_for": "Fields, values and outcomes; form of the files"
     },
     {
@@ -44,7 +44,8 @@
     "Fields that are ours or are data stay: remediation, evidence, IDs, items, mappings, and the conditions of the rules for security groups and bucket policies",
     "The levels of six rules change in an own commit, as the owner approved",
     "X-93 and X-94 (E-74): two of the rules ask something else than before, written by the same session in the same way; the pages are in .scratch/pci-06/rds-repairs-notes.md",
-    "X-95 and X-96 (E-75): two remediations and the question about the actions of two S3 rules, written by the same session in the same way; the pages are in .scratch/pci-06/advice-and-actions-notes.md"
+    "X-95 and X-96 (E-75): two remediations and the question about the actions of two S3 rules, written by the same session in the same way; the pages are in .scratch/pci-06/advice-and-actions-notes.md",
+    "X-97 (E-76): s3-bucket-no-logging asks for deliveries of CloudWatch Logs too, written by the same session in the same way; the pages are in .scratch/pci-06/log-delivery-notes.md"
   ],
   "author": {
     "responsible": "Repository owner",

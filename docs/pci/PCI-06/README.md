@@ -49,6 +49,6 @@ A new rule file changes three records. Each is renewed only after the difference
 
 Titles, reasons and remediations are compared with the rules of all providers of the original project. An equal sentence of three words or more counts, and so do six equal words in a row. A name of several words counts as one word.
 
-`inherited-rules.json` names the files that are still too close: 114 with texts and 120 with conditions on 2026-12-30, all of them inherited or, with a reason, asked in the only possible way. No own rule file has a hit, and none can be put on the list. Conditions count as equal also in another order or with another form of the paths. A ticket that writes a file anew removes its entry. A condition that stays equal, because a fact can be asked in one way only, keeps its entry with the reason.
+`inherited-rules.json` names the files that are still too close: 114 with texts and 119 with conditions on 2026-12-30, all of them inherited or, with a reason, asked in the only possible way. No own rule file has a hit, and none can be put on the list. Conditions count as equal also in another order or with another form of the paths. A ticket that writes a file anew removes its entry. A condition that stays equal, because a fact can be asked in one way only, keeps its entry with the reason.
 
 **Limit:** passing proves nothing by itself. A text that says the same in other words is for the review.

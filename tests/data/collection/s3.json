@@ -826,6 +826,8 @@
      "encryption_evidence": "api",
      "grantees": {},
      "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+     "log_delivery_destinations": [],
+     "log_delivery_status": "none",
      "logging": "TargetBucket-1-933/TargetPrefix-1-581",
      "m10q_backup": {
       "canonical_bucket_arn": "arn:aws:s3:::Name-12",
@@ -924,6 +926,8 @@
      "encryption_evidence": "api",
      "grantees": {},
      "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+     "log_delivery_destinations": [],
+     "log_delivery_status": "none",
      "logging": "TargetBucket-1-500/TargetPrefix-1-988",
      "m10q_backup": {
       "canonical_bucket_arn": "arn:aws:s3:::Name-11",
@@ -1022,6 +1026,8 @@
      "encryption_evidence": "api",
      "grantees": {},
      "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+     "log_delivery_destinations": [],
+     "log_delivery_status": "none",
      "logging": "TargetBucket-1-342/TargetPrefix-1-190",
      "m10q_backup": {
       "canonical_bucket_arn": "arn:aws:s3:::Name-21",
@@ -1120,6 +1126,8 @@
      "encryption_evidence": "api",
      "grantees": {},
      "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+     "log_delivery_destinations": [],
+     "log_delivery_status": "none",
      "logging": "TargetBucket-1-951/TargetPrefix-1-7",
      "m10q_backup": {
       "canonical_bucket_arn": "arn:aws:s3:::Name-22",
@@ -1272,7 +1280,19 @@
      null
     ]
    ],
-   "resources": "3d5a14e52bf1a125"
+   "resources": "7686f25aecfe8b80"
+  },
+  "logs:DescribeDeliverySources": {
+   "exit_code": 200,
+   "gaps": [
+    [
+     "s3",
+     "partial",
+     "UnclassifiedError",
+     null
+    ]
+   ],
+   "resources": "367a447a964f9f65"
   },
   "s3:GetBucketAcl": {
    "exit_code": 200,
@@ -1290,7 +1310,7 @@
      null
     ]
    ],
-   "resources": "ad4ee43bf3ae3250"
+   "resources": "8f6723a3d0316a15"
   },
   "s3:GetBucketEncryption": {
    "exit_code": 200,
@@ -1308,7 +1328,7 @@
      null
     ]
    ],
-   "resources": "71cbb68fdd1f02d6"
+   "resources": "89fc30f1f639a841"
   },
   "s3:GetBucketLocation": {
    "exit_code": 200,
@@ -1320,7 +1340,7 @@
      null
     ]
    ],
-   "resources": "dccfac6ec3c837fb"
+   "resources": "ad39df5e024269f4"
   },
   "s3:GetBucketLogging": {
    "exit_code": 200,
@@ -1332,7 +1352,7 @@
      null
     ]
    ],
-   "resources": "ed9a236230460143"
+   "resources": "bb004d0154f9ea00"
   },
   "s3:GetBucketOwnershipControls": {
    "exit_code": 200,
@@ -1344,7 +1364,7 @@
      null
     ]
    ],
-   "resources": "c5499c5796011357"
+   "resources": "a6ce0537746e5015"
   },
   "s3:GetBucketPolicy": {
    "exit_code": 200,
@@ -1368,7 +1388,7 @@
      null
     ]
    ],
-   "resources": "edf65ed8f2857793"
+   "resources": "adc3f23ad8af2cc0"
   },
   "s3:GetBucketPolicyStatus": {
    "exit_code": 200,
@@ -1386,7 +1406,7 @@
      null
     ]
    ],
-   "resources": "13bb75f5156332ba"
+   "resources": "57ce7a47ba522e92"
   },
   "s3:GetBucketTagging": {
    "exit_code": 200,
@@ -1398,7 +1418,7 @@
      null
     ]
    ],
-   "resources": "8def38a8b590182d"
+   "resources": "fa64eaba6475369e"
   },
   "s3:GetBucketVersioning": {
    "exit_code": 200,
@@ -1410,7 +1430,7 @@
      null
     ]
    ],
-   "resources": "dbe38f34e25e3505"
+   "resources": "ff6976a4509076e9"
   },
   "s3:GetBucketWebsite": {
    "exit_code": 200,
@@ -1422,7 +1442,7 @@
      null
     ]
    ],
-   "resources": "59abe5c097a59f60"
+   "resources": "2817253b91359f62"
   },
   "s3:GetPublicAccessBlock": {
    "exit_code": 200,
@@ -1434,7 +1454,7 @@
      null
     ]
    ],
-   "resources": "736214373bba4e4d"
+   "resources": "2d6d18b3ece2e804"
   },
   "s3:ListBuckets": {
    "exit_code": 200,
@@ -1458,7 +1478,7 @@
      null
     ]
    ],
-   "resources": "23b71dd38426181d"
+   "resources": "9441a83b939cccfb"
   },
   "s3control:GetAccessGrantsInstance": {
    "exit_code": 0,
@@ -1470,7 +1490,7 @@
      null
     ]
    ],
-   "resources": "afef261fb91ff10a"
+   "resources": "5cff10e47209d3cd"
   },
   "s3control:GetAccessGrantsInstanceResourcePolicy": {
    "exit_code": 0,
@@ -1482,7 +1502,7 @@
      null
     ]
    ],
-   "resources": "22a458da347a96eb"
+   "resources": "5817774bb826f82d"
   },
   "s3control:GetAccessPoint": {
    "exit_code": 0,
@@ -1494,7 +1514,7 @@
      null
     ]
    ],
-   "resources": "f02ad3579167c772"
+   "resources": "188e99506e20595c"
   },
   "s3control:GetAccessPointPolicy": {
    "exit_code": 0,
@@ -1506,7 +1526,7 @@
      null
     ]
    ],
-   "resources": "40ee31f6e4e18402"
+   "resources": "08c97b1d5cf48f84"
   },
   "s3control:GetAccessPointPolicyStatus": {
    "exit_code": 0,
@@ -1518,7 +1538,7 @@
      null
     ]
    ],
-   "resources": "51edd6c0157e0526"
+   "resources": "1829617ac9af5e35"
   },
   "s3control:GetAccessPointScope": {
    "exit_code": 0,
@@ -1530,7 +1550,7 @@
      null
     ]
    ],
-   "resources": "0a9287e933eaf284"
+   "resources": "5eccd98901bfb8f7"
   },
   "s3control:GetMultiRegionAccessPoint": {
    "exit_code": 0,
@@ -1542,7 +1562,7 @@
      null
     ]
    ],
-   "resources": "42d59cb0448523ff"
+   "resources": "8f6e643c40527709"
   },
   "s3control:GetMultiRegionAccessPointPolicy": {
    "exit_code": 0,
@@ -1554,7 +1574,7 @@
      null
     ]
    ],
-   "resources": "f78400882932a330"
+   "resources": "117eb165cd304da8"
   },
   "s3control:GetMultiRegionAccessPointPolicyStatus": {
    "exit_code": 0,
@@ -1566,7 +1586,7 @@
      null
     ]
    ],
-   "resources": "be6bcbaf907d08dc"
+   "resources": "3feb4efe195bba7d"
   },
   "s3control:GetPublicAccessBlock": {
    "exit_code": 200,
@@ -1578,7 +1598,7 @@
      null
     ]
    ],
-   "resources": "3a0db75237d4d590"
+   "resources": "9ca75aeb3416de72"
   },
   "s3control:ListAccessGrants": {
    "exit_code": 0,
@@ -1590,7 +1610,7 @@
      null
     ]
    ],
-   "resources": "04bb3743e5d77509"
+   "resources": "3d8ee654ce97802b"
   },
   "s3control:ListAccessGrantsInstances": {
    "exit_code": 0,
@@ -1602,7 +1622,7 @@
      null
     ]
    ],
-   "resources": "1b788b31958e901f"
+   "resources": "7ed30d0c2e44a9c8"
   },
   "s3control:ListAccessGrantsLocations": {
    "exit_code": 0,
@@ -1614,7 +1634,7 @@
      null
     ]
    ],
-   "resources": "a4dbe2941bdcab98"
+   "resources": "795e2f0a39ad7fda"
   },
   "s3control:ListAccessPoints": {
    "exit_code": 0,
@@ -1626,7 +1646,7 @@
      null
     ]
    ],
-   "resources": "a4365f4f8a9d1f33"
+   "resources": "2edc32612ab4e27b"
   },
   "s3control:ListAccessPointsForDirectoryBuckets": {
    "exit_code": 0,
@@ -1638,7 +1658,7 @@
      null
     ]
    ],
-   "resources": "9d31f1dd9547b7d1"
+   "resources": "bde7a43771fc3f3b"
   },
   "s3control:ListMultiRegionAccessPoints": {
    "exit_code": 0,
@@ -1650,11 +1670,12 @@
      null
     ]
    ],
-   "resources": "b4d5073e7267651a"
+   "resources": "33e883385e7061d4"
   }
  },
  "requests": {
   "ec2:DescribeRegions": 1,
+  "logs:DescribeDeliverySources": 2,
   "s3:GetBucketAcl": 4,
   "s3:GetBucketEncryption": 8,
   "s3:GetBucketLocation": 4,
@@ -2712,6 +2733,8 @@
      }
     },
     "id": "scoutid-338b3ec7e86526aefb55558d13ff6680216751cc",
+    "log_delivery_destinations": [],
+    "log_delivery_status": "none",
     "logging": "TargetBucket-1-933/TargetPrefix-1-581",
     "m10q_backup": {
      "canonical_bucket_arn": "arn:aws:s3:::Name-12",
@@ -2835,6 +2858,8 @@
      }
     },
     "id": "scoutid-8a39b3ed2bfcc7837420c92aef8de839a0d2daf7",
+    "log_delivery_destinations": [],
+    "log_delivery_status": "none",
     "logging": "TargetBucket-1-500/TargetPrefix-1-988",
     "m10q_backup": {
      "canonical_bucket_arn": "arn:aws:s3:::Name-11",
@@ -2958,6 +2983,8 @@
      }
     },
     "id": "scoutid-b5d4b5903bc8824a36a3872cfdca9e13fe1e3a52",
+    "log_delivery_destinations": [],
+    "log_delivery_status": "none",
     "logging": "TargetBucket-1-342/TargetPrefix-1-190",
     "m10q_backup": {
      "canonical_bucket_arn": "arn:aws:s3:::Name-21",
@@ -3081,6 +3108,8 @@
      }
     },
     "id": "scoutid-ecbaeeaf1d5b5053fc922100f2c4825028a975fc",
+    "log_delivery_destinations": [],
+    "log_delivery_status": "none",
     "logging": "TargetBucket-1-951/TargetPrefix-1-7",
     "m10q_backup": {
      "canonical_bucket_arn": "arn:aws:s3:::Name-22",
@@ -3247,6 +3276,6 @@
     null
    ]
   ],
-  "resources": "2f335bc3e928e4e3"
+  "resources": "6594927785a4fcaa"
  }
 }

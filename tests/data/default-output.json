@@ -226,7 +226,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "1b1146854b2e3394",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "da1743a4279e2e6d",
     "environment": "74234e98afe7498f",
@@ -263,7 +263,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "46b36c815281c6ef",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "1dfc4f3f8b7815f9",
     "environment": "74234e98afe7498f",
@@ -297,7 +297,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "2aa95be277b3ba82",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "ae8c94d6303ec126",
     "environment": "74234e98afe7498f",
@@ -336,8 +336,8 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "c36be60cb6cd626f",
-    "synthetic.html": "f89bbf784b5ca191",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "fbcda5b6de0745ab",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "93f7d47581d60f2d",
     "environment": "74234e98afe7498f",
@@ -352,9 +352,9 @@
     "service_list": "247757826e5313f1",
     "sg_map": "44136fa355b3678a",
     "subnet_map": "44136fa355b3678a",
-    "services.s3.findings": "fe2dfdb5122791df",
+    "services.s3.findings": "7fdcffd2c0bf928f",
     "services.s3.filters": "26aa7e9d50d99730",
-    "services.s3": "1744f95861c0bd3a",
+    "services.s3": "3db23e2a6cce84c0",
     "other services": "225cf03f48da063c"
    }
   },
@@ -368,7 +368,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "8a0d17c8ebc38253",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",
@@ -402,7 +402,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "71c8ec7c0a438fe2",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "6809876a67345e68",
     "environment": "74234e98afe7498f",
@@ -436,7 +436,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "91f3a2e3f9897b53",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "14746bfd2e35a2bb",
     "environment": "74234e98afe7498f",
@@ -485,7 +485,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "fab28dc25e704fa5",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "4bcd757c252a37f5",
     "environment": "74234e98afe7498f",
@@ -545,7 +545,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "synthetic.html": "97d59111e47fbf81",
+    "synthetic.html": "f08b33edef704b5d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",
@@ -581,7 +581,7 @@
     "accepted.js": "8a341047b88beb36",
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "6f3c52a440e543af",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "84bacbd9d5d776db",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",
@@ -617,7 +617,7 @@
     "scoutsuite-results/scoutsuite_errors_synthetic.json": "a2786bcbadb23a30",
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "10b33e2196660e3c",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "ea313ed81aca572f",
     "environment": "74234e98afe7498f",
@@ -651,7 +651,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "8a0d17c8ebc38253",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",
@@ -687,7 +687,7 @@
     "scoutsuite-results/scoutsuite_errors_synthetic.json": "a2786bcbadb23a30",
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "8238efc8019416d3",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "d7f29464eebe35a1",
     "environment": "74234e98afe7498f",
@@ -725,7 +725,7 @@
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
     "scoutsuite-results/scoutsuite_results_synthetic.js": "791e1c58fab319a2",
-    "synthetic.html": "f89bbf784b5ca191",
+    "synthetic.html": "c849fca6e6c8013d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",
@@ -758,7 +758,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "synthetic.html": "97d59111e47fbf81",
+    "synthetic.html": "f08b33edef704b5d",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "8c0b2cabfa9117b9",
     "environment": "74234e98afe7498f",

@@ -30,7 +30,7 @@ def grant(permission, **grantee):
 
 def collect_s3(*names, regions=(REGION,), **answers):
     """(the service, gaps, account)"""
-    account = SyntheticAccount({'s3:' + name: answer for name, answer in {
+    account = SyntheticAccount({name if ':' in name else 's3:' + name: answer for name, answer in {
         'ListBuckets': listed(*names), 'GetBucketLocation': {'LocationConstraint': REGION},
         'GetPublicAccessBlock': {'PublicAccessBlockConfiguration': BLOCK}, **answers}.items()})
 

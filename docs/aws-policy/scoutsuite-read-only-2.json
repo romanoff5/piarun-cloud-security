@@ -5,6 +5,7 @@
       "Sid": "ScoutSuiteReadOnly2",
       "Effect": "Allow",
       "Action": [
+        "network-firewall:DescribeLoggingConfiguration",
         "network-firewall:DescribeRuleGroup",
         "network-firewall:ListFirewallPolicies",
         "network-firewall:ListFirewalls",

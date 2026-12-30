@@ -225,7 +225,6 @@
     "ScoutSuite/providers/aws/rules/findings/route53-domain-no-transferlock.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/route53-domain-transferlock-not-authorized.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/s3-bucket-allowing-cleartext.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
-    "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-logging.json": "Written anew without the inherited file (ticket 35), and equal: one field with one insecure value",
     "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-mfa-delete.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/s3-bucket-no-versioning.json": "Written anew without the inherited file (ticket 32), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/s3-bucket-world-acl.json": "Written anew without the inherited file (ticket 35), and equal: a group of AWS is known by its URI, and each right is a field",

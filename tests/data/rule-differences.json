@@ -198,5 +198,29 @@
     "digest": "68bd6a3f4d2e3123",
     "reason": "SQL Server Standard is judged like every other engine",
     "decision": "E-74, X-93"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "daee2983d41c620a",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "other item",
+    "number": 1,
+    "digest": "bcf535af919777a7",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "exception",
+    "number": 1,
+    "digest": "9457226969804815",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
   }
 ]
