@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from piarun.model import Inventory, Resource
+from piarun.model import Inventory, Outcome, Resource
 from piarun.rules.kubernetes.network_profile import NamespacedName
 from piarun.rules.kubernetes.storage_evidence import observations, observed_name
 from piarun.rules.kubernetes.storage_profile import ClaimPolicy, SinglePodCapability
@@ -22,6 +22,7 @@ _PV_TYPES = _LOCAL | frozenset({
     'scaleIO', 'storageos', 'vsphereVolume',
 })
 _ACCESS_MODES = frozenset({'ReadWriteOncePod', 'ReadWriteOnce', 'ReadOnlyMany', 'ReadWriteMany'})
+_SHARED_MODES = _ACCESS_MODES - {'ReadWriteOncePod'}
 
 
 def _outside_claim_scope(resource: Resource, selected: frozenset[NamespacedName] | None) -> Decision | None:
@@ -84,15 +85,16 @@ def _access_modes(claim: Mapping, volume: Mapping, **evidence) -> Decision:
     for location, source in (('claim', claim), ('volume', volume)):
         try:
             modes = names(source, 'accessModes')
-            if not modes or not set(modes) <= _ACCESS_MODES:
-                raise Unobserved('StorageAccessModesUnavailable')
         except Unobserved as error:
             unresolved.append({'location': location, 'reason': str(error)})
             continue
         row = {'location': location, 'accessModes': modes}
         covered.append(row)
-        if set(modes) != {'ReadWriteOncePod'}:
+        observed = set(modes)
+        if observed & _SHARED_MODES:
             violations.append(row)
+        if not observed or not observed <= _ACCESS_MODES:
+            unresolved.append({**row, 'reason': 'StorageAccessModesUnavailable'})
     return observations(tuple(covered), tuple(violations), tuple(unresolved), **evidence)
 
 
@@ -105,11 +107,21 @@ def single_pod_access(resource: Resource, inventory: Inventory, policy: ClaimPol
         return inapplicable('ClaimNotBound', **claim.evidence())
     try:
         binding = read_binding(claim, inventory)
-        backing = volume_source(binding.spec)
-        identity = SinglePodCapability(binding.volume.ref.id, observed_name(binding.volume.properties, 'uid'))
     except Unobserved as error:
         return unknown(str(error), **claim.evidence())
+    backing = _reported_source(binding.spec)
     evidence = {**claim.evidence(), **binding.evidence(), 'sourceType': backing}
-    if backing != 'csi' or identity not in policy.single_pod_csi:
-        return unknown('SinglePodCSICapabilityUnverified', **evidence)
-    return _access_modes(claim.spec, binding.spec, **evidence)
+    result = _access_modes(claim.spec, binding.spec, **evidence)
+    if result.outcome is not Outcome.SECURE:
+        return result
+    uid = binding.volume.properties.get('uid')
+    if backing == 'csi' and type(uid) is str and uid and SinglePodCapability(binding.volume.ref.id, uid) in policy.single_pod_csi:
+        return result
+    return unknown('SinglePodCSICapabilityUnverified', **result.values)
+
+
+def _reported_source(spec: Mapping) -> object:
+    try:
+        return volume_source(spec)
+    except Unobserved:
+        return ABSENT

@@ -13,6 +13,7 @@
     "piarun/rules/kubernetes/workload_volumes.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/22-shared-access-mode.md", "used_for": "Evaluate declared access modes independently of the CSI attestation"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Six controls, scoped policy and admissible projected evidence"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/", "used_for": "Secret environment and volume references, optional fields and key selection"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/storage/projected-volumes/", "used_for": "Native projected Secret volume sources"},

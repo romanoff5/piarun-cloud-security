@@ -10,6 +10,7 @@
     "tests/test_pci_10a_workload_storage.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/22-shared-access-mode.md", "used_for": "Known access declarations outweigh unavailable evidence for a secure result"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent outcomes, scope and evidence expectations"},
     {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Synthetic collection and shared assessment contracts"}
   ],

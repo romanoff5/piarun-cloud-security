@@ -77,3 +77,34 @@ def test_pod_single_access_requires_instance_specific_csi_evidence_and_keeps_par
     finding = assess('06', [claim(accessModes=['ReadWriteOnce']), incomplete])
     assert finding.status is FindingStatus.FLAGGED and finding.lacks_data
     assert finding.flagged[0].evidence.values['unresolved'][0]['location'] == 'volume'
+
+
+@pytest.mark.parametrize(('backing', 'attested'), (('csi', True), ('csi', False), ('nfs', False)))
+@pytest.mark.parametrize(('modes', 'expected'), (
+    (['ReadWriteOncePod'], FindingStatus.SECURE), (['ReadWriteMany'], FindingStatus.FLAGGED),
+    ([], FindingStatus.INCOMPLETE), (['FutureMode'], FindingStatus.INCOMPLETE),
+))
+def test_access_mode_and_capability_are_independent(backing, attested, modes, expected):
+    profile = PROFILE if attested else replace(PROFILE, claims=replace(PROFILE.claims, single_pod_csi=frozenset()))
+    if expected is FindingStatus.SECURE and not attested:
+        expected = FindingStatus.INCOMPLETE
+    observed = volume(sourceType=backing, accessModes=modes)
+    subject = claim()
+    finding = assess('06', [subject, observed], profile=profile)
+    assert finding.status is expected
+    assert finding.items[0].resource == subject.ref
+    assert finding.items[0].evidence.values['sourceType'] == backing
+
+
+def test_known_shared_mode_is_retained_with_an_unreadable_sibling_mode():
+    finding = assess('06', [claim(accessModes=['ReadOnlyMany', 'FutureMode']), volume(sourceType='nfs', accessModes=[])])
+    assert finding.status is FindingStatus.FLAGGED and finding.lacks_data
+    values = finding.flagged[0].evidence.values
+    assert values['violations'][0]['accessModes'] == ('ReadOnlyMany', 'FutureMode')
+    assert {row['location'] for row in values['unresolved']} == {'claim', 'volume'}
+
+
+def test_single_pod_policy_scope_precedes_access_mode_evaluation():
+    assert assess('06', [claim(phase='Pending', accessModes=['ReadWriteMany'])]).status is FindingStatus.NOT_APPLICABLE
+    assert assess('06', [claim('other', accessModes=['ReadWriteMany'])]).status is FindingStatus.NOT_APPLICABLE
+    assert assess('06', [claim(accessModes=['ReadWriteMany'])]).status is FindingStatus.INCOMPLETE
