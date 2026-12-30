@@ -1,0 +1,17 @@
+{
+  "component": "Kubernetes declaration and default-version regression cases",
+  "ticket": ".scratch/pci-10a/issues/21-violation-before-version.md",
+  "date": "2026-12-30",
+  "kind": "regression-test",
+  "files": ["tests/test_pci_10a_version_independent_observations.py"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/21-violation-before-version.md", "used_for": "Separate explicit violations from default-dependent conclusions and preserve known approvals"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.38.0/plugin/pkg/admission/serviceaccount/admission.go", "used_for": "ServiceAccount automount default and precedence"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.38.0/pkg/volume/secret/secret.go", "used_for": "Effects of an empty Secret volume key selection"}
+  ],
+  "decisions": ["Use distinct minor-version sets for the two defaults. Preserve explicit unapproved declarations and report version uncertainty for unsupported success cases."],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "PCI-10A.21, the current independent scope and versioned sources"},
+  "exposure": {"level": "none", "detail": "Independent Piarun code, tests, audit findings and official sources only."},
+  "reviewer": "pending",
+  "limits": "Synthetic declarations only. Extending two default-version ranges does not expand general server support."
+}

@@ -16,11 +16,9 @@ from piarun.rules.kubernetes.workload_evidence import (
     ABSENT, CONTAINER_FIELDS, Decision, Unobserved, document, entries, field, inapplicable, minor_version, pod_spec, unknown,
     workload_namespace,
 )
-from piarun.rules.kubernetes.workload_profile import SUPPORTED_MINORS
-
-
 _DNS_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 _KEY = re.compile(r'[A-Za-z0-9_.-]{1,253}')
+_VOLUME_KEY_DEFAULT_MINORS = frozenset({35, 36, 37, 38})
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +132,6 @@ def environment_references(subject: Resource, policy: KeySelectionPolicy) -> Dec
 
 def volume_references(subject: Resource, inventory: Inventory, policy: KeySelectionPolicy) -> Decision:
     observed = server_version(subject.ref.place, inventory)
-    known = minor_version(observed) in SUPPORTED_MINORS
+    known = minor_version(observed) in _VOLUME_KEY_DEFAULT_MINORS
     result = _references(subject, policy, _volumes, partial(_volume_selection, defaults_known=known))
     return Decision(result.outcome, {**result.values, 'serverVersion': observed})

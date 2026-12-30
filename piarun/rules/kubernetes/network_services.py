@@ -78,13 +78,15 @@ def external_addresses(resource: Resource, inventory: Inventory, policy: Service
     if served is None and minor_version(version) in SUPPORTED_MINORS:
         served = True
     evidence = {'apiVersion': resource.properties.get('apiVersion'), 'serverVersion': version, 'externalIPs': observed}
-    if evidence['apiVersion'] != 'v1' or served is None or served is False and observed:
+    if evidence['apiVersion'] != 'v1' or served is False and observed:
         return unknown('ExternalIPSemanticsUnavailable', **evidence)
     if served is False:
         return inapplicable('ExternalIPsOutsideServedAPI', **evidence)
     if policy.external_addresses is None:
         return unknown('ExternalIPAddressPolicyUnavailable', **evidence)
     violations, unresolved = _address_violations(observed, name_of(resource), policy.external_addresses)
+    if served is None and not violations:
+        return unknown('ExternalIPSemanticsUnavailable', **evidence)
     return declaration(violations, unresolved, **evidence)
 
 

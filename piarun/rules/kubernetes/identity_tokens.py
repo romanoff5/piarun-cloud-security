@@ -15,6 +15,7 @@ from piarun.rules.kubernetes.workload_profile import SUPPORTED_MINORS
 
 
 _AUTOMOUNT = 'automountServiceAccountToken'
+_AUTOMOUNT_DEFAULT_MINORS = frozenset({35, 36, 37, 38})
 _REQUEST_DEFAULT_SECONDS = 3600
 _REQUEST_MIN_SECONDS = 600
 
@@ -26,9 +27,9 @@ def _workload(resource: Resource) -> WorkloadIdentity:
     return WorkloadIdentity(resource.ref.kind, namespace, resource.ref.id)
 
 
-def _known_defaults(resource: Resource, inventory: Inventory) -> bool:
+def _server_minor(resource: Resource, inventory: Inventory) -> int | None:
     cluster = replace(resource.ref.place, service='cluster')
-    return minor_version(inventory.look_up(cluster, 'serverVersion').value) in SUPPORTED_MINORS
+    return minor_version(inventory.look_up(cluster, 'serverVersion').value)
 
 
 def _account_automount(setting: object, known_defaults: bool) -> tuple[bool, str]:
@@ -47,10 +48,10 @@ def automatic_mount(resource: Resource, inventory: Inventory, policy: TokenPolic
     account_name = field(spec, 'serviceAccountName', str)
     if configured is False:
         return decision(True, effectiveAutomount=False, settingSource='podSpec', serviceAccount=account_name)
-    known_defaults = _known_defaults(resource, inventory)
+    known_defaults = _server_minor(resource, inventory) in _AUTOMOUNT_DEFAULT_MINORS
     if account_name in (ABSENT, ''):
         if not known_defaults:
-            return unknown('DefaultServiceAccountUnavailable', podAutomount=configured)
+            return _missing_account(workload, configured, policy.automatic)
         account_name = 'default'
     if not account_name.isprintable() or not account_name.strip():
         return unknown('InvalidServiceAccountReference')
@@ -59,6 +60,13 @@ def automatic_mount(resource: Resource, inventory: Inventory, policy: TokenPolic
         return decision(grant in policy.automatic, effectiveAutomount=True, settingSource='podSpec',
                         serviceAccount=account_name, serviceAccountNamespace=workload.namespace, podAutomount=True)
     return _inherited_mount(resource, inventory, grant, policy.automatic, known_defaults)
+
+
+def _missing_account(workload: WorkloadIdentity, configured: object, approvals: frozenset[MountApproval]) -> Decision:
+    reason = 'DefaultServiceAccountUnavailable'
+    if configured is True and not any(grant.workload == workload for grant in approvals):
+        return decision(False, effectiveAutomount=True, settingSource='podSpec', serviceAccount=ABSENT, reason=reason)
+    return unknown(reason, podAutomount=configured)
 
 
 def _inherited_mount(resource: Resource, inventory: Inventory, grant: MountApproval,
@@ -128,7 +136,7 @@ def explicit_projections(resource: Resource, inventory: Inventory, policy: Token
         return unknown('ProjectionPolicyUnavailable')
     spec, workload = pod_spec(resource), _workload(resource)
     approvals = tuple(approval for approval in policy.projections if approval.workload == workload)
-    known_defaults = _known_defaults(resource, inventory)
+    known_defaults = _server_minor(resource, inventory) in SUPPORTED_MINORS
     live_pod = workload.kind == 'core/pods'
     observed, unresolved = [], []
     for data in entries(spec, 'volumes'):

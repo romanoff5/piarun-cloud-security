@@ -38,7 +38,8 @@ def test_service_account_lookup_does_not_cross_namespace_or_treat_denial_as_abse
 @pytest.mark.parametrize('version', (None, 'v1.35.8', 'v1.38.0', 'unverified'))
 def test_implicit_automount_and_duration_require_observed_supported_version(version):
     workload = pod({'serviceAccountName': 'default'})
-    assert assess('03', [workload, account()], version=version).status is FindingStatus.INCOMPLETE
+    expected = FindingStatus.FLAGGED if version in ('v1.35.8', 'v1.38.0') else FindingStatus.INCOMPLETE
+    assert assess('03', [workload, account()], version=version).status is expected
     approval = ProjectionApproval(WorkloadIdentity('core/pods', 'team-a', 'widget'), 'api', 'api-server', 3600)
     profile = replace(PROFILE, tokens=replace(PROFILE.tokens, projections=frozenset({approval})))
     token = {'origin': 'explicit', 'audienceClass': 'api-server'}

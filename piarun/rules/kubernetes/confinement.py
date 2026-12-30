@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from piarun.model import Outcome
 from piarun.rules.kubernetes.workload_evidence import (
     ABSENT, Decision, Observation, Unobserved, decision, document, entries, field, inapplicable, unknown,
 )
@@ -29,9 +30,14 @@ def seccomp(observed: Observation) -> Decision:
 def apparmor(observed: Observation) -> Decision:
     if observed.profile.apparmor is False:
         return inapplicable('AppArmorScopeExcluded')
-    if observed.profile.apparmor is None or observed.server_minor not in SUPPORTED_MINORS:
+    if observed.profile.apparmor is None:
         return unknown('AppArmorApplicabilityUnverified')
-    return _profile(observed, 'appArmorProfile', observed.profile.apparmor_local)
+    result = _profile(observed, 'appArmorProfile', observed.profile.apparmor_local)
+    if observed.server_minor in SUPPORTED_MINORS or result.outcome is Outcome.UNKNOWN:
+        return result
+    if result.outcome is Outcome.INSECURE and result.values.get('profileType') in ('Unconfined', 'Localhost'):
+        return result
+    return unknown('AppArmorApplicabilityUnverified', **result.values)
 
 
 def _profile(observed: Observation, name: str, approved: frozenset[str]) -> Decision:
@@ -59,7 +65,7 @@ def sysctls(observed: Observation) -> Decision:
 
 def proc_mount(observed: Observation) -> Decision:
     mount = field(observed.security, 'procMount', str)
-    if observed.server_minor not in SUPPORTED_MINORS:
+    if mount != 'Unmasked' and observed.server_minor not in SUPPORTED_MINORS:
         return unknown('ProcMountVersionUnverified', procMount=mount)
     return decision(mount in (ABSENT, 'Default'), procMount=mount, serverMinor=observed.server_minor)
 
@@ -79,10 +85,12 @@ def selinux(observed: Observation) -> Decision:
 def probe_hosts(observed: Observation) -> Decision:
     if observed.category == 'ephemeralContainers':
         return inapplicable('ProbesAndLifecycleUnsupported')
+    overrides = tuple(_host_field(item) for item in entries(observed.container, 'hostOverrides'))
+    if overrides:
+        return decision(False, hostOverrides=overrides)
     if observed.server_minor not in SUPPORTED_MINORS:
         return unknown('ProbePolicyVersionUnverified')
-    overrides = tuple(_host_field(item) for item in entries(observed.container, 'hostOverrides'))
-    return decision(not overrides, hostOverrides=overrides)
+    return decision(True, hostOverrides=overrides)
 
 
 def _host_field(value: object) -> Mapping:

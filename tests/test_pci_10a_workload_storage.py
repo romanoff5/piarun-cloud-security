@@ -40,11 +40,11 @@ def test_all_key_approval_is_specific_to_workload_and_container_location():
 @pytest.mark.parametrize('source', ('secret', 'projected'))
 def test_empty_item_selection_requires_verified_semantics_for_both_volume_sources(source):
     assert assess('03', [mounts(KEY_VOLUME, source=source)], version=None).status is FindingStatus.SECURE
-    for version in ('v1.36.8', 'v1.37.4'):
+    for version in ('v1.35.12', 'v1.36.8', 'v1.37.4', 'v1.38.0'):
         unsafe = assess('03', [mounts(ALL_VOLUME, source=source)], version=version)
         evidence = unsafe.flagged[0].evidence.values['violations'][0]
         assert evidence['volumeSource'] == source and evidence['selection'] == 'all' and evidence['keys'] == ()
-    for version in (None, 'v1.35.8', 'v1.38.0'):
+    for version in (None, 'v1.34.0', 'v1.39.0'):
         finding = assess('03', [mounts(ALL_VOLUME, source=source)], version=version)
         assert finding.items[0].evidence.values['unresolved'][0]['reason'] == 'EmptyVolumeSelectorSemanticsUnavailable'
     legacy = mounts({'name': 'config-ref', 'key': 'old-selector'}, source=source)

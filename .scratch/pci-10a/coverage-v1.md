@@ -1,4 +1,4 @@
-# KSPM security coverage matrix v1.2
+# KSPM security coverage matrix v1.3
 
 Revision v1.2 (2026-12-30) changes results, not IDs, evidence projections or permissions. Workloads without a declared operating system are
 assessed ([PCI-10A.17](issues/17-pod-os-scope.md), approved by the owner). `KSPM-ID-05` recognises constrained impersonation
@@ -32,6 +32,9 @@ it independently. A generated-looking volume name supplies no such evidence. Unk
 projections fall under `KSPM-ID-03`. No grants or data sources are added. [Kubernetes ServiceAccount admission](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/).
 
 ### Implementation evidence
+
+[PCI-10A.21](issues/21-violation-before-version.md) documents the independently verified default-version ranges for ID-03 and SC-03.
+Explicit unapproved WI-10, WI-14, WI-16 and NET-06 declarations remain flagged without a verified server minor when their scope is known.
 
 [PCI-10A.07](issues/07-workloads.md) implements `KSPM-WI-01`–`KSPM-WI-16` and `KSPM-WH-01`–`KSPM-WH-04` as rule IDs.
 The tests cover all four outcomes for each rule and use the read-only W projection. The Pod and controller declarations remain separate
