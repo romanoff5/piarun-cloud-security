@@ -20,6 +20,9 @@ Parent: [Ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Approved req
 | [PCI-10A.14](issues/14-reporting.md) | Reporting, CLI and packaging | PCI-10A.13 |
 | [PCI-10A.15](issues/15-review.md) | Independent provenance and architecture review | PCI-10A.14; ticket 49 |
 | [PCI-10A.16](issues/16-switch.md) | Final acceptance and controlled switch | PCI-10A.15; ticket 49 |
+| [PCI-10A.17](issues/17-pod-os-scope.md) | Audit repair: workloads without a declared OS | PCI-10A.07 |
+| [PCI-10A.18](issues/18-admission-subresource-wildcard.md) | Audit repair: admission subresource wildcard | PCI-10A.10 |
+| [PCI-10A.19](issues/19-constrained-impersonation.md) | Audit repair: constrained impersonation | PCI-10A.08 |
 
 ## Agent workflow
 
