@@ -75,7 +75,8 @@ def test_a_name_that_aws_does_not_have_is_never_passed_over(pattern, expected):
     ('s3:*', set()), ('s3:?*', set()), ('*', set()), (FOUR, {'other'}), ('iam:*', {*KINDS, 'other', 'every'}),
     ('s3:DeleteBucket', {*KINDS, 'other'}), ('s3:*Nothing', {*KINDS, 'other'}),
     ('s3:Delete*', {'Get', 'List', 'Put', 'other'}),
-    ([f's3:{name}' for name in NAMES], {*KINDS, 'other'})], ids=lambda value: str(value)[:40])
+    ([f's3:{name}' for name in NAMES], {*KINDS, 'other'})],
+    ids=lambda value: str(sorted(value) if isinstance(value, set) else value)[:40])  # A set has another order in each process.
 def test_notaction_leaves_open_what_it_does_not_name_also_what_aws_adds_later(patterns_, expected):
     assert answers(NotAction=patterns_) == expected
 
