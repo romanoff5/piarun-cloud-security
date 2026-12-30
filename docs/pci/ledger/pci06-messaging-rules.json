@@ -25,10 +25,11 @@
     }
   ],
   "decisions": [
-    "Outcomes stay the same: 0 differences for the rule IDs of the seven files, with made-up data and all synthetic accounts",
+    "First step: outcomes stay the same, 0 differences for the rule IDs of the seven files, with made-up data and all synthetic accounts",
     "Two files are samples that the owner accepted (E-71), and go in unchanged",
     "Remediation, evidence, IDs, items and levels were ours or are data, and stay",
-    "acm-certificate-with-close-expiration-date.json is our own rule and is not touched"
+    "acm-certificate-with-close-expiration-date.json is our own rule and is not touched",
+    "Second step: the three rules for open policies ask the operator allowsEveryone (decision C of E-68, E-73). Seven approved differences for synthetic accounts: statements without a principal are unknown now"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -40,5 +41,5 @@
     "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the parts of the policy rules, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition. Drafts of another tool, written inside of this repository, were found and not used; the writer did not see them"
   },
   "reviewer": "pending",
-  "limits": "Search for copied texts: one title was equal in the first version and was written again; no hit now. The seven conditions ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+  "limits": "Search for copied texts: one title was equal in the first version and was written again; no hit now. Four conditions still ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
 }

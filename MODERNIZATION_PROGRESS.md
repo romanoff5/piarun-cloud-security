@@ -6,12 +6,15 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## AWS rules about messaging and certificates (2026-12-30)
 
-- [Ticket 37](.scratch/pci-01r/issues/37-rules-messaging-compute.md), first of two steps. **Before:** seven rule files for ACM, SES, SNS and SQS had texts and conditions of Scout Suite. **After:** a separate session wrote them anew from a [requirement](.scratch/pci-06/messaging-requirement.md), without seeing the old files. Two of them are accepted samples. The eighth file, `acm-certificate-with-close-expiration-date`, is our own rule and stays.
+- [Ticket 37](.scratch/pci-01r/issues/37-rules-messaging-compute.md), done in two steps. **Step 1, before:** seven rule files for ACM, SES, SNS and SQS had texts and conditions of Scout Suite. **After:** a separate session wrote them anew from a [requirement](.scratch/pci-06/messaging-requirement.md), without seeing the old files. Two of them are accepted samples. The eighth file, `acm-certificate-with-close-expiration-date`, is our own rule and stays.
 - Outcomes are the same: 0 differences with made-up data and all synthetic accounts. No copied text. The seven conditions ask the same as before, each with a reason in the record.
 - **Report:** only titles, rationales and references of these rules differ. **Evidence:** the same for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,239 instead of 9,385.
+- The generator of made-up data now sees when an object that is there already answers the next question too. Without this, it found no insecure data for the three rules of step 2.
 - Found on the way and open: X-89 to X-91 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md).
-- Not done: step 2, the operator `allowsEveryone` for the three rules about open policies (decision C). It changes findings and gets its own commit.
-- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. The full suite runs in the CI after a push. Rollback: revert the commit.
+- **Step 2 changes findings** (decision C of E-68, and E-73). The three rules for open policies of SES, SNS and SQS ask the operator `allowsEveryone`, and not only for names of condition keys. **New findings of level "danger":** conditions that hold only a wildcard, a role name in any account, or a key that names no caller, such as `aws:CalledVia`. **No finding any more:** a fixed IP range, VPC, VPC endpoint or source organization. A statement without a principal, or with an unreadable condition, is unknown.
+- The operator takes a fixed account with any Region for a limit, with the ARN operators only. This is a commit of its own and also holds for the S3 rules.
+- Seven approved differences for synthetic accounts, all for statements without a principal. The report of the synthetic scans is the same; the evidence differs only for these three rule files.
+- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. The full suite runs in the CI after a push. Rollback: revert the commits, step 2 alone or both.
 
 ## Shared conditions and display filters of the AWS rules (2026-12-30)
 

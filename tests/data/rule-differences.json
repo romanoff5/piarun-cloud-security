@@ -22,5 +22,61 @@
     "digest": "8f829d2a3012cc58",
     "reason": "X-82: an instance behind a closed network ACL is decided now, and is not listed",
     "decision": "E-72"
+  },
+  {
+    "rule": "sqs-queue-world-SendMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "9c7af2c7108f0ef6",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-ReceiveMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "aef5f05f58bea657",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-PurgeQueue-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "75e5080cba80aef6",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-DeleteMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "8edc3314f065b334",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-ChangeMessageVisibility-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "1823034499b33173",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueAttributes-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "5e77ce3ef7ea37ff",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueUrl-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "a519fef636b31b01",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
   }
 ]

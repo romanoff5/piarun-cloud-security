@@ -1,7 +1,7 @@
 # 33 — AWS rules: IAM and KMS
 
 Status: needs-triage
-Phase: PCI-06. Size: L. Blocked by: [37](37-rules-messaging-compute.md).
+Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Waits for the owner's word.
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 

@@ -79,7 +79,7 @@ def _answers(question, wanted, rule, way):
     if not place or isinstance(expected, Text) and expected.pieces != ('_ACCOUNT_ID_',):
         return
     expected = ACCOUNT.account if isinstance(expected, Text) else expected
-    if place not in way and ask(question.operator, None, expected, rule.now).truth is wanted:
+    if ask(question.operator, freeze(way.get(place)), expected, rule.now).truth is wanted:  # What is there may do already.
         yield way
     by_name = place[-1] == 'id' and not question.path.whole and question.operator not in INTO_OBJECTS
     for value in _candidates(expected):
