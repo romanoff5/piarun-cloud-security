@@ -3,8 +3,9 @@
   "ticket": ".scratch/pci-10a/issues/06-collection.md",
   "date": "2026-12-29",
   "kind": "contract-test",
-  "files": ["tests/test_pci_10a_collection.py", "tests/test_pci_10a_collection_boundaries.py"],
+  "files": ["tests/test_pci_10a_collection.py", "tests/test_pci_10a_collection_boundaries.py", "tests/test_pci_10a_request_retry.py"],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/27-request-retry.md", "used_for": "Expected attempts, completeness and cancellation across approved read operations"},
     {
       "type": "requirement",
       "reference": ".scratch/pci-10a/issues/06-collection.md and .scratch/pci-10a/permissions-v1.md",

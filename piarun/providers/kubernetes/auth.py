@@ -36,6 +36,8 @@ _MESSAGES = {
     'throttled': 'The Kubernetes API rate limited the request.',
     'tls_failed': 'TLS authentication failed. Verify the endpoint hostname, trust and certificate validity.',
     'timed_out': 'The Kubernetes request exceeded its time limit.',
+    'server_unavailable': 'The Kubernetes API returned a temporary server failure.',
+    'connection_failed': 'The Kubernetes request could not maintain a connection to the approved endpoint.',
     'request_failed': 'The Kubernetes request failed.',
     'session_closed': 'The Kubernetes session is closed.',
     'client_close_failed': 'The Kubernetes client could not be closed.',
@@ -50,8 +52,9 @@ _PRIVATE_KEY = re.compile(
 class SessionError(RuntimeError):
     """Fixed diagnostic for callers. No supplied or remote values enter the message."""
 
-    def __init__(self, code: str):
+    def __init__(self, code: str, *, retry_after: int | None = None):
         self.code = code
+        self.retry_after = retry_after if type(retry_after) is int and retry_after >= 0 else None
         super().__init__(_MESSAGES[code])
 
 

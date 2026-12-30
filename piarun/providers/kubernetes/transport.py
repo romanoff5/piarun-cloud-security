@@ -19,12 +19,12 @@ from yarl import URL
 
 from piarun.providers.kubernetes.auth import ClusterTarget, Credentials, SessionError
 from piarun.providers.kubernetes.rbac import require_metadata_read
+from piarun.providers.kubernetes.request_retry import http_failure
 
 
 SDK_VERSION = '37.0.3'
 T = TypeVar('T')
 SdkOperation = Callable[[ApiClient], Awaitable[T]]
-_HTTP_ERRORS = {401: 'unauthenticated', 403: 'denied', 404: 'not_found', 410: 'gone', 429: 'throttled'}
 
 
 class SdkTransport:
@@ -39,8 +39,8 @@ class SdkTransport:
             async with asyncio.timeout(timeout):
                 return await operation(client)
         except Exception as error:
-            code = _request_error(error)
-        raise SessionError(code)
+            failure = _request_failure(error)
+        raise failure
 
     async def close(self) -> None:
         client, self._client = self._client, None
@@ -112,24 +112,24 @@ def _bound_read(origin: URL, bearer: str | None = None) -> aiohttp.ClientMiddlew
         if bearer is not None:
             request.headers['Authorization'] = bearer
         response = await handler(request)
-        if 300 <= response.status < 400:
+        if response.status >= 300:
+            failure = http_failure(response.status, getattr(response, 'headers', None))
             response.close()
-            raise SessionError('redirect_refused')
-        if response.status >= 400:
-            response.close()
-            raise SessionError(_HTTP_ERRORS.get(response.status, 'request_failed'))
+            raise failure
         return response
 
     return read
 
 
-def _request_error(error: Exception) -> str:
+def _request_failure(error: Exception) -> SessionError:
     if isinstance(error, SessionError):
-        return error.code
-    if isinstance(error, (ssl.SSLError, aiohttp.ClientSSLError)):
-        return 'tls_failed'
+        return SessionError(error.code, retry_after=error.retry_after)
+    if isinstance(error, (ssl.SSLError, aiohttp.ClientSSLError, aiohttp.ServerFingerprintMismatch)):
+        return SessionError('tls_failed')
     if isinstance(error, TimeoutError):
-        return 'timed_out'
+        return SessionError('timed_out')
+    if isinstance(error, (ConnectionError, aiohttp.ClientConnectionError)):
+        return SessionError('connection_failed')
     if isinstance(error, ApiException) and type(error.status) is int:
-        return _HTTP_ERRORS.get(error.status, 'request_failed')
-    return 'request_failed'
+        return http_failure(error.status, error.headers)
+    return SessionError('request_failed')

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from collections.abc import AsyncGenerator
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
@@ -17,13 +16,15 @@ if TYPE_CHECKING:
     from piarun.providers.kubernetes.session import KubernetesSession
 
 
-_RETRY_DELAYS = (0.25, 0.5)
 _MAX_PAGES = 100_000
 _READ_ERRORS = {
     'denied': (GapStatus.DENIED, 'ListDenied'), 'unauthenticated': (GapStatus.DENIED, 'ListUnauthenticated'),
     'gone': (GapStatus.FAILED, 'SnapshotExpired'), 'not_found': (GapStatus.FAILED, 'ListEndpointUnavailable'),
     'throttled': (GapStatus.FAILED, 'ListThrottled'), 'timed_out': (GapStatus.FAILED, 'ListTimedOut'),
     'tls_failed': (GapStatus.FAILED, 'ListTlsFailed'),
+    'server_unavailable': (GapStatus.FAILED, 'ListServerUnavailable'),
+    'connection_failed': (GapStatus.FAILED, 'ListConnectionFailed'),
+    'expired_credentials': (GapStatus.FAILED, 'ListCredentialsExpired'),
 }
 
 
@@ -90,14 +91,10 @@ async def _read_page(session: KubernetesSession, reader: ProjectedListReader,
         require_read('GET', request.path, request.query)
         return await reader.read_page(request)
 
-    for delay in (*_RETRY_DELAYS, None):
-        try:
-            return await session.call(read)
-        except SessionError as error:
-            if delay is None or error.code not in ('throttled', 'timed_out'):
-                return error
-        await asyncio.sleep(delay)
-    raise AssertionError('The final read must return a page or an error.')
+    try:
+        return await session.read(read)
+    except SessionError as error:
+        return error
 
 
 def _valid_page(page: ProjectedPage) -> bool:

@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Coroutine
 from contextlib import asynccontextmanager
 from datetime import datetime
+from functools import partial
 import sys
 from typing import TYPE_CHECKING, TypeVar
 
 from piarun.model import Place
 from piarun.providers.kubernetes.auth import ClusterTarget, Credentials, SessionError, check_expiry
+from piarun.providers.kubernetes.request_retry import RetryBudget
 
 if TYPE_CHECKING:
     from piarun.providers.kubernetes.transport import SdkOperation, SdkTransport
@@ -28,6 +30,7 @@ class KubernetesSession:
         self._target = target
         self._transport = transport
         self._budget = asyncio.Semaphore(parallel)
+        self._retries = RetryBudget()
         self._timeout = timeout
         self._expires_at = expires_at
         self._requests: set[asyncio.Task] = set()
@@ -44,12 +47,21 @@ class KubernetesSession:
             if self._closing is not None:
                 raise SessionError('session_closed')
             check_expiry(self._expires_at)
-            request = asyncio.create_task(self._transport.call(operation, self._timeout))
-            self._requests.add(request)
-            try:
-                return await request
-            finally:
-                self._requests.discard(request)
+            return await self._tracked(self._transport.call(operation, self._timeout))
+
+    async def read(self, operation: SdkOperation[T]) -> T:
+        """Retry one approved read while releasing the concurrency slot between attempts."""
+        if self._closing is not None:
+            raise SessionError('session_closed')
+        return await self._tracked(self._retries.read(partial(self.call, operation)))
+
+    async def _tracked(self, operation: Coroutine[None, None, T]) -> T:
+        request = asyncio.create_task(operation)
+        self._requests.add(request)
+        try:
+            return await request
+        finally:
+            self._requests.discard(request)
 
     async def aclose(self) -> None:
         """Cancel and drain active operations before closing the SDK session."""

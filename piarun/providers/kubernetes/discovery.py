@@ -30,6 +30,9 @@ _REQUEST_ERRORS = {
     'timed_out': (_STATE.FAILED, 'DiscoveryTimedOut'),
     'tls_failed': (_STATE.FAILED, 'DiscoveryTlsFailed'),
     'throttled': (_STATE.FAILED, 'DiscoveryThrottled'),
+    'server_unavailable': (_STATE.FAILED, 'DiscoveryServerUnavailable'),
+    'connection_failed': (_STATE.FAILED, 'DiscoveryConnectionFailed'),
+    'expired_credentials': (_STATE.FAILED, 'DiscoveryCredentialsExpired'),
 }
 
 
@@ -125,7 +128,7 @@ def _unavailable(state: CapabilityState, reason: str, path: str) -> Capability:
 
 async def _fetch(session: KubernetesSession, path: str, accept: str) -> dict | Capability:
     try:
-        body = await session.call(partial(read_body, path=path, accept=accept))
+        body = await session.read(partial(read_body, path=path, accept=accept))
     except SessionError as error:
         state, reason = _REQUEST_ERRORS.get(error.code, (_STATE.FAILED, 'DiscoveryRequestFailed'))
         return _unavailable(state, reason, path)

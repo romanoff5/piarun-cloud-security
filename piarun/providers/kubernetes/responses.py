@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING
 
-from piarun.providers.kubernetes.auth import SessionError
+from piarun.providers.kubernetes.request_retry import http_failure
 
 if TYPE_CHECKING:
     from kubernetes.aio.client import ApiClient
@@ -25,7 +25,7 @@ async def read_body(client: ApiClient, *, path: str, accept: str = 'application/
     response = wrapped.response
     try:
         if response.status != 200:
-            raise SessionError('request_failed')
+            raise http_failure(response.status, getattr(response, 'headers', None))
         body = bytearray()
         async for chunk in response.content.iter_chunked(_CHUNK_BYTES):
             if len(body) + len(chunk) > _MAX_DOCUMENT_BYTES:

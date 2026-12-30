@@ -165,11 +165,13 @@ def test_stale_and_fresh_groups_are_handled_independently(monkeypatch):
     ('timed_out', CapabilityState.FAILED, 'DiscoveryTimedOut'),
 ])
 def test_unreadable_stale_fallback_is_never_absence(monkeypatch, code, state, reason):
+    monkeypatch.setattr('piarun.providers.kubernetes.request_retry.sleep', AsyncMock())
     result, calls = perform(monkeypatch, {
         '/apis': aggregate(group('apps', resource('deployments'), freshness='Stale')),
         '/apis/apps/v1': SessionError(code),
     }, [DEPLOYMENTS])
-    assert paths(calls) == ['/apis', '/apis/apps/v1']
+    attempts = 3 if code in ('throttled', 'timed_out') else 1
+    assert paths(calls) == ['/apis', *(['/apis/apps/v1'] * attempts)]
     record = result[DEPLOYMENTS]
     assert record.state is state and record.reason == reason and not record.verbs
     assert record.gap(Place('kubernetes', 'cluster-id', 'workloads', GLOBAL), optional=True) is not None

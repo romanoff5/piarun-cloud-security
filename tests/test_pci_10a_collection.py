@@ -2,6 +2,7 @@
 
 import asyncio
 from collections import defaultdict, deque
+from unittest.mock import AsyncMock
 from urllib.parse import parse_qs
 
 import pytest
@@ -115,7 +116,7 @@ def test_paginated_full_scope_preserves_distinct_stable_ids_and_versions(monkeyp
 
 
 def test_retry_limit_and_denial_leave_other_namespaces_intact(monkeypatch):
-    monkeypatch.setattr('piarun.providers.kubernetes.pages._RETRY_DELAYS', (0, 0))
+    monkeypatch.setattr('piarun.providers.kubernetes.request_retry.sleep', AsyncMock())
     reader = Reader({
         PODS_A: [SessionError('throttled'), SessionError('throttled'), page(item('pod', 'a', 'team-a'))],
         PODS_B: [SessionError('denied')],
@@ -138,7 +139,7 @@ def test_retry_limit_and_denial_leave_other_namespaces_intact(monkeypatch):
     (page(complete=False), 'IncompleteProjection'),
 ])
 def test_mid_list_failures_retain_prior_and_unrelated_evidence(monkeypatch, bad_page, reason):
-    monkeypatch.setattr('piarun.providers.kubernetes.pages._RETRY_DELAYS', (0, 0))
+    monkeypatch.setattr('piarun.providers.kubernetes.request_retry.sleep', AsyncMock())
     reader = Reader({
         NAMESPACES: [page(item('team-a', 'ns-a'), item('team-b', 'ns-b'))],
         PODS_A: [page(item('present', 'first', 'team-a'), continuation='next'), bad_page, bad_page, bad_page],

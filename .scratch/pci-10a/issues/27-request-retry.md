@@ -1,6 +1,6 @@
 # PCI-10A.27 — Retry transient failures of every approved request
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.03](03-auth.md), [PCI-10A.04](04-discovery.md), [PCI-10A.06](06-collection.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-12 (Medium).
@@ -57,3 +57,14 @@ New gap reasons appear. Requests, paths and permissions do not change. Revert th
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+Each approved read gets at most three adapter attempts. Jitter ranges from 125–250 ms before attempt two and 250–500 ms before
+attempt three. A valid delta-seconds header can raise the delay up to five seconds. A larger value stops the retry. Invalid or date
+values leave the jittered delay in force. The session reserves at most ten seconds of total backoff across concurrent requests.
+Read slots are released during backoff, and closure cancels waits. The per-request timeout and credential checks still apply to every attempt.
+
+The guarded metadata, collection, authorization and SDK selection passed 204 tests, including 40 new cases. Architecture passed.
+The bounded policy preserves paginated snapshots and distinct gap reasons, and adds no permitted operation or dependency.
+[API conventions](https://kubernetes.io/docs/reference/using-api/api-concepts/).

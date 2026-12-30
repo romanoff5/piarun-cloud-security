@@ -7,10 +7,12 @@
     "piarun/providers/kubernetes/__init__.py",
     "piarun/providers/kubernetes/auth.py",
     "piarun/providers/kubernetes/kubeconfig.py",
+    "piarun/providers/kubernetes/request_retry.py",
     "piarun/providers/kubernetes/session.py",
     "piarun/providers/kubernetes/transport.py"
   ],
   "sources": [
+    {"type": "provider-documentation", "reference": "https://kubernetes.io/docs/reference/using-api/api-concepts/", "used_for": "PCI-10A.27 Retry-After handling for approved reads"},
     {
       "type": "requirement",
       "reference": ".scratch/pci-10a/spec.md and .scratch/pci-10a/architecture.md",
