@@ -104,6 +104,7 @@ def test_each_control_has_all_four_outcomes_with_scoped_evidence(control, secure
 @pytest.mark.parametrize('control', ('01', '02', '03', '04', '05', '06', '07'))
 def test_missing_policy_is_unknown_for_a_collected_subject(control):
     subjects = (binding(USER), role(READ_PODS), pod({}))
-    finding = assess(control, subjects, profile=IdentityProfile('review-pending'))
+    profile = IdentityProfile('review-pending', bindings=BindingPolicy(broad_identities=None))
+    finding = assess(control, subjects, profile=profile)
     assert finding.status is FindingStatus.INCOMPLETE and finding.numbers.unknown == 1
     assert finding.items[0].evidence.values['reason'].endswith('PolicyUnavailable')

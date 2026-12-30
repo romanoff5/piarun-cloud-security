@@ -1,6 +1,6 @@
 # PCI-10A.24 — Assess bindings to anonymous and other broad identities
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: S.
 Dependencies: [PCI-10A.08](08-identity.md). The owner approved the decision below on 2026-12-30.
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-09 (Medium).
@@ -60,3 +60,11 @@ The default result changes from unknown to a decision. Revert the commit to roll
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+ID-07 now matches the approved four default principals by kind and name. `broad_identities` can replace the set or mark it unavailable.
+Configured `broad_groups` extend it. `DISCOVERY_BINDING_GRANTS` is an opt-in approval set for exact default binding, role, scope and
+principal combinations. The control checks the bindings' declarations and does not establish access to a running cluster.
+The guarded identity, compatibility and condition selection passed 261 tests, including 15 new cases. Architecture passed. The
+[coverage row](../coverage-v1.md#identity-and-rbac) and identity ledgers record this policy change. No grants or rule IDs changed.

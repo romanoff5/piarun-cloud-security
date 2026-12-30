@@ -26,6 +26,21 @@ class BindingGrant:
     principal: Principal
 
 
+DEFAULT_BROAD_IDENTITIES = frozenset({
+    Principal('User', 'system:anonymous'),
+    Principal('Group', 'system:unauthenticated'),
+    Principal('Group', 'system:authenticated'),
+    Principal('Group', 'system:serviceaccounts'),
+})
+
+DISCOVERY_BINDING_GRANTS = frozenset({
+    *(BindingGrant(name, None, RoleIdentity(name), Principal('Group', 'system:authenticated'))
+      for name in ('system:basic-user', 'system:discovery', 'system:public-info-viewer')),
+    BindingGrant('system:public-info-viewer', None, RoleIdentity('system:public-info-viewer'),
+                 Principal('Group', 'system:unauthenticated')),
+})
+
+
 @dataclass(frozen=True, slots=True)
 class PolicyRule:
     verbs: frozenset[str]
@@ -78,8 +93,9 @@ class RolePolicy:
 class BindingPolicy:
     administrative: frozenset[BindingGrant] | None = None
     administrative_roles: frozenset[RoleIdentity] = frozenset()
-    broad_groups: frozenset[str] | None = None
+    broad_groups: frozenset[str] | None = frozenset()
     group_grants: frozenset[BindingGrant] = frozenset()
+    broad_identities: frozenset[Principal] | None = DEFAULT_BROAD_IDENTITIES
 
 
 @dataclass(frozen=True, slots=True)

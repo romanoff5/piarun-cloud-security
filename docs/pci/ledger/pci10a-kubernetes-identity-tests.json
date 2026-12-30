@@ -5,12 +5,14 @@
   "kind": "contract-test",
   "files": [
     "tests/test_pci_10a_administrative_effect.py",
+    "tests/test_pci_10a_broad_identities.py",
     "tests/test_pci_10a_identity.py",
     "tests/test_pci_10a_identity_rbac.py",
     "tests/test_pci_10a_identity_tokens.py",
     "tests/test_pci_10a_impersonation.py"
   ],
   "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/24-broad-identities.md", "used_for": "Default principal kinds, approvals, and partial subject lists"},
     {"type": "requirement", "reference": ".scratch/pci-10a/issues/23-administrative-in-effect.md", "used_for": "Independent outcomes for split administrative powers, exact approvals and scope"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for outcomes, observations and forbidden data"},
     {"type": "requirement", "reference": ".scratch/pci-10a/issues/19-constrained-impersonation.md", "used_for": "Expected verb and resource pairs, written by hand"},

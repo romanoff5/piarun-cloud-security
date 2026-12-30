@@ -12,6 +12,7 @@
     "piarun/rules/kubernetes/rbac_permissions.py"
   ],
   "sources": [
+    {"type": "provider-documentation", "reference": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#discovery-roles", "used_for": "Exact optional Kubernetes discovery binding and principal tuples in PCI-10A.24"},
     {"type": "requirement", "reference": ".scratch/pci-10a/issues/23-administrative-in-effect.md", "used_for": "Administrative rule combinations and profile classification with partial role visibility"},
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Seven identity decisions, applicable scopes and projected inputs"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/rbac/", "used_for": "Role and binding scope, wildcards, delegated permissions and materialized aggregation"},

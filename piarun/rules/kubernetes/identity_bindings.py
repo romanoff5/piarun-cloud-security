@@ -98,10 +98,10 @@ def administrative_binding(resource: Resource, inventory: Inventory, policy: Bin
     return summarize(violations, unresolved, **evidence, profileClassified=classified, roleEvidenceGaps=projected.unresolved)
 
 
-def broad_group_binding(resource: Resource, policy: BindingPolicy) -> Decision:
-    if policy.broad_groups is None:
-        return unknown('BroadGroupPolicyUnavailable')
+def broad_identity_binding(resource: Resource, policy: BindingPolicy) -> Decision:
+    if policy.broad_identities is None or policy.broad_groups is None:
+        return unknown('BroadIdentityPolicyUnavailable')
     binding = _binding(resource)
-    groups = tuple(principal for principal in binding.principals
-                   if principal.kind == 'Group' and principal.name in policy.broad_groups)
-    return summarize(binding.unapproved(policy.group_grants, groups), binding.unresolved, **binding.evidence())
+    broad = policy.broad_identities | frozenset(Principal('Group', name) for name in policy.broad_groups)
+    candidates = tuple(principal for principal in binding.principals if principal in broad)
+    return summarize(binding.unapproved(policy.group_grants, candidates), binding.unresolved, **binding.evidence())

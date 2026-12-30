@@ -108,10 +108,10 @@ _CONTROLS = (
              'Remove unnecessary projections or constrain the audience and requested duration.', (_SA, _POD)),
              Level.WARNING, _WORKLOADS, lambda subject, inventory, p:
              identity_tokens.explicit_projections(subject, inventory, p.tokens)),
-    _Control('KSPM-ID-07', RuleText('Broad group RBAC binding',
-             'A broad group can give the same permissions to many unintended subjects.',
+    _Control('KSPM-ID-07', RuleText('Broad identity RBAC binding',
+             'A broad Kubernetes identity can give the same permissions to unintended subjects.',
              'Use a narrower subject or explicitly approve a necessary discovery grant.', (_RBAC, _AUTH)),
-             Level.WARNING, _BINDINGS, lambda subject, _, p: identity_bindings.broad_group_binding(subject, p.bindings)),
+             Level.WARNING, _BINDINGS, lambda subject, _, p: identity_bindings.broad_identity_binding(subject, p.bindings)),
 )
 
 
