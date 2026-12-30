@@ -49,7 +49,8 @@ def test_an_instance_is_in_the_vpc_of_its_subnet_group():
              'is_read_replica': False, 'arn': arn('db', 'one'), 'DBClusterIdentifier': None}
     assert {name: found[name] for name in known} == known
     unknown = ('InstanceCreateTime', 'DBInstanceStatus', 'AutoMinorVersionUpgrade', 'DBInstanceClass', 'Endpoint',
-               'PubliclyAccessible', 'DeletionProtection', 'VpcSecurityGroups', 'DBSecurityGroups', 'DBParameterGroups',
+               'PubliclyAccessible', 'StorageEncryptionType', 'DeletionProtection', 'VpcSecurityGroups', 'DBSecurityGroups',
+               'DBParameterGroups',
                'EnhancedMonitoringResourceArn', 'CACertificateIdentifier', 'MonitoringInterval', 'MonitoringRoleArn',
                'PerformanceInsightsEnabled', 'DatabaseInsightsMode')
     assert {name: found[name] for name in unknown} == dict.fromkeys(unknown)

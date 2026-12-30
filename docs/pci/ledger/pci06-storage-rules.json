@@ -29,7 +29,7 @@
   "sources": [
     {
       "type": "requirement",
-      "reference": ".scratch/pci-06/storage-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "reference": ".scratch/pci-06/storage-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md, .scratch/pci-06/rds-repairs-requirement.md",
       "used_for": "Fields, values and outcomes; form of the files"
     },
     {
@@ -42,7 +42,8 @@
     "Outcomes stay the same: no new difference for the rule IDs of these files, with made-up data and all synthetic accounts",
     "The samples among them were accepted by the owner (E-71), and go in unchanged",
     "Fields that are ours or are data stay: remediation, evidence, IDs, items, mappings, and the conditions of the rules for security groups and bucket policies",
-    "The levels of six rules change in an own commit, as the owner approved"
+    "The levels of six rules change in an own commit, as the owner approved",
+    "X-93 and X-94 (E-74): two of the rules ask something else than before, written by the same session in the same way; the pages are in .scratch/pci-06/rds-repairs-notes.md"
   ],
   "author": {
     "responsible": "Repository owner",

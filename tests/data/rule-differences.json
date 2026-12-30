@@ -150,5 +150,29 @@
     "digest": "91854f65809bd4af",
     "reason": "The level changes, and nothing else",
     "decision": "L8 of E-71"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "151d85e0b10c7040",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "other item",
+    "number": 1,
+    "digest": "6195f5a11f094ed8",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "exception",
+    "number": 1,
+    "digest": "89077da6662c2643",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
   }
 ]

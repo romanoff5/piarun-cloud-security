@@ -6,8 +6,9 @@ from piarun.providers.aws.resources.rds.p4a_controls import classify_rds_instanc
 
 UNCHANGED = (
     'InstanceCreateTime', 'Engine', 'DBInstanceStatus', 'AutoMinorVersionUpgrade', 'DBInstanceClass', 'MultiAZ', 'Endpoint',
-    'BackupRetentionPeriod', 'PubliclyAccessible', 'StorageEncrypted', 'DeletionProtection', 'VpcSecurityGroups',
-    'DBSecurityGroups', 'DBParameterGroups', 'EnhancedMonitoringResourceArn', 'CACertificateIdentifier', 'Tags',
+    'BackupRetentionPeriod', 'PubliclyAccessible', 'StorageEncrypted', 'StorageEncryptionType', 'DeletionProtection',
+    'VpcSecurityGroups', 'DBSecurityGroups', 'DBParameterGroups', 'EnhancedMonitoringResourceArn',
+    'CACertificateIdentifier', 'Tags',
     'MonitoringInterval', 'MonitoringRoleArn', 'PerformanceInsightsEnabled', 'DatabaseInsightsMode',
     'IAMDatabaseAuthenticationEnabled')
 

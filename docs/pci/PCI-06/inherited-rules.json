@@ -216,7 +216,6 @@
     "ScoutSuite/providers/aws/rules/findings/rds-instance-publicly-accessible.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/rds-instance-short-backup-retention-period.json": "Written anew without the inherited file (ticket 35), and equal: one number between two limits",
     "ScoutSuite/providers/aws/rules/findings/rds-instance-single-az.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
-    "ScoutSuite/providers/aws/rules/findings/rds-instance-storage-not-encrypted.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/rds-snapshot-public.json": "Written anew without the inherited file (ticket 32), and equal: AWS shares a snapshot with everyone by the value all of the attribute restore",
     "ScoutSuite/providers/aws/rules/findings/redshift-cluster-database-not-encrypted.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
     "ScoutSuite/providers/aws/rules/findings/redshift-cluster-no-version-upgrade.json": "Written anew without the inherited file (ticket 35), and equal: one field that is true or false",
