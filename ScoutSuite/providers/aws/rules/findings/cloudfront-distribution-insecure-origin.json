@@ -1,12 +1,21 @@
 {
-    "description": "Content Distribution with Insecure Origin TLS Policy",
-    "rationale": "Distributing content between AWS CloudFront distributions and their custom origins over HTTPS using older SSL/TLS protocols can potentially expose sensitive data.",
+    "description": "CloudFront Distribution That Accepts TLS 1.1 or Older From Viewers",
+    "rationale": "A viewer with outdated software can connect to CloudFront with TLS 1.1 here, and under the oldest security policies also with TLS 1.0 or SSL 3.0. Such a connection protects less against somebody who controls the network of the viewer, but it needs a program that still accepts the old version: a current browser chooses TLS 1.2 or 1.3, which this distribution offers too. The rule reads the policy and not the connections, so it cannot say whether anybody still uses an old version; the way from CloudFront to the origin is not its subject.",
     "remediation": "Allow only TLS 1.2 or later: choose the TLSv1.2_2021 viewer security policy or newer, and TLSv1.2 as the minimum for custom origins. Check access logs for clients that still use older protocols.",
     "references": [
-        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html"
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html"
     ],
     "dashboard_name": "Distributions",
     "path": "cloudfront.distributions.id",
+    "id_suffix": "minimum_ssl_version",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudfront.distributions.id",
+        "fields": {
+            "viewer_certificate.MinimumProtocolVersion": "string"
+        }
+    },
     "conditions": [
         "and",
         [
@@ -19,13 +28,5 @@
                 "TLSv1.1_2016"
             ]
         ]
-    ],
-    "id_suffix": "minimum_ssl_version",
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "cloudfront.distributions.id",
-        "fields": {
-            "viewer_certificate.MinimumProtocolVersion": "string"
-        }
-    }
+    ]
 }

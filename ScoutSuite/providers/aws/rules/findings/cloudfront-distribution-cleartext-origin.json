@@ -1,12 +1,22 @@
 {
-    "description": "Content Distribution with Clear-Text Origin TLS Policy",
-    "rationale": "Distributing content between AWS CloudFront distributions and their custom origins over clear-text HTTP, without using AWS encryption solutions, can potentially expose sensitive data.",
+    "description": "CloudFront Distribution That Permits HTTP to an Origin",
+    "rationale": "For at least one origin, CloudFront may send requests over HTTP: always if the policy is <code>http-only</code>, even when the viewer uses HTTPS, and only for viewers who use HTTP if it is <code>match-viewer</code>. Somebody who controls a network on the way to the origin can then read or change pages, cookies and form data. The rule does not compare this with the viewer protocol policy; where every cache behavior makes viewers use HTTPS, an origin with <code>match-viewer</code> gets HTTPS too.",
     "remediation": "Install a certificate on the origin, then set the origin protocol policy to \"HTTPS only\" and the minimum origin TLS version to TLSv1.2. An S3 website endpoint supports HTTP only: use the bucket REST endpoint with origin access control instead.",
     "references": [
-        "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-customoriginconfig.html"
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
     ],
     "dashboard_name": "Distributions",
     "path": "cloudfront.distributions.id",
+    "class_suffix": "config_policy",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudfront.distributions.id",
+        "fields": {
+            "origin_protocol_policies": "list"
+        }
+    },
     "conditions": [
         "and",
         [
@@ -17,13 +27,5 @@
                 "match-viewer"
             ]
         ]
-    ],
-    "class_suffix": "config_policy",
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "cloudfront.distributions.id",
-        "fields": {
-            "origin_protocol_policies": "list"
-        }
-    }
+    ]
 }

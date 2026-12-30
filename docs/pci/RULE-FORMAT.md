@@ -168,7 +168,7 @@ An included file belongs to the same provider. A path never leaves the folder of
 |---|---|
 | `enabled` | `false`: no finding |
 | `level` | `danger`, `warning` or `review` |
-| `args` | Texts for `_ARG_0_` and so on. One that is missing becomes empty |
+| `args` | Texts or lists for `_ARG_0_` and so on. A list stays one where the argument is the whole text. One that is missing becomes empty |
 | `comment`, `scored`, `score`, `versions` | Notes. No influence |
 
 Anything that cannot be read or found, such as a rule file, an included file or a field outside of `rules`, gives a message, and the report shows that this rule was not evaluated (X-25, X-30).

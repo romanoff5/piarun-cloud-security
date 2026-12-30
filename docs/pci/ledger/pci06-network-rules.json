@@ -1,0 +1,47 @@
+{
+  "component": "AWS rules about network services",
+  "ticket": ".scratch/pci-01r/issues/34-rules-network.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "ScoutSuite/providers/aws/rules/findings/cloudfront-distribution-cleartext-origin.json",
+    "ScoutSuite/providers/aws/rules/findings/cloudfront-distribution-insecure-origin.json",
+    "ScoutSuite/providers/aws/rules/findings/cloudfront-distribution-insufficient-viewer-security.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-ami-public.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-ebs-default-encryption-disabled.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-ebs-snapshot-not-encrypted.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-ebs-snapshot-public.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-ebs-volume-not-encrypted.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-instance-type.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-public-ip.json",
+    "ScoutSuite/providers/aws/rules/findings/ec2-instance-with-user-data-secrets.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/network-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: guides of Amazon EC2, Amazon EBS, Amazon VPC and Amazon CloudFront",
+      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/network-notes.md"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same, with made-up data and all synthetic accounts",
+    "Fields that are ours or are data stay: evidence, IDs, items, mappings, and the texts and conditions that were not inherited",
+    "The levels of the rules change in an own commit, as the owner approved"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its earlier files, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the style of the old titles, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. The conditions that were written ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}
