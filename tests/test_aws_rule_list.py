@@ -23,20 +23,25 @@ def read():
 ROWS = read()
 
 
+def as_text(arguments):
+    """As the list writes them. An argument can be a list itself."""
+    return ', '.join(as_text(one) if isinstance(one, (list, tuple)) else str(one) for one in arguments)
+
+
 def levels():
     """{(file, arguments): {ruleset: level}}"""
     found = collections.defaultdict(dict)
     for name, content in Version(None).rulesets().items():
         for file, entries in content['rules'].items() if name != 'filters.json' else ():
             for entry in entries:
-                found[file, ', '.join(map(str, entry.get('args') or ()))][name.removesuffix('.json')] = entry['level']
+                found[file, as_text(entry.get('args') or ())][name.removesuffix('.json')] = entry['level']
     return found
 
 
 def test_every_rule_is_in_the_list_once():
     """A row can stay after its rule was retired, so that nothing disappears silently."""
     listed = collections.Counter((row['rule_id'], row['arguments'], row['file']) for row in ROWS)
-    rules = collections.Counter((rule.id, ', '.join(map(str, rule.arguments)), rule.file)
+    rules = collections.Counter((rule.id, as_text(rule.arguments), rule.file)
                                 for one in Version(None).rules().values() for rule in one.rules)
     retired = {(row['rule_id'], row['arguments'], row['file']) for row in ROWS if row['plan'] == 'retire'}
     assert max(listed.values()) == 1
@@ -58,7 +63,8 @@ def test_levels_are_those_of_the_rulesets():
     for row in ROWS:
         found = known.get((row['file'], row['arguments']))
         if found is None:
-            continue  # Retired, see above.
+            assert row['plan'] == 'retire', row['rule_id']
+            continue
         first = found.get('default') or found.get('detailed') or next(iter(found.values()))
         others = '; '.join(f'{name}: {level}' for name, level in sorted(found.items()) if level != first)
         assert (row['level'], row['other_rulesets']) == (first, others), row['rule_id']
