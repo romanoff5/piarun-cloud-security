@@ -1,5 +1,21 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · Publication-only reconciliation
+
+- The owner authorized importing `origin/main` into isolated `ticket-58` for publication before Ticket 49. Merge
+  `f520aa9895e5c7199784a7ff7d1ff11fd8ce75fe` preserves the accepted `24ee015a5441f25a2afef9e6698a70272580f850` checkpoint
+  and adds `origin/main@efc550a46df8bc113bdc401985428cb2657b1f0c` as its second parent. There were no conflicts. The merge
+  preserved Kubernetes acceptance, provenance and source files from the first parent. Shared production files, package manifests
+  and dependency constraints match the second parent. The isolated SDK remains 37.0.3. The shared lock remains at 36.0.3.
+- The same guarded regression selection below passed **699** tests after reconciliation. Scoped architecture and import checks
+  passed for 99 files. `python -B tools/pci_ledger.py` reported 769 governed files and 124 entries. `pip check`, link and diff checks,
+  offline Chromium and the private 120-entry installed-wheel smoke passed. The 47 controls and unchanged 24 grants retain their
+  existing acceptance evidence. The candidate scale run retained all 6,000 Pods, checked the expected selections and produced 82.36 MiB,
+  matching the earlier measured payload size.
+- This exception covers publication of the isolated branch. Ticket 49 still governs production integration and formal acceptance.
+  The [post-gate checklist](pre-gate-readiness.md#integration-checklist-after-ticket-49), projector and report limits, legacy paths
+  and separate switch approval remain open.
+
 ## 2026-12-30 · PCI-10A.14–.16 independent readiness
 
 - Resumed `ticket-58` from `d3b43ccacc93b1ef4cd269bd93a7b3badee6dc67`. Boundary fixes in
