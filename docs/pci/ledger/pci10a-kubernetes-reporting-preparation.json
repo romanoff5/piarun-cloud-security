@@ -1,0 +1,29 @@
+{
+  "component": "Kubernetes report, CLI and distribution preparation",
+  "ticket": ".scratch/pci-10a/issues/14-reporting.md",
+  "date": "2026-12-30",
+  "kind": "contract-test",
+  "files": [
+    ".scratch/pci-10a/verify-reporting-browser.py",
+    ".scratch/pci-10a/verify-reporting-package.py",
+    "tests/pci_10a_schema1_candidate.py",
+    "tests/test_pci_10a_cli_boundary.py",
+    "tests/test_pci_10a_reporting.py",
+    "tests/test_pci_10a_reporting_exceptions.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/architecture.md and docs/pci/EXTERNAL-CONTRACTS.md", "used_for": "Saved report paths, observed member identities and compatibility boundaries"},
+    {"type": "local-code", "reference": "piarun/contracts/schema_1.py, piarun/contracts/findings.py and piarun/engine/exceptions.py", "used_for": "Compose the existing data-only schema and exact member exception matching in synthetic tests"},
+    {"type": "local-code", "reference": "piarun/providers/kubernetes/session.py and pyproject.toml", "used_for": "Explicit configuration handoff, stable dependencies and isolated installed-wheel smoke"},
+    {"type": "provider-documentation", "reference": "https://playwright.dev/python/docs/api/class-browsercontext", "used_for": "Deny browser requests and block service workers during synthetic evidence rendering"}
+  ],
+  "decisions": [
+    "Extend schema 1 only in a test candidate and leave shared production codecs and entry points untouched.",
+    "Test readback of synthetic member findings, older object-level results and exact member exceptions.",
+    "Build a private allowlisted wheel from the isolated branch without adding deployment or publishing instructions."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.14, the five in-progress files and accepted PCI-10A.13 checkpoint"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, CLI implementation, rule text, report templates or fixtures were inspected."},
+  "reviewer": "pending",
+  "limits": "Synthetic preparation only. Ticket 49 and later coordination govern the actual compatibility and AWS-only distributions, registration, report interoperability and cross-provider gates."
+}

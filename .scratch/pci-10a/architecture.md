@@ -90,6 +90,29 @@ individual observed attributes, and lossless outcome counts through the shared r
 reporting or exceptions. The typed Assessment Engine and schema 1 code were reused for this isolated verification. See
 [PCI-10A.13 acceptance](issues/13-engine.md) and the [historical disposition](historical-disposition-v1.md#identity-exceptions-and-comparison).
 
+## PCI-10A.14 reporting integration proposal
+
+The [schema 1 candidate](../../tests/pci_10a_schema1_candidate.py) adds optional `evaluation_summary.kspm_items_v1` rows for
+explicitly selected modern Kubernetes findings. Each row carries its subject, setting, member key, outcome, exception state and
+evidence. The reader validates the projection against existing counts and flagged, excepted and unknown paths. The unmodified
+typed schema 1 decoder retains the finding shape and counts. It can omit precise member evidence where object-level observations would conflate it.
+Candidate readback rejects old KSPM evidence when recorded counts show a loss that cannot be reconstructed. Older
+synthetic object-level schema 1 fixtures still use the existing behavior. Historical schema 0 restoration and old-report parity
+remain subject to integration tests. Keep original archives immutable.
+
+An opt-in member key uses the stable cluster, resource path, observed UID, named member, setting and decision evidence. The test
+candidate uses the existing exact exception machinery and follows member reordering. A recreated object has a different UID and
+does not inherit the exception. The proposal requires explicit provider dispatch before production integration. Historical exception
+identifiers have no automatic mapping. The independent [external contracts](../../docs/pci/EXTERNAL-CONTRACTS.md) govern CLI flags,
+status codes and paths. The isolated argument handoff requires an approved file and context. A synthetic browser view verifies escaped
+evidence after both codecs. Production rendering must independently preserve escaping and offline operation.
+
+The private candidate wheel uses an explicit Python module allowlist, the known SDK pin and preserved license files. It installs
+offline and introduces no registered command or plugin. Reconcile packaging with the AWS distribution owners after
+[ticket 49](../pci-01r/issues/49-aws-gate.md). The actual AWS-only wheel, source distribution and image need evidence that they exclude
+KSPM modules and dependencies. Production activation also requires the compatibility distribution, explicit bridge behavior and shared
+AWS, Azure and GCP report checks. Existing readers and commands remain available for rollback. See [PCI-10A.14](issues/14-reporting.md).
+
 ## Parallel development and shared ownership
 
 | Classification | Files and owner | Rationale, alternative and compatibility | Required verification |
