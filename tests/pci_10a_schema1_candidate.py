@@ -25,9 +25,11 @@ def _encoded(item, excepted):
 
 def _compatibility_view(finding):
     unknown_paths = Counter(item_path(item) for item in finding.with_outcome(Outcome.UNKNOWN))
-    insecure_paths = {item_path(item) for item in finding.flagged + finding.excepted}
+    insecure = finding.flagged + finding.excepted
+    insecure_paths = {path for item in insecure for path in (item_path(item), subject_path(item.resource))}
+    reserved = set(unknown_paths) | insecure_paths
     items = tuple(
-        replace(item, setting=f'{item.setting}.$unknown-{index}' if item.setting else f'$unknown-{index}')
+        _unknown_alias(item, index, reserved)
         if item.outcome is Outcome.UNKNOWN and (unknown_paths[item_path(item)] > 1 or item_path(item) in insecure_paths)
         else item
         for index, item in enumerate(finding.items)
@@ -42,6 +44,15 @@ def _compatibility_view(finding):
             if row['outcome'] == Outcome.UNKNOWN.value or repeated[row['resource_path']] == 1
         ]
     return view
+
+
+def _unknown_alias(item, index, reserved):
+    prefix = f'{item.setting}.' if item.setting else ''
+    alias = replace(item, setting=f'{prefix}$unknown-{index}')
+    while item_path(alias) in reserved:
+        alias = replace(alias, setting=f'{alias.setting}~')
+    reserved.add(item_path(alias))
+    return alias
 
 
 def write_candidate(finding):

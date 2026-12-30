@@ -8,6 +8,7 @@ import pytest
 
 from piarun.contracts import from_schema_1, read_javascript, read_sqlite, to_schema_1, write_javascript, write_sqlite
 from piarun.contracts import SchemaError, schema_1
+from piarun.contracts.findings import read_finding
 from piarun.contracts.json_text import dump, thaw
 from piarun.engine.evaluation import AssessmentEngine
 from piarun.model import CheckedItem, Evidence, FindingStatus, Outcome, Results
@@ -138,6 +139,20 @@ def test_unknown_item_cannot_move_to_another_observed_subject(candidate, result_
     unknown['subject'] = secure['subject']
     with pytest.raises(SchemaError, match='unknown item paths disagree'):
         from_schema_1(payload)
+
+
+def test_unknown_at_resource_root_does_not_replace_a_flag_observation(candidate, result_set, monkeypatch):
+    original, = result_set.findings
+    flagged = original.flagged[0]
+    unknown = CheckedItem(flagged.resource, Outcome.UNKNOWN, _EVIDENCE)
+    finding = replace(original, items=(flagged, unknown), excepted=())
+    payload = to_schema_1(replace(result_set, findings=(finding,)))
+    restored, = from_schema_1(payload).results.findings
+    assert _named_items(restored) == _named_items(finding)
+    monkeypatch.setattr(schema_1, 'read_finding', read_finding)
+    fallback, = from_schema_1(payload).results.findings
+    assert fallback.numbers == finding.numbers
+    assert fallback.flagged[0].evidence == flagged.evidence
 
 
 def test_untrusted_text_stays_data_through_codec_and_escaped_output(candidate, result_set, tmp_path):

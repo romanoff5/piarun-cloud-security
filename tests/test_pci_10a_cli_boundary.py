@@ -1,6 +1,5 @@
 """Isolated argument handoff for the existing Kubernetes session contract."""
 
-import argparse
 import asyncio
 from dataclasses import replace
 from pathlib import Path
@@ -8,17 +7,14 @@ from pathlib import Path
 import pytest
 
 from piarun.providers.kubernetes.session import open_session
+from tests.pci_10a_cli_candidate import handoff, parser as candidate_parser
 from tests.test_pci_10a_auth_config import ORIGIN, TARGET, config, reject, serialized
 from tests.test_pci_10a_discovery import SyntheticSdk
 
 
 @pytest.fixture
 def parser():
-    command = argparse.ArgumentParser(prog='scout kubernetes', allow_abbrev=False)
-    command.add_argument('--config-file', required=True)
-    command.add_argument('--context', required=True)
-    command.add_argument('--do-not-persist-config', action='store_true')
-    return command
+    return candidate_parser()
 
 
 @pytest.mark.parametrize('arguments', ([], ['--config-file', 'synthetic.yaml'], ['--context', TARGET.context]))
@@ -57,3 +53,32 @@ def test_candidate_context_must_match_the_operator_approved_target(parser, confi
     options = parser.parse_args(['--config-file', 'fixture.yaml', '--context', context])
     target = replace(TARGET, context=options.context, origin=origin)
     reject(monkeypatch, serialized(config), error, target)
+
+
+@pytest.mark.parametrize('bad_input', ('missing', 'directory', 'oversized', 'invalid'))
+def test_cli_handoff_fails_before_client_construction_without_disclosing_inputs(monkeypatch, tmp_path, bad_input):
+    marker = 'synthetic-credential-marker'
+    candidate = tmp_path / marker
+    if bad_input == 'directory':
+        candidate.mkdir()
+    elif bad_input == 'oversized':
+        candidate.write_bytes(b' ' * (1024 * 1024 + 1))
+    elif bad_input == 'invalid':
+        candidate.write_bytes(marker.encode('ascii'))
+    monkeypatch.setattr('piarun.providers.kubernetes.transport._open_client', _unexpected_client)
+    diagnostic = []
+    code = asyncio.run(handoff(['--config-file', str(candidate), '--context', TARGET.context], TARGET, diagnostic.append))
+    assert code == 102 and len(diagnostic) == 1 and marker not in diagnostic[0]
+
+
+def _unexpected_client(*_):
+    raise AssertionError('The rejected CLI handoff must not construct an SDK client.')
+
+
+def test_cli_handoff_requires_the_exact_approved_context(config, monkeypatch, tmp_path):
+    path = tmp_path / 'approved.yaml'
+    path.write_bytes(serialized(config))
+    monkeypatch.setattr('piarun.providers.kubernetes.transport._open_client', _unexpected_client)
+    diagnostics = []
+    code = asyncio.run(handoff(['--config-file', str(path), '--context', 'other'], TARGET, diagnostics.append))
+    assert code == 102 and diagnostics == ['Select the approved kubeconfig context.']

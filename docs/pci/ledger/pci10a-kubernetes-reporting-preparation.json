@@ -6,7 +6,11 @@
   "files": [
     ".scratch/pci-10a/verify-reporting-browser.py",
     ".scratch/pci-10a/verify-reporting-package.py",
+    "tests/pci_10a_archive_candidate.py",
+    "tests/pci_10a_cli_candidate.py",
+    "tests/pci_10a_member_candidate.py",
     "tests/pci_10a_schema1_candidate.py",
+    "tests/test_pci_10a_archived_report.py",
     "tests/test_pci_10a_cli_boundary.py",
     "tests/test_pci_10a_reporting.py",
     "tests/test_pci_10a_reporting_exceptions.py"
@@ -20,6 +24,7 @@
   "decisions": [
     "Extend schema 1 only in a test candidate and leave shared production codecs and entry points untouched.",
     "Test readback of synthetic member findings, older object-level results and exact member exceptions.",
+    "Preserve synthetic historical archive bytes and require exact instance-scoped member keys before modern exceptions apply.",
     "Build a private allowlisted wheel from the isolated branch without adding deployment or publishing instructions."
   ],
   "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.14, the five in-progress files and accepted PCI-10A.13 checkpoint"},
