@@ -1,7 +1,7 @@
 # 36 — AWS rules: logging and configuration
 
-Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Waits for the owner's word.
+Status: done
+Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner on 2026-12-30, and done on the same day, with X-86, X-101 and X-102 (E-80, E-81). X-85 is [ticket 113](113-alarms-for-metric-filters.md).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -31,7 +31,7 @@ Not in scope: new coverage.
 
 - No inherited condition or text is left.
 - Every changed judgement is listed and approved.
-- The exception for six lines of `s3-bucket-world-policy-other` (E-78, in `rollbacks` of `tools/ratchet/inherited_lines.json`) is looked at again: are the lines still needed?
+- The exception for six lines of `s3-bucket-world-policy-other` (E-78, in `rollbacks` of `tools/ratchet/inherited_lines.json`) is looked at again: are the lines still needed? **Answer, 2026-12-30:** yes. They are the place of the statements and the entry in two rulesets, and the format prescribes them. The recorded number is 332 lines below that of before the exception.
 
 ## Rollback
 

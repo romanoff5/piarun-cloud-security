@@ -218,18 +218,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 8,
-    "digest": "8575ff438434656f",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, six levels change, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71; E-77"
+    "number": 24,
+    "digest": "7cd6006b3de0f9c9",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 8,
-    "digest": "b00b6c39e9e3e577",
-    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, six levels change, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L7 and L8 of E-71; E-77"
+    "number": 24,
+    "digest": "6719f796a63eabb8",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired, 22 levels change, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -294,5 +294,277 @@
     "digest": "a59affd227a4bc4e",
     "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
     "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudformation-stack-with-role",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ae12d5d66ecf73f5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "cloudtrail-no-encryption-with-kms",
+    "kind": "setting",
+    "number": 1,
+    "digest": "7394798296a78e52",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "472e5c269064bb16",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "bb798b93089122de",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5977a6f1a2e7135f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "setting",
+    "number": 1,
+    "digest": "12f3a3563e49c305",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "86a6962ec342c6f7",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "1837cd385e3de483",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a4a0637ccbe25ec1",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "setting",
+    "number": 1,
+    "digest": "8c15d76ea3c8bcd5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "6342475a4b6de366",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "599f6baf41bab05f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "51d5fb10f76f82d8",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "b24073571ed0799f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a911dd33b1500494",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0cb644db1f36cf15",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "cis-1.2.0.json",
+    "kind": "ruleset",
+    "number": 15,
+    "digest": "f4b00756e102ae9b",
+    "reason": "15 levels change",
+    "decision": "L1 and L5 of E-71"
+  },
+  {
+    "rule": "cloudformation-stack-with-role",
+    "kind": "finding",
+    "number": 25,
+    "digest": "83f963c8594b5b2d",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "cloudtrail-no-encryption-with-kms",
+    "kind": "finding",
+    "number": 40,
+    "digest": "3a074a96a538ce91",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "4fc7baec421cda58",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "080bdb460af72fdd",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "finding",
+    "number": 15,
+    "digest": "9c9bdce73a5254d3",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "finding",
+    "number": 15,
+    "digest": "a8af3a7fd7fd0c20",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "f6f4cdbc8e53a753",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "020aac67f9f201b4",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "a3a335e63c8dba27",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "finding",
+    "number": 15,
+    "digest": "ab6d37909a71affe",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "a6cf8f1d8022da8e",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "5f0161d2dc20ca1b",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "ba6f11624eac5d9f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "finding",
+    "number": 15,
+    "digest": "72847b4f4ba144de",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "finding",
+    "number": 15,
+    "digest": "4487f96bde7ee926",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "finding",
+    "number": 15,
+    "digest": "e1bd3d98543e7cc1",
+    "reason": "The level changes, and nothing else",
+    "decision": "L5 of E-71"
+  },
+  {
+    "rule": "aws-security-focused-2026-11.json",
+    "kind": "ruleset",
+    "number": 3,
+    "digest": "995961c656d5a2e3",
+    "reason": "The profile gets the rule for a stopped trail, with its source and a new version",
+    "decision": "E-82"
   }
 ]

@@ -16,7 +16,7 @@
         "cloudformation-stack-with-role.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "cloudfront-distribution-cleartext-origin.json": [
@@ -58,7 +58,7 @@
         "cloudtrail-no-encryption-with-kms.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "cloudtrail-no-global-services-logging.json": [
@@ -838,85 +838,85 @@
         "logs-no-alarm-aws-configuration-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-cloudtrail-configuration-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-cmk-deletion.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-console-authentication-failures.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-iam-policy-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-nacl-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-network-gateways-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-root-usage.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-route-table-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-s3-policy-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-security-group-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-signin-without-mfa.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-unauthorized-api-calls.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "logs-no-alarm-vpc-changes.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "rds-instance-backup-disabled.json": [

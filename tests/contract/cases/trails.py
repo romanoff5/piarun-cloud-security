@@ -19,7 +19,7 @@ CASES = [
     case('cloudtrail-no-cloudwatch-integration', 'warning', {'trail-nologs', 'trail-stopped'},
          GUIDE + 'monitor-cloudtrail-log-files-with-cloudwatch-logs.html'),
     case('cloudtrail-no-data-logging', 'warning', {'trail-nodata'}, DATA_EVENTS),
-    case('cloudtrail-no-encryption-with-kms', 'danger', {'trail-nokey'},
+    case('cloudtrail-no-encryption-with-kms', 'warning', {'trail-nokey'},
          GUIDE + 'encrypting-cloudtrail-log-files-with-aws-kms.html'),
     case('cloudtrail-no-global-services-logging', 'danger', {'trail-noglobal'}, GLOBAL),
     case('cloudtrail-no-log-file-validation', 'danger', {'trail-novalidation'},

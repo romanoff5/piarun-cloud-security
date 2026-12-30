@@ -66,4 +66,4 @@ def test_m08_evidence_additions_preserve_existing_exception_keys(tmp_path):
     assert finding['flagged_items'] == 0
     # The evidence result reflects evaluation before a user exception.
     assert finding['evaluation_summary']['counts']['insecure'] == 1
-    assert finding['policy_profile']['version'] == '2026.11.0'
+    assert finding['policy_profile']['version'] == '2026.11.1'

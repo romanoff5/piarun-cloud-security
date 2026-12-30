@@ -1,8 +1,8 @@
 {
     "schema_version": 1,
     "profile_id": "aws-security-focused",
-    "profile_version": "2026.11.0",
-    "about": "Versioned experimental AWS security evaluation profile. Three controls only; not a CIS/NIST benchmark certification or replacement for default rules. Requires explicit --ruleset selection.",
+    "profile_version": "2026.11.1",
+    "about": "Versioned experimental AWS security evaluation profile. Four controls only; not a CIS/NIST benchmark certification or replacement for default rules. Requires explicit --ruleset selection.",
     "source_default_ruleset": "default.json",
     "sources": [
         {
@@ -14,6 +14,11 @@
             "title": "AWS CloudTrail GetEventSelectors API",
             "url": "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_GetEventSelectors.html",
             "reviewed_on": "2026-11-01"
+        },
+        {
+            "title": "AWS CloudTrail GetTrailStatus API",
+            "url": "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_GetTrailStatus.html",
+            "reviewed_on": "2026-12-30"
         }
     ],
     "rules": {
@@ -33,6 +38,12 @@
             {
                 "enabled": true,
                 "level": "warning"
+            }
+        ],
+        "cloudtrail-no-logging.json": [
+            {
+                "enabled": true,
+                "level": "danger"
             }
         ]
     }

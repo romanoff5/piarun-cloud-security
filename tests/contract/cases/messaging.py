@@ -20,7 +20,7 @@ CASES = [
          DOCS + 'acm/latest/userguide/managed-renewal.html'),
     case('acm-certificate-with-transparency-logging-disabled', 'warning', {'hidden.example.com'},
          DOCS + 'acm/latest/userguide/acm-concepts.html'),
-    case('cloudformation-stack-with-role', 'danger', {'stack-role'},
+    case('cloudformation-stack-with-role', 'review', {'stack-role'},
          DOCS + 'AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html'),
     case('cloudtrail-not-configured', 'danger', {REGION},
          DOCS + 'awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail.html'),

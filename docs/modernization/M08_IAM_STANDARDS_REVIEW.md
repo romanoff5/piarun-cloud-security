@@ -13,7 +13,7 @@ This is a **non-certifying, dated review**, not a replacement for an AWS policy 
 
 The inherited `ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json` remains a **historical CIS v1.2.0 mapping**; it is not a current CIS benchmark. No automatic re-numbering or equivalence with a newer benchmark was made. We deliberately do **not** publish a new CIS profile without verified licensed control wording, applicability, service support, and traceability per control. A control name or similar goal is not a control-equivalence proof.
 
-The default fork profile and `aws-security-focused-2026-11.json` are not certifications. The latter remains an opt-in, explicitly non-CIS experimental three-control profile. Historical mappings and finding keys remain intact.
+The default fork profile and `aws-security-focused-2026-11.json` are not certifications. The latter remains an opt-in, explicitly non-CIS experimental four-control profile (three until 2026-12-30). Historical mappings and finding keys remain intact.
 
 ## Required next IAM/standards slice
 
