@@ -26,3 +26,11 @@ Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and [execution pla
 ## Definition of done
 
 Record changed files, source/version references, provenance, test commands and results, residual gaps, commit SHA and next eligible ticket. Preserve all existing gates and tests; no unapproved integration or switch. Mark done only with evidence.
+
+## Preliminary independent review · 2026-12-30
+
+The separate read-only reviewer examined `d3b43ccac` and ran 313 guarded focused tests. The [readiness review](../pre-gate-readiness.md)
+records checked domains, permission rows, evidence and trust boundaries, dependency status, performance and the developer follow-up.
+Discovery, explicit token classification, raw list and projector-origin safeguards, and ClusterRole label minimization have focused
+regressions. Review has not signed off the reconciled provider/projector, canonical provenance, historical interoperability or release
+artifacts. Formal acceptance requires [PCI-10A.14](14-reporting.md), [Ticket 49](../../pci-01r/issues/49-aws-gate.md), and the post-gate checks.

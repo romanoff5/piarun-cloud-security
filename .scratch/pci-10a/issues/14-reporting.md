@@ -46,3 +46,15 @@ records independent sources. Reverting the preparation removes test code and doc
 `969190a1ee6bee87dc9984a9909fa59e092eb1ed`, with [ticket 48](../../pci-01r/issues/48-two-distributions.md) still listed as its dependency.
 Ticket 49 requires artifact-level evidence and a recorded gate result from clean AWS-only `main`. Production shared changes and full
 PCI-10A.14 acceptance stay blocked. [PCI-10A.15](15-review.md) depends on both PCI-10A.14 and ticket 49 and was left untouched.
+
+## Independent follow-up · 2026-12-30
+
+- The archive candidate uses the shared data-only JavaScript, JSON and SQLite decoders for independent schema 0 and 1 envelopes.
+  Synthetic historical IDs, exception strings and original bytes remain unchanged. Unsupported versions and executable suffixes are
+  rejected. Actual historical runtime restoration and the historical viewer/export route still require reconciled testing.
+- The schema 1 candidate reserves separate paths for unknown and flagged evidence when they share an object. Modern exceptions
+  require an exact member key for named checks and retain the member name in the saved result. Comparison uses the observed UID and
+  named identity and distinguishes object recreation from a container reorder. No historical exception migration runs.
+- The isolated CLI fails before client construction on missing or invalid configurations or a different context, using sanitized
+  diagnostics. The candidate browser and offline installed wheel validate the prepared paths. Production CLI registration and
+  reconciliation, old report fidelity, AWS-only exclusion and post-gate provider checks remain open. See [readiness](../pre-gate-readiness.md).

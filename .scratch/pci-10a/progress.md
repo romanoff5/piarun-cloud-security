@@ -1,5 +1,40 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · PCI-10A.14–.16 independent readiness
+
+- Resumed `ticket-58` from `d3b43ccacc93b1ef4cd269bd93a7b3badee6dc67`. Boundary fixes in
+  `f2a65b2a82ba2c4b9ba14b3dfe4361f01d99d116` address omitted discovery members, canonical explicit and automatic token origins,
+  metadata-only native SDK access, matching projector origin, and ClusterRole label minimization. Added regressions and preserved
+  all 47 controls and the 24 approved grants. The read-only reviewer examined the starting checkpoint separately, then re-reviewed
+  the changes. It reported 313 focused baseline passes, 223 follow-up passes and 23 final targeted passes. See the [review](pre-gate-readiness.md).
+- Reporting preparation `e8125df8c38292316d46f8c4cd4870577a2ed3f5` adds independent archive, CLI and scoped-member candidates under
+  `tests/pci_10a_*_candidate.py`, strengthens the schema 1 candidate and updates the synthetic round trips and private wheel.
+  Historical report envelopes retain original fields and bytes. Named modern members require matching identity and evidence before
+  an exception applies. Production report restoration, CLI dispatch, packaging and actual compatibility remain open.
+- Ran **699 tests** under guarded Windows Python 3.14.4 with SDK 37.0.3, pytest 9.2.0 and zero skips, xfails or pytest warnings.
+  In a `python -B -` process, the import finder rejected `ScoutSuite` and `piarun.providers.aws`. The file list was expanded before
+  calling `pytest.main` with this selection.
+
+  ```text
+  -q --tb=short -p no:cacheprovider tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_mapping_fields.py tests/contract/test_mapping_changes.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- `py -3.14 -B .scratch/pci-10a/verify-reporting-browser.py` passed with Chromium 153.0.8010.12. The local
+  `verify-reporting-package.py --builder <builder-python> --runtime <runtime-python>` smoke built, checked and installed a 119-entry
+  private wheel without network dependency resolution. The scoped architecture ratchet, 127-character check and import-boundary
+  validation passed for 99 source files. `python -B tools/pci_ledger.py` reported 683 governed files and 117 entries, and
+  `python -B -m pip --disable-pip-version-check check` passed. No inherited Kubernetes implementation, templates or fixtures were inspected.
+- The [guarded scale measurements](pre-gate-readiness.md#synthetic-resource-and-report-measurements) retained all 6,000 projected Pods
+  across 24 pages. The 80-policy selective assessment took 14.95 s without tracing. Schema 1 encoded 22.07 MiB. The item evidence
+  candidate encoded 82.36 MiB, which needs a budget and viewer check for the production composition. The SDK and its dependencies match
+  all 27 reviewed versions. The 2026-12-30 OSV query returned no advisory matches. Production license and notice decisions
+  remain open. No unapproved output caps or dependency changes were introduced.
+- [Ticket 49](../pci-01r/issues/49-aws-gate.md) remains `needs-triage`, pending ticket 48. The post-gate integration and reversible
+  switch are [prepared](pre-gate-readiness.md#integration-checklist-after-ticket-49). Formal acceptance, production projection and
+  licenses, old report restoration, cross-provider regression and owner switch approval remain open. The observed remote `main` at
+  `7b297915f` is outside `ticket-58` ancestry by 39 commits, so the existing pre-push rule prevents publication. No remote `ticket-58`
+  exists. No push, merge, CI workflow or live assessment ran. The suspended AWS draft was preserved in local `ticket-37@ddeb2b4de`.
+
 ## 2026-12-30 · PCI-10A.14
 
 - Resumed isolated `ticket-58` from `8d1b43d52f094a9ad8d0281d89297e2cf922050e` and continued the five existing files.

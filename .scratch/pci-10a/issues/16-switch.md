@@ -26,3 +26,9 @@ Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and [execution pla
 ## Definition of done
 
 Record changed files, source/version references, provenance, test commands and results, residual gaps, commit SHA and next eligible ticket. Preserve all existing gates and tests; no unapproved integration or switch. Mark done only with evidence.
+
+## Independent preparation · 2026-12-30
+
+The [integration checklist](../pre-gate-readiness.md#integration-checklist-after-ticket-49) records release dependencies, compatibility
+and AWS-only distribution checks, immutable historical archives, reviewed exception migration and rollback rehearsal. Formal PCI-10A.15,
+Ticket 49, reconciled CI and independent evidence remain required. Activation and legacy retirement need separate recorded owner decisions.
