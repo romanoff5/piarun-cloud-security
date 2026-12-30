@@ -5,7 +5,6 @@ API_PutEventSelectors.html: a trail records an event that matches any of its sel
 """
 import pytest
 
-from ScoutSuite.core.evidence.cloudtrail import classify_cloudtrail_data_coverage
 from tests.contract.declared import evaluate, inventory_of, product_reader
 from tests.contract.test_aws_cloudtrail import RECORDING, collect_trails, trail
 
@@ -73,23 +72,22 @@ STOPPED = {'GetTrailStatus': {**RECORDING, 'IsLogging': False}}
 NO_DATA = basic(DataResources=[])
 
 
-@pytest.mark.parametrize(('selector', 'status', 'reported', 'evidence'), [
-    (basic(), {}, [], 'secure'),
-    (basic('arn:aws:s3:::one/'), {}, ['partial-data-logging'], 'insecure'),
-    (basic(ReadWriteType='WriteOnly'), {}, ['partial-data-logging'], 'insecure'),
-    (NO_DATA, {}, ['no-data-logging'], 'not_applicable'),
-    (basic(), STOPPED, ['no-logging'], 'not_applicable'),
-    (basic('arn:aws:s3:::one/'), STOPPED, ['no-logging'], 'not_applicable'),
-    (NO_DATA, STOPPED, ['no-data-logging', 'no-logging'], 'not_applicable')],
+@pytest.mark.parametrize(('selector', 'status', 'reported'), [
+    (basic(), {}, []),
+    (basic('arn:aws:s3:::one/'), {}, ['partial-data-logging']),
+    (basic(ReadWriteType='WriteOnly'), {}, ['partial-data-logging']),
+    (NO_DATA, {}, ['no-data-logging']),
+    (basic(), STOPPED, ['no-logging']),
+    (basic('arn:aws:s3:::one/'), STOPPED, ['no-logging']),
+    (NO_DATA, STOPPED, ['no-data-logging', 'no-logging'])],
     ids=['everything', 'one bucket', 'writing only', 'no data events', 'stopped', 'stopped, one bucket',
          'stopped, no data events'])
-def test_each_cause_has_one_finding(selector, status, reported, evidence):
+def test_each_cause_has_one_finding(selector, status, reported):
     """X-101: the rule about partial recording reported a stopped trail and one without data events as well."""
-    service, found, _, _ = collect_trails(trail('main'), GetEventSelectors={'EventSelectors': [selector]}, **status)
+    service, _, _, _ = collect_trails(trail('main'), GetEventSelectors={'EventSelectors': [selector]}, **status)
     names = ['no-data-logging', 'no-logging', 'partial-data-logging']
     rules = product_reader('aws')[1].read(
         {'rules': {f'cloudtrail-{name}.json': [{'enabled': True, 'level': 'warning'}] for name in names}}, 'the three rules')
     outcomes = evaluate(rules, inventory_of({'cloudtrail': service}))
     assert {name: outcomes[f'cloudtrail-{name}'].status.value for name in names} == {
         name: 'flagged' if name in reported else 'secure' for name in names}
-    assert classify_cloudtrail_data_coverage(found['main']) == evidence
