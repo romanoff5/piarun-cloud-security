@@ -1,5 +1,42 @@
 # PCI-10A branch progress
 
+## 2026-12-30 · PCI-10A.14
+
+- Resumed isolated `ticket-58` from `8d1b43d52f094a9ad8d0281d89297e2cf922050e` and continued the five existing files.
+  Preparation `40dd3aa2c5bd76c8aff4401b5a2907102dcb19df` adds `tests/pci_10a_schema1_candidate.py`,
+  `tests/test_pci_10a_reporting.py`, `tests/test_pci_10a_reporting_exceptions.py`, `tests/test_pci_10a_cli_boundary.py`, and
+  `.scratch/pci-10a/verify-reporting-package.py` plus `.scratch/pci-10a/verify-reporting-browser.py`.
+  Updated [architecture](architecture.md#pci-10a14-reporting-integration-proposal) and added
+  [provenance](../../docs/pci/ledger/pci10a-kubernetes-reporting-preparation.json). This follow-up records
+  [preparation evidence and blockers](issues/14-reporting.md#isolated-preparation-complete--2026-12-30).
+- The candidate recovers distinct named-member rows and checks counts, subject identities, duplicate members and unknown paths
+  against the compatible finding view. Exact modern exceptions survive reordering and readback and reject recreated resource instances.
+  The prepared CLI hands an explicitly selected file and context to the existing session without altering the file. The candidate wheel
+  preserves notices and depends on `kubernetes==37.0.3`. The real scanner entry points, shared codecs and dependency files were outside this slice.
+- Ran under Windows Python 3.14.4 with `pytest 9.2.0`, `mccabe 0.7.0`, `kubernetes 37.0.3` and `pip 26.0.1`. The repository
+  offline guard ran in a fresh `python -B -` process that rejected `ScoutSuite` and `piarun.providers.aws` imports. Focused preparation
+  tests passed **25** cases. The guarded regression selection below passed **673** cases with no skips, xfails or pytest warnings.
+  Python expanded the Kubernetes test pattern into explicit paths before invoking pytest.
+
+  ```text
+  -q --tb=short -p no:cacheprovider tests/test_pci_10a_*.py tests/contract/test_parts.py tests/contract/test_model.py tests/contract/test_evidence.py tests/contract/test_exceptions.py tests/contract/test_mapping_fields.py tests/contract/test_mapping_changes.py tests/contract/test_ledger.py tests/test_offline.py
+  ```
+
+- `py -3.14 -B .scratch/pci-10a/verify-reporting-browser.py` passed with local Playwright 1.63.0 and Chromium 153.0.8010.12.
+  The offline context denied requests and blocked service workers. Both codecs retained actionable evidence as escaped text.
+  `python -I -B .scratch/pci-10a/verify-reporting-package.py --builder <builder-python> --runtime <runtime-python>` built and installed
+  a 116-entry private wheel. The temporary Python 3.14 builder used the locally installed `setuptools 84.2.1` and the existing isolated
+  runtime had the pinned SDK. Build and installed smoke denied socket connections. Installation used a local wheel with `--no-index`
+  and `--no-deps`. Verified inventory, license files, dependencies, installed imports and finding round trip. The draft needed corrections
+  to its build metadata, namespace package discovery and transport import before the wheel check.
+- Scoped architecture metrics and boundary checks passed for 94 files. `python -B tools/pci_ledger.py` reported 683 governed files
+  and 116 entries. `python -B -m pip --disable-pip-version-check check` and `git diff --check` passed. No inherited Kubernetes source,
+  fixtures or templates were inspected.
+- Isolated preparation is complete. [Ticket 49](../pci-01r/issues/49-aws-gate.md) remains `needs-triage`, pending ticket 48, on
+  `main` and `origin/main` at `969190a1ee6bee87dc9984a9909fa59e092eb1ed`. Full PCI-10A.14 acceptance still needs AWS-only artifact
+  exclusion evidence, production compatibility/CLI/report coordination, historical restoration and cross-provider gates. The AWS
+  checkout was preserved. No production install, live assessment, workflow, push, merge or PCI-10A.15 work ran.
+
 ## 2026-12-30 · PCI-10A.13
 
 - Resumed isolated `ticket-58` from `0b25bdf28294375ad72165f219be529b185f9888` with local `origin/main` at
