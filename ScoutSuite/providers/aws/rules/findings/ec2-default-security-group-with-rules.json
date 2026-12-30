@@ -1,7 +1,12 @@
 {
-    "description": "Non-empty Rulesets for Default Security Groups",
-    "rationale": "The default security group created in each VPC comes with rules allowing all inbound traffic from instances assigned to the same security group, as well as all outbound traffic. In order to improve system hardening, you should remove all rules from the default security groups so that they restricts all traffic. Should an instance be created without custom security groups, it will inherit the default security group and be unable to communicate with other instances within the VPC until the required custom security groups are assigned.",
-    "remediation": "Ensure the default security group of every VPC restricts all traffic",
+    "description": "Default Security Group That Still Has Its Initial Rules",
+    "rationale": "The default group of this VPC permits what it did when AWS created it: all traffic between its members, and all traffic out. A resource that is started without a choice of a group gets these permissions, and probably nobody notices. Each finding stands for one direction, inbound or outbound, and does not say whether anything uses the group today.",
+    "remediation": "First look for network interfaces that use the group, also those of databases, load balancers and other services, and move them to security groups of their own. Only after that, open the group in the Amazon VPC console and remove the rules in both directions; the other order can interrupt running systems. The group cannot be deleted, but without rules it allows nothing. A resource that gets it by mistake is then cut off and attracts attention.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -19,30 +24,9 @@
             "reference": "4.3"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cis-controls.html#securityhub-cis-controls-4.3"
-    ],
     "dashboard_name": "Rulesets",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id",
-    "conditions": [
-        "and",
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.name",
-            "equal",
-            "default"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols",
-            "notEmpty",
-            ""
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.is_default_configuration",
-            "true",
-            ""
-        ]
-    ],
     "id_suffix": "default_with_rules",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -51,5 +35,11 @@
             "rules.ingress.protocols": "object",
             "rules.egress.protocols": "object"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["ec2.regions.id.vpcs.id.security_groups.id.name", "equal", "default"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols", "notEmpty", ""],
+        ["ec2.regions.id.vpcs.id.security_groups.id.is_default_configuration", "true", ""]
+    ]
 }

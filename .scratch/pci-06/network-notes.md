@@ -108,3 +108,42 @@ After batches 1 and 2 ran in the engine of the product, `conditions` changed in 
   - Without `Protocol`, the outcome is unknown, with one exception: if the default action goes to HTTPS, it is secure, because the listener would be secure with every protocol.
 - **Checks.** 139 new outcomes: nine other values of `Value` for each kind of load balancer, and fixed responses whose message contains one or both texts. All 2747 outcomes of batches 2 to 4 agree with the tables in my own evaluator. The corrections ran in the engine of the product, except for the later change of the listener rule.
 - **`elbv2-older-ssl-policy`** has a file since batch 5, see `NOTES-5.md`.
+
+## Batch 3: security groups
+
+Twelve files. `ec2-instance-types`, `ec2-security-group-whitelists-non-elastic-ips` and `ec2-security-group-opens-port-to-all` are not in `given/34/` and were not written.
+
+### Open questions
+
+1. **The three rules about known networks also look at outbound rules.** The requirement names no direction, so an outbound entry for a range of AWS is reported as well. AWS itself describes this use: allow outbound traffic only to its published ranges. My conditions follow the table. The titles say "Rule With a Network", and the rationale of `ec2-security-group-whitelists-aws` speaks of both directions. Should outbound entries be reported?
+2. **`ec2-security-group-whitelists-unknown-cidrs`, special ranges.** "Private" means the three IPv4 ranges. Private IPv6 addresses (`fd00::/8`), `100.64.0.0/10` and halves of the internet such as `0.0.0.0/1` are therefore reported here. The title is true for them. The halves can be reported twice, here and by the rules about all addresses.
+3. **`1-65535` for protocols without ports.** The requirement says that the key is `1-65535` if AWS names no ports. An inbound rule for such a protocol, for example number 50, then counts as "all ports", and three rules report it. Is that intended?
+
+None of these holds up a file.
+
+### Given texts
+
+No source contradicts one. Incomplete: the remediation of `ec2-security-group-opens-icmp-to-all` asks for a rule for path MTU discovery. AWS says that a security group lets these answers in without such a rule if the connection is tracked.
+
+### What I found
+
+- **The page `AWSEC2/latest/UserGuide/security-group-rules.html` has moved.** It leads to `vpc/latest/userguide/security-group-rules.html`, which is in `references` instead.
+- **Published ranges.** AWS does not publish the ranges of all services, and ranges that customers bring to AWS are not in the list. That other customers get addresses from it comes from the requirement; AWS says that services built on Amazon EC2 share its address space.
+- **Default group.** AWS adds the outbound rule for IPv6 only if the VPC has an IPv6 range.
+- **What sets each title apart.** "From Any Address", "Between Its Own Members", "an Inbound Rule for All Ports", "a Range of Ports", "the Plain Text Port of ...", "ICMP or ICMPv6"; for the groups "in Use With Its Initial Rules", "Still Has Its Initial Rules" and "Without a Known Use"; for the networks "From the AWS IP Address Ranges", "Not in Your List" and "Outside All Known Ranges".
+
+### Conditions
+
+- `ec2-default-security-group-with-rules`: see "Corrections".
+- `ec2-security-group-opens-port-range`: see "Corrections".
+- `ec2-security-group-whitelists-unknown-*`: with an empty list, `notInSubnets` has to be met for every network. The rule format does not say this in words. My evaluator does it that way; please confirm it in the engine.
+- `ec2-security-group-opens-plaintext-port`, given: it does not report the protocol `ALL` or all TCP ports. Other rules do.
+
+### Corrections
+
+After the run in the engine of the product, only `conditions` changed in two files.
+
+- **`ec2-default-security-group-with-rules`.** `protocols` is asked with `notEmpty` instead of `lengthMoreThan`. No value now counts as not empty, and so does every other value that is not an empty list or object, for example a text or a number.
+- **`ec2-security-group-opens-port-range`.** The pattern is `[0-9]+-[0-9]+` without `$`. The key only has to begin with a range; what follows does not matter. `0-65535` and `1-65535` are still left out if they are the whole key.
+
+All 2743 outcomes of batches 2 to 4 and the 3118 of batch 5 agree with the updated tables in my own evaluator. The corrected conditions have not run in the engine of the product.

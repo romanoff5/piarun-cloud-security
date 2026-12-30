@@ -1,7 +1,12 @@
 {
-    "description": "Default Security Groups in Use",
-    "rationale": "The use of default security groups can indicate a lack of intentional enforcement of the principle of least privilege. Use custom security groups to ensure you are properly minimizing privilege and access.",
-    "remediation": "Ensure resources are not within default security groups. Instead, create a custom security group tailored to each resource needs.",
+    "description": "Default Security Group in Use With Its Initial Rules",
+    "rationale": "AWS puts a resource into this group if nobody chooses another one, so systems that have nothing to do with each other can meet here. The initial rules let each member reach all the others on every port, which helps somebody who has taken over one of them. Further rules may have been added since; the finding does not say which resources use the group or whether they belong together.",
+    "remediation": "Create a security group for each role that allows only the traffic it needs, and assign it to the resources that now use the default group. Do this before you change any rule, because connections that depend on the initial rules can break. Then remove the inbound and outbound rules of the default group in the Amazon VPC console; the group itself has to stay. Name a security group in every template and script, so that new resources do not end up in the default group again.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -19,29 +24,8 @@
             "reference": "4.3"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-cis-controls.html#securityhub-cis-controls-4.3"
-    ],
     "dashboard_name": "Security groups",
     "path": "ec2.regions.id.vpcs.id.security_groups.id",
-    "conditions": [
-        "and",
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.name",
-            "equal",
-            "default"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.",
-            "withKey",
-            "used_by"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.is_default_configuration",
-            "true",
-            ""
-        ]
-    ],
     "id_suffix": "default_in_use",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -50,5 +34,11 @@
             "name": "string",
             "is_default_configuration": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["ec2.regions.id.vpcs.id.security_groups.id.name", "equal", "default"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.", "withKey", "used_by"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.is_default_configuration", "true", ""]
+    ]
 }

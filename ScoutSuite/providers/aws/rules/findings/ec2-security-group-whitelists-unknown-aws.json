@@ -1,20 +1,18 @@
 {
-    "description": "Security Group Whitelists Unknown AWS CIDRs",
-    "rationale": "This configuration goes against organizational policies.",
+    "description": "Security Group Rule With an AWS Network That Is Not in Your List",
+    "rationale": "The network belongs to AWS, and you have not named it to the scanner as known; if you gave no list, which is normal, every AWS network is reported here. Other customers can run servers at such addresses, and then the entry trusts people you do not know. What belongs to AWS is taken from a stored copy, while the original changes from time to time.",
+    "remediation": "Find out who uses the network, for example with VPC flow logs, because connections stop when the entry is gone. For systems of your own, replace it with a security group or with your exact Elastic IP address, and tell the scanner about this address in your list. For a service of AWS, use its AWS-managed prefix list or a VPC endpoint if there is one. Remove the entry if nobody can explain it.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-aws-managed-prefix-lists.html"
+    ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
     "conditions": [
         "and",
-        [
-            "this",
-            "inSubnets",
-            "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"
-        ],
-        [
-            "this",
-            "notInSubnets",
-            "_IP_RANGES_FROM_FILE_(ip-ranges-from-args, [])"
-        ]
+        ["this", "inSubnets", "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"],
+        ["this", "notInSubnets", "_IP_RANGES_FROM_FILE_(ip-ranges-from-args, [])"]
     ]
 }

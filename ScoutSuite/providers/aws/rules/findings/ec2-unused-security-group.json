@@ -1,12 +1,23 @@
 {
-    "description": "Unused Security Group",
-    "rationale": " Non-default security groups were defined which were unused and may not be required. This being the case, their existence in the configuration increases the risk that they may be inappropriately assigned. The unused security groups should be reviewed and removed if no longer required.",
+    "description": "Security Group Without a Known Use",
+    "rationale": "Nothing that the scan has read uses this group, so its rules protect or open nothing at the moment. Somebody can choose it later because the name fits, and then ports are open that nobody has reviewed for a long time. This is no proof that the group is free: a launch template, or a service outside of the scan, may still refer to it.",
     "remediation": "Confirm that no launch template, Auto Scaling group, other security group or infrastructure code refers to the group, then delete it. Remove it from the infrastructure code first, or it will be created again.",
     "references": [
-        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/deleting-security-groups.html"
     ],
     "dashboard_name": "Security groups",
     "path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "name": "string",
+            "usage_inventory_status": [
+                "complete"
+            ]
+        }
+    },
     "conditions": [
         "and",
         [
@@ -24,15 +35,5 @@
             "notEqual",
             "failed"
         ]
-    ],
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
-        "fields": {
-            "name": "string",
-            "usage_inventory_status": [
-                "complete"
-            ]
-        }
-    }
+    ]
 }

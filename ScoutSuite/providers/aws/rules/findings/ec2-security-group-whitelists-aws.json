@@ -1,18 +1,15 @@
 {
-    "description": "Security Group Whitelists AWS CIDRs",
-    "rationale": "The AWS IP ranges contain addresses which can be assigned to EC2 instances in any AWS account, as well as services which can be used to interact with any AWS account. Consequently, allowing these ranges potentially exposes your AWS account to external interactions.",
+    "description": "Security Group Rule With a Network From the AWS IP Address Ranges",
+    "rationale": "This entry treats addresses of AWS as if they were a known partner, but AWS lends many of them to its customers, so the server at the other end can belong to a stranger. An inbound entry lets that server in on the open ports, and an outbound one lets data go there. An address that you rent yourself is reported too; besides, AWS changes its ranges, and the scanner compares with a copy that can be behind.",
     "remediation": "Remove the AWS-owned ranges: they include addresses that any AWS customer can use. Allow a security group, a VPC endpoint, an AWS-managed prefix list for the specific service, or your own Elastic IP addresses instead.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-aws-managed-prefix-lists.html"
+    ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
-    "conditions": [
-        "and",
-        [
-            "this",
-            "inSubnets",
-            "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
@@ -20,5 +17,9 @@
             "rules.ingress.protocols": "object",
             "rules.egress.protocols": "object"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["this", "inSubnets", "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"]
+    ]
 }

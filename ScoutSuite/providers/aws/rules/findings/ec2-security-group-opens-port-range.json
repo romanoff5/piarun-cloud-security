@@ -1,42 +1,14 @@
 {
-    "description": "Security Group Uses Port Range",
-    "rationale": "It was found that the security group was using port ranges. Sometimes, ranges could include unintended ports that should not be exposed. As a result, when possible, explicit port lists should be used instead",
+    "description": "Security Group With an Inbound Rule for a Range of Ports",
+    "rationale": "All ports of the range are open to the source of this permission, whether or not anything is meant to answer there. A program that starts to listen on one of them is reachable at once, without another look at the security group. Some services do need a range; the rule knows neither which ports are in use nor how narrow the source is.",
     "remediation": "Replace the range with the individual ports the workload serves. If the range is required, for example for passive FTP or RPC, keep it as narrow as possible and limit the source.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+    ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
-    "conditions": [
-        "and",
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id",
-            "equal",
-            "ingress"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id",
-            "containAtLeastOneOf",
-            [
-                "ALL",
-                "UDP",
-                "TCP"
-            ]
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
-            "match",
-            "[0-9]+-[0-9]+"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
-            "notEqual",
-            "0-65535"
-        ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
-            "notEqual",
-            "1-65535"
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
@@ -44,5 +16,12 @@
             "rules.ingress.protocols": "object",
             "rules.egress.protocols": "object"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id", "equal", "ingress"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "containAtLeastOneOf", ["ALL", "TCP", "UDP"]],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "containNoneOf", ["0-65535", "1-65535"]],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "match", "[0-9]+-[0-9]+"]
+    ]
 }
