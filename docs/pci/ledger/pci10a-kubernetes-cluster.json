@@ -1,7 +1,7 @@
 {
   "component": "Kubernetes cluster and admission configuration rules",
   "ticket": ".scratch/pci-10a/issues/10-cluster.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "component",
   "files": [
     "piarun/rules/kubernetes/cluster.py",
@@ -19,16 +19,18 @@
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/security/pod-security-admission/", "used_for": "Namespace enforcement level and version labels"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/", "used_for": "Policy and binding intersection, deny actions and parameter omission handling"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/admissionregistration/validating-admission-policy-v1/", "used_for": "v1 request matching and failurePolicy default"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/predicates/rules/rules.go", "used_for": "PCI-10A.18: how the API server matches resource and subresource patterns, read on 2026-12-30"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/releases/version-skew-policy/", "used_for": "Kubelet limits across a mixed control plane"},
     {"type": "provider-documentation", "reference": "https://kubernetes.io/releases/", "used_for": "Release and patch policy concepts, with dated catalogues supplied as input"},
     {"type": "local-code", "reference": "piarun/rules/contract.py and piarun/providers/kubernetes/resource_fields.py", "used_for": "Existing rule, projected evidence and collection contracts"}
   ],
   "decisions": [
     "Only completed projected lists establish absence and only verified version inputs establish support or skew conclusions.",
-    "Keep unobserved conditions, expression behavior, parameter objects and runtime enforcement outside admission conclusions."
+    "Keep unobserved conditions, expression behavior, parameter objects and runtime enforcement outside admission conclusions.",
+    "PCI-10A.18: a pattern `name/*` also matches a request for the resource itself, because the server gives such a request an empty subresource."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.10 coverage and projection matrix"},
-  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex (PCI-10A.10); Claude Code (Claude Opus 5.6) (repair PCI-10A.18 in admission_matching.py)", "input": "Approved PCI-10A.10 coverage and projection matrix; ticket PCI-10A.18 and the API server matcher"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected. The session of PCI-10A.18 read the independent Piarun rules and tests, the ticket and the Kubernetes source named above. It opened no inherited file or history; whole-tree gates processed those files and printed only counts."},
   "reviewer": "pending",
   "limits": "Declarations and projected versions only. No admission execution, node shell, cloud API, hidden control-plane inspection or parameter retrieval."
 }

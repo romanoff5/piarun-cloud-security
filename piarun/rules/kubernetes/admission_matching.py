@@ -17,9 +17,9 @@ def _tokens(rule: Mapping, name: str, *, core: bool = False) -> tuple[str, ...]:
 
 
 def _resource_matches(patterns: tuple[str, ...], resource: str) -> bool:
+    """Match like the API server: a request without a subresource has an empty one, which `name/*` also covers."""
     name, slash, subresource = resource.partition('/')
-    expected = {resource, '*/*'}
-    expected.update((f'{name}/*', f'*/{subresource}') if slash else ('*',))
+    expected = {resource, f'{name}/*', '*/*', f'*/{subresource}' if slash else '*'}
     return any(pattern in expected for pattern in patterns)
 
 
