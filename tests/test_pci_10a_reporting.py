@@ -149,8 +149,9 @@ def test_unknown_at_resource_root_does_not_replace_a_flag_observation(candidate,
     payload = to_schema_1(replace(result_set, findings=(finding,)))
     restored, = from_schema_1(payload).results.findings
     assert _named_items(restored) == _named_items(finding)
-    monkeypatch.setattr(schema_1, 'read_finding', read_finding)
-    fallback, = from_schema_1(payload).results.findings
+    with monkeypatch.context() as patch:
+        patch.setattr(schema_1, 'read_finding', read_finding)
+        fallback, = from_schema_1(payload).results.findings
     assert fallback.numbers == finding.numbers
     assert fallback.flagged[0].evidence == flagged.evidence
 

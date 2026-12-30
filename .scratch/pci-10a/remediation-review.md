@@ -28,3 +28,6 @@ account for the intervening 213 tests and remain outside this remediation. Owner
 Execution order remains .30 → .21 → .22 → .23 → .24 → .26 → .20 → .28 → .27 → .25 → .29. Work is isolated to `ticket-58`.
 [Ticket 49](../pci-01r/issues/49-aws-gate.md) continues to govern production integration. Validation covers observed declarations and
 the isolated report candidate. The original audit probes were excluded from the independently authored tests.
+
+For .25, a server upgrade is contextual unless the control assesses that version as its offending value. CL-01 retains the checked
+server version in the violation identity so that approval of a particular version cannot transfer to another unsupported version.

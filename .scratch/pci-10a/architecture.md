@@ -104,9 +104,10 @@ Candidate readback rejects old KSPM evidence when recorded counts show a loss th
 synthetic object-level schema 1 fixtures still use the existing behavior. Historical schema 0 restoration and old-report parity
 remain subject to integration tests. Keep original archives immutable.
 
-An opt-in member key uses the stable cluster, resource path, observed UID, named member, setting and decision evidence. The test
-candidate uses the existing exact exception machinery and follows member reordering. A recreated object has a different UID and
-does not inherit the exception. The proposal requires explicit provider dispatch before production integration. Historical exception
+An opt-in `k2:` exception key uses the rule, stable cluster, resource path, observed UID, optional named member, setting and violation.
+Missing-object items use the named target within the cluster. The candidate requires an exact keyed exception for every insecure item.
+Non-violation version and profile context does not affect the key. A recreated object has a different UID and does not inherit the
+exception. The shared engine still permits path-only entries. Production integration requires opt-in enforcement of keyed exceptions. Historical exception
 identifiers have no automatic mapping. The independent [external contracts](../../docs/pci/EXTERNAL-CONTRACTS.md) govern CLI flags,
 status codes and paths. The isolated argument handoff requires an approved file and context. A synthetic browser view verifies escaped
 evidence after both codecs. Production rendering must independently preserve escaping and offline operation.

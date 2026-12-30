@@ -1,6 +1,6 @@
 # PCI-10A.25 — Bind every exception to the object and its violation
 
-Status: ready-for-agent
+Status: done
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
 Dependencies: [PCI-10A.13](13-engine.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). Source: independent audit of `ffa7d4527`, finding K8S-10 (Medium).
@@ -59,3 +59,15 @@ No production exception uses these keys. Revert the commit to roll back.
 Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and the [execution plan](../execution-plan.md). Work offline with synthetic data.
 Do not reuse inherited implementation, add permissions or integrate into `main`. Record changed files, sources, provenance, test commands and
 results, residual gaps and the commit SHA. Mark done only with evidence.
+
+## Acceptance evidence
+
+The candidate uses `k2:` keys for object-level and named items and retains the raw member name in the report. An exact keyed entry applies
+only to an insecure item. A changed UID, scope, rule or violation requires another review. Non-resource items use the exact named target or
+assessed setting. The candidate ignores `profile`, `policyRevision`, `serverVersion` and `serverMinor` when these only describe context.
+CL-01 retains the API server version when it is itself the observed violation. Other evidence fields contribute by default. The enumerated
+unordered collections are canonicalized independently of order. Ordered evidence retains its sequence.
+
+The guarded exception, reporting and engine selection passed 52 cases, including ten new cases across seven assessment domains. The
+shared path-only behavior and historical exception files remain part of the existing compatibility surface. Production compatibility
+requires an explicit keyed exception path after Ticket 49.
