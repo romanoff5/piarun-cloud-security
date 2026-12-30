@@ -1,7 +1,7 @@
 {
   "component": "Kubernetes identity and access rules",
   "ticket": ".scratch/pci-10a/issues/08-identity.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "component",
   "files": [
     "piarun/rules/kubernetes/identity.py",
@@ -17,14 +17,19 @@
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/", "used_for": "ServiceAccount assignment and automount precedence"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/", "used_for": "Projected token configuration and requested duration"},
     {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/reference/access-authn-authz/authentication/", "used_for": "Declared subjects and impersonation resources"},
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/19-constrained-impersonation.md", "used_for": "Verbs, resources and limits of the decision on constrained impersonation"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/tree/v1.37.4/staging/src/k8s.io/apiserver/pkg/endpoints/filters/impersonation", "used_for": "PCI-10A.19: verb, API group and resource of each authorization check (mode.go, impersonation.go), read on 2026-12-30"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/apis/rbac/v1/evaluation_helpers.go", "used_for": "PCI-10A.19: exact and wildcard matching of verbs, groups and resources, read on 2026-12-30"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/apiserver/pkg/features/kube_features.go", "used_for": "PCI-10A.19: ConstrainedImpersonation is Beta and on by default since 1.36"},
     {"type": "local-code", "reference": "piarun/rules/contract.py and piarun/providers/kubernetes/resource_fields.py", "used_for": "Independent Rule, Inventory and evidence projection contracts"}
   ],
   "decisions": [
     "Scope approvals to exact role permissions, binding subjects and workload token declarations.",
-    "Use normalized inventory and retain confirmed findings alongside gaps. Never collect credential values or probe authorization."
+    "Use normalized inventory and retain confirmed findings alongside gaps. Never collect credential values or probe authorization.",
+    "PCI-10A.19: keep verb, API group and resource together for each impersonation mode; judge the identity grant without the action grant."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.08 matrix and projected evidence"},
-  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected."},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex (PCI-10A.08); Claude Code (Claude Opus 5.6) (PCI-10A.19 in rbac_permissions.py)", "input": "Approved PCI-10A.08 matrix and projected evidence; ticket PCI-10A.19"},
+  "exposure": {"level": "none", "detail": "No inherited Kubernetes source, authentication, rules, descriptions, templates or fixtures were inspected. The session of PCI-10A.19 read the independent Piarun rules and tests, the ticket and the Kubernetes sources named above. It opened no inherited file or history; whole-tree gates processed those files and printed only counts."},
   "reviewer": "pending",
   "limits": "Declaration evidence only. Managed authorization, group expansion, token issuance and current runtime access are unverified."
 }

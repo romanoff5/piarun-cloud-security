@@ -1,22 +1,24 @@
 {
   "component": "Kubernetes identity and access contract tests",
   "ticket": ".scratch/pci-10a/issues/08-identity.md",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "kind": "contract-test",
   "files": [
     "tests/test_pci_10a_identity.py",
     "tests/test_pci_10a_identity_rbac.py",
-    "tests/test_pci_10a_identity_tokens.py"
+    "tests/test_pci_10a_identity_tokens.py",
+    "tests/test_pci_10a_impersonation.py"
   ],
   "sources": [
     {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md and .scratch/pci-10a/permissions-v1.md", "used_for": "Independent expectations for outcomes, observations and forbidden data"},
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/19-constrained-impersonation.md", "used_for": "Expected verb and resource pairs, written by hand"},
     {"type": "local-code", "reference": "tests/test_pci_10a_collection.py and piarun/rules/contract.py", "used_for": "Synthetic projected pages and the shared assessment contract"}
   ],
   "decisions": [
     "Exercise all four outcomes, exact scope and approval matching, RBAC and workload defaults, partial evidence and token-value rejection."
   ],
-  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex", "input": "Approved PCI-10A.08 controls and synthetic projector contract"},
-  "exposure": {"level": "none", "detail": "All fixtures are synthetic and independently authored. No inherited Kubernetes implementation or fixture material was inspected."},
+  "author": {"responsible": "Repository owner", "tool": "OpenAI Codex (PCI-10A.08); Claude Code (Claude Opus 5.6) (test_pci_10a_impersonation.py)", "input": "Approved PCI-10A.08 controls and synthetic projector contract; ticket PCI-10A.19"},
+  "exposure": {"level": "none", "detail": "All fixtures are synthetic and independently authored. No inherited Kubernetes implementation or fixture material was inspected. The session of PCI-10A.19 had also read the implementation it repairs; its expected results come from the ticket table and the Kubernetes source."},
   "reviewer": "pending",
   "limits": "Offline synthetic validation and schema 1 evidence round trip. No live authentication or authorization probes."
 }

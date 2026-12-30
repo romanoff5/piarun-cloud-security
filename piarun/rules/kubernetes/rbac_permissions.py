@@ -82,18 +82,41 @@ def credentials(rule: PolicyRule) -> bool:
     return secrets or issuance
 
 
+_AUTHENTICATION = 'authentication.k8s.io'
+_USER_INFO = 'impersonate:user-info'
+# Constrained impersonation: each verb and the resources that the API server asks for with it.
+_CONSTRAINED = {
+    _USER_INFO: ('users', 'groups', 'uids'),  # and userextras/<key>
+    'impersonate:serviceaccount': ('serviceaccounts',),
+    'impersonate:arbitrary-node': ('nodes',),
+    'impersonate:associated-node': ('nodes',),
+}
+
+
 def delegated(rule: PolicyRule) -> bool:
     if rule.verbs & {'bind', 'escalate', '*'} and any(_allows(rule, RBAC, name) for name in ('roles', 'clusterroles')):
         return True
+    return _impersonates(rule) or _impersonates_constrained(rule)
+
+
+def _impersonates(rule: PolicyRule) -> bool:
     if not rule.verbs & {'impersonate', '*'}:
         return False
     if any(_allows(rule, '', name) for name in ('users', 'groups', 'serviceaccounts')):
         return True
-    return _allows(rule, 'authentication.k8s.io', 'uids') or _user_extras(rule)
+    return _allows(rule, _AUTHENTICATION, 'uids') or _user_extras(rule)
+
+
+def _impersonates_constrained(rule: PolicyRule) -> bool:
+    """An identity grant only. The action grant `impersonate-on:` can be in another role, and alone it gives no power."""
+    if rule.verbs & {_USER_INFO, '*'} and _user_extras(rule):
+        return True
+    return any(_allows(rule, _AUTHENTICATION, name) for verb, resources in _CONSTRAINED.items()
+               if rule.verbs & {verb, '*'} for name in resources)
 
 
 def _user_extras(rule: PolicyRule) -> bool:
-    return bool(rule.api_groups & {'authentication.k8s.io', '*'}) and any(
+    return bool(rule.api_groups & {_AUTHENTICATION, '*'}) and any(
         resource == '*' or resource.startswith(('userextras/', '*/')) for resource in rule.resources
     )
 

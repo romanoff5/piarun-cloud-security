@@ -1,7 +1,8 @@
 # KSPM security coverage matrix v1.2
 
 Revision v1.2 (2026-12-30) changes results, not IDs, evidence projections or permissions. Workloads without a declared operating system are
-assessed ([PCI-10A.17](issues/17-pod-os-scope.md), approved by the owner). Records dated before it refer to v1.1.
+assessed ([PCI-10A.17](issues/17-pod-os-scope.md), approved by the owner). `KSPM-ID-05` recognises constrained impersonation
+([PCI-10A.19](issues/19-constrained-impersonation.md)). Records dated before it refer to v1.1.
 
 Verified 2026-12-29 for [PCI-10A.02](issues/02-coverage.md). This specification implements the [programme charter](../pci-programme/spec.md)
 requirements for independent behavior, actionable evidence and testable compatibility. These IDs name Piarun requirements. Rule IDs, levels
@@ -72,9 +73,27 @@ changes only the specification. It establishes no production rule or exception i
 | `KSPM-ID-02` | Restrict wildcard RBAC rules. [RBAC](#rbac) | Role rules, verbs, API groups, resources/subresources, non-resource paths, resource names and aggregate rules. P02, P12. | Definitions covered by a wildcard policy including approved managed roles. | **Secure** known rules comply. **Insecure** an unapproved wildcard is declared. **Unknown** required rules, aggregate or policy are missing. **Not applicable** no covered roles in complete scope. | A role definition is potential permission. ID-01 addresses binding relationships. | [08](issues/08-identity.md) |
 | `KSPM-ID-03` | Limit automatic API token mounts. [SA](#sa), [RBAC](#rbac) | Pod/template service account, Pod and ServiceAccount automount flags, documented defaults. W, P01, P21 for defaults. | Workloads with a policy on automatic API credentials. | **Secure** effective automount complies. **Insecure** an unapproved automatic mount is enabled. **Unknown** required ServiceAccount, workload fields or defaults are unobserved. **Not applicable** no covered workloads in complete scope. | Pod override precedes ServiceAccount setting, followed by the versioned default. ID-06 covers explicit projections. | [08](issues/08-identity.md) |
 | `KSPM-ID-04` | Restrict RBAC rules for credential-bearing resources. [RBAC](#rbac), [SENSITIVE](#sensitive) | Role rule resources, verbs, resource names and scope for Secret access or service-account token issuance. P02, P12. | Role definitions covered by an approved credential-access policy. | **Secure** sensitive permission rules comply. **Insecure** an unapproved sensitive rule is observed. **Unknown** required rule, scope or policy is unavailable. **Not applicable** no covered roles. | Uses permission declarations. The scanner requests no Secrets, credentials or token operations. | [08](issues/08-identity.md) |
-| `KSPM-ID-05` | Restrict delegated authorization powers. [RBAC](#rbac) | Role rules for explicit bind, escalate and impersonate grants and relevant API group, scope and resource-name bounds. P02, P12. | Roles covered by an approved delegated-authorization policy. | **Secure** relevant grants are approved or absent on complete evidence. **Insecure** an unapproved grant is defined. **Unknown** relevant rule or approval is missing. **Not applicable** no covered roles. | A definition does not establish that a principal holds the power. No impersonation or live authorization probes. | [08](issues/08-identity.md) |
+| `KSPM-ID-05` | Restrict delegated authorization powers. [RBAC](#rbac), [constrained impersonation](#constrained-impersonation) | Role rules for explicit bind, escalate and impersonate grants, including the [constrained verbs](#constrained-impersonation), and relevant API group, scope and resource-name bounds. P02, P12. | Roles covered by an approved delegated-authorization policy. | **Secure** relevant grants are approved or absent on complete evidence. **Insecure** an unapproved grant is defined. **Unknown** relevant rule or approval is missing. **Not applicable** no covered roles. | A definition does not establish that a principal holds the power. No impersonation or live authorization probes. | [08](issues/08-identity.md) |
 | `KSPM-ID-06` | Restrict explicit service-account token projections. [SA](#sa), [AUTH](#auth) | Projection presence, configured audience classification and requested duration, without reading a token. W, P21 for defaults. | Workloads covered by policy on explicit projections. | **Secure** projections are absent or comply. **Insecure** an unapproved projection or parameter is declared. **Unknown** required settings, defaults or policy are unresolved. **Not applicable** no covered workloads. | The declaration does not establish issuance, expiry or claim contents. Cloud identity remains separate. | [08](issues/08-identity.md) |
 | `KSPM-ID-07` | Restrict bindings to broad subject groups. [RBAC](#rbac), [AUTH](#auth) | Binding subject kind/name, reference and scope, and applicable exemptions. P03, P13. | Bindings covered by an approved group policy, including approved discovery grants. | **Secure** declared groups comply. **Insecure** a profile-prohibited group is bound. **Unknown** scope or approvals lack evidence. **Not applicable** no bindings in covered scope. | Only configured Kubernetes subjects. No external group expansion. | [08](issues/08-identity.md) |
+
+#### Constrained impersonation
+
+Kubernetes has constrained impersonation behind the feature gate `ConstrainedImpersonation`, Beta and on by default since 1.36. `KSPM-ID-05`
+flags an unapproved rule with one of these verbs, or `*`, on a resource of that verb. All resources are in `authentication.k8s.io`. Sources
+of v1.37.4, checked on 2026-12-30: [impersonation filter](https://github.com/kubernetes/kubernetes/tree/v1.37.4/staging/src/k8s.io/apiserver/pkg/endpoints/filters/impersonation)
+and [RBAC matching](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/apis/rbac/v1/evaluation_helpers.go).
+
+| Verb | Resources |
+|---|---|
+| `impersonate:user-info` | `users`, `groups`, `uids`, `userextras/<key>` |
+| `impersonate:serviceaccount` | `serviceaccounts` |
+| `impersonate:arbitrary-node` | `nodes` |
+| `impersonate:associated-node` | `nodes`, limited by the server to the node of the requesting ServiceAccount |
+
+A constrained request also needs an action grant `impersonate-on:<mode>:<verb>`, often in another role. The result describes the identity
+grant and does not depend on the action grant, which alone gives no power and is not flagged. It does not depend on the server version. For
+`impersonate:associated-node` the server asks for the resource name `*`, so a rule limited to node names is flagged although it has no effect.
 
 ### Workload isolation
 
