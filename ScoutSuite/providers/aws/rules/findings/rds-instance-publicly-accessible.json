@@ -1,20 +1,12 @@
 {
-    "description": "RDS Instance Publicly Accessible",
-    "rationale": "Instances should not be publicly accessible as this risks exposing sensitive data.",
+    "description": "RDS DB Instance With a Public IP Address",
+    "rationale": "Outside its VPC, the endpoint name of this DB instance leads to a public IP address, so anyone on the internet can find it and try to connect. If the network lets them through, only the login of the database stands between a stranger and the data. The rule looks neither at the VPC security group nor at the routes, and each of them can still block the connection.",
     "remediation": "Set the instance to not publicly accessible and place it in private subnets. Limit its security group to the application security groups. Give administrators access through Session Manager port forwarding, a VPN or a bastion host.",
     "references": [
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html#USER_VPC.Hiding"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.instances.id.PubliclyAccessible",
-            "true",
-            ""
-        ]
-    ],
     "id_suffix": "PubliclyAccessible",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -22,5 +14,9 @@
         "fields": {
             "PubliclyAccessible": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["PubliclyAccessible", "true", ""]
+    ]
 }

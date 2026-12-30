@@ -1,26 +1,12 @@
 {
-    "description": "Auto Minor Version Upgrade Disabled",
-    "rationale": "Auto Minor Version Upgrade is a feature that you can enable to have your database automatically upgraded when a new minor database engine version is available. Minor version upgrades often patch security vulnerabilities and fix bugs, and therefor should be applied.",
+    "description": "RDS DB Instance Left Out of Automatic Minor Upgrades",
+    "rationale": "Minor versions bring security fixes for the database engine, and this DB instance does not get them automatically. Until somebody installs them, a person who can reach the database can use a fault that is already publicly known. The rule does not see which version runs or whether Amazon RDS forces an upgrade, as it does for grave security problems, and it skips SQL Server Standard Edition.",
     "remediation": "Enable automatic minor version upgrades and choose a maintenance window that suits the application. If upgrades must be tested first, keep the setting off, record an exception and define who applies minor versions and how soon.",
     "references": [
-        "https://aws.amazon.com/blogs/database/best-practices-for-upgrading-amazon-rds-to-major-and-minor-versions-of-postgresql/",
-        "https://aws.amazon.com/about-aws/whats-new/2018/12/amazon-rds-enhances-auto-minor-version-upgrades/"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Upgrading.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.instances.id.AutoMinorVersionUpgrade",
-            "false",
-            ""
-        ],
-        [
-            "rds.regions.id.vpcs.id.instances.id.Engine",
-            "notEqual",
-            "sqlserver-se"
-        ]
-    ],
     "id_suffix": "AutoMinorVersionUpgrade",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -28,5 +14,10 @@
         "fields": {
             "AutoMinorVersionUpgrade": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["AutoMinorVersionUpgrade", "false", ""],
+        ["Engine", "notEqual", "sqlserver-se"]
+    ]
 }

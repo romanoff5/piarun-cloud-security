@@ -1,25 +1,14 @@
 {
-    "description": "SSL Not Required",
-    "rationale": "Parameter groups associated with Redshift clusters should have the \"require_ssl\" parameter enabled, to ensure that data in transit is encrypted.<br><br><b>Note</b> that this rule will only flag non-default parameter groups, as default parameter groups cannot be modified. It is recommended to use custom groups and configure them according to security best practice.",
+    "description": "Redshift Parameter Group That Permits Connections Without TLS",
+    "rationale": "A cluster with this parameter group also accepts clients that connect without TLS, which Amazon Redshift calls SSL. Somebody who can listen on the network between such a client and the cluster can read what they exchange, such as queries and their results. The finding does not tell which clusters have this group, or whether any client leaves out TLS in practice.",
     "remediation": "Set require_ssl to true in a custom parameter group, associate it with the cluster and reboot the cluster. Before that, confirm in the connection log that all clients connect with TLS.",
     "references": [
-        "https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-ssl-support.html"
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-ssl-support.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html"
     ],
     "dashboard_name": "Parameter Groups",
     "path": "redshift.regions.id.parameter_groups.id",
-    "conditions": [
-        "and",
-        [
-            "redshift.regions.id.parameter_groups.id.is_default",
-            "false",
-            ""
-        ],
-        [
-            "redshift.regions.id.parameter_groups.id.parameters.require_ssl.value",
-            "false",
-            ""
-        ]
-    ],
     "id_suffix": "require_ssl",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -32,5 +21,10 @@
                 false
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["is_default", "false", ""],
+        ["parameters.require_ssl.value", "false", ""]
+    ]
 }

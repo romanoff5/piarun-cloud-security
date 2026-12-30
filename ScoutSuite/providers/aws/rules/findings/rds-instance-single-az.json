@@ -1,20 +1,15 @@
 {
-    "description": "Single AZ RDS Instance",
-    "rationale": "In case of failure, with a single-AZ deployment configuration, should an availability zone specific database failure occur, Amazon RDS can not automatically fail over to the standby availability zone.",
+    "description": "RDS DB Instance Not Deployed as Multi-AZ",
+    "rationale": "If this DB instance or its Availability Zone fails, or maintenance takes it down, no standby takes over, and applications wait until it is back. How much that costs depends on how long they can do without the database. For Amazon Aurora the finding says less: the cluster keeps copies of the data in several zones in any case, and a reader instance can take over, which is not checked here.",
     "remediation": "Convert production instances to a Multi-AZ deployment. Do it in a quiet period, because the conversion can raise latency. Record an exception for development or other instances whose recovery objectives allow restoring from backup.",
     "references": [
-        "https://aws.amazon.com/rds/features/multi-az/"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Migrating.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.instances.id.MultiAZ",
-            "false",
-            ""
-        ]
-    ],
     "id_suffix": "MultiAZ",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -22,5 +17,9 @@
         "fields": {
             "MultiAZ": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["MultiAZ", "false", ""]
+    ]
 }

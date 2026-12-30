@@ -1,27 +1,13 @@
 {
-    "description": "Short Backup Retention Period",
-    "rationale": "The backup retention period is a period of time between 0 and 35 days for which you can perform a point-in-time restore. Setting the backup retention period to 0 disables automated backups.<br><br>It is recommended that the retention period is set to at least 30 days. Having a short retention period will impact how far back in time the database can be restored to, and may affect integrity and availability of data.",
+    "description": "Automated Backups of an RDS DB Instance Kept for Under 30 Days",
+    "rationale": "Automated backups of this DB instance are set to expire in less than 30 days. If a wrong change is noticed only after they are gone, the state before it cannot be restored from them, and the repair takes longer or depends on copies unknown to the rule. The 30 days come from the profile and not from AWS: Amazon RDS accepts periods up to 35 days.",
     "remediation": "Raise the backup retention period to what your recovery and compliance requirements state, up to 35 days. Use AWS Backup for longer retention. Record an exception for instances that need less.",
     "references": [
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
-        "https://aws.amazon.com/rds/details/backup/",
-        "https://aws.amazon.com/rds/faqs/"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.instances.id.BackupRetentionPeriod",
-            "moreThan",
-            "0"
-        ],
-        [
-            "rds.regions.id.vpcs.id.instances.id.BackupRetentionPeriod",
-            "lessThan",
-            "30"
-        ]
-    ],
     "id_suffix": "BackupRetentionPeriod",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -29,5 +15,10 @@
         "fields": {
             "BackupRetentionPeriod": "number"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["BackupRetentionPeriod", "moreThan", "0"],
+        ["BackupRetentionPeriod", "lessThan", "30"]
+    ]
 }

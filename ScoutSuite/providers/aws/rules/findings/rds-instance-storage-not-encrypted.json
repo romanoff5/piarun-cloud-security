@@ -1,20 +1,14 @@
 {
-    "description": "Instance Storage Not Encrypted",
-    "rationale": "Data-at-rest should be encrypted.",
+    "description": "RDS DB Instance With Storage Encryption Reported as Off",
+    "rationale": "Amazon RDS reports this DB instance as not encrypted at rest, and its logs, automated backups and snapshots share that state. Somebody who gets at them without using the database can read the data, but this takes a second fault, such as a snapshot shared with the wrong account. With Amazon Aurora, the report can look like this although a key owned by AWS encrypts the data: <code>StorageEncryptionType</code> tells the difference, and the rule does not read it.",
     "remediation": "An unencrypted instance cannot be encrypted in place. Take a snapshot, copy it with a KMS key, restore a new instance from the encrypted copy, and switch the application over in a maintenance window. Delete the old instance and its unencrypted snapshots after verification.",
     "references": [
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBCluster.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html"
     ],
     "dashboard_name": "Instances",
     "path": "rds.regions.id.vpcs.id.instances.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.instances.id.StorageEncrypted",
-            "false",
-            ""
-        ]
-    ],
     "id_suffix": "StorageEncrypted",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -22,5 +16,9 @@
         "fields": {
             "StorageEncrypted": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["StorageEncrypted", "false", ""]
+    ]
 }

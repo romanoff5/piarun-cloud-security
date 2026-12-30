@@ -1,10 +1,21 @@
 {
-    "description": "Security Group Allows All IP Addresses",
-    "rationale": "The security group allows access to RDS instances from any source address, which creates a wider attack surface for resources assigned to it. Source address restrictions should be implemented",
+    "description": "DB Security Group Whose IP Ranges Let In Every Address",
+    "rationale": "A DB instance with this DB security group accepts connections from the whole internet, so only the database login protects its data. The reported range covers all of IPv4 or IPv6, alone or together with other ranges of the group. DB security groups work only for DB instances outside a VPC, on EC2-Classic, which AWS retired in 2022: this can be a leftover that no instance uses, and the rule does not check that.",
     "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the application addresses. DB security groups belong to the retired EC2-Classic platform: move the instance to a VPC and control access with VPC security groups.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBSecurityGroup.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBSecurityGroup.html"
+    ],
     "dashboard_name": "Security Groups",
     "display_path": "rds.regions.id.security_groups.id",
     "path": "rds.regions.id.security_groups.id.IPRanges.id.CIDRIP",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.security_groups.id",
+        "fields": {
+            "IPRanges": "list"
+        }
+    },
     "conditions": [
         "and",
         [
@@ -25,12 +36,5 @@
                 "_GET_VALUE_AT_(this)"
             ]
         ]
-    ],
-    "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {
-        "resource": "rds.regions.id.security_groups.id",
-        "fields": {
-            "IPRanges": "list"
-        }
-    }
+    ]
 }

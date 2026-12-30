@@ -1,26 +1,15 @@
 {
-    "description": "Publicly Accessible Snapshot",
-    "rationale": "Snapshots should never be public, as this risks exposing sensitive data.",
+    "description": "DB Snapshot Shared With Every AWS Account",
+    "rationale": "Anyone with an AWS account can copy this DB snapshot or restore a DB instance from it, and then read the data that it holds. No key is needed for that, because Amazon RDS lets only unencrypted snapshots be public. Whether somebody already has a copy cannot be seen here, and sharing with single accounts is a separate question.",
     "remediation": "Remove \"all\" from the restore attribute of the snapshot and share only with named accounts. Encrypt snapshots with a customer managed KMS key, because such snapshots cannot be made public. Assume the data was copied while it was public: rotate credentials stored in it and assess the exposure.",
     "references": [
-        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html"
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.Public.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-snapshot-stop.html"
     ],
     "dashboard_name": "Snapshots",
     "display_path": "rds.regions.id.vpcs.id.snapshots.id",
     "path": "rds.regions.id.vpcs.id.snapshots.id.attributes.id",
-    "conditions": [
-        "and",
-        [
-            "rds.regions.id.vpcs.id.snapshots.id.attributes.id.AttributeName",
-            "equal",
-            "restore"
-        ],
-        [
-            "rds.regions.id.vpcs.id.snapshots.id.attributes.id.AttributeValues",
-            "containAtLeastOneOf",
-            "all"
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "rds.regions.id.vpcs.id.snapshots.id",
@@ -29,5 +18,10 @@
                 "complete"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["AttributeName", "equal", "restore"],
+        ["AttributeValues", "containAtLeastOneOf", ["all"]]
+    ]
 }

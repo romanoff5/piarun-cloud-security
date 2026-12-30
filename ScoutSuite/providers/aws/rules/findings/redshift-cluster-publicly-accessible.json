@@ -1,20 +1,13 @@
 {
-    "description": "Cluster Publicly Accessible",
-    "rationale": "Redshift clusters should never be public, as this increases the risk of exposing sensitive data. Public accessibility means that other AWS users can access your cluster and the data stored in it.",
+    "description": "Redshift Cluster Set Up for Connections From Public Networks",
+    "rationale": "Amazon Redshift gives this cluster an elastic IP address for clients that are not in its VPC. Where a security group and a route admit them, anybody on the internet can reach the database port and guess at user names and passwords. The rule judges neither of the two, so it does not say whether the port answers today.",
     "remediation": "Turn off public accessibility and limit the VPC security group to the client networks. Connect through a VPN, a peered VPC or a Redshift-managed VPC endpoint. Turn on enhanced VPC routing so that COPY and UNLOAD traffic stays in the VPC.",
     "references": [
-        "https://docs.aws.amazon.com/redshift/latest/gsg/getting-started.html"
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/managing-clusters-vpc.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/rs-security-group-public-private.html"
     ],
     "dashboard_name": "Clusters",
     "path": "redshift.regions.id.vpcs.id.clusters.id",
-    "conditions": [
-        "and",
-        [
-            "redshift.regions.id.vpcs.id.clusters.id.PubliclyAccessible",
-            "true",
-            ""
-        ]
-    ],
     "id_suffix": "PubliclyAccessible",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -22,5 +15,9 @@
         "fields": {
             "PubliclyAccessible": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["PubliclyAccessible", "true", ""]
+    ]
 }
