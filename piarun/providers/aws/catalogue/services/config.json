@@ -1,0 +1,14 @@
+{
+  "group": "management",
+  "resources": {
+    "regions": "",
+    "recorders": "regions.id",
+    "rules": "regions.id"
+  },
+  "operations": {
+    "config:DescribeConfigRules": {"config:DescribeConfigRules": "List"},
+    "config:DescribeConfigurationRecorderStatus": {"config:DescribeConfigurationRecorderStatus": "Read"},
+    "config:DescribeConfigurationRecorders": {"config:DescribeConfigurationRecorders": "Read"},
+    "config:ListConfigurationRecorders": {"config:ListConfigurationRecorders": "List"}
+  }
+}

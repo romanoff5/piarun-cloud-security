@@ -1,0 +1,6 @@
+{
+  "operations": {
+    "codebuild:BatchGetProjects": {"codebuild:BatchGetProjects": "Read"},
+    "codebuild:ListProjects": {"codebuild:ListProjects": "List"}
+  }
+}

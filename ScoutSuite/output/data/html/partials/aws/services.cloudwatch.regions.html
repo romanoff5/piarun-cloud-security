@@ -1,0 +1,16 @@
+<!-- CloudWatch in a Region: what the finding about security alerting is based on. -->
+<script id="services.cloudwatch.regions.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4>{{name}}</h4></div>
+<div class="list-group-item"><ul>
+<li>Region: {{region}}</li>
+<li>Security alerting: <samp id="cloudwatch.regions.{{@key}}.security_metric_alerting_status">{{security_metric_alerting_status}}</samp></li>
+<li>List of metric filters: <samp>{{metric_filters_collection_status}}</samp>, filters: {{metric_filters_count}}</li>
+<li>List of alarms: <samp>{{metric_alarms_collection_status}}</samp>, alarms: {{alarms_count}}</li>
+<li>Log groups: {{log_groups_count}}</li>
+</ul></div>
+</script>
+<script>Handlebars.registerPartial("services.cloudwatch.regions", $("#services\\.cloudwatch\\.regions\\.partial").html());</script>
+<script id="single_cloudwatch_regions-template" type="text/x-handlebars-template">
+ {{> modal-template template='services.cloudwatch.regions' }}
+</script>
+<script>var single_cloudwatch_regions_template = Handlebars.compile($("#single_cloudwatch_regions-template").html());</script>

@@ -10,7 +10,16 @@ NOT_COUNTED_FOR_A_SERVICE = 'vpcs'  # They exist without any resource of the ser
 
 
 class AWSResources(dict):
-    """Resources by identifier."""
+    """Resources by identifier.
+
+    listed_as: the name in the parent, set before the resources are read.
+    incomplete: whether something of the list could not be read.
+    TELLS_IF_INCOMPLETE: whether the parent says so too, in `NAME_inventory_status`, because others draw conclusions from it.
+    """
+
+    TELLS_IF_INCOMPLETE = False
+    incomplete = False
+    listed_as = None
 
     def __init__(self, facade: Any):
         super().__init__()
@@ -29,8 +38,8 @@ class RegionResources(AWSResources):
         self.region = region
 
 
-def _report_child(name: str, error: Exception, *regions) -> None:
-    """The gap of a child, in the first of these places that is a Region."""
+def report_child(name: str, error: Exception, *regions) -> None:
+    """The gap of a child or of one resource in it, in the first of these places that is a Region."""
     region = next((region for region in map(region_or_none, regions) if region), None)
     service = current_service.get()
     report_failure(f'Failed to read {name} of {service or "a service"} in {region or "no known Region"}: '
@@ -70,17 +79,23 @@ class AWSCompositeResources(AWSResources):
         for (child_class, name), child in zip(self._children, children):
             try:
                 _add_child(resource_parent, name, child)
+                if getattr(child, 'TELLS_IF_INCOMPLETE', False) and child.incomplete:
+                    resource_parent[f'{name}_inventory_status'] = 'failed'
             except Exception as error:
-                _report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
+                report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
 
     async def _read_child(self, child_class: type, name: str | None, scope: dict) -> dict:
         """The child with everything that it found, also if it failed after that."""
         child = {}
         try:
             child = child_class(self.facade, **scope)
+            if isinstance(child, AWSResources):
+                child.listed_as = name
             await child.fetch_all()
         except Exception as error:
-            _report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
+            if isinstance(child, AWSResources):
+                child.incomplete = True
+            report_child(name or child_class.__name__, error, scope.get('region'), getattr(child, 'region', None))
         return child
 
 

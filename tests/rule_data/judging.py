@@ -51,8 +51,9 @@ def ruleset_of(rules):
     return SimpleNamespace(rules=rules.rules, gaps=lambda account: (), report_problems=lambda: None)
 
 
-def ask(rules, services, issues=()):
-    """[verdict, or None if the rule has no finding], in the order of the rules."""
+@contextlib.contextmanager
+def seen_by_the_engine():
+    """{(service, rule ID): finding of the engine} for everything that is evaluated inside."""
     seen, original = {}, AssessmentEngine.evaluate
 
     def evaluate(engine, account, inventory, chosen):
@@ -60,8 +61,19 @@ def ask(rules, services, issues=()):
         seen.update({(finding.service, finding.rule_id): finding for finding in findings})
         return findings
 
+    with patch.object(AssessmentEngine, 'evaluate', evaluate):
+        yield seen
+
+
+def outcomes_of(finding):
+    """{path in the report: outcome}"""
+    return {path_of(item): item.outcome.value for item in finding.items if item.outcome is not Outcome.NOT_APPLICABLE}
+
+
+def ask(rules, services, issues=()):
+    """[verdict, or None if the rule has no finding], in the order of the rules."""
     provider = provider_of(rules.provider, services, issues)
-    with quietly(), patch.object(AssessmentEngine, 'evaluate', evaluate):
+    with quietly(), seen_by_the_engine() as seen:
         bridge.evaluate(provider, RunContext(provider=rules.provider), ruleset_of(rules))
     return [_verdict(provider.services, seen.get((rule.service, rule.id))) for rule in rules.rules]
 
@@ -71,4 +83,4 @@ def _verdict(services, finding):
         return None
     written = services[finding.service]['findings'][finding.rule_id]
     return Verdict(written['level'], status_of(written), written.get('assessment_status') == 'incomplete',
-                   {path_of(item): item.outcome.value for item in finding.items if item.outcome is not Outcome.NOT_APPLICABLE})
+                   outcomes_of(finding))

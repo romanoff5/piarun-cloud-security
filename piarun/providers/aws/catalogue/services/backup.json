@@ -1,0 +1,29 @@
+{
+  "group": "storage",
+  "resources": {
+    "regions": "",
+    "vaults": "regions.id",
+    "plans": "regions.id",
+    "protected_resources": "regions.id",
+    "backup_jobs": "regions.id",
+    "restore_jobs": "regions.id",
+    "restore_testing_plans": "regions.id"
+  },
+  "also_known_as": ["resourcegroupstaggingapi"],
+  "operations": {
+    "backup:DescribeBackupVault": {"backup:DescribeBackupVault": "Read"},
+    "backup:GetBackupPlan": {"backup:GetBackupPlan": "Read"},
+    "backup:GetBackupSelection": {"backup:GetBackupSelection": "Read"},
+    "backup:GetBackupVaultAccessPolicy": {"backup:GetBackupVaultAccessPolicy": "Read"},
+    "backup:ListBackupJobs": {"backup:ListBackupJobs": "List"},
+    "backup:ListBackupPlans": {"backup:ListBackupPlans": "List"},
+    "backup:ListBackupSelections": {"backup:ListBackupSelections": "List"},
+    "backup:ListBackupVaults": {"backup:ListBackupVaults": "List"},
+    "backup:ListProtectedResources": {"backup:ListProtectedResources": "List"},
+    "backup:ListRecoveryPointsByResource": {"backup:ListRecoveryPointsByResource": "List"},
+    "backup:ListRestoreJobs": {"backup:ListRestoreJobs": "List"},
+    "backup:ListRestoreTestingPlans": {"backup:ListRestoreTestingPlans": "List"},
+    "backup:ListRestoreTestingSelections": {"backup:ListRestoreTestingSelections": "List"},
+    "resourcegroupstaggingapi:GetResources": {"tag:GetResources": "Read"}
+  }
+}

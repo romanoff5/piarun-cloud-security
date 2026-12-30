@@ -4,18 +4,9 @@
     "remediation": "Renew or replace the certificate ahead of expiry, validate SAN coverage for every production hostname, and verify successful attachment and client TLS. Imported certificates require an external/manual renewal process.",
     "dashboard_name": "Certificates",
     "path": "acm.regions.id.certificates.id",
-    "conditions": [
-        "or",
-        [
-            "expiry_status",
-            "equal",
-            "expiring_soon"
-        ],
-        [
-            "expiry_status",
-            "equal",
-            "expired"
-        ]
+    "conditions": ["and",
+        ["InUseBy", "notEmpty", ""],
+        ["expiry_status", "containAtLeastOneOf", ["expiring_soon", "expired"]]
     ],
     "id_suffix": "NotAfter",
     "evidence_policy": "acm-expiry-45d-v1"

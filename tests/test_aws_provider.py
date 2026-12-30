@@ -7,7 +7,7 @@ from ScoutSuite.providers import get_provider
 from ScoutSuite.providers.aws.authentication_strategy import AWSCredentials
 from ScoutSuite.providers.base.authentication_strategy import AuthenticationException
 from ScoutSuite.providers.base.authentication_strategy_factory import get_authentication_strategy
-from ScoutSuite.providers.aws.resources.secret_detection import detect_in_text
+from ScoutSuite.bridge.aws_secrets import detect_in_text
 
 class Object(object):
     pass

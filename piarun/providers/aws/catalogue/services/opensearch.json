@@ -1,0 +1,10 @@
+{
+  "group": "database",
+  "resources": {
+    "domains": "regions.id"
+  },
+  "operations": {
+    "opensearch:DescribeDomains": {"es:DescribeDomains": "List"},
+    "opensearch:ListDomainNames": {"es:ListDomainNames": "List"}
+  }
+}

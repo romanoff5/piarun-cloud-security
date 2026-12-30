@@ -40,7 +40,7 @@ def in_context(scenario):
 
 
 def aws_service_keys():
-    metadata = json.loads((AWS / 'metadata.json').read_text(encoding='utf-8'))
+    metadata = AWSProvider(fetch_local=True).metadata
     return {service for group in metadata.values() for service in group}
 
 

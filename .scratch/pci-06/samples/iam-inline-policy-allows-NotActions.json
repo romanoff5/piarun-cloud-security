@@ -1,0 +1,13 @@
+{
+    "description": "Allow Statement With NotAction in an Inline Policy of an IAM _ARG_0_",
+    "rationale": "The statement gives this IAM _ARG_0_ every action that fits its <code>Resource</code>, except those that it lists under <code>NotAction</code>. That includes actions which AWS adds later, so the IAM _ARG_0_ can gain powerful rights that nobody chose and that the policy does not show. The grant can still be small if <code>Resource</code> or <code>Condition</code> narrows it, which this rule does not examine.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_AccessPolicyLanguage_Interplay.html"
+    ],
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Allow"],
+        ["this", "withKey", "NotAction"]
+    ]
+}

@@ -1,0 +1,10 @@
+{
+  "group": "network",
+  "resources": {
+    "distributions": ""
+  },
+  "operations": {
+    "cloudfront:ListDistributions": {"cloudfront:ListDistributions": "List"},
+    "cloudfront:ListDistributionsByWebACLId": {"cloudfront:ListDistributionsByWebACLId": "List"}
+  }
+}

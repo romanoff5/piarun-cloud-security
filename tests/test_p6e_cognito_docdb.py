@@ -5,7 +5,7 @@ import pytest
 
 from piarun.providers.aws.facade.cognito import CognitoPublicFacade
 from piarun.providers.aws.facade.docdb import DocDBPublicFacade
-from piarun.providers.aws.policy_actions import load_operations
+from piarun.providers.aws.catalogue import operations
 from piarun.providers.aws.resources.cognito.identity_pools import IdentityPools
 from piarun.providers.aws.resources.cognito.user_pools import UserPools
 from piarun.providers.aws.resources.docdb.clusters import Clusters
@@ -121,7 +121,7 @@ def test_missing_roles_or_clients_do_not_hide_the_settings():
 
 
 def test_client_secrets_are_never_requested_and_the_external_id_is_not_kept():
-    assert 'cognito-idp:DescribeUserPoolClient' not in load_operations()
+    assert 'cognito-idp:DescribeUserPoolClient' not in operations()
     services, _ = cognito({}, {})  # The harness rejects every operation without an answer, such as DescribeUserPoolClient.
     pool = only(services, 'cognito', 'user_pools')
     assert pool['clients'] == [{'id': 'client1', 'name': 'web'}] and pool['sms_role_arn'].endswith('role/sms')

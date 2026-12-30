@@ -34,6 +34,24 @@ def _group_that_lets_in(group):
         'one': {'id': 'one', 'name': 'one', 'rules': rules}}}}}}}}
 
 
+def _subnet(**acl):
+    """A subnet and its network ACL, as the services EC2 and VPC share them in a report."""
+    vpc = {'name': 'one', 'subnets': {'subnet-1': {'id': 'subnet-1', 'network_acl': 'acl-1'}},
+           'network_acls': {'acl-1': {'id': 'acl-1', **acl}}}
+    return {'vpc': {'regions': {'one': {'name': 'one', 'vpcs': {'one': vpc}}}}}
+
+
+def _reachable(**acl):
+    """An instance with a public address in this subnet."""
+    interface = {'id': 'eni-1', 'SubnetId': 'subnet-1', 'Association': {'PublicIp': '203.0.113.5'}}
+    vpc = {'name': 'one', 'instances': {'i-1': {'id': 'i-1', 'network_interfaces': {'eni-1': interface}}}}
+    return {'ec2': {'regions': {'one': {'name': 'one', 'vpcs': {'one': vpc}}}}, **_subnet(**acl)}
+
+
+def _both_directions(value):
+    return {'use_default_ingress_rules': value, 'use_default_egress_rules': value}
+
+
 ALL_PORTS = {'ports-all': firewall('0-65535'), 'ports-one': firewall('443')}
 KEYS = {'two-keys': _users('k-1', 'k-2'), 'one-key': _users('k-1'), 'no-key': _users()}
 CASES = {
@@ -48,4 +66,10 @@ CASES = {
     'aws': {'ec2-instance-in-security-group': {
         'group-is-named': _instance('_LIST_BannedSecurityGroup'), 'group-is-not-named': _instance('web')},
         'ec2-security-group-opens-all-ports-to-self': {
-            'it-lets-itself-in': _group_that_lets_in('one'), 'it-lets-another-in': _group_that_lets_in('two')}}}
+            'it-lets-itself-in': _group_that_lets_in('one'), 'it-lets-another-in': _group_that_lets_in('two')},
+        'vpc-subnet-with-default-acls': {
+            'default-rules': _subnet(**_both_directions(True)), 'own-rules': _subnet(**_both_directions(False)),
+            'rules-not-read': _subnet()},
+        'ec2-instance-with-open-nacls': {
+            'open': _reachable(allow_all_ingress_traffic='100'), 'closed': _reachable(allow_all_ingress_traffic='0'),
+            'not-read': _reachable()}}}

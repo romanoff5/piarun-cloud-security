@@ -1,0 +1,12 @@
+{
+  "group": "messaging",
+  "resources": {
+    "identities": "regions.id"
+  },
+  "operations": {
+    "ses:GetIdentityDkimAttributes": {"ses:GetIdentityDkimAttributes": "Read"},
+    "ses:GetIdentityPolicies": {"ses:GetIdentityPolicies": "Read"},
+    "ses:ListIdentities": {"ses:ListIdentities": "List"},
+    "ses:ListIdentityPolicies": {"ses:ListIdentityPolicies": "List"}
+  }
+}

@@ -1,6 +1,6 @@
 # PCI-05 — Provider runtime and AWS adapter
 
-Date: 2026-12-26. Status: **approved by the owner on 2026-12-26 with all three recommendations (E-50).** Ticket 104 is done.
+Date: 2026-12-26. Status: **done on 2026-12-29 and accepted by the owner (E-67)**, see the [acceptance](#acceptance-of-the-phase). Approved on 2026-12-26 with all three recommendations (E-50).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-05](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-05-provider-runtime-and-aws-adapter---effort-xl).
 
 ## First rule: own code is not written a second time
@@ -107,11 +107,15 @@ New services, permissions, rules or texts; other levels; Azure, Google Cloud and
 
 ## Acceptance of the phase
 
-- [ ] No AWS module imports inherited code. Inherited lines of PCI-05 are 0 after decision A.
-- [ ] Inventory, identifiers, gaps and requests are as recorded in ticket 104, or the difference is approved.
-- [ ] Own modules differ in imports and path only, or a ticket names the reason.
-- [ ] The read-only policy did not grow. Options, exit codes and messages of authentication are the same, and no credential reaches logs or results.
-- [ ] Collection is not slower and sends no more requests than in the record.
-- [ ] Inherited tests that go away have a [comparison of their strength](../../docs/pci/PCI-02/TEST-RETIREMENT.md).
-- [ ] Every new file has a ledger entry. Notices and licence texts are unchanged.
-- [ ] Full CI on the published commit, and the owner has seen the results before PCI-06 uses them.
+State on 2026-12-29, after [ticket 31](../pci-01r/issues/31-aws-catalogue-switch.md). A box is ticked only if it is met.
+
+- [x] No AWS module imports inherited code. Inherited lines of PCI-05 are 0 after decision A.
+  Nothing in `piarun` imports `ScoutSuite`, and the CI checks it. The last **33 lines are not replaced**, 24 of them names and signatures of the four files that connect AWS with the shared base ([list](../pci-01r/issues/31-aws-catalogue-switch.md#inherited-lines)).
+  The owner counts them for PCI-11 with that base (E-66).
+- [x] Inventory, identifiers, gaps and requests are as recorded in ticket 104, or the difference is approved. Differences: tickets [105](../pci-01r/issues/105-collection-repairs.md) and [106](../pci-01r/issues/106-aws-correctness-repairs.md#changed-findings), and those that tickets 22 to 31 name.
+- [x] Own modules differ in imports and path only, or a ticket names the reason. Ticket 106 names what it changed.
+- [x] The read-only policy did not grow. Options, exit codes and messages of authentication are the same, and no credential reaches logs or results. In the whole phase the policy got two list actions of IAM that ticket 25 names, because the collectors already called them.
+- [x] Collection is not slower and sends no more requests than in the record: [807 requests in 8.5 s](../../docs/pci/PCI-02/BUDGETS.md#collection-of-aws), before 810 in 10.7 s. The very first record had 703, without the second pages that ticket 105 reads.
+- [x] Inherited tests that go away have a [comparison of their strength](../../docs/pci/PCI-02/TEST-RETIREMENT.md). Tickets 106 and 31 delete no test file.
+- [x] Every new file has a ledger entry. Notices and licence texts are unchanged.
+- [x] Full CI on the published commit, and the owner has seen the results before PCI-06 uses them. The [CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52555562487) at `feb7b9a9d` passed on Linux and Windows, with 7,230 tests each. The owner accepted the results on 2026-12-29 (E-67). No real AWS account was scanned.

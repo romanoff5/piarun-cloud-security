@@ -47,7 +47,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "819acca8fccf0dc7"
+   "resources": "974a3da84acb5ed8"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -105,6 +105,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "b0b0863afc92cf97"
+  "resources": "d843d762a6154afd"
  }
 }

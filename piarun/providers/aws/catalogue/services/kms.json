@@ -1,0 +1,14 @@
+{
+  "group": "security",
+  "resources": {
+    "keys": "regions.id"
+  },
+  "operations": {
+    "kms:DescribeKey": {"kms:DescribeKey": "Read"},
+    "kms:GetKeyPolicy": {"kms:GetKeyPolicy": "Read"},
+    "kms:GetKeyRotationStatus": {"kms:GetKeyRotationStatus": "Read"},
+    "kms:ListAliases": {"kms:ListAliases": "List"},
+    "kms:ListGrants": {"kms:ListGrants": "List"},
+    "kms:ListKeys": {"kms:ListKeys": "List"}
+  }
+}

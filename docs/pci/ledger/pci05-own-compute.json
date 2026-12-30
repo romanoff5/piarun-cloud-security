@@ -1,0 +1,42 @@
+{
+  "component": "Own collectors of ECS and SageMaker, and the detection of secrets",
+  "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/sagemaker.py",
+    "piarun/providers/aws/resources/ecs_public/__init__.py",
+    "piarun/providers/aws/resources/ecs_public/base.py",
+    "piarun/providers/aws/resources/ecs_public/clusters.py",
+    "piarun/providers/aws/resources/ecs_public/task_definitions.py",
+    "piarun/providers/aws/resources/sagemaker/__init__.py",
+    "piarun/providers/aws/resources/sagemaker/base.py",
+    "piarun/providers/aws/resources/sagemaker/domains.py",
+    "piarun/providers/aws/resources/sagemaker/models.py",
+    "piarun/providers/aws/resources/sagemaker/notebooks.py",
+    "piarun/providers/aws/resources/secret_detection.py"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "Files of the same names in ScoutSuite/providers/aws, which the owner added to the repository",
+      "used_for": "Moved code"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47)",
+    "The program gives the detector its list of 87 patterns, which is inherited and stays in ScoutSuite/providers/utils.py for all providers. The checks of the detector itself are own code",
+    "The collectors take the detector from their facade, so nothing in piarun imports the program"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 31"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session has read the moved own files. Of the inherited list of patterns it has seen only the beginning of the first entries, in the output of a search, and nothing of it is in these files"
+  },
+  "reviewer": "pending",
+  "limits": "Independence is shown only by the count of inherited lines, which is 0"
+}

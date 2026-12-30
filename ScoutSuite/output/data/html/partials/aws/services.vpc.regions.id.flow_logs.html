@@ -15,6 +15,7 @@
         <div class="list-group-item-text item-margin">Traffic Type: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.traffic_type"><samp>{{value_or_none traffic_type}}</samp></span></div>
         <div class="list-group-item-text item-margin">Log Destination Type: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.log_destination_type"><samp>{{value_or_none log_destination_type}}</samp></span></div>
         <div class="list-group-item-text item-margin">Log Destination: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.log_destination"><samp>{{value_or_none log_destination}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Delivery Role: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.deliver_logs_permission_arn"><samp>{{value_or_none deliver_logs_permission_arn}}</samp></span>{{#if delivery_role}} (<a href="javascript:showObject('services.iam.roles.{{delivery_role.id}}')">{{delivery_role.name}}</a>){{/if}}</div>
         <div class="list-group-item-text item-margin">Log Format: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.log_format"><samp>{{value_or_none log_format}}</samp></span></div>
         <div class="list-group-item-text item-margin">Max Aggregation Interval: <span id="vpc.regions.{{region}}.flow_logs.{{@key}}.max_aggregation_interval"><samp>{{value_or_none max_aggregation_interval}}</samp></span></div>
     </div>

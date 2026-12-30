@@ -72,7 +72,7 @@ async def _synthetic_services():
     from piarun.providers.aws.resources.elbv2.dns_front_door import annotate_load_balancers, check_domains
     from piarun.providers.aws.resources.elbv2.waf_exposure import classify_load_balancer
     from piarun.providers.aws.resources.secretsmanager.secret_metadata import Secrets
-    from ScoutSuite.providers.aws.facade.base import SECRET_DETECTOR
+    from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
     now = datetime(2026, 11, 2, tzinfo=timezone.utc)
     secret_arn = 'arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf'
     _, secret = Secrets(SimpleNamespace(), 'eu-central-1')._parse_secret({

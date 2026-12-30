@@ -1,0 +1,58 @@
+{
+  "component": "Shared conditions and display filters of the AWS rules",
+  "ticket": ".scratch/pci-01r/issues/108-shared-conditions.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "ScoutSuite/providers/aws/rules/conditions/cidr-is-all.json",
+    "ScoutSuite/providers/aws/rules/conditions/ec2-security-group-in-use.json",
+    "ScoutSuite/providers/aws/rules/conditions/ec2-security-group-not-used.json",
+    "ScoutSuite/providers/aws/rules/conditions/instance-with-public-ip.json",
+    "ScoutSuite/providers/aws/rules/conditions/ip-not-in-private-space.json",
+    "ScoutSuite/providers/aws/rules/conditions/policy-condition-operator-has-limiting-key.json",
+    "ScoutSuite/providers/aws/rules/conditions/policy-statement-any-principal.json",
+    "ScoutSuite/providers/aws/rules/conditions/policy-statement-any-resource.json",
+    "ScoutSuite/providers/aws/rules/conditions/policy-statement-poor-condition.json",
+    "ScoutSuite/providers/aws/rules/conditions/security-group-opens-all-ports.json",
+    "ScoutSuite/providers/aws/rules/filters/ec2-security-group-with-public-cidr-grant.json",
+    "ScoutSuite/providers/aws/rules/filters/iam-role-for-aws-account.json",
+    "ScoutSuite/providers/aws/rules/filters/iam-role-for-service.json",
+    "ScoutSuite/providers/aws/rules/filters/s3-bucket-website-enabled.json",
+    "ScoutSuite/providers/aws/rules/conditions/instance-with-open-nacls.json",
+    "ScoutSuite/providers/aws/rules/filters/ec2-instance-with-open-nacls.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/shared-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: IAM User Guide, AWS KMS condition keys, access policies of Amazon SNS, network ACLs, IpRange of Amazon EC2, website hosting of Amazon S3",
+      "used_for": "Meaning of the fields, keys and operators; the pages are in .scratch/pci-06/shared-notes.md"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 1918, section 3",
+      "used_for": "Private ranges"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same: 0 differences for the 58 rules and filters that use the files, with made-up data and all synthetic accounts",
+    "The names of condition keys and operators are those of before, because the outcomes may not change. Decision C replaces this check later",
+    "The question about a group of networks in cidr-is-all.json was ours already and stays",
+    "X-82 is repaired: the condition about network ACLs finds the Region and VPC of the item in the other service. Three approved differences"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its own ten samples, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files from training and vaguely remembers the form of six of them, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. Nine conditions ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}

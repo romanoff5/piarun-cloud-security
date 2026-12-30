@@ -8,6 +8,7 @@ from botocore.validate import validate_parameters
 
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 from tests.fixtures import ROOT
 from tests.test_p6b_danger_rules import ACCOUNT, REGION, evaluate, regional
 
@@ -48,7 +49,8 @@ def collect(service, facade, resources, answers):
         result._make_api_call = lambda operation, parameters: call(result, operation, parameters)
         return result
 
-    provider = SimpleNamespace(partition='aws', owner_id=ACCOUNT, **{service: facade(None)})
+    provider = SimpleNamespace(
+        partition='aws', owner_id=ACCOUNT, secret_detector=SECRET_DETECTOR, **{service: facade(None)})
     context, found = RunContext('aws').setup(), {}
     try:
         with patch.object(AWSFacadeUtils, 'get_client', side_effect=client):

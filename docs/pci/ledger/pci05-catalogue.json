@@ -1,0 +1,39 @@
+{
+  "component": "Catalogue of the AWS services",
+  "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "reviewer": "pending",
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 31, .scratch/pci-05/catalogue-requirement.md"
+  },
+  "files": [
+    "ScoutSuite/providers/aws/provider.py",
+    "ScoutSuite/providers/aws/services.py",
+    "piarun/providers/aws/catalogue/**"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-05/catalogue-requirement.md",
+      "used_for": "Names, order, groups and paths of the menu, and the collector of each service"
+    },
+    {
+      "type": "local-code",
+      "reference": "Own tables: the facades in ScoutSuite/providers/aws/facade/base.py, piarun/providers/aws/preflight.py, SCOPE_ALIASES in coverage_matrix.py, policy_actions.json",
+      "used_for": "Facades, operations, IAM actions, checks of the preflight, names of the SDK"
+    }
+  ],
+  "decisions": [
+    "One JSON file for each service. classes.py names the Python classes, because the package allows no import by name",
+    "The menu has no callbacks: ticket 30 replaced the steps that they named, and nothing read them",
+    "Names and paths of the menu are the interface of the results and the pages, so they are the same as before"
+  ],
+  "exposure": {
+    "level": "observed-output",
+    "detail": "Another agent read the inherited files and wrote the requirement. The author of the code has not opened services.py, provider.py, utils.py and facade/utils.py of AWS; single lines of them, such as imports, were in the output of searches. Of metadata.json it has seen excerpts about CloudWatch, GuardDuty and Security Hub in an earlier task, and the record of the menu in tests/data/aws-catalogue.json"
+  },
+  "limits": "The order and the names are facts that the results need. Independence of the form is shown by the count of inherited lines, which is 0"
+}

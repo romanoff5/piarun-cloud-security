@@ -1,5 +1,4 @@
 """Which events a trail records, and whether its status is known."""
-from datetime import datetime, timedelta, timezone
 
 
 def add_event_logging(trail):
@@ -54,8 +53,11 @@ def selector_values(selector, field, operator):
 
 
 def data_logging_status(trail):
-    """Whether the trail records the data events of every bucket or function now."""
-    if not trail.get('IsLogging') or not is_fresh(trail):
+    """Whether the trail records the data events of every bucket or function now.
+
+    A late delivery to CloudWatch Logs does not matter here: the events are in the bucket, and another rule finds it (X-15).
+    """
+    if not trail.get('IsLogging'):
         return False
     return (any(_basic_covers_all(selector) for selector in trail.get('EventSelectors') or [])
             or any(_advanced_covers_all(selector) for selector in trail.get('AdvancedEventSelectors') or []))
@@ -92,23 +94,3 @@ def _advanced_covers_all(selector):
                   'arn:aws-us-gov:lambda:',
                   'arn:aws-cn:lambda:')
         for item in filters for value in item.get('StartsWith', []) or [])
-
-
-def is_fresh(trail_details, now=None):
-    delivered = trail_details.get('LatestCloudWatchLogsDeliveryTime')
-    if not delivered:
-        return False
-    if isinstance(delivered, str):
-        try:
-            delivered = datetime.fromisoformat(delivered.replace('Z', '+00:00'))
-        except ValueError:
-            return False
-    if not isinstance(delivered, datetime):
-        return False
-    if delivered.tzinfo is None:
-        delivered = delivered.replace(tzinfo=timezone.utc)
-    current = now if now is not None else datetime.now(timezone.utc)
-    if current.tzinfo is None:
-        current = current.replace(tzinfo=timezone.utc)
-    age = current.astimezone(timezone.utc) - delivered.astimezone(timezone.utc)
-    return timedelta(0) <= age <= timedelta(hours=24)

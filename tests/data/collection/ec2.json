@@ -272,7 +272,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "131ad43aaa58fa81"
+   "resources": "841d2adbcc661466"
   },
   "ec2:DescribeInstanceAttribute": {
    "exit_code": 200,
@@ -284,7 +284,7 @@
      null
     ]
    ],
-   "resources": "23cd6de95b557a4a"
+   "resources": "9cb5c68bd1e2b81d"
   },
   "ec2:DescribeInstances": {
    "exit_code": 200,
@@ -308,7 +308,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "49b009188b71a078"
+   "resources": "660b93c67d53839d"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -320,7 +320,7 @@
      null
     ]
    ],
-   "resources": "c44eb838de254e04"
+   "resources": "f8327e65fabc8885"
   },
   "ec2:DescribeSecurityGroups": {
    "exit_code": 200,
@@ -344,7 +344,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "6ffe5babf38acac2"
+   "resources": "f59c66036121bbc0"
   },
   "ec2:DescribeSnapshotAttribute": {
    "exit_code": 200,
@@ -356,7 +356,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "db1ad50fcc73c304"
+   "resources": "c156bff64437412b"
   },
   "ec2:DescribeSnapshots": {
    "exit_code": 200,
@@ -368,7 +368,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "23fc6516cd1d950d"
+   "resources": "4b49ba286bb6ca0d"
   },
   "ec2:DescribeVolumes": {
    "exit_code": 200,
@@ -380,7 +380,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "654255ea7fabbb04"
+   "resources": "7dfee33551def476"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -398,7 +398,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "98ee0735115d1397"
+   "resources": "0db62ff69dec91d6"
   },
   "ec2:GetEbsDefaultKmsKeyId": {
    "exit_code": 200,
@@ -410,7 +410,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "51c5aee6806b7301"
+   "resources": "44c96716cc209211"
   },
   "ec2:GetEbsEncryptionByDefault": {
    "exit_code": 200,
@@ -422,7 +422,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "442c17aa2232eb79"
+   "resources": "fbf904fbdfb87646"
   },
   "ec2:GetInstanceMetadataDefaults": {
    "exit_code": 200,
@@ -434,7 +434,7 @@
      null
     ]
    ],
-   "resources": "0f938fcaad3a7afe"
+   "resources": "13953d3d5281f255"
   },
   "kms:DescribeKey": {
    "exit_code": 200,
@@ -446,7 +446,7 @@
      null
     ]
    ],
-   "resources": "ac8d03510e49eefd"
+   "resources": "5b5159cc72f9abcf"
   }
  },
  "requests": {
@@ -470,30 +470,11 @@
   "external_attack_surface": {
    "Ipv6Address-11111-979": {
     "InstanceName": "i-00000011",
-    "PublicDnsName": "PublicDnsName-11",
     "protocols": {
      "IPPROTOCOL-111-277": {
       "ports": {
        "51-44": {
         "cidrs": [
-         {
-          "CIDR": "CidrIp-1111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1111-982"
-         },
-         {
-          "CIDR": "CidrIp-1111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1111-982"
-         },
-         {
-          "CIDR": "CidrIp-1111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1111-982"
-         },
          {
           "CIDR": "CidrIp-1111-728"
          },
@@ -508,30 +489,11 @@
    },
    "Ipv6Address-12111-979": {
     "InstanceName": "i-00000012",
-    "PublicDnsName": "PublicDnsName-12",
     "protocols": {
      "IPPROTOCOL-121-277": {
       "ports": {
        "46-59": {
         "cidrs": [
-         {
-          "CIDR": "CidrIp-1211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1211-982"
-         },
-         {
-          "CIDR": "CidrIp-1211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1211-982"
-         },
-         {
-          "CIDR": "CidrIp-1211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1211-982"
-         },
          {
           "CIDR": "CidrIp-1211-728"
          },
@@ -546,30 +508,11 @@
    },
    "Ipv6Address-21111-979": {
     "InstanceName": "i-00000021",
-    "PublicDnsName": "PublicDnsName-21",
     "protocols": {
      "IPPROTOCOL-211-277": {
       "ports": {
        "86-35": {
         "cidrs": [
-         {
-          "CIDR": "CidrIp-2111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2111-982"
-         },
-         {
-          "CIDR": "CidrIp-2111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2111-982"
-         },
-         {
-          "CIDR": "CidrIp-2111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2111-982"
-         },
          {
           "CIDR": "CidrIp-2111-728"
          },
@@ -584,30 +527,11 @@
    },
    "Ipv6Address-22111-979": {
     "InstanceName": "i-00000022",
-    "PublicDnsName": "PublicDnsName-22",
     "protocols": {
      "IPPROTOCOL-221-277": {
       "ports": {
        "47-2": {
         "cidrs": [
-         {
-          "CIDR": "CidrIp-2211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2211-982"
-         },
-         {
-          "CIDR": "CidrIp-2211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2211-982"
-         },
-         {
-          "CIDR": "CidrIp-2211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2211-982"
-         },
          {
           "CIDR": "CidrIp-2211-728"
          },
@@ -633,19 +557,21 @@
          },
          {
           "CIDR": "CidrIpv6-1111-982"
-         },
-         {
-          "CIDR": "CidrIp-1111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1111-982"
-         },
-         {
-          "CIDR": "CidrIp-1111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1111-982"
-         },
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-11111-876": {
+    "InstanceName": "i-00000011",
+    "PublicDnsName": "PublicDnsName-11",
+    "protocols": {
+     "IPPROTOCOL-111-277": {
+      "ports": {
+       "51-44": {
+        "cidrs": [
          {
           "CIDR": "CidrIp-1111-728"
          },
@@ -671,19 +597,21 @@
          },
          {
           "CIDR": "CidrIpv6-1211-982"
-         },
-         {
-          "CIDR": "CidrIp-1211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1211-982"
-         },
-         {
-          "CIDR": "CidrIp-1211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-1211-982"
-         },
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-12111-876": {
+    "InstanceName": "i-00000012",
+    "PublicDnsName": "PublicDnsName-12",
+    "protocols": {
+     "IPPROTOCOL-121-277": {
+      "ports": {
+       "46-59": {
+        "cidrs": [
          {
           "CIDR": "CidrIp-1211-728"
          },
@@ -709,19 +637,21 @@
          },
          {
           "CIDR": "CidrIpv6-2111-982"
-         },
-         {
-          "CIDR": "CidrIp-2111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2111-982"
-         },
-         {
-          "CIDR": "CidrIp-2111-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2111-982"
-         },
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-21111-876": {
+    "InstanceName": "i-00000021",
+    "PublicDnsName": "PublicDnsName-21",
+    "protocols": {
+     "IPPROTOCOL-211-277": {
+      "ports": {
+       "86-35": {
+        "cidrs": [
          {
           "CIDR": "CidrIp-2111-728"
          },
@@ -747,19 +677,21 @@
          },
          {
           "CIDR": "CidrIpv6-2211-982"
-         },
-         {
-          "CIDR": "CidrIp-2211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2211-982"
-         },
-         {
-          "CIDR": "CidrIp-2211-728"
-         },
-         {
-          "CIDR": "CidrIpv6-2211-982"
-         },
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "PublicIp-22111-876": {
+    "InstanceName": "i-00000022",
+    "PublicDnsName": "PublicDnsName-22",
+    "protocols": {
+     "IPPROTOCOL-221-277": {
+      "ports": {
+       "47-2": {
+        "cidrs": [
          {
           "CIDR": "CidrIp-2211-728"
          },
@@ -6979,6 +6911,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "989a5293e0361898"
+  "resources": "3ed46ebb71bca47d"
  }
 }

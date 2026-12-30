@@ -6,6 +6,7 @@ from piarun.providers.aws.resources.vpcs import Vpcs
 
 
 class RegionalVpcs(Vpcs):
+    TELLS_IF_INCOMPLETE = True  # A VPC that a peering connection names, and that is not here, may have been deleted.
     _children = [(NetworkACLs, 'network_acls'), (Subnets, 'subnets')]
 
     async def fetch_all(self):

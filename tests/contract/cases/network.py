@@ -11,16 +11,14 @@ DEFAULT_GROUP, ACLS = VPC + 'default-security-group.html', VPC + 'nacl-rules.htm
 OPEN_SUBNETS = {'subnet-newdefault', 'subnet-open', 'subnet-denyone'}
 
 
-def open_port(service, names, in_range=False):
-    """A port that anyone reaches. A rule for the ports 20 to 25 opens each of them."""
-    missed = {'sg-openrange'} if in_range else set()
+def open_port(service, names):
     return Case('ec2-security-group-opens-known-port-to-all', f'ec2-security-group-opens-{service}-port-to-all', 'danger',
-                names | missed, PORTS, missed, differs='X-05' if in_range else '')
+                names, PORTS)
 
 
 def plain_port(service, name):
     return Case('ec2-security-group-opens-plaintext-port', f'ec2-security-group-opens-plaintext-port-{service}', 'danger',
-                {name, 'sg-openrange'}, PORTS, {'sg-openrange'}, differs='X-05')
+                {name, 'sg-openrange'}, PORTS)
 
 
 def open_acls(kind, names):
@@ -49,8 +47,9 @@ CASES = [
     Case('ec2-security-group-opens-all-ports', 'ec2-security-group-opens-all-ports', 'warning',
          {'sg-everything', 'sg-everyport', 'sg-self', 'sg-default2'}, GROUPS),
     Case('ec2-security-group-opens-icmp-to-all', 'ec2-security-group-opens-icmp-to-all', 'warning',
-         {'sg-ping', 'sg-pingv6'}, PORTS, {'sg-pingv6'}, differs='X-06'),
-    open_port('SSH', {'sg-ssh', 'sg-sshv6'}, in_range=True), open_port('SMTP', {'sg-smtp'}, in_range=True),
+         {'sg-ping', 'sg-pingv6'}, PORTS),
+    # A rule for the ports 20 to 25 opens each of them.
+    open_port('SSH', {'sg-ssh', 'sg-sshv6', 'sg-openrange'}), open_port('SMTP', {'sg-smtp', 'sg-openrange'}),
     *[open_port(service, {name}) for service, name in (
         ('MySQL', 'sg-mysql'), ('DNS', 'sg-dns'), ('MongoDB', 'sg-mongo'), ('MsSQL', 'sg-mssql'), ('Oracle DB', 'sg-oracle'),
         ('PostgreSQL', 'sg-postgres'), ('RDP', 'sg-rdp'), ('NFS', 'sg-nfs'))],

@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from tools import ci, pci_git, pci_inherited_lines
+from tools import ci, compare_rules, pci_git, pci_inherited_lines
 from tools.pci_provenance import UPSTREAM
 from tools.ratchet import inherited
 
@@ -157,8 +157,8 @@ def test_the_licence_text_is_still_in_the_repository_and_in_the_reports():
     assert texts[0] == texts[1] and 'GNU GENERAL PUBLIC LICENSE' in texts[0]
 
 
-@pytest.mark.parametrize('system, counts', [('Linux', True), ('Windows', False)])
-def test_the_ci_runs_the_gate_once(monkeypatch, tmp_path, system, counts):
+@pytest.mark.parametrize('system, reads_history', [('Linux', True), ('Windows', False)])
+def test_the_ci_runs_each_gate_once(monkeypatch, tmp_path, system, reads_history):
     commands = []
     pipeline = ci.Pipeline(tmp_path, 'lint')
     monkeypatch.setattr(pipeline, 'run', lambda command, **_: None)
@@ -166,10 +166,12 @@ def test_the_ci_runs_the_gate_once(monkeypatch, tmp_path, system, counts):
     monkeypatch.setattr(ci.platform, 'system', lambda: system)
     monkeypatch.setenv('RATCHET_BASE', 'abc')
     pipeline.lint()
-    expected = ['tools/architecture_ratchet.py', *['tools/pci_inherited_lines.py'] * counts]
-    assert commands == [(script, 'check', '--base', 'abc') for script in expected]
+    ratchets = ['tools/architecture_ratchet.py', *['tools/pci_inherited_lines.py'] * reads_history]
+    of_rules = [('tools/pci_rule_texts.py',), ('tools/compare_rules.py',)] * reads_history
+    assert commands == [(script, 'check', '--base', 'abc') for script in ratchets] + of_rules
 
 
-def test_the_ci_fetches_the_audited_revision():
+def test_the_ci_fetches_the_revisions_that_the_gates_read():
     workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/offline.yml').read_text(encoding='utf-8')
     assert re.findall(r'UPSTREAM: ([0-9a-f]{40})', workflow) == [UPSTREAM]
+    assert re.findall(r'RULES: ([0-9a-f]{40})', workflow) == [compare_rules.REFERENCE]

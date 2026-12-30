@@ -17,10 +17,9 @@
             "equal",
             "ingress"
         ],
-        [
-            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id",
-            "equal",
-            "ICMP"
+        [ "or",
+            [ "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "containAtLeastOneOf", [ "ICMP", "1" ] ],
+            [ "and", [ "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "containAtLeastOneOf", [ "ICMPV6", "58" ] ], [ "this", "containString", ":" ] ]
         ]
     ],
     "evidence_policy": "aws-observed-fields-v1",

@@ -1,20 +1,14 @@
 {
-    "description": "ACM Certificate with Transparency Logging Set to Disabled",
-    "rationale": "Disabling Transparency Logging may result in browsers not trusting your certificate. As of April 30 2018, Google Chrome no longer trusts public SSL/TLS certificates that are not recorded in a certificate transparency log. Transparency Logging should be enabled as a best practice.",
+    "description": "ACM Certificate With a Recorded Opt-Out From Public Logs",
+    "rationale": "ACM reports <code>DISABLED</code> as the transparency logging preference of this certificate, a choice that AWS no longer offers. ACM now logs all its public certificates except Amazon N2 certificates, so the value alone does not show that this one is missing in the public logs, and the rule does not search them. If it is missing, the owner of the domain cannot find it there when looking for certificates that nobody approved, and a browser that wants a log entry can refuse it.",
     "remediation": "Enable certificate transparency logging with \"aws acm update-certificate-options\". If the host name must stay private, use a certificate from a private CA instead of a public one.",
     "references": [
-        "https://aws.amazon.com/blogs/security/how-to-get-ready-for-certificate-transparency/"
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html",
+        "https://docs.aws.amazon.com/acm/latest/APIReference/API_CertificateOptions.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-amazon-n2-characteristics.html"
     ],
     "dashboard_name": "Certificates",
     "path": "acm.regions.id.certificates.id",
-    "conditions": [
-        "and",
-        [
-            "acm.regions.id.certificates.id.Options.CertificateTransparencyLoggingPreference",
-            "equal",
-            "DISABLED"
-        ]
-    ],
     "id_suffix": "CertificateTransparencyLoggingPreference",
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
@@ -27,5 +21,9 @@
                 "AMAZON_ISSUED"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["Options.CertificateTransparencyLoggingPreference", "equal", "DISABLED"]
+    ]
 }

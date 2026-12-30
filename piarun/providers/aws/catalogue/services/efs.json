@@ -1,0 +1,16 @@
+{
+  "group": "storage",
+  "hidden": true,
+  "resources": {
+    "file_systems": "regions.id"
+  },
+  "operations": {
+    "efs:DescribeFileSystems": {"elasticfilesystem:DescribeFileSystems": "List"},
+    "efs:DescribeMountTargetSecurityGroups": {"elasticfilesystem:DescribeMountTargetSecurityGroups": "Read"},
+    "efs:DescribeMountTargets": {"elasticfilesystem:DescribeMountTargets": "Read"},
+    "efs:ListTagsForResource": {"elasticfilesystem:ListTagsForResource": "Read"}
+  },
+  "probes": {
+    "efs:DescribeMountTargets": {"skip": "needs a file system"}
+  }
+}

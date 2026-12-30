@@ -28,7 +28,7 @@ class ElastiCacheFacade(AWSBaseFacade):
         return await once_for_region(self._clusters_cache, self._clusters_cache_locks, region, self._clusters_in)
 
     async def _clusters_in(self, region):
-        clusters = await self._pages(region, 'describe_cache_clusters', 'CacheClusters')
+        clusters = await self._pages(region, 'describe_cache_clusters', 'CacheClusters', ShowCacheNodeInfo=True)
         await get_and_set_concurrently([self._get_and_set_vpc], clusters, region=region)
         return clusters
 

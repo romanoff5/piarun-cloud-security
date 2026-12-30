@@ -6,6 +6,7 @@ request parameters. Without an answer, a setting has its default and a listing i
 import collections
 import copy
 import datetime
+import threading
 
 from botocore.exceptions import ClientError, ParamValidationError
 from botocore.validate import validate_parameters
@@ -47,7 +48,11 @@ class SyntheticAccount:
         self.answers = {**DEFAULTS, 'sts:GetCallerIdentity': {
             'Arn': f'arn:aws:iam::{ACCOUNT}:user/audit', 'Account': ACCOUNT, 'UserId': 'AIDASYNTHETIC'}, **(answers or {})}
         self.mistakes = []  # A scanner may turn an exception into a gap, which would hide a wrong request or sample.
-        self.requests = collections.Counter()
+        self.requests, self._lock = collections.Counter(), threading.Lock()
+
+    def _requested(self, name):
+        with self._lock:  # Collectors ask from several threads, and += alone can lose a request.
+            self.requests[name] += 1
 
     def _check(self, value, shape, what):
         try:
@@ -73,7 +78,7 @@ class SyntheticAccount:
     def answer(self, model, operation, parameters):
         """What AWS would return for one request. The model is the SDK's service model."""
         name = f'{model.service_name}:{operation}'
-        self.requests[name] += 1
+        self._requested(name)
         shapes = model.operation_model(operation)
         self._check(parameters, shapes.input_shape, 'Request ' + name)
         result = self._prepared(name, parameters)

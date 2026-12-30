@@ -1,0 +1,15 @@
+{
+  "group": "containers",
+  "resources": {
+    "clusters": "regions.id",
+    "access_entries": "regions.id.clusters.id"
+  },
+  "operations": {
+    "eks:DescribeCluster": {"eks:DescribeCluster": "Read"},
+    "eks:DescribePodIdentityAssociation": {"eks:DescribePodIdentityAssociation": "Read"},
+    "eks:ListAccessEntries": {"eks:ListAccessEntries": "List"},
+    "eks:ListAssociatedAccessPolicies": {"eks:ListAssociatedAccessPolicies": "List"},
+    "eks:ListClusters": {"eks:ListClusters": "List"},
+    "eks:ListPodIdentityAssociations": {"eks:ListPodIdentityAssociations": "List"}
+  }
+}

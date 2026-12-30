@@ -224,7 +224,7 @@ def test_access_analyzer_selected_by_default_and_explicitly():
 
 
 def test_report_metadata_rules_and_html_are_safe_and_packaged():
-    meta = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    meta = AWSProvider(fetch_local=True).metadata
     assert meta['security']['accessanalyzer']['resources']['analyzers']['path'] == (
         'services.accessanalyzer.regions.id.analyzers')
     catalog = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))

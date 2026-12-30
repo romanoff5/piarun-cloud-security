@@ -27,16 +27,16 @@ class SESFacade(AWSBaseFacade):
             _refused(error, 'GetIdentityDkimAttributes', f'the DKIM attributes of the identity {name}', region)
             return name, None
 
-    async def get_identity_policies(self, region: str, identity_name: str) -> dict:
-        """The texts of the policies by name. {} if the names were refused. If the texts are refused, the error is raised."""
+    async def get_identity_policies(self, region: str, identity_name: str) -> dict | None:
+        """The texts of the policies by name, or None if the names or the texts were not read."""
         subject = f'policies of the identity {identity_name}'
         try:
             client = self._client_in(region)
             answer = await run_concurrently(lambda: client.list_identity_policies(Identity=identity_name))
             names = answer['PolicyNames']
         except Exception as error:
-            _refused(error, 'IdentityPolicies', f'the names of the {subject}', region)
-            return {}
+            _refused(error, 'ListIdentityPolicies', f'the names of the {subject}', region)
+            return None
         if not names:
             return {}
         try:
@@ -44,5 +44,5 @@ class SESFacade(AWSBaseFacade):
                 lambda: client.get_identity_policies(Identity=identity_name, PolicyNames=names))
             return answer['Policies']
         except Exception as error:
-            _refused(error, 'IdentityPolicies', f'the {subject}', region)
-            raise
+            _refused(error, 'GetIdentityPolicies', f'the {subject}', region)
+            return None

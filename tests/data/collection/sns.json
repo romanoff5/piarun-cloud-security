@@ -6,8 +6,8 @@
   "gaps": [
    [
     "sns",
-    "failed",
-    "ResourceFetchFailed.subscriptions",
+    "partial",
+    "SubscriptionFieldMissing",
     "eu-west-1"
    ]
   ],
@@ -62,9 +62,16 @@
        "arn": "arn:aws:iam::111111111111:topic/11",
        "name": "topic/11",
        "subscriptions": {
-        "protocol": {}
+        "protocol": {
+         "unknown": [
+          {
+           "arn": "arn:aws:iam::111111111111:subscription/11",
+           "topic_name": "topic/11"
+          }
+         ]
+        }
        },
-       "subscriptions_count": 0
+       "subscriptions_count": 1
       },
       "scoutid-8f82ad599babf8ae94c8184df71aecad163d8d07": {
        "DeliveryPolicy": {
@@ -110,9 +117,16 @@
        "arn": "arn:aws:iam::111111111111:topic/12",
        "name": "topic/12",
        "subscriptions": {
-        "protocol": {}
+        "protocol": {
+         "unknown": [
+          {
+           "arn": "arn:aws:iam::111111111111:subscription/12",
+           "topic_name": "topic/12"
+          }
+         ]
+        }
        },
-       "subscriptions_count": 0
+       "subscriptions_count": 1
       },
       "scoutid-c7673f68d815e33d7a68277d96dae9783e7f5c23": {
        "DeliveryPolicy": {
@@ -158,9 +172,16 @@
        "arn": "arn:aws:iam::111111111111:topic/21",
        "name": "topic/21",
        "subscriptions": {
-        "protocol": {}
+        "protocol": {
+         "unknown": [
+          {
+           "arn": "arn:aws:iam::111111111111:subscription/21",
+           "topic_name": "topic/21"
+          }
+         ]
+        }
        },
-       "subscriptions_count": 0
+       "subscriptions_count": 1
       },
       "scoutid-e6173f242b19016b6b3c329195c9db7ffe732255": {
        "DeliveryPolicy": {
@@ -206,9 +227,16 @@
        "arn": "arn:aws:iam::111111111111:topic/22",
        "name": "topic/22",
        "subscriptions": {
-        "protocol": {}
+        "protocol": {
+         "unknown": [
+          {
+           "arn": "arn:aws:iam::111111111111:subscription/22",
+           "topic_name": "topic/22"
+          }
+         ]
+        }
        },
-       "subscriptions_count": 0
+       "subscriptions_count": 1
       }
      },
      "topics_count": 4
@@ -241,7 +269,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "9b977f157ab28b80"
+   "resources": "e2b7399bd2372171"
   },
   "sns:ListSubscriptions": {
    "exit_code": 200,
@@ -253,7 +281,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "e31f2978d867944d"
+   "resources": "6585c01802d15c54"
   },
   "sns:ListTopics": {
    "exit_code": 200,
@@ -534,6 +562,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "7c1aee29dccfb727"
+  "resources": "b2ae1723cca32c14"
  }
 }

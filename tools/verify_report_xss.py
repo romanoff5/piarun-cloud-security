@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check_report_templates():
-    """Compile every provider template with the Handlebars build shipped in reports."""
+    """Compile every provider template and show every rule text with the Handlebars build shipped in reports."""
     node = shutil.which('node')
     if not node:
         raise RuntimeError('Node is required to compile the report templates')
@@ -26,6 +26,9 @@ def check_report_templates():
         with zipfile.ZipFile(data / 'includes.zip') as archive:
             library = archive.extract('inc-handlebars/handlebars.min.js', directory)
         subprocess.run([node, str(ROOT / 'tools' / 'verify_report_templates.js'), library, str(data)],
+                       check=True, timeout=120)
+        subprocess.run([node, str(ROOT / 'tools' / 'verify_rule_texts.js'), library,
+                        str(data / 'inc-scoutsuite' / 'rule_text.js'), str(ROOT / 'ScoutSuite' / 'providers')],
                        check=True, timeout=120)
 
 

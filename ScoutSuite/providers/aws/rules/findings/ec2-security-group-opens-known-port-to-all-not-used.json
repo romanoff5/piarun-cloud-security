@@ -18,7 +18,8 @@
         ["_INCLUDE_(conditions/cidr-is-all.json)", "", ""],
         ["ec2.regions.id.vpcs.id.security_groups.id.rules.id", "equal", "ingress"],
         ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "equal", "_ARG_1_"],
-        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "equal", "_ARG_2_"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "portsInPortList", ["_ARG_2_"]],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "containNoneOf", ["0-65535", "1-65535"]],
         ["_INCLUDE_(conditions/ec2-security-group-not-used.json)", "", ""]
     ],
     "key": "ec2-security-group-opens-_ARG_0_-port-to-all-not_used",

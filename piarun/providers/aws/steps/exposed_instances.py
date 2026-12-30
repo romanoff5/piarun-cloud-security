@@ -1,5 +1,5 @@
 """The public addresses of EC2 instances."""
-from piarun.providers.aws.steps.surface import add_groups, shown_address, surface_of
+from piarun.providers.aws.steps.surface import Answers, add_groups, shown_address, surface_of, versions_of
 from piarun.providers.aws.steps.walk import EMPTY, join_each, reported
 
 
@@ -13,28 +13,20 @@ def show_instances(data):
 
 
 def _show_interface(data, place, instance, interface):
-    # Open question: every private address shows the public ones again, and without a private one they are not shown.
-    for _ in interface.get('PrivateIpAddresses', []):
-        with reported(f'The public addresses of the instance {instance.get("name")} in {"/".join(place)}'):
-            _show_addresses(data, place, instance, interface)
-
-
-def _show_addresses(data, place, instance, interface):
-    surface, association = surface_of(data, 'ec2'), interface.get('Association') or {}
-    names = {'InstanceName': instance.get('name')}
-    if 'PublicDnsName' in association:
-        names['PublicDnsName'] = association['PublicDnsName']
     for entry, field in _public_addresses(interface):
         with reported(f'A public address of the instance {instance.get("name")} in {"/".join(place)}'):
             address, group_ids = entry[field], [group['GroupId'] for group in interface['Groups']]
-            shown = shown_address(surface, address)
-            shown.update(names)
-            add_groups(data, shown, place, group_ids)
+            shown = shown_address(surface_of(data, 'ec2'), address)
+            shown['InstanceName'] = instance.get('name')
+            if 'PublicDnsName' in entry:
+                shown['PublicDnsName'] = entry['PublicDnsName']
+            add_groups(data, shown, place, group_ids, Answers(versions=versions_of(address)))
 
 
 def _public_addresses(interface):
-    """Each entry with a public address, and the field that has it."""
-    if interface.get('Association'):
-        yield interface['Association'], 'PublicIp'
-    for entry in interface.get('Ipv6Addresses', []):
+    """Each entry with a public address, and the field that has it. Every private address can have a public one."""
+    entries = [interface, *(interface.get('PrivateIpAddresses') or [])]
+    for association in [entry['Association'] for entry in entries if entry.get('Association')]:
+        yield association, 'PublicIp'
+    for entry in interface.get('Ipv6Addresses') or []:
         yield entry, 'Ipv6Address'

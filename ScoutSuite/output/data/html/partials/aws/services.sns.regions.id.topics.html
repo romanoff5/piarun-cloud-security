@@ -9,7 +9,9 @@
           <div class="list-group-item-text item-margin">Region: {{region}}</div>
           <div class="list-group-item-text item-margin">ARN: {{arn}}</div>
           <div class="list-group-item-text item-margin">Display name: {{DisplayName}}</div>
-          <div class="list-group-item-text item-margin" id="sns.regions.{{region}}.topics.{{@key}}.encrypted">Encrypted: {{#if KmsMasterKeyId}} True {{else}} False {{/if}}</div>
+          <div class="list-group-item-text item-margin" id="sns.regions.{{region}}.topics.{{@key}}.encrypted">Encrypted: {{#if KmsMasterKeyId}} True {{else if details_collection_status}} unknown, AWS did not return it {{else}} False {{/if}}</div>
+          {{#if unreadable_documents}}<div class="list-group-item-text item-margin">Unreadable, so unknown:{{#each unreadable_documents}} <samp>{{this}}</samp>{{/each}}</div>{{/if}}
+          {{#if details_collection_status}}<div class="list-group-item-text item-margin">Owner and policies: unknown, AWS did not return them</div>{{/if}}
         </div>
         {{#if Policy}}
           <div class="list-group-item">
@@ -35,6 +37,7 @@
             </h4>
             <div id="sns.regions.{{region}}.topics.{{@key}}.subscriptions" class="accordion-body">
               <div class="accordion-inner">
+                {{#if subscriptions_inventory_status}}<div class="item-margin">Not all subscriptions of this Region were read, so some can be missing here.</div>{{/if}}
                 <ul>
                 {{#each subscriptions.protocol}}
                   <li>{{makeTitle @key}}</li>

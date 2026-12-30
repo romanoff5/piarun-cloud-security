@@ -1,0 +1,39 @@
+{
+  "component": "Repairs of findings, relations and evidence of AWS",
+  "ticket": ".scratch/pci-01r/issues/106-aws-correctness-repairs.md",
+  "date": "2026-12-29",
+  "kind": "component",
+  "files": [
+    "piarun/model/iam_patterns.py",
+    "piarun/providers/aws/steps/bucket_statements.py",
+    "piarun/providers/aws/steps/group_usage.py",
+    "piarun/providers/aws/steps/listeners.py",
+    "piarun/providers/aws/steps/regional_users.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "What is wrong today and what is expected"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html and the service models of botocore",
+      "used_for": "Which resources name a security group"
+    }
+  ],
+  "decisions": [
+    "Only resources that can name a group without a network interface make its use unknown, so that an unread list of databases does not hide an unused group"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 106 and the existing steps of piarun"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author worked with the steps and collectors of piarun and did not open the inherited provider, its facades or its preprocessing"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic inventories only"
+}

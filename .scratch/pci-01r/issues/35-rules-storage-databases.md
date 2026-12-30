@@ -1,13 +1,17 @@
 # 35 — AWS rules: storage and databases
 
 Status: needs-triage
-Phase: PCI-06. Size: M. Blocked by: [32](32-rule-list-and-texts.md), [27](27-aws-collectors-storage-databases.md).
-Approval: with the phase.
+Phase: PCI-06. Size: M. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Waits for the owner's word.
+Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+
+**Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 23 files are written and 1 retired (decision A). Where this ticket says otherwise, the plan applies.
+
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `s3-bucket-no-versioning`, `rds-snapshot-public` and `redshift-parameter-group-ssl-not-required` go in here unchanged. The levels of [L1 (EFS), L7 (RDS, Redshift) and L8](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit; EFS and MSK are own rules, so only their level in the rulesets changes.
 
 ## Goal
 
-24 inherited rule files get independent conditions and texts.
+24 inherited rule files lose what is inherited; what we added or changed in them stays.
 
 ## Scope
 
@@ -19,7 +23,7 @@ Not in scope: new coverage.
 ## Tests
 
 - The rule cases of PCI-02, extended to rules that are not enabled by default.
-- Canonical comparison with the inherited rule.
+- The comparison of [ticket 107](107-rule-reference.md) with the rules at `c1112d05d`.
 
 ## Acceptance
 
@@ -28,4 +32,4 @@ Not in scope: new coverage.
 
 ## Rollback
 
-Select the former ruleset version.
+Revert the commit of a batch. A ruleset only names rule files, so an older ruleset does not bring an old rule back.

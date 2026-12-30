@@ -31,6 +31,8 @@
                 {{/each}}
             {{/each}}
         </ul>
+        {{else if usage_unread_services}}
+        <span class="item-margin">Unknown, because these services were not read completely:{{#each usage_unread_services}} <samp>{{this}}</samp>{{/each}}</span>
         {{else}}
         <span id="services.ec2.regions.vpcs.security_groups-unused-{{id}}" class="finding-hidden item-margin">
             <i class="fa fa-check-circle"></i> This security group is not in use.

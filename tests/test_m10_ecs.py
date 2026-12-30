@@ -17,7 +17,7 @@ from piarun.providers.aws.facade.ecs_public import (
     ECSPublicFacade, INCLUDE, MAX_PAGES, PAGE_SIZE)
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
-from ScoutSuite.providers.aws.resources.ecs_public.base import ECSPublic
+from piarun.providers.aws.resources.ecs_public.base import ECSPublic
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,7 +209,7 @@ def test_optin_and_escaped_html():
         chosen = AWSProvider(credentials=credentials, services=['ecs'])
     assert 'ecs' in baseline.service_list
     assert chosen.service_list == ['ecs']
-    meta = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    meta = AWSProvider(fetch_local=True).metadata
     assert meta['containers']['ecs']['resources']['clusters']['path'] == (
         'services.ecs.regions.id.clusters')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

@@ -14,12 +14,13 @@ ROLE = {'Path': '/service/', 'RoleName': 'worker', 'RoleId': 'AROASYNTHETIC0001'
         'Arn': f'arn:aws:iam::{ACCOUNT}:role/service/worker'}
 GRANTS = [{'Effect': 'Allow', 'Action': f's3:{name}', 'Resource': '*'} for name in ('GetObject', 'PutObject', 'ListBucket')]
 DOCUMENTS = {'one': {'Statement': GRANTS[0]}, 'two': {'Statement': GRANTS[1:]}}  # AWS accepts one statement without a list.
+NETWORK = {'VpcId': 'vpc-1', 'SubnetIds': ['subnet-1'], 'SecurityGroupIds': ['sg-1']}
 FIELDS = {'Runtime': 'python3.14', 'PackageType': 'Zip', 'Handler': 'a.b', 'CodeSize': 7, 'Description': 'd', 'Timeout': 3,
           'MemorySize': 128, 'LastModified': '2026-12-01T00:00:00.000+0000', 'CodeSha256': 'x', 'Version': '$LATEST',
-          'TracingConfig': {'Mode': 'Active'}, 'RevisionId': 'r'}
+          'TracingConfig': {'Mode': 'Active'}, 'RevisionId': 'r', 'VpcConfig': NETWORK}
 SHOWN = {'runtime': 'python3.14', 'package_type': 'Zip', 'handler': 'a.b', 'code_size': 7, 'description': 'd', 'timeout': 3,
          'memory_size': 128, 'last_modified': '2026-12-01T00:00:00.000+0000', 'code_sha256': 'x', 'version': '$LATEST',
-         'tracing_config': {'Mode': 'Active'}, 'revision_id': 'r', 'runtime_lifecycle_status': 'supported'}
+         'tracing_config': {'Mode': 'Active'}, 'revision_id': 'r', 'vpc_config': NETWORK, 'runtime_lifecycle_status': 'supported'}
 
 
 def function(name, **fields):
@@ -109,27 +110,59 @@ def test_every_page_is_read_and_a_failed_one_keeps_those_before():
     assert list(found) == ['one'] and gaps == [('failed', 'lambda', 'ListFunctionsThrottling', REGION)]
 
 
-def test_a_failure_of_the_first_page_is_a_gap_without_a_region():
+def test_a_failure_of_the_first_page_is_a_gap_of_its_region():
     found, gaps, account = collect_functions(ListFunctions=error('InternalFailure'))
-    assert found == {} and gaps == [('failed', 'lambda', 'ListFunctionsInternalFailure', None)] and account.messages == 1
+    assert found == {} and gaps == [('failed', 'lambda', 'ListFunctionsInternalFailure', REGION)] and account.messages == 1
 
 
 @pytest.mark.parametrize('operation', ['GetRole', 'ListAttachedRolePolicies', 'GetPolicy', 'GetPolicyVersion'])
-def test_an_unread_role_costs_only_itself(operation):
-    """The message becomes a gap at the end of a scan. A role that was deleted is only a warning."""
-    for problem, messages in ((denied(), 2), (error('Throttling'), 2), (error('NoSuchEntity', 404), 0)):
-        found, gaps, account = collect_functions(function('one'), function('two'), **{'iam__' + operation: problem})
-        assert [item['execution_role'] for item in found.values()] == [None, None] and gaps == []
-        assert [item['role_arn'] for item in found.values()] == [ROLE['Arn']] * 2 and account.messages == messages
+@pytest.mark.parametrize('problem,status,code', [
+    (denied(), 'denied', 'AccessDenied'), (error('Throttling'), 'failed', 'Throttling'), (error('NoSuchEntity', 404), None, None)],
+    ids=['refused', 'throttled', 'deleted'])
+def test_an_unread_role_costs_only_itself(operation, problem, status, code):
+    """The gap names operation and Region (X-69). A role that was deleted is only a warning."""
+    found, gaps, account = collect_functions(function('one'), function('two'), **{'iam__' + operation: problem})
+    known = 'failed' if status else 'absent'
+    assert [(item['execution_role'], item['execution_role_collection_status']) for item in found.values()] == [(None, known)] * 2
+    assert [item['role_arn'] for item in found.values()] == [ROLE['Arn']] * 2
+    assert gaps == ([(status, 'lambda', f'Iam.{operation}{code}', REGION)] if status else [])
+    assert account.messages == (2 if status else 0)
 
 
-@pytest.mark.parametrize('answer', [denied(), error('Throttling'), {'Policy': 'no json'}], ids=['refused', 'throttled', 'no-json'])
-def test_an_unread_policy_costs_only_itself(answer):
-    found, gaps, account = collect_functions(function('one'), function('two'), GetPolicy=answer)
-    assert [item['access_policy'] for item in found.values()] == [NO_POLICY] * 2 and gaps == [] and account.messages == 2
+@pytest.mark.parametrize('answer,status,code', [
+    (denied(), 'denied', 'AccessDenied'), (error('Throttling'), 'failed', 'Throttling'), ({'Policy': 'no json'}, 'failed', 'Error')],
+    ids=['refused', 'throttled', 'no-json'])
+def test_an_unread_policy_is_unknown_and_not_empty(answer, status, code):
+    def policy(request):
+        if request['FunctionName'] == 'one':
+            raise error('ResourceNotFoundException', 404)
+        if isinstance(answer, dict):
+            return answer
+        raise answer
+    found, gaps, account = collect_functions(function('one'), function('two'), GetPolicy=policy)
+    assert found['one']['access_policy'] == NO_POLICY and 'access_policy_collection_status' not in found['one']
+    assert found['two']['access_policy'] is None and found['two']['access_policy_collection_status'] == 'failed'
+    assert gaps == [(status, 'lambda', 'GetPolicy' + code, REGION)] and account.messages == 1
 
 
-def test_a_function_without_a_role_is_a_gap():
-    broken = {name: value for name, value in function('two').items() if name != 'Role'}
-    found, gaps, _ = collect_functions(function('one'), broken)
-    assert list(found) == ['one'] and gaps == [('failed', 'awslambda', 'ResourceFetchFailed.functions', REGION)]
+def without(entry, *names):
+    return {name: value for name, value in entry.items() if name not in names}
+
+
+def test_a_function_without_a_role_stays():
+    """X-70. Nobody knows what it may do, so there is a gap."""
+    found, gaps, account = collect_functions(function('one'), without(function('two'), 'Role'), function('three'))
+    assert list(found) == ['one', 'two', 'three'] and gaps == [('partial', 'lambda', 'FunctionWithoutRole', REGION)]
+    assert account.messages == 1  # Then the exit code says that something is missing.
+    assert (found['two']['role_arn'], found['two']['execution_role'], found['two']['execution_role_collection_status']) == (
+        None, None, 'failed')
+
+
+def test_a_function_without_a_name_gets_that_of_its_arn():
+    found, gaps, _ = collect_functions(without(function('one'), 'FunctionName'), function('two'))
+    assert list(found) == ['one', 'two'] and gaps == []
+
+
+def test_a_function_that_nothing_names_costs_only_itself():
+    found, gaps, _ = collect_functions(function('one'), {'Role': ROLE['Arn']}, function('two'))
+    assert list(found) == ['one', 'two'] and gaps == [('failed', 'awslambda', 'ResourceFetchFailed.functions', REGION)]

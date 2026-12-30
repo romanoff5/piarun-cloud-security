@@ -181,7 +181,7 @@ Each such bucket gets under the kind `{identity: {source: {policy: {'condition':
 
 ## Not to write
 
-Metadata names three more relations that never have data, so nothing is lost: groups of Lambda functions and of EFS file systems, and the delivery role of a flow log. They are an open question too.
+Metadata names three more relations that never have data, so nothing is lost: groups of Lambda functions and of EFS file systems, and the delivery role of a flow log. They came with the [third version](#third-version).
 
 ## Second version
 
@@ -207,6 +207,26 @@ The acceptance of the ticket: a missing input is a gap and does not stop the sca
 - **A value that could not be found out is missing**, not `None`, 0 or empty: without `snapshots` a Region has no `LastSnapshotDate`, because `None` means that there is no snapshot.
 - What a complete inventory gives does not change.
 - Readings of the author of the code that this page confirms: one damaged snapshot costs its whole Region, because it could be the last one; a role without any known function has no `awslambdas_count` if a function could not be read; after a failure in step 6 every role gets `failed`; without a run context nothing is recorded, and the steps still run.
+
+## Third version
+
+[Ticket 106](../pci-01r/issues/106-aws-correctness-repairs.md) repairs what this page keeps as *(open question)*. Where the two differ, this section applies. The reasons are in the
+[disagreements](../../docs/pci/PCI-02/DISAGREEMENTS.md) under the numbers.
+
+| Topic | Now | No. |
+|---|---|---|
+| 9 functions | `awslambdas` of a role has the ARN of a function as its key. If the role of a function is unknown, a role without functions has no number | X-76 |
+| 10 balancer groups | Each load balancer has its own entry of a group, with the two answers for its own listeners. All rules count. The group in EC2 has no such answer | X-72 |
+| 12 buckets | The documents of the policies are read, not the tree of permissions: names, patterns, `NotResource` and `NotAction`, only in the partition of the bucket. `iam_policies_unread` says how many were not read | X-73 |
+| 15 EMR | Only the groups and subnets of the cluster itself tell its VPC, also `Ec2SubnetId`. If they are unknown or contradict each other, the VPC is unknown | X-59 |
+| 18, 22, 23 surfaces | Every surface is made anew. `elasticache` is in the overview of databases, with all its nodes, marked `vpc_only` | X-74, X-77 |
+| 22 with listeners | A rule reaches a listener if its protocol fits and the port is in its range, both ends included, or if it is for all traffic. A group that was not read is named in `unread_security_groups` | X-71 |
+| 22 `ec2` | Every public address of an interface once, IPv6 too, with networks of its own version only | X-74 |
+| 22 `elb`, `elbv2` | An internal load balancer is not shown. A Network or Classic one with groups shows what they let in | X-74 |
+| 19 users of groups | Also Lambda functions, file systems and build projects, each user once. A group without a known user is unknown if EMR, CodeBuild or Lambda was not read completely in its Region | X-68, X-75, X-77 |
+| 21 network ACLs | IPv4 and IPv6 are judged apart. The default ACL of a VPC with IPv6 is a default one | X-79, X-81 |
+| 21 flow logs | A flow log names its delivery role | X-75 |
+| 21 peering | The VPC of a connection that has ended may be gone if every VPC of the Region was read | X-80 |
 
 ## Done when
 

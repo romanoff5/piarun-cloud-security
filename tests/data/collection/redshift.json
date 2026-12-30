@@ -105,7 +105,7 @@
      null
     ]
    ],
-   "resources": "6d9dd3a38d4c3829"
+   "resources": "714b1ae2e16feebf"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -123,7 +123,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "06e8acb9e8d785e1"
+   "resources": "7ed7bc895caae3c5"
   },
   "redshift:DescribeClusterParameterGroups": {
    "exit_code": 200,
@@ -135,7 +135,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "b0b48e0b1cde7133"
+   "resources": "0bda51b44d0acb5b"
   },
   "redshift:DescribeClusterParameters": {
    "exit_code": 200,
@@ -147,7 +147,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "74efd237c8ba882c"
+   "resources": "8f9facda5abf3117"
   },
   "redshift:DescribeClusterSecurityGroups": {
    "exit_code": 200,
@@ -159,7 +159,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "452ff6d2579276b9"
+   "resources": "a9017fc4b17b1ae7"
   },
   "redshift:DescribeClusters": {
    "exit_code": 200,
@@ -186,10 +186,16 @@
  "resources": {
   "external_attack_surface": {
    "Address-11-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000011"
+    ]
    },
    "Address-12-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000012"
+    ]
    }
   },
   "parameter_groups_count": 4,
@@ -1403,6 +1409,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "790a9cd6251156c2"
+  "resources": "d928224227a479a9"
  }
 }

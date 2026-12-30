@@ -8,9 +8,9 @@ import pytest
 from botocore.exceptions import ClientError
 
 from tests.rule_runs import run_rules
-from ScoutSuite.bridge.aws_collectors import (
-    AcmFacade, CloudFormationFacade, EC2Facade, EFSFacade, ElastiCacheFacade, ELBFacade, ELBv2Facade, IAMFacade,
-    KMSFacade, RedshiftFacade, Route53Facade, S3Facade, SESFacade, SNSFacade)
+from piarun.providers.aws.catalogue.classes import (
+    AcmFacade, CloudFormationFacade, EC2Facade, EFSFacade, ELBFacade, ELBv2Facade, ElastiCacheFacade, IAMFacade, KMSFacade,
+    RedshiftFacade, Route53Facade, S3Facade, SESFacade, SNSFacade)
 from ScoutSuite.core.run_context import RunContext, current_service
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils, IncompleteList
 from ScoutSuite.providers.aws.provider import AWSProvider

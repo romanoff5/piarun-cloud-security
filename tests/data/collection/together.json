@@ -175,7 +175,7 @@
  },
  "resources": {
   "acm": "6b2a1c3a3f32fc1c",
-  "awslambda": "631666bb09b85599",
+  "awslambda": "0e8c73e3131721a3",
   "cloudformation": "bd319a3fc8252bba",
   "cloudfront": "8e7a4ca0776b1eb0",
   "cloudtrail": "e23e3f83468ec3af",
@@ -184,11 +184,11 @@
   "config": "a5cb59ff9d0d191e",
   "directconnect": "db82970c9f709629",
   "dynamodb": "1b3e2c740c6a0b00",
-  "ec2": "ac4428c619c0148a",
+  "ec2": "2ac403d4e8b547b4",
   "efs": "f480a408d66731d5",
-  "elasticache": "37560743acdfd8ed",
+  "elasticache": "ccfedd79e93bd01e",
   "elb": "69ec267e0776be15",
-  "elbv2": "9a02b136cb5c39f8",
+  "elbv2": "f3be706de0b088a0",
   "emr": "a86fc4f5cf00a5b2",
   "iam": "587835797e8ec658",
   "kms": "3f0e420a8fb8b041",
@@ -200,7 +200,7 @@
   "ses": "30622df61b24a664",
   "sns": "930b6c2dfc83b7d6",
   "sqs": "5ab245ab9ed8c344",
-  "vpc": "4e063e266461d391"
+  "vpc": "87dd2b03fc6e1b9a"
  },
  "sdk": "1.43.123"
 }

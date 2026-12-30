@@ -1,0 +1,11 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "analyzers": "regions.id"
+  },
+  "operations": {
+    "accessanalyzer:ListAnalyzers": {"access-analyzer:ListAnalyzers": "List"},
+    "accessanalyzer:ValidatePolicy": {"access-analyzer:ValidatePolicy": "Read"}
+  }
+}

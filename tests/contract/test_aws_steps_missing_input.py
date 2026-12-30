@@ -4,8 +4,9 @@ import pytest
 from tests.contract import adapter_current as scanner
 from tests.contract.joined_services import (
     REGION, VPC, classic, ec2, group, iam, in_vpc, instance, network, place, regional, role)
+from tests.contract.test_aws_steps_buckets import policy, statement
 from tests.contract.test_aws_steps_groups import balancer, cluster, project
-from tests.contract.test_aws_steps_identities import allowed, function, snapshot
+from tests.contract.test_aws_steps_identities import function, snapshot
 
 PROFILE = 'p-1'
 
@@ -18,7 +19,7 @@ def account():
                    volumes={'vol-1': {'id': 'vol-1'}, 'vol-2': {'id': 'vol-2'}},
                    snapshots={'s-1': snapshot('vol-1', '01')}),
         'vpc': network(flow_logs={'fl-1': {'id': 'fl-1', 'resource_id': VPC}}, peering_connections={}),
-        'iam': iam({'Action': allowed('s3:*', '*')}, r1=role('used', PROFILE)),
+        'iam': iam(r1={**role('used', PROFILE), 'inline_policies': {'i1': policy(statement())}}),
         's3': {'buckets': {'scoutid-1': {'name': 'one'}}},
         'elb': classic(one=balancer()), 'elbv2': in_vpc(lbs={'one': balancer(Type='application', State={'Code': 'active'})}),
         'emr': in_vpc('EMR-UNKNOWN-VPC', clusters={'j-1': cluster(EmrManagedMasterSecurityGroup='sg-1')}),
@@ -93,7 +94,7 @@ def test_a_failure_costs_only_the_resource_that_lacks_something():
     assert incomplete(gaps) == {'group-build-projects', 'role-functions', 'flow-logs'}
     users = place(joined, 'ec2', 'security_groups', 'sg-1')['used_by']
     assert users['resource_type']['codebuild_project'] == [{'id': 'b', 'name': 'name of b'}]
-    assert list(joined['iam']['roles']['r1']['awslambdas']) == ['two']
+    assert [found['name'] for found in joined['iam']['roles']['r1']['awslambdas'].values()] == ['two']
     assert place(joined, 'vpc', 'flow_logs') == ['fl-1']
 
 

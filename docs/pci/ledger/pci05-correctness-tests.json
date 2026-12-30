@@ -1,0 +1,42 @@
+{
+  "component": "Tests of the repairs of findings, relations and evidence of AWS",
+  "ticket": ".scratch/pci-01r/issues/106-aws-correctness-repairs.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_incomplete_lists.py",
+    "tests/contract/test_aws_metric_filters.py",
+    "tests/contract/test_aws_steps_balancers.py",
+    "tests/contract/test_aws_steps_buckets.py",
+    "tests/contract/test_aws_steps_clusters.py",
+    "tests/contract/test_aws_steps_peering.py",
+    "tests/contract/test_aws_steps_regional_users.py",
+    "tests/test_repaired_rules.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "What is wrong today and what is expected"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html and the service models of botocore",
+      "used_for": "Which resources name a security group"
+    }
+  ],
+  "decisions": [
+    "Expected results come from the disagreements and the documentation, not from the output of the program"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 106 and the existing steps of piarun"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The author worked with the steps and collectors of piarun and did not open the inherited provider, its facades or its preprocessing"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic inventories only"
+}

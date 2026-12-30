@@ -1,0 +1,15 @@
+{
+  "group": "management",
+  "resources": {
+    "stacks": "regions.id"
+  },
+  "operations": {
+    "cloudformation:DescribeStacks": {"cloudformation:DescribeStacks": "List"},
+    "cloudformation:GetStackPolicy": {"cloudformation:GetStackPolicy": "Read"},
+    "cloudformation:GetTemplate": {"cloudformation:GetTemplate": "Read"},
+    "cloudformation:ListStacks": {"cloudformation:ListStacks": "List"}
+  },
+  "probes": {
+    "cloudformation:GetTemplate": {"skip": "needs a stack"}
+  }
+}

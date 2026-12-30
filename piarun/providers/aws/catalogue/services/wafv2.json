@@ -1,0 +1,18 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "web_acls": "regions.id"
+  },
+  "operations": {
+    "wafv2:GetLoggingConfiguration": {"wafv2:GetLoggingConfiguration": "Read"},
+    "wafv2:GetWebACL": {"wafv2:GetWebACL": "Read"},
+    "wafv2:GetWebACLForResource": {"wafv2:GetWebACLForResource": "Read"},
+    "wafv2:ListResourcesForWebACL": {"wafv2:ListResourcesForWebACL": "List"},
+    "wafv2:ListWebACLs": {"wafv2:ListWebACLs": "List"}
+  },
+  "probes": {
+    "wafv2:GetWebACL": {"skip": "needs a web ACL"},
+    "wafv2:ListWebACLs": {"parameters": {"Scope": "REGIONAL"}}
+  }
+}

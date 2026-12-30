@@ -1,0 +1,10 @@
+{
+  "group": "analytics",
+  "resources": {
+    "work_groups": "regions.id"
+  },
+  "operations": {
+    "athena:GetWorkGroup": {"athena:GetWorkGroup": "Read"},
+    "athena:ListWorkGroups": {"athena:ListWorkGroups": "List"}
+  }
+}

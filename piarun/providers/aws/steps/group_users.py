@@ -4,7 +4,7 @@ import logging
 from typing import NamedTuple
 
 from piarun.providers.aws import ec2_classic, report_failure
-from piarun.providers.aws.steps.security_groups import security_group
+from piarun.providers.aws.steps.security_groups import SECURITY_GROUPS, security_group
 from piarun.providers.aws.steps.walk import EMPTY, MISSING, join_each, reported
 
 
@@ -73,18 +73,19 @@ def _groups(data, use, state, place, group_ids):
         except LookupError:
             if use.service == 'elb' and place[1] == ec2_classic:
                 continue  # Without a VPC, a load balancer has a group of AWS that EC2 does not list.
-            if use.service == 'emr' and state in ENDED and _is_deleted(data, place, group_id):
+            if use.service == 'emr' and state in ENDED and is_deleted(data, place, group_id):
                 logging.getLogger('scout').debug('A terminated EMR cluster names the deleted security group %s', group_id)
                 continue
             raise
         yield group
 
 
-def _is_deleted(data, place, group_id):
+def is_deleted(data, place, group_id):
     """Whether EC2 was read and does not have the group. The VPC of a cluster can be unknown, and EC2 does not have it then."""
     region, vpc = place
     vpcs = data.services['ec2']['regions'][region]['vpcs']
-    return group_id is not None and (vpc not in vpcs or 'security_groups' in vpcs[vpc])
+    known = vpcs[vpc].get('security_groups') if vpc in vpcs else {}
+    return group_id is not None and known is not None and group_id not in known
 
 
 def _users(group, use, state):
@@ -97,17 +98,17 @@ def _users(group, use, state):
     return users.setdefault(state, []) if state else users
 
 
-def name_build_projects(data):
-    """Unlike for other users, the place in the group does not name the service."""
-    join_each('The build project', data.services['codebuild'], 'regions.*.build_projects.*', partial(_name_project, data),
-              fails=MISSING)
+def drop_repeated_users(data):
+    """Name every user once: a saved report has the users already, and a cluster can have one group for two purposes (X-77)."""
+    def drop(_, group):
+        for users in _lists(group.get('used_by') or {}):
+            users[:] = {user['id']: user for user in users}.values()
+    join_each('The users of the security group', data.services['ec2'], SECURITY_GROUPS, drop)
 
 
-def _name_project(data, keys, project):
-    if 'vpc' not in project or 'security_groups' not in project:
-        return
-    for group_id in project['security_groups']:
-        with reported(f'The security group {group_id} of the build project {"/".join(keys)}'):
-            user = {'id': project['arn'], 'name': project['name']}
-            used_by = security_group(data, keys[0], project['vpc'], group_id).setdefault('used_by', {})
-            used_by.setdefault('resource_type', {}).setdefault('codebuild_project', []).append(user)
+def _lists(node):
+    if isinstance(node, list):
+        yield node
+    else:
+        for child in node.values():
+            yield from _lists(child)

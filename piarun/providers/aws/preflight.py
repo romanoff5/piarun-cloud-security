@@ -2,7 +2,7 @@
 
 One small request is sent for each policy operation that needs no existing resource. The
 answers are discarded; only the operation, Region and outcome are kept. Operations outside
-``policy_actions.json`` are never called, so the preflight needs no additional permission.
+the catalogue are never called, so the preflight needs no additional permission.
 """
 
 import asyncio
@@ -11,8 +11,7 @@ from collections import Counter, namedtuple
 from botocore import xform_name
 from botocore.exceptions import ClientError
 
-from piarun.providers.aws.coverage_matrix import SCOPE_ALIASES
-from piarun.providers.aws.policy_actions import actions_for, load_operations
+from piarun.providers.aws.catalogue import actions_for, common, operations, probes as catalogued_probes, services_of
 from piarun.providers.aws.facade.securityhub import is_hub_not_subscribed
 from piarun.providers.aws.facade.macie import is_macie_disabled_message
 from piarun.providers.aws import AWSFacadeUtils, DENIED_CODES, run_concurrently
@@ -21,50 +20,6 @@ Probe = namedtuple('Probe', 'service operation region parameters')
 Result = namedtuple('Result', 'service operation region status')
 
 HOME_REGION = {'aws': 'us-east-1', 'aws-us-gov': 'us-gov-west-1', 'aws-cn': 'cn-north-1'}
-# Operations that AWS serves from one Region only.
-FIXED_REGION = {'s3control:ListMultiRegionAccessPoints': 'us-west-2'}
-
-# Arguments that keep a probe small, limited to this account, or free of secrets.
-PARAMETERS = {
-    'cognito-identity:ListIdentityPools': {'MaxResults': 1},
-    'cognito-idp:ListUserPools': {'MaxResults': 1},
-    'ec2:DescribeImages': {'Owners': ['self']},
-    'ec2:DescribeSnapshots': {'OwnerIds': ['self']},
-    'glue:GetConnections': {'HidePassword': True},
-    'iam:ListPolicies': {'Scope': 'Local'},
-    'wafv2:ListWebACLs': {'Scope': 'REGIONAL'},
-}
-# Operations the SDK accepts without arguments, but that cannot answer the question that way.
-NOT_PROBED = {
-    'cloudformation:GetTemplate': 'needs a stack',
-    'efs:DescribeMountTargets': 'needs a file system',
-    'elbv2:DescribeListeners': 'needs a load balancer',
-    'kinesis:DescribeStreamSummary': 'needs a stream',
-    'iam:GenerateCredentialReport': 'starts a new report; the preflight only reads',
-    'iam:GetCredentialReport': 'returns the whole credential report',
-    'iam:GetLoginProfile': 'without a user it asks about the caller',
-    'iam:GetUser': 'without a user it asks about the caller',
-    'iam:ListAccessKeys': 'without a user it asks about the caller',
-    'iam:ListMFADevices': 'without a user it asks about the caller',
-    'network-firewall:DescribeFirewall': 'needs a firewall',
-    'network-firewall:DescribeFirewallPolicy': 'needs a firewall policy',
-    'network-firewall:DescribeLoggingConfiguration': 'needs a firewall',
-    'network-firewall:DescribeRuleGroup': 'needs a rule group',
-    'wafv2:GetWebACL': 'needs a web ACL',
-}
-# SDK services whose name differs from the ScoutSuite service that uses them.
-SERVICES = dict(SCOPE_ALIASES, **{
-    'account': 'organizations', 'identitystore': 'identitycenter',
-    'resourcegroupstaggingapi': 'backup', 'sso-admin': 'identitycenter',
-})
-# Operations that other ScoutSuite services need too.
-SHARED = {
-    'ec2:DescribeInstances': {'ssm'},
-    'ec2:DescribeManagedPrefixLists': {'elbv2'},
-    'ec2:DescribeRouteTables': {'networkfirewall'},
-    'ec2:DescribeVpcs': {'elb', 'elbv2', 'rds', 'redshift'},
-}
-ALWAYS = {'ec2:DescribeRegions', 'sts:GetCallerIdentity'}
 
 # The credentials or Region were rejected; this says nothing about the policy.
 CREDENTIAL_CODES = {
@@ -73,13 +28,6 @@ CREDENTIAL_CODES = {
 }
 # The call was authorized; the account simply has no such configuration.
 ABSENT_MARKERS = ('NotFound', 'NoSuch', 'NotInUse', 'DoesNotExist')
-
-
-def scout_services(name):
-    """ScoutSuite services that need one 'sdk-service:Operation'."""
-    service = name.split(':')[0]
-    owners = {SERVICES.get(service, service)} | SHARED.get(name, set())
-    return owners | {'vpc'} if service == 'ec2' else owners
 
 
 def _page_limit(client, operation):
@@ -104,24 +52,25 @@ def build_probes(session, account_id, partition='aws', services=None, regions=()
     home = HOME_REGION.get(partition, 'us-east-1')
     wanted = list(dict.fromkeys(regions or ())) or [getattr(session, 'region_name', None) or home]
     probes, skipped = [], {}
-    for name in sorted(load_operations()):
-        if selected is not None and name not in ALWAYS and not scout_services(name) & selected:
+    for name in sorted(operations()):
+        if selected is not None and name not in common()['always'] and not services_of(name) & selected:
             continue
         service, operation = name.split(':')
-        if name in NOT_PROBED:
-            skipped[name] = NOT_PROBED[name]
+        probe = catalogued_probes().get(name, {})
+        if 'skip' in probe:
+            skipped[name] = probe['skip']
             continue
         model = session._session.get_service_model(service).operation_model(operation)
         required = set(model.input_shape.required_members) if model.input_shape else set()
-        parameters = dict(PARAMETERS.get(name, {}))
+        parameters = dict(probe.get('parameters', {}))
         if 'AccountId' in required:
             parameters['AccountId'] = account_id
         if required - set(parameters):
             skipped[name] = 'needs an existing resource'
             continue
         offered = session.get_available_regions(service, partition)
-        if name in FIXED_REGION:
-            targets = [FIXED_REGION[name]] if partition == 'aws' else []
+        if 'region' in probe:
+            targets = [probe['region']] if partition == 'aws' else []
         elif offered:
             targets = [region for region in wanted if region in offered]
             targets = targets or ([home] if home in offered else [])

@@ -1,0 +1,14 @@
+{
+    "description": "DB Snapshot Shared With Every AWS Account",
+    "rationale": "Anyone with an AWS account can copy this DB snapshot or restore a DB instance from it, and then read the data that it holds. No key is needed for that, because Amazon RDS lets only unencrypted snapshots be public. Whether somebody already has a copy cannot be seen here, and sharing with single accounts is a separate question.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.Public.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/share-snapshot-stop.html"
+    ],
+    "conditions": [
+        "and",
+        ["AttributeName", "equal", "restore"],
+        ["AttributeValues", "containAtLeastOneOf", ["all"]]
+    ]
+}

@@ -1,0 +1,11 @@
+{
+  "group": "analytics",
+  "resources": {
+    "clusters": "regions.id"
+  },
+  "also_known_as": ["kafka"],
+  "operations": {
+    "kafka:GetClusterPolicy": {"kafka:GetClusterPolicy": "Read"},
+    "kafka:ListClustersV2": {"kafka:ListClustersV2": "List"}
+  }
+}

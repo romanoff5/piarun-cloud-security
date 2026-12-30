@@ -1,0 +1,17 @@
+{
+  "group": "network",
+  "resources": {
+    "apis": "regions.id",
+    "domains": "regions.id"
+  },
+  "also_known_as": ["apigatewayv2"],
+  "operations": {
+    "apigateway:GetDomainNames": {"apigateway:GET": "Read"},
+    "apigateway:GetResources": {"apigateway:GET": "Read"},
+    "apigateway:GetRestApis": {"apigateway:GET": "Read"},
+    "apigateway:GetStages": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetApis": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetRoutes": {"apigateway:GET": "Read"},
+    "apigatewayv2:GetStages": {"apigateway:GET": "Read"}
+  }
+}

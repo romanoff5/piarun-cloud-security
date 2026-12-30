@@ -51,15 +51,7 @@
                 "s3.buckets.id.policy.Statement.id"
             ]
         ],
-        [
-            "_INCLUDE_(conditions/policy-statement-poor-condition.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "s3.buckets.id.policy.Statement.id"
-            ]
-        ]
+        ["s3.buckets.id.policy.Statement.id.", "allowsEveryone", ""]
     ],
     "arg_names": [
         "Action shortname",

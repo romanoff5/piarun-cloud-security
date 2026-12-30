@@ -278,17 +278,11 @@
     [
      "ses",
      "denied",
-     "IdentityPoliciesAccessDenied",
-     "eu-west-1"
-    ],
-    [
-     "ses",
-     "failed",
-     "ResourceFetchFailed.policies",
+     "GetIdentityPoliciesAccessDenied",
      "eu-west-1"
     ]
    ],
-   "resources": "cd50fd0cd74d695a"
+   "resources": "329ed72792373c01"
   },
   "ses:ListIdentities": {
    "exit_code": 200,
@@ -308,11 +302,11 @@
     [
      "ses",
      "denied",
-     "IdentityPoliciesAccessDenied",
+     "ListIdentityPoliciesAccessDenied",
      "eu-west-1"
     ]
    ],
-   "resources": "cd50fd0cd74d695a"
+   "resources": "329ed72792373c01"
   }
  },
  "requests": {

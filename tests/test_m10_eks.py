@@ -235,7 +235,7 @@ def test_optin_and_escaped_template():
         chosen = AWSProvider(credentials=creds, services=['eks'])
     assert 'eks' in original.service_list
     assert chosen.service_list == ['eks']
-    metadata = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    metadata = AWSProvider(fetch_local=True).metadata
     assert metadata['containers']['eks']['resources']['clusters']['path'] == (
         'services.eks.regions.id.clusters')
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'

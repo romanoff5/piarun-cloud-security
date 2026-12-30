@@ -1,0 +1,54 @@
+{
+  "component": "Independent cases for the inherited AWS rules that are not enabled by default",
+  "ticket": ".scratch/pci-01r/issues/107-rule-reference.md",
+  "date": "2026-12-29",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_optional_rules.py",
+    "tests/contract/accounts/optional_alarms.py",
+    "tests/contract/accounts/optional_iam.py",
+    "tests/contract/accounts/optional_network.py",
+    "tests/contract/optional_cases/__init__.py",
+    "tests/contract/optional_cases/alarms.py",
+    "tests/contract/optional_cases/iam.py",
+    "tests/contract/optional_cases/network.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "The page that each case names in its field source, https://docs.aws.amazon.com/",
+      "used_for": "Which synthetic resource breaks the requirement"
+    },
+    {
+      "type": "sdk-model",
+      "reference": "Service models of botocore",
+      "used_for": "Shape of the synthetic answers"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/spec.md",
+      "used_for": "Rules that are kept, and the kinds of cases"
+    },
+    {
+      "type": "local-code",
+      "reference": "ScoutSuite/providers/aws/rules/findings/, ScoutSuite/providers/aws/rules/rulesets/default.json",
+      "used_for": "Rule identifiers, today's levels and the written requirement of each rule"
+    }
+  ],
+  "decisions": [
+    "A careful account, one with a resource for each mistake, one that refuses access, and an empty one",
+    "These rules have no evidence policy, so the tests look at checked, flagged and undetermined items",
+    "Faults that the cases found are recorded as X-83 to X-85 and marked. The expectation is not adjusted"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 107, .scratch/pci-06/spec.md, AWS documentation"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the names, paths and conditions of these rules and a few titles, and saw the verdicts of the product while it built the accounts. It does not write rule texts or conditions in PCI-06"
+  },
+  "reviewer": "pending",
+  "limits": "The cases show what the rules decide. They do not make the rule texts or conditions independent"
+}

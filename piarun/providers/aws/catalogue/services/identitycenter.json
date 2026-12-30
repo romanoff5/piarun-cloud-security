@@ -1,0 +1,26 @@
+{
+  "group": "security",
+  "resources": {
+    "instances": "regions.id",
+    "permission_sets": "regions.id.instances.id",
+    "assignments": "regions.id.instances.id.permission_sets.id",
+    "users": "regions.id.instances.id",
+    "groups": "regions.id.instances.id"
+  },
+  "summaries": ["organization_coverage"],
+  "also_known_as": ["identitystore", "sso-admin"],
+  "operations": {
+    "identitystore:ListGroupMemberships": {"identitystore:ListGroupMemberships": "List"},
+    "identitystore:ListGroups": {"identitystore:ListGroups": "List"},
+    "identitystore:ListUsers": {"identitystore:ListUsers": "List"},
+    "sso-admin:DescribePermissionSet": {"sso:DescribePermissionSet": "Read"},
+    "sso-admin:GetInlinePolicyForPermissionSet": {"sso:GetInlinePolicyForPermissionSet": "Read"},
+    "sso-admin:GetPermissionsBoundaryForPermissionSet": {"sso:GetPermissionsBoundaryForPermissionSet": "Read"},
+    "sso-admin:ListAccountAssignments": {"sso:ListAccountAssignments": "List"},
+    "sso-admin:ListAccountsForProvisionedPermissionSet": {"sso:ListAccountsForProvisionedPermissionSet": "List"},
+    "sso-admin:ListCustomerManagedPolicyReferencesInPermissionSet": {"sso:ListCustomerManagedPolicyReferencesInPermissionSet": "List"},
+    "sso-admin:ListInstances": {"sso:ListInstances": "List"},
+    "sso-admin:ListManagedPoliciesInPermissionSet": {"sso:ListManagedPoliciesInPermissionSet": "List"},
+    "sso-admin:ListPermissionSets": {"sso:ListPermissionSets": "List"}
+  }
+}

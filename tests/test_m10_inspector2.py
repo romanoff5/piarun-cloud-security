@@ -253,7 +253,7 @@ def test_opt_in_and_escaped_report_assets():
         chosen = AWSProvider(credentials=credential, services=['inspector2'])
     assert 'inspector2' in default.service_list
     assert chosen.service_list == ['inspector2']
-    md = json.loads((ROOT / 'ScoutSuite/providers/aws/metadata.json').read_text(encoding='utf-8'))
+    md = AWSProvider(fetch_local=True).metadata
     assert md['security']['inspector2']['resources']['coverage']['path'] == (
         'services.inspector2.regions.id.coverage')
     for name in ('accounts', 'coverage'):

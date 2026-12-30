@@ -1,0 +1,27 @@
+{
+    "conditions": [
+        "and",
+        ["_CONDITION_", "withKey", "_OPERATOR_"],
+        [
+            "or",
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:CalledVia"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:CalledViaFirst"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:CalledViaLast"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalAccount"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalArn"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalOrgID"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalOrgPaths"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalServiceName"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:PrincipalServiceNamesList"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:ResourceTag"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:SourceAccount"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:SourceArn"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:SourceIdentity"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:SourceOwner"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "aws:ViaAWSService"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "iam:PassedToService"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "kms:CallerAccount"],
+            ["_CONDITION_._OPERATOR_", "withKeyCaseInsensitive", "kms:ViaService"]
+        ]
+    ]
+}

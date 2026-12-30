@@ -1,0 +1,13 @@
+{
+  "group": "management",
+  "resources": {
+    "regions": "",
+    "trails": "regions.id"
+  },
+  "operations": {
+    "cloudtrail:DescribeTrails": {"cloudtrail:DescribeTrails": "Read"},
+    "cloudtrail:GetEventSelectors": {"cloudtrail:GetEventSelectors": "Read"},
+    "cloudtrail:GetTrailStatus": {"cloudtrail:GetTrailStatus": "Read"},
+    "cloudtrail:LookupEvents": {"cloudtrail:LookupEvents": "Read"}
+  }
+}

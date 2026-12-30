@@ -18,7 +18,8 @@ from ScoutSuite.core.rule_evidence import (classify_secret_policy_cross_account,
                                            classify_secret_rotation, classify_secret_unused)
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.bridge.aws_collectors import SecretsManagerFacade, analyze_policy
+from piarun.providers.aws.facade.secretsmanager import SecretsManagerFacade
+from piarun.providers.aws.resources.policy_exposure import analyze_policy
 from piarun.providers.aws.resources.secretsmanager.secret_metadata import Secrets
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
@@ -170,8 +171,7 @@ def test_policy_exposure_analysis():
     assert exposure(statement({'AWS': OTHER})) == 'cross_account'
     assert exposure(statement({'Service': 'lambda.amazonaws.com'})) == 'private'
     assert exposure(statement({'AWS': 'AROASYNTHETICUNIQUEID'})) == 'unknown'
-    assert analyze_policy({}, 'none', ACCOUNT) == ('none', [])
-    assert analyze_policy({}, 'unknown', ACCOUNT) == ('unknown', [])
+    assert [analyze_policy({}, status, ACCOUNT) for status in ('none', 'unknown')] == [('none', []), ('unknown', [])]
     assert analyze_policy({'Statement': 'bad'}, 'present', ACCOUNT) == ('unknown', [])
     secret = {'policy_exposure': 'public'}
     assert classify_secret_policy_public(secret) == 'insecure'

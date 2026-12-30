@@ -1,25 +1,23 @@
 {
-    "description": "DKIM Not Enabled",
-    "rationale": "DKIM signing is not enabled for emails sent from the identity.",
+    "description": "SES Identity Without Automatic DKIM Signing",
+    "rationale": "Amazon SES does not sign the mail of this identity, so receivers have no signature from it that tells real mail from mail in which somebody forged your domain as the sender. A forgery still has to get past other checks, because receivers can also use SPF and DMARC. Signatures that your application adds itself are not visible to this rule, and a separate one deals with the verification of DKIM.",
     "remediation": "Enable Easy DKIM with a 2048-bit key for the domain and publish the three CNAME records in DNS. Add SPF and a DMARC policy so that receivers reject forged mail.",
     "references": [
-        "https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-email-authentication-dkim.html"
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dmarc.html"
     ],
     "dashboard_name": "Identities",
     "path": "ses.regions.id.identities.id",
-    "conditions": [
-        "and",
-        [
-            "DkimEnabled",
-            "false",
-            ""
-        ]
-    ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {
         "resource": "ses.regions.id.identities.id",
         "fields": {
             "DkimEnabled": "boolean"
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["DkimEnabled", "false", ""]
+    ]
 }

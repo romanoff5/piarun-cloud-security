@@ -8,7 +8,7 @@ import pytest
 from tools import aws_minimal_policy as policy
 
 
-CATALOGUE = json.loads(policy.ACTIONS.read_text(encoding='utf-8'))
+CATALOGUE = policy.read_catalogue()
 
 
 def scan_source(tmp_path, source, relative='facade/demo.py'):

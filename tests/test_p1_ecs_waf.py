@@ -3,8 +3,9 @@ import asyncio
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from ScoutSuite.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
+from piarun.providers.aws.resources.ecs_public.task_definitions import TaskDefinitions
 from piarun.providers.aws.resources.wafv2.web_acls import WebACLs
+from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 from tests.rule_runs import evidence_of, flagged
 
 ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
@@ -21,7 +22,7 @@ def test_ecs_writable_root_including_missing_default():
         return [{'taskDefinitionArn':'arn:aws:ecs:eu-central-1:123:task-definition/web:1',
                 'status':'ACTIVE','containerDefinitions':[{'name':'web'}]}]
     obj = TaskDefinitions.__new__(TaskDefinitions)
-    obj.facade=SimpleNamespace(ecs=SimpleNamespace(get_task_definitions=fetch))
+    obj.facade=SimpleNamespace(ecs=SimpleNamespace(get_task_definitions=fetch), secret_detector=SECRET_DETECTOR)
     obj.region='eu-central-1'
     asyncio.run(obj.fetch_all())
     item=next(iter(obj.values()))

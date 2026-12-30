@@ -3,6 +3,8 @@ from piarun.providers.aws.resources.listed import ListedInRegion, picked
 
 
 class BuildProjects(ListedInRegion):
+    TELLS_IF_INCOMPLETE = True
+
     async def fetch_all(self):
         await self._keep(self.facade.codebuild.get_projects(self.region), self._parse_project)
 

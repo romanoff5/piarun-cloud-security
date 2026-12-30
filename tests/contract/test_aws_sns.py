@@ -104,7 +104,7 @@ def test_refused_settings_cost_only_themselves(problem, status, code, messages):
         return attributes(request)
     found, gaps, account = collect_topics('one', 'two', 'three', GetTopicAttributes=answer)
     assert {name: item['Owner'] for name, item in found.items()} == {'one': ACCOUNT, 'two': None, 'three': ACCOUNT}
-    assert without_subscriptions(found['two']) == settings('two')
+    assert without_subscriptions(found['two']) == settings('two', details_collection_status='failed')
     assert gaps == [(status, 'sns', 'GetTopicAttributes' + code, REGION)] and account.messages == messages
 
 
@@ -112,26 +112,54 @@ def test_an_unread_page_of_subscriptions_keeps_those_before():
     pages = paged('Subscriptions', TOKEN, [subscription('news', 1)], [subscription('news', 2)])
     found, gaps, _ = collect_topics('news', ListSubscriptions=broken_later(pages, 'NextToken', denied()))
     assert found['news']['subscriptions_count'] == 1 and gaps == [('denied', 'sns', 'AccessDenied', REGION)]
+    assert found['news']['subscriptions_inventory_status'] == 'failed'
 
 
 def test_topics_stay_if_the_subscriptions_fail():
     found, gaps, _ = collect_topics('news', 'jobs', ListSubscriptions=error('InternalFailure'))
     assert {name: item['Owner'] for name, item in found.items()} == dict.fromkeys(('news', 'jobs'), ACCOUNT)
     assert set(gaps) == {('failed', 'sns', 'ResourceFetchFailed.subscriptions', REGION)}
-    assert [item['subscriptions'] for item in found.values()] == [{}, {}]
+    assert [(item['subscriptions'], item['subscriptions_count'], item['subscriptions_inventory_status'])
+            for item in found.values()] == [({}, None, 'failed')] * 2
 
 
-def test_the_subscriptions_before_a_broken_one_stay():
-    good, broken = subscription('news', 1), {'TopicArn': arn('news'), 'SubscriptionArn': arn('news:2')}
-    found, gaps, _ = collect_topics('news', ListSubscriptions={'Subscriptions': [good, broken]})
-    assert [item['Endpoint'] for item in found['news']['subscriptions']['protocol']['email']] == ['to-1']
-    assert found['news']['subscriptions_count'] == 1
-    assert ('failed', 'sns', 'ResourceFetchFailed.subscriptions', REGION) in gaps
+def without(entry, *names):
+    return {name: value for name, value in entry.items() if name not in names}
 
 
-def test_a_subscription_without_a_necessary_field_is_a_gap():
-    for field in ('Protocol', 'SubscriptionArn', 'TopicArn'):
-        broken = {name: value for name, value in subscription('news', 1).items() if name != field}
-        found, gaps, account = collect_topics('news', 'jobs', ListSubscriptions={'Subscriptions': [broken]})
-        assert list(found) == ['news', 'jobs'] and ('failed', 'sns', 'ResourceFetchFailed.subscriptions', REGION) in gaps, field
-        assert account.requests['sns:ListSubscriptions'] == 1
+@pytest.mark.parametrize('missing,protocol', [('Protocol', 'unknown'), ('SubscriptionArn', 'email')])
+def test_a_subscription_without_a_field_is_shown_with_the_others(missing, protocol):
+    """X-70. The missing field is unknown, and there is a gap."""
+    listed = [without(subscription('news', 1), missing), subscription('news', 2), subscription('jobs', 3)]
+    found, gaps, account = collect_topics('news', 'jobs', ListSubscriptions={'Subscriptions': listed})
+    assert {name: item['subscriptions_count'] for name, item in found.items()} == {'news': 2, 'jobs': 1}
+    assert found['news']['subscriptions']['protocol'][protocol][0]['Endpoint'] == 'to-1'
+    assert gaps == [('partial', 'sns', 'SubscriptionFieldMissing', REGION)] and account.messages == 1
+
+
+def test_a_subscription_of_an_unknown_topic_can_belong_to_any():
+    listed = [without(subscription('news', 1), 'TopicArn'), subscription('news', 2)]
+    found, gaps, account = collect_topics('news', 'jobs', ListSubscriptions={'Subscriptions': listed})
+    assert {name: (item['subscriptions_count'], item['subscriptions_inventory_status']) for name, item in found.items()} == {
+        'news': (1, 'failed'), 'jobs': (None, 'failed')}
+    assert gaps == [('partial', 'sns', 'SubscriptionWithoutTopic', REGION)] and account.requests['sns:ListSubscriptions'] == 1
+
+
+@pytest.mark.parametrize('name', ['Policy', 'DeliveryPolicy', 'EffectiveDeliveryPolicy'])
+def test_an_unreadable_document_costs_only_itself(name):
+    def answer(request):
+        found = attributes(request)
+        found['Attributes'].update({'Policy': json.dumps({'Statement': STATEMENT}), 'KmsMasterKeyId': 'alias/k'})
+        if request['TopicArn'] == arn('two'):
+            found['Attributes'][name] = 'no json'
+        return found
+    found, gaps, account = collect_topics('one', 'two', 'three', GetTopicAttributes=answer)
+    assert list(found) == ['one', 'two', 'three'] and found['two']['KmsMasterKeyId'] == 'alias/k'
+    assert found['two'][name] is None and found['two']['unreadable_documents'] == [name]
+    assert 'unreadable_documents' not in found['one'] and found['three']['Policy'] == {'Statement': [STATEMENT]}
+    assert gaps == [('failed', 'sns', f'Topic{name}Unreadable', REGION)] and account.messages == 1
+
+
+def test_a_topic_without_an_arn_costs_only_itself():
+    found, gaps, _ = collect_topics(ListTopics={'Topics': [topic('one'), {}, topic('two')]})
+    assert list(found) == ['one', 'two'] and ('failed', 'sns', 'ResourceFetchFailed.topics', REGION) in gaps

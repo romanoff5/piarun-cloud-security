@@ -1,0 +1,16 @@
+{
+  "group": "analytics",
+  "resources": {
+    "notebooks": "regions.id",
+    "domains": "regions.id",
+    "models": "regions.id"
+  },
+  "operations": {
+    "sagemaker:DescribeDomain": {"sagemaker:DescribeDomain": "Read"},
+    "sagemaker:DescribeModel": {"sagemaker:DescribeModel": "Read"},
+    "sagemaker:DescribeNotebookInstance": {"sagemaker:DescribeNotebookInstance": "Read"},
+    "sagemaker:ListDomains": {"sagemaker:ListDomains": "List"},
+    "sagemaker:ListModels": {"sagemaker:ListModels": "List"},
+    "sagemaker:ListNotebookInstances": {"sagemaker:ListNotebookInstances": "List"}
+  }
+}

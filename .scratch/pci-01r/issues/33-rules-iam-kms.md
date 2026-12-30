@@ -1,13 +1,17 @@
 # 33 — AWS rules: IAM and KMS
 
 Status: needs-triage
-Phase: PCI-06. Size: L. Blocked by: [32](32-rule-list-and-texts.md), [25](25-aws-collectors-iam-kms.md).
-Approval: with the phase.
+Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Waits for the owner's word.
+Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+
+**Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 38 files are written and 4 retired (decision A). `iam-assume-role-policy-allows-all` gets the operator `allowsEveryone`, and the three rules about policies without a principal get a requirement of their own; the owner sees their changed findings first (decision C). X-48 is repaired here (decision F). Where this ticket says otherwise, the plan applies.
+
+**Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions` go in here unchanged. The levels of [L2, L3 and the four IAM rules of L4](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
 
 ## Goal
 
-42 inherited rule files get independent conditions and texts.
+42 inherited rule files lose what is inherited; what we added or changed in them stays.
 
 ## Scope
 
@@ -19,7 +23,7 @@ Not in scope: new coverage.
 ## Tests
 
 - The rule cases of PCI-02, extended to rules that are not enabled by default.
-- Canonical comparison with the inherited rule.
+- The comparison of [ticket 107](107-rule-reference.md) with the rules at `c1112d05d`.
 
 ## Acceptance
 
@@ -28,4 +32,4 @@ Not in scope: new coverage.
 
 ## Rollback
 
-Select the former ruleset version.
+Revert the commit of a batch. A ruleset only names rule files, so an older ruleset does not bring an old rule back.

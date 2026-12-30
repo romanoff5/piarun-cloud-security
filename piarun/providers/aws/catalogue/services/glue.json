@@ -1,0 +1,14 @@
+{
+  "group": "analytics",
+  "resources": {
+    "regions": ""
+  },
+  "operations": {
+    "glue:GetConnections": {"glue:GetConnections": "Read"},
+    "glue:GetDataCatalogEncryptionSettings": {"glue:GetDataCatalogEncryptionSettings": "Read"},
+    "glue:GetDatabases": {"glue:GetDatabases": "Read"}
+  },
+  "probes": {
+    "glue:GetConnections": {"parameters": {"HidePassword": true}}
+  }
+}

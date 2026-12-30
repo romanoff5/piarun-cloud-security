@@ -1,0 +1,14 @@
+{
+  "group": "containers",
+  "resources": {
+    "regions": "",
+    "clusters": "regions.id",
+    "task_definitions": "regions.id"
+  },
+  "operations": {
+    "ecs:DescribeClusters": {"ecs:DescribeClusters": "Read"},
+    "ecs:DescribeTaskDefinition": {"ecs:DescribeTaskDefinition": "Read"},
+    "ecs:ListClusters": {"ecs:ListClusters": "List"},
+    "ecs:ListTaskDefinitions": {"ecs:ListTaskDefinitions": "List"}
+  }
+}

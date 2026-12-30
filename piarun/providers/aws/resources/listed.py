@@ -1,7 +1,8 @@
 """What resources from a list of a facade have in common: their fields, their ARN, and their place under an ID."""
 from inspect import isawaitable
 
-from piarun.providers.aws import AWSResources, RegionResources, format_arn
+from piarun.providers.aws import AWSResources, IncompleteList, RegionResources, format_arn
+from piarun.providers.aws.inventory import report_child
 
 
 def picked(raw: dict, **sources: str) -> dict:
@@ -23,15 +24,19 @@ class ListedResources(AWSResources):
     async def _add_entries(self, raw_entries, parse):
         """Add every entry, in the order of AWS.
 
-        parse: gives ID and resource of an entry, or something to await for them. Its error ends the list, and the
-        entries before it stay.
+        parse: gives ID and resource of an entry, or something to await for them. Its error is a gap and costs only this entry.
         """
+        self.incomplete = self.incomplete or isinstance(raw_entries, IncompleteList)
         for raw in raw_entries:
-            parsed = parse(raw)
-            key, resource = await parsed if isawaitable(parsed) else parsed
-            if key is None:
-                raise ValueError('AWS returned a resource without its ID')
-            self[key] = resource
+            try:
+                parsed = parse(raw)
+                key, resource = await parsed if isawaitable(parsed) else parsed
+                if key is None:
+                    raise ValueError('AWS returned a resource without its ID')
+                self[key] = resource
+            except Exception as error:
+                self.incomplete = True
+                report_child(self.listed_as or type(self).__name__, error, getattr(self, 'region', None))
 
 
 class ListedInRegion(ListedResources, RegionResources):

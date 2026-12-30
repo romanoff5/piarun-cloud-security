@@ -1,0 +1,10 @@
+{
+  "group": "security",
+  "resources": {
+    "certificates": "regions.id"
+  },
+  "operations": {
+    "acm:DescribeCertificate": {"acm:DescribeCertificate": "Read"},
+    "acm:ListCertificates": {"acm:ListCertificates": "List"}
+  }
+}

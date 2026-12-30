@@ -7,26 +7,7 @@ these issues to all Region rows of their service, rather than inventing scope.
 """
 from collections import defaultdict
 
-from piarun.providers.aws.policy_actions import actions_for
-
-SCOPE_ALIASES = {
-    'lambda': 'awslambda',
-    'apigatewayv2': 'apigateway',
-    'kafka': 'msk',
-    'cognito-idp': 'cognito',
-    'cognito-identity': 'cognito',
-    'events': 'eventbridge',
-    'macie2': 'macie',
-    'network-firewall': 'networkfirewall',
-    'bedrock-agent': 'bedrock',
-    'route53domains': 'route53',
-    's3control': 's3',
-    'logs': 'cloudwatch',
-    'elasticloadbalancing': 'elbv2',
-    # Rule metadata uses display names, while the collector uses service IDs.
-    'secrets manager': 'secretsmanager',
-    'systems manager': 'ssm',
-}
+from piarun.providers.aws.catalogue import actions_for, other_names
 
 UNKNOWN_STATES = frozenset((
     'UNKNOWN', 'PARTIAL', 'DENIED', 'SKIPPED', 'NOT_ASSESSED'))
@@ -37,7 +18,7 @@ def _canonical(value):
     if not isinstance(value, str):
         return value
     key = value.strip().casefold()
-    return SCOPE_ALIASES.get(key, key)
+    return other_names().get(key, key)
 
 
 def _reported_inventory_count(region):

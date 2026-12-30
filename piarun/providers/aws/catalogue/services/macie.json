@@ -1,0 +1,18 @@
+{
+  "group": "security",
+  "resources": {
+    "regions": "",
+    "jobs": "regions.id",
+    "buckets": "regions.id"
+  },
+  "also_known_as": ["macie2"],
+  "operations": {
+    "macie2:DescribeBuckets": {"macie2:DescribeBuckets": "Read"},
+    "macie2:DescribeClassificationJob": {"macie2:DescribeClassificationJob": "Read"},
+    "macie2:GetAutomatedDiscoveryConfiguration": {"macie2:GetAutomatedDiscoveryConfiguration": "Read"},
+    "macie2:GetClassificationScope": {"macie2:GetClassificationScope": "Read"},
+    "macie2:GetMacieSession": {"macie2:GetMacieSession": "Read"},
+    "macie2:ListClassificationJobs": {"macie2:ListClassificationJobs": "List"},
+    "macie2:ListFindings": {"macie2:ListFindings": "List"}
+  }
+}

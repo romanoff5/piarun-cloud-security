@@ -43,8 +43,8 @@ def _entries(files):
     return {rule: list(entries.values()) or [{'enabled': True, 'level': 'danger'}] for rule, entries in found.items()}
 
 
-def all_rules(provider, now=NOW):
-    """Reads each entry alone, so that nothing is renamed because of another entry."""
-    files, reader = product_reader(provider, now=now)
+def all_rules(provider, now=NOW, folder=None):
+    """Reads each entry alone, so that nothing is renamed because of another entry. folder: instead of the product's rules."""
+    files, reader = product_reader(provider, now=now, folder=folder)
     return Rules(provider, tuple(rule for name, entries in _entries(files).items() for entry in entries
                                  for rule in reader.read({'rules': {name: [entry]}}, provider).rules))

@@ -12,7 +12,7 @@ from botocore.session import get_session
 from ScoutSuite.core.run_context import RunContext
 from piarun.providers.aws.facade.cloudtrail import CloudTrailFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
-from piarun.providers.aws.resources.cloudtrail.event_logging import is_fresh
+from piarun.providers.aws.resources.cloudtrail.event_logging import data_logging_status
 from piarun.providers.aws.resources.cloudtrail.trails import Trails
 
 
@@ -126,17 +126,13 @@ class TestCloudTrailSelectors(TestCase):
                 await ctx.aclose()
         asyncio.run(scenario())
 
-    def test_24_hour_boundary_is_utc_and_windows_portable(self):
-        now = datetime(2026, 11, 1, 12, tzinfo=timezone.utc)
-        self.assertTrue(is_fresh({
-            'LatestCloudWatchLogsDeliveryTime': now - timedelta(hours=24)
-        }, now=now))
-        self.assertFalse(is_fresh({
-            'LatestCloudWatchLogsDeliveryTime': now - timedelta(hours=24, seconds=1)
-        }, now=now))
-        self.assertFalse(is_fresh({
-            'LatestCloudWatchLogsDeliveryTime': now + timedelta(seconds=1)
-        }, now=now))
+    def test_data_events_are_recorded_whenever_cloudwatch_got_its_last_copy(self):
+        everything = {'IsLogging': True, 'EventSelectors': [
+            {'DataResources': [{'Type': 'AWS::S3::Object', 'Values': ['arn:aws:s3']}]}]}
+        now = datetime.now(timezone.utc)
+        for delivered in (now, now - timedelta(days=30), None):
+            self.assertTrue(data_logging_status({**everything, 'LatestCloudWatchLogsDeliveryTime': delivered}))
+        self.assertFalse(data_logging_status({**everything, 'IsLogging': False}))
 
 
 def test_trail_absence_rationale_does_not_claim_all_api_logs_are_absent():

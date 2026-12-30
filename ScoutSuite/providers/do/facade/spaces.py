@@ -1,7 +1,6 @@
 from botocore.exceptions import ClientError
 import boto3
 from ScoutSuite.core.console import print_exception, print_debug, print_warning
-from ScoutSuite.providers.aws.facade.utils import AWSFacadeUtils
 from ScoutSuite.providers.utils import run_concurrently, get_and_set_concurrently
 from ScoutSuite.providers.do.authentication_strategy import DoCredentials
 

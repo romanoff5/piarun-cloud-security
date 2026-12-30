@@ -1,0 +1,15 @@
+{
+  "group": "database",
+  "resources": {
+    "clusters": "regions.id.vpcs.id",
+    "parameter_groups": "regions.id",
+    "security_groups": "regions.id",
+    "subnet_groups": "regions.id.vpcs.id"
+  },
+  "operations": {
+    "elasticache:DescribeCacheClusters": {"elasticache:DescribeCacheClusters": "List"},
+    "elasticache:DescribeCacheParameterGroups": {"elasticache:DescribeCacheParameterGroups": "List"},
+    "elasticache:DescribeCacheSecurityGroups": {"elasticache:DescribeCacheSecurityGroups": "List"},
+    "elasticache:DescribeCacheSubnetGroups": {"elasticache:DescribeCacheSubnetGroups": "List"}
+  }
+}

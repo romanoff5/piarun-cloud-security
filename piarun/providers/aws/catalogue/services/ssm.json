@@ -1,0 +1,25 @@
+{
+  "group": "management",
+  "resources": {
+    "regions": "",
+    "managed_nodes": "regions.id",
+    "patch_baselines": "regions.id",
+    "patch_groups": "regions.id",
+    "documents": "regions.id"
+  },
+  "also_known_as": ["systems manager"],
+  "operations": {
+    "ssm:DescribeDocumentPermission": {"ssm:DescribeDocumentPermission": "Read"},
+    "ssm:DescribeInstanceInformation": {"ssm:DescribeInstanceInformation": "Read"},
+    "ssm:DescribeInstancePatchStates": {"ssm:DescribeInstancePatchStates": "Read"},
+    "ssm:DescribeInstancePatches": {"ssm:DescribeInstancePatches": "Read"},
+    "ssm:DescribePatchBaselines": {"ssm:DescribePatchBaselines": "List"},
+    "ssm:DescribePatchGroups": {"ssm:DescribePatchGroups": "List"},
+    "ssm:GetPatchBaseline": {"ssm:GetPatchBaseline": "Read"},
+    "ssm:GetServiceSetting": {"ssm:GetServiceSetting": "Read"},
+    "ssm:ListCommandInvocations": {"ssm:ListCommandInvocations": "List"},
+    "ssm:ListCommands": {"ssm:ListCommands": "List"},
+    "ssm:ListDocuments": {"ssm:ListDocuments": "List"}
+  },
+  "also_needs": ["ec2:DescribeInstances"]
+}

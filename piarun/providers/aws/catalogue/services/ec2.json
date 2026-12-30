@@ -1,0 +1,40 @@
+{
+  "group": "compute",
+  "resources": {
+    "instances": "regions.id.vpcs.id",
+    "security_groups": "regions.id.vpcs.id",
+    "volumes": "regions.id",
+    "snapshots": "regions.id",
+    "network_interfaces": "regions.id.vpcs.id",
+    "images": "regions.id",
+    "regional_settings": "regions.id"
+  },
+  "hidden_resources": ["network_interfaces"],
+  "summaries": ["external attack surface"],
+  "operations": {
+    "ec2:DescribeFlowLogs": {"ec2:DescribeFlowLogs": "List"},
+    "ec2:DescribeImages": {"ec2:DescribeImages": "List"},
+    "ec2:DescribeInstanceAttribute": {"ec2:DescribeInstanceAttribute": "List"},
+    "ec2:DescribeInstances": {"ec2:DescribeInstances": "List"},
+    "ec2:DescribeInternetGateways": {"ec2:DescribeInternetGateways": "List"},
+    "ec2:DescribeManagedPrefixLists": {"ec2:DescribeManagedPrefixLists": "List"},
+    "ec2:DescribeNetworkAcls": {"ec2:DescribeNetworkAcls": "List"},
+    "ec2:DescribeNetworkInterfaces": {"ec2:DescribeNetworkInterfaces": "List"},
+    "ec2:DescribeRegions": {"ec2:DescribeRegions": "List"},
+    "ec2:DescribeRouteTables": {"ec2:DescribeRouteTables": "List"},
+    "ec2:DescribeSecurityGroups": {"ec2:DescribeSecurityGroups": "List"},
+    "ec2:DescribeSnapshotAttribute": {"ec2:DescribeSnapshotAttribute": "List"},
+    "ec2:DescribeSnapshots": {"ec2:DescribeSnapshots": "List"},
+    "ec2:DescribeSubnets": {"ec2:DescribeSubnets": "List"},
+    "ec2:DescribeVolumes": {"ec2:DescribeVolumes": "List"},
+    "ec2:DescribeVpcPeeringConnections": {"ec2:DescribeVpcPeeringConnections": "List"},
+    "ec2:DescribeVpcs": {"ec2:DescribeVpcs": "List"},
+    "ec2:GetEbsDefaultKmsKeyId": {"ec2:GetEbsDefaultKmsKeyId": "Read"},
+    "ec2:GetEbsEncryptionByDefault": {"ec2:GetEbsEncryptionByDefault": "Read"},
+    "ec2:GetInstanceMetadataDefaults": {"ec2:GetInstanceMetadataDefaults": "List"}
+  },
+  "probes": {
+    "ec2:DescribeImages": {"parameters": {"Owners": ["self"]}},
+    "ec2:DescribeSnapshots": {"parameters": {"OwnerIds": ["self"]}}
+  }
+}

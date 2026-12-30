@@ -1,0 +1,10 @@
+{
+  "group": "messaging",
+  "resources": {
+    "queues": "regions.id"
+  },
+  "operations": {
+    "sqs:GetQueueAttributes": {"sqs:GetQueueAttributes": "Read"},
+    "sqs:ListQueues": {"sqs:ListQueues": "Read"}
+  }
+}

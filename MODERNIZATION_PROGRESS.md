@@ -4,6 +4,61 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Formatting of rule texts in the report (2026-12-30)
+
+- X-92 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), for all providers. **Before:** the report showed tags such as `<code>` in rationales and remediations as text, in 150 rule files. **After:** seven plain tags without attributes are shown as formatting. Everything else stays escaped, see the [audit](docs/modernization/M09_B_XSS_AUDIT.md#formatting-in-the-texts-of-rules-2026-12-30).
+- No rule, text, finding or report field changed, only the display.
+- Checks: `tools/verify_rule_texts.js` with 18 hostile texts and all 1,213 texts of rules, new in the XSS gate; four deliberate faults make it fail. A synthetic report in Chrome: the formatting is right, a hostile text runs nothing, no external request. The XSS and end-to-end gates passed on Windows, where the DOM check in Chromium is not available. Rollback: revert the commit.
+
+## AWS rules about messaging and certificates (2026-12-30)
+
+- [Ticket 37](.scratch/pci-01r/issues/37-rules-messaging-compute.md), done in two steps. **Step 1, before:** seven rule files for ACM, SES, SNS and SQS had texts and conditions of Scout Suite. **After:** a separate session wrote them anew from a [requirement](.scratch/pci-06/messaging-requirement.md), without seeing the old files. Two of them are accepted samples. The eighth file, `acm-certificate-with-close-expiration-date`, is our own rule and stays.
+- Outcomes are the same: 0 differences with made-up data and all synthetic accounts. No copied text. The seven conditions ask the same as before, each with a reason in the record.
+- **Report:** only titles, rationales and references of these rules differ. **Evidence:** the same for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,239 instead of 9,385.
+- The generator of made-up data now sees when an object that is there already answers the next question too. Without this, it found no insecure data for the three rules of step 2.
+- Found on the way: X-89 to X-91 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md). X-89 and X-91 are open. **X-90 is repaired:** the advice for open policies of SES no longer names IAM Access Analyzer, which does not know SES. Its claim about a missed problem was wrong: AWS itself limits an SES policy for everyone with `aws:PrincipalOrgID`, so the rule stays, and a test covers this case.
+- **Step 2 changes findings** (decision C of E-68, and E-73). The three rules for open policies of SES, SNS and SQS ask the operator `allowsEveryone`, and not only for names of condition keys. **New findings of level "danger":** conditions that hold only a wildcard, a role name in any account, or a key that names no caller, such as `aws:CalledVia`. **No finding any more:** a fixed IP range, VPC, VPC endpoint or source organization. A statement without a principal, or with an unreadable condition, is unknown.
+- The operator takes a fixed account with any Region for a limit, with the ARN operators only. This is a commit of its own and also holds for the S3 rules.
+- Seven approved differences for synthetic accounts, all for statements without a principal. The report of the synthetic scans is the same; the evidence differs only for these three rule files.
+- Checks, Python 3.14 on Windows: `tools/compare_rules.py`, `pci_rule_texts.py`, inherited lines, ledger, boundaries, ratchet, flake8, and the tests that use these rules. Rollback: revert the commits, step 2 alone or both.
+- Commits `56535ddba`, `71b94bfc9` and `7b297915f`, pushed to `main`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52763088459) for `7b297915f`: **passed on Linux and Windows**, 7,864 tests on each.
+
+## Shared conditions and display filters of the AWS rules (2026-12-30)
+
+- [Ticket 108](.scratch/pci-01r/issues/108-shared-conditions.md). **Before:** 10 condition files and 5 display filters came from Scout Suite, and 58 rules and filters use them. **After:** a separate session wrote 9 conditions and 4 filters anew from a [requirement](.scratch/pci-06/shared-requirement.md), without seeing the old files. One further condition file avoids a repetition: 49 lines instead of 153. The last two files belong to X-82 and have an own commit.
+- Outcomes are the same: 0 differences with made-up data and all synthetic accounts. No copied text. Nine conditions ask the same as before, because the fields and outcomes leave no other way; each has its reason in the record.
+- **X-82 is repaired:** the display filter `ec2-instance-with-open-nacls` listed no instance, and now lists those with a public address behind a network ACL that lets everything in. Three approved differences. Open: X-83 to X-88.
+- The titles of the five display filters in the report are new. File names, IDs and items stay.
+- The generator of made-up data now understands an optional group in a pattern. Without this, no data showed an insecure answer for eight rules.
+- Checks: `tools/compare_rules.py`, `pci_rule_texts.py`, ledger, boundaries, ratchet, links, and the tests that use these rules. Rollback: revert the commits.
+- Commits `36141bd4c` and `969190a1e`, pushed to `main`. [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52731577775): **failed on Linux and Windows**, because three records had not been renewed: the digests of the report, those of the evidence, and the number of inherited lines. No outcome of a rule was wrong.
+- The records are renewed since. **Report:** only the titles of the display filters differ, and one empty text is `null` now. **Evidence:** 20 rules have other made-up data; the new rules give the old evidence for the old data, for all 353 rules with evidence. **Inherited lines:** PCI-06 has 9,385 instead of 9,603.
+- Commit `70af1fa43`, pushed to `main`. [Full Offline CI, started by hand](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52734181211): **passed on Linux and Windows**.
+- [The run of the push itself](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52734139884) failed on Linux in one gate, as expected: it compares the inherited lines with the number that was missed in `969190a1e`. A run started by hand compares with the commit before. All tests passed in both runs.
+
+## List of the AWS rules and guide for their texts (2026-12-29)
+
+- [Ticket 32](.scratch/pci-01r/issues/32-rule-list-and-texts.md), done. **Before:** no list said why a rule exists and why it has its level. **After:** [392 rule IDs](docs/pci/PCI-06/RULE-LIST.md) with requirement, source, level and reason, a [guide](docs/pci/PCI-06/WRITING-GUIDE.md) for the texts, and requirements for ten samples. No rule, ruleset or level changed.
+- The owner accepted the [ten samples](.scratch/pci-06/samples.md) and all eight changes of levels, L1 to L8, for 50 rule IDs (E-71). Neither is in the product yet: they follow with tickets 33 to 37. Open: X-82 to X-86.
+- The samples have the same outcomes as the rules of today (21 rule IDs, all synthetic accounts) and no copied text. Found on the way: X-86, a false alarm for filters with the patterns of the AWS page.
+- Checks: `tests/test_aws_rule_list.py` compares the list with the rulesets (389 passed); links, ledger, boundaries, ratchet, rule texts. In the CI with ticket 108. Rollback: revert the commit.
+
+## Checks for the new AWS rules (2026-12-29)
+
+- [Ticket 107](.scratch/pci-01r/issues/107-rule-reference.md) (E-69), the first of PCI-06. **Before:** nothing compared a rewritten rule with the former one, and 29 inherited rules that are kept had no case. **After:** [two tools](docs/pci/PCI-06/README.md) compare outcomes
+  with `c1112d05d` and search for copied texts and conditions, and 32 cases describe the 29 rules. Tests and tools only: no rule, ruleset, condition file or permission changed, and no scan result.
+- Found with synthetic accounts and open for the owner: [X-82 to X-85](docs/pci/PCI-02/DISAGREEMENTS.md), four faults of rules and a filter outside the default ruleset.
+- Checks, Python 3.14.4 on Windows: the new tests, every test file that uses the changed helpers, and the tests of the CI tools passed; flake8, ratchet, boundaries, ledger, inherited lines and both new tools without a problem. The full suite ran in the CI.
+  Thirteen deliberate changes each make the comparison fail. New texts in all 147 inherited rules: 0 differences in 111 seconds.
+- Commit `fe1e8ca9c`, pushed to `main`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52622513236): passed on Linux and Windows, with both tools in the Linux job.
+- Limits: the comparison shows equal answers for synthetic data only. Rollback: revert the commit.
+
+## PCI-06 is planned and approved (2026-12-29)
+
+- [Plan](.scratch/pci-06/spec.md) for the AWS rules, tickets 32 to 38, [107](.scratch/pci-01r/issues/107-rule-reference.md) and [108](.scratch/pci-01r/issues/108-shared-conditions.md). The owner approved all seven recommendations (E-68), among them the 36 rules that are not enabled by default (Q-04) and the terms of the sources (Q-06). **Nothing has started, and no rule, ruleset or code changed.**
+- Counted at `c1112d05d`: 9,603 inherited lines in 366 files. 193 rule files are our own and are not rewritten (E-47); of the 147 inherited ones only titles, reasons, conditions and references are replaced, and what we added to them stays.
+- Checks: links of the plan, ratchet, boundaries, ledger, inherited lines. Documentation only; no scan, no CI run. Rollback: revert the commit.
+
 ## Kubernetes parallel development boundary (2026-12-29)
 
 - Decision E-64: [ticket 58](.scratch/pci-01r/issues/58-kubernetes-evaluation.md) may be decomposed and implemented in an isolated branch/worktree in parallel with the AWS workstream on the owner's separate start instruction. The existing provider, inventory and engine contracts provide a starting foundation; verify them against the recorded branch base. Keep shared changes coordinated and deferred to integration.
@@ -64,7 +119,18 @@ Older documents may still name the former repository, its branch `master`, or co
 - [Ticket 30](.scratch/pci-01r/issues/30-aws-preprocessing.md) (2026-12-29): 37 named steps in `piarun` join the AWS services. **Before:** one inherited class with a fixed order, 750 inherited lines, and a missing field ended the scan without a report. **After:** 35 inherited lines (the shell of the provider, until ticket 31);
   a missing input is a gap with the name of the step, and the other steps run. Results of undamaged inventories are the same in 562 joins and 44 scans. **With such a gap every row of the coverage matrix is incomplete**, as every finding already was.
   X-07 is repaired (E-50): a network ACL that denies a part and then opens everything is reported. **Accounts can have more findings.** Same permissions, requests and exit codes.
-  Commits `5c7168686` to `b7fcb1480`, local `main` and the branch `ticket-30`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52422893892): every gate passed on Linux and Windows. X-78 is repaired afterwards (E-63, `4c2a16350`): a deleted subnet or security group no longer makes every finding incomplete. Open for the owner: X-59, X-68, X-71 to X-77, X-79 and X-80. Rollback: revert the commits, the last one first.
+  Commits `5c7168686` to `b7fcb1480`, local `main` and the branch `ticket-30`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52422893892): every gate passed on Linux and Windows. X-78 is repaired afterwards (E-63, `4c2a16350`): a deleted subnet or security group no longer makes every finding incomplete. Repaired since then by ticket 106: X-59, X-68, X-71 to X-77, X-79 and X-80. Rollback: revert the commits, the last one first.
+- [Ticket 106](.scratch/pci-01r/issues/106-aws-correctness-repairs.md) (2026-12-29, E-65): the open [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md) about AWS are repaired: X-05, X-06, X-09, X-11, X-14 to X-16, X-18, X-59, X-65, X-68 to X-77, X-79 and X-80, and X-81, which was found on the way.
+  **Before:** a rule for exactly one port was missing in the attack surface, a group could look unused because a service was not read, and a harmless condition made every finding incomplete. **After:** missing data is named where it matters and nowhere else. **Accounts can have more findings and fewer false ones**: the ticket has a table for each rule.
+  Same permissions, requests, rule IDs and exit codes. Commits `967409215` to `8284c1b7e`, and `f4971ebfc`. Rollback: revert them, the last one first.
+- [Ticket 31](.scratch/pci-01r/issues/31-aws-catalogue-switch.md) (2026-12-29): the scanner gets the AWS services from one [catalogue](piarun/providers/aws/catalogue/__init__.py). **Before:** a service was registered in seven places, with an inherited menu and list of services. **After:** in two, and the menu, the published policy, the preflight and the scope of gaps come from them.
+  Same 53 services, 319 operations, policy files, results and 807 requests, and the same speed. A new service needs 12 files without rules. `metadata` in the results has no callbacks any more, which nothing read. PCI-05 has 33 inherited lines left, down from 1,789; 934 of the others belong to the base of all providers and are counted for PCI-11.
+  Commits `54561ff88` to `1278cab17`. Rollback: revert them, or install an earlier revision.
+- Checks of tickets 106 and 31: [full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52519933362) at `1278cab17`: every gate and all 7,229 tests passed on Linux and Windows. After it only documents changed.
+  An [earlier run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52514171951) at `ea522ddac` failed in one test: a synthetic alarm lacked `ActionsEnabled`, which AWS always sends and the repaired rule for X-16 needs. The sample was corrected (`f4971ebfc`).
+- The [CI of the push](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52521451036) (`c7bee3014`) failed on Linux in one test: 806 requests in place of 807. The scan had sent all 807; the synthetic account counted without a lock, so two threads could count as one. Shown with 12 scans that were counted both ways.
+  The account counts under a lock now, with a test. No scanner code changed. The [next CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52524275292) (`97d6e9bec`) passed on both systems, with 7,230 tests each.
+- **PCI-05 is closed** (2026-12-29, E-67): every point of its [acceptance](.scratch/pci-05/spec.md#acceptance-of-the-phase) is met, and the owner accepted the results. The last 33 inherited lines are counted for PCI-11 since 2026-12-29 (E-66), without a replacement: PCI-05 has 0, PCI-11 967, and the total stays 50,600. No real AWS account was scanned. The [full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52555562487) at `feb7b9a9d` passed on Linux and Windows, with 7,230 tests each. PCI-06 has not started.
 - X-17 repaired: if AWS refuses a later page of a list, the pages before it stay in the report. **Such scans can have more findings.** [X-45](docs/pci/PCI-02/DISAGREEMENTS.md) was recorded then and is repaired since 2026-12-28.
 - X-44 repaired (E-53): **a scan with only half of an AWS key ends with exit code 101.** Before, it used the default credentials of the computer without a word, so it could scan another account.
 - Checks: local only (Windows, Python 3.14.4, botocore 1.43.123). Not run on Linux yet. Rollback: revert; tests and tools only.

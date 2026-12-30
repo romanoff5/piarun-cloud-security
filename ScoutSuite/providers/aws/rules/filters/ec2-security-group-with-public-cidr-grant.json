@@ -1,9 +1,10 @@
 {
-    "description": "Security group whitelists public CIDRs",
+    "description": "Security Groups With Sources Outside Some Private Ranges",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.ingress.protocols.id.ports.id.cidrs.id.CIDR",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "dashboard_name": "Rules",
-    "conditions": [ "and",
-        [ "this", "notInSubnets", [ "10.0.0.0/8", "172.16.0.0/16", "192.168.0.0/24" ] ]
+    "conditions": [
+        "and",
+        ["this", "notInSubnets", ["10.0.0.0/8", "172.16.0.0/16", "192.168.0.0/24"]]
     ]
 }

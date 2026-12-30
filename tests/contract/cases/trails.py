@@ -25,9 +25,7 @@ CASES = [
     case('cloudtrail-no-log-file-validation', 'danger', {'trail-novalidation'},
          GUIDE + 'cloudtrail-log-file-validation-intro.html'),
     case('cloudtrail-no-logging', 'danger', {'trail-off'}, GUIDE + 'cloudtrail-turning-off-logging.html'),
-    case('cloudtrail-partial-data-logging', 'warning', {'trail-nodata', 'trail-somedata', 'trail-off'}, DATA_EVENTS,
-         excess={'trail-nologs', 'trail-stopped'}, differs='X-15'),
+    case('cloudtrail-partial-data-logging', 'warning', {'trail-nodata', 'trail-somedata', 'trail-off'}, DATA_EVENTS),
     case('cloudwatch-alarm-without-actions', 'warning', {'alarm-silent', 'alarm-paused'},
-         'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html',
-         missed={'alarm-paused'}, differs='X-16'),
+         'https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html'),
 ]

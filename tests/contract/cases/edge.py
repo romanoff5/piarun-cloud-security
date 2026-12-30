@@ -18,7 +18,7 @@ CASES = [
     case('cloudfront-distribution-cleartext-origin', 'warning', {'EHTTP', 'EVIEWER'},
          CLOUDFRONT + 'using-https-cloudfront-to-custom-origin.html'),
     case('cloudfront-distribution-insecure-origin', 'warning', {'ETLS10', 'ETLS11', 'EDEFAULT'},
-         CLOUDFRONT + 'secure-connections-supported-viewer-protocols-ciphers.html', missed={'ETLS11'}, differs='X-09'),
+         CLOUDFRONT + 'secure-connections-supported-viewer-protocols-ciphers.html'),
     case('cloudfront-distribution-insufficient-viewer-security', 'warning', {'EDEFAULT'},
          CLOUDFRONT + 'cnames-and-https-requirements.html'),
     case('elb-listener-allowing-cleartext', 'danger', {'clb-http', 'clb-tcp'}, CLASSIC + 'elb-listener-config.html'),

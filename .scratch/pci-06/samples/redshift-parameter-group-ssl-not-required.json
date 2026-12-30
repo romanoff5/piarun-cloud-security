@@ -1,0 +1,14 @@
+{
+    "description": "Redshift Parameter Group That Permits Connections Without TLS",
+    "rationale": "A cluster with this parameter group also accepts clients that connect without TLS, which Amazon Redshift calls SSL. Somebody who can listen on the network between such a client and the cluster can read what they exchange, such as queries and their results. The finding does not tell which clusters have this group, or whether any client leaves out TLS in practice.",
+    "references": [
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-ssl-support.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html"
+    ],
+    "conditions": [
+        "and",
+        ["is_default", "false", ""],
+        ["parameters.require_ssl.value", "false", ""]
+    ]
+}

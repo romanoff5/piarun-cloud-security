@@ -1,0 +1,11 @@
+{
+  "group": "network",
+  "resources": {
+    "network_acls": "regions.id.vpcs.id",
+    "vpcs": "regions.id",
+    "flow_logs": "regions.id",
+    "subnets": "regions.id.vpcs.id",
+    "peering_connections": "regions.id"
+  },
+  "part_of": "ec2"
+}

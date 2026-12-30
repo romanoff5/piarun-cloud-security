@@ -31,23 +31,43 @@
     "PCI-04": -325,
     "PCI-08": 325
    }
+  },
+  {
+   "date": "2026-12-29",
+   "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+   "approval": "Owner, 2026-12-26 (decision A of PCI-05, E-50)",
+   "reason": "Eleven files are the base of all providers: ScoutSuite/__init__.py and utils.py, ScoutSuite/providers/__init__.py and utils.py, the files of ScoutSuite/providers/base, and is_throttled in ScoutSuite/providers/aws/utils.py, which only this base calls. The plan named ten of them. AWS modules have a base of their own in piarun. These files stay for the other providers and go with the last of them. Nothing is replaced by this",
+   "lines": {
+    "PCI-05": -934,
+    "PCI-11": 934
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "ticket": ".scratch/pci-01r/issues/31-aws-catalogue-switch.md",
+   "approval": "Owner, 2026-12-29 (E-66)",
+   "reason": "The last lines of PCI-05, in seven files. 24 are names and signatures that the base of all providers asks for: authentication_strategy.py, facade/base.py, provider.py and services.py in ScoutSuite/providers/aws. 1 is an import in ScoutSuite/bridge/rulesets.py, and 8 are braces and the field source of aws-in-ec2.json and aws-in-us.json. They go with that base. Nothing is replaced by this",
+   "lines": {
+    "PCI-05": -33,
+    "PCI-11": 33
+   }
   }
  ],
  "rollbacks": [],
- "rules": "ac0dace0b8a608643cadcaf3801778963102029a349b5fd50401c8b9233ae881",
+ "rules": "36fdd5602b87c0557eeb58dcba88a626944b593c54354bd77a363133e8f7abc2",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-05": 1789,
-  "PCI-06": 9638,
-  "PCI-07": 5952,
+  "PCI-06": 9239,
+  "PCI-07": 5949,
   "PCI-08": 963,
   "PCI-09A": 8646,
   "PCI-09B": 9102,
   "PCI-10A": 10566,
   "PCI-10B": 2045,
   "PCI-10C": 990,
-  "PCI-10D": 1770
+  "PCI-10D": 1769,
+  "PCI-11": 967
  }
 }

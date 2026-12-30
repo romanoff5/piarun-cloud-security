@@ -5,6 +5,7 @@ checked by the test. Questions about another object, or with several files, are 
 """
 import copy
 import itertools
+import re
 
 from piarun.model import freeze
 from piarun.rules.answers import Truth
@@ -19,6 +20,7 @@ PLAIN = [{'x': 1}, True, False, 'None', '', 'x', '0', '1', '10', '100000', '2001
          '8.8.8.8', '192.0.2.0/24',
          '3.5.140.0/22', [], ['x'], ['x', 'y'], {}, [{'CIDR': '0.0.0.0/0'}], '443-65000', 'a@gmail.com', 'xgmailxcom']
 TRIES = 400
+OPTIONAL = re.compile(r'\([^()]*\)\?')  # A group that a regular expression can do without.
 
 
 class Conflict(Exception):
@@ -29,7 +31,7 @@ def _candidates(expected):
     """Values that could be an answer: the expected texts alone, in lists, as names of entries and in statements."""
     texts = [text for text in (expected if isinstance(expected, tuple) else [expected]) if isinstance(text, str)]
     for text in texts:
-        plain = text.replace('.*', 'x').replace('\\', '').replace('[*]', '*').replace('[.]', '.').replace('$', '')
+        plain = OPTIONAL.sub('', text).replace('.*', 'x').replace('\\', '').replace('[*]', '*').replace('[.]', '.').replace('$', '')
         yield from (text, plain, text + 'x', [text], [plain], [text, 'x'], {text: {}}, {text: 'x'})
         yield {'Effect': 'Allow', 'Principal': '*', 'Action': text}
         yield {'AWS': f'arn:aws:iam::{text}:root'}
@@ -77,7 +79,7 @@ def _answers(question, wanted, rule, way):
     if not place or isinstance(expected, Text) and expected.pieces != ('_ACCOUNT_ID_',):
         return
     expected = ACCOUNT.account if isinstance(expected, Text) else expected
-    if place not in way and ask(question.operator, None, expected, rule.now).truth is wanted:
+    if ask(question.operator, freeze(way.get(place)), expected, rule.now).truth is wanted:  # What is there may do already.
         yield way
     by_name = place[-1] == 'id' and not question.path.whole and question.operator not in INTO_OBJECTS
     for value in _candidates(expected):

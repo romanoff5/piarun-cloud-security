@@ -1,0 +1,14 @@
+{
+  "group": "containers",
+  "resources": {
+    "images": "regions.id",
+    "repositories": "regions.id",
+    "registry_scanning": "regions.id"
+  },
+  "operations": {
+    "ecr:DescribeImageScanFindings": {"ecr:DescribeImageScanFindings": "Read"},
+    "ecr:DescribeImages": {"ecr:DescribeImages": "List"},
+    "ecr:DescribeRepositories": {"ecr:DescribeRepositories": "Read"},
+    "ecr:GetRegistryScanningConfiguration": {"ecr:GetRegistryScanningConfiguration": "Read"}
+  }
+}

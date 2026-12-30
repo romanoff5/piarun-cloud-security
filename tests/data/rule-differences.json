@@ -1,0 +1,82 @@
+[
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "5104ea9703e555ad",
+    "reason": "X-82: an instance behind an open network ACL is listed now",
+    "decision": "E-72"
+  },
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "exception",
+    "number": 1,
+    "digest": "529e4102fe6568ea",
+    "reason": "X-82: the finding has an item now, so there is something that an exception could name",
+    "decision": "E-72"
+  },
+  {
+    "rule": "filter ec2-instance-with-open-nacls",
+    "kind": "unknown looks clean",
+    "number": 1,
+    "digest": "8f829d2a3012cc58",
+    "reason": "X-82: an instance behind a closed network ACL is decided now, and is not listed",
+    "decision": "E-72"
+  },
+  {
+    "rule": "sqs-queue-world-SendMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "9c7af2c7108f0ef6",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-ReceiveMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "aef5f05f58bea657",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-PurgeQueue-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "75e5080cba80aef6",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-DeleteMessage-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "8edc3314f065b334",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-ChangeMessageVisibility-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "1823034499b33173",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueAttributes-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "5e77ce3ef7ea37ff",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueUrl-policy",
+    "kind": "newly unknown",
+    "number": 2,
+    "digest": "a519fef636b31b01",
+    "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
+    "decision": "E-68, decision C"
+  }
+]

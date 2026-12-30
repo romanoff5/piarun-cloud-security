@@ -3,17 +3,16 @@
 This is an offline regression gate, not a claim that AWS operational controls
 have been exercised in a customer account.
 """
-import ast
-import inspect
 import json
-import textwrap
 from pathlib import Path
 
+from piarun.providers.aws.catalogue.menu import menu
 from piarun.providers.aws.resources.coverage_reconciliation import (
     reconcile_m10q_coverage,
 )
 from piarun.providers.aws.steps.order import STEPS
 from ScoutSuite.providers.aws.services import AWSServicesConfig
+from tests.test_aws_catalogue import credentials
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,26 +38,15 @@ def _m10_default_rules():
 
 
 def test_all_m10_services_have_unconditional_production_registration():
-    # Unlike synthetic service-list fixtures, this inspects the actual class
-    # used by AWSServicesConfig in a normal AWS scan.
-    source = textwrap.dedent(inspect.getsource(AWSServicesConfig.__init__))
-    method = ast.parse(source).body[0]
-    direct_assignments = {
-        target.attr
-        for statement in method.body
-        if isinstance(statement, ast.Assign)
-        for target in statement.targets
-        if isinstance(target, ast.Attribute)
-        and isinstance(target.value, ast.Name)
-        and target.value.id == "self"
-    }
-    assert M10_SERVICES <= direct_assignments
+    # Unlike synthetic service-list fixtures, this makes the real object of a
+    # normal AWS scan.
+    assert M10_SERVICES <= vars(AWSServicesConfig(credentials())).keys()
 
 
 def test_all_m10_services_are_in_catalog_and_have_report_navigation():
     catalog = _json("tests/data/provider-catalogs.json")["aws"]
     assert M10_SERVICES <= set(catalog["core_services"])
-    metadata = _json("ScoutSuite/providers/aws/metadata.json")
+    metadata = menu()
     for service in M10_SERVICES:
         candidates = [
             section[service] for section in metadata.values()

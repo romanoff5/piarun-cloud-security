@@ -1,0 +1,16 @@
+{
+  "group": "security",
+  "resources": {
+    "accounts": "regions.id",
+    "coverage": "regions.id",
+    "members": "regions.id.organization"
+  },
+  "operations": {
+    "inspector2:BatchGetAccountStatus": {"inspector2:BatchGetAccountStatus": "Read"},
+    "inspector2:DescribeOrganizationConfiguration": {"inspector2:DescribeOrganizationConfiguration": "Read"},
+    "inspector2:GetDelegatedAdminAccount": {"inspector2:GetDelegatedAdminAccount": "Read"},
+    "inspector2:ListCoverage": {"inspector2:ListCoverage": "List"},
+    "inspector2:ListCoverageStatistics": {"inspector2:ListCoverageStatistics": "List"},
+    "inspector2:ListMembers": {"inspector2:ListMembers": "List"}
+  }
+}

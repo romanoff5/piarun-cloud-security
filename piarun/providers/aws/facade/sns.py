@@ -1,15 +1,14 @@
 """SNS topics with their attributes, and the subscriptions of a topic."""
-from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, get_and_set_concurrently, run_concurrently
+from piarun.providers.aws import AWSBaseFacade, AWSFacadeUtils, IncompleteList, get_and_set_concurrently, report_failure, run_concurrently
 from piarun.providers.aws.facade.details import report_unless_gone
 from piarun.providers.aws.facade.ec2_lists import list_or_gap
 from piarun.providers.aws.facade.regional_lists import once_for_region
+from piarun.providers.aws.gaps import record_gap
 
 
 class SNSFacade(AWSBaseFacade):
     def __init__(self, session=None):
         super().__init__(session)
-        self._subscriptions_cache = {}
-        self._subscriptions_cache_locks = {}
         self._by_topic_cache = {}
         self._by_topic_cache_locks = {}
 
@@ -30,20 +29,26 @@ class SNSFacade(AWSBaseFacade):
             report_unless_gone(f'the attributes of the topic {topic.get("TopicArn")}', error, 'NotFound')
 
     async def get_subscriptions(self, region: str, topic_name: str) -> list:
-        """The subscriptions of one topic. AWS is asked once for a Region. An error is raised."""
-        by_topic = await once_for_region(self._by_topic_cache, self._by_topic_cache_locks, region, self._by_topic_in)
-        return by_topic.get(topic_name, [])
+        """The subscriptions of one topic. An IncompleteList if any of the Region was not read, because it could be of this topic.
+
+        AWS is asked once for a Region. An error is raised.
+        """
+        list_type, by_topic = await once_for_region(self._by_topic_cache, self._by_topic_cache_locks, region, self._by_topic_in)
+        return list_type(by_topic.get(topic_name, []))
 
     async def _by_topic_in(self, region):
-        # The list has its own cache: if an entry of it is broken, the next topic does not ask AWS again.
-        listed = await once_for_region(
-            self._subscriptions_cache, self._subscriptions_cache_locks, region, self._subscriptions_in)
-        by_topic = {}
+        """(type of the list, {topic: subscriptions})"""
+        listed = await AWSFacadeUtils.get_all_pages(
+            'sns', region, self.session, 'list_subscriptions', 'Subscriptions')
+        list_type, by_topic = type(listed), {}
         for raw_subscription in listed:
             subscription = dict(raw_subscription)
-            name = subscription['topic_name'] = subscription.pop('TopicArn').split(':')[-1]
+            topic = subscription.pop('TopicArn', None)
+            if not topic:
+                list_type = IncompleteList
+                record_gap('partial', 'sns', 'SubscriptionWithoutTopic', region)
+                report_failure(f'AWS did not name the topic of a subscription in {region}')
+                continue
+            name = subscription['topic_name'] = topic.split(':')[-1]
             by_topic.setdefault(name, []).append(subscription)
-        return by_topic
-
-    async def _subscriptions_in(self, region):
-        return await AWSFacadeUtils.get_all_pages('sns', region, self.session, 'list_subscriptions', 'Subscriptions')
+        return list_type, by_topic

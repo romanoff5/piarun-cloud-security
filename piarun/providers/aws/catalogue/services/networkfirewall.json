@@ -1,0 +1,26 @@
+{
+  "group": "network",
+  "resources": {
+    "regions": "",
+    "firewalls": "regions.id",
+    "policies": "regions.id",
+    "rule_groups": "regions.id"
+  },
+  "also_known_as": ["network-firewall"],
+  "operations": {
+    "network-firewall:DescribeFirewall": {"network-firewall:DescribeFirewall": "Read"},
+    "network-firewall:DescribeFirewallPolicy": {"network-firewall:DescribeFirewallPolicy": "Read"},
+    "network-firewall:DescribeLoggingConfiguration": {"network-firewall:DescribeLoggingConfiguration": "Read"},
+    "network-firewall:DescribeRuleGroup": {"network-firewall:DescribeRuleGroup": "Read"},
+    "network-firewall:ListFirewallPolicies": {"network-firewall:ListFirewallPolicies": "List"},
+    "network-firewall:ListFirewalls": {"network-firewall:ListFirewalls": "List"},
+    "network-firewall:ListRuleGroups": {"network-firewall:ListRuleGroups": "List"}
+  },
+  "also_needs": ["ec2:DescribeRouteTables"],
+  "probes": {
+    "network-firewall:DescribeFirewall": {"skip": "needs a firewall"},
+    "network-firewall:DescribeFirewallPolicy": {"skip": "needs a firewall policy"},
+    "network-firewall:DescribeLoggingConfiguration": {"skip": "needs a firewall"},
+    "network-firewall:DescribeRuleGroup": {"skip": "needs a rule group"}
+  }
+}

@@ -85,7 +85,7 @@
      null
     ]
    ],
-   "resources": "a2aec98255fc3353"
+   "resources": "064f974f39edd482"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -103,7 +103,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "06355851e6a3ba06"
+   "resources": "35b1a83fc03b687a"
   },
   "elasticache:DescribeCacheClusters": {
    "exit_code": 200,
@@ -127,7 +127,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "32183409a100ba31"
+   "resources": "e451c470c8731ca4"
   },
   "elasticache:DescribeCacheSecurityGroups": {
    "exit_code": 200,
@@ -139,7 +139,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "fcce2541fcafd415"
+   "resources": "7bcf1ce3782a61ec"
   },
   "elasticache:DescribeCacheSubnetGroups": {
    "exit_code": 200,
@@ -151,7 +151,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "9ebbbbecb851862b"
+   "resources": "9b4aaa9765b75f16"
   }
  },
  "requests": {
@@ -167,16 +167,32 @@
   "clusters_count": 4,
   "external_attack_surface": {
    "Address-11-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000011"
+    ],
+    "vpc_only": true
    },
    "Address-12-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000012"
+    ],
+    "vpc_only": true
    },
    "Address-21-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000021"
+    ],
+    "vpc_only": true
    },
    "Address-22-380": {
-    "protocols": {}
+    "protocols": {},
+    "unread_security_groups": [
+     "sg-00000022"
+    ],
+    "vpc_only": true
    }
   },
   "regions": {
@@ -948,6 +964,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "66dc668f70d41705"
+  "resources": "87752e96ce04a058"
  }
 }

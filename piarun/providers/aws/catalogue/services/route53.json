@@ -1,0 +1,13 @@
+{
+  "group": "network",
+  "resources": {
+    "domains": "regions.id",
+    "hosted_zones": "regions.id"
+  },
+  "also_known_as": ["route53domains"],
+  "operations": {
+    "route53:ListHostedZones": {"route53:ListHostedZones": "List"},
+    "route53:ListResourceRecordSets": {"route53:ListResourceRecordSets": "List"},
+    "route53domains:ListDomains": {"route53domains:ListDomains": "List"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "about": "The operations in services/ name their IAM actions and the access level that AWS gives them. Access levels come from the AWS Service Authorization Reference as packaged in policy_sentry 0.17.0 (2026-12-25). Review a new entry there; only List and Read are accepted.",
+  "always": [
+    "ec2:DescribeRegions",
+    "sts:GetCallerIdentity"
+  ],
+  "operations": {
+    "sts:GetCallerIdentity": {
+      "sts:GetCallerIdentity": "Read"
+    }
+  },
+  "reviewed": {
+    "iam:GenerateCredentialReport": "Read access level. It refreshes the account credential report and changes no resource; root MFA and key-age rules need the report."
+  },
+  "not_called": {
+    "apigatewayv2:GetDomainNames": "facade/apigateway.py calls get_domain_names on the v1 client, which lists the same domain names",
+    "s3control:GetBucketPolicy": "S3 on Outposts operation; the collectors call the S3 operation of the same name"
+  }
+}
