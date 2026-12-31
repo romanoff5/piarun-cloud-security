@@ -62,8 +62,11 @@ class AzureHttpTransport:
                                     timeout=ClientTimeout(total=_TIMEOUT_SECONDS))
         return self._session
 
+    def _destination_allowed(self, request: HttpRequest) -> bool:
+        return is_arm_destination(request.url)
+
     async def send(self, request: HttpRequest) -> HttpResponse:
-        if request.method != 'GET' or not is_arm_destination(request.url):
+        if request.method != 'GET' or not self._destination_allowed(request):
             raise HttpTransportError('http_destination_unsupported')
         if type(request.max_response_bytes) is not int or request.max_response_bytes <= 0:
             raise ResponseTooLarge

@@ -1,0 +1,36 @@
+{
+  "component": "Azure Entra and RBAC declarations",
+  "ticket": ".scratch/pci-09a/issues/08-entra-collector.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/azure/collectors/entra.py",
+    "piarun/providers/azure/collectors/rbac.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/permissions.md and tickets 08–09",
+      "used_for": "Tenant, permission and evidence boundaries"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/identity-operations.md",
+      "used_for": "Graph stable endpoints, ARM scope and exact permissions"
+    }
+  ],
+  "decisions": [
+    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate identity and runtime author",
+    "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "limits": "Read permissions only. Graph capability and named management-group limits remain explicit."
+}

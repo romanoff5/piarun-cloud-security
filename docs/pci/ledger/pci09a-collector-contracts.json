@@ -1,0 +1,36 @@
+{
+  "component": "Independent Azure runtime and identity collector contract tests",
+  "ticket": ".scratch/pci-09a/issues/08-entra-collector.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_pci09a_collector_runtime.py",
+    "tests/test_pci09a_identity_collectors.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/08-entra-collector.md and 09-rbac-collector.md",
+      "used_for": "Synthetic resource, denial, paging and provenance cases"
+    },
+    {
+      "type": "sdk-model",
+      "reference": ".scratch/pci-09a/identity-operations.md",
+      "used_for": "Documented Graph and ARM response shapes"
+    }
+  ],
+  "decisions": [
+    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate identity and repair writers; reviewer integrated fixture namespaces and exact scoped identities",
+    "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "limits": "Synthetic only. Reviewer adjusted fixture wiring and asserted exact scoped gaps. Replacement and compatibility evidence are distinct."
+}

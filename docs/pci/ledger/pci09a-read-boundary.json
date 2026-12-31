@@ -24,7 +24,8 @@
     }
   ],
   "decisions": [
-    "Restrict destinations and methods to the manifest; use existing typed gaps and bounded run-local operations."
+    "Restrict destinations and methods to the manifest; use existing typed gaps and bounded run-local operations.",
+    "The independent collector runtime author factored destination validation into a transport hook. The foundation uses the original check and collector requests must match an admitted read route."
   ],
   "author": {
     "responsible": "Repository owner",

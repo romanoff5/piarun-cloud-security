@@ -55,7 +55,16 @@ class AzureCredential:
     """A validated identity with no implicit fallback or persistent token cache."""
 
     def __init__(self, options: CredentialOptions, *, factory: CredentialFactory = sdk_credential):
-        self._identity = validate_credential(options)
+        self._initialize(validate_credential(options), factory)
+
+    @classmethod
+    def _from_identity(cls, identity: Identity, factory: CredentialFactory) -> 'AzureCredential':
+        credential = cls.__new__(cls)
+        credential._initialize(identity, factory)
+        return credential
+
+    def _initialize(self, identity: Identity, factory: CredentialFactory) -> None:
+        self._identity = identity
         self._factory = factory
         self._handle: TokenCredential | None = None
         self._closed = False

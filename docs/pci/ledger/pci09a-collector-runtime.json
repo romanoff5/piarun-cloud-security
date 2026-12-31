@@ -1,0 +1,44 @@
+{
+  "component": "Azure collector transport, scope and projection",
+  "ticket": ".scratch/pci-09a/issues/08-entra-collector.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/azure/collectors/__init__.py",
+    "piarun/providers/azure/collectors/api.py",
+    "piarun/providers/azure/collectors/catalog.py",
+    "piarun/providers/azure/collectors/identity.py",
+    "piarun/providers/azure/collectors/pages.py",
+    "piarun/providers/azure/collectors/projection.py",
+    "piarun/providers/azure/collectors/provider.py",
+    "piarun/providers/azure/collectors/routes.py",
+    "piarun/providers/azure/collectors/runtime.py",
+    "piarun/providers/azure/collectors/walker.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/foundation-requirements.md",
+      "used_for": "Azure Public security, response projection, scope and lifecycle requirements"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/azure and piarun/model",
+      "used_for": "Independently authored Azure foundation and typed evidence contracts"
+    }
+  ],
+  "decisions": [
+    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate identity and runtime author, followed by one sequential clean-room repair author",
+    "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "limits": "ARM identity metadata, continuation controls and traversal are validated offline. Actual cloud responses and production wiring are unverified."
+}
