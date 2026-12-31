@@ -1,6 +1,7 @@
 # 11 — Compute collector
 
 Status: needs-triage
+Isolated status: validated offline for compute configuration
 Phase: PCI-09A
 Parent: [51](../../pci-01r/issues/51-azure-collectors-1.md)
 Blocked by: [02](02-coverage-requirements.md), [06](06-subscription-discovery.md), [07](07-collection-runtime.md)

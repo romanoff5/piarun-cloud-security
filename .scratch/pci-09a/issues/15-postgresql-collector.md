@@ -1,6 +1,7 @@
 # 15 — PostgreSQL Flexible Server collector
 
 Status: needs-triage
+Isolated status: validated offline for PostgreSQL Flexible Server reads; diagnostics remain unavailable
 Phase: PCI-09A
 Parent: [52](../../pci-01r/issues/52-azure-collectors-2.md)
 Blocked by: [02](02-coverage-requirements.md), [06](06-subscription-discovery.md), [07](07-collection-runtime.md)

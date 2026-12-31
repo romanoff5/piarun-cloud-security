@@ -1,6 +1,7 @@
 # 14 — Azure SQL Database collector
 
 Status: needs-triage
+Isolated status: validated offline for safe Azure SQL reads; sensitive legacy policies remain unavailable
 Phase: PCI-09A
 Parent: [52](../../pci-01r/issues/52-azure-collectors-2.md)
 Blocked by: [02](02-coverage-requirements.md), [06](06-subscription-discovery.md), [07](07-collection-runtime.md)

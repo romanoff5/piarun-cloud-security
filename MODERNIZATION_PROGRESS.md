@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Isolated Azure collectors verified (2026-12-31)
+
+- The [isolated review](.scratch/pci-09a/collector-review.md) records 70 stable operation declarations and the independent repair of ARM identity projection, continuation controls and collector traversal. Local `ticket-50` commits are `2250caa9`, `331d03aa` and `cbaa6f14`. Compatibility identifiers and other providers are unchanged.
+- The wider guarded Azure suite passed 88 tests and 69 subtests. The pinned Python 3.14.4 Azure suite passed 58 tests and 69 subtests. Provenance, import boundaries, inherited-lines and architecture checks passed. GCP `pkg_resources` remains a separate environment blocker. There is no pushed or integration SHA. Ticket 49 still gates parent acceptance and production integration.
+
 ## Azure foundation reaches isolated review (2026-12-30)
 
 - [PCI-09A foundation review](.scratch/pci-09a/foundation-review.md) records the completion of the isolated work in tickets 01–07, for review before any collector work. Local commits `af9e156cf`, `750dcffe9` and `bd1c76f74` deliver the baseline evidence, independent Azure Public credential and collection interfaces, and final transport correction.

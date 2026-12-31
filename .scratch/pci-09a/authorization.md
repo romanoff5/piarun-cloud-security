@@ -61,3 +61,7 @@ documentation, documented SDK/API contracts and approved requirements. Validatio
 transports. This assignment permits no live cloud call, GitHub Actions, deployment, push, merge, default switch or changes
 to another provider or shared production contracts. Preview APIs, broader credential grants and changes to global SDK pins
 need separate owner approval. Ticket 49 still gates formal parent acceptance and any production integration.
+
+The owner authorized one sequential clean-room repair session for ARM identity projection, continuation filters and
+the Azure collector ratchet. The repair was independently authored and reviewed with guarded offline checks. The
+[collector review](collector-review.md) records the verified scope and remaining capability gaps.
