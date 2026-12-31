@@ -1,0 +1,40 @@
+{
+  "component": "Independent Azure foundation contract tests",
+  "ticket": ".scratch/pci-09a/issues/07-collection-runtime.md",
+  "date": "2026-12-30",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/azure_foundation_support.py",
+    "tests/contract/test_azure_foundation_http.py",
+    "tests/contract/test_azure_foundation_lifecycle.py",
+    "tests/contract/test_azure_foundation_operations.py",
+    "tests/contract/test_azure_foundation_options.py",
+    "tests/contract/test_azure_foundation_selection.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/foundation-requirements.md",
+      "used_for": "Azure Public option, evidence, operation and failure requirements; relayed pinned-SDK interface findings"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/model/{__init__,collected,place}.py and piarun/providers/{contract,run_context}.py",
+      "used_for": "Owned place, gap, provider selection and run lifecycle contracts"
+    }
+  ],
+  "decisions": [
+    "Use strict mock credentials and response transports with independent expectations for security, selection, cancellation and scoped evidence."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Codex independent writer",
+    "input": "Separate session and clean authoring directory; requirements-only inputs listed above and GLOSSARY.md"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Writer had no inherited source, history, compatibility tests or reviewer crosswalk. Reviewer verified separate work."
+  },
+  "reviewer": "Separate Codex foundation reviewer",
+  "limits": "Synthetic only. Separate reviewer tests characterize legacy behavior; these tests do not assert legacy provenance or service coverage."
+}
