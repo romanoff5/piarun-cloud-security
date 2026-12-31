@@ -1,0 +1,36 @@
+{
+    "description": "Root User With an Active Signing Certificate",
+    "rationale": "With the private key that belongs to this X.509 certificate, anybody can sign requests in the name of the root user, for those few services that accept such a signature. No IAM policy limits what these requests may do. Whether the certificate is still in use is not known here, and the data can be four hours old.",
+    "remediation": "Sign in as root, deactivate the X.509 signing certificate under Security credentials, confirm that nothing breaks, then delete it. Use IAM roles for the workloads that relied on it.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+        "https://docs.aws.amazon.com/IAM/latest/APIReference/API_UploadSigningCertificate.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+    ],
+    "dashboard_name": "Root account",
+    "path": "iam.credential_reports.id",
+    "conditions": [
+        "and",
+        ["name", "equal", "<root_account>"],
+        ["or", ["cert_1_active", "true", ""], ["cert_2_active", "true", ""]]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "cert_1_active": [
+                "true",
+                "false"
+            ],
+            "cert_2_active": [
+                "true",
+                "false"
+            ]
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
+}

@@ -1,7 +1,7 @@
 # 37 — AWS rules: messaging and certificates
 
 Status: done
-Phase: PCI-06. Size: M. Blocked by: nothing; [108](108-shared-conditions.md) is done. Started by the owner on 2026-12-30, done on the same day with the operator `allowsEveryone` (E-73). X-90 is repaired; X-89 and X-91 are open.
+Phase: PCI-06. Size: M. Blocked by: nothing; [108](108-shared-conditions.md) is done. Started by the owner on 2026-12-30, done on the same day with the operator `allowsEveryone` (E-73). X-90 is repaired, and X-89 and X-91 with [118](118-acm-ses-and-review-status.md).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 

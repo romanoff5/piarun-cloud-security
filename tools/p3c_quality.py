@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'tests' / 'data'
-RULE_ROOT = ROOT / 'ScoutSuite' / 'providers' / 'aws' / 'rules'
+RULE_ROOT = ROOT / 'piarun/providers/aws/rules'
 COVERAGE_STATES = {'direct', 'partial', 'gap', 'out_of_scope'}
 # Fail closed on real-looking account IDs, ARNs, emails and private-source
 # placeholders without embedding customer names in a public repository.

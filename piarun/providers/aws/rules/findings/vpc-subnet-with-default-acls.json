@@ -1,0 +1,22 @@
+{
+    "description": "Subnet Whose Network ACL Has the Initial Rules of AWS (_ARG_0_, any _ARG_1_)",
+    "rationale": "Nobody has restricted the <code>_ARG_0_</code> rules of the ACL in front of this subnet: they are those that a VPC starts with, open for any _ARG_1_. A second filter would limit the damage if somebody opens a security group too far, and here there is none. Most accounts work like this, many of them on purpose, and the rule does not see how strict the security groups are.",
+    "remediation": "If security groups are your only planned filter, record an exception. Otherwise collect the traffic that the subnet needs, for example from VPC flow logs, and write it into a network ACL of your own. An ACL is stateless: the answer to each permitted request needs a rule in the opposite direction, usually for ephemeral ports. Test the ACL with a less important subnet before you associate it with this one in the Amazon VPC console, because everything that no rule allows is blocked for the whole subnet.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html"
+    ],
+    "dashboard_name": "Subnets",
+    "path": "vpc.regions.id.vpcs.id.subnets.id",
+    "key": "vpc-subnet-with-default-_ARG_0_-acls",
+    "arg_names": [
+        "Traffic direction: ingress or egress",
+        "Remote end: source (ingress), destination (egress)"
+    ],
+    "id_suffix": "DefaultNACLs",
+    "conditions": [
+        "and",
+        ["vpc.regions.id.vpcs.id.network_acls._GET_VALUE_AT_(vpc.regions.id.vpcs.id.subnets.id.network_acl).use_default__ARG_0__rules", "true", ""]
+    ]
+}

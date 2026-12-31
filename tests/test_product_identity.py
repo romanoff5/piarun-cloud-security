@@ -9,6 +9,7 @@ from pathlib import Path
 import ScoutSuite
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.utils import get_user_agent
+from tests.fixtures import shipped_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'ScoutSuite/output/data'
@@ -59,8 +60,8 @@ def test_report_shows_upstream_names_only_as_attribution():
 
 
 def test_rule_and_ruleset_texts_do_not_claim_upstream_endorsement():
-    for path in (ROOT / 'ScoutSuite/providers').glob('*/rules/**/*.json'):
-        if path.relative_to(ROOT / 'ScoutSuite/providers').parts[0] in ('azure', 'gcp'):
+    for path in shipped_rules():
+        if path.parts[-4] in ('azure', 'gcp'):
             continue  # Frozen by test_m07_deferred_provider_preservation.py until their own migration.
         document = json.loads(path.read_text(encoding='utf-8'))
         if not isinstance(document, dict):

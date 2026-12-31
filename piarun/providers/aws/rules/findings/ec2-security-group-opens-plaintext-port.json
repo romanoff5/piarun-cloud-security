@@ -1,0 +1,41 @@
+{
+    "description": "Security Group With the Plain Text Port of _ARG_0_ (_ARG_1_ _ARG_2_) Open",
+    "rationale": "Port <code>_ARG_2_</code> is the usual one for _ARG_0_, which sends passwords and content without encryption. Whoever can read the traffic between the two sides, for example in a shared network, can take them from there and use them. The source can be narrow or wide, and the rule knows only the port: another program may listen there, or none.",
+    "remediation": "Move clients to the encrypted protocol (for example SFTP or SSH instead of FTP or Telnet, HTTPS instead of HTTP), then remove the rule for the plaintext port. Until then, limit the source to the systems that need it.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
+    "key": "ec2-security-group-opens-plaintext-port-_ARG_0_",
+    "arg_names": [
+        "Usual service on the port, such as Telnet",
+        "Transport protocol: TCP or UDP",
+        "Port number, such as 23"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    },
+    "conditions": [
+        "and",
+        [
+            "ec2.regions.id.vpcs.id.security_groups.id.rules.id",
+            "equal",
+            "ingress"
+        ],
+        [
+            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id",
+            "equal",
+            "_ARG_1_"
+        ],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "portsInPortList", ["_ARG_2_"]],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "containNoneOf", ["0-65535", "1-65535"]]
+    ]
+}

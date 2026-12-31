@@ -144,6 +144,8 @@ stayed open behind a dialog, a broken image in the footer, and a cut-off print p
 and target sizes, overflow at 1440, 1280, 1024, 768, 720 (1440 at 200% zoom) and 390 pixels, print, and the keyboard paths. It is not a full
 WCAG audit, and nobody has tried the report with a screen reader. `tools/capture_report_screens.py` makes comparable screenshots.
 
+The CI also compares 17 views with approved images. [Reference images](REFERENCE_IMAGES.md) says how, and how to approve a change.
+
 ## Assets and licences
 
 | Asset | Origin | Licence |

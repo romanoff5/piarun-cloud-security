@@ -1,0 +1,37 @@
+{
+    "description": "Subnet Whose Network ACL Has a Rule for All Traffic (_ARG_0_, any _ARG_1_)",
+    "rationale": "One <code>_ARG_0_</code> rule in the network ACL of this subnet allows all protocols and ports for any _ARG_1_, in IPv4 or in IPv6. What runs in the subnet is therefore protected by its security groups only, and one that is too open has nothing behind it. This is often intended; the ACL can also hold deny rules that apply first because of a lower number, and the finding does not mention them.",
+    "remediation": "Replace the allow-all entry with entries for the traffic the subnets need, and remember that network ACLs are stateless: return traffic on ephemeral ports needs its own entry. Test before applying to production. If security groups are the intended control, record that decision as an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    ],
+    "dashboard_name": "Subnets",
+    "path": "vpc.regions.id.vpcs.id.subnets.id",
+    "key": "vpc-subnet-with-allow-all-_ARG_0_-acls",
+    "arg_names": [
+        "Traffic direction: ingress or egress",
+        "Remote end: source (ingress), destination (egress)"
+    ],
+    "id_suffix": "bad_nacls",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.subnets.id",
+        "fields": {
+            "network_acl": "string"
+        }
+    },
+    "conditions": [
+        "and",
+        [
+            "vpc.regions.id.vpcs.id.subnets.id.network_acl",
+            "notNull",
+            ""
+        ],
+        [
+            "vpc.regions.id.vpcs.id.network_acls._GET_VALUE_AT_(vpc.regions.id.vpcs.id.subnets.id.network_acl).allow_all__ARG_0__traffic",
+            "notEqual",
+            "0"
+        ]
+    ]
+}

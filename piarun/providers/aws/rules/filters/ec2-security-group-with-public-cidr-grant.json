@@ -1,0 +1,10 @@
+{
+    "description": "Security Groups With Sources Outside the RFC 1918 Ranges",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.ingress.protocols.id.ports.id.cidrs.id.CIDR",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "dashboard_name": "Rules",
+    "conditions": [
+        "and",
+        ["_INCLUDE_(conditions/ip-not-in-private-space.json)", "", ""]
+    ]
+}

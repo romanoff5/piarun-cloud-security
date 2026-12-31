@@ -28,7 +28,8 @@ def check_report_templates():
         subprocess.run([node, str(ROOT / 'tools' / 'verify_report_templates.js'), library, str(data)],
                        check=True, timeout=120)
         subprocess.run([node, str(ROOT / 'tools' / 'verify_rule_texts.js'), library,
-                        str(data / 'inc-scoutsuite' / 'rule_text.js'), str(ROOT / 'ScoutSuite' / 'providers')],
+                        str(data / 'inc-scoutsuite' / 'rule_text.js'), str(ROOT / 'ScoutSuite' / 'providers'),
+                        str(ROOT / 'piarun' / 'providers')],
                        check=True, timeout=120)
 
 

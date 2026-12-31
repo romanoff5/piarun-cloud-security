@@ -1,0 +1,30 @@
+{
+    "description": "_ARG_0_ IAM Access Key Created More Than _ARG_1_ Days Ago",
+    "rationale": "This access key has the status <code>_ARG_0_</code> and is older than _ARG_1_ days. No key ends by itself: a copy in a script, a backup or a lost computer works as long as the key is active, and that of an inactive key works again as soon as somebody turns the key on. The rule knows the age only, and neither who uses the key nor whether anybody has a copy.",
+    "remediation": "Delete an inactive key that nobody misses; for an active one, look up on the <b>Security credentials</b> tab of the user when and for which service it was last used. It is best to replace it by temporary credentials, for example those of an IAM role. Where this is not possible, create a second key, change all programs to it, and deactivate the old key, which can be undone. Delete the old key last, when nothing has failed for some time.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    ],
+    "dashboard_name": "Access keys",
+    "display_path": "iam.users.id",
+    "path": "iam.users.id.AccessKeys.id",
+    "conditions": [
+        "and",
+        ["Status", "equal", "_ARG_0_"],
+        ["CreateDate", "olderThan", ["_ARG_1_", "days"]]
+    ],
+    "key": "iam-user-no-_ARG_0_-key-rotation.json",
+    "arg_names": [
+        "Status of the checked keys: Active or Inactive",
+        "Highest accepted key age in days, such as 90"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.users.id",
+        "fields": {
+            "AccessKeys": "list"
+        }
+    }
+}

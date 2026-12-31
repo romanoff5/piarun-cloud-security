@@ -14,8 +14,11 @@ dedicated classifier use `aws-observed-fields-v1` and list the collected fields 
 
 - `resource`: the assessed resource. It is the rule's `path` or a prefix of it.
 - `fields`: each must match, otherwise the resource is `unknown` and the finding is `incomplete`. A dotted name reads a
-  nested value. The expected value is a type (`boolean`, `number`, `string`, `list`, `object`), a list of allowed values,
-  or `recorded` when any stored value will do, including null.
+  nested value. The expected value is a type (`boolean`, `number`, `string`, `text`, `list`, `object`), a list of allowed
+  values, or `recorded` when any stored value will do, including null.
+- `string` or `text`: `string` is for a value that AWS or a collector sets. It takes the words `unknown`, `failed`, `denied`,
+  `partial`, `unavailable` and `n/a`, in any case, for a value that could not be read. `text` is for text that a customer
+  chose, as a name: every text that is not empty was read. If one of these words is a real answer of AWS, list the values.
 - `applies` (optional): a resource that does not match is `not_applicable`, unless the rule flagged it. `absent` means
   that the field must not exist.
 
@@ -32,6 +35,8 @@ Collection status fields added for this purpose:
 | CloudFormation stack | `description_collection_status` | `complete`, `failed` |
 | RDS snapshot | `attributes_collection_status` | `complete`, `failed`, `unknown` |
 | VPC subnet | `flow_logs_inventory_status` | `complete`, `failed` |
+| Security group | `default_group_use` | `known`, `none`, `unknown`; `not_applicable` for a group that is not a default one or has lost its initial rules |
+| Security group | `open_group_use` | `known`, `none`, `unknown`; `not_applicable` for a group without a port that is open to everyone |
 | Config, per Region | `recorders_inventory_status` | `complete`, `partial`, `failed`, `unknown` |
 
 A report saved before these fields existed has no proof that the data was read. When it is evaluated again with

@@ -9,7 +9,7 @@ from piarun.model import freeze
 from piarun.rules.addresses import Ranges
 from piarun.rules.answers import Truth
 from piarun.rules.operators import ask
-from piarun.rules.policies import covers, overlap
+from piarun.rules.patterns import covers, overlap
 
 
 NOW = datetime.datetime(2026, 12, 26, 12, tzinfo=datetime.timezone.utc)
@@ -159,7 +159,7 @@ def test_two_patterns_that_have_an_action_in_common():
     ('containAction', {'NotAction': 's3:*'}, 's3:Get*', NOT_MET),
     ('containAction', {'NotAction': 's3:GetObject'}, 's3:Get*', MET),
     ('containAtLeastOneAction', {'NotAction': 's3:*'}, ['s3:Get', 'iam:Get'], MET),
-    ('containEveryAction', {'Action': 's*'}, 's3:*', MET), ('containEveryAction', {'Action': 's3:?*'}, 's3:*', NOT_MET),
+    ('containEveryAction', {'Action': 's*'}, 's3:*', MET), ('containEveryAction', {'Action': 's3:?*'}, 's3:*', MET),
     ('containEveryAction', {'NotAction': '*:DeleteBucket'}, 's3:*', NOT_MET),
     ('containEveryAction', {'NotAction': []}, 's3:*', MET), ('containEveryAction', {'Action': []}, 's3:*', NOT_MET),
     ('containEveryAction', {'Action': [7, 's3:*']}, 's3:*', MET), ('containEveryAction', {'Action': [7]}, 's3:*', UNKNOWN),

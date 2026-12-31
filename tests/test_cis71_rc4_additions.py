@@ -98,18 +98,16 @@ def test_cis71_rules_run_normally_and_unknown_blocks_compliance_pass(tmp_path):
         ctx.cleanup()
 
 
-def test_new_rules_are_enabled_in_default_and_detailed_without_legacy_mutation():
+def test_new_rules_are_enabled_in_default_and_detailed():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
-    base = root / 'ScoutSuite/providers/aws/rules/rulesets'
+    base = root / 'piarun/providers/aws/rules/rulesets'
     for filename in ('default.json', 'detailed.json'):
         data = json.loads((base / filename).read_text(encoding='utf-8'))
         for rule in ('rds-instance-deletion-protection-disabled.json',
                      'rds-cluster-deletion-protection-disabled.json',
                      'efs-filesystem-not-encrypted.json'):
             assert data['rules'][rule][0]['enabled'] is True
-    legacy = json.loads((base / 'cis-1.2.0.json').read_text(encoding='utf-8'))
-    assert legacy.get('benchmark', {}).get('version') != '7.1.0'
 
 
 def test_s3_effective_bpa_and_securityhub_state_fail_closed():

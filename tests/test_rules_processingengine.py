@@ -25,7 +25,7 @@ def test_declared_aws_rule(case, tmp_path, record_property):
     record_property('rule_case', case_key(case))
     config = load_fixture(DATA / case['input'])
     expected = load_fixture(DATA / case['expected'])
-    default = json.loads((DATA.parents[1] / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text())
+    default = json.loads((DATA.parents[1] / 'piarun/providers/aws/rules/rulesets/default.json').read_text())
     rule = copy.deepcopy(default['rules'][case['rule']][0])
     rule['enabled'] = True
     rules_path = tmp_path / 'rules.json'

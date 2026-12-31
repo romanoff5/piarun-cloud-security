@@ -1,0 +1,29 @@
+{
+    "description": "Customized Network ACL With a Rule for All Traffic (_ARG_0_, any _ARG_1_)",
+    "rationale": "This network ACL has <code>_ARG_0_</code> rules of its own, and yet one of them admits every kind of IPv4 or IPv6 traffic, whatever its _ARG_1_ is. If a security group is too open, the ACL is then no second barrier. Many teams filter with security groups only, and these still apply; a deny rule with a lower number can stop some traffic before, which is not examined here.",
+    "remediation": "Replace the allow-all entry with entries for the traffic the subnets need, and remember that network ACLs are stateless: return traffic on ephemeral ports needs its own entry. Test before applying to production. If security groups are the intended control, record that decision as an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    ],
+    "dashboard_name": "Network ACLs",
+    "path": "vpc.regions.id.vpcs.id.network_acls.id",
+    "key": "vpc-custom-network-acls-allow-all-_ARG_0_",
+    "arg_names": [
+        "Traffic direction: ingress or egress",
+        "Remote end: source (ingress), destination (egress)"
+    ],
+    "id_suffix": "_ARG_0_._GET_VALUE_AT_(vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic)",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.network_acls.id",
+        "fields": {
+            "allow_all__ARG_0__traffic": "number"
+        }
+    },
+    "conditions": [
+        "and",
+        ["vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic", "notEqual", "0"],
+        ["vpc.regions.id.vpcs.id.network_acls.id.use_default__ARG_0__rules", "false", ""]
+    ]
+}

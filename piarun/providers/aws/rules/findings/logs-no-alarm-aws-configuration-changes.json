@@ -1,0 +1,17 @@
+{
+    "description": "Region Without the Expected Metric Filter for AWS Config Recording Changes",
+    "rationale": "When somebody stops the recorder of AWS Config, later changes to your resources are missing from its history, and its rules can go on showing results for resources that no longer exist. You may not hear of this, nor of a changed or deleted delivery channel. The rule found none of the metric filters that it knows for this in the Region, but it judges their text alone: it takes no account of filters of your own making, of other Regions and accounts, of Amazon EventBridge, or of missing alarms.",
+    "remediation": "Decide first who has to react when recording stops, and create the alarm for them after the metric filter. In the CloudWatch console, the filter belongs to the log group of your multi-Region trail, or of one in each Region where you use AWS Config, with the pattern from <code>CloudWatch.9</code>. The pattern has no term for <code>DeleteConfigurationRecorder</code>; cover this call with a separate filter, because the rule does not accept the pattern with an addition. If you already get a message about such changes, record an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/stop-start-recorder.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/config/latest/APIReference/API_DeleteConfigurationRecorder.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.regions.id.metric_filters.id",
+    "conditions": [
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.aws_configuration_changes", "false", ""]
+    ]
+}

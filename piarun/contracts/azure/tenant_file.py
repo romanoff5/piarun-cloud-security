@@ -9,12 +9,12 @@ from typing import Any
 
 from piarun.contracts.azure.details import FIELD, AzureDetails, from_json, to_json
 from piarun.contracts.checks import SchemaError
-from piarun.contracts.files import check_size
-from piarun.contracts.javascript import javascript_payload, write_javascript
+from piarun.contracts.files import read_content
+from piarun.contracts.javascript import write_javascript
 from piarun.contracts.json_text import Limits, dump
-from piarun.contracts.saved_file import SQLITE_START
+from piarun.contracts.payload import payload_in
 from piarun.contracts.schema_1 import from_schema_1, to_schema_1
-from piarun.contracts.sqlite import sqlite_payload, write_sqlite
+from piarun.contracts.sqlite import write_sqlite
 from piarun.model import Results
 
 
@@ -76,9 +76,6 @@ def write_tenant_report(path: Path, report: TenantReport) -> None:
 
 def read_tenant_report(path: Path, limits: Limits = Limits()) -> dict[str, Any]:
     """The checked object in a file. It is read as data and never run."""
-    check_size(path, limits)
-    content = path.read_bytes()
-    read = sqlite_payload if content.startswith(SQLITE_START) else javascript_payload
-    payload = read(content, path.name, limits)
+    payload = payload_in(read_content(path, limits), path.name, limits)
     from_payload(payload, limits)
     return payload

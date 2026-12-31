@@ -1,0 +1,30 @@
+{
+    "description": "Region in Which No AWS Config Recorder Was Found",
+    "rationale": "Without a recorder, AWS Config stores no configuration history for the resources of this Region, so nobody can look up there which ports a security group had open last week, or when that changed. This opens nothing by itself, but an investigation takes longer. You may have left out an unused Region on purpose, and the rule asks only whether a recorder exists, not whether it is running.",
+    "remediation": "AWS charges for recording, so first decide which resource types you need in this Region, and whether one record a day is enough for some of them. Then open the AWS Config console in this Region, choose <b>Get started</b>, select the resource types, an IAM role and an S3 bucket, and confirm. Record IAM users, roles, groups and your own IAM policies in one Region only, which must be one that AWS Config supported before February 2022. Amazon CloudFront, Amazon Route 53 and AWS WAF web ACLs are recorded in US East (N. Virginia) only, and AWS Global Accelerator in US West (Oregon) only.",
+    "references": [
+        "https://docs.aws.amazon.com/config/latest/developerguide/stop-start-recorder.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/select-resources.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/manual-setup.title.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+    ],
+    "dashboard_name": "Regions",
+    "path": "config.regions.id",
+    "id_suffix": "NotConfigured",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "config.regions.id",
+        "fields": {
+            "recorders_count": "number",
+            "recorders_inventory_status": [
+                "complete",
+                "partial"
+            ]
+        }
+    },
+    "conditions": [
+        "and",
+        ["recorders_count", "equal", "0"],
+        ["recorders_inventory_status", "containNoneOf", ["denied", "failed", "unknown"]]
+    ]
+}

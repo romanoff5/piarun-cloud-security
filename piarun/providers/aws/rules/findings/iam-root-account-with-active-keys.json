@@ -1,0 +1,36 @@
+{
+    "description": "Root User With an Active Access Key",
+    "rationale": "Whoever has this key controls the account, because the root user may do everything and no IAM policy can take a right away from it. Most requests need nothing but the key, and nobody is asked for an MFA code. Who uses the key is not known here, and the data can be four hours old.",
+    "remediation": "Look up in the credential report when the key was last used and for which service, and move every program that still needs it to an IAM role. Then, signed in with the root password, open <b>Security credentials</b> and deactivate the key; you can undo this if something fails. Delete the key after some time without errors, because the deletion is final. Do not create a new one: the few tasks for the root user can be done in the console.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_delete-key.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+    ],
+    "dashboard_name": "Root account",
+    "path": "iam.credential_reports.id",
+    "conditions": [
+        "and",
+        ["name", "equal", "<root_account>"],
+        ["or", ["access_key_1_active", "true", ""], ["access_key_2_active", "true", ""]]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "access_key_1_active": [
+                "true",
+                "false"
+            ],
+            "access_key_2_active": [
+                "true",
+                "false"
+            ]
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
+}

@@ -13,7 +13,7 @@ from piarun.providers.aws.resources.iam.relationship_graph import (
 
 
 ACCOUNT = '123456789012'
-ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+ROOT = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
 
 
 def role(name, *, policy=None, trust=None, boundary=None, managed=None):

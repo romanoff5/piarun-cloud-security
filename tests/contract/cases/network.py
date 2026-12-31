@@ -3,7 +3,7 @@ from tests.contract.accounts import network as account  # noqa: F401  Used by th
 from tests.contract.rule_cases import Case
 
 
-REFUSED = ('ec2',)
+REFUSED = ('ec2', 'emr', 'codebuild', 'lambda')
 VPC, EC2 = 'https://docs.aws.amazon.com/vpc/latest/userguide/', 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/'
 EBS = 'https://docs.aws.amazon.com/ebs/latest/userguide/'
 GROUPS, PORTS = VPC + 'security-group-rules.html', EC2 + 'security-group-rules-reference.html'
@@ -31,11 +31,12 @@ CASES = [
     Case('ec2-default-security-group-in-use', 'ec2-default-security-group-in-use', 'warning', {'sg-default2'}, DEFAULT_GROUP),
     Case('ec2-default-security-group-with-rules', 'ec2-default-security-group-with-rules', 'warning', {'sg-default2'},
          DEFAULT_GROUP),
-    Case('ec2-ebs-snapshot-not-encrypted', 'ec2-ebs-snapshot-not-encrypted', 'danger', {'snap-plain'},
+    Case('ec2-ebs-snapshot-not-encrypted', 'ec2-ebs-snapshot-not-encrypted', 'warning', {'snap-plain'},
          EBS + 'ebs-encryption.html'),
     Case('ec2-ebs-snapshot-public', 'ec2-ebs-snapshot-public', 'danger', {'snap-public'},
          EBS + 'ebs-modifying-snapshot-permissions.html'),
-    Case('ec2-ebs-volume-not-encrypted', 'ec2-ebs-volume-not-encrypted', 'danger', {'vol-plain'}, EBS + 'ebs-encryption.html'),
+    Case('ec2-ebs-volume-not-encrypted', 'ec2-ebs-volume-not-encrypted', 'warning', {'vol-plain'},
+         EBS + 'ebs-encryption.html'),
     Case('ec2-ebs-default-encryption-disabled', 'ec2-ebs-default-encryption-disabled', 'warning', {'eu-west-1'},
          EBS + 'encryption-by-default.html'),
     Case('ec2-instance-with-user-data-secrets', 'ec2-instance-with-user-data-secrets', 'danger',
@@ -57,10 +58,10 @@ CASES = [
     Case('ec2-security-group-opens-port-range', 'ec2-security-group-opens-port-range', 'warning',
          {'sg-range', 'sg-openrange'}, GROUPS),
     Case('ec2-security-group-opens-port-to-all', 'ec2-security-group-opens-TCP-port-to-all', 'warning',
-         {'sg-other', 'sg-nfs', 'sg-openrange'}, GROUPS),
+         {'sg-other', 'sg-openrange'}, GROUPS),
     Case('ec2-security-group-opens-port-to-all', 'ec2-security-group-opens-UDP-port-to-all', 'warning',
-         {'sg-dns', 'sg-snmp'}, GROUPS),
-    Case('ec2-security-group-whitelists-aws', 'ec2-security-group-whitelists-aws', 'danger', {'sg-aws'},
+         {'sg-snmp'}, GROUPS),
+    Case('ec2-security-group-whitelists-aws', 'ec2-security-group-whitelists-aws', 'warning', {'sg-aws'},
          VPC + 'aws-ip-ranges.html'),
     Case('ec2-unused-security-group', 'ec2-unused-security-group', 'warning', {'sg-unused'}, GROUPS),
     *open_acls('custom', {'acl-open', 'acl-denyone'}), *open_acls('default', {'acl-newdefault'}),

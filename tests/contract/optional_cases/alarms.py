@@ -9,4 +9,4 @@ EVENTS = ('aws-configuration-changes', 'cloudtrail-configuration-changes', 'cmk-
           'iam-policy-changes', 'nacl-changes', 'network-gateways-changes', 'root-usage', 'route-table-changes',
           's3-policy-changes', 'security-group-changes', 'signin-without-mfa', 'unauthorized-api-calls', 'vpc-changes')
 
-CASES = [Case(f'logs-no-alarm-{event}', f'logs-no-alarm-{event}', 'danger', {'watches-errors'}, SOURCE) for event in EVENTS]
+CASES = [Case(f'logs-no-alarm-{event}', f'logs-no-alarm-{event}', 'warning', {'watches-errors'}, SOURCE) for event in EVENTS]

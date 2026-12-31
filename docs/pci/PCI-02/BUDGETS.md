@@ -25,6 +25,9 @@ A deliberate slowdown fails: [`test_budgets.py`](../../../tests/contract/test_bu
 
 In the CI (4 processors, other gates running at the same time) 6,000 resources took 13 s with Python 3.14 and 25 s with 3.11 to evaluate, 8 to 10 s to open and 16 to 17 s to list 1,000 items.
 
+**After [ticket 40](../../../.scratch/pci-01r/issues/40-results-writer.md), 2026-12-31**, same computer: writing takes 0.25, 0.59 and 1.86 s (1.82-1.87), because every value is looked at before a file is made. The
+files have the same bytes, so what the browser needs does not depend on the ticket. Peak memory for 6,000 resources is 350 MB.
+
 ## What it found
 
 - **[D-17](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md):** a report of 6,000 resources never opened. The limit was near 3,400 resources. Repaired.

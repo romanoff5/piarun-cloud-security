@@ -2,11 +2,12 @@
 import dataclasses
 import json
 
-from tests.contract.declared import NOW, PRODUCT, product_reader
+from tests.contract.declared import NOW, product_reader
+from tests.fixtures import RULE_PROVIDERS
 
 
 ACCOUNT = '111111111111'  # As in tests/contract/model_samples.py.
-PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 
 
 @dataclasses.dataclass(frozen=True)
@@ -28,13 +29,20 @@ class Rules:
         return sum(1 for rule in self.rules[:position] if rule.id == self.rules[position].id)
 
 
+def _rulesets(names):
+    """default and detailed come first, because the level there is that of the rule. A profile can have another one."""
+    found = [name for name in names if name.startswith('rulesets/') and name != 'rulesets/filters.json']
+    first = [name for name in ('rulesets/default.json', 'rulesets/detailed.json') if name in found]
+    return first + [name for name in found if name not in first]
+
+
 def _entries(files):
     """{rule file: entries with different arguments}. A file that no ruleset names has no arguments."""
     # The first rule with a long included file asks its questions, so the order decides the data. Linux sorts names with capital
     # letters first, and Windows does not.
     names = sorted(files.names(), key=str.lower)
     found = {name.split('/')[1]: {} for name in names if name.startswith('findings/')}
-    for name in (name for name in names if name.startswith('rulesets/') and name != 'rulesets/filters.json'):
+    for name in _rulesets(names):
         for rule, entries in files.read(name)['rules'].items():
             for entry in entries if rule in found else ():
                 arguments = entry.get('args') or []

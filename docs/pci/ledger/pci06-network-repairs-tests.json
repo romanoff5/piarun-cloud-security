@@ -1,0 +1,41 @@
+{
+  "component": "Tests of the repaired answers of rules about network services",
+  "ticket": ".scratch/pci-01r/issues/34-rules-network.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_network_repairs.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/network-requirement.md (batch 5), docs/pci/PCI-02/DISAGREEMENTS.md (X-83, X-104, X-105, X-107)",
+      "used_for": "Expected outcomes for ports, listeners, domains and instance types"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html and the page of each top-level domain; https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html",
+      "used_for": "Top-level domains without a transfer lock; protocols of a listener"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/contract/declared.py",
+      "used_for": "Reading of the product rules and evaluation"
+    }
+  ],
+  "decisions": [
+    "Expected outcomes are written by hand and not taken from the scanner",
+    "Every open port has to be reported by exactly one of four rules, or by none if it is for the web"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement of ticket 34 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited rule files. The tests ask for outcomes that the owner decided (E-85) and contain nothing of those files"
+  },
+  "reviewer": "pending",
+  "limits": "Small made-up inventories of one item each. Whole accounts are in tests/contract/cases and optional_cases"
+}

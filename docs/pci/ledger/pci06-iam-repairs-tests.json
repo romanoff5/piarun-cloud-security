@@ -1,0 +1,41 @@
+{
+  "component": "Tests of the repaired answers of rules about IAM",
+  "ticket": ".scratch/pci-01r/issues/33-rules-iam-kms.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_iam_repairs.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/iam-requirement.md (batch 4), docs/pci/PCI-02/DISAGREEMENTS.md (X-109 to X-112, X-114 to X-116)",
+      "used_for": "Expected outcomes for credentials, trust policies and policies"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html",
+      "used_for": "Values of the credential report; MFA in a condition; partitions; patterns of actions; services as a list"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/contract/declared.py",
+      "used_for": "Reading of the product rules and evaluation"
+    }
+  ],
+  "decisions": [
+    "Expected outcomes are written by hand and not taken from the scanner",
+    "With the rules of batch 3, 43 of the 116 cases of the first version failed. This shows that the tests see the repairs"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement of ticket 33 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited rule files. The tests ask for outcomes that the owner decided (E-86) and contain nothing of those files"
+  },
+  "reviewer": "pending",
+  "limits": "Small made-up inventories of one item each, apart from the inline policies. Whole accounts are in tests/contract/cases and optional_cases"
+}

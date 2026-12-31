@@ -11,11 +11,12 @@ import pytest
 
 from ScoutSuite.core.finding_confidence import build_finding_confidence
 from tests.default_output import digest
+from tests.fixtures import shipped_rules
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / 'tests/data/confidence.json'
-RULES = sorted((ROOT / 'ScoutSuite/providers').glob('*/rules/findings/*.json'))
+RULES = shipped_rules('findings')
 NUMBERS = [dict(zip(('secure', 'insecure', 'unknown', 'not_applicable'), numbers))
            for numbers in itertools.product((0, 2), (0, 1), (0, 1), (0, 3))]
 # Every combination that the confidence of a finding depends on. None: the finding has no evidence.

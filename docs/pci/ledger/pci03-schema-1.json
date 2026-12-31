@@ -3,20 +3,7 @@
   "ticket": ".scratch/pci-01r/issues/82-mapping-to-schema-1.md",
   "date": "2026-12-26",
   "kind": "component",
-  "files": [
-    "piarun/contracts/__init__.py",
-    "piarun/contracts/carry.py",
-    "piarun/contracts/checks.py",
-    "piarun/contracts/files.py",
-    "piarun/contracts/findings.py",
-    "piarun/contracts/inventory_tree.py",
-    "piarun/contracts/javascript.py",
-    "piarun/contracts/json_text.py",
-    "piarun/contracts/paths.py",
-    "piarun/contracts/saved_file.py",
-    "piarun/contracts/schema_1.py",
-    "piarun/contracts/sqlite.py"
-  ],
+  "files": ["piarun/contracts/__init__.py", "piarun/contracts/carry.py", "piarun/contracts/checks.py", "piarun/contracts/findings.py", "piarun/contracts/inventory_tree.py", "piarun/contracts/json_text.py", "piarun/contracts/paths.py", "piarun/contracts/saved_file.py", "piarun/contracts/schema_1.py"],
   "sources": [
     {"type": "requirement", "reference": "docs/pci/EXTERNAL-CONTRACTS.md", "used_for": "Files, fields, identifiers and their meaning"},
     {"type": "requirement", "reference": "docs/adr/0002-internal-model-and-external-formats.md", "used_for": "One place that knows field names; nothing is lost"},

@@ -1,0 +1,24 @@
+{
+    "description": "Region Without EBS Encryption by Default",
+    "rationale": "Whoever creates an empty EBS volume in this Region, restores one from an unencrypted snapshot or copies such a snapshot gets an unencrypted result, unless the request says otherwise. One script or template that forgets this is enough. The rule reads the setting only; volumes without encryption may or may not exist.",
+    "remediation": "In the Amazon EC2 console, select the Region, open <b>Settings</b>, then <b>Data protection and security</b>, and enable the default under <b>EBS encryption</b>. Before that, choose the KMS key: a customer managed key needs permissions for everybody who creates volumes, while with <code>aws/ebs</code>, the key that AWS manages, it is harder to share snapshots with other accounts. From then on, nobody can create an unencrypted volume or copy in this Region, not even as an exception. Volumes and snapshots that exist are not changed and have to be replaced by encrypted copies, and each other Region has a setting of its own.",
+    "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/associated-kms-keys.html"
+    ],
+    "dashboard_name": "Regions",
+    "path": "ec2.regions.id.regional_settings.id",
+    "id_suffix": "NoDefaultEBSEncryption",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.regional_settings.id",
+        "fields": {
+            "ebs_encryption_default": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["ebs_encryption_default", "false", ""]
+    ]
+}

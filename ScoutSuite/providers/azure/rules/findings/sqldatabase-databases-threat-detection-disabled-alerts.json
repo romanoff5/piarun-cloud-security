@@ -1,13 +1,6 @@
 {
     "description": "Threat Detection Alerts Disabled for SQL Databases",
     "rationale": "Enable alerts related to threat detections.",
-    "compliance": [
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.0.0",
-            "reference": "4.2"
-        }
-    ],
     "dashboard_name": "SQL Databases",
     "display_path": "sqldatabase.subscriptions.id.servers.id",
     "path": "sqldatabase.subscriptions.id.servers.id.databases.id",

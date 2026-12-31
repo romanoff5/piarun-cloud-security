@@ -14,6 +14,8 @@ An independent frame follows the present design system.
 - Sidebar, header, dashboard, themes, menus, dialogs, search, history.
 - No inherited script or template. Decide whether jQuery, Handlebars and Bootstrap are still needed.
 
+- A session that has not read `ScoutSuite/output/html.py` writes it. The session of [ticket 40](40-results-writer.md) has.
+
 ## Tests
 
 - Visual gate, keyboard, contrast, print, narrow screens, `file://` and server.

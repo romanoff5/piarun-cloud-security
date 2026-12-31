@@ -6,9 +6,10 @@ from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
 from botocore.exceptions import ClientError, ReadTimeoutError
 
+from piarun.contracts.plain import plain
+from ScoutSuite.bridge.report_files import fields_of
 from ScoutSuite import __main__ as main
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
 
@@ -20,7 +21,7 @@ class TestM04ReportSerialization(TestCase):
             provider_code='aws', services={'s3': {'buckets': {}}},
             service_list=['s3'], collection_status=context.collection_summary()
         )
-        result = ScoutResultEncoder.to_dict(provider)
+        result = plain(fields_of(provider))
         self.assertEqual(result['collection_status']['version'], 1)
         self.assertEqual(result['collection_status']['status'], 'partial')
         self.assertFalse(result['collection_status']['complete'])

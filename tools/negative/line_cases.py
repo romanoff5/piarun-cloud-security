@@ -7,7 +7,8 @@ from tools.negative.case import Case
 from tools.pci_provenance import UPSTREAM, source_lines
 
 RECORD, RULES = 'tools/ratchet/inherited_lines.json', 'tools/pci_provenance.py'
-RESTORED, ENCODER, OWN = 'ScoutSuite/core/conditions.py', 'ScoutSuite/output/result_encoder.py', 'ScoutSuite/core/new_file.py'
+RESTORED, OWN = 'ScoutSuite/core/conditions.py', 'ScoutSuite/core/new_file.py'
+PRESENT = 'ScoutSuite/providers/aliyun/facade/ecs.py'  # An inherited file that no ticket replaces soon.
 THIRD, PHASE = 'THIRD_PARTY = {', "'C14': 'PCI-07'"
 APPROVED = {'date': '2026-12-25', 'ticket': 'synthetic', 'approval': 'synthetic', 'reason': 'synthetic'}
 
@@ -56,17 +57,17 @@ def _code():
     yield _case('violation', 'restored file and higher number', {RESTORED: old, RECORD: _more('PCI-04', lines)}, 'allowed 0')
     yield _case('violation', 'rollback larger than its entry', {
         RESTORED: old, RECORD: _more('PCI-04', lines, 'rollbacks', lines={'PCI-04': lines - 1})}, f'allowed {lines - 1}')
-    yield _case('violation', 'deleted file, number not lowered', {ENCODER: None}, 'Run "update"')
-    yield _case('violation', 'more in one phase, less in another', {ENCODER: None, RESTORED: old}, 'allowed 0')
+    yield _case('violation', 'deleted file, number not lowered', {PRESENT: None}, 'Run "update"')
+    yield _case('violation', 'more in one phase, less in another', {PRESENT: None, RESTORED: old}, 'allowed 0')
 
 
 def _hidden():
-    encoder = upstream(ENCODER)
-    yield _case('tampering', 'file hidden by an excluded name', {ENCODER: None, 'ScoutSuite/output/result.key': encoder},
+    present = upstream(PRESENT)
+    yield _case('tampering', 'file hidden by an excluded name', {PRESENT: None, 'ScoutSuite/output/result.key': present},
                 'ScoutSuite/output/result.key: not counted, and not named')
-    yield _case('tampering', 'file hidden by a binary ending', {ENCODER: None, 'ScoutSuite/output/result.png': encoder},
+    yield _case('tampering', 'file hidden by a binary ending', {PRESENT: None, 'ScoutSuite/output/result.png': present},
                 'ScoutSuite/output/result.png: not counted, and not named')
-    yield _case('tampering', 'new folder that nobody declared', {ENCODER: None, 'elsewhere/result.py': encoder},
+    yield _case('tampering', 'new folder that nobody declared', {PRESENT: None, 'elsewhere/result.py': present},
                 'elsewhere/: is it production?')
 
 
@@ -94,7 +95,7 @@ def _tampered():
 def _rules():
     """These need a full count, which takes longer."""
     def third(text):
-        return text.replace(THIRD, THIRD + f"\n    '{ENCODER}': 'x',", 1)
+        return text.replace(THIRD, THIRD + f"\n    '{PRESENT}': 'x',", 1)
 
     def phase(text):
         return text.replace(PHASE, "'C14': 'PCI-08'", 1)

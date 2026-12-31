@@ -87,3 +87,6 @@ Key Vault rules were approved, and the owner started a separate writer session f
 
 The owner approved the [requirement for public network access of vaults](key-vault-network-rule-requirement.md) (2026-12-31), with its exception to the
 writer requirements, and had it sent to the same writer session. The reviewing session checks the result.
+
+The owner had `main` (`08b9f66e2`) merged into `ticket-50` after the reviewed change of the Key Vault network rule (2026-12-31). This brings the current state of
+`main` to the isolated branch. It is no integration of Azure into `main`, which ticket 49 still gates, and nothing was pushed.

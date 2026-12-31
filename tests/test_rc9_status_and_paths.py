@@ -18,9 +18,9 @@ from piarun.providers.aws.facade.directconnect import DirectConnectFacade
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from ScoutSuite.providers.aws.provider import AWSProvider
 from ScoutSuite.providers.base.provider import BaseProvider
+from tests.fixtures import rules_folder
 
 ROOT = Path(__file__).resolve().parents[1]
-AWS = ROOT / 'ScoutSuite/providers/aws'
 REGION = 'eu-central-1'
 
 
@@ -49,7 +49,7 @@ def test_every_aws_rule_path_starts_with_a_report_service_key():
     services = aws_service_keys()
     assert 'awslambda' in services and 'lambda' not in services
     checked = 0
-    for path in (AWS / 'rules/findings').glob('*.json'):
+    for path in (rules_folder('aws') / 'findings').glob('*.json'):
         rule = json.loads(path.read_text(encoding='utf-8'))
         for key in ('path', 'display_path'):
             if key in rule:

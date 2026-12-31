@@ -6,25 +6,28 @@ import pytest
 from piarun.model import Outcome
 from piarun.rules import DeclaredRule
 from piarun.rules.answers import Truth
-from tests.contract.declared import PRODUCT, evaluate, inventory_of, product_reader
+from tests.contract.declared import evaluate, inventory_of, product_reader
 from tests.contract.rule_inventories import solve, unclear
 from tests.contract.rule_suite import RuleCase, decisions, outcome_of, rule_problems
+from tests.fixtures import RULE_PROVIDERS
 
 
-PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 # Rules for which the generator finds no data. "id" below the item can mean several objects, which nobody can decide.
 SEVERAL = {'ram-user-unused-api-key', 'ram-user-unused-console-password', 'ram-user-with-old-api-key'}
 # The item is a port, a text in a list, and the generator makes objects. tests/test_repaired_rule_files.py has both answers.
 TEXTS = {'computeengine-firewall-rule-' + name for name in (
     'allows-all-ports', 'allows-internal-traffic', 'allows-port-range', 'opens-all-ports-to-all',
     'opens-sensitive-port-to-all')}
+# The generator finds no text for these patterns. The tests of the repairs for network and IAM have all three answers.
+PATTERNS = {'route53-domain-transferlock-not-authorized', 'iam-lightspin-user-action-denied-for-group'}
 # The condition names "daemonset" and the rule "daemon_set", so the value is always absent, and absence is flagged.
 ALWAYS = {'daemonset-container-allowing-privilege-escalation'}
 # They ask for a value at another object, for address ranges of the user, or for an argument that no ruleset gives.
 ELSEWHERE = {
-    'ec2-instance-in-security-group', 'ec2-security-group-opens-all-ports-to-self',
-    'ec2-security-group-whitelists-non-elastic-ips', 'ec2-security-group-opens-all-ports-to-all',
-    'vpc-subnet-with-allow-all-ingress-acls', 'vpc-subnet-with-default-ingress-acls',
+    'ec2-security-group-opens-all-ports-to-self', 'ec2-security-group-whitelists-non-elastic-ips',
+    'ec2-security-group-opens-all-ports-to-all', 'vpc-subnet-with-allow-all-ingress-acls',
+    'vpc-subnet-with-default-ingress-acls',
     'rds-security-group-allows-all', 'redshift-security-group-whitelists-all', 'iam-assume-role-lacks-external-id-and-mfa'}
 
 
@@ -48,7 +51,7 @@ def rules(request):
 
 def test_every_rule_file_can_be_read():
     read = {provider: rules_of(provider) for provider in PROVIDERS}
-    assert sum(len(ruleset.rules) for ruleset in read.values()) == 770
+    assert sum(len(ruleset.rules) for ruleset in read.values()) == 766
     assert [problem for ruleset in read.values() for problem in ruleset.problems if 'known level' not in problem.message] == []
     assert all(isinstance(rule, DeclaredRule) for ruleset in read.values() for rule in ruleset.rules)
 
@@ -98,7 +101,7 @@ def test_every_rule_keeps_the_contract(rules):
         for outcome in {Outcome.UNKNOWN, Outcome.INSECURE, Outcome.SECURE} - set(found):
             without.setdefault(outcome, set()).add(rule.id)
     assert without.get(Outcome.UNKNOWN, set()) == set()
-    assert without.get(Outcome.INSECURE, set()) <= SEVERAL | TEXTS | ELSEWHERE
+    assert without.get(Outcome.INSECURE, set()) <= SEVERAL | TEXTS | PATTERNS | ELSEWHERE
     assert without.get(Outcome.SECURE, set()) <= SEVERAL | ALWAYS | ELSEWHERE
 
 

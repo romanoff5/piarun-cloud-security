@@ -16,7 +16,7 @@ from piarun.providers.aws.resources.iam.relationship_graph_b2 import (
 )
 
 ACCOUNT = "123456789012"
-ROOT = Path(__file__).resolve().parents[1] / "ScoutSuite/providers/aws/rules"
+ROOT = Path(__file__).resolve().parents[1] / "piarun/providers/aws/rules"
 NEW = (
     "iam-p4b2-user-passrole-to-privileged-role.json",
     "iam-p4b2-user-assumerole-privileged.json",

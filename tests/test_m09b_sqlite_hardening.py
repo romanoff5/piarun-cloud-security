@@ -7,8 +7,8 @@ import cherrypy
 import pytest
 from sqlitedict import SqliteDict
 
+from ScoutSuite.bridge.report_files import ReportFiles
 from ScoutSuite.core.server import Server, MAX_RESPONSE_BYTES
-from ScoutSuite.output.result_encoder import SqlLiteEncoder
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 
 
@@ -37,14 +37,17 @@ def test_sqlite_decoder_rejects_non_json_data(payload):
 
 
 def test_new_reports_store_json_text_and_round_trip(tmp_path):
-    payload = {'services': {'ec2': {'count': 2, 'ratio': 1.5, 'on': True, 'none': None, 'name': 'caf\u00e9'}}}
-    encoder = SqlLiteEncoder('demo', str(tmp_path))
-    encoder.save_to_file(payload, 'RESULTS', True, False)
-    assert encoder.load_from_file('RESULTS')['services'] == payload['services']
+    payload = {'services': {'ec2': {'count': 2, 'ratio': 1.5, 'on': True, 'none': None, 'name': 'caf\u00e9'}},
+               'collection_status': {'status': 'success', 'complete': True, 'issues': []}}
+    files = ReportFiles(tmp_path, 'demo', 'sqlite')
+    files.save(payload, {}, [], lambda _: True)
+    assert files.load_from_file('RESULTS')['services'] == payload['services']
     database, = tmp_path.rglob('*.db')
     connection = sqlite3.connect(str(database))
     try:
         assert {row[0] for row in connection.execute('SELECT typeof(value) FROM unnamed')} == {'text'}
+        stored, = connection.execute("SELECT value FROM unnamed WHERE key = 'services'").fetchone()
+        assert decode_sqlite_value(stored) == payload['services']
     finally:
         connection.close()
 

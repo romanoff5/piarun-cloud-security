@@ -123,7 +123,7 @@
   },
   "ScoutSuite/core/findings_report.py": {
    "": {
-    "file_lines": 362
+    "file_lines": 354
    },
    "_finding_rows": {
     "cognitive": 34
@@ -354,10 +354,10 @@
   },
   "ScoutSuite/providers/base/provider.py": {
    "": {
-    "file_lines": 457
+    "file_lines": 456
    },
    "BaseProvider": {
-    "class_lines": 448
+    "class_lines": 447
    },
    "BaseProvider._go_to_and_do": {
     "cognitive": 31,
@@ -1606,7 +1606,7 @@
   },
   "tests/test_cis71_rc4_additions.py": {
    "": {
-    "file_lines": 216
+    "file_lines": 214
    },
    "test_s3_effective_bpa_and_securityhub_state_fail_closed": {
     "function_lines": 63
@@ -2064,7 +2064,6 @@
   },
   "tools/capture_report_screens.py": {
    "capture": {
-    "nesting": 5,
     "parameters": 6
    }
   },
@@ -2079,14 +2078,7 @@
     "file_lines": 453
    },
    "Pipeline": {
-    "class_lines": 323
-   }
-  },
-  "tools/format_findings.py": {
-   "format_folder": {
-    "cognitive": 17,
-    "cyclomatic": 11,
-    "nesting": 6
+    "class_lines": 321
    }
   },
   "tools/p3c_quality.py": {
@@ -2147,13 +2139,6 @@
    },
    "units": {
     "cognitive": 25
-   }
-  },
-  "tools/utils.py": {
-   "get_capitalized_title": {
-    "cognitive": 44,
-    "cyclomatic": 13,
-    "nesting": 6
    }
   },
   "tools/verify_distribution.py": {

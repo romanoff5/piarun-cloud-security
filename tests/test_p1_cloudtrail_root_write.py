@@ -37,7 +37,7 @@ def test_lookupevents_root_write_filtered_without_raw_json_retention():
     root.region=REGION
     asyncio.run(root.fetch_all())
     rule=json.loads((Path(__file__).resolve().parents[1]/
-        'ScoutSuite/providers/aws/rules/findings/cloudtrail-root-management-write-recent.json').read_text())
+        'piarun/providers/aws/rules/findings/cloudtrail-root-management-write-recent.json').read_text())
     c=SimpleNamespace(filename='cloudtrail-root-management-write-recent.json',path=rule['path'],
                       conditions=rule['conditions'],evidence_policy=rule['evidence_policy'],checked_items=0)
     services={'cloudtrail':{'regions':{REGION:{'root_write_events':dict(root)}}}}

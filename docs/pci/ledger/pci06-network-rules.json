@@ -1,0 +1,85 @@
+{
+  "component": "AWS rules about network services",
+  "ticket": ".scratch/pci-01r/issues/34-rules-network.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/rules/findings/cloudfront-distribution-cleartext-origin.json",
+    "piarun/providers/aws/rules/findings/cloudfront-distribution-insecure-origin.json",
+    "piarun/providers/aws/rules/findings/cloudfront-distribution-insufficient-viewer-security.json",
+    "piarun/providers/aws/rules/findings/ec2-ami-public.json",
+    "piarun/providers/aws/rules/findings/ec2-default-security-group-in-use.json",
+    "piarun/providers/aws/rules/findings/ec2-default-security-group-with-rules.json",
+    "piarun/providers/aws/rules/findings/ec2-ebs-default-encryption-disabled.json",
+    "piarun/providers/aws/rules/findings/ec2-ebs-snapshot-not-encrypted.json",
+    "piarun/providers/aws/rules/findings/ec2-ebs-snapshot-public.json",
+    "piarun/providers/aws/rules/findings/ec2-ebs-volume-not-encrypted.json",
+    "piarun/providers/aws/rules/findings/ec2-instance-type.json",
+    "piarun/providers/aws/rules/findings/ec2-instance-types.json",
+    "piarun/providers/aws/rules/findings/ec2-instance-with-public-ip.json",
+    "piarun/providers/aws/rules/findings/ec2-instance-with-user-data-secrets.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-all.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-self.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-all-ports.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-icmp-to-all.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-known-port-to-all.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-plaintext-port.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-port-range.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-opens-port-to-all.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-whitelists-aws.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-whitelists-non-elastic-ips.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-whitelists-unknown-aws.json",
+    "piarun/providers/aws/rules/findings/ec2-security-group-whitelists-unknown-cidrs.json",
+    "piarun/providers/aws/rules/findings/ec2-unused-security-group.json",
+    "piarun/providers/aws/rules/findings/elb-listener-allowing-cleartext.json",
+    "piarun/providers/aws/rules/findings/elb-no-access-logs.json",
+    "piarun/providers/aws/rules/findings/elb-older-ssl-policy.json",
+    "piarun/providers/aws/rules/findings/elbv2-http-request-smuggling.json",
+    "piarun/providers/aws/rules/findings/elbv2-listener-allowing-cleartext.json",
+    "piarun/providers/aws/rules/findings/elbv2-no-access-logs.json",
+    "piarun/providers/aws/rules/findings/elbv2-no-deletion-protection.json",
+    "piarun/providers/aws/rules/findings/elbv2-older-ssl-policy.json",
+    "piarun/providers/aws/rules/findings/route53-domain-no-autorenew.json",
+    "piarun/providers/aws/rules/findings/route53-domain-no-transferlock.json",
+    "piarun/providers/aws/rules/findings/route53-domain-transferlock-not-authorized.json",
+    "piarun/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json",
+    "piarun/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json",
+    "piarun/providers/aws/rules/findings/vpc-network-acl-not-used.json",
+    "piarun/providers/aws/rules/findings/vpc-subnet-with-bad-acls.json",
+    "piarun/providers/aws/rules/findings/vpc-subnet-with-default-acls.json",
+    "piarun/providers/aws/rules/findings/vpc-subnet-without-flow-log.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/network-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: guides of Amazon EC2, Amazon EBS, Amazon VPC, Amazon CloudFront, Elastic Load Balancing and Amazon Route 53",
+      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/network-notes.md"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same, with made-up data and all synthetic accounts, except for the five rules of E-85 in tests/data/rule-differences.json",
+    "ec2-security-group-opens-known-port-to-all was accepted by the owner (E-71), and goes in unchanged",
+    "Four of our own texts contradicted a page of AWS, and two were wrong for one kind of load balancer. They are repaired with few words, see the notes",
+    "Fields that are ours or are data stay: evidence, IDs, items, mappings, and the texts and conditions that were not inherited",
+    "The levels of the rules change in an own commit, as the owner approved",
+    "X-119 is repaired by the same writer with ticket 119 (E-95), from .scratch/pci-06/group-name-requirement.md. Only the type of one field in the proof of two rules changes, so that every name of a group counts as read",
+    "X-121 is repaired by the same writer with ticket 120 (E-97), from .scratch/pci-06/default-group-use-requirement.md. The proof of ec2-default-security-group-in-use asks one more field",
+    "X-125 is repaired by the same writer with ticket 124 (E-100), from .scratch/pci-06/open-group-texts-requirement.md: the rationales of the rules for ICMP, port ranges and other ports, and one more piece of advice for unused groups"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its earlier files, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the style of the old titles, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. The conditions that were written ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}

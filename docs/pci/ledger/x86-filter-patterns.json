@@ -1,0 +1,31 @@
+{
+  "component": "Tests of the filter patterns that AWS publishes",
+  "ticket": ".scratch/pci-01r/issues/36-rules-logging.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "tests/contract/test_aws_filter_patterns.py"
+  ],
+  "sources": [
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html, https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html, https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html",
+      "used_for": "The 14 patterns, their spacing, and which signs a pattern can have"
+    }
+  ],
+  "decisions": [
+    "Spaces outside quotation marks mean nothing; one between two words stays (E-80). AWS does not state it, but publishes the same patterns with different spaces",
+    "Order, capitals, operators and further terms still count, so a pattern that can mean something else is not recognised"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "X-86 in docs/pci/PCI-02/DISAGREEMENTS.md, the public pages, and the module of this project piarun/providers/aws/resources/cloudwatch/filter_patterns.py"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session has read inherited rules. The names of the 14 events come from the module of this project; the patterns come from the pages of AWS"
+  },
+  "reviewer": "pending",
+  "limits": "Not tried with a real account"
+}

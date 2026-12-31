@@ -18,14 +18,18 @@ def receipt():
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-@pytest.mark.parametrize(('profile', 'count', 'variant_count'), [
-    ('default', 84, 14), ('cis-1.0.0', 31, 7), ('cis-1.1.0', 4, 0), ('cis-1.2.0', 50, 8),
-])
-def test_historical_ruleset_loads_with_unique_finding_ids(profile, count, variant_count):
-    ruleset = Ruleset('azure', profile)
+def test_historical_ruleset_loads_with_unique_finding_ids():
+    ruleset = Ruleset('azure', 'default')
     assert not ruleset.problems
-    assert len({rule.id for rule in ruleset.rules}) == len(ruleset.rules) == count
-    assert sum(bool(rule.arguments) for rule in ruleset.rules) == variant_count
+    assert len({rule.id for rule in ruleset.rules}) == len(ruleset.rules) == 84
+    assert sum(bool(rule.arguments) for rule in ruleset.rules) == 14
+
+
+@pytest.mark.parametrize('profile', ['cis-1.0.0', 'cis-1.1.0', 'cis-1.2.0'])
+def test_a_retired_ruleset_is_an_error_and_not_another_ruleset(profile):
+    """The owner retired the old CIS versions (E-91)."""
+    with pytest.raises(FileNotFoundError, match=profile):
+        Ruleset('azure', profile)
 
 
 @pytest.mark.parametrize('result_format', ['json', 'sqlite'])

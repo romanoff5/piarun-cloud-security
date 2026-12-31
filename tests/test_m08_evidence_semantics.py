@@ -3,6 +3,8 @@ import asyncio
 from types import SimpleNamespace
 
 from tests.rule_runs import run_rules
+from piarun.contracts.plain import plain
+from ScoutSuite.bridge.report_files import fields_of
 from ScoutSuite.core.rule_evidence import (
     classify_cloudtrail_data_coverage,
     classify_cloudtrail_data_events,
@@ -10,11 +12,10 @@ from ScoutSuite.core.rule_evidence import (
 )
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
 
 
 def kms_key(**values):
@@ -33,6 +34,7 @@ def kms_key(**values):
 
 def trail(**values):
     item = {
+        'IsLogging': True,
         'DataEventsEnabled': True,
         'wildcard_data_logging': True,
         'selector_collection_status': 'success',
@@ -64,6 +66,8 @@ def services():
                     'trails': {
                         'secure': trail(),
                         'insecure': trail(DataEventsEnabled=False, wildcard_data_logging=False),
+                        'partial': trail(wildcard_data_logging=False),
+                        'stopped': trail(IsLogging=False, wildcard_data_logging=False),
                         'denied': trail(DataEventsEnabled=None, wildcard_data_logging=None,
                                         selector_collection_status='failed'),
                     }
@@ -88,6 +92,9 @@ def test_m08_classifiers_handle_secure_insecure_unknown_and_not_applicable():
     assert classify_cloudtrail_data_events(trail(selector_collection_status='failed')) == 'unknown'
     assert classify_cloudtrail_data_coverage(trail(wildcard_data_logging=False)) == 'insecure'
     assert classify_cloudtrail_data_coverage(trail(wildcard_data_logging=None)) == 'unknown'
+    # Other rules report these two (X-101).
+    assert classify_cloudtrail_data_coverage(trail(IsLogging=False, wildcard_data_logging=False)) == 'not_applicable'
+    assert classify_cloudtrail_data_coverage(trail(DataEventsEnabled=False, wildcard_data_logging=False)) == 'not_applicable'
 
 
 def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
@@ -97,7 +104,7 @@ def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
         try:
             ruleset = Ruleset('aws', str(PROFILE))
             assert ruleset.profile_id == 'aws-security-focused'
-            assert ruleset.profile_version == '2026.11.0'
+            assert ruleset.profile_version == '2026.11.1'
             run_rules(ruleset, provider)
             kms = provider.services['kms']['findings']['kms-cmk-rotation-disabled']
             expected = 'kms.regions.us-east-1.keys.insecure.rotation_enabled'
@@ -116,7 +123,7 @@ def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
                 'kms.regions.us-east-1.keys.unknown',
             ]
             assert kms['policy_profile'] == {
-                'id': 'aws-security-focused', 'version': '2026.11.0'
+                'id': 'aws-security-focused', 'version': '2026.11.1'
             }
             events = provider.services['cloudtrail']['findings']['cloudtrail-no-data-logging']
             coverage = provider.services['cloudtrail']['findings']['cloudtrail-partial-data-logging']
@@ -124,19 +131,36 @@ def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
                 'cloudtrail.regions.us-east-1.trails.insecure.cloudtrail-data-events-disabled'
             ]
             assert coverage['items'] == [
-                'cloudtrail.regions.us-east-1.trails.insecure.cloudtrail-data-events-disabled'
+                'cloudtrail.regions.us-east-1.trails.partial.cloudtrail-data-events-disabled'
             ]
             assert events['flagged_items'] == 1
             assert coverage['flagged_items'] == 1
-            assert events['checked_items'] == coverage['checked_items'] == 3
+            assert events['checked_items'] == coverage['checked_items'] == 5
             assert events['evaluation_summary']['counts']['unknown'] == 1
             assert coverage['assessment_status'] == 'incomplete'
             assert sorted(issue['scope'] for issue in context.collection_issues) == [
                 'cloudtrail', 'kms'
             ]
-            encoded = ScoutResultEncoder.to_dict(provider)
+            encoded = plain(fields_of(provider))
             assert encoded['services']['kms']['findings']['kms-cmk-rotation-disabled'][
                 'evaluation_summary']['counts'] == summary['counts']
+        finally:
+            await context.aclose()
+
+    asyncio.run(scenario())
+
+
+def test_the_profile_reports_a_stopped_trail_once():
+    """It has a rule of its own for it, so that no cause is lost (E-82)."""
+    async def scenario():
+        context = RunContext('aws').setup()
+        provider = SimpleNamespace(services=services(), service_list=['kms', 'cloudtrail'])
+        try:
+            run_rules(Ruleset('aws', str(PROFILE)), provider)
+            findings = provider.services['cloudtrail']['findings']
+            assert findings['cloudtrail-no-logging']['level'] == 'danger'
+            assert [rule for rule, finding in findings.items() for item in finding['items']
+                    if '.trails.stopped' in item] == ['cloudtrail-no-logging']
         finally:
             await context.aclose()
 

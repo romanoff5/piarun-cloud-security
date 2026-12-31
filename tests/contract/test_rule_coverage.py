@@ -10,7 +10,7 @@ from tests.contract import cases, optional_cases
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RULES = 'ScoutSuite/providers/aws/rules'
+RULES, BEFORE = 'piarun/providers/aws/rules', 'ScoutSuite/providers/aws/rules'  # The inventory has the former path.
 INVENTORY = ROOT / 'docs/pci/PCI-01/PCI-01-PROVENANCE-INVENTORY.csv'
 OWN = 'none'  # The inventory found no relation with a file of the original project.
 # Files that PCI-06 removes instead of writing them anew, with the number of their rules (.scratch/pci-06/spec.md, decision A).
@@ -18,7 +18,7 @@ RETIRED = dict.fromkeys((
     'ec2-instance-in-security-group', 'ec2-security-group-whitelists-aws-ip-from-banned-region', 'iam-human-user-with-policies',
     'iam-service-user-with-password', 'iam-user-not-in-category-group', 'iam-user-not-in-common-group',
     'rds-postgres-instance-with-invalid-certificate'), 1)
-REMOVED = {'rds-postgres-instance-with-invalid-certificate'}  # The part of them that is done.
+REMOVED = set(RETIRED)  # All of them are done since ticket 33.
 
 
 def rules_of_inherited_files(enabled=True):
@@ -28,7 +28,7 @@ def rules_of_inherited_files(enabled=True):
     ruleset = json.loads((ROOT / RULES / 'rulesets/default.json').read_text(encoding='utf-8'))
     counts = {name: sum(1 for entry in entries if entry['enabled'] is enabled) for name, entries in ruleset['rules'].items()}
     return {name.removesuffix('.json'): count for name, count in counts.items()
-            if count and f'{RULES}/findings/{name}' in inherited}
+            if count and f'{BEFORE}/findings/{name}' in inherited}
 
 
 def all_cases(package=cases):

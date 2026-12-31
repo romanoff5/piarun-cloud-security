@@ -1,20 +1,19 @@
-"""M09-A: results schema, deterministic non-mutating serialization and v0 readers."""
+"""M09-A: results schema, deterministic writing that leaves the provider as it is, and readers of schema 0."""
 import json
-import dateutil
 from datetime import datetime, timezone
 from types import SimpleNamespace
-from pathlib import Path
 
 import pytest
 from sqlitedict import SqliteDict
 
-from ScoutSuite.output.result_encoder import (
-    JavaScriptEncoder, ScoutResultEncoder, SqlLiteEncoder,
-    UnsupportedReportVersion, prepare_results, validate_results,
-)
+from piarun.contracts import SchemaError
+from ScoutSuite.bridge.report_files import ReportFiles, load_saved_results
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.output.utils import get_filename
 from tests.fixtures import ROOT
+
+
+FORMATS = pytest.mark.parametrize('result_format, extension', [('json', 'js'), ('sqlite', 'db')])
 
 
 def synthetic_provider():
@@ -40,107 +39,78 @@ def synthetic_provider():
     )
 
 
-def test_to_dict_does_not_mutate_provider_and_omits_sensitive_fields():
+def save(folder, result_format, source, exceptions=None, errors=()):
+    files = ReportFiles(folder, 'synthetic', result_format)
+    files.save(source, exceptions or {}, errors, lambda _: True)
+    return files
+
+
+@FORMATS
+def test_writing_keeps_the_provider_and_omits_sensitive_fields(tmp_path, result_format, extension):
     provider = synthetic_provider()
     original = dict(vars(provider))
-    first = ScoutResultEncoder.to_dict(provider)
-    second = ScoutResultEncoder.to_dict(provider)
-    assert first == second
-    assert vars(provider) == original
-    assert all(hasattr(provider, name) for name in (
-        'credentials', 'profile', 'metadata_path', 'services_config'))
-    data = json.dumps(first)
-    assert 'SYNTHETIC_SECRET' not in data
-    assert 'SYNTHETIC_PROFILE_PRIVATE' not in data
-    assert 'SYNTHETIC_PRIVATE_CONFIG' not in data
-    assert first['services']['ec2']['findings']['ec2-instance-imdsv1-enabled']['flagged_items'] == 1
-
-
-def test_prepare_results_versioned_copy_preserves_root_and_incomplete_evidence():
-    provider = synthetic_provider()
-    value = prepare_results(provider)
-    assert value['report_schema_version'] == 1
-    assert value['collection_status']['complete'] is False
-    assert value['services']['ec2']['findings']['ec2-instance-imdsv1-enabled']['assessment_status'] == 'incomplete'
-    assert not hasattr(provider, 'report_schema_version')
-    assert 'credentials' in vars(provider)
-    # A dict input should also have sensitive top-level fields removed, without
-    # modifying the original mapping.
-    original = {'services': {}, 'credentials': 'SYNTHETIC_SECRET'}
-    assert 'credentials' not in prepare_results(original)
-    assert original['credentials'] == 'SYNTHETIC_SECRET'
-
-
-def test_javascript_results_round_trip_deterministic_and_private(tmp_path):
-    provider = synthetic_provider()
-    encoder = JavaScriptEncoder(report_name='synthetic', report_dir=str(tmp_path),
-                                timestamp='test')
-    encoder.save_to_file(provider, 'RESULTS', True, False)
-    filename, first_line = get_filename('RESULTS', 'synthetic', str(tmp_path))
-    text = Path(filename).read_text(encoding='utf-8')
-    assert text.startswith(first_line + '\n')
-    assert 'SYNTHETIC_SECRET' not in text
-    result = encoder.load_from_file('RESULTS')
+    result = save(tmp_path, result_format, provider).load_from_file('RESULTS')
+    assert vars(provider) == original and not hasattr(provider, 'report_schema_version')
+    assert not {'credentials', 'profile', 'metadata_path', 'services_config'} & set(result)
+    for path in (tmp_path / 'scoutsuite-results').iterdir():
+        assert b'SYNTHETIC_' not in path.read_bytes()
     assert result['report_schema_version'] == 1
-    assert result['services']['ec2']['findings']['ec2-instance-imdsv1-enabled']['flagged_items'] == 1
-    encoder.save_to_file(provider, 'RESULTS', True, False)
-    with open(filename, encoding='utf-8') as f:
-        assert f.read() == text
-    assert vars(provider)['credentials'] == 'SYNTHETIC_SECRET_NEVER_PUBLISH'
+    assert result['collection_status'] == original['collection_status']
+    assert result['services'] == original['services']
 
 
-def test_sqlite_results_round_trip_and_correct_db_extension(tmp_path):
-    provider = synthetic_provider()
-    encoder = SqlLiteEncoder(report_name='synthetic', report_dir=str(tmp_path))
-    encoder.save_to_file(provider, 'RESULTS', True, False)
+@FORMATS
+def test_a_mapping_with_a_secret_stays_as_it_is(tmp_path, result_format, extension):
+    original = {**vars(synthetic_provider()), 'services': {}}
+    before = dict(original)
+    assert 'credentials' not in save(tmp_path, result_format, original).load_from_file('RESULTS')
+    assert original == before
+
+
+@FORMATS
+def test_the_name_of_the_file_and_the_same_bytes_twice(tmp_path, result_format, extension):
+    save(tmp_path, result_format, synthetic_provider())
+    name, first_line = get_filename('RESULTS', 'synthetic', str(tmp_path), file_extension=extension)
+    with open(name, 'rb') as file:
+        content = file.read()
+    assert content.startswith(b'SQLite format 3\0' if extension == 'db' else first_line.encode() + b'\n')
+    save(tmp_path, result_format, synthetic_provider())
+    with open(name, 'rb') as file:
+        assert file.read() == content
+
+
+def test_the_report_server_reads_the_new_database(tmp_path):
+    save(tmp_path, 'sqlite', synthetic_provider())
     path, _ = get_filename('RESULTS', 'synthetic', str(tmp_path), file_extension='db')
-    result = encoder.load_from_file('RESULTS')
-    assert result['report_schema_version'] == 1
-    assert result['collection_status']['status'] == 'partial'
-    with SqliteDict(path, decode=decode_sqlite_value) as db:
-        assert 'credentials' not in db
-        assert db['services']['ec2']['findings']['ec2-instance-imdsv1-enabled']['items']
-    assert vars(provider)['credentials'] == 'SYNTHETIC_SECRET_NEVER_PUBLISH'
-
-
-def test_result_encoder_does_not_require_an_unrelated_dateutil_tz_import(monkeypatch, tmp_path):
-    monkeypatch.delattr(dateutil, 'tz', raising=False)
-    encoder = SqlLiteEncoder(report_name='synthetic', report_dir=str(tmp_path))
-    assert encoder.current_time.tzinfo is not None
+    with SqliteDict(path, flag='r', decode=decode_sqlite_value) as database:
+        assert 'credentials' not in database
+        assert database['services'] == synthetic_provider().services
 
 
 def test_legacy_unversioned_js_and_sqlite_are_readable(tmp_path):
-    root = ROOT / 'tests/data/report-golden/aws-v0-results.js'
-    legacy_js = JavaScriptEncoder(report_name='synthetic', report_dir=str(tmp_path))
-    value = legacy_js.load_from_file('RESULTS', file_path=str(root), first_line='scoutsuite_results =')
+    value = load_saved_results(ROOT / 'tests/data/report-golden/aws-v0-results.js')
     assert 'report_schema_version' not in value
     assert value['services']['iam']['findings']['iam-root-account-no-mfa']['flagged_items'] == 1
 
     path = tmp_path / 'old.db'
-    with SqliteDict(str(path), autocommit=True) as db:
+    with SqliteDict(str(path), autocommit=True) as db:  # Stores pickled values, as reports did before 2026-12-24.
         for key, item in value.items():
             db[key] = item
-    legacy_db = SqlLiteEncoder(report_name='synthetic', report_dir=str(tmp_path))
-    assert legacy_db.load_from_file('RESULTS', config_path=str(path)) == value
+    assert load_saved_results(path) == value
 
 
 @pytest.mark.parametrize('version', [2, -1, '1', 1.5, True, None])
 def test_future_or_malformed_results_version_rejected(version, tmp_path):
-    with pytest.raises(UnsupportedReportVersion):
-        validate_results({'report_schema_version': version, 'services': {}})
-    path = tmp_path / 'bad.js'
-    path.write_text('scoutsuite_results =\n' +
-                    json.dumps({'report_schema_version': version, 'services': {}}),
-                    encoding='utf-8')
-    with pytest.raises(UnsupportedReportVersion):
-        JavaScriptEncoder().load_from_file('RESULTS', file_path=str(path),
-                                          first_line='scoutsuite_results =')
+    files = save(tmp_path, 'json', synthetic_provider())
+    files.files.results.write_text('scoutsuite_results =\n' + json.dumps({'report_schema_version': version, 'services': {}}),
+                                   encoding='utf-8')
+    with pytest.raises(SchemaError, match='another version'):
+        files.load_from_file('RESULTS')
 
 
-def test_legacy_exceptions_and_errors_are_not_versioned(tmp_path):
-    js = JavaScriptEncoder(report_name='synthetic', report_dir=str(tmp_path))
-    for kind, value in [('EXCEPTIONS', {'ec2': {'saved-finding': []}}),
-                        ('ERRORS', [{'message': 'synthetic'}])]:
-        js.save_to_file(value, kind, True, False)
-        assert js.load_from_file(kind) == value
-        assert 'report_schema_version' not in str(js.load_from_file(kind))
+@FORMATS
+def test_exceptions_and_errors_are_not_versioned(tmp_path, result_format, extension):
+    exceptions, errors = {'ec2': {'saved-finding': []}}, [{'message': 'synthetic'}]
+    files = save(tmp_path, result_format, synthetic_provider(), exceptions, errors)
+    assert files.load_from_file('EXCEPTIONS') == exceptions
+    assert json.loads(files.files.errors.read_text(encoding='utf-8')) == errors

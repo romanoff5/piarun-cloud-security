@@ -18,7 +18,7 @@ def of_service(name, names):
     return f'($.eventSource = {name}.amazonaws.com) && ({events(names)})'
 
 
-# What the CIS AWS Foundations Benchmark asks for. Only this text counts, because other texts can mean something else.
+# What the CIS AWS Foundations Benchmark asks for. The patterns of AWS are in test_aws_filter_patterns.py.
 PATTERNS = {
     'unauthorized_api_calls': '($.errorCode = "*UnauthorizedOperation") || ($.errorCode = "AccessDenied*")',
     'console_login_mfa': '($.eventName = "ConsoleLogin") && ($.additionalEventData.MFAUsed != "Yes")',
@@ -93,7 +93,8 @@ def test_a_metric_filter():
 @pytest.mark.parametrize('category', PATTERNS)
 def test_patterns_that_watch_for_security_events(category):
     pattern = '{ ' + PATTERNS[category] + ' }'
-    found = collect_region([alarm('one')], [metric_filter('known', pattern), metric_filter('other', pattern + ' ')])[0]
+    other = metric_filter('other', pattern.replace(' }', ' && $.a = 1 }'))
+    found = collect_region([alarm('one')], [metric_filter('known', pattern), other])[0]
     assert found['metric_filters_pattern_checks'] == {name: name == category for name in PATTERNS}
     assert [item.get('security_pattern_categories') for item in found['metric_filters'].values()] == [[category], None]
     assert found['security_metric_alerting_status'] == 'review_required'

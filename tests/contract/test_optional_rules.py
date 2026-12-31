@@ -11,20 +11,19 @@ import pytest
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.canonical import findings_of, status_of
-from tests.contract.declared import PRODUCT
 from tests.contract.rule_cases import RefusingAccount, problems_in_bad_account
+from tests.fixtures import rules_folder
 
 
 GROUPS = {name: importlib.import_module('tests.contract.optional_cases.' + name) for name in ('alarms', 'iam', 'network')}
 ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
-NEVER_DECIDES = {'ec2-security-group-whitelists-non-elastic-ips'}  # X-84
 # AWS requires three of four kinds of characters if the account has no policy, so each single kind can be missing.
 WITHOUT_A_RESOURCE = {'iam-password-policy-no-' + kind + '-required' for kind in ('lowercase', 'uppercase', 'number', 'symbol')}
 
 
 def options_of(group, folder):
     """A ruleset with the rules of the cases, as the default one has them, and the networks that the user knows."""
-    default = json.loads((PRODUCT / 'providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+    default = json.loads((rules_folder('aws') / 'rulesets/default.json').read_text(encoding='utf-8'))['rules']
     files = {f'{case.file}.json' for case in group.CASES}
     rules = {name: [{**entry, 'enabled': True} for entry in default[name]] for name in sorted(files)}
     contents = {'ruleset': {'about': 'synthetic', 'rules': rules}, 'ip_ranges': getattr(group.account, 'KNOWN', None)}
@@ -54,14 +53,14 @@ def finding_of(results, rule):
 def test_bad_account(scan, group, case):
     results = scan(group, 'bad')
     assert problems_in_bad_account(results, case) == []
-    assert bool(finding_of(results, case.rule).get('undetermined_items')) == (case.rule in NEVER_DECIDES)
+    assert not finding_of(results, case.rule).get('undetermined_items')
 
 
 @pytest.mark.parametrize('group, case', ALL)
 def test_careful_account(scan, group, case):
     finding = finding_of(scan(group, 'good'), case.rule)
     assert finding['items'] == [] and finding['checked_items'] > 0
-    assert bool(finding.get('undetermined_items')) == (case.rule in NEVER_DECIDES)
+    assert not finding.get('undetermined_items')
 
 
 @pytest.mark.parametrize('group, case', ALL)
@@ -86,7 +85,7 @@ def test_a_wrong_rule_is_noticed(scan, tmp_path, group):
     with scanner.inverted_conditions():
         results = scanner.scan_aws(SyntheticAccount(module.account.bad()), module.account.SERVICES, tmp_path,
                                    **options_of(module, tmp_path)).results()
-    assert {case.rule for case in module.CASES if not problems_in_bad_account(results, case)} <= NEVER_DECIDES
+    assert not {case.rule for case in module.CASES if not problems_in_bad_account(results, case)}
 
 
 def test_a_filter_without_an_alarm_is_not_noticed(scan):

@@ -96,14 +96,15 @@ def _report(owner, **changes):
     return {'iam': {'credential_reports': {'one': {name: value for name, value in row.items() if value is not Ellipsis}}}}
 
 
+# The rule does not ask about the password of the root user any more, whatever its state is (E-86, X-110).
 REPORTS = {
     'root without keys': (_report(ROOT), SECURE),
     'root with an old key': (_report(ROOT, access_key_1_active='true', access_key_1_last_used_date=LONG_AGO), INSECURE),
     'root with an old second key': (_report(ROOT, access_key_2_active='true', access_key_2_last_used_date=LONG_AGO), INSECURE),
     'root with a key in use': (_report(ROOT, access_key_1_active='true', access_key_1_last_used_date=FRESH), SECURE),
     'root with an unknown key': (_report(ROOT, access_key_1_active=..., access_key_1_last_used_date=LONG_AGO), UNKNOWN),
-    'root without a password state': (_report(ROOT, password_enabled=...), UNKNOWN),
-    'root with another password state': (_report(ROOT, password_enabled='no_information'), UNKNOWN),
+    'root without a password state': (_report(ROOT, password_enabled=...), SECURE),
+    'root with another password state': (_report(ROOT, password_enabled='no_information'), SECURE),
     'user with this password state': (_report('anna'), UNKNOWN),
     'user with an old password': (_report('anna', password_enabled='true'), INSECURE),
     'user without a password': (_report('anna', password_enabled='false'), SECURE),
@@ -178,10 +179,10 @@ def test_open_ssh_without_an_address_or_access(suffix):
 
 def test_the_azure_ruleset_has_all_its_rules_in_the_right_place():
     folder = PRODUCT / 'providers/azure/rules'
-    content = json.loads((folder / 'rulesets/cis-1.2.0.json').read_text(encoding='utf-8'))
+    content = json.loads((folder / 'rulesets/default.json').read_text(encoding='utf-8'))
     assert set(content) == {'about', 'rules'}
     assert [name for name in content['rules'] if not (folder / 'findings' / name).is_file()] == []
-    enabled = dict(_enabled('azure', 'cis-1.2.0.json'))
+    enabled = dict(_enabled('azure', 'default.json'))
     assert {'appservice-ftp-deployment-enabled', 'appservice-tls-v1-supported', 'create_update_security_solution_exist',
             'delete_security_solution_exist', 'logging-monitoring-profile-does-not-capture-all-activities'} <= set(enabled)
     assert 'logging-monitoring-logging-key-vault-disabled' not in enabled

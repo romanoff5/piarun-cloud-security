@@ -2,7 +2,8 @@
 
 from ScoutSuite.bridge.aws_base import get_caller_identity
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
-from tools.utils import results_file_to_dict
+from piarun.contracts.javascript import javascript_payload
+from piarun.contracts.json_text import Limits
 
 import datetime
 import argparse
@@ -82,7 +83,7 @@ def process_results_file(f,
                          region):
     try:
         formatted_findings_list = []
-        results = results_file_to_dict(f)
+        results = javascript_payload(f.read().encode('utf-8'), f.name, Limits())
 
         aws_account_id = results["account_id"]
         creation_date = datetime.datetime.strptime(results["last_run"]["time"], '%Y-%m-%d %H:%M:%S%z').isoformat()

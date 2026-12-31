@@ -11,6 +11,9 @@ specified examples. Dispositions are proposed, with no verified exception alias 
 - **R** (13) — historical-only candidate. Preserve display and exception history, verify retirement per cloud/SKU, and report any replacement separately.
 - New controls and gaps without a legacy rule appear in the [coverage matrix](coverage.md) with planned service scope and Microsoft references.
 
+> **Since 2026-12-31** the three CIS rulesets no longer exist (E-91, [ticket 116](../pci-01r/issues/116-old-cis-versions.md)). A scan that names one ends with an
+> error. This page describes the reviewed commit. All 81 rules are still there.
+
 Profile column order is default / CIS 1.0.0 / CIS 1.1.0 / CIS 1.2.0. Entries show enabled levels or “off” as stored, and “—” means
 absent from that profile. These are stored profile entries, not an asserted current CIS mapping or counts of argument-expanded findings.
 In that order the baseline files have 81/78, 30/30, 4/4 and 47/45 listed/enabled rule entries. The filters file has no rule entries.

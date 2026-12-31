@@ -23,7 +23,10 @@
     }
   ],
   "decisions": [
-    "Only resources that can name a group without a network interface make its use unknown, so that an unread list of databases does not hide an unused group"
+    "Only resources that can name a group without a network interface make its use unknown, so that an unread list of databases does not hide an unused group",
+    "Ticket 120 (E-97): what is known about the use of a default group has a field of its own, because the rule for unused groups does not ask about default groups",
+    "Ticket 121 (E-98): the same for groups that let everyone in. One field for each question, because a group without a user is no gap for a rule that does not ask for its use",
+    "Ticket 122 (E-99): a service that was not selected counts as not read for the rule for unused groups, too. So all three rules mean the same by \"not read\""
   ],
   "author": {
     "responsible": "Repository owner",

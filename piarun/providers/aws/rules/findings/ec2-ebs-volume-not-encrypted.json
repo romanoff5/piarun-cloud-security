@@ -1,0 +1,24 @@
+{
+    "description": "EBS Volume Without Encryption",
+    "rationale": "Each snapshot that somebody takes of this volume is unencrypted as well, and whoever obtains such a snapshot can restore the disk without any permission in AWS KMS. That needs a further mistake, for example a snapshot shared too widely; the state of the volume gives access to nobody. The operating system or an application may encrypt files before they reach the volume, which the rule cannot see.",
+    "remediation": "Turn on EBS encryption by default in every Region in use, so that new volumes and snapshot copies are encrypted. An existing one cannot be encrypted in place: create a snapshot, copy it with encryption enabled, create a volume from the copy and swap it with the original while the instance is stopped.",
+    "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-examples.html"
+    ],
+    "dashboard_name": "Volumes",
+    "path": "ec2.regions.id.volumes.id",
+    "id_suffix": "encrypted",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.volumes.id",
+        "fields": {
+            "Encrypted": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["Encrypted", "false", ""]
+    ]
+}

@@ -24,7 +24,7 @@ from piarun.providers.aws.resources.vpc.peering_connections import PeeringConnec
 from piarun.providers.aws.resources.vpc.vpcs import RegionalVpcs
 from tests.test_p6b_danger_rules import ACCOUNT, DEFAULT, FACADE, OTHER, REGION, ROOT, in_vpc, regional
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
 RULES = {**DEFAULT, **json.loads(PROFILE.read_text(encoding='utf-8'))['rules']}
 
 

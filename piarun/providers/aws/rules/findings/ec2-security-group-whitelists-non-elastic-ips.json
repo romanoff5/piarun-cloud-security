@@ -1,0 +1,20 @@
+{
+    "description": "Security Group Rule With a Listed Network Not Marked as an Elastic IP Address",
+    "rationale": "You have named this network to the scanner and marked it as something other than an Elastic IP address. If an instance got it from AWS automatically, that instance loses the address when it stops, and another customer can get it: the entry then trusts a stranger and no longer fits your own system. If it is the fixed address of an office, nothing is wrong; the rule cannot tell these cases apart.",
+    "remediation": "Find out what has the address today. If it stays with an office or a partner, record an exception. If it belongs to an instance, refer to the security group of that instance where both sides can use private addresses, or give the instance an Elastic IP address, which costs money, and enter that one. Add the new entry before you delete the old one, so that no connection breaks, and correct your list for the scanner.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html"
+    ],
+    "dashboard_name": "Rules",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
+    "keys": [
+        "ec2.regions.id.vpcs.id.security_groups.id",
+        "this"
+    ],
+    "conditions": [
+        "and",
+        ["this", "inSubnets", "_IP_RANGES_FROM_FILE_(ip-ranges-from-args, [[\"is_elastic\", \"false\", \"\"]])"]
+    ]
+}

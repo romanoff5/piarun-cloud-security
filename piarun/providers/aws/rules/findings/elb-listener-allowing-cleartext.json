@@ -1,0 +1,25 @@
+{
+    "description": "Classic Load Balancer Listener That Does Not Encrypt Connections",
+    "rationale": "At this listener, the load balancer adds no encryption: HTTP travels in readable form, and TCP is passed on as it comes. Somebody who can watch the network on the way from the client can then read passwords and other data, unless the instances behind it encrypt the connection themselves. The rule cannot see that they do, so a finding about TCP can be wrong; TCP on port 443 is left out, because instances usually do it there, but this is not checked either.",
+    "remediation": "Add an HTTPS or SSL listener with an ACM certificate and a TLS 1.2 security policy. Confirm that clients use the encrypted listener before removing the clear-text one.",
+    "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-https-load-balancers.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-policy-table.html"
+    ],
+    "dashboard_name": "Load Balancer Listeners",
+    "display_path": "elb.regions.id.vpcs.id.elbs.id",
+    "path": "elb.regions.id.vpcs.id.elbs.id.listeners.id",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "elb.regions.id.vpcs.id.elbs.id",
+        "fields": {
+            "listeners": "object"
+        }
+    },
+    "conditions": [
+        "or",
+        ["Protocol", "equal", "HTTP"],
+        ["and", ["not", ["Protocol", "containAtLeastOneOf", ["HTTPS", "SSL"]]], ["not", ["LoadBalancerPort", "equal", "443"]]]
+    ]
+}

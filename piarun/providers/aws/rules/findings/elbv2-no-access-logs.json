@@ -1,0 +1,33 @@
+{
+    "description": "Application or Network Load Balancer With Access Logs to S3 Turned Off",
+    "rationale": "The attribute that sends access logs to Amazon S3 is off, so it can be impossible to find out later which clients connected and what they asked for. A Network Load Balancer is reported only if it has a TLS listener, because AWS logs nothing else there. The rule does not see the newer way of logging, which is set up through CloudWatch Logs and can also end in a bucket; it does not promise either that files arrive or are kept once the attribute is on.",
+    "remediation": "Enable the access_logs.s3.enabled attribute with an S3 bucket in the same Region whose policy allows log delivery. Restrict access to that bucket and set a lifecycle rule for the retention you need.",
+    "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-access-logs.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html"
+    ],
+    "dashboard_name": "Load Balancer Attributes",
+    "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+    "path": "elbv2.regions.id.vpcs.id.lbs.id.attributes.id",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "elbv2.regions.id.vpcs.id.lbs.id",
+        "fields": {
+            "attributes": "list"
+        },
+        "applies": {
+            "Type": [
+                "application",
+                "network"
+            ]
+        }
+    },
+    "conditions": [
+        "and",
+        ["Key", "equal", "access_logs.s3.enabled"],
+        ["Value", "equal", "false"],
+        ["or", ["elbv2.regions.id.vpcs.id.lbs.id.Type", "equal", "application"], ["and", ["elbv2.regions.id.vpcs.id.lbs.id.Type", "equal", "network"], ["elbv2.regions.id.vpcs.id.lbs._GET_VALUE_AT_(elbv2.regions.id.vpcs.id.lbs.id).listener_protocols", "containAtLeastOneOf", ["TLS"]]]]
+    ]
+}

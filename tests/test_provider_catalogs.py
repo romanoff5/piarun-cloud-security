@@ -5,7 +5,7 @@ import pytest
 from ScoutSuite import __main__ as cli_bootstrap
 from ScoutSuite.providers import get_provider_object, providers_dict
 from ScoutSuite.providers.base.provider import BaseProvider
-from tests.fixtures import DATA, ROOT, provider_catalog
+from tests.fixtures import DATA, ROOT, provider_catalog, rules_folder
 
 
 @pytest.mark.parametrize('provider', ['aws', 'azure', 'gcp'])
@@ -20,7 +20,7 @@ def test_provider_import_and_structural_contract(provider):
     assert expected['default_rule_keys']
     assert expected['templates']
     for rule in expected['default_rule_keys']:
-        definition = ROOT / 'ScoutSuite/providers' / provider / 'rules/findings' / rule
+        definition = rules_folder(provider) / 'findings' / rule
         parsed = json.loads(definition.read_text(encoding='utf-8'))
         assert isinstance(parsed['conditions'], list)
         assert isinstance(parsed['path'], str)

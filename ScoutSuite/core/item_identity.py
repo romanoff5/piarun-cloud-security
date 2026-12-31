@@ -6,7 +6,7 @@ ARN or ID, or by its whole content. Elements with equal content have equal keys.
 import hashlib
 import json
 
-from ScoutSuite.output.result_encoder import ScoutJsonEncoder
+from ScoutSuite.bridge.report_files import comparable_text
 
 
 KEY_VERSION = 'k1:'
@@ -17,9 +17,7 @@ def element_name(element):
         for field in ('arn', 'id'):
             if isinstance(element.get(field), str) and element[field]:
                 return element[field]
-    # Twice, because only text keys sort alike in memory and in a saved report.
-    plain = json.loads(json.dumps(element, cls=ScoutJsonEncoder))
-    return json.dumps(plain, sort_keys=True, separators=(',', ':'))
+    return comparable_text(element)
 
 
 def _child(node, parts):

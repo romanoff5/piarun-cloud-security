@@ -1,0 +1,24 @@
+{
+    "description": "Domain Whose Top-Level Domain Has No Transfer Lock",
+    "rationale": "Route 53 cannot lock names under this top-level domain against a move to another registrar, so the missing lock is no mistake of yours. Decide whether your other protections are enough: who can fetch the authorization code, who can change the contact data, and who reads the mail that the registrar sends. Which top-level domains are meant was copied from the pages of AWS on 30 December 2026, and AWS can change it.",
+    "remediation": "This top-level domain has no transfer lock, so protect the domain in other ways: restrict route53domains permissions, require MFA for the administrators, keep the registrant contact current and alert on domain changes in CloudTrail. Ask the registry about its own lock service for critical domains. Record an exception once done.",
+    "references": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-lock.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-transfer-from-route-53.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "route53.regions.id.domains.id",
+    "id_suffix": "transfer_lock",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "route53.regions.id.domains.id",
+        "fields": {
+            "name": "string"
+        }
+    },
+    "conditions": [
+        "and",
+        ["name", "match", ".+\\.(com\\.ar|au|ch|cl|de|es|eu|fi|it|jp|nl|nz|qa|ru|se)$"]
+    ]
+}

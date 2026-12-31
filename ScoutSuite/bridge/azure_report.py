@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from piarun.contracts.azure import read_tenant_report, write_tenant_report
+from piarun.contracts.payload import read_exceptions as read_entries
 from piarun.model import GapStatus, Place, Run
 from piarun.providers.azure import PUBLIC, AzureCredential, AzureHttpTransport, AzureOperations, select_subscriptions
 from piarun.providers.contract import Selection
@@ -16,7 +17,7 @@ from piarun.scan.azure.tenant_report import tenant_report
 from piarun.scan.azure.tenant_view import TenantView
 from ScoutSuite.bridge.azure_files import staged
 from ScoutSuite.bridge.azure_identity import legacy_alias
-from ScoutSuite.output import result_encoder, utils
+from ScoutSuite.output import utils
 
 
 SUFFIXES = {'json': 'js', 'sqlite': 'db'}
@@ -98,7 +99,7 @@ def assess_again(files, version):
 
 def read_exceptions(path):
     """The entries of an exception file, in the format of every earlier report."""
-    return check_entries(result_encoder.JavaScriptEncoder().load_from_file('EXCEPTIONS', file_path=str(path), first_line=True))
+    return check_entries(read_entries(Path(path)))
 
 
 def save(made, files, entries=None):

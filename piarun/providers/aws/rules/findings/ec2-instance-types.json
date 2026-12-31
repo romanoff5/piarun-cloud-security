@@ -1,0 +1,22 @@
+{
+    "description": "EC2 Instance Whose Type Is on the _ARG_0_ List",
+    "rationale": "Somebody has put certain instance types on a list named <code>_ARG_0_</code>, for example because of their price or because each use needs an approval, and this instance has one of them. The list is <code>_ARG_1_</code>. Being on it is no fault: decide whether the work of the instance needs such a type, because the rule sees neither this work nor an approval that was given.",
+    "remediation": "If the type is needed, record an exception, or take the type off the list if everybody may use it. If not, agree on a time for the change with the owner of the instance, because it has to be stopped, loses what is on its instance store volumes and gets another public IPv4 address unless it has an Elastic IP address. In an Auto Scaling group, suspend the scaling processes first, or the stopped instance can be replaced. Then select another type in the Amazon EC2 console under <b>Instance settings</b>, <b>Change instance type</b>; where the one you want is missing, only a new instance helps.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html"
+    ],
+    "dashboard_name": "Instances",
+    "path": "ec2.regions.id.vpcs.id.instances.id",
+    "key": "ec2-instance-type-_STRIPDOTS_(_ARG_0_)",
+    "arg_names": [
+        "List name in the rule ID, such as beefy",
+        "Flagged instance types, such as [\"g3.4xlarge\"]"
+    ],
+    "conditions": [
+        "and",
+        ["InstanceType", "containAtLeastOneOf", "_ARG_1_"]
+    ]
+}

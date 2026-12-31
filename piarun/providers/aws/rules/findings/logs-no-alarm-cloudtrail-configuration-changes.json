@@ -1,0 +1,17 @@
+{
+    "description": "Region Without the Expected Metric Filter for CloudTrail Trail Changes",
+    "rationale": "An intruder who stops or deletes a trail keeps the next steps out of its log. In this Region there is no metric filter with one of the patterns that the rule expects for changes to trails, and you may discover the gap only when you need the log. The rule recognises the text and not the purpose of a filter; it also passes over what you set up elsewhere, what Amazon EventBridge reports, and whether an alarm exists.",
+    "remediation": "If changes to your trails are already reported in some way, an exception is the right answer. If they are not, open CloudWatch, choose the log group that your trail writes to, and define a metric filter from the text of <code>CloudWatch.5</code>, without adding or moving a term. Connect it to an alarm that also reaches somebody who cannot change the trail. The pattern does not contain <code>PutEventSelectors</code>, a call that can take events out of a trail, so watch this one with a second filter.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-turning-off-logging.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.regions.id.metric_filters.id",
+    "conditions": [
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.cloudtrail_configuration_changes", "false", ""]
+    ]
+}

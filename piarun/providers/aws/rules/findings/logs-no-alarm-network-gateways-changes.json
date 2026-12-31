@@ -1,0 +1,17 @@
+{
+    "description": "Region Without the Expected Metric Filter for Network Gateway Changes",
+    "rationale": "An internet gateway that somebody attaches to a private VPC is a first step out to the internet, even if a route and a public address are still missing. To detach one cuts off whatever depends on it, and a new customer gateway can prepare a VPN to a device that you do not know. What the rule expects for these events is missing from the metric filters of the Region; other wording, other places, other tools and the alarms themselves are beyond its view.",
+    "remediation": "Before you add anything, look in the CloudWatch console through the filters of your trail's log group for one that already counts gateway events in other words, and record an exception if there is one. For a new metric filter, use the pattern of <code>CloudWatch.12</code> without changes, then create an alarm for it. The pattern covers internet gateways and customer gateways only. If you also use virtual private gateways or transit gateways, plan further filters for them.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.regions.id.metric_filters.id",
+    "conditions": [
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.network_gateways_changes", "false", ""]
+    ]
+}

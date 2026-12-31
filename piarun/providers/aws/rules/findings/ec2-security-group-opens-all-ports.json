@@ -1,0 +1,24 @@
+{
+    "description": "Security Group With an Inbound Rule for All Ports",
+    "rationale": "A source in this permission may use every port, also that of a service which somebody installs next year without thinking of the security group. If the source is taken over, nothing in this group limits which services it can try. The source can be a single address or a large network: this rule does not judge it, and other rules report the case that everybody is allowed.",
+    "remediation": "Replace the all-ports rule with rules for the ports the workload serves. Use VPC flow logs to find the ports in use before removing it.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    },
+    "conditions": [
+        "and",
+        ["_INCLUDE_(conditions/security-group-opens-all-ports.json)", "", ""]
+    ]
+}

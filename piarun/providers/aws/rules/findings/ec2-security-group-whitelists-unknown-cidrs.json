@@ -1,0 +1,20 @@
+{
+    "description": "Security Group Rule With a Network Outside All Known Ranges",
+    "rationale": "This group allows traffic with a network that is neither a private IPv4 range nor part of AWS nor in the list that you can give to the scanner. It can be right, for example for an office or a supplier, and then only your list lacks it; it can also be left from an old project, and somebody else may have the addresses today. Entries for every address belong to other rules, and because the scanner knows the changing ranges of AWS from a copy, a new one can appear here too.",
+    "remediation": "Ask the owner of the security group whom the network belongs to and whether the entry is still needed. If it is, add the network to the list of known ranges for the scanner; note that it is then accepted in every security group. If it is not, check with VPC flow logs that nothing uses it, and remove the entry. Reduce a large network to the addresses that are really needed.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
+    "conditions": [
+        "and",
+        ["this", "containNoneOf", ["0.0.0.0/0", "::/0"]],
+        ["this", "notInSubnets", "_IP_RANGES_FROM_FILE_(aws/ip-ranges/aws.json, [])"],
+        ["this", "notInSubnets", "_IP_RANGES_FROM_FILE_(ip-ranges-from-args, [])"],
+        ["_INCLUDE_(conditions/ip-not-in-private-space.json)", "", ""]
+    ]
+}

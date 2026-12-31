@@ -3,6 +3,7 @@ import asyncio
 import contextlib
 import copy
 import json
+import sqlite3
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,10 +15,10 @@ import ScoutSuite
 from ScoutSuite import __main__ as scan
 from ScoutSuite.__main__ import run_async
 from ScoutSuite.bridge import aws_base
+from ScoutSuite.bridge.report_files import ReportFiles, load_saved_results
 from ScoutSuite.core.findings_report import compare_results, finding_rows
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.html import ScoutReport
-from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from ScoutSuite.providers.aws.provider import AWSProvider
 from tests.contract.aws_account import REGION
 from tests.contract.aws_transport import connected
@@ -40,7 +41,7 @@ class Run:
     def results(self):
         if self.results_file():
             return json.loads(self.results_file().read_text(encoding='utf-8').partition('\n')[2])
-        return SqlLiteEncoder(NAME, str(self.folder)).load_from_file('RESULTS')
+        return ReportFiles(self.folder, NAME, 'sqlite').load_from_file('RESULTS')
 
 
 def _defaults(folder):
@@ -166,15 +167,15 @@ def stopwatch():
         yield seconds
 
 
-def read_results(path, result_format='json'):
-    if result_format == 'sqlite':
-        return SqlLiteEncoder().load_from_file('RESULTS', config_path=str(path))
-    return JavaScriptEncoder().load_from_file('RESULTS', file_path=str(path), first_line='scoutsuite_results =')
+def read_results(path):
+    return load_saved_results(path)
 
 
 def write_sqlite(path, results):
     """An SQLite file as the scanner writes it, but without its checks, so that a test can write an older schema."""
-    SqlLiteEncoder._write(str(path), results, None, False)
+    with contextlib.closing(sqlite3.connect(path)) as database, database:
+        database.execute('CREATE TABLE "unnamed" (key TEXT PRIMARY KEY, value BLOB)')
+        database.executemany('INSERT INTO unnamed VALUES (?, ?)', [(key, json.dumps(value)) for key, value in results.items()])
 
 
 def export_rows(results):

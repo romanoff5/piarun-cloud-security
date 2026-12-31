@@ -14,9 +14,13 @@ General rule: **add, never change.** A field, value, flag, file or ID that is de
 | `scoutsuite-results/scoutsuite_results_NAME.js` | Line 1 is `scoutsuite_results =`, the rest is one JSON object |
 | `scoutsuite-results/scoutsuite_results_NAME.db` | The same object in SQLite, one row for each top-level field; instead of the `.js` file with `--result-format sqlite` |
 | `scoutsuite-results/scoutsuite_exceptions_NAME.js` | Line 1 is `exceptions =`, then a JSON object; `{}` without exceptions |
-| `scoutsuite-results/scoutsuite_errors_NAME.json` | JSON list, only when errors were logged |
+| `scoutsuite-results/scoutsuite_errors_NAME.json` | JSON list of the errors behind these results. Only when errors were logged, or as an empty list in the place of an earlier file. After `--update` it keeps the errors of services that were not read again, and after `--local` all |
 
-A results file appears completely or not at all. A scan that cannot write its files leaves the earlier ones as they were.
+A results file appears completely or not at all. A scan that cannot write its files leaves the earlier ones as they were. Since [ticket 40](../../.scratch/pci-01r/issues/40-results-writer.md)
+results, exceptions and errors are replaced together. Results without a `collection_status`, and results that claim to be complete and list a gap, are not written (exit code 109).
+
+A reader takes the file as data: another first line, a name that occurs twice in one object, `NaN`, and more than 100 levels or 1 GiB are errors. Spaces in the first line have no meaning, and a file for `--exceptions` can have another one. SQLite values from before
+2026-12-24 are in a format of Python; only text, numbers, lists and objects in it are read.
 
 ## Results, schema 1
 
@@ -32,6 +36,8 @@ types.
 | `services_from_earlier_run` | Only after `--update`: time of collection of every service that was taken over from the earlier report |
 | `metadata` | Display data for the viewer |
 
+The reason code `UnreadableValue` in `issues` means that an object of the provider's SDK showed no fields. It is `{}` in the results.
+
 `result_format` is always `json`, also in SQLite files. Do not use it to recognise the format.
 
 A finding, `services.SERVICE.findings.RULE`:
@@ -41,7 +47,7 @@ A finding, `services.SERVICE.findings.RULE`:
 | `level` | `danger`, `warning` or `review` |
 | `items`, `flagged_items` | Item paths, and their number |
 | `checked_items` | Number of evaluated objects |
-| `assessment_status` | Absent when evaluated. `incomplete`: data was missing, so no flagged item does **not** mean secure. `not_applicable`: nothing to evaluate. `review`: a person decides |
+| `assessment_status` | Absent when evaluated. `incomplete`: data was missing, so no flagged item does **not** mean secure. `not_applicable`: nothing to evaluate. `review`: a person decides. Every finding of level `review` has it, unless it is `incomplete` or `not_applicable`. Rules that depend on a policy also have it with nothing to evaluate. Reports from before 2026-12-31 have it only for these rules |
 | `excepted_items` | Items that an exception removed from `items` |
 | `item_keys` | Only if an item is an element of a list: one key for each item, or an empty string |
 | `undetermined_items` | Items for which a value was missing. The finding is then `incomplete` |

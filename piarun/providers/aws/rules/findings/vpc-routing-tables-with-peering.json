@@ -1,0 +1,30 @@
+{
+    "description": "VPC Peering Route Covers a Whole Peer VPC",
+    "rationale": "A route table in this Region sends traffic for a complete CIDR block of the peer VPC to the peering connection. Every resource in the associated subnets can then reach the whole peer network, as far as security groups and network ACLs allow. Narrow routes limit what a compromised workload can reach.",
+    "remediation": "Replace the route with routes to the subnets or hosts that the peering is needed for.",
+    "dashboard_name": "Peering connections",
+    "path": "vpc.regions.id.peering_connections.id",
+    "conditions": [
+        "and",
+        [
+            "peering_route_status",
+            "equal",
+            "whole_vpc"
+        ]
+    ],
+    "id_suffix": "default_with_rules",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.peering_connections.id",
+        "fields": {
+            "peering_route_status": [
+                "whole_vpc",
+                "narrow",
+                "none"
+            ]
+        }
+    },
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/peering/peering-configurations-partial-access.html"
+    ]
+}

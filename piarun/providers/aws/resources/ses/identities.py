@@ -6,6 +6,11 @@ from piarun.providers.aws.resources.ses.identity_policies import IdentityPolicie
 NOT_READ = {'DkimEnabled': None, 'DkimVerificationStatus': None, 'details_collection_status': 'failed'}
 
 
+def _status(dkim, kind):
+    """AWS documents the status only for domains, so an address without one is no gap."""
+    return dkim['DkimVerificationStatus'] if kind == 'Domain' else dkim.get('DkimVerificationStatus')
+
+
 class Identities(ListedInRegion, AWSCompositeResources):
     _children = [(IdentityPolicies, 'policies')]
 
@@ -19,6 +24,8 @@ class Identities(ListedInRegion, AWSCompositeResources):
 
     def _parse_identity(self, raw_identity):
         name, dkim = raw_identity
-        known = NOT_READ if dkim is None else {field: dkim[field] for field in ('DkimEnabled', 'DkimVerificationStatus')}
+        kind = 'EmailAddress' if '@' in name else 'Domain'  # The names of AWS for the two types.
+        known = NOT_READ if dkim is None else {
+            'DkimEnabled': dkim['DkimEnabled'], 'DkimVerificationStatus': _status(dkim, kind)}
         return get_non_provider_id(name), {
-            'name': name, 'arn': self._arn('ses', self.facade.owner_id, 'identity', name), **known}
+            'name': name, 'arn': self._arn('ses', self.facade.owner_id, 'identity', name), 'IdentityType': kind, **known}

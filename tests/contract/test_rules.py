@@ -1,4 +1,7 @@
-"""Every default AWS rule with an inherited origin: flagged, clean and unknown as documented, and each case notices a wrong rule."""
+"""Every default AWS rule with an inherited origin, and some of our own: flagged, clean and unknown as documented.
+
+Each case also notices a wrong rule.
+"""
 import functools
 import importlib
 
@@ -13,7 +16,8 @@ from tests.contract.rule_cases import (
 
 GROUPS = {name: importlib.import_module('tests.contract.cases.' + name)
           for name in ('iam', 'network', 'edge', 's3', 'databases', 'trails', 'messaging')}
-ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
+CASES = {name: [*group.CASES, *getattr(group, 'OWN_CASES', ())] for name, group in GROUPS.items()}
+ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in CASES.items() for case in group]
 
 
 @pytest.fixture(scope='module')
@@ -69,7 +73,7 @@ def test_evidence_never_calls_insecure_what_no_rule_flags(report, group):
 
 
 def test_cases_name_their_source():
-    for case in (case for group in GROUPS.values() for case in group.CASES):
+    for case in (case for group in CASES.values() for case in group):
         assert case.source.startswith('https://'), case.rule
         assert bool(case.insecure) != (case.rule in NO_LONGER_POSSIBLE), case.rule
         assert set(case.missed) <= set(case.insecure) and not set(case.excess) & set(case.insecure), case.rule

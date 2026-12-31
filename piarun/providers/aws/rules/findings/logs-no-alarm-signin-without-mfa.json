@@ -1,0 +1,16 @@
+{
+    "description": "Region Without the Expected Metric Filter for Console Sign-Ins Without MFA",
+    "rationale": "An IAM user without MFA needs only a password for the console, and so does a person who has stolen it. None of the metric filters here has a known text for such sign-ins, so one of them can stay unseen for longer if nothing else watches. The rule knows neither which of your users have MFA nor whether there is an alarm, and it overlooks filters with other wording, those outside this Region or account, and monitoring by other services.",
+    "remediation": "Sign-ins to the console are recorded in different Regions, so start from a multi-Region trail that sends its events to CloudWatch Logs. If you have no filter for them yet, add one to the log group of this trail with the pattern under <code>CloudWatch.3</code>, unchanged; if you have one that is worded differently, an exception is enough. The pattern is limited to IAM users who got in, which is useful, because AWS records federated users as signing in without MFA whatever their identity provider asked for. Finish with an alarm on this metric, and give MFA to every user who has a password.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.regions.id.metric_filters.id",
+    "conditions": [
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.console_login_mfa", "false", ""]
+    ]
+}

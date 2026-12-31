@@ -1,0 +1,63 @@
+{
+  "component": "AWS rules about logging and configuration",
+  "ticket": ".scratch/pci-01r/issues/36-rules-logging.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/rules/findings/cloudformation-stack-with-role.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-duplicated-global-services-logging.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-cloudwatch-integration.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-data-logging.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-encryption-with-kms.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-global-services-logging.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-log-file-validation.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-no-logging.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-partial-data-logging.json",
+    "piarun/providers/aws/rules/findings/cloudwatch-alarm-without-actions.json",
+    "piarun/providers/aws/rules/findings/config-recorder-not-configured.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-aws-configuration-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-cloudtrail-configuration-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-cmk-deletion.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-console-authentication-failures.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-iam-policy-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-nacl-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-network-gateways-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-root-usage.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-route-table-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-s3-policy-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-security-group-changes.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-signin-without-mfa.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-unauthorized-api-calls.json",
+    "piarun/providers/aws/rules/findings/logs-no-alarm-vpc-changes.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/logging-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: guides and API pages of AWS CloudTrail, Amazon CloudWatch, AWS Config and AWS CloudFormation",
+      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/logging-notes.md and .scratch/pci-06/filter-notes.md"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same, with made-up data and all synthetic accounts, except for two rules in tests/data/rule-differences.json",
+    "cloudtrail-partial-data-logging no longer repeats the findings of two other rules (X-101, E-81)",
+    "cloudtrail-no-log-file-validation and logs-no-alarm-root-usage were accepted by the owner (E-71), and go in unchanged",
+    "Fields that are ours or are data stay: evidence, IDs, items, mappings. Four of our own texts contradicted a page of AWS and are repaired with few words, see the requirement",
+    "The levels of the rules change in an own commit, as the owner approved"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its earlier files, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the style of the old titles, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. The conditions that were written ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}

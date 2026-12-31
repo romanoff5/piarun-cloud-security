@@ -1,0 +1,30 @@
+{
+    "description": "IAM User With Two Active Access Keys",
+    "rationale": "Two active keys are normal for the few days in which programs change from one to the other. Later, one of them is easily forgotten, and somebody with a copy of it can use the rights of this user without being noticed. The rule does not know how long this has been so, or which key is still needed.",
+    "remediation": "Find the key in use with its last-used date, deactivate the other one, wait to confirm that nothing breaks, then delete it. Two active keys are needed only during a rotation. Prefer IAM roles or IAM Identity Center to long-lived keys.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html"
+    ],
+    "dashboard_name": "Users",
+    "path": "iam.users.id",
+    "conditions": [
+        "and",
+        ["iam.users.id.AccessKeys", "notNull", ""],
+        ["iam.users.id.AccessKeys", "lengthMoreThan", "1"],
+        ["iam.users.id.AccessKeys.0.Status", "equal", "Active"],
+        ["iam.users.id.AccessKeys.1.Status", "equal", "Active"]
+    ],
+    "keys": [
+        "iam.users.id.name",
+        "iam.users.id.AccessKeys"
+    ],
+    "id_suffix": "multiple_api_keys",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.users.id",
+        "fields": {
+            "AccessKeys": "list"
+        }
+    }
+}

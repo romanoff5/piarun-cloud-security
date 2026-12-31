@@ -9,12 +9,12 @@ import boto3
 from botocore.stub import Stubber
 
 from tests.rule_runs import run_rules
+from piarun.contracts.plain import plain
 from ScoutSuite.core.rule_evidence import (
     classify_inspector2_account, classify_inspector2_coverage, CLASSIFIERS,
 )
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from piarun.providers.aws.facade.inspector2 import (
     Inspector2Facade, SCAN_TYPES, REQUIRED_SCAN_TYPES,
 )
@@ -91,7 +91,7 @@ def test_required_ec2_ecr_optional_others_and_schema_preserved():
             assert record['scan_types']['lambda']['inactive'] is False
             assert all('errorMessage' not in str(value)
                        for value in record['scan_types'].values())
-            assert ScoutResultEncoder.to_dict({'services': {'inspector2': dict(normalized)}})[
+            assert plain({'services': {'inspector2': dict(normalized)}})[
                 'services']['inspector2']['regions'][REGION]['accounts']
         finally:
             client.close()
@@ -207,7 +207,7 @@ def test_scan_type_rule_evidence_no_duplicate_account_or_coverage_rule(tmp_path)
 
 
 def test_no_duplicate_colliding_inspector_names_and_safe_partial():
-    root = ROOT / 'ScoutSuite/providers/aws/rules/findings'
+    root = ROOT / 'piarun/providers/aws/rules/findings'
     names = {file.name for file in root.glob('inspector2-*.json')}
     assert names == {
         'inspector2-account-disabled.json',

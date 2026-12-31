@@ -77,7 +77,7 @@ def test_there_and_back_in_both_formats(report, tmp_path, name):
                                              (database, read_sqlite, write_sqlite, 'sqlite')):
         saved = read(path)
         write(path, saved.results, saved.carried)
-        after = scanner.read_results(path, result_format)
+        after = scanner.read_results(path)
         assert compare(before, after) == []
         assert strict(after) == strict(before)
         assert read(path).results == saved.results

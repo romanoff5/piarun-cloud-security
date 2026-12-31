@@ -139,6 +139,11 @@ _POLICIES = {
         (_actions(NotAction='iam:*'), MET), (_actions(NotAction=['iam:*', 's3:DeleteBucket']), NOT_MET),
         (_actions(NotAction='s3:*'), NOT_MET), (_actions(Action='s3:GetObject'), NOT_MET),
         (_actions(Action=['s3:Get*', 's3:Put*']), NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN), (_actions(), UNKNOWN)],
+    ('containActionBesides', ('s3:*', 's3:Get*')): [
+        (_actions(Action='s3:PutObject'), MET), (_actions(Action='S3:*'), MET), (_actions(Action='s3:NoSuchAction'), MET),
+        (_actions(Action='s3:GetObject'), NOT_MET), (_actions(Action='iam:*'), NOT_MET),
+        (_actions(NotAction='s3:Get*'), MET), (_actions(NotAction='s3:*'), NOT_MET),
+        ('x', UNKNOWN), (MISSING, UNKNOWN), (_actions(), UNKNOWN)],
     ('isCrossAccount', ACCOUNT): [({'AWS': OTHER_ROOT}, MET), ({'AWS': ROOT}, NOT_MET), ({'AWS': ACCOUNT}, NOT_MET),
                                   ({'AWS': [ROOT, OTHER_ROOT]}, Other(MET, UNKNOWN, LOOSE)),
                                   ({'Service': 'ec2.amazonaws.com'}, UNKNOWN), (OTHER_ROOT, MET), (ELSEWHERE, MET),
@@ -156,6 +161,10 @@ _POLICIES = {
         (ALLOW, MET), ({**ALLOW, 'Condition': {'Bool': {'aws:SecureTransport': 'true'}}}, MET),
         ({**ALLOW, 'Condition': {'StringEquals': {'aws:SourceVpc': 'vpc-1'}}}, NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN),
         ({}, Other(UNKNOWN, MET, LOOSE))],
+    ('allowsEveryRequest', ''): [
+        ({}, MET), ({'Condition': {'StringEquals': {'aws:PrincipalOrgID': 'o-1'}}}, MET),
+        ({'Condition': {'StringEquals': {'iam:PassedToService': 'ec2.amazonaws.com'}}}, NOT_MET),
+        ({'Condition': 'x'}, UNKNOWN), ('x', UNKNOWN), (MISSING, UNKNOWN)],
 }
 OPERATOR_CASES = [
     OperatorCase(operator, list(expected) if isinstance(expected, tuple) else expected, value,

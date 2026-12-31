@@ -59,7 +59,7 @@ def test_a_report_evaluated_again_says_the_same(saved, tmp_path, result_format, 
 def test_a_minimal_old_report_stays_readable(tmp_path, result_format):
     write(tmp_path, load(SCHEMA_0), result_format)
     path = next((tmp_path / 'scoutsuite-results').iterdir())
-    results = scanner.read_results(path, result_format)
+    results = scanner.read_results(path)
     assert results == load(SCHEMA_0)
     assert [row['rule_id'] for row in scanner.export_rows(results)] == ['iam-root-account-no-mfa']
 

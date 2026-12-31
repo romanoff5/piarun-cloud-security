@@ -1,0 +1,21 @@
+{
+    "description": "Customer Managed KMS Key Without Automatic Rotation",
+    "rationale": "Unless somebody rotates this key by hand, all data that it has ever protected depends on the same key material, and whoever learned this material could decrypt all of it. With rotation, new data gets new material from time to time; AWS KMS keeps the old one for older data and does not encrypt that data again. The rule does not see a rotation by hand, and keys that AWS KMS cannot rotate by itself are left out.",
+    "remediation": "In the AWS KMS console, open the key, go to the <b>Key rotation</b> tab and turn on automatic rotation. You can choose a period from 90 to 2560 days; without a choice it is 365. Programs need no change, because the key keeps its ID and its ARN, but the first two rotations raise the monthly price of the key. For a multi-Region key, use the primary key, from which the others take the setting.",
+    "references": [
+        "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"
+    ],
+    "dashboard_name": "Keys",
+    "display_path": "kms.regions.id.keys.id",
+    "path": "kms.regions.id.keys.id",
+    "conditions": [
+        "and",
+        ["rotation_enabled", "false", ""],
+        ["origin", "equal", "AWS_KMS"],
+        ["key_manager", "equal", "CUSTOMER"],
+        ["key_enabled", "true", ""]
+    ],
+    "id_suffix": "rotation_enabled",
+    "evidence_policy": "kms-automatic-rotation-v1"
+}

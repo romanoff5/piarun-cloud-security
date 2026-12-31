@@ -1,0 +1,38 @@
+{
+  "component": "AWS rulesets default and detailed, and the list of display filters",
+  "ticket": ".scratch/pci-01r/issues/38-rulesets-profiles-filters.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/rules/rulesets/default.json",
+    "piarun/providers/aws/rules/rulesets/detailed.json",
+    "piarun/providers/aws/rules/rulesets/filters.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/rulesets-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Texts about the rulesets, titles and names of arguments"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-06/rule-list.csv",
+      "used_for": "Rules, arguments and approved levels"
+    }
+  ],
+  "decisions": [
+    "Rules, arguments, levels and what is on stay the same, because existing results depend on them; tools/compare_rules.py checks it",
+    "The ruleset cis-1.2.0 is retired, and no rule names an old CIS version (E-91)"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6): texts by a separate session in the folder piarun-rule-writer, put in by a program",
+    "input": "The requirement, the guide and the public pages named in .scratch/pci-06/rulesets-notes.md"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer of the texts opened no inherited file. The session that wrote the requirement and the program has read the inherited files; it wrote no text"
+  },
+  "reviewer": "pending",
+  "limits": "Which rules are together and on is behaviour that is kept, so it equals the inherited rulesets. This is no proof of independence"
+}

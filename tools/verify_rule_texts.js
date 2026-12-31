@@ -1,6 +1,6 @@
 /* The texts of rules in the report: a few plain tags are shown, and everything else stays text.
  *
- * usage: node verify_rule_texts.js <handlebars.min.js> <rule_text.js> <ScoutSuite/providers>
+ * usage: node verify_rule_texts.js <handlebars.min.js> <rule_text.js> <folder with providers> [<another one>]
  */
 'use strict';
 const assert = require('assert');
@@ -9,7 +9,7 @@ const path = require('path');
 
 global.Handlebars = require(path.resolve(process.argv[2]));
 require(path.resolve(process.argv[3]));
-const providers = path.resolve(process.argv[4]);
+const providers = process.argv.slice(4).map(folder => path.resolve(folder));
 const template = global.Handlebars.compile('{{rule_text text}}');
 const shown = text => template({text: text});
 
@@ -53,20 +53,20 @@ function isNested(html) {
 }
 
 let texts = 0;
-for (const provider of fs.readdirSync(providers)) {
-    const folder = path.join(providers, provider, 'rules', 'findings');
+for (const place of providers.flatMap(root => fs.readdirSync(root).map(provider => path.join(root, provider)))) {
+    const folder = path.join(place, 'rules', 'findings');
     for (const name of fs.existsSync(folder) ? fs.readdirSync(folder).filter(entry => entry.endsWith('.json')) : []) {
         const rule = JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8'));
         for (const text of [rule.rationale, rule.remediation].filter(Boolean)) {
             const html = shown(text);
-            const where = provider + '/' + name;
+            const where = path.basename(place) + '/' + name;
             assert(isNested(html), where + ': tags are not nested');
             assert(!/&lt;\/?(code|samp|b|br|ul|ol|li)\s*\/?&gt;/.test(html), where + ': a tag is shown as text');
             texts++;
         }
     }
 }
-assert(texts > 900, 'Rule texts are missing: ' + texts);
+assert(texts > 1100, 'Rule texts are missing: ' + texts);
 
 const dashboard = fs.readFileSync(path.join(path.dirname(process.argv[3]), '..', 'html', 'partials', 'dashboard.html'), 'utf8');
 for (const field of ['rationale', 'remediation']) {

@@ -35,13 +35,13 @@ keys, subject to compatible key states.
 ## Versioned ruleset
 
 `ScoutSuite/providers/aws/rules/rulesets/aws-security-focused-2026-11.json`
-is an **opt-in, three-control, explicitly versioned experimental profile**.
+is an **opt-in, four-control (three until 2026-12-30), explicitly versioned experimental profile**.
 It is not a CIS, NIST, AWS Foundational Security Best Practices or other
 licensed standard mapping. Its `profile_id=aws-security-focused` and
-`profile_version=2026.11.0` are carried through the existing Ruleset and
+`profile_version=2026.11.1` are carried through the existing Ruleset and
 attached to each evaluated finding. The original `default.json` remains
 the default; only an explicit `--ruleset` selection enables the focused
-three-control profile. A separate release must determine catalog ownership,
+four-control profile. A separate release must determine catalog ownership,
 profile lifecycle, validated mappings and full coverage.
 
 ### Primary references (reviewed 2026-11-01)

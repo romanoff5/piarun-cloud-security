@@ -34,7 +34,7 @@ EC2_RULES = [
     *[('ec2-security-group-opens-known-port-to-all', f'ec2-security-group-opens-{name}-port-to-all', (protocol, (port, port)),
        f'{protocol.upper()}.ports.{port}') for name, (protocol, port) in KNOWN_PORTS.items()],
 ]
-RULES = ROOT / 'ScoutSuite/providers/aws/rules/findings'
+RULES = ROOT / 'piarun/providers/aws/rules/findings'
 DATABASE_RULES = ['rds-security-group-allows-all', 'redshift-security-group-whitelists-all']
 
 

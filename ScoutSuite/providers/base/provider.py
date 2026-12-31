@@ -3,7 +3,7 @@ import json
 
 from ScoutSuite import __version__ as scout_version
 from ScoutSuite.core.console import print_exception, print_info, print_error
-from ScoutSuite.output.html import ScoutReport
+from ScoutSuite.bridge.collected import as_data
 from ScoutSuite.providers.base.configs.browser import get_object_at
 
 
@@ -94,8 +94,7 @@ class BaseProvider:
         This is quite ugly but the legacy Scout expects the configurations to be dictionaries.
         Eventually this should be moved to objects/attributes, but that will require significant re-write.
         """
-        report = ScoutReport(self.provider_code, 'placeholder')
-        self.services = report.encoder.to_dict(self.services)
+        self.services = as_data(self.services)
 
     def _load_metadata(self):
         """

@@ -289,11 +289,11 @@ def test_rule_definitions_and_offline_safe_html():
                 'ssm-managed-node-scan-unverified.json',
                 'ssm-managed-node-security-noncompliant.json',
                 'ssm-managed-node-missing-patches.json')
-    rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json')
+    rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json')
                        .read_text(encoding='utf-8'))['rules']
     for filename in rule_ids:
         assert rules[filename][0]['enabled']
-        rule = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/findings'
+        rule = json.loads((ROOT / 'piarun/providers/aws/rules/findings'
                            / filename).read_text(encoding='utf-8'))
         assert rule['path'] == 'ssm.regions.id.managed_nodes.id'
         assert rule['conditions'][1][1] == 'true'

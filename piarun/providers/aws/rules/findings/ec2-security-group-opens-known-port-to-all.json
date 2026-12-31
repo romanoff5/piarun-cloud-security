@@ -1,0 +1,35 @@
+{
+    "description": "Security Group With _ARG_0_ (_ARG_1_ _ARG_2_) Allowed From Any Address",
+    "rationale": "The source of this rule, alone or together with others in the same permission, covers all IPv4 or all IPv6 addresses, so the security group lets anyone send traffic to <code>_ARG_1_</code> port <code>_ARG_2_</code>. A stranger can contact the service there, normally _ARG_0_, and ask it for data, try passwords or look for flaws. Whether something behind the group can really be reached is not checked: the group may be unused, its resources may have no public address, or a network ACL may block the traffic.",
+    "remediation": "First find out who needs this port, because everybody else loses access and open connections can break at once. In the Amazon EC2 console, open the security group, choose <b>Edit inbound rules</b>, and change the source to the addresses that need access. To allow another security group instead, add a new rule for it and delete this one. If the rule covers a range of ports, check the other services in the range too.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
+    "key": "ec2-security-group-opens-_ARG_0_-port-to-all",
+    "arg_names": [
+        "Usual service on the port, such as SSH",
+        "Transport protocol: TCP or UDP",
+        "Port number, such as 22"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    },
+    "conditions": [
+        "and",
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id", "equal", "ingress"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id", "equal", "_ARG_1_"],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "portsInPortList", ["_ARG_2_"]],
+        ["ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id", "containNoneOf", ["0-65535", "1-65535"]],
+        ["_INCLUDE_(conditions/cidr-is-all.json)", "", ""]
+    ]
+}

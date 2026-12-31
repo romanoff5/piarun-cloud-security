@@ -1,18 +1,6 @@
 {
     "description": "Cluster Logging Disabled",
     "rationale": "You should enable cluster logging and use a logging service so your cluster can export logs about its activities.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "7.1"
-        },
-        {
-            "name": "CIS GKE Benchmark",
-            "version": "1.0.0",
-            "reference": "6.7.1"
-        }
-    ],
     "references": [
         "https://www.cisecurity.org/benchmark/kubernetes/",
         "https://kubernetes.io/docs/tasks/debug-application-cluster/audit/",

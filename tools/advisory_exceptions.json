@@ -5,7 +5,7 @@
       "ecosystem": "PyPI",
       "package": "sqlitedict",
       "id": "CVE-2024-35515",
-      "reason": "No fixed release exists. Reports are written as JSON text and read only through ScoutSuite.output.safe_sqlite, which cannot resolve code from a pickle.",
+      "reason": "No fixed release exists. Reports are written as JSON text without this package. Only the report server reads with it, through ScoutSuite.output.safe_sqlite, which cannot resolve code from a pickle.",
       "expires": "2027-03-31"
     }
   ]

@@ -1,6 +1,6 @@
-"""The ruleset cis-1.1.0 of Google Cloud: two names lacked ".json", so two checks of DNSSEC keys never ran (DIFF-12).
+"""The two checks of DNSSEC keys of Google Cloud. They never ran in a former ruleset with two wrong names (DIFF-12).
 
-The whole ruleset is read here, because the fault was in the ruleset and not in the rule files.
+The whole default ruleset is read here, because the fault was in the ruleset and not in the rule files.
 """
 import functools
 import json
@@ -13,7 +13,7 @@ from tests.rule_data.rule_files import Rules
 
 
 FOLDER = PRODUCT / 'providers/gcp/rules'
-NAME = 'cis-1.1.0'
+NAME = 'default'
 KEY, ZONE = 'dns-zones-key-signing-key-using-rsasha1', 'dns-zones-zone-signing-key-using-rsasha1'
 FIELDS = {KEY: 'key_signing_algorithm', ZONE: 'zone_signing_algorithm'}
 ITEM = 'dns.projects.one.managed_zones.one'

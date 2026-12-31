@@ -12,6 +12,7 @@ from ScoutSuite.providers.utils import get_non_provider_id
 from tests.contract import adapter_current as scanner
 from tests.contract.accounts import edge
 from tests.contract.aws_account import SyntheticAccount
+from tests.fixtures import rules_folder
 
 
 OLD, NEW = 'ELBSecurityPolicy-2016-08', 'ELBSecurityPolicy-TLS-1-2-2017-01'
@@ -73,7 +74,7 @@ def test_a_report_from_before_the_repair_is_judged_correctly_when_it_is_evaluate
 
 def test_the_report_can_show_every_flagged_policy():
     """The page of the finding was empty: it was told to show a single value, and one open element hid all later policies."""
-    rule = json.loads((PRODUCT / 'providers/aws/rules/findings/elb-older-ssl-policy.json').read_text(encoding='utf-8'))
+    rule = json.loads((rules_folder('aws') / 'findings/elb-older-ssl-policy.json').read_text(encoding='utf-8'))
     template = PRODUCT / 'output/data/html/partials/aws/services.elb.regions.id.elb_policies.html'
     assert rule['path'] == rule['display_path'] + '.reference_security_policy'
     text = template.read_text(encoding='utf-8')

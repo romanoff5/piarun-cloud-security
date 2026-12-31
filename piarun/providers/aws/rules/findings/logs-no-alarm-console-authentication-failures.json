@@ -1,0 +1,16 @@
+{
+    "description": "Region Without the Expected Metric Filter for Failed Console Sign-Ins",
+    "rationale": "Many failed sign-ins within a few minutes can mean that somebody is guessing a password, be it of an IAM user or of the root user. This Region lacks the metric filters that the rule knows for failures at the console, so the attempts may draw no attention before one of them succeeds. You may have solved this with a pattern of your own, in another place or with another tool: the rule cannot tell, and it does not look for an alarm either.",
+    "remediation": "First make sure that failed sign-ins are not already counted elsewhere, which would call for an exception and not for a new filter. Then select the log group of a multi-Region trail in the CloudWatch console, because AWS records sign-ins in more than one Region, and create the filter with the text given for <code>CloudWatch.6</code>. One mistyped password is no attack: in the example of AWS, the alarm starts at three failures in five minutes. Choose a limit like this for your own alarm, and name the people who receive it.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.regions.id.metric_filters.id",
+    "conditions": [
+        "and",
+        ["cloudwatch.regions.id.metric_filters_pattern_checks.console_authentication_failures", "false", ""]
+    ]
+}

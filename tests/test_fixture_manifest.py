@@ -43,7 +43,7 @@ def test_manifest_distinguishes_valid_missing_invalid_from_tested(tmp_path):
 
 
 def test_catalog_drift_and_ambiguous_coverage_fail(tmp_path):
-    path = tmp_path / 'ScoutSuite/providers/aws/rules/rulesets'
+    path = tmp_path / 'piarun/providers/aws/rules/rulesets'
     path.mkdir(parents=True)
     (path / 'default.json').write_text('{"rules": {"new-rule.json": []}}')
     with pytest.raises(FixtureError, match='catalog drift'):
@@ -67,9 +67,10 @@ def test_duplicate_declared_cases_fail(tmp_path):
 
 
 def test_all_historical_pairs_remain_declared():
-    catalog = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text())['rules']
+    catalog = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json').read_text())['rules']
     paired = {rule for rule in catalog if (DATA / 'rule-configs' / rule).exists()
               and (DATA / 'rule-results' / rule).exists()}
     declared = {case['rule'] for case in read_manifest()['cases'] if case['kind'] == 'legacy'}
-    assert len(paired) == 19, 'Historical fixture changes require a reviewed coverage update'
+    # 19 at first. The rule about networks of AWS outside of the US is retired (ticket 34, decision A), and its pair with it.
+    assert len(paired) == 18, 'Historical fixture changes require a reviewed coverage update'
     assert declared == paired

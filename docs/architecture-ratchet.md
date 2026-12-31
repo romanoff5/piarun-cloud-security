@@ -57,6 +57,10 @@ counting rules themselves changed, it counts everything.
 **Exception for `piarun`** (owner, 2026-12-26, E-55): a plain import line and the signature of `fetch_all` do not count there, because any AWS module has them. A copied file still counts whole. In `ScoutSuite` nothing
 is left out, so the exception makes no number smaller.
 
+**Exception for the AWS rule files** (owner, 2026-12-29 and 2026-12-31, decision D of E-68, E-89): in `piarun/providers/aws/rules`, lines that only the rule format gives do not count: brackets, fields, paths, operators, numbers and single
+values, the name of a dashboard and of the product Oracle DB. An address of the AWS documentation does not count either, but `tools/pci_rule_texts.py` wants a reason for each file that shares one. Texts and
+other addresses count, and a copied file still counts whole. The files moved there in ticket 38, and the number fell by 5,681 with it. That is **no replaced code**: this exception leaves out 2,747 lines, and Git does not follow the other short lines to another folder. Compared line by line with every upstream rule file, only format, addresses of AWS, names of dashboards and the product name are the same.
+
 **What the record holds**
 
 | Field | Rule |

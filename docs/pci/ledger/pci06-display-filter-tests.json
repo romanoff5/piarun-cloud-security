@@ -1,0 +1,41 @@
+{
+  "component": "Tests of display filters for security groups and roles",
+  "ticket": ".scratch/pci-01r/issues/117-three-display-repairs.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_display_filters.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/display-filters-requirement.md, docs/pci/PCI-02/DISAGREEMENTS.md (X-87, X-88)",
+      "used_for": "Expected entries of the lists"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html, https://docs.aws.amazon.com/autoscaling/ec2/userguide/us-iam-role.html, https://www.rfc-editor.org/rfc/rfc1918",
+      "used_for": "Forms of a principal; the name of Amazon EC2 in China; private ranges"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/contract/declared.py",
+      "used_for": "Reading of the product rules, evaluation, small inventories"
+    }
+  ],
+  "decisions": [
+    "Expected entries are written by hand and not taken from the scanner",
+    "Eight cases fail with the filters of before; the others show what has to stay"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement of ticket 117 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited rule files. The tests ask for outcomes that the owner decided (E-92) and contain nothing of those files"
+  },
+  "reviewer": "pending",
+  "limits": "Small made-up inventories"
+}

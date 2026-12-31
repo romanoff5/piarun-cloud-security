@@ -1,0 +1,31 @@
+{
+    "description": "ACM Certificate With a Recorded Opt-Out From Public Logs",
+    "rationale": "ACM reports <code>DISABLED</code> as the transparency logging preference of this certificate, a choice that AWS no longer offers. Public certificates of ACM are logged today, with Amazon N2 as the only exception, so the value alone does not show that this one is missing in the public logs; the rule does not search them, and somebody has to look. If it is missing, the owner of the domain cannot find it there when looking for certificates that nobody approved, and browsers can show an error instead of the site.",
+    "remediation": "Search the public logs for the domain name, for example with a public search service, and compare the serial number with the one in the certificate details in ACM. If the certificate is there, or if it is an Amazon N2 certificate, which ACM never logs, nothing has to change. Otherwise request a new public certificate, which ACM logs, and switch every resource that uses the old one before you delete it. If the host name must stay private, use a certificate from a private CA instead; browsers do not trust such a CA by themselves.",
+    "references": [
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html",
+        "https://docs.aws.amazon.com/acm/latest/APIReference/API_CertificateOptions.html",
+        "https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateCertificateOptions.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/acm-amazon-n2-characteristics.html",
+        "https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-describe.html"
+    ],
+    "dashboard_name": "Certificates",
+    "path": "acm.regions.id.certificates.id",
+    "id_suffix": "CertificateTransparencyLoggingPreference",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "acm.regions.id.certificates.id",
+        "fields": {
+            "Options.CertificateTransparencyLoggingPreference": "string"
+        },
+        "applies": {
+            "Type": [
+                "AMAZON_ISSUED"
+            ]
+        }
+    },
+    "conditions": [
+        "and",
+        ["Options.CertificateTransparencyLoggingPreference", "equal", "DISABLED"]
+    ]
+}

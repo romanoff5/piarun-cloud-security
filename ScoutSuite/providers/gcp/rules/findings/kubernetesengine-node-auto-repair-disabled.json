@@ -1,18 +1,6 @@
 {
     "description": "Nodes with Auto-Repair Disabled",
     "rationale": "Auto-repair helps maintain the cluster nodes in a healthy, running state.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "7.7"
-        },
-        {
-            "name": "CIS GKE Benchmark",
-            "version": "1.0.0",
-            "reference": "6.5.2"
-        }
-    ],
     "references": [
         "https://www.cisecurity.org/benchmark/kubernetes/",
         "https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-repair",

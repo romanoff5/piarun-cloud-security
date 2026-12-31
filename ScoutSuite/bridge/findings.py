@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 from piarun.contracts import to_schema_1
 from piarun.engine import path_of
-from piarun.model import GLOBAL, Outcome, Place, Results
+from piarun.model import GLOBAL, Level, Outcome, Place, Results
 from piarun.rules import DeclaredRule
 from ScoutSuite.bridge.collected import NO_RUN
 from ScoutSuite.bridge.evidence import EvidenceReader
@@ -62,6 +62,8 @@ class FindingWriter:
             fields['item_keys'] = written['item_keys']
         self._add_status(fields, finding, rule)
         add_policy_fields(fields, rule, self.ruleset)
+        if fields['level'] == Level.REVIEW.value:  # A person decides, unless data was missing or nothing was there.
+            fields.setdefault('assessment_status', 'review')
         fields['confidence_assessment'] = build_finding_confidence(rule, fields)
         fields['finding_cards'] = build_resource_cards(fields)
         return fields

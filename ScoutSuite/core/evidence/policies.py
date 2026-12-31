@@ -14,6 +14,8 @@ OBSERVED_TYPES = {
         isinstance(value, str) and value.lower() in ('true', 'false')),
     'number': lambda value: type(value) in (int, float) or (isinstance(value, str) and value.isdecimal()),
     'string': lambda value: isinstance(value, str) and bool(value) and value.lower() not in UNREAD_VALUES,
+    # Text that a customer chose, as a name: every word is a real value there.
+    'text': lambda value: isinstance(value, str) and bool(value),
     'list': lambda value: isinstance(value, list),
     'object': lambda value: isinstance(value, dict),
 }
