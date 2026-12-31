@@ -248,6 +248,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Objective:** independent adapters and rules for two strategic providers. **Exclusions:** removal of the present adapters before parity is shown.
 - **Prerequisites:** AWS gate; the owner ends the deferral for the provider; synthetic fixtures for each service.
 - **Scope and tests:** as PCI-05 and PCI-06, on supported SDKs. **Acceptance:** as PCI-05 and PCI-06, then the checks of the AWS gate for the provider's distribution.
+  **Mandatory for PCI-09B (X-01, E-102):** the rules about public buckets judge the effective Public Access Prevention, also if it is inherited, and say UNKNOWN if the evidence for it is not available, see [ticket 57](../../../.scratch/pci-01r/issues/57-gcp-rules.md#mandatory-effective-public-access-prevention-x-01).
 - **Risk:** large SDK changes, few tests today (4 test files name Azure code, 3 Google Cloud code). **Benefit:** ends the use of unmaintained packages and the
   accepted advisory. The advisory runs out on 2027-03-31, so the owner may have to decide on it earlier.
 
