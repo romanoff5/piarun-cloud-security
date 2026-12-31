@@ -1,4 +1,4 @@
-"""Why four rules that looked equivalent have no alias: the two routes answer differently, so an exception could hide a finding."""
+"""Why four rules that look equivalent have no alias: the routes answer differently, so an exception could hide a finding."""
 
 import asyncio
 from types import SimpleNamespace
@@ -48,19 +48,27 @@ def vault(**settings):
 
 
 @pytest.mark.parametrize('settings, before, after', [
-    ({'enable_soft_delete': True}, ['insecure'], ['unknown']),
-    ({'enable_soft_delete': False, 'enable_purge_protection': True}, ['insecure'], ['secure']),
+    ({'enable_purge_protection': True}, ['insecure'], ['secure']),  # The only difference: soft delete is not reported.
+    ({'enable_soft_delete': True, 'enable_purge_protection': True}, ['secure'], ['secure']),
+    ({'enable_soft_delete': False, 'enable_purge_protection': True}, ['insecure'], ['insecure']),
+    ({'enable_soft_delete': True}, ['insecure'], ['insecure']),
+    ({'enable_soft_delete': False}, ['insecure'], ['insecure']),
+    ({}, ['insecure'], ['insecure']),
 ])
-def test_vault_recovery_differs_without_purge_or_soft_delete_evidence(settings, before, after):
+def test_vault_recovery_differs_only_without_soft_delete_evidence(settings, before, after):
     parsed, cloud = vault(**settings)
     assert earlier('keyvault-not-recoverable', 'keyvault', 'vaults', parsed) == ('warning', before)
     assert isolated('azure.key-vault.purge-protection-disabled', 'keyvault', cloud) == ('warning', after)
 
 
-def test_vault_authorization_differs_in_level_and_missing_evidence():
-    parsed, cloud = vault()
-    assert earlier('keyvault-rbac-authorization-disabled', 'keyvault', 'vaults', parsed) == ('warning', ['insecure'])
-    assert isolated('azure.key-vault.legacy-authorization-mode', 'keyvault', cloud) == ('review', ['unknown'])
+@pytest.mark.parametrize('settings, outcome', [
+    ({'enable_rbac_authorization': True}, ['secure']), ({'enable_rbac_authorization': False}, ['insecure']),
+    ({}, ['insecure']),
+])
+def test_vault_authorization_differs_only_in_level(settings, outcome):
+    parsed, cloud = vault(**settings)
+    assert earlier('keyvault-rbac-authorization-disabled', 'keyvault', 'vaults', parsed) == ('warning', outcome)
+    assert isolated('azure.key-vault.legacy-authorization-mode', 'keyvault', cloud) == ('review', outcome)
 
 
 def test_database_encryption_differs_when_its_state_is_missing():

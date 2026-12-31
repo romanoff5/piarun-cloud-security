@@ -7,7 +7,8 @@
     "piarun/rules/azure/compute.py",
     "piarun/rules/azure/storage.py",
     "piarun/rules/azure/storage_recovery.py",
-    "piarun/rules/azure/vault.py"
+    "piarun/rules/azure/vault.py",
+    "tests/contract/test_azure_rule_vault_settings.py"
   ],
   "sources": [
     {
@@ -24,10 +25,18 @@
       "type": "local-code",
       "reference": "piarun/model and piarun/rules/contract.py",
       "used_for": "Owned inventory and Rule contracts."
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/key-vault-rule-requirement.md",
+      "used_for": "Approved outcome tables of 2026-12-31 for purge protection and the access model, with Microsoft's documentation as named there."
     }
   ],
   "decisions": [
-    "Use an isolated Azure catalogue with stable new IDs. Leave historical rule and exception identities unchanged."
+    "Use an isolated Azure catalogue with stable new IDs. Leave historical rule and exception identities unchanged.",
+    "2026-12-31: Key Vault settings without a value (missing or null) are insecure for purge protection and for the access model. A vault without soft delete is insecure whatever its purge protection says. The evidence names the settings that Azure did not report and those that could not be used.",
+    "2026-12-31: While the read of the vaults has a gap for a malformed field, an absent setting in that subscription is unknown, because the gap names neither the vault nor the field. A vault without readable properties is unknown too.",
+    "2026-12-31: The two Key Vault changes and their tests were written by a separate Claude Code session from the requirement and the new Azure code. It opened no inherited rule, crosswalk, old report or history. Beside its reading list it opened piarun/scan/azure/intake.py and tests/contract/test_azure_bridge_evidence.py."
   ],
   "author": {
     "responsible": "Repository owner",
