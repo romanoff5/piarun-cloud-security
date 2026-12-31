@@ -127,7 +127,8 @@ def test_a_role_that_trusts_everyone(condition, expected):
 
 @pytest.mark.parametrize('condition, expected', [
     (None, 'insecure'), ({'StringEquals': {'aws:PrincipalOrgID': 'o-example'}}, 'insecure'),
-    ({'StringEquals': {'aws:PrincipalAccount': ACCOUNT}}, 'insecure'), ({'StringLike': {'iam:PassedToService': '*'}}, 'insecure'),
+    ({'StringEquals': {'aws:PrincipalAccount': ACCOUNT}}, 'insecure'),
+    ({'StringLike': {'iam:PassedToService': '*'}}, 'insecure'),
     ({'Bool': WITH_MFA}, 'insecure'), ({'StringEquals': {'iam:PassedToService': 'ec2.amazonaws.com'}}, 'secure')])
 def test_only_a_condition_about_the_request_limits_a_policy(condition, expected):
     more = {'Resource': ['*'], **({} if condition is None else {'Condition': condition})}
@@ -158,7 +159,8 @@ def test_policies_of_service_linked_roles_are_left_out_in_every_partition(rule, 
 
 
 @pytest.mark.parametrize('actions, expected', [
-    ('iam:DeleteUser', 'insecure'), ('IAM:deleteuser', 'insecure'), ('iam:Delete*', 'insecure'), ('iam:*', 'insecure'),  # X-116
+    ('iam:DeleteUser', 'insecure'), ('IAM:deleteuser', 'insecure'),  # X-116
+    ('iam:Delete*', 'insecure'), ('iam:*', 'insecure'),
     ('*', 'insecure'), ('iam:SimulatePrincipalPolicy', 'insecure'), ('iam:ListGroupsForUser', 'insecure'),
     ('iam:*Group*', 'secure'), ('iam:AddUserToGroup', 'secure'), ('iam:DeleteGroup', 'secure'),
     ('iam:GenerateServiceLastAccessedDetails', 'secure'), ('s3:*', 'secure')])
