@@ -1,0 +1,44 @@
+{
+  "component": "Isolated Azure inventory and evidence bridge",
+  "ticket": ".scratch/pci-09a/issues/26-engine-evidence.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/scan/__init__.py",
+    "piarun/scan/azure/*.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/26-engine-evidence.md and spec.md",
+      "used_for": "Scopes, cross-service references, evidence and gap semantics."
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/model, piarun/engine, piarun/rules/azure and piarun/providers/azure",
+      "used_for": "Owned typed contracts, collectors and rules that the bridge joins."
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/identity-operations.md, infrastructure-operations.md and platform-operations.md",
+      "used_for": "Documented fields that name another Azure object."
+    }
+  ],
+  "decisions": [
+    "The tenant and every subscription have results of their own, because the inventory tree and the gaps of the model do not tell accounts apart.",
+    "A gap that the bridge adds for a whole scope names no operation, so that no rule takes it for unrelated.",
+    "Contradicting observations of one resource decide nothing. They stay in the assessment, with a gap.",
+    "References are resolved from the declared operations, and only inside the assessed tenant."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "Ticket 26, the phase spec, the owned contracts and the operation receipts."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited Azure storage, vault, SQL and App Service normalization, the generation of earlier resource IDs, the legacy rule crosswalk and the existing bridge before writing. It opened no inherited rule file, condition or template, and wrote no rule text or condition."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "Offline only. No command line, report, exception migration, registration or default switch. Subscriptions are read one after another."
+}

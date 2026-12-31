@@ -1,0 +1,43 @@
+{
+  "component": "Earlier item paths of equivalent Azure findings",
+  "ticket": ".scratch/pci-09a/issues/26-engine-evidence.md",
+  "date": "2026-12-31",
+  "kind": "adapter",
+  "files": [
+    "ScoutSuite/bridge/azure_identity.py",
+    "tests/test_pci09a_azure_bridge_parity.py",
+    "tests/test_pci09a_azure_bridge_differences.py"
+  ],
+  "sources": [
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/providers/utils.py and providers/azure/resources/storageaccounts/storage_accounts.py, keyvault/vaults.py and sqldatabase/transparent_data_encryptions.py",
+      "used_for": "How the earlier route names a storage account, and its normalization run in the comparison."
+    },
+    {
+      "type": "observed-output",
+      "reference": "Reports of the compatibility route for synthetic storage accounts",
+      "used_for": "Comparison of outcomes in six cases."
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/26-engine-evidence.md and legacy-rules.md",
+      "used_for": "An alias needs shown equivalence and refuses ambiguity."
+    }
+  ],
+  "decisions": [
+    "Keep the only knowledge of earlier paths in the bridge of the inherited package. It is deleted with it.",
+    "One rule has an alias. Four others that looked equivalent are shown to answer differently, and the rest is not compared."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "The compatibility route and ticket 26."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited Azure storage, vault, SQL and App Service normalization, the generation of earlier resource IDs, the legacy rule crosswalk and the existing bridge before writing. It opened no inherited rule file, condition or template, and wrote no rule text or condition."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "One rule, storage HTTPS. Moves no exception and changes no report."
+}

@@ -1,0 +1,36 @@
+{
+  "component": "Synthetic Azure tenant and bridge contract tests",
+  "ticket": ".scratch/pci-09a/issues/26-engine-evidence.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/azure_bridge_harness.py",
+    "tests/contract/test_azure_bridge_*.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/26-engine-evidence.md and compatibility.md",
+      "used_for": "Outcomes, gaps, scopes and references that have to hold."
+    },
+    {
+      "type": "sdk-model",
+      "reference": ".scratch/pci-09a/identity-operations.md, infrastructure-operations.md and platform-operations.md",
+      "used_for": "Shapes of Microsoft Graph and ARM answers."
+    }
+  ],
+  "decisions": [
+    "Run the real collectors, rules and engine over a transport that answers declared reads only. Expectations come from the requirements."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "Ticket 26, the operation receipts and the owned contracts."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited Azure storage, vault, SQL and App Service normalization, the generation of earlier resource IDs, the legacy rule crosswalk and the existing bridge before writing. It opened no inherited rule file, condition or template, and wrote no rule text or condition."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "Synthetic values. Shows no live service behaviour, volume or performance."
+}

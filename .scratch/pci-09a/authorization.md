@@ -69,3 +69,7 @@ the Azure collector ratchet. The repair was independently authored and reviewed 
 The owner accepted the isolated collector review and assigned rule tickets 20–25 in order on `ticket-50`. Independent
 rules are authored sequentially against the [requirements-only handoff](rule-writer-requirements.md). The assignment
 ends before any integration, Actions, push, merge or default switch. Ticket 49 still gates integration.
+
+The owner accepted the isolated rule review and assigned [ticket 26](issues/26-engine-evidence.md) on `ticket-50`: the Azure-owned
+inventory and evidence bridge with offline validation and local commits. The assignment ends before ticket 27. It permits no
+Actions, push, merge or production integration. Ticket 49 still gates integration.
