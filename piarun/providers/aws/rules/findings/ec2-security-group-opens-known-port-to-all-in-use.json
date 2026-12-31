@@ -1,7 +1,14 @@
 {
     "description": "_ARG_0_ Is Open to Everyone in a Security Group That Is in Use",
-    "rationale": "A resource uses this security group, so its _ARG_0_ port can be reached from every address. Automated scans look for such ports, and a weak or stolen credential or a flaw in the service can then be enough to get in.",
-    "remediation": "Allow the port only from the addresses that need it, or remove the rule.",
+    "rationale": "The rules of this security group let all IPv4 or all IPv6 addresses send traffic to the _ARG_0_ port, and the scan has found a use of the group. If no other setting is in the way, strangers can contact the service there, try passwords or look for flaws in it. Exposure is not confirmed, because the rule looks at none of these: a public address of the resource, a route to it, a network ACL that blocks the traffic, and a service that answers on the port.",
+    "remediation": "First find out who needs this port and which resources use the group: the change applies to all of them, everybody else loses access, and open connections can break at once. Then open the group in the Amazon EC2 console, choose <b>Edit inbound rules</b>, and limit the source to the addresses that need the port, or remove the rule if nobody does. If only resources in the VPC need it, add a rule with their security group as the source, and delete this one. If the rule covers a range of ports, check the other services in the range too.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",

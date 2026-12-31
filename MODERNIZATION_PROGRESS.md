@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The text about an open port in a used group claims only what the rule sees (2026-12-31)
+
+- X-124 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 123](.scratch/pci-01r/issues/123-port-in-use-text.md), E-99. Rule `ec2-security-group-opens-known-port-to-all-in-use`, only in the ruleset `detailed`.
+- **Before:** the rationale said that the port "can be reached from every address". **After:** the group lets every address in and something uses the group; this is no confirmed exposure, because a public address, a route, a network ACL and a listening service are not checked. The remediation is new, and there are five references of AWS.
+- Title, level, condition, proof and ID are the same. A separate writer wrote the text from a [requirement](.scratch/pci-06/port-in-use-text-requirement.md), with [notes](.scratch/pci-06/port-in-use-text-notes.md).
+- **Found, not repaired:** X-125, five more texts about open groups that go further than their rules.
+- Checks: in the recorded findings only the text of this rule differs; the comparison of the rules (3,990 approved differences, 0 problems); no copied text; the whole test suite again, with the same result as for ticket 122. The CI has not run. Rollback: revert the commit.
+
 ## A security group is called unused only if every possible user was read (2026-12-31)
 
 - X-123 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 122](.scratch/pci-01r/issues/122-unused-groups-in-partial-scans.md), E-99.

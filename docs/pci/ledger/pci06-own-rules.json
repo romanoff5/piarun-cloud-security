@@ -214,7 +214,8 @@
   ],
   "decisions": [
     "Own files are moved and not written again (E-47). They are byte for byte the same after the move",
-    "X-122 is repaired by the separate writer of E-70 with ticket 121 (E-98), from .scratch/pci-06/open-group-use-requirement.md: the proof of the two rules ec2-security-group-opens-known-port-to-all-in-use and -not-used, and the texts of the second one"
+    "X-122 is repaired by the separate writer of E-70 with ticket 121 (E-98), from .scratch/pci-06/open-group-use-requirement.md: the proof of the two rules ec2-security-group-opens-known-port-to-all-in-use and -not-used, and the texts of the second one",
+    "X-124 is repaired by the same writer with ticket 123 (E-99), from .scratch/pci-06/port-in-use-text-requirement.md: rationale, remediation and references of ec2-security-group-opens-known-port-to-all-in-use"
   ],
   "author": {
     "responsible": "Repository owner",
