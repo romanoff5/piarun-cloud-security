@@ -4,9 +4,10 @@ An absent record is an evidence gap, not proof that a resource is eligible,
 unprotected, or noncompliant. This module never mutates source inventories
 other than additive, versioned annotations on the observed resources.
 """
-from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 
+from piarun.providers.aws.resources.coverage_reconciliation_deep import reconcile_m10q_deep
+from piarun.providers.aws.resources.coverage_sources import _regions, _source, _timestamp, _values
 from piarun.providers.run_context import get_current_run_context
 
 _VERSION = 1
@@ -18,39 +19,6 @@ def _issue(scope, reason):
     context = get_current_run_context()
     if context is not None:
         context.record_collection_issue('partial', scope, 'M10Q-' + reason)
-
-
-def _regions(services, name, selected):
-    if name not in selected:
-        return None
-    obj = services.get(name)
-    if not isinstance(obj, dict) or not isinstance(obj.get('regions'), dict):
-        return None
-    return obj['regions']
-
-
-def _source(services, name, selected):
-    return services.get(name) if name in selected and isinstance(
-        services.get(name), dict) else None
-
-
-def _values(dictionary):
-    return dictionary.values() if isinstance(dictionary, dict) else ()
-
-
-def _timestamp(value):
-    if isinstance(value, datetime):
-        date = value
-    elif isinstance(value, str):
-        try:
-            date = datetime.fromisoformat(value.replace('Z', '+00:00'))
-        except ValueError:
-            return None
-    else:
-        return None
-    if date.tzinfo is None:
-        date = date.replace(tzinfo=timezone.utc)
-    return date.astimezone(timezone.utc)
 
 
 def _inspector_evidence(inspector_regions, region, resource_type, ids, account_id):
@@ -429,7 +397,6 @@ def reconcile_m10q_coverage(services, selected_services, account_id=None):
         source = _source(services, name, selected)
         if source is not None:
             source['m10q_reconciliation'] = summary
-    from piarun.providers.aws.resources.coverage_reconciliation_deep import reconcile_m10q_deep
     summary['deep'] = reconcile_m10q_deep(services, selected, account_id)
     summary['version'] = 2
     return summary

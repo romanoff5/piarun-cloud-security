@@ -1094,7 +1094,7 @@
   },
   "piarun/providers/aws/resources/coverage_reconciliation.py": {
    "": {
-    "file_lines": 435
+    "file_lines": 402
    },
    "_ec2": {
     "cognitive": 34

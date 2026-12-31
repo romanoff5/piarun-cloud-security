@@ -6,7 +6,7 @@ a partial or unverified source inventory.
 """
 from fnmatch import fnmatchcase
 
-from piarun.providers.aws.resources.coverage_reconciliation import _regions, _source, _timestamp, _values
+from piarun.providers.aws.resources.coverage_sources import _regions, _source, _timestamp, _values
 
 
 def _bucket_from_scope(value):

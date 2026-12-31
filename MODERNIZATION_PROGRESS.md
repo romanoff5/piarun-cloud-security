@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Import gate: no circles and no hidden imports (2026-12-31)
+
+- First half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md). `tools/pci_boundaries.py` fails if modules of `piarun` import each other, also inside functions, and for loaders under another name. The metrics for JavaScript wait for the approval of a parser.
+- One circle was there. The functions that `coverage_reconciliation.py` and `coverage_reconciliation_deep.py` share are in `coverage_sources.py` now. Own code, moved without a change; no finding changes.
+- Checks, Python 3.14 on Windows: 27 tests of the gate, 7 of them failed before; the test files of the two modules. The full suite runs in the CI.
+- Rollback: revert the commit.
+
 ## An event is watched only if an alarm follows its filter (2026-12-31)
 
 - X-85 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 113](.scratch/pci-01r/issues/113-alarms-for-metric-filters.md), E-102.
