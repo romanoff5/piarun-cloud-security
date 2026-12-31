@@ -4,7 +4,7 @@
   "date": "2026-12-31",
   "kind": "component",
   "files": [
-    "piarun/providers/aws/rules/catalogs/alb-tls-2026-11.json",
+    "piarun/providers/aws/rules/catalogs/alb-tls-2026-12.json",
     "piarun/providers/aws/rules/catalogs/cis-foundations-v7.1.0-coverage.json",
     "piarun/providers/aws/rules/catalogs/rds-ca-2026-11.json",
     "piarun/providers/aws/rules/findings/accessanalyzer-analyzer-inactive.json",
