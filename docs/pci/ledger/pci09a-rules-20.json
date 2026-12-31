@@ -1,0 +1,43 @@
+{
+  "component": "Entra, RBAC and network rules",
+  "ticket": ".scratch/pci-09a/issues/20-identity-network-rules.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/rules/azure/_rule.py",
+    "piarun/rules/azure/identity.py",
+    "piarun/rules/azure/network.py",
+    "piarun/rules/azure/_nsg_selectors.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/rule-writer-requirements.md and control-requirements.md",
+      "used_for": "Approved outcomes, compatibility and evidence boundary."
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/identity-operations.md and infrastructure-operations.md",
+      "used_for": "Microsoft control-plane evidence contracts and references recorded in rule metadata."
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/model and piarun/rules/contract.py",
+      "used_for": "Owned inventory and Rule contracts."
+    }
+  ],
+  "decisions": [
+    "Use an isolated Azure catalogue with stable new IDs. Leave historical rule and exception identities unchanged."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Single sequential clean-room Azure rule writer",
+    "input": "Requirements-only handoff, tickets 20–25, MCSB control requirements, the owned Azure operation receipts, glossary and Piarun model/rule/engine contracts."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Writer saw no inherited ScoutSuite rules, tests, templates, history or reports. The separate integration reviewer compared legacy IDs and text after authoring."
+  },
+  "reviewer": "Primary checker independent of rule authorship",
+  "limits": "Directory and assignment identity, effective decoding limits, and configured NSG and flow posture."
+}

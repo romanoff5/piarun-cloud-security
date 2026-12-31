@@ -1,0 +1,43 @@
+{
+  "component": "Compute, Storage and Key Vault rules",
+  "ticket": ".scratch/pci-09a/issues/21-compute-storage-vault-rules.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/rules/azure/compute.py",
+    "piarun/rules/azure/storage.py",
+    "piarun/rules/azure/storage_recovery.py",
+    "piarun/rules/azure/vault.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/rule-writer-requirements.md and control-requirements.md",
+      "used_for": "Approved outcomes, compatibility and evidence boundary."
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/infrastructure-operations.md",
+      "used_for": "Microsoft control-plane evidence contracts and references recorded in rule metadata."
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/model and piarun/rules/contract.py",
+      "used_for": "Owned inventory and Rule contracts."
+    }
+  ],
+  "decisions": [
+    "Use an isolated Azure catalogue with stable new IDs. Leave historical rule and exception identities unchanged."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Single sequential clean-room Azure rule writer",
+    "input": "Requirements-only handoff, tickets 20–25, MCSB control requirements, the owned Azure operation receipts, glossary and Piarun model/rule/engine contracts."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Writer saw no inherited ScoutSuite rules, tests, templates, history or reports. The separate integration reviewer compared legacy IDs and text after authoring."
+  },
+  "reviewer": "Primary checker independent of rule authorship",
+  "limits": "Disk modes, verified Blob/account posture and Key Vault configuration. Unavailable capability remains unknown."
+}

@@ -65,3 +65,7 @@ need separate owner approval. Ticket 49 still gates formal parent acceptance and
 The owner authorized one sequential clean-room repair session for ARM identity projection, continuation filters and
 the Azure collector ratchet. The repair was independently authored and reviewed with guarded offline checks. The
 [collector review](collector-review.md) records the verified scope and remaining capability gaps.
+
+The owner accepted the isolated collector review and assigned rule tickets 20–25 in order on `ticket-50`. Independent
+rules are authored sequentially against the [requirements-only handoff](rule-writer-requirements.md). The assignment
+ends before any integration, Actions, push, merge or default switch. Ticket 49 still gates integration.
