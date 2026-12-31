@@ -1558,5 +1558,69 @@
     "digest": "43731915dd905d4d",
     "reason": "The level changes, and nothing else",
     "decision": "L3 of E-71"
+  },
+  {
+    "rule": "ec2-ebs-volume-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a592c2ef9e78f4f4",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "efs-filesystem-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "053d6166011e6321",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "rds-instance-single-az",
+    "kind": "setting",
+    "number": 1,
+    "digest": "7f52ffd6dd98fb64",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "s3-bucket-AllUsers-read",
+    "kind": "setting",
+    "number": 1,
+    "digest": "df45100d8bb8f045",
+    "reason": "The level changes to danger, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "E-68, decision F, X-13"
+  },
+  {
+    "rule": "ec2-ebs-volume-not-encrypted",
+    "kind": "finding",
+    "number": 35,
+    "digest": "794cc98a4bc44ca5",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "efs-filesystem-not-encrypted",
+    "kind": "finding",
+    "number": 6,
+    "digest": "bf909cae5787af09",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "rds-instance-single-az",
+    "kind": "finding",
+    "number": 24,
+    "digest": "8d46067a2a55fba5",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "s3-bucket-AllUsers-read",
+    "kind": "finding",
+    "number": 24,
+    "digest": "83a10d097ee2cbe0",
+    "reason": "The level changes to danger, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "E-68, decision F, X-13"
   }
 ]
