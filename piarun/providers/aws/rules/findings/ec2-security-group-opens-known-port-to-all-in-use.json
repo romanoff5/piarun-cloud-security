@@ -17,5 +17,5 @@
     "key": "ec2-security-group-opens-_ARG_0_-port-to-all-in_use",
     "arg_names": ["Usual service on the port, such as SSH", "Transport protocol: TCP or UDP", "Port number, such as 22"],
     "evidence_policy": "aws-observed-fields-v1",
-    "evidence": {"resource": "ec2.regions.id.vpcs.id.security_groups.id", "fields": {"rules.ingress.protocols": "object", "rules.egress.protocols": "object"}}
+    "evidence": {"resource": "ec2.regions.id.vpcs.id.security_groups.id", "fields": {"rules.ingress.protocols": "object", "rules.egress.protocols": "object", "open_group_use": ["known", "none", "not_applicable"]}}
 }

@@ -1698,18 +1698,18 @@
   {
     "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
     "kind": "setting",
-    "number": 2,
-    "digest": "a35ff370c3588b26",
-    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "E-91, decision D of E-68"
+    "number": 3,
+    "digest": "caa7c19ab2377876",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew. X-122: the proof asks whether the use of an open group is known",
+    "decision": "E-91, decision D of E-68, E-98"
   },
   {
     "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
     "kind": "setting",
-    "number": 2,
-    "digest": "222a350b00cf992e",
-    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "E-91, decision D of E-68"
+    "number": 3,
+    "digest": "b9949fc52a4cae0d",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew. X-122: the proof asks whether the use of an open group is known, and the texts of the rule are new",
+    "decision": "E-91, decision D of E-68, E-98"
   },
   {
     "rule": "ec2-security-group-opens-MySQL-port-to-all",
@@ -2274,18 +2274,18 @@
   {
     "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
     "kind": "finding",
-    "number": 29,
-    "digest": "c419e6abf208598f",
-    "reason": "The numbers of old CIS versions are gone",
-    "decision": "E-91"
+    "number": 39,
+    "digest": "d720dade3895cdad",
+    "reason": "The numbers of old CIS versions are gone. X-122: data without the field open_group_use has no proof",
+    "decision": "E-91, E-98"
   },
   {
     "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
     "kind": "finding",
-    "number": 29,
-    "digest": "78ddc6a68952c9be",
-    "reason": "The numbers of old CIS versions are gone",
-    "decision": "E-91"
+    "number": 39,
+    "digest": "207df52cb588f196",
+    "reason": "The numbers of old CIS versions are gone. X-122: data without the field open_group_use has no proof, and the texts of the rule are new",
+    "decision": "E-91, E-98"
   },
   {
     "rule": "ec2-security-group-opens-MySQL-port-to-all",

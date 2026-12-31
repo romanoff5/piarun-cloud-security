@@ -4,6 +4,18 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## An open port in a group whose use is not known (2026-12-31)
+
+- X-122 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 121](.scratch/pci-01r/issues/121-open-ports-and-unknown-use.md), E-98. Only the ruleset `detailed` has the two rules, for SSH.
+- **Before:** if AWS had refused a list of possible users, a group with SSH open to everyone was reported as unused, level "warning", and the rule for groups in use, level "danger", called it secure. Both proofs were complete. **After:** the port is still reported, but both findings are incomplete and name the service that was not read.
+- The rule for unused groups has a new title, "... in a Security Group Without a Known Use", and new advice: first look for a user of the group, then remove the rule. The ID of the rule is the same.
+- New in the results: `open_group_use` of a security group. No new request to AWS and no new permission. A separate writer changed the rules from a [requirement](.scratch/pci-06/open-group-use-requirement.md), with [notes](.scratch/pci-06/open-group-use-notes.md).
+- `default_group_use` says `unknown` and no longer `not_applicable` for a group whose name was not read. No finding depended on it.
+- **Found, not repaired:** X-124, a text that claims too much, for the owner. X-123 is open, too.
+- Inherited lines: 38,134, no change.
+- Checks, Python 3.14 on Windows: `tests/test_open_group_usage.py` (15 cases; the 7 scans in which something was not read fail with the rules of before); recorded output compared before it was written anew: in whole scans no finding, number or status differs, only the new field and the new texts, and the recorded requests are the same; the comparison of the rules (3,990 approved differences, 0 problems); the whole test suite in four processes (8,969 of 8,970 tests pass; the other one is about symbolic links and cannot run on this laptop). The CI has not run.
+- Limits: no live account was scanned, and the page of the report was not opened in a browser. Rollback: revert the commit.
+
 ## A default security group is not called secure if its users were not all read (2026-12-31)
 
 - X-121 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 120](.scratch/pci-01r/issues/120-use-of-default-groups.md), E-97.

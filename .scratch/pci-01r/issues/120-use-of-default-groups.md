@@ -46,7 +46,7 @@ It stays secure, also if something was not read: this rule does not report it, w
 | Rule | Result |
 |---|---|
 | `ec2-unused-security-group` | Right for the six reads above. Wrong if a service was not selected: X-123, open |
-| `ec2-security-group-opens-known-port-to-all-in-use`, `...-not-used`, only in `detailed` | The same fault: X-122, open |
+| `ec2-security-group-opens-known-port-to-all-in-use`, `...-not-used`, only in `detailed` | The same fault: X-122, repaired by [ticket 121](121-open-ports-and-unknown-use.md) |
 | `ec2-security-group-all-egress-to-world` | If the instances were not read, the proof says "not applicable" and not "unknown". The finding was incomplete all the same, because the refused list is a gap of EC2 |
 | `wafv2-web-acl-unassociated` | Asks whether every association was read. Read from the code |
 | `iam-ec2-role-without-instances`, `vpc-default-with-igw-and-no-network-interfaces-review` | Ask whether everything was read. Read from the code, and the second one shown with refused interfaces |

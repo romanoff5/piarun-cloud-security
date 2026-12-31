@@ -35,7 +35,7 @@ def default_group(name):
                           outgoing=() if name == 'sg-closed' else (permission('-1', source='0.0.0.0/0'),))
 
 
-def scanned(folder, services=SERVICES, **answers):
+def scanned(folder, services=SERVICES, ruleset='default.json', **answers):
     groups = [default_group(name) for name in VPCS] + [security_group('sg-web', [], vpc='vpc-2')]
     account = SyntheticAccount({
         'ec2:DescribeVpcs': {'Vpcs': [vpc(name) for name in VPCS.values()]},
@@ -44,7 +44,7 @@ def scanned(folder, services=SERVICES, **answers):
         'codebuild:ListProjects': {'projects': ['plain']},
         'codebuild:BatchGetProjects': {'projects': [{'name': 'plain', 'arn': 'plain'}]},
         **IAM, **answers})
-    ec2 = scanner.scan_aws(account, services, folder).results()['services']['ec2']
+    ec2 = scanner.scan_aws(account, services, folder, ruleset=ruleset).results()['services']['ec2']
     vpcs = ec2['regions'][REGION]['vpcs']
     return ec2['findings'], {name: found for one in vpcs.values() for name, found in one['security_groups'].items()}
 
@@ -106,7 +106,8 @@ def test_a_service_that_a_region_does_not_have_is_no_gap():
 
 @pytest.mark.parametrize('fields, use', [
     ({'usage_unread_services': ['emr']}, 'none'), ({'usage_inventory_status': None}, 'unknown'),
-    ({'is_default_configuration': False}, 'not_applicable'), ({'name': 'web'}, 'not_applicable')])
+    ({'is_default_configuration': False}, 'not_applicable'), ({'name': 'web'}, 'not_applicable'),
+    ({'name': None, 'usage_inventory_status': None}, 'unknown')])
 def test_what_a_saved_report_says_is_judged_again(fields, use):
     """An earlier answer does not stay, and a report without a status of the interfaces has no proof."""
     saved = {**group('sg-1'), 'name': 'default', 'is_default_configuration': True, 'usage_inventory_status': 'complete',
