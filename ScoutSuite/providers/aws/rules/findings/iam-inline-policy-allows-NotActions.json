@@ -1,28 +1,14 @@
 {
-    "description": "Inline _ARG_0_ Policy Allows \"NotActions\"",
-    "rationale": "The combination of \"effect = allow\" and \"NotAction\" results in the policy allowing every action except those listed in the statement. The target policy does not follow the principle of least privilege because thousands of actions exist in AWS and because this policy automatically authorizes users to perform new actions created, regardless of their nature.",
-    "remediation": "Replace NotAction with an explicit Action list of what the identity needs. To exclude actions from a broad grant, use a separate Deny statement: an Allow with NotAction also grants every action AWS adds later.",
+    "description": "Allow Statement With NotAction in an Inline Policy of an IAM _ARG_0_",
+    "rationale": "The statement gives this IAM _ARG_0_ every action that fits its <code>Resource</code>, except those that it lists under <code>NotAction</code>. That includes actions which AWS adds later, so the IAM _ARG_0_ can gain powerful rights that nobody chose and that the policy does not show. The grant can still be small if <code>Resource</code> or <code>Condition</code> narrows it, which this rule does not examine.",
     "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html",
-        "https://aws.amazon.com/blogs/security/back-to-school-understanding-the-iam-policy-grammar/"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_AccessPolicyLanguage_Interplay.html"
     ],
+    "remediation": "Replace NotAction with an explicit Action list of what the identity needs. To exclude actions from a broad grant, use a separate Deny statement: an Allow with NotAction also grants every action AWS adds later.",
     "dashboard_name": "Statements",
     "display_path": "iam._ARG_0_s.id",
     "path": "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id",
-    "conditions": [
-        "and",
-        [
-            "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id.",
-            "withKey",
-            "NotAction"
-        ]
-    ],
     "key": "iam-inline-_ARG_0_-policy-allows-NotActions",
     "arg_names": [
         "IAM entity type"
@@ -35,5 +21,10 @@
                 "complete"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Allow"],
+        ["this", "withKey", "NotAction"]
+    ]
 }

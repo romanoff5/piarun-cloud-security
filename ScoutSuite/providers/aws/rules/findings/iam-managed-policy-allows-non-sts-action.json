@@ -1,37 +1,20 @@
 {
-    "description": "Managed Policy Allows Non STS Action",
-    "rationale": "When the principle of least privilege is implemented by exclusively using roles for privilege management, users should only be granted permissions to assume roles. This policy may violate that organizational standard.",
+    "description": "Allow Statement Other Than Plain sts:AssumeRole in a Managed Policy",
+    "rationale": "Some organizations let users and groups do nothing but change to a role, and only the role has rights for a task. Measured by this, the managed policy allows more, or spells the action in another way than <code>sts:AssumeRole</code>; a policy that is made for such a role has to allow more. Decide whether you work like this, and leave the finding aside otherwise, because the statement can be exactly right.",
+    "remediation": "Look first at who has the policy. If it is attached to users or groups that should only change to a role, attach it to the role, and give them a policy with <code>sts:AssumeRole</code> for the ARN of this role. Detach the old policy after a successful test, because its rights end immediately. Record an exception for a policy that belongs to a role.",
     "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html"
     ],
     "dashboard_name": "Statements",
     "display_path": "iam.policies.id",
     "path": "iam.policies.id.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.policies.id.arn",
-            "notContainString",
-            "arn:aws:iam::aws:policy/aws-service-role"
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "or",
-            [
-                "iam.policies.id.PolicyDocument.Statement.id.",
-                "withoutKey",
-                "Action"
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id.Action",
-                "containAtLeastOneDifferentFrom",
-                "sts:AssumeRole"
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["or", ["this", "withoutKey", "Action"], ["Action", "containAtLeastOneDifferentFrom", ["sts:AssumeRole"]]],
+        ["iam.policies.id.arn", "notContainString", "arn:aws:iam::aws:policy/aws-service-role"]
     ],
     "arg_names": [
         "Service",

@@ -1,31 +1,19 @@
 {
-    "description": "Managed Policy Allows \"NotActions\"",
-    "rationale": "The combination of \"effect = allow\" and \"NotAction\" results in the policy allowing every action except those listed in the statement. The target policy does not follow the principle of least privilege because thousands of actions exist in AWS and because this policy automatically authorizes users to perform new actions created, regardless of their nature.",
+    "description": "Managed Policy With an Allow Statement That Uses NotAction",
+    "rationale": "The statement names only what it leaves out: every other action that can be used on its <code>Resource</code> is allowed, also for services that do not exist yet. Whoever has the policy, be it a user, a group or a role, gets these rights, and some actions, such as those of IAM, can be enough to take over the account. <code>Resource</code> and <code>Condition</code> can make the grant much smaller, which this rule does not check; a policy of AWS cannot be edited, only replaced by one of your own.",
     "remediation": "Replace NotAction with an explicit Action list of what the identity needs. To exclude actions from a broad grant, use a separate Deny statement: an Allow with NotAction also grants every action AWS adds later.",
     "references": [
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html",
-        "https://aws.amazon.com/blogs/security/back-to-school-understanding-the-iam-policy-grammar/"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
     ],
     "dashboard_name": "Statements",
     "display_path": "iam.policies.id",
     "path": "iam.policies.id.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.policies.id.arn",
-            "notContainString",
-            "arn:aws:iam::aws:policy/aws-service-role"
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.",
-            "withKey",
-            "NotAction"
-        ]
+        ["Effect", "equal", "Allow"],
+        ["this", "withKey", "NotAction"],
+        ["iam.policies.id.arn", "notContainString", "arn:aws:iam::aws:policy/aws-service-role"]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

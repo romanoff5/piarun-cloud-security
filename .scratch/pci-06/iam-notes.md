@@ -62,3 +62,52 @@ No source contradicts one. The remediation of `iam-group-with-no-users` says to 
 - "Has policies" is `withKey` for the entry and `notEmpty` for its content. An absent entry is secure, `null` is insecure.
 - `iam-user-no-key-rotation`: if the status or the date makes the key secure, the other one can be missing.
 - `iam-group-with-no-users`: `empty` is also met by a list that holds only `null`.
+
+## Batch 3: policies
+
+Five complete rule files.
+
+### Open questions
+
+1. **`iam-assume-role-no-mfa`, spelling.** The condition finds `aws:MultiFactorAuthPresent` and `Bool` in exactly this spelling, as the table says. A policy with another spelling of the key is reported as one without MFA. Can this happen?
+2. **`iam-assume-role-no-mfa`, a list as the value.** `["true"]` instead of `"true"` gives unknown, because `true` does not look into lists. Is that what you want?
+3. **Service-linked roles in other partitions.** The exception has the text `arn:aws:iam::aws:policy/aws-service-role`. In AWS GovCloud and China, the ARN begins differently, so these policies are judged there. The new batch 4 changes this; I used the text of batch 3.
+4. **Arguments that nobody uses.** `iam-inline-policy-allows-non-sts-action` uses argument 0 only, and `iam-managed-policy-allows-non-sts-action` none, although `arg_names` lists "Service" and "Action".
+
+None of these holds up a file.
+
+### Corrections
+
+- `iam-managed-policy-no-attachments` has a new title: "Managed Policy That Currently Gives Rights to Nobody". The former one was too close. Everything else in the file is as before. The new title is also true for a policy that is only used as a permissions boundary, because a boundary gives no rights.
+
+### Given texts
+
+No source contradicts one. Incomplete: the remediation of `iam-managed-policy-allows-NotActions` says to replace `NotAction`. This is not possible in a policy of AWS, which nobody else can edit. The rationale says that such a policy can only be replaced.
+
+### What I found
+
+- **`BoolIfExists`.** AWS confirms the requirement: with `Allow`, it lets requests with long-term access keys pass, because they do not have the key. The option for MFA in the visual editor of IAM writes exactly this form, so such policies are common.
+- **Who is locked out by `Bool`.** Sessions of roles and people from an identity provider never have the key. The remediation warns of this.
+- **Spelling of actions.** For AWS, `STS:assumerole` is the same as `sts:AssumeRole`. The table reports another spelling all the same. The titles therefore say "Other Than Plain sts:AssumeRole", which is true for it.
+
+### Conditions
+
+- `arn` is asked with `notContainString`, which is met without a value, as the requirement wants.
+- "No entry `Action`" is `withoutKey`. `Action` with `null` is unknown, and so is an absent `Effect`.
+- MFA: four questions in an `or`, one for each entry that can be absent, and one for `false`. `null` at any of these places is unknown.
+
+### Checks for batches 1, 2 and 3
+
+- **Conditions.** An evaluator that I wrote from RULE-FORMAT.md, with the real paths. 4235 outcomes for 27 rules, also with the given conditions, no difference from the tables, apart from the reading in question 2 of `NOTES-2.md`. They cover every row, absent and `null` entries, `true` and `false` as texts and Booleans, texts that are no date, and all arguments. `containAction` is simple in it: wildcards and any case, but no table of actions. **Nothing ran in the engine of the product.**
+- **Titles.** All 27 are different, and none is used elsewhere in `out/` or `given/`. The longest has 73 characters with its argument.
+- **Given fields.** Compared by a program: all are unchanged.
+- **Equal words.** I compared the texts with the 78 pages of AWS that I had loaded and with NIST SP 800-63B-4. The few short phrases that matched were reworded. No six words in a row are in the requirement for this ticket. The four rules about characters share their text on purpose, and names of places in the console repeat.
+- **References.** Every address leads to the page itself, and no rule has more than two beyond those of the requirement.
+
+### Pages read for batches 1, 2 and 3
+
+On 2026-12-31: all pages in `references`; in the IAM guide also `access_policies`, `access_policies_last-accessed`, `id_groups`, `id_roles`, `id_roles_use_switch-role-ec2_instance-profiles`, `id_root-user_manage_add-key`, `reference_policies_elements_action`, `reference_policies_elements_condition_operators` and `id_users_remove`; `API_UpdateAccountPasswordPolicy`; `orgs_manage_policies_scps`; `set-up-ami-tools`.
+
+### What I remember of the old rules
+
+I recognise the names of the files, the macros and the style of the paths as those of Scout Suite. I have a vague memory of short titles about the password policy, inline policies and `NotAction`. I looked nothing up and used none of it.

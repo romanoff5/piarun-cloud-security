@@ -1,20 +1,18 @@
 {
-    "description": "Managed Policy Not Attached to Any Entity",
-    "rationale": "Customer Managed policies should be reviewed and deleted if not necessary.",
+    "description": "Managed Policy That Currently Gives Rights to Nobody",
+    "rationale": "Nobody has rights through this policy at the moment. If its name sounds right, somebody can attach it later and give away old rights that nobody has checked for a long time. As a permissions boundary, it can still set a limit for a user or role, and the rule does not count this use.",
     "remediation": "Delete the policy if it is not needed. Check first that it is not used as a permissions boundary and that infrastructure code does not attach it on demand.",
     "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-delete-console.html"
     ],
     "dashboard_name": "Policies",
     "display_path": "iam.policies.id",
     "path": "iam.policies.id",
     "conditions": [
         "and",
-        [
-            "iam.policies.id.attached_to",
-            "empty",
-            ""
-        ]
+        ["attached_to", "empty", ""]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

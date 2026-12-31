@@ -1,51 +1,20 @@
 {
-    "description": "AssumeRole Policy Lacks MFA",
-    "rationale": "When authorizing assumption, MFA should be required.",
+    "description": "Role Trust Statement for AWS Principals That Does Not Enforce MFA",
+    "rationale": "If the access key of a trusted user is stolen, the thief can take over this role too, as far as the user may do so, and no second factor stands in the way. A condition with <code>BoolIfExists</code> does not help: it lets a request pass that says nothing about MFA, and a request with a long-term access key is of this kind. Programs from another account usually cannot use MFA, so the finding is expected for their roles; other conditions, which can also protect the role, are not examined.",
+    "remediation": "Find out in AWS CloudTrail who assumes the role. If they are people with an IAM user, add <code>aws:MultiFactorAuthPresent</code> with the value <code>true</code> to the trust policy, under <code>Bool</code> in <code>Condition</code>. This locks out programs, sessions of other roles and people from an identity provider, because their requests never show MFA. Give them a separate role first, and name exactly in its trust policy who may use it.",
     "references": [
-        "https://research.nccgroup.com/2019/12/18/demystifying-aws-assumerole-and-stsexternalid/"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.html"
     ],
     "dashboard_name": "Roles",
     "display_path": "iam.roles.id",
     "path": "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.",
-            "containAction",
-            "sts:AssumeRole"
-        ],
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal",
-            "withKeyCaseInsensitive",
-            "AWS"
-        ],
-        [
-            "or",
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.",
-                "withoutKey",
-                "Condition"
-            ],
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition",
-                "withoutKey",
-                "Bool"
-            ],
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.Bool.",
-                "withoutKey",
-                "aws:MultiFactorAuthPresent"
-            ],
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.Bool.aws:MultiFactorAuthPresent",
-                "notTrue",
-                ""
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "sts:AssumeRole"],
+        ["Principal", "withKeyCaseInsensitive", "AWS"],
+        ["or", ["this", "withoutKey", "Condition"], ["Condition", "withoutKey", "Bool"], ["Condition.Bool", "withoutKey", "aws:MultiFactorAuthPresent"], ["Condition.Bool.aws:MultiFactorAuthPresent", "false", ""]]
     ]
 }

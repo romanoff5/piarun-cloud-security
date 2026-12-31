@@ -1,7 +1,9 @@
 {
-    "description": "Inline _ARG_0_ Policy Allows Non STS Action",
-    "rationale": "When the principle of least privilege is implemented by exclusively using roles for privilege management, users should only be granted permissions to assume roles. This policy may violate that organizational standard.",
+    "description": "Allow Statement Other Than Plain sts:AssumeRole in an Inline _ARG_0_ Policy",
+    "rationale": "This rule is for organizations whose identities have a single right, to switch to a role that does the work. Here, an inline policy of an IAM _ARG_0_ allows something else, or writes the action differently, for example <code>sts:*</code>; for a role that does the work, this is expected. Decide whether your organization follows this model, and ignore the finding if it does not, because the statement as such is no fault.",
+    "remediation": "If you follow this model, create a role with the rights of the statement, and let its trust policy admit those who need it. Then allow the IAM _ARG_0_ only <code>sts:AssumeRole</code>, with the ARN of that role as <code>Resource</code>. Let the people and programs concerned test the new way before you remove the old statement, because they lose its rights at once. For a role that does the work itself, record an exception.",
     "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
     ],
     "dashboard_name": "Statements",
@@ -9,24 +11,8 @@
     "path": "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "or",
-            [
-                "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id.",
-                "withoutKey",
-                "Action"
-            ],
-            [
-                "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id.Action",
-                "containAtLeastOneDifferentFrom",
-                "sts:AssumeRole"
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["or", ["this", "withoutKey", "Action"], ["Action", "containAtLeastOneDifferentFrom", ["sts:AssumeRole"]]]
     ],
     "key": "iam-inline-_ARG_0_-policy-allows-non-sts-action",
     "arg_names": [
