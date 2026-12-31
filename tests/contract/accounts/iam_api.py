@@ -130,7 +130,7 @@ def _policy_answers(policies, support_role):
     def listing(request):
         return {'Policies': [{
             'PolicyName': name, 'PolicyId': unique_id('ANPA', name), 'Arn': key, 'Path': '/', 'DefaultVersionId': 'v1',
-            'AttachmentCount': int(policy.get('attached', True)), 'IsAttachable': True}
+            'AttachmentCount': int(policy.get('attached', True)), 'PermissionsBoundaryUsageCount': 0, 'IsAttachable': True}
             for key, (name, policy) in by_arn.items()
             if (policy.get('attached', True) or not request.get('OnlyAttached'))
             and request.get('Scope', 'All') in ('All', 'AWS' if key == SUPPORT_POLICY else 'Local')]}

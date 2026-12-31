@@ -19,7 +19,7 @@
             <li>{{makeTitle @key}}</li>
             <ul>
               {{#each this}}
-                <li><a href="javascript:showObject('services.iam.{{@../key}}.{{id}}')">{{name}}</a></li>
+                <li><a href="javascript:showObject('services.iam.{{@../key}}.{{id}}')">{{name}}</a>{{#if boundary_only}} (only as permissions boundary, which grants nothing){{else}}{{#ifEqual boundary_only null}} (policy or only permissions boundary: not known){{/ifEqual}}{{/if}}</li>
               {{/each}}
             </ul>
           {{/each}}

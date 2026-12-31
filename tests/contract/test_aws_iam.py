@@ -95,7 +95,7 @@ def test_a_policy_and_what_it_is_attached_to():
         'id': unique_id('ANPA', 'reader'), 'name': 'reader', 'arn': arn('policy', 'reader'), 'management': 'Customer',
         'PolicyDocument': {'Version': '2012-10-17', 'Statement': [
             {'Effect': 'Allow', 'Action': 's3:GetObject', 'Resource': 'arn:aws:s3:::reports/*'}]},
-        'attachment_count': 1, 'permissions_boundary_usage_count': None,
+        'attachment_count': 1, 'permissions_boundary_usage_count': 0,
         'attached_to': {'users': [{'name': 'anna', 'id': USER}],
                         'groups': [{'name': 'staff', 'id': GROUP}, {'name': 'all', 'id': GROUP + '2'}]}}]
 

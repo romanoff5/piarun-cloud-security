@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## IAM: alternative statements, permissions boundaries and FIDO devices (2026-12-31)
+
+- X-46, X-47 and X-49 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 126](.scratch/pci-01r/issues/126-iam-statements-boundaries-mfa.md), E-102. The first of three slices before the AWS gate.
+- **Before:** the page of permissions could show MFA as required although another statement allows the same without it; an identity with a policy as its permissions boundary could seem to have the permissions of the policy; a FIDO security key counted as a virtual device. **After:** all three say what AWS documents.
+- New fields: `conditions` (only if statements differ), `boundary_only` in `attached_to`, `mfa_device_types`. No new permission; one more request for a policy that is both attached and a boundary.
+- Checks, Python 3.14 on Windows: the test files of IAM, of buckets and of CIS evidence; the changed pages rendered with the bundled Handlebars; no finding differs in 1,386 recorded ones. The full suite runs in the CI.
+- Rollback: revert the commit.
+
 ## The errors file belongs to the results beside it (2026-12-31)
 
 - X-120 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 125](.scratch/pci-01r/issues/125-errors-of-earlier-scans.md), E-101. All providers.
@@ -11,7 +19,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - `--update` keeps the errors of services that it did not read again, also if it has new ones, which replaced them before. `--local` keeps all errors.
 - No finding, gap or exit code changes. Nothing in the product reads this file as data, except the two options above.
 - Inherited lines: 38,132, two fewer.
-- Checks, Python 3.14 on Windows: `tests/test_errors_of_earlier_scans.py` (9 cases); all recorded scans of the three providers give the same files as before; 175 tests of the ten test files about reports and saved results. The full suite has not run; that is for the CI after the push, as AGENTS.md says since today.
+- Checks, Python 3.14 on Windows: `tests/test_errors_of_earlier_scans.py` (9 cases); all recorded scans of the three providers give the same files as before; 175 tests of the ten test files about reports and saved results. The CI has passed on Linux and Windows (`6b03e4413`, run 53044755745).
 - The CI has passed on Linux and Windows for tickets 122 to 124 (`2e5584ef7`, run 53039953935).
 - Limits: an error that names no service stays after `--update`, because nobody knows what it belongs to. Rollback: revert the commit.
 

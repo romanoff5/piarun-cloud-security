@@ -202,7 +202,7 @@
   },
   "ScoutSuite/output/data/inc-scoutsuite/helpers.js": {
    "": {
-    "file_lines": 581
+    "file_lines": 579
    }
   },
   "ScoutSuite/output/data/inc-scoutsuite/scan_history.js": {
@@ -1047,7 +1047,7 @@
   },
   "piarun/providers/aws/resources/cis_evidence.py": {
    "": {
-    "file_lines": 257
+    "file_lines": 256
    },
    "_advanced_selector": {
     "cognitive": 28,
