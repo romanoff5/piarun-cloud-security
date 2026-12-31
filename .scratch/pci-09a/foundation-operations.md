@@ -30,7 +30,8 @@ identity mode uses named reads only. Inventory positions and gaps use the existi
   its implicit connection replay, keeping retry counts under the operation budget. HTTPS requests and SDK auth are mocked in all tests.
 - Subscription continuations require the same host, path and stable API version, with exactly one opaque `$skiptoken`. Repeated
   or rejected continuation becomes partial if an earlier page succeeded. The pinned evidence covers this supported synthetic
-  shape. A different continuation format becomes a gap until it can be verified; Azure cloud behavior remains untested.
+  shape. The validated request is passed to aiohttp already encoded so that cursor escape sequences retain their original
+  representation. A different continuation format becomes a gap until it can be verified. Azure cloud behavior remains untested.
 - Default limits are eight concurrent operations, 60 seconds per attempt, four attempts per page, 12 retries per operation,
   30 seconds maximum retry delay, 4,096 pages, 8 MiB per body and 128 MiB cumulative response evidence per read. Limits bound
   pauses and retained evidence for Azure Public subscription selection. Hitting one produces a scoped gap with confirmed

@@ -65,11 +65,14 @@ class AzureHttpTransport:
     async def send(self, request: HttpRequest) -> HttpResponse:
         if request.method != 'GET' or not is_arm_destination(request.url):
             raise HttpTransportError('http_destination_unsupported')
-        if request.max_response_bytes <= 0:
+        if type(request.max_response_bytes) is not int or request.max_response_bytes <= 0:
             raise ResponseTooLarge
+        from yarl import URL
+
+        url = URL(request.url, encoded=True)
         headers = request.headers | {'Accept-Encoding': 'identity'}
         try:
-            async with self._open().get(request.url, headers=headers, allow_redirects=False, ssl=True) as response:
+            async with self._open().get(url, headers=headers, allow_redirects=False, ssl=True) as response:
                 if response.status != 200:
                     retry_after = response.headers.get('Retry-After')
                     return HttpResponse(response.status, retry_after=retry_after)

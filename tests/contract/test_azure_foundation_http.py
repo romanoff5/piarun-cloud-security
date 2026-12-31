@@ -80,7 +80,7 @@ class AzureHttpTests(IsolatedAsyncioTestCase):
         self.assertEqual(options['timeout'].total, 60)
         self.assertEqual(type(options['cookie_jar']).__name__, 'DummyCookieJar')
         url, request_options = self.session.calls[0]
-        self.assertEqual(url, LIST)
+        self.assertEqual(str(url), LIST)
         self.assertFalse(request_options['allow_redirects'])
         self.assertIs(request_options['ssl'], True)
         self.assertEqual(request_options['headers']['Accept-Encoding'], 'identity')
@@ -132,7 +132,25 @@ class AzureHttpTests(IsolatedAsyncioTestCase):
         for url in (LIST, CURSOR, named):
             self.assertEqual((await transport.send(self.request(url))).status, 200)
         await transport.aclose()
-        self.assertEqual([url for url, _ in self.session.calls], [LIST, CURSOR, named])
+        self.assertEqual([str(url) for url, _ in self.session.calls], [LIST, CURSOR, named])
+
+    async def test_opaque_cursor_retains_original_url_and_query_serialization(self):
+        transport, _ = self.transport(200)
+        encoded = CURSOR.replace('cursor-a', '%2F%3F%2b%41')
+        await transport.send(self.request(encoded))
+        await transport.aclose()
+        url, options = self.session.calls[0]
+        self.assertEqual(str(url), encoded)
+        self.assertEqual(url.raw_path_qs, '/subscriptions?api-version=2022-12-01&$skiptoken=%2F%3F%2b%41')
+        self.assertNotIn('params', options)
+
+    async def test_transport_refuses_invalid_byte_limits_before_opening_a_session(self):
+        transport, _ = self.transport(200)
+        for limit in (True, False, 8.0, 0, -1):
+            with self.subTest(limit=limit), self.assertRaises(ResponseTooLarge):
+                await transport.send(self.request(limit=limit))
+        await transport.aclose()
+        self.assertEqual(self.options, [])
 
     async def test_connection_errors_become_safe_before_aiohttp_can_retry(self):
         transport, _ = self.transport(200)

@@ -15,7 +15,7 @@ No project dependency, shared constraint, packaging or installed scanner changes
 Verification ran on Windows Python 3.14.4 in a fresh Azure-only venv. Wheels came from the local cache, with SHA-256 checked
 against the cached public index entries. The isolated runtime and test dependencies for this check included
 `azure-mgmt-resource 15.0.0`, `azure-mgmt-sql 4.0.0`, `six 1.17.0`, `asyncio-throttle 0.1.1`,
-`pytest 9.2.0`, `pytest-cov 7.1.0`, `coverage 7.17.0` and `mccabe 0.7.0`.
+`yarl 1.25.1`, `pytest 9.2.0`, `pytest-cov 7.1.0`, `coverage 7.17.0` and `mccabe 0.7.0`.
 Used `pip --isolated install --no-index --no-deps --find-links` with the repo's constraints. `pip --isolated check` passed.
 Public SDK signatures verified async CLI, client-secret and managed-identity token and close methods. Real Azure Resource and
 SQL client constructors with fail-on-request transports and fail-on-token credentials exposed the expected subscription and
