@@ -84,3 +84,6 @@ The owner then had a separate session review this work and its confirmed finding
 
 The owner decided about the four rules with different answers (2026-12-31), see the [bridge review](bridge-review.md#equivalence). The changes of two
 Key Vault rules were approved, and the owner started a separate writer session for them.
+
+The owner approved the [requirement for public network access of vaults](key-vault-network-rule-requirement.md) (2026-12-31), with its exception to the
+writer requirements, and had it sent to the same writer session. The reviewing session checks the result.
