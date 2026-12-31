@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Nothing to check is not a review (2026-12-31)
+
+- X-103 again, [ticket 118](.scratch/pci-01r/issues/118-acm-ses-and-review-status.md), E-96. The first repair (E-94, below) went further than the owner wants.
+- **Before:** a rule of level "review" that had nothing to check had the status `review`. **After:** `not_applicable`, as before that repair. A finding that a person decides still has `review`, and missing data `incomplete`.
+- Rules that depend on a policy are not touched: they always had `review` there.
+- Checks, Python 3.14 on Windows: new cases in `tests/test_policy_review_severity.py` for the three states, for both kinds of rules; recorded output compared before it was written anew: 17 values differ, all from `review` to `not_applicable`; the comparison of the rules (3,965 approved differences, 0 problems); the whole test suite in four processes (8,933 of 8,934 tests pass; the other one is about symbolic links and cannot run on this laptop). The CI has not run.
+- Limits: no live account was scanned. Rollback: revert the commit.
+
 ## A security group can have any name (2026-12-31)
 
 - X-119 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 119](.scratch/pci-01r/issues/119-group-names.md), E-95.

@@ -62,8 +62,8 @@ class FindingWriter:
             fields['item_keys'] = written['item_keys']
         self._add_status(fields, finding, rule)
         add_policy_fields(fields, rule, self.ruleset)
-        if fields['level'] == Level.REVIEW.value and fields.get('assessment_status') != 'incomplete':
-            fields['assessment_status'] = 'review'  # A person decides, whatever gave the rule this level.
+        if fields['level'] == Level.REVIEW.value:  # A person decides, unless data was missing or nothing was there.
+            fields.setdefault('assessment_status', 'review')
         fields['confidence_assessment'] = build_finding_confidence(rule, fields)
         fields['finding_cards'] = build_resource_cards(fields)
         return fields

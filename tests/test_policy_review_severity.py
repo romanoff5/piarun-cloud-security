@@ -92,12 +92,12 @@ def test_no_review_candidates_is_not_a_verified_pass(tmp_path):
 @pytest.mark.parametrize("level, stacks, status", [
     ("review", {"a": {"description_collection_status": "complete", "iam_role": "deploy"}}, "review"),
     ("review", {"a": {"description_collection_status": "complete"}}, "review"),
-    ("review", {}, "review"),
+    ("review", {}, "not_applicable"),
     ("review", {"a": {"description_collection_status": "failed"}}, "incomplete"),
     ("warning", {"a": {"description_collection_status": "complete", "iam_role": "deploy"}}, None),
     ("warning", {}, "not_applicable")])
 def test_a_level_review_from_the_ruleset_says_that_a_person_decides(tmp_path, level, stacks, status):
-    """The status is the same as for a rule that depends on a policy (X-103)."""
+    """Without anything to check nobody has to decide (X-103, E-96), and missing data comes before both."""
     path = tmp_path / "level.json"
     path.write_text(json.dumps({"rules": {"cloudformation-stack-with-role.json": [{"enabled": True, "level": level}]}}))
     report = SimpleNamespace(services={"cloudformation": {"regions": {"eu-central-1": {"stacks": stacks}}}},
@@ -106,6 +106,19 @@ def test_a_level_review_from_the_ruleset_says_that_a_person_decides(tmp_path, le
     finding = report.services["cloudformation"]["findings"]["cloudformation-stack-with-role"]
     assert finding["level"] == level and finding.get("assessment_status") == status
     assert "finding_disposition" not in finding
+
+
+@pytest.mark.parametrize("groups, status", [
+    ({"a": {"retention_status": "unlimited", "retention_days": None}}, "review"), ({}, "review"),
+    ({"a": {"retention_status": "unknown", "retention_days": None}}, "incomplete")])
+def test_a_rule_that_depends_on_a_policy_is_for_review_also_without_a_resource(tmp_path, groups, status):
+    path = tmp_path / "policy.json"
+    path.write_text(json.dumps({"rules": {"cloudwatch-log-group-unlimited-retention.json": [
+        {"enabled": True, "level": "review"}]}}))
+    report = _service(groups)
+    run_rules(Ruleset("aws", str(path)), report)
+    finding = report.services["cloudwatch"]["findings"]["cloudwatch-log-group-unlimited-retention"]
+    assert finding["assessment_status"] == status
 
 
 def test_opt_in_retention_threshold_boundary_and_unknown():

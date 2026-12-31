@@ -137,6 +137,8 @@ def add_policy_fields(finding, rule, ruleset):
         else:
             # A custom legacy ruleset cannot silently promote policy-dependent observations to warning/danger.
             finding.update(level='review', finding_disposition='REVIEW')
+            if finding.get('assessment_status') != 'incomplete':
+                finding['assessment_status'] = 'review'
     _add_profile(finding, rule, ruleset)
 
 

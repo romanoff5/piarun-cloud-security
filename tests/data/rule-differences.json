@@ -10,10 +10,10 @@
   {
     "rule": "acm-certificate-with-transparency-logging-disabled",
     "kind": "finding",
-    "number": 26,
-    "digest": "33d49ccde022d464",
-    "reason": "X-89: the level changes, and with it the status (X-103), and nothing else",
-    "decision": "E-94"
+    "number": 25,
+    "digest": "b9505d52aa13aa3a",
+    "reason": "X-89: the level changes, and with it the status (X-103) if a certificate was there, and nothing else",
+    "decision": "E-94, E-96"
   },
   {
     "rule": "filter ec2-instance-with-open-nacls",
