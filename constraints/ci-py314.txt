@@ -10,6 +10,9 @@ pycodestyle==2.15.0
 pyflakes==4.1.0
 mccabe==0.7.0
 pygments==2.21.0
+# Architecture ratchet for JavaScript (both MIT, no dependencies).
+tree-sitter==0.27.0
+tree-sitter-javascript==0.25.0
 # Report E2E gate: Playwright (Apache-2.0) and its dependencies (MIT/PSF, MIT).
 playwright==1.64.1
 greenlet==3.5.6

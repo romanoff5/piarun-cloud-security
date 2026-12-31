@@ -1,8 +1,8 @@
 # 73 — Architecture ratchet: JavaScript functions and dependency direction
 
-Status: needs-info
+Status: done
 Phase: PCI-07, before the new viewer. Size: M. Blocked by: [72](72-ratchet-ci.md).
-Approval: open. See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
+Approval: the owner approved the download of the parser and its use as a test tool on 2027-01-01 (E-103). See the [proposal](../../../docs/pci/PCI-02/ARCHITECTURE-RATCHET.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -16,11 +16,13 @@ The limits also hold for functions of the new viewer, and `piarun` does not impo
 - Import rules: `piarun` never imports `ScoutSuite`; SDKs only in adapters; no cycles. Together with the import checks of PCI-03.
 - Not in scope: inherited scripts beyond their baseline, bundled libraries.
 
-## State (2026-12-31)
+## Result (2027-01-01)
 
 **Import rules: done.** Most of them came with PCI-03. New in `tools/pci_boundaries.py`: modules that import each other, also inside functions; and `importlib.import_module` under another name, `importlib.util`, `importlib.machinery` and `runpy`. One circle was found, between the two modules `coverage_reconciliation*`; their shared functions are in `coverage_sources.py` now.
 
-**JavaScript: waits for the owner**, because a parser is a new dependency and a download. Compared on PyPI on that day:
+**JavaScript: done**, with the definitions in [architecture-ratchet.md](../../../docs/architecture-ratchet.md#javascript). 45 violations of inherited scripts and one tool are in the baseline; no allowance of Python changed. For all 273 functions in 12 files, first and last line, parameters and cyclomatic complexity are the same as with the parser that Node brings along.
+
+Parsers, compared on PyPI:
 
 | Parser | Licence | Newest version | Fits |
 |---|---|---|---|

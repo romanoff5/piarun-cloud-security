@@ -37,7 +37,9 @@ class Ratchet:
         return allowances.from_json(self.repository.read(BASELINE))
 
     def problems(self):
-        return self.wrong_exceptions + allowances.compare(self.baseline(), self.found, self.excepted)
+        missing = [f'The baseline does not cover: {language}. Run "update"'
+                   for language in allowances.not_covered(self.repository.read(BASELINE))]
+        return self.wrong_exceptions + missing + allowances.compare(self.baseline(), self.found, self.excepted)
 
     def followed(self, allowed, commit, needed):
         """Allowances of an earlier commit, at the places where their code is now."""
@@ -50,6 +52,19 @@ class Ratchet:
                if (text := self.repository.read_at(commit, former.get(path, path))) is not None}
         return allowances.relocate(allowed, needed, _contents(old), present)
 
+    def allowed_at(self, text, commit):
+        """The baseline `text` of a commit. For a language that it did not measure yet, the code of the commit is what is allowed.
+
+        So a new language brings in the violations that were there, and no worse or new code with them.
+        """
+        former = {new: old for old, new in self.repository.renamed_since(commit).items()}
+        suffixes = tuple(suffix for name in allowances.not_covered(text) for suffix in metrics.LANGUAGES[name])
+        old = {former.get(path, path) for path in self.sources if suffixes and path.endswith(suffixes)}
+        texts = {path: self.repository.read_at(commit, path) for path in sorted(old)}
+        return allowances.from_json(text) | {
+            (path, symbol, metric): value for path, source in texts.items() if source is not None
+            for symbol, values in metrics.violations(path, source).items() if symbol for metric, value in values.items()}
+
     def loosened_since(self, commit):
         """Problems of the baseline against the one of a commit. The commit that introduces the baseline has none before it."""
         self.repository.require_commit(commit)
@@ -58,12 +73,12 @@ class Ratchet:
             print(f'{commit} has no baseline yet')
             return []
         after = self.baseline()
-        return allowances.loosened(self.followed(allowances.from_json(before), commit, after), after)
+        return allowances.loosened(self.followed(self.allowed_at(before, commit), commit, after), after)
 
     def update(self):
         path = self.repository.root / BASELINE
         new = self.found if not path.exists() else allowances.lowered(
-            self.followed(self.baseline(), 'HEAD', self.found), self.found, self.excepted)
+            self.followed(self.allowed_at(self.repository.read(BASELINE), 'HEAD'), 'HEAD', self.found), self.found, self.excepted)
         path.write_text(allowances.to_json(new), encoding='utf-8', newline='\n')
 
 

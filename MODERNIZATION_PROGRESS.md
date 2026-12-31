@@ -4,9 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Architecture ratchet for JavaScript (2027-01-01)
+
+- Second half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md), E-103. Functions and classes in JavaScript have the limits of AGENTS.md now, measured with `tree-sitter` (MIT, a test tool only). The next step is the new viewer, ticket 41.
+- 45 violations of today's scripts are in the baseline. They can only go down. A new language brings in only what the commit before it had, so no worse code comes in with it.
+- Not measured: TypeScript, and scripts inside HTML files.
+- Checks, Python 3.14 on Windows: the tests of the ratchet; all 273 functions have the same lines, parameters and complexity with the parser of Node. The full suite runs in the CI, which installs the two packages for the first time.
+- Rollback: revert the commit.
+
 ## Import gate: no circles and no hidden imports (2026-12-31)
 
-- First half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md). `tools/pci_boundaries.py` fails if modules of `piarun` import each other, also inside functions, and for loaders under another name. The metrics for JavaScript wait for the approval of a parser.
+- First half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md). `tools/pci_boundaries.py` fails if modules of `piarun` import each other, also inside functions, and for loaders under another name. The metrics for JavaScript are the section above.
 - One circle was there. The functions that `coverage_reconciliation.py` and `coverage_reconciliation_deep.py` share are in `coverage_sources.py` now. Own code, moved without a change; no finding changes.
 - Checks, Python 3.14 on Windows: 27 tests of the gate, 7 of them failed before; the test files of the two modules. The full suite runs in the CI.
 - Rollback: revert the commit.

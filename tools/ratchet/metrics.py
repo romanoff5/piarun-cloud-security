@@ -5,10 +5,13 @@ import re
 
 from mccabe import PathGraphingAstVisitor
 
+from tools.ratchet import javascript
+
 
 LIMITS = {'file_lines': 200, 'function_lines': 50, 'class_lines': 150, 'cyclomatic': 10, 'cognitive': 15, 'nesting': 4,
           'parameters': 5}
 FILE = ''  # The symbol that stands for the whole file.
+LANGUAGES = {'javascript': ('.js', '.mjs', '.cjs'), 'python': ('.py',)}  # With metrics for functions and classes.
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 SCOPES = (*FUNCTIONS, ast.ClassDef)
 NESTED_COST = (ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.IfExp, ast.Match)
@@ -86,10 +89,12 @@ def count_lines(text):
 
 
 def measure(path, text):
-    """{symbol: {metric: value}}. Files that are not Python have a length only."""
+    """{symbol: {metric: value}}. Files in other languages than LANGUAGES have a length only."""
     found = {FILE: {'file_lines': count_lines(text)}}
     if path.endswith('.py'):
         found.update((name, _measure_symbol(node)) for name, node in _numbered(ast.parse(text, path)))
+    if path.endswith(LANGUAGES['javascript']):
+        found.update(javascript.measure(path, text))
     return found
 
 
@@ -108,6 +113,8 @@ def contents(path, text):
         for name, node in _numbered(ast.parse(text, path)):
             source = _plain('\n'.join(lines[node.lineno - 1:node.end_lineno]))
             found[name] = re.sub(r'\b(def|class) \w+', r'\1', source, count=1)
+    if path.endswith(LANGUAGES['javascript']):
+        found.update((name, _plain(source)) for name, source in javascript.contents(path, text).items())
     return found
 
 

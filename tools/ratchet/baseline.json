@@ -8,6 +8,10 @@
   "nesting": 4,
   "parameters": 5
  },
+ "measured": [
+  "javascript",
+  "python"
+ ],
  "violations": {
   "ScoutSuite/__main__.py": {
    "": {
@@ -203,16 +207,118 @@
   "ScoutSuite/output/data/inc-scoutsuite/helpers.js": {
    "": {
     "file_lines": 579
+   },
+   "registerHelper()#49": {
+    "cognitive": 64
+   },
+   "registerHelper().sort()": {
+    "cognitive": 47,
+    "cyclomatic": 18
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/navigation.js": {
+   "anonymous": {
+    "cognitive": 76,
+    "function_lines": 99
+   },
+   "anonymous.syncNavigation": {
+    "cognitive": 20
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/pagination.js": {
+   "loadFirstPageEverywhere": {
+    "cognitive": 21
+   }
+  },
+  "ScoutSuite/output/data/inc-scoutsuite/report_sanitizer.js": {
+   "anonymous": {
+    "cognitive": 187,
+    "function_lines": 190
+   },
+   "anonymous.parseScoutAction": {
+    "cognitive": 38,
+    "cyclomatic": 16
+   },
+   "anonymous.sanitizeReportHTML": {
+    "cognitive": 58,
+    "cyclomatic": 17,
+    "function_lines": 52,
+    "nesting": 5
    }
   },
   "ScoutSuite/output/data/inc-scoutsuite/scan_history.js": {
    "": {
     "file_lines": 486
+   },
+   "anonymous": {
+    "cognitive": 299,
+    "function_lines": 480
+   },
+   "anonymous.compare": {
+    "cognitive": 16
+   },
+   "anonymous.findFacts": {
+    "cognitive": 26
+   },
+   "anonymous.findFacts.visit": {
+    "cognitive": 18
+   },
+   "anonymous.inspect": {
+    "cognitive": 24
+   },
+   "anonymous.observations": {
+    "cognitive": 51,
+    "cyclomatic": 12
+   },
+   "anonymous.render": {
+    "cognitive": 47,
+    "function_lines": 66
+   },
+   "anonymous.semantic": {
+    "cognitive": 21
    }
   },
   "ScoutSuite/output/data/inc-scoutsuite/scoutsuite.js": {
    "": {
     "file_lines": 1582
+   },
+   "addTemplate": {
+    "cognitive": 32,
+    "cyclomatic": 19,
+    "function_lines": 58,
+    "parameters": 6
+   },
+   "addTemplates": {
+    "parameters": 6
+   },
+   "downloadAsCsv": {
+    "cognitive": 19
+   },
+   "findEC2ObjectByAttr": {
+    "cognitive": 24,
+    "nesting": 5
+   },
+   "loadConfig": {
+    "cognitive": 36,
+    "cyclomatic": 18,
+    "function_lines": 87
+   },
+   "makeTitle": {
+    "function_lines": 74
+   },
+   "onPageLoad": {
+    "cognitive": 25,
+    "function_lines": 79
+   },
+   "onPageLoad.click()": {
+    "function_lines": 63
+   },
+   "showFindings": {
+    "cognitive": 22
+   },
+   "updateDOM": {
+    "cognitive": 16,
+    "function_lines": 93
    }
   },
   "ScoutSuite/output/html.py": {
@@ -2189,6 +2295,11 @@
    "run_browser_checks": {
     "cognitive": 17,
     "function_lines": 314
+   }
+  },
+  "tools/verify_report_templates.js": {
+   "inspect": {
+    "cognitive": 39
    }
   },
   "tools/verify_sqlite_http.py": {
