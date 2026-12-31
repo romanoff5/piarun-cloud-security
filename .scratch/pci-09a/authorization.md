@@ -52,3 +52,12 @@ owner chooses an explicit compatibility period for the current committed-main de
 | Authentication compatibility and scope | Explicit CLI, device-code, service principal, file and managed identity paths; keep password auth only in compatibility through the approved window. Confirm tenant/subscription selector design and separate Graph/PIM/management group grants. | Any auth default change, deprecation deadline, extra credential mode, external app registration or additional grant bundle. |
 | Packaging, fallback and switching | Keep AWS-only independent, use ticket 48 conventions for Azure profile, switch opt-in first. Agree fallback window and decision records before default switch, retirement or licence change. | Shared integration, production default and legacy retirement. Technical approval does not authorize distribution or licensing changes. |
 | External verification | Continue offline by default. If desired later, name disposable account/tenant, operations, regions, cost and cleanup on a separate authorization. | Any live assessment. A branch approval never authorizes one. |
+
+## Collector assignment (2026-12-31)
+
+The owner accepted the [isolated foundation review](foundation-review.md) and assigned implementation of PCI-09A.08–19 on
+`ticket-50`. The branch started this work at `1761c37a` with its original recorded base. Independent writers use Microsoft
+documentation, documented SDK/API contracts and approved requirements. Validation uses synthetic fixtures and mocked
+transports. This assignment permits no live cloud call, GitHub Actions, deployment, push, merge, default switch or changes
+to another provider or shared production contracts. Preview APIs, broader credential grants and changes to global SDK pins
+need separate owner approval. Ticket 49 still gates formal parent acceptance and any production integration.
