@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Five more texts about open groups claim only what the rule sees (2026-12-31)
+
+- X-125 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 124](.scratch/pci-01r/issues/124-open-group-texts.md), E-100: the rules for DB security groups, Redshift cluster security groups, ICMP, port ranges and other open ports.
+- **Before:** the texts said that strangers can reach the resources behind an open group. **After:** they say that the group is open, and that the use of the group and the other settings on the way are not checked.
+- Two more sentences of advice: AWS Batch, AWS Glue and Amazon ECS can keep the ID of an unused group, and an open connection can outlast a changed rule.
+- Titles, IDs, levels, conditions and proofs are the same. A separate writer wrote the texts from a [requirement](.scratch/pci-06/open-group-texts-requirement.md), with [notes](.scratch/pci-06/open-group-texts-notes.md).
+- Checks: in the recorded findings and result files only texts and references of these seven rules differ; the comparison of the rules (3,990 approved differences, 0 problems); no copied text; the whole test suite in six processes (8,976 of 8,977 tests pass; the other one is about symbolic links and cannot run on this laptop). The CI has not run. Rollback: revert the commit.
+
 ## The text about an open port in a used group claims only what the rule sees (2026-12-31)
 
 - X-124 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 123](.scratch/pci-01r/issues/123-port-in-use-text.md), E-99. Rule `ec2-security-group-opens-known-port-to-all-in-use`, only in the ruleset `detailed`.

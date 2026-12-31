@@ -1,11 +1,13 @@
 {
     "description": "Security Group With ICMP or ICMPv6 Allowed From Any Address",
-    "rationale": "Strangers can find out which addresses of this group answer, for example with <code>ping</code>, and use the result as a first map of the network. This opens no service. Some ICMP messages are useful, above all the one that tells a sender that its packets are too large, and if it does not arrive, connections can stall; which types the group allows is not examined.",
+    "rationale": "The group accepts ICMP or ICMPv6 from all IPv4 or all IPv6 addresses, which opens no service. Strangers can use the answers, for example to <code>ping</code>, as a first map of the network, but only from resources that use the group, have a public address and a route, and are not shielded by a network ACL; none of this is checked. Some ICMP messages are useful, above all the one that tells a sender that its packets are too large, and if it does not arrive, connections can stall; which types the group allows is not examined.",
     "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the source ranges or security groups that need access. If the rule exists for path MTU discovery, allow only ICMP type 3 code 4 (\"fragmentation needed\") and, for IPv6, ICMPv6 \"packet too big\".",
     "references": [
         "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
     ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",

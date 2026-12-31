@@ -1,10 +1,13 @@
 {
     "description": "Security Group Without a Known Use",
     "rationale": "Nothing that the scan has read uses this group, so its rules protect or open nothing at the moment. Somebody can choose it later because the name fits, and then ports are open that nobody has reviewed for a long time. This is no proof that the group is free: a launch template, or a service outside of the scan, may still refer to it.",
-    "remediation": "Confirm that no launch template, Auto Scaling group, other security group or infrastructure code refers to the group, then delete it. Remove it from the infrastructure code first, or it will be created again.",
+    "remediation": "Confirm that no launch template, Auto Scaling group, other security group or infrastructure code refers to the group. Some services store the IDs of security groups even if they run nothing at the moment, so look also at the compute environments of AWS Batch, the connections of AWS Glue and the services of Amazon ECS. Then delete the group, but remove it from the infrastructure code first, or it will be created again.",
     "references": [
         "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
-        "https://docs.aws.amazon.com/vpc/latest/userguide/deleting-security-groups.html"
+        "https://docs.aws.amazon.com/vpc/latest/userguide/deleting-security-groups.html",
+        "https://docs.aws.amazon.com/batch/latest/APIReference/API_ComputeResource.html",
+        "https://docs.aws.amazon.com/glue/latest/webapi/API_PhysicalConnectionRequirements.html",
+        "https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_AwsVpcConfiguration.html"
     ],
     "dashboard_name": "Security groups",
     "path": "ec2.regions.id.vpcs.id.security_groups.id",

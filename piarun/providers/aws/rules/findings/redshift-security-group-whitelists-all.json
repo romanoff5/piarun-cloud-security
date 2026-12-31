@@ -1,6 +1,6 @@
 {
     "description": "Whole Internet Allowed by a Redshift Cluster Security Group",
-    "rationale": "From any address, a client can reach the database port of a cluster that uses this cluster security group, and then try to log in. The group lets in all of IPv4 or IPv6, either through the reported range or because several ranges add up to that. It has an effect only on clusters outside a VPC, the old way to run them; for a cluster in a VPC the VPC security groups count, and this rule does not read them.",
+    "rationale": "This cluster security group lets in all of IPv4 or IPv6, either through the reported range or because several ranges add up to that. Strangers can then try to log in to a cluster that uses the group, if they can get to its database port at all; the rule looks for no such cluster and tests no connection. The group has an effect only on clusters outside a VPC, the old way to run them; for a cluster in a VPC the VPC security groups count, and this rule does not read them.",
     "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the client addresses that need access. Cluster security groups belong to the retired EC2-Classic platform: run the cluster in a VPC and control access with VPC security groups.",
     "references": [
         "https://docs.aws.amazon.com/redshift/latest/APIReference/API_ClusterSecurityGroup.html",

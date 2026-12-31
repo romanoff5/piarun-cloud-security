@@ -1,6 +1,6 @@
 {
     "description": "DB Security Group Whose IP Ranges Let In Every Address",
-    "rationale": "A DB instance with this DB security group accepts connections from the whole internet, so only the database login protects its data. The reported range covers all of IPv4 or IPv6, alone or together with other ranges of the group. DB security groups work only for DB instances outside a VPC, on EC2-Classic, which AWS retired in 2022: this can be a leftover that no instance uses, and the rule does not check that.",
+    "rationale": "The reported range covers all of IPv4 or IPv6, alone or together with other ranges, so this DB security group lets every one of them in. If an instance uses the group and nothing else is in the way, only the database login protects its data. DB security groups work only for DB instances outside a VPC, on EC2-Classic, which AWS retired in 2022: this can be a leftover, and the rule checks neither the use of the group nor whether an instance can be reached.",
     "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the application addresses. DB security groups belong to the retired EC2-Classic platform: move the instance to a VPC and control access with VPC security groups.",
     "references": [
         "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBSecurityGroup.html",

@@ -1,10 +1,12 @@
 {
     "description": "Security Group With Other _ARG_0_ Ports Allowed From Any Address",
-    "rationale": "Strangers can send traffic to the resources of this group on a _ARG_0_ port, or on a range of ports, that most systems do not offer to the public. This can be a tool for administration or a test that somebody forgot, but also a service that is meant for everybody. Web ports, and those for which another rule exists, are left out unless they are part of a range; the rule knows only the number of the port and not what listens there.",
+    "rationale": "The group accepts traffic from all IPv4 or all IPv6 addresses on a _ARG_0_ port, or on a range of ports, that most systems do not offer to the public. This can be a tool for administration or a test that somebody forgot, but also a service that is meant for everybody. Web ports, and those for which another rule exists, are left out unless they are part of a range; the rule knows only the number of the port, and not what listens there, whether the group is in use, or whether a public address, a route and the network ACL let strangers through.",
     "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the source ranges or security groups that need access. If the service must be public, put it behind a load balancer or CloudFront with AWS WAF and record the exception.",
     "references": [
         "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
     ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",

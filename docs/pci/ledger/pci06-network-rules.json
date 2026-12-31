@@ -68,7 +68,8 @@
     "Fields that are ours or are data stay: evidence, IDs, items, mappings, and the texts and conditions that were not inherited",
     "The levels of the rules change in an own commit, as the owner approved",
     "X-119 is repaired by the same writer with ticket 119 (E-95), from .scratch/pci-06/group-name-requirement.md. Only the type of one field in the proof of two rules changes, so that every name of a group counts as read",
-    "X-121 is repaired by the same writer with ticket 120 (E-97), from .scratch/pci-06/default-group-use-requirement.md. The proof of ec2-default-security-group-in-use asks one more field"
+    "X-121 is repaired by the same writer with ticket 120 (E-97), from .scratch/pci-06/default-group-use-requirement.md. The proof of ec2-default-security-group-in-use asks one more field",
+    "X-125 is repaired by the same writer with ticket 124 (E-100), from .scratch/pci-06/open-group-texts-requirement.md: the rationales of the rules for ICMP, port ranges and other ports, and one more piece of advice for unused groups"
   ],
   "author": {
     "responsible": "Repository owner",

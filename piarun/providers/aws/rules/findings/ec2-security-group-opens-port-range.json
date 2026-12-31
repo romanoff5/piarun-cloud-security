@@ -1,10 +1,12 @@
 {
     "description": "Security Group With an Inbound Rule for a Range of Ports",
-    "rationale": "All ports of the range are open to the source of this permission, whether or not anything is meant to answer there. A program that starts to listen on one of them is reachable at once, without another look at the security group. Some services do need a range; the rule knows neither which ports are in use nor how narrow the source is.",
+    "rationale": "The group opens all ports of the range to the source of this permission, whether or not anything is meant to answer there. If a program starts to listen on one of them, nobody has to look at the security group again before the source can get to it, unless a network ACL, a missing route or, from the internet, a missing public address is in the way. Some services do need a range; the rule knows neither which ports are in use nor how narrow the source is, and it checks neither those other settings nor the use of the group.",
     "remediation": "Replace the range with the individual ports the workload serves. If the range is required, for example for passive FTP or RPC, keep it as narrow as possible and limit the source.",
     "references": [
         "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
     ],
     "dashboard_name": "Rules",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
