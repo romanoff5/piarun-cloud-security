@@ -123,7 +123,7 @@
   },
   "ScoutSuite/core/findings_report.py": {
    "": {
-    "file_lines": 362
+    "file_lines": 354
    },
    "_finding_rows": {
     "cognitive": 34
@@ -354,10 +354,10 @@
   },
   "ScoutSuite/providers/base/provider.py": {
    "": {
-    "file_lines": 457
+    "file_lines": 456
    },
    "BaseProvider": {
-    "class_lines": 448
+    "class_lines": 447
    },
    "BaseProvider._go_to_and_do": {
     "cognitive": 31,
