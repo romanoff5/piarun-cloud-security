@@ -218,17 +218,17 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 37,
-    "digest": "7b98e8cf6da57b67",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "number": 41,
+    "digest": "e126c7cc5f0a3b03",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 37,
-    "digest": "9b1c5a2347a86d5a",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups and for networks of AWS outside of the US are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "number": 41,
+    "digest": "e833ebcd8714b88a",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
     "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
@@ -1238,5 +1238,37 @@
     "digest": "42f3b76eb5aed096",
     "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
     "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-human-user-with-managed-policies",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "1bfae375086cd71a",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-service-user-with-password",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "46f84be63ac0d2ad",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-user-not-in-category-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "a1b9fa71cca81d3d",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-user-not-in-common-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "abaebced2bbf4bf3",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
   }
 ]

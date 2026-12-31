@@ -1,9 +1,5 @@
 {
   "texts": {
-    "ScoutSuite/providers/aws/rules/findings/iam-human-user-with-policies.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/iam-service-user-with-password.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/iam-user-not-in-category-group.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/iam-user-not-in-common-group.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/default.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/rulesets/detailed.json": "Inherited, not written anew yet"
@@ -43,7 +39,6 @@
     "ScoutSuite/providers/aws/rules/findings/elbv2-no-deletion-protection.json": "Written anew without the inherited file (ticket 34), and equal: an attribute is a pair of a name and a text, and both are compared exactly",
     "ScoutSuite/providers/aws/rules/findings/iam-group-with-inline-policies.json": "Written anew without the inherited file (ticket 33), and equal: one entry of the collector: is it there, and is it empty",
     "ScoutSuite/providers/aws/rules/findings/iam-group-with-no-users.json": "Written anew without the inherited file (ticket 33), and equal: one list, and is it empty",
-    "ScoutSuite/providers/aws/rules/findings/iam-human-user-with-policies.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-inline-policy-allows-NotActions.json": "Written anew without the inherited file (ticket 33), and equal: an accepted sample (E-71). The fields that a policy statement of AWS has, each asked once",
     "ScoutSuite/providers/aws/rules/findings/iam-inline-policy-allows-non-sts-action.json": "Written anew without the inherited file (ticket 33), and equal: the fields that a policy statement of AWS has, each asked once",
     "ScoutSuite/providers/aws/rules/findings/iam-managed-policy-no-attachments.json": "Written anew without the inherited file (ticket 33), and equal: one object, and is it empty",
@@ -58,10 +53,7 @@
     "ScoutSuite/providers/aws/rules/findings/iam-root-account-used-recently.json": "Written anew without the inherited file (ticket 33), and equal: the name of the root user in the credential report, and one date, for which no value has to be secure",
     "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-certs.json": "Written anew without the inherited file (ticket 33), and equal: the name of the root user in the credential report, and two fields that are true or false",
     "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-keys.json": "Written anew without the inherited file (ticket 33), and equal: the name of the root user in the credential report, and two fields that are true or false",
-    "ScoutSuite/providers/aws/rules/findings/iam-service-user-with-password.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-user-no-key-rotation.json": "Written anew without the inherited file (ticket 33), and equal: the status and the age of a key, each compared with its argument",
-    "ScoutSuite/providers/aws/rules/findings/iam-user-not-in-category-group.json": "Inherited, not written anew yet",
-    "ScoutSuite/providers/aws/rules/findings/iam-user-not-in-common-group.json": "Inherited, not written anew yet",
     "ScoutSuite/providers/aws/rules/findings/iam-user-with-policies.json": "Written anew without the inherited file (ticket 33), and equal: one entry of the collector: is it there, and is it empty",
     "ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json": "Written anew without the inherited file (ticket 33), and equal: an accepted sample (E-71). A password and a list of devices, each asked once",
     "ScoutSuite/providers/aws/rules/findings/kms-cmk-rotation-disabled.json": "Written anew without the inherited file (ticket 33), and equal: four facts of AWS KMS about a key, each asked once",

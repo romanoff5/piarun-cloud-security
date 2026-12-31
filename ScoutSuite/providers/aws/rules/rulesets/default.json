@@ -542,17 +542,6 @@
                 "level": "warning"
             }
         ],
-        "iam-human-user-with-policies.json": [
-            {
-                "args": [
-                    "_LIST_(AllHumanUsers)",
-                    "managed",
-                    "policies"
-                ],
-                "enabled": false,
-                "level": "danger"
-            }
-        ],
         "iam-inline-policy-allows-NotActions.json": [
             {
                 "args": [
@@ -799,15 +788,6 @@
                 "level": "danger"
             }
         ],
-        "iam-service-user-with-password.json": [
-            {
-                "args": [
-                    "_LIST_(AllHeadlessUsers)"
-                ],
-                "enabled": false,
-                "level": "warning"
-            }
-        ],
         "iam-unused-credentials-not-disabled.json": [
             {
                 "args": [
@@ -833,24 +813,6 @@
                 ],
                 "enabled": true,
                 "level": "warning"
-            }
-        ],
-        "iam-user-not-in-category-group.json": [
-            {
-                "args": [
-                    "_LIST_(AllHumanUsers, AllHeadlessUsers)"
-                ],
-                "enabled": false,
-                "level": "danger"
-            }
-        ],
-        "iam-user-not-in-common-group.json": [
-            {
-                "args": [
-                    "_LIST_(AllUsers)"
-                ],
-                "enabled": false,
-                "level": "danger"
             }
         ],
         "iam-user-unused-access-key-initial-setup.json": [
