@@ -15,20 +15,29 @@ from piarun.model import Results
 RESULTS, EXCEPTIONS = 'scoutsuite_results =', 'exceptions ='  # The first line of each kind of file.
 
 
-def assigned(content: bytes, first_line: str, name: str, limits: Limits) -> Any:
-    """What a file gives to its variable. name: of the file, for messages. An editor may have put a byte order mark first."""
+def _parts(content: bytes, name: str) -> tuple[bool, str]:
+    """(whether the first line is that of results, the rest). An editor may have put a byte order mark first."""
     try:
         head, _, body = content.decode('utf-8-sig').partition('\n')
     except UnicodeDecodeError:
         raise SchemaError(name, 'not UTF-8') from None
-    if head.split() != first_line.split():
-        raise SchemaError(name, f'the first line is not "{first_line}"')
-    return parse(body, limits, name)
+    return ''.join(head.split()) == ''.join(RESULTS.split()), body
 
 
 def javascript_payload(content: bytes, name: str, limits: Limits) -> Any:
-    """The object in the bytes of a results file."""
-    return assigned(content, RESULTS, name, limits)
+    """The object in the bytes of a results file. name: of the file, for messages."""
+    is_results, body = _parts(content, name)
+    if not is_results:
+        raise SchemaError(name, f'the first line is not "{RESULTS}"')
+    return parse(body, limits, name)
+
+
+def exceptions_payload(content: bytes, name: str, limits: Limits) -> Any:
+    """The object in the bytes of a file of exceptions. People write it too, so any first line but that of results will do."""
+    is_results, body = _parts(content, name)
+    if is_results:
+        raise SchemaError(name, 'has results and no exceptions')
+    return parse(body, limits, name)
 
 
 def read_javascript(path: Path, limits: Limits = Limits()) -> Saved:
@@ -40,11 +49,13 @@ def write_javascript(path: Path, results: Results, carried: Carried | None = Non
     replace_file(path, javascript_writer(RESULTS, to_schema_1(results, carried)))
 
 
-def javascript_writer(first_line: str, value: Any) -> Callable[[Path], None]:
+def javascript_writer(first_line: str, value: Any, indent: int | None = None) -> Callable[[Path], None]:
     """Fills a new file. A value that JSON does not have is an error now, before there is a file."""
-    text = f'{first_line}\n{dump(value)}\n'
-    return lambda target: _write(target, text)
+    return text_writer(f'{first_line}\n{dump(value, indent=indent)}\n')
 
 
-def _write(target: Path, text: str) -> None:
-    target.write_text(text, encoding='ascii', newline='\n')
+def text_writer(text: str) -> Callable[[Path], None]:
+    def write(target: Path) -> None:
+        target.write_text(text, encoding='ascii', newline='\n')
+
+    return write

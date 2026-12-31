@@ -11,10 +11,10 @@ import io
 import json
 from pathlib import Path
 
+from ScoutSuite.bridge.report_files import load_saved_results
 from ScoutSuite.core.earlier_run import RULE_EVALUATION_REASON_CODES
 from ScoutSuite.core.item_identity import counterpart, item_key, steps
 from ScoutSuite.core.run_differences import warnings_about
-from ScoutSuite.output.result_encoder import SqlLiteEncoder, validate_results
 
 ROW_SCHEMA = 'scoutsuite-finding-row-v1'
 COMPARISON_SCHEMA = 'scoutsuite-findings-comparison-v1'
@@ -31,15 +31,7 @@ PROVIDER_NAMES = {'aws': 'AWS', 'azure': 'MS Azure', 'gcp': 'GCP'}
 
 def load_results(path):
     """Load a RESULTS file: .js or .json text, or an SQLite .db report."""
-    path = Path(path)
-    if path.suffix.lower() == '.db':
-        return SqlLiteEncoder().load_from_file('RESULTS', str(path))
-    text = path.read_text(encoding='utf-8')
-    if not text.lstrip().startswith('{'):
-        first, _, text = text.partition('\n')
-        if first.strip() != 'scoutsuite_results =':
-            raise ValueError('Not a results file of this scanner')
-    payload = validate_results(json.loads(text))
+    payload = load_saved_results(path)
     if not isinstance(payload.get('services'), dict) or not isinstance(payload.get('provider_code'), str):
         raise ValueError('Not a results file of this scanner')
     return payload

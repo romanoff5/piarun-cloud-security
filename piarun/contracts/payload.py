@@ -9,8 +9,8 @@ from typing import Any
 
 from piarun.contracts.checks import VERSION, SchemaError, required, typed
 from piarun.contracts.files import read_content
-from piarun.contracts.javascript import EXCEPTIONS, assigned, javascript_payload
-from piarun.contracts.json_text import Limits, check_depth
+from piarun.contracts.javascript import exceptions_payload, javascript_payload
+from piarun.contracts.json_text import Limits, check_depth, parse
 from piarun.contracts.plain import plain
 from piarun.contracts.schema_1 import SUCCESS
 from piarun.contracts.sqlite import sqlite_payload
@@ -41,14 +41,27 @@ def read_payload(path: Path, limits: Limits = Limits()) -> dict[str, Any]:
     A tree of schema 0 has no collection_status. Nobody knows what its scan did not see, so it is never complete.
     """
     payload = typed(payload_in(read_content(path, limits), path.name, limits), dict, 'results')
+    schema_of(payload)
     check_depth(payload, limits, 'results')
+    return payload
+
+
+def read_bare_payload(path: Path, limits: Limits = Limits()) -> dict[str, Any]:
+    """As read_payload, also for a file with the object alone, which some tools save. Raises SchemaError and OSError."""
+    content = read_content(path, limits)
+    if not content[:99].lstrip().startswith(b'{'):
+        return read_payload(path, limits)
+    try:
+        payload = parse(content.decode('utf-8'), limits, path.name)
+    except UnicodeDecodeError:
+        raise SchemaError(path.name, 'not UTF-8') from None
     schema_of(payload)
     return payload
 
 
 def read_exceptions(path: Path, limits: Limits = Limits()) -> dict[str, Any]:
     """{service: {rule: [item path]}} of a file that a user or a report has. Raises SchemaError and OSError."""
-    return typed(assigned(read_content(path, limits), EXCEPTIONS, path.name, limits), dict, path.name)
+    return typed(exceptions_payload(read_content(path, limits), path.name, limits), dict, path.name)
 
 
 def _check_claims(payload: dict[str, Any], unreadable: list[str]) -> None:

@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 from azure.mgmt.sql import SqlManagementClient
 from google.cloud import kms_v1, monitoring_v3
 
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
+from piarun.contracts.plain import plain
 from ScoutSuite.providers.azure.facade.sqldatabase import SQLDatabaseFacade, _normalize_sql
 from ScoutSuite.providers.azure.resources.sqldatabase.database_threat_detection_policies import (
     DatabaseThreatDetectionPolicies,
@@ -147,7 +147,7 @@ def test_azure_sql_sdk4_properties_are_flattened_and_reportable():
     server.clear()
     server._parse_policies(model)
     assert server['alerts_enabled'] is True
-    assert ScoutResultEncoder.to_dict({'policy': model})['policy']['retention_days'] == 30
+    assert plain({'policy': model})['policy']['retention_days'] == 30
 
     client = Mock()
     client.database_security_alert_policies.get.return_value = raw

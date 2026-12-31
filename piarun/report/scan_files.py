@@ -1,4 +1,4 @@
-"""The data files of one report: their names, and writing them together."""
+"""The data files of one report: their names, their content, and writing them together."""
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -7,14 +7,16 @@ import enum
 from pathlib import Path
 from typing import Any
 
-from piarun.contracts.files import replace_files
-from piarun.contracts.javascript import EXCEPTIONS, RESULTS, javascript_writer
+from piarun.contracts.files import Write, replace_files
+from piarun.contracts.javascript import EXCEPTIONS, RESULTS, javascript_writer, text_writer
+from piarun.contracts.json_text import dump
 from piarun.contracts.payload import results_payload
 from piarun.contracts.plain import plain
 from piarun.contracts.sqlite import sqlite_writer
 
 
 FOLDER = 'scoutsuite-results'
+READABLE = 4  # Spaces for each level in a file that people read.
 
 
 class Format(enum.Enum):
@@ -30,26 +32,48 @@ class ScanFiles:
 
     folder: Path
     name: str
+    stored: Format = Format.JAVASCRIPT
 
-    def results(self, stored: Format) -> Path:
-        return self.folder / FOLDER / f'scoutsuite_results_{self.name}.{stored.value}'
+    @property
+    def results(self) -> Path:
+        return self.folder / FOLDER / f'scoutsuite_results_{self.name}.{self.stored.value}'
 
     @property
     def exceptions(self) -> Path:
         return self.folder / FOLDER / f'scoutsuite_exceptions_{self.name}.js'
 
+    @property
+    def errors(self) -> Path:
+        return self.folder / FOLDER / f'scoutsuite_errors_{self.name}.json'
 
-def _results_writer(collected: dict[str, Any], stored: Format) -> Callable[[Path], None]:
-    payload = results_payload(collected)
-    return sqlite_writer(payload) if stored is Format.SQLITE else javascript_writer(RESULTS, payload)
 
+@dataclasses.dataclass(frozen=True, slots=True)
+class Content:
+    """What a scan leaves, with values as the collectors made them.
 
-def write_scan(files: ScanFiles, collected: dict[str, Any], exceptions: dict[str, Any], stored: Format) -> None:
-    """Write results and exceptions, both or none of them. Raises SchemaError and OSError.
-
-    collected: the fields of schema 1 with values as the collectors left them. It is not changed.
+    collected: the fields of schema 1. exceptions: {service: {rule: [item path]}}. errors: those that the scan logged.
     """
-    writers = {files.results(stored): _results_writer(collected, stored),
-               files.exceptions: javascript_writer(EXCEPTIONS, plain(exceptions))}
+
+    collected: dict[str, Any]
+    exceptions: dict[str, Any]
+    errors: list[Any] = dataclasses.field(default_factory=list)
+
+
+def _writers(files: ScanFiles, content: Content, indent: int | None) -> dict[Path, Write]:
+    payload = results_payload(content.collected)
+    stored = sqlite_writer(payload) if files.stored is Format.SQLITE else javascript_writer(RESULTS, payload, indent)
+    writers = {files.results: stored, files.exceptions: javascript_writer(EXCEPTIONS, plain(content.exceptions), indent)}
+    if content.errors:  # An error can hold an object of an SDK. It is for people, and the results have the gap.
+        writers[files.errors] = text_writer(dump(plain(content.errors, []), indent=READABLE) + '\n')
+    return writers
+
+
+def write_scan(files: ScanFiles, content: Content, indent: int | None = None,
+               wanted: Callable[[Path], bool] = lambda path: True) -> None:
+    """Write results, exceptions and, if there are any, errors: all or none of them. Raises SchemaError and OSError.
+
+    wanted: is asked for each file, in this order, after everything is known to be writable. The others stay as they are.
+    """
+    writers = {path: write for path, write in _writers(files, content, indent).items() if wanted(path)}
     (files.folder / FOLDER).mkdir(parents=True, exist_ok=True)
     replace_files(writers)

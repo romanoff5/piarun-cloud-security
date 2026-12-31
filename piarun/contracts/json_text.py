@@ -67,9 +67,9 @@ def parse(text: str, limits: Limits, where: str) -> Any:
     return value
 
 
-def dump(value: Any, separators: tuple[str, str] = SPACED) -> str:
-    """One line in ASCII with sorted names, so that equal content gives equal text."""
-    return json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False, separators=separators)
+def dump(value: Any, separators: tuple[str, str] = SPACED, indent: int | None = None) -> str:
+    """ASCII with sorted names, so that equal content gives equal text. One line, or with an indent a line for each value."""
+    return json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False, separators=separators, indent=indent)
 
 
 def thaw(value: Any) -> Any:

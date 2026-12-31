@@ -2,10 +2,12 @@
 import ast
 import builtins
 import json
+from pathlib import Path
 
 import pytest
 
-from ScoutSuite.output import atomic_file, html, result_encoder
+from piarun.contracts import files as contract_files
+from ScoutSuite.output import atomic_file, html
 from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
@@ -80,13 +82,13 @@ def test_a_failed_write_ends_the_scan_with_109(tmp_path, monkeypatch, result_for
     if broken == 'page':
         monkeypatch.setattr(html, 'write_text', fail)
     else:
-        original = result_encoder.ScoutResultEncoder.save_to_file
-        monkeypatch.setattr(result_encoder.ScoutResultEncoder, 'save_to_file', lambda self, content, kind, *rest: (
-            fail() if kind == broken else original(self, content, kind, *rest)))
+        original = contract_files.os.replace
+        monkeypatch.setattr(contract_files.os, 'replace', lambda source, target: (
+            fail() if f'scoutsuite_{broken.lower()}_' in Path(target).name else original(source, target)))
     run = scanner.scan_aws(account, ['sqs'], tmp_path, result_format=result_format, strict_completeness=True)
     assert run.exit_code == 109
     assert set(contents(tmp_path)) == set(before) and (tmp_path / 'synthetic.html').stat().st_size > 1000
-    if broken == 'RESULTS':
+    if broken != 'page':  # Results and exceptions belong together.
         assert contents(tmp_path) == before
 
 

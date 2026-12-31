@@ -71,6 +71,9 @@ def check_bridge(provider, ruleset):
     assert statuses and statuses == ['incomplete'] * len(ruleset.rules), provider
 
 
+NOTHING = SimpleNamespace(services={}, service_list=[], collection_status={'status': 'partial', 'complete': False, 'issues': []})
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, required=True)
@@ -167,7 +170,7 @@ def main():
                     assert evidence.read(rule, ())['assessment_status'] == 'not_applicable', rule.filename
             with tempfile.TemporaryDirectory() as report_dir:
                 report = ScoutReport(provider, 'synthetic', report_dir)
-                output = report.save(SimpleNamespace(services={}, service_list=[]), {}, force_write=True)
+                output = report.save(NOTHING, {}, force_write=True)
                 assert Path(output).is_file()
                 assert report.encoder.load_from_file('RESULTS')['services'] == {}
         assert not ERRORS_LIST

@@ -58,7 +58,7 @@
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session had not opened ScoutSuite/output/result_encoder.py, ScoutSuite/output/html.py or their history when it wrote these files and their tests. It has seen the names and parameters of their public functions, which Python listed, file names from searches, and the calls in tests"
+    "detail": "The session never opened ScoutSuite/output/result_encoder.py or its history. It has seen the names and parameters of its public functions, which Python listed, and its answers to test values. Until commit 'Independent code writes and reads the files of a report' it had not opened ScoutSuite/output/html.py either. After that commit it read html.py, output/utils.py and core/exceptions.py to connect them. The file of errors, the text with indents and the question for each file were added to scan_files.py after that, from the observed files and the contract"
   },
   "reviewer": "pending",
   "limits": "They say what the files must be. That today's viewer opens them is shown by the browser gates"

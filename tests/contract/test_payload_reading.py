@@ -81,7 +81,7 @@ def test_no_file_a_folder_and_too_large_a_file(tmp_path, read):
         read(tmp_path / 'large', Limits(size=10))
 
 
-@pytest.mark.parametrize('head', ['exceptions =', 'exceptions = ', '\ufeffexceptions =', 'exceptions =\r'])
+@pytest.mark.parametrize('head', ['exceptions =', 'exceptions = ', '\ufeffexceptions =', 'exceptions =\r', 'var exceptions =', '// ours'])
 def test_exceptions_that_somebody_edited(tmp_path, head):
     path = tmp_path / 'exceptions.js'
     path.write_text(head + '\n{"s3":\n {"rule": ["s3.buckets.Größe"]}}\n', encoding='utf-8', newline='')

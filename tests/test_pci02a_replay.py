@@ -38,5 +38,5 @@ def test_missing_evidence_of_one_rule_stays_with_its_service(tmp_path):
 
 def test_the_database_can_be_replaced_after_reading(tmp_path):
     scanner.write_sqlite(tmp_path / 'one.db', {'services': {}})
-    assert scanner.read_results(tmp_path / 'one.db', 'sqlite') == {'services': {}}
+    assert scanner.read_results(tmp_path / 'one.db') == {'services': {}}
     (tmp_path / 'one.db').replace(tmp_path / 'two.db')

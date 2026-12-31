@@ -16,12 +16,12 @@ from sqlitedict import SqliteDict
 
 # Use the existing CLI bootstrap, including its legacy httplib2shim compatibility
 # workaround. Standalone provider imports are a separate M03/M07 limitation.
+from piarun.contracts.plain import plain
 from ScoutSuite import ERRORS_LIST, __main__ as cli_bootstrap
 from ScoutSuite.core.exceptions import RuleExceptions
 from tests.rule_runs import run_rules
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.output.html import ScoutReport
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from ScoutSuite.output.safe_sqlite import decode_sqlite_value
 from ScoutSuite.output.utils import get_filename
 from piarun.providers.aws.facade.ec2 import EC2Facade
@@ -61,7 +61,7 @@ async def collect_aws(response):
             stub.assert_no_pending_responses()
             assert get_client.call_count == 3
             get_client.assert_called_with('ec2', session, 'us-east-1')
-        normalized = ScoutResultEncoder.to_dict(resources)
+        normalized = plain(resources)
         return normalized, {'ec2': {'regions': {'us-east-1': {'regional_settings': normalized}}}}
     finally:
         client.close()
@@ -88,7 +88,7 @@ async def collect_azure(response):
     client.blob_containers.list.assert_called_once_with('fixture-rg', 'fixture-storage')
     client.blob_services.list.assert_called_once_with('fixture-rg', 'fixture-storage')
     monitor.activity_logs.list.assert_called_once()
-    normalized = ScoutResultEncoder.to_dict(resources)
+    normalized = plain(resources)
     return normalized, {'storageaccounts': {'subscriptions': {SUBSCRIPTION: {'storage_accounts': normalized}}}}
 
 
@@ -118,7 +118,7 @@ async def collect_gcp(response):
     for raw in raw_buckets:
         raw.get_logging.assert_called_once_with()
         raw.get_iam_policy.assert_called_once_with()
-    normalized = ScoutResultEncoder.to_dict(resources)
+    normalized = plain(resources)
     return normalized, {'cloudstorage': {'projects': {'offline-project': {'buckets': normalized}}}}
 
 
@@ -157,6 +157,7 @@ def test_collection_rule_exceptions_and_report(case, tmp_path, record_property):
     RuleExceptions(str(exceptions_file)).process(provider)
     assert finding['items'] == []
     assert finding['flagged_items'] == 0
+    provider.collection_status = {'status': 'partial', 'complete': False, 'issues': []}  # One rule of one service.
     report = ScoutReport(case['provider'], report_name='offline', report_dir=str(tmp_path), result_format=case['format'])
     filename = Path(report.save(provider, exceptions, force_write=True))
     assert filename.is_file()
@@ -170,6 +171,6 @@ def test_collection_rule_exceptions_and_report(case, tmp_path, record_property):
         with SqliteDict(database, decode=decode_sqlite_value) as data:
             saved = dict(data)
     assert saved['services'] == services
-    assert report.exceptions_encoder.load_from_file('EXCEPTIONS') == exceptions
+    assert report.encoder.load_from_file('EXCEPTIONS') == exceptions
     assert (tmp_path / 'inc-jquery/jquery.min.js').is_file()
     assert not ERRORS_LIST, 'Serialization errors must fail the characterization'

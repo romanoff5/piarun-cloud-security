@@ -3,6 +3,8 @@ import asyncio
 from types import SimpleNamespace
 
 from tests.rule_runs import run_rules
+from piarun.contracts.plain import plain
+from ScoutSuite.bridge.report_files import fields_of
 from ScoutSuite.core.rule_evidence import (
     classify_cloudtrail_data_coverage,
     classify_cloudtrail_data_events,
@@ -10,7 +12,6 @@ from ScoutSuite.core.rule_evidence import (
 )
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.fixtures import ROOT
 
 
@@ -140,7 +141,7 @@ def test_versioned_profile_preserves_rule_ids_and_flags_incomplete_evidence():
             assert sorted(issue['scope'] for issue in context.collection_issues) == [
                 'cloudtrail', 'kms'
             ]
-            encoded = ScoutResultEncoder.to_dict(provider)
+            encoded = plain(fields_of(provider))
             assert encoded['services']['kms']['findings']['kms-cmk-rotation-disabled'][
                 'evaluation_summary']['counts'] == summary['counts']
         finally:

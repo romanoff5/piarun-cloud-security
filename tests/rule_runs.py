@@ -7,6 +7,7 @@ import datetime
 import json
 
 from piarun.contracts.paths import item_path
+from piarun.contracts.plain import plain
 from piarun.engine import AssessmentEngine
 from piarun.model import Outcome, freeze
 from piarun.rules.answers import Truth
@@ -15,7 +16,6 @@ from ScoutSuite.bridge.conditions import judged
 from ScoutSuite.bridge.evidence import EvidenceReader
 from ScoutSuite.bridge.run import evaluate
 from ScoutSuite.core.run_context import RunContext, get_current_run_context
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.contract.declared import PRODUCT, inventory_of, product_reader
 from tests.contract.model_samples import ACCOUNT
 from tests.fixtures import rules_folder
@@ -38,7 +38,7 @@ def run_rules(ruleset, provider):
 
 def flagged(rule, services, provider='aws'):
     """Items that a rule file of the product flags. rule: only its file name counts."""
-    services = ScoutResultEncoder.to_dict(services)
+    services = plain(services)
     _, reader = product_reader(provider)
     declared, = reader.read({'rules': {rule.filename: [ON]}}, 'one rule').rules
     finding, = AssessmentEngine().evaluate(ACCOUNT, inventory_of(services), [declared])
@@ -48,7 +48,7 @@ def flagged(rule, services, provider='aws'):
 def evidence_of(rule, services, items=()):
     """What the evidence policy of a rule says about the services, or None if the rule has none."""
     context = get_current_run_context() or RunContext(provider='aws')
-    return EvidenceReader(services, inventory_of(ScoutResultEncoder.to_dict(copy.copy(services))), context).read(rule, items)
+    return EvidenceReader(services, inventory_of(plain(copy.copy(services))), context).read(rule, items)
 
 
 def decide(value, operator, expected):
