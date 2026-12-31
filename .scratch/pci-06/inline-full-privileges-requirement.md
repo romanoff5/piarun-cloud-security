@@ -1,6 +1,6 @@
 # Requirements for a rule about inline policies that allow everything
 
-X-113 in the [disagreements](../../docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 114](../pci-01r/issues/114-inline-policy-allows-everything.md), 2026-12-31. For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). Scout Suite has no such rule. The specifier has read inherited rules; nothing here quotes or describes an inherited text.
+X-113 in the [disagreements](../../docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 114](../pci-01r/issues/114-inline-policy-allows-everything.md), 2026-12-31. For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). The original project has no such rule. The specifier has read inherited rules; nothing here quotes or describes an inherited text.
 
 ## `iam-inline-policy-allows-full-privileges`
 

@@ -68,7 +68,7 @@ A single question would also do: `not` around `Action` `containNoneOf`, because 
 
 - **In my context without asking:** the instructions of the repository `piarun-cloud-security` (`AGENTS.md`) and the global ones of the user; its branch and Git status, with the names of one changed and two new files, among them ticket 114 and a requirement with a similar name; the titles of five commits, which mention IAM rules of ticket 33. No rule text and no condition was in it.
 - **Opened in this folder:** `REQUIREMENTS-114.md`, `WRITING-GUIDE.md`, `RULE-FORMAT.md`, `GLOSSARY.md` and `given/114/iam-inline-policy-allows-full-privileges.json`. Nothing else, and no folder was listed. No file, search or Git command in the repository.
-- **From training:** I know Scout Suite as a project, and the given `path`, `key` and `_ARG_0_` look like its way of naming rules for inline and managed policies. I know that it has rules about IAM policies that allow too much. I did not recall the text of one and used none. I cannot rule out an influence that I do not notice.
+- **From training:** I know the original project, and the given `path`, `key` and `_ARG_0_` look like its way of naming rules for inline and managed policies. I know that it has rules about IAM policies that allow too much. I did not recall the text of one and used none. I cannot rule out an influence that I do not notice.
 - I know the AWS facts about IAM from training too; the texts use those that the pages above support, apart from the prefix in point 1.
 
 ## Changes after the check (2026-12-31)

@@ -19,11 +19,11 @@
     }
   ],
   "decisions": [
-    "A new rule file with three rule IDs, for users, groups and roles (E-87). Scout Suite has no such rule",
+    "A new rule file with three rule IDs, for users, groups and roles (E-87). The original project has no such rule",
     "The outcomes are those of iam-managed-policy-allows-full-privileges, as the owner approved.",
     "Exception of the line gate (owner, 2026-12-31, E-87; once, for this rule only): 37 lines, from 47,851 to 47,888, of them PCI-06 from 6,854 to 6,891. The proposal said up to 34, measured without texts and conditions; the owner allowed 37 afterwards",
     "Lines that Git also finds in the audited revision 7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d, with paths below ScoutSuite/providers/aws/rules. findings/iam-inline-policy-allows-full-privileges.json lines 5 and 6, \"references\": [ and the address of best-practices.html, found in iam-managed-policy-allows-full-privileges.json lines 17 and 18; lines 14 to 18, display_path, path, \"conditions\": [, \"and\", and a bracket, found in iam-inline-policy-for-role.json lines 8 to 12. rulesets/default.json and rulesets/detailed.json: args, enabled, level and brackets of the three entries, 22 lines in each, found in the same files at lines 481 to 502 and 502 to 523. Git gives other lines of the rulesets less in return, so the sum is 37",
-    "None of them is a rule text, or a field, operator or value that a condition compares. The licence of the repository and the notices for Scout Suite stay as they are"
+    "None of them is a rule text, or a field, operator or value that a condition compares. The licence of the repository and the notices for the original project stay as they are"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -32,7 +32,7 @@
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The writer opened no rule file, no history and no other checkout. It had, without asking for it, AGENTS.md, the Git status and the last commit titles of a checkout in its context; they contain no text or condition of a rule. It knows Scout Suite from training and recognises names of files and keys, see its notes. The specifier and the checker are one session that has read inherited rules; it wrote no text and no condition"
+    "detail": "The writer opened no rule file, no history and no other checkout. It had, without asking for it, AGENTS.md, the Git status and the last commit titles of a checkout in its context; they contain no text or condition of a rule. It knows the original project from training and recognises names of files and keys, see its notes. The specifier and the checker are one session that has read inherited rules; it wrote no text and no condition"
   },
   "reviewer": "pending",
   "limits": "Search for copied texts: no hit. The writer compared its texts with the pages of AWS by reading only. This is no proof of independence. No live account was scanned"
