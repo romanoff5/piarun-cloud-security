@@ -9,6 +9,6 @@
         ["Effect", "equal", "Allow"],
         ["this", "containAction", "sts:AssumeRole"],
         ["Principal", "withKey", "Service"],
-        ["Principal.Service", "equal", "_ARG_1_"]
+        ["Principal.Service", "containAtLeastOneOf", "_ARG_1_"]
     ]
 }

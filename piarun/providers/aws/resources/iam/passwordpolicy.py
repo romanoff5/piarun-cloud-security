@@ -1,9 +1,10 @@
 """The password policy of an account."""
 from piarun.providers.aws import AWSResources
 
-# What AWS does in an account without a password policy.
+# What AWS does in an account without a password policy of its own. It also asks for three of the four kinds of characters, but
+# for none in particular: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html
 ABSENT = {
-    'collection_status': 'absent', 'MinimumPasswordLength': '1',
+    'collection_status': 'absent', 'MinimumPasswordLength': 8,
     **dict.fromkeys(('RequireUppercaseCharacters', 'RequireLowercaseCharacters', 'RequireNumbers', 'RequireSymbols',
                      'PasswordReusePrevention', 'ExpirePasswords'), False)}
 

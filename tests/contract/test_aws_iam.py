@@ -131,7 +131,7 @@ def test_a_refused_list_is_a_gap_and_the_others_stay(kind):
 
 @pytest.mark.parametrize('answer, expected', [
     (error('NoSuchEntity', 404), {
-        'collection_status': 'absent', 'MinimumPasswordLength': '1', 'RequireUppercaseCharacters': False,
+        'collection_status': 'absent', 'MinimumPasswordLength': 8, 'RequireUppercaseCharacters': False,
         'RequireLowercaseCharacters': False, 'RequireNumbers': False, 'RequireSymbols': False,
         'PasswordReusePrevention': False, 'ExpirePasswords': False}),
     (denied(), {'collection_status': 'failed'}),

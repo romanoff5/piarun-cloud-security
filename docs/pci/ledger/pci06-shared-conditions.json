@@ -42,7 +42,8 @@
     "Outcomes stay the same: 0 differences for the 58 rules and filters that use the files, with made-up data and all synthetic accounts",
     "The names of condition keys and operators are those of before, because the outcomes may not change. Decision C replaces this check later",
     "The question about a group of networks in cidr-is-all.json was ours already and stays",
-    "X-82 is repaired: the condition about network ACLs finds the Region and VPC of the item in the other service. Three approved differences"
+    "X-82 is repaired: the condition about network ACLs finds the Region and VPC of the item in the other service. Three approved differences",
+    "X-87 and X-88 are repaired by the separate writer with ticket 117 (E-92), from .scratch/pci-06/display-filters-requirement.md"
   ],
   "author": {
     "responsible": "Repository owner",

@@ -2454,5 +2454,13 @@
     "digest": "005d151c028fcd83",
     "reason": "The numbers of old CIS versions are gone",
     "decision": "E-91"
+  },
+  {
+    "rule": "filters.json",
+    "kind": "ruleset",
+    "number": 1,
+    "digest": "7a97d55a2d040d97",
+    "reason": "X-88: the display filter for roles that Amazon EC2 can use also knows the name of the service in the Regions of China",
+    "decision": "E-92"
   }
 ]

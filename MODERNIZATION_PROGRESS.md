@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Three places where the AWS report showed something wrong (2026-12-31)
+
+- X-87, X-88 and X-117 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 117](.scratch/pci-01r/issues/117-three-display-repairs.md), E-92. **No finding of our rulesets changes.**
+- **Security groups that admit a public network (X-87). Before:** the display filter also listed private networks such as `172.20.0.0/16`. **After:** it knows the three whole ranges of RFC 1918.
+- **Roles that Amazon EC2 or AWS Lambda can use (X-88). Before:** a role whose trust policy names several services was missing in the list. **After:** it is there, and `ec2.amazonaws.com.cn` counts as Amazon EC2.
+- **An account without a password policy (X-117). Before:** the results had the length `1`, and the report said that one character is enough. **After:** the length is `8`, and the report explains the default of AWS. A ruleset of a user with a minimum of 8 or less does not report such an account any more.
+- A separate writer changed the two filters from a [requirement](.scratch/pci-06/display-filters-requirement.md), with [notes](.scratch/pci-06/display-filters-notes.md).
+- Inherited lines: PCI-07 5,949 before, 5,946 after; all phases 38,188 and 38,185.
+- Checks, Python 3.14 on Windows: `tests/contract/test_aws_display_filters.py` (31 cases, eight fail with the filters of before); the page in a browser, with a made-up account; the comparison of the rules (3,789 approved differences, 0 problems); the whole test suite in five processes (8,501 of 8,517 tests pass at once). 15 compare recorded output: only the page itself, with the new text about passwords, and one description of a filter differ, and their digests are new. One is about symbolic links and cannot run on this laptop, a missing Windows right, the same before. The ledger, boundary, inherited line, rule text and architecture gates pass.
+- Limits: no live account was scanned. Rollback: revert the commit.
+
 ## Two lists of AWS are up to date (2026-12-31)
 
 - X-106 and X-108 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 115](.scratch/pci-01r/issues/115-lists-of-aws.md), E-88. **Accounts can have new findings of level "warning".**
