@@ -12,7 +12,7 @@ Section = tuple[str, str, Markup]  # (anchor, title, content)
 
 
 def coverage_sections(results: Results, details: AzureDetails | None) -> Iterator[Section]:
-    yield 'gaps', 'Missing evidence', _gaps(results.inventory.gaps if details is None else _all_gaps(details))
+    yield 'gaps', 'Missing evidence', _gaps(results.inventory.gaps if details is None else _all_gaps(results, details))
     if details is not None:
         yield 'scopes', 'Scopes', _scopes(details.scopes)
         yield 'exceptions', 'Exceptions', _exceptions(details)
@@ -22,10 +22,12 @@ def coverage_sections(results: Results, details: AzureDetails | None) -> Iterato
         yield 'reads', 'Declared reads', _reads(details)
 
 
-def _all_gaps(details: AzureDetails) -> list[Gap]:
-    """Each with its own subscription, which the general list of the report does not name."""
+def _all_gaps(results: Results, details: AzureDetails) -> list[Gap]:
+    """Those of the collection name their own subscription. The general list has others too, such as those of a replay."""
     found = {*details.selection_gaps, *(gap for scope in details.scopes for gap in scope.gaps)}
-    return sorted(found, key=Gap.sort_key)
+    known = {(gap.status, gap.reason, gap.operation) for gap in found}
+    added = {gap for gap in results.inventory.gaps if (gap.status, gap.reason, gap.operation) not in known}
+    return sorted(found | added, key=Gap.sort_key)
 
 
 def _listed(names: Sequence[str], rows: Iterable[Sequence[object]], nothing: str) -> Markup:
@@ -47,7 +49,8 @@ def _scopes(scopes: Iterable[ScopeRecord]) -> Markup:
         return (scope.kind, element('code', scope.id), together(notes), ', '.join(scope.services), len(scope.gaps),
                 values(scope.observed) if scope.observed else '')
 
-    return _listed(('Kind', 'Identifier', 'Notes', 'Services', 'Gaps', 'Observed'), map(row, scopes), 'No scope was assessed.')
+    names = ('Kind', 'Identifier', 'Notes', 'Services', 'Gaps of the collection', 'Observed')
+    return _listed(names, map(row, scopes), 'No scope was assessed.')
 
 
 def _exceptions(details: AzureDetails) -> Markup:

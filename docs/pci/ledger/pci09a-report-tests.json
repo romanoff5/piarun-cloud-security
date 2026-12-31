@@ -12,7 +12,8 @@
     "tests/contract/test_azure_report_integrity.py",
     "tests/pci09a_azure_command.py",
     "tests/test_pci09a_azure_cli_review.py",
-    "tests/test_pci09a_azure_cli_files.py"
+    "tests/test_pci09a_azure_cli_files.py",
+    "tests/contract/test_azure_replay_reads.py"
   ],
   "sources": [
     {

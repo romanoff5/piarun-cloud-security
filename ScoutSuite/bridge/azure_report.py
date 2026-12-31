@@ -80,10 +80,14 @@ def _check_sign_in(selected):
 
 
 def read_nothing(made):
-    """Reads failed, and no object of a subscription was read. If only Entra ID was asked for, no object of it."""
+    """Evidence is missing, and no object of a subscription was read. If only Entra ID was asked for, no object of it.
+
+    Role definitions do not count, because Azure has the same built-in ones in every subscription.
+    """
     scopes = [scope for scope in made.scopes if ENTRA not in scope.services] or made.scopes
     failed = any(gap.status is not GapStatus.UNSUPPORTED for gap in made.report.results.inventory.gaps)
-    return failed and not any(scope.inventory.resources for scope in scopes)
+    objects = (resource for scope in scopes for resource in scope.inventory.resources)
+    return failed and all(resource.ref.kind == 'role_definition' for resource in objects)
 
 
 def assess_again(files, version):

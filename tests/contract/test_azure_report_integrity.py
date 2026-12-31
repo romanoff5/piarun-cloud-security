@@ -6,8 +6,7 @@ import pytest
 
 from piarun.contracts import SchemaError
 from piarun.contracts.azure import read_tenant_report, sealed, to_payload, write_tenant_report
-from piarun.model import FindingStatus, Outcome
-from piarun.engine import path_of
+from piarun.model import FindingStatus
 from piarun.providers.azure.collectors.catalog import CollectorCatalog
 from piarun.report.azure import AzurePage
 from piarun.rules.azure import AzureProfile, rules
@@ -56,30 +55,6 @@ def test_a_replay_knows_which_reads_the_file_did_not_have():
     assert (found.status, found.numbers.checked) == (FindingStatus.INCOMPLETE, 0)
     assert ('azure_read_not_in_saved_report', CONTAINERS) in {
         (gap.reason, gap.operation) for gap in found.gaps}
-
-
-def _without_objects(node, kind):
-    if isinstance(node, dict):
-        node.pop(kind, None)
-        for inside in node.values():
-            _without_objects(inside, kind)
-
-
-def _outcomes(results):
-    return {(one.service, one.rule_id, path_of(item)): item.outcome for one in results.findings for item in one.items}
-
-
-@pytest.mark.parametrize('operation', AZURE_CATALOG.operations, ids=lambda one: one.key)
-def test_nothing_is_decided_from_a_read_that_the_file_does_not_have(report, operation):
-    """A file of a version without the read has neither its record nor its objects."""
-    payload, before = to_payload(report), _outcomes(report.results)
-    details = payload['azure_details']
-    details['reads'] = [read for read in details['reads'] if read['key'] != operation.key]
-    _without_objects(payload['services'][operation.service], operation.kind)
-    again = replayed_report(replay(sealed(payload), 'later')).results
-    after = _outcomes(again).items()
-    assert not {item: outcome for item, outcome in after if outcome not in (before.get(item), Outcome.UNKNOWN)}
-    assert operation.key in {gap.operation for gap in again.inventory.gaps_of(operation.service)}
 
 
 def test_another_api_version_is_another_read():

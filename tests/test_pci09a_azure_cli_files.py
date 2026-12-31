@@ -55,6 +55,25 @@ def test_users_alone_do_not_replace_what_was_known_about_subscriptions(tmp_path,
     assert contents(tmp_path) == before
 
 
+def test_role_definitions_alone_do_not_replace_a_report(tmp_path, command):
+    """Azure has the same built-in definitions in every subscription."""
+    services, roles = ('--services', 'storageaccounts', 'rbac'), {}
+    for name in (FIRST, SECOND):
+        path = f'/subscriptions/{name}/providers/Microsoft.Authorization/roleDefinitions'
+        roles[path] = [{'id': f'{path}/dddddddd-0000-4000-8000-000000000001', 'name': 'dddddddd-0000-4000-8000-000000000001',
+                        'type': 'Microsoft.Authorization/roleDefinitions',
+                        'properties': {'roleName': 'Reader', 'type': 'BuiltInRole', 'permissions': [],
+                                       'assignableScopes': ['/']}}]
+    whole, lost = tenant_cloud(), _lost_after_selection(None)
+    for cloud in (whole, lost):
+        cloud.replies.update(roles)
+    command(*services, cloud=whole)
+    before = contents(tmp_path)
+    assert b'BuiltInRole' in b''.join(before.values())
+    assert command(*services, '--force', cloud=lost) == 104
+    assert contents(tmp_path) == before
+
+
 def test_an_empty_or_partly_refused_tenant_still_replaces_the_report(tmp_path, command):
     command(*STORAGE_ONLY)
     before = contents(tmp_path)
