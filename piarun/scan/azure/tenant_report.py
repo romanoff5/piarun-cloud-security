@@ -5,7 +5,7 @@ from dataclasses import replace
 from piarun.contracts.azure import (
     AzureDetails, DisputedObservation, ReadRecord, Reference, ScopeRecord, TenantReport, read_scopes, to_payload)
 from piarun.engine import path_of
-from piarun.model import CheckedItem, Outcome, Place, ResourceRef, Results, Run
+from piarun.model import CheckedItem, Outcome, Place, ResourceRef, Results, Run, freeze
 from piarun.providers.azure.collectors.catalog import CollectorCatalog
 from piarun.providers.azure.evidence import Subscription
 from piarun.scan.azure.assessment import AzureAssessment
@@ -54,4 +54,4 @@ def _scope(results: Results, observed: Subscription | None, verified: set[str]) 
         'managed_by_tenants': observed.managed_by_tenants, 'policies': observed.policies, 'tags': observed.tags}
     return ScopeRecord('tenant' if entra else 'subscription', account, entra or account.casefold() in verified,
                        results.limited, results.services, results.inventory.gaps,
-                       {name: value for name, value in values.items() if value is not None})
+                       freeze({name: value for name, value in values.items() if value is not None}))

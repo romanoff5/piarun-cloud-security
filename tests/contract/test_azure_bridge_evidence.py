@@ -9,7 +9,7 @@ from piarun.model import FindingStatus, Gap, GapStatus, Place, Resource, Resourc
 from piarun.providers.azure.collectors.catalog import CollectorCatalog
 from piarun.rules.azure import rules
 from piarun.scan.azure import AZURE_CATALOG
-from piarun.scan.azure.catalogue import undeclared_evidence
+from piarun.scan.azure.catalogue import kinds_read, undeclared_evidence
 from piarun.scan.azure.intake import Intake
 from tests.contract.azure_bridge_harness import FIRST, SECOND, TENANT, Cloud, arm_id, assess, finding_of, record, source_of
 from tests.contract.schema import schema_problems
@@ -34,7 +34,8 @@ def grouped(**definitions):
     for name, definition in definitions.items():
         scope = f'/providers/Microsoft.Management/managementGroups/{name}'
         replies[f'{scope}/subscriptions/{FIRST}'] = {
-            'id': f'{scope}/subscriptions/{FIRST}', 'name': FIRST, 'type': 'Microsoft.Management/managementGroups/subscriptions',
+            'id': f'{scope}/subscriptions/{FIRST}', 'name': FIRST,
+            'type': 'Microsoft.Management/managementGroups/subscriptions',
             'properties': {'tenant': TENANT, 'state': 'Active'}}
         replies[f'{scope}/providers/Microsoft.Authorization/roleAssignments'] = []
         replies[f'{scope}/providers/Microsoft.Authorization/roleDefinitions'] = [definition]
@@ -94,7 +95,7 @@ class ManifestTests(IsolatedAsyncioTestCase):
     def test_every_default_rule_has_declared_evidence(self):
         self.assertEqual(len(AZURE_CATALOG.operations), 70)
         self.assertEqual({rule.service for rule in rules()} - AZURE_CATALOG.services, set())
-        self.assertEqual(list(undeclared_evidence(SCOPE, rules(), AZURE_CATALOG)), [])
+        self.assertEqual(list(undeclared_evidence(SCOPE, rules(), kinds_read(AZURE_CATALOG))), [])
 
     async def test_a_rule_without_a_declared_read_is_incomplete(self):
         kept = tuple(op for op in AZURE_CATALOG.operations if op.key == 'storageaccounts.accounts')

@@ -39,11 +39,15 @@ def record(identity, /, **fields):
 
 
 class Cloud:
-    """replies: {path: list of records, object, or HTTP status}. Without a reply, a declared list is empty and an object has no settings."""
+    """replies: {path: list of records, object, or HTTP status}. Without one, a list is empty and an object has no settings."""
 
     def __init__(self, replies=None, *, subscriptions=(FIRST,)):
         self.replies = {f'/subscriptions/{name}': {
-            'id': f'/subscriptions/{name}', 'subscriptionId': name, 'tenantId': TENANT, 'state': 'Enabled'}
+            'id': f'/subscriptions/{name}', 'subscriptionId': name, 'tenantId': TENANT, 'state': 'Enabled',
+            'displayName': f'Synthetic {name[-1]}', 'authorizationSource': 'RoleBased',
+            'managedByTenants': [{'tenantId': OTHER_TENANT}],
+            'subscriptionPolicies': {'quotaId': 'Synthetic_2026', 'spendingLimit': 'Off'},
+            'tags': {'department': 'Synthetic', 'clientSecret': 'PLANTED-SUBSCRIPTION-SECRET'}}
             for name in subscriptions}
         self.replies.update(replies or {})
         self.requests, self.mistakes, self.opened, self.closed = [], [], 0, 0

@@ -5,40 +5,22 @@ from pathlib import Path
 import pytest
 
 import ScoutSuite.__main__ as earlier_route
-from piarun.contracts.azure import read_tenant_report
 from ScoutSuite.bridge import azure_cli
 from ScoutSuite.bridge.azure_cli import main
 from ScoutSuite.core.findings_report import load_results
 from tests.contract import adapter_current as scanner
-from tests.contract.azure_bridge_harness import CLIENT, FIRST, SECOND, TENANT, source_of
+from tests.contract.azure_bridge_harness import FIRST, SECOND
 from tests.contract.azure_report_cases import HTTPS, REFUSED, SECRET, STORAGE, storage, tenant_cloud
 from tests.contract.other_accounts import azure_storage_account
+from tests.pci09a_azure_command import NAME, SECRET_ARGUMENT, contents, replay, results_of, runner
 
 
-NAME = f'azure-tenant-{TENANT}-piarun'
-SECRET_ARGUMENT = 'synthetic-client-secret'
 LEGACY_RULE = 'storageaccount-account-allowing-clear-text'
 
 
 @pytest.fixture
 def command(tmp_path):
-    def run(*arguments, cloud=None, selected=(FIRST, SECOND), adapter=('--adapter', 'piarun')):
-        cloud = cloud or tenant_cloud()
-        identity = ('--service-principal', '--tenant', TENANT, '--client-id', CLIENT, '--client-secret', SECRET_ARGUMENT)
-        scope = ('--subscriptions', *selected) if selected else ('--all-subscriptions',)
-        code = main([*adapter, *identity, *scope, '--report-dir', str(tmp_path), '--no-browser', *arguments],
-                    source_of(cloud).dependencies, lambda: cloud)
-        assert not cloud.mistakes, cloud.mistakes
-        return code
-    return run
-
-
-def contents(folder):
-    return {path.relative_to(folder).as_posix(): path.read_bytes() for path in folder.rglob('*') if path.is_file()}
-
-
-def results_of(folder, suffix='js'):
-    return read_tenant_report(folder / f'scoutsuite-results/scoutsuite_results_{NAME}.{suffix}')
+    return runner(tmp_path)
 
 
 @pytest.mark.parametrize(('result_format', 'suffix'), [('json', 'js'), ('sqlite', 'db')])
@@ -121,16 +103,11 @@ def test_a_replay_needs_no_identity_and_keeps_exceptions(tmp_path, command, resu
     path, _ = results_of(tmp_path, suffix)['services']['storageaccounts']['findings'][HTTPS]['items']
     accepted = tmp_path / 'accepted.js'
     accepted.write_text('exceptions =\n' + json.dumps({'storageaccounts': {HTTPS: [path]}}), encoding='utf-8')
-    replay = ['--adapter', 'piarun', '--cli', '--local', '--report-name', NAME, '--report-dir', str(tmp_path),
-              '--result-format', result_format]
-
-    def fail(*_):
-        raise AssertionError('a replay opened a connection')
     for extra in (['--exceptions', str(accepted)], []):
-        assert main([*replay, *extra], transport=fail) == 0
+        assert replay(tmp_path, '--result-format', result_format, *extra) == 0
         finding = results_of(tmp_path, suffix)['services']['storageaccounts']['findings'][HTTPS]
         assert (finding['excepted_items'], finding['flagged_items']) == ([path], 1)
-    assert main([*replay[:-1], {'json': 'sqlite', 'sqlite': 'json'}[result_format]], transport=fail) == 104
+    assert replay(tmp_path, '--result-format', {'json': 'sqlite', 'sqlite': 'json'}[result_format]) == 104
 
 
 def test_an_earlier_exception_is_reused_only_for_the_rule_with_shown_equivalence(tmp_path, command):

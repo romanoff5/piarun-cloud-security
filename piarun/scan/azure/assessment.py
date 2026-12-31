@@ -14,7 +14,7 @@ from piarun.providers.azure.selection import SubscriptionSelection
 from piarun.providers.contract import Selection
 from piarun.rules import Rule
 from piarun.rules.azure import rules as azure_rules
-from piarun.scan.azure.catalogue import ENTRA, OperationRecord, operation_records
+from piarun.scan.azure.catalogue import ENTRA, OperationRecord, kinds_read, operation_records
 from piarun.scan.azure.decision import Decider
 from piarun.scan.azure.intake import Intake
 from piarun.scan.azure.object_index import ObjectIndex
@@ -140,7 +140,7 @@ class _Assessor:
     def _decide(self, scope: Place, services: frozenset[str], collected: Inventory) -> Results:
         every = frozenset({ENTRA}) if ENTRA in services else self._catalog.services - {ENTRA}
         limited = bool(every - services or self._request.selection.regions and ENTRA not in services)
-        decider = Decider(self._request.run, self._request.rules, self._catalog)
+        decider = Decider(self._request.run, self._request.rules, kinds_read(self._catalog))
         return decider.decide(scope, services, collected, limited)
 
 

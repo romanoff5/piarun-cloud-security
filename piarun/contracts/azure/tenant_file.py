@@ -1,7 +1,9 @@
 """An Azure report as one object of schema 1, in a JavaScript or SQLite file."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 import dataclasses
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +11,7 @@ from piarun.contracts.azure.details import FIELD, AzureDetails, from_json, to_js
 from piarun.contracts.checks import SchemaError
 from piarun.contracts.files import check_size
 from piarun.contracts.javascript import javascript_payload, write_javascript
-from piarun.contracts.json_text import Limits
+from piarun.contracts.json_text import Limits, dump
 from piarun.contracts.saved_file import SQLITE_START
 from piarun.contracts.schema_1 import from_schema_1, to_schema_1
 from piarun.contracts.sqlite import sqlite_payload, write_sqlite
@@ -18,6 +20,7 @@ from piarun.model import Results
 
 PROVIDER_NAME = 'Microsoft Azure'
 ENGINE = 'piarun'
+DIGEST = 'digest'
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -34,7 +37,23 @@ def to_payload(report: TenantReport) -> dict[str, Any]:
     payload['last_run']['run_parameters'] = {
         'engine': ENGINE, 'collector': ENGINE, 'services': list(report.results.services),
         'subscription_ids': [scope.id for scope in report.details.scopes if scope.id != report.details.tenant_id]}
-    return {**payload, FIELD: to_json(report.details)}
+    return sealed({**payload, FIELD: to_json(report.details)})
+
+
+def sealed(payload: dict[str, Any]) -> dict[str, Any]:
+    """With the SHA-256 of everything else. It shows damage. It is no signature: whoever changes a file can make a new one."""
+    return {**payload, FIELD: {**payload[FIELD], DIGEST: _digest(payload)}}
+
+
+def check_seal(payload: Mapping[str, Any]) -> None:
+    """Raises SchemaError if the content is not what was written."""
+    if payload[FIELD].get(DIGEST) != _digest(payload):
+        raise SchemaError(f'{FIELD}.{DIGEST}', 'the file is not as it was written')
+
+
+def _digest(payload: Mapping[str, Any]) -> str:
+    details = {name: value for name, value in payload[FIELD].items() if name != DIGEST}
+    return hashlib.sha256(dump({**payload, FIELD: details}).encode('ascii')).hexdigest()
 
 
 def from_payload(payload: dict[str, Any], limits: Limits = Limits()) -> TenantReport:

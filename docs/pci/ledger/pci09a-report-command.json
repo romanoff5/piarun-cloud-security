@@ -5,7 +5,8 @@
   "kind": "adapter",
   "files": [
     "ScoutSuite/bridge/azure_cli.py",
-    "ScoutSuite/bridge/azure_report.py"
+    "ScoutSuite/bridge/azure_report.py",
+    "ScoutSuite/bridge/azure_files.py"
   ],
   "sources": [
     {

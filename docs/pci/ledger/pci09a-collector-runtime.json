@@ -28,17 +28,18 @@
     }
   ],
   "decisions": [
-    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+    "Preserve the compatibility route and share only independently owned Azure and model contracts.",
+    "The names of sensitive tags moved to piarun/providers/azure/tags.py, for subscriptions too (2026-12-31)."
   ],
   "author": {
     "responsible": "Repository owner",
-    "tool": "Separate identity and runtime author, followed by one sequential clean-room repair author",
+    "tool": "Separate identity and runtime author, followed by one sequential clean-room repair author. Tag filter by Claude Code (Opus 5.6)",
     "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
   },
   "exposure": {
-    "level": "none",
-    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+    "level": "inherited-source",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied. Later, a session that had read inherited Azure collectors wrote the move of the tag filter."
   },
-  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors. The later change is pending (ticket 29)",
   "limits": "ARM identity metadata, continuation controls and traversal are validated offline. Actual cloud responses and production wiring are unverified."
 }

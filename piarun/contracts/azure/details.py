@@ -7,7 +7,7 @@ from typing import Any
 
 from piarun.contracts.checks import SchemaError, one_of, optional, texts, typed
 from piarun.contracts.json_text import thaw
-from piarun.model import FrozenMap, Gap, GapStatus, Place
+from piarun.model import FrozenMap, Gap, GapStatus, Place, freeze
 
 
 FIELD, VERSION = 'azure_details', 1
@@ -144,7 +144,7 @@ def from_json(data: Any, partition: str | None) -> AzureDetails:
                      for number, one in enumerate(typed(record.get('gaps'), list, f'{where}.gaps')))
         flags = {name: typed(record.get(name), bool, f'{where}.{name}') for name in ('verified', 'limited')}
         return ScopeRecord(kind, _text_of(record, where)('id'), **flags, services=tuple(texts(record, 'services', where)),
-                           gaps=gaps, observed=typed(record.get('observed'), dict, f'{where}.observed'))
+                           gaps=gaps, observed=freeze(typed(record.get('observed'), dict, f'{where}.observed')))
 
     def disputed(record: dict[str, Any], where: str) -> DisputedObservation:
         properties = typed(record.get('properties'), dict, f'{where}.properties')

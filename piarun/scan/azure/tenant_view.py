@@ -9,6 +9,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import replace
 
 from piarun.model import GLOBAL, CheckedItem, Finding, Gap, GapStatus, Inventory, Place, Resource, ResourceRef, Results, Run
+from piarun.scan.azure.catalogue import ENTRA
 
 
 SUBSCRIPTIONS, CHECKED_ITEM = 'subscriptions', 'checked_item'
@@ -39,7 +40,7 @@ class TenantView:
             moved = self.ref(child) if child else _part(moved, item.key)
         return replace(item, resource=moved, key='')
 
-    def results(self, scopes: tuple[Results, ...], selection_gaps: Iterable[Gap], run: Run) -> Results:
+    def results(self, scopes: tuple[Results, ...], selection_gaps: tuple[Gap, ...], run: Run) -> Results:
         gaps = [gap for scope in scopes for gap in self._gaps(scope)] + [
             replace(gap, place=self.place(gap.place)) for gap in selection_gaps]
         if not scopes:
@@ -48,7 +49,8 @@ class TenantView:
         resources = tuple(self._resource(resource) for scope in scopes for resource in scope.inventory.resources)
         services = tuple(service for scope in scopes for service in scope.services)
         limited = any(scope.limited for scope in scopes)
-        return Results(self.tenant, run, services, Inventory(resources, tuple(gaps)), tuple(self._findings(scopes)), limited)
+        findings = tuple(self._findings(scopes, selection_gaps))
+        return Results(self.tenant, run, services, Inventory(resources, tuple(gaps)), findings, limited)
 
     def _prefix(self, place: Place) -> tuple[str, ...]:
         same = place.account.casefold() == self.tenant.account.casefold()
@@ -68,8 +70,11 @@ class TenantView:
             for service in services if gap.place.service is None else (gap.place.service,):
                 yield replace(gap, place=replace(self.place(gap.place), service=service))
 
-    def _findings(self, scopes: Iterable[Results]) -> Iterator[Finding]:
-        """What one rule found in every scope."""
+    def _findings(self, scopes: Iterable[Results], selection_gaps: Iterable[Gap]) -> Iterator[Finding]:
+        """What one rule found in every scope.
+
+        A gap of the selection means that there can be more subscriptions, so no rule about them is clean.
+        """
         found: dict[tuple[str, str], list[Finding]] = {}
         for scope in scopes:
             children = {(_around(resource.ref), resource.ref.id): resource.ref for resource in scope.inventory.resources}
@@ -81,7 +86,10 @@ class TenantView:
             items = tuple(item for part in parts for item in part.items)
             if len({item.resource for item in items}) != len(items):
                 raise ValueError(f'{parts[0].rule_id}: two items with one path')
-            yield replace(parts[0], items=items, gaps=tuple({gap for part in parts for gap in part.gaps}))
+            gaps = {gap for part in parts for gap in part.gaps}
+            if (service := parts[0].service) != ENTRA:
+                gaps |= {replace(gap, place=replace(self.place(gap.place), service=service)) for gap in selection_gaps}
+            yield replace(parts[0], items=items, gaps=tuple(gaps))
 
 
 def _around(ref: ResourceRef) -> ResourceRef | None:

@@ -7,6 +7,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 from piarun.providers.azure.collectors.api import CollectionOperation
+from piarun.providers.azure.tags import is_sensitive
 
 
 ARM_IDENTITY_FIELDS = ('id', 'name', 'type', 'location')
@@ -14,11 +15,6 @@ _LEAF = ''
 _MISSING = object()
 _HOST = re.compile(r'(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}')
 _UNSAFE_URL = re.compile(r'[^\x21-\x7e]|[\\?#]|%(?![0-9A-Fa-f]{2})')
-_SENSITIVE_TAG_KEYS = frozenset({
-    'accesstoken', 'apikey', 'authorization', 'clientsecret', 'connectionstring', 'credential',
-    'credentials', 'password', 'privatekey', 'refreshtoken', 'secret', 'sharedaccesssignature',
-    'storageaccountkey', 'token',
-})
 
 
 def _scalar(value: Any) -> bool:
@@ -62,8 +58,7 @@ class Projection:
             return self._invalid()
         retained = {}
         for key, value in raw.items():
-            normalized = ''.join(char for char in key.lower() if char.isalnum())
-            if normalized in _SENSITIVE_TAG_KEYS:
+            if is_sensitive(key):
                 continue
             if type(value) is str:
                 retained[key] = value

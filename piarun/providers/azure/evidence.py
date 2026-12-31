@@ -1,11 +1,12 @@
 """Allowlisted ARM subscription evidence and lossless diagnostic identifiers."""
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 import json
-from types import MappingProxyType
 
+from piarun.model import FrozenMap
 from piarun.providers.azure.options import AzureError, identifier, unique_object
+from piarun.providers.azure.tags import is_sensitive
 
 
 _STATES = frozenset({'Enabled', 'Warned', 'PastDue', 'Disabled', 'Deleted'})
@@ -39,16 +40,16 @@ def _text(payload: dict, key: str) -> str | None:
     return result
 
 
-def _mapping(payload: dict, key: str, fields: frozenset[str] | None = None) -> Mapping[str, str] | None:
+def _mapping(payload: dict, key: str, keep: Callable[[str], bool]) -> Mapping[str, str] | None:
     if key not in payload:
         return None
     values = payload[key]
     if not isinstance(values, dict):
         raise ValueError('invalid_subscription_field')
-    kept = {name: value for name, value in values.items() if fields is None or name in fields}
+    kept = {name: value for name, value in values.items() if keep(name)}
     if not all(isinstance(value, str) for value in kept.values()):
         raise ValueError('invalid_subscription_field')
-    return MappingProxyType(kept)
+    return FrozenMap(kept)
 
 
 def _managing_tenants(payload: dict) -> tuple[str, ...] | None:
@@ -73,7 +74,8 @@ def _subscription(payload: object) -> Subscription:
         raise ValueError('invalid_subscription_state')
     return Subscription(resource_id, subscription_id, tenant_id, state, _text(payload, 'displayName'),
                         _text(payload, 'authorizationSource'), _managing_tenants(payload),
-                        _mapping(payload, 'subscriptionPolicies', _POLICY_FIELDS), _mapping(payload, 'tags'))
+                        _mapping(payload, 'subscriptionPolicies', _POLICY_FIELDS.__contains__),
+                        _mapping(payload, 'tags', lambda name: not is_sensitive(name)))
 
 
 def _records(payload: list) -> tuple[tuple[Subscription, ...], bool]:

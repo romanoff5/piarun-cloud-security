@@ -26,6 +26,7 @@ AUTHENTICATION, PREPARATION, COLLECTION, REPORT, INTERRUPTED, ERRORS, INCOMPLETE
 UNSUPPORTED = {'user_account': False, 'user_account_browser': False, 'username': None, 'password': None, 'update': False,
                'ruleset': 'default.json', 'database_name': None, 'max_rate': None, 'timestamp': False,
                'host_ip': '127.0.0.1', 'host_port': 8000}
+NOT_LOCAL = ('services', 'skipped_services', 'subscription_ids', 'all_subscriptions', 'client_id', 'client_secret')
 
 
 class Refused(Exception):
@@ -45,8 +46,8 @@ def main(arguments=None, dependencies=CollectorDependencies(), transport=AzureHt
         return _earlier_route(rest)
     parser = cli_parser.ScoutSuiteArgumentParser().parser
     args = parser.parse_args(['azure', *rest])
-    if refused := [name for name, usual in UNSUPPORTED.items() if getattr(args, name) != usual]:
-        parser.error(f'not available with --adapter {INDEPENDENT}: {", ".join(refused)}')
+    if problem := _unusable(args):
+        parser.error(problem)
     console.set_logger_configuration(args.debug, args.quiet, args.log_file)
     try:
         return _run(args, dependencies, transport)
@@ -56,6 +57,21 @@ def main(arguments=None, dependencies=CollectorDependencies(), transport=AzureHt
     except KeyboardInterrupt:
         console.print_info('Interrupted before the report was complete')
         return INTERRUPTED
+
+
+def _unusable(args):
+    """Why the arguments cannot be used, or None. To ignore one would assess something else than was asked for."""
+    if refused := [name for name, usual in UNSUPPORTED.items() if getattr(args, name) != usual]:
+        return f'not available with --adapter {INDEPENDENT}: {", ".join(refused)}'
+    if args.fetch_local and (refused := [name for name in NOT_LOCAL if getattr(args, name)]):
+        return f'not available with --local: {", ".join(refused)}'
+    if unknown := {*(args.services or ()), *(args.skipped_services or ())} - AZURE_CATALOG.services:
+        return f'unknown services: {", ".join(sorted(unknown))}; --list-services shows the known ones'
+    return None if _services(args) else 'no service is left to assess'
+
+
+def _services(args):
+    return set(args.services or AZURE_CATALOG.services) - set(args.skipped_services or ())
 
 
 def _earlier_route(arguments):
@@ -73,28 +89,40 @@ def _run(args, dependencies, transport):
     if args.list_services:
         console.print_info(f'The available services are: "{", ".join(sorted(AZURE_CATALOG.services))}"')
         return 0
-    if args.fetch_local:
-        if not (args.report_name or args.tenant_id):
-            raise Refused(PREPARATION, '--local needs --report-name or --tenant to find the report')
-        files = _files(args, args.report_name or f'azure-tenant-{args.tenant_id}-piarun')
-        entries = _entries(args.exceptions or (files.exceptions if files.exceptions.exists() else None))
-        made = _guarded(COLLECTION, 'The saved report cannot be used', azure_report.assess_again, files, __version__)
-    else:
-        source, wanted = _guarded(AUTHENTICATION, 'Authentication or selection is not usable', _identity, args, dependencies)
-        files = _files(args, args.report_name or f'azure-tenant-{wanted.tenant_id}-piarun')
-        if not args.force_write and (existing := files.existing()):
-            raise Refused(PREPARATION, f'{existing[0]} exists; use --force or another --report-name')
-        entries = _entries(args.exceptions)
-        made = _guarded(COLLECTION, 'Collection failed', _collect, args, source, wanted, transport)
+    made, files, entries = _again(args) if args.fetch_local else _now(args, dependencies, transport)
     report = _guarded(REPORT, 'The report could not be written', azure_report.save, made, files, entries)
     console.print_info(f'Created {files.page}')
     return _outcome(report, args.strict_completeness)
+
+
+def _again(args):
+    if not (args.report_name or args.tenant_id):
+        raise Refused(PREPARATION, '--local needs --report-name or --tenant to find the report')
+    files = _files(args, args.report_name or f'azure-tenant-{args.tenant_id}-piarun')
+    stored = files.exceptions if files.exceptions.exists() else None
+    entries = _entries(args.exceptions or stored)
+    if args.exceptions and stored and not args.force_write and _entries(stored) not in ({}, entries):
+        raise Refused(PREPARATION, f'{stored} has other exceptions; use --force to replace them')
+    made = _guarded(COLLECTION, 'The saved report cannot be used', azure_report.assess_again, files, __version__)
+    return made, files, entries
+
+
+def _now(args, dependencies, transport):
+    source, wanted = _guarded(AUTHENTICATION, 'Authentication or selection is not usable', _identity, args, dependencies)
+    files = _files(args, args.report_name or f'azure-tenant-{wanted.tenant_id}-piarun')
+    if not args.force_write and (existing := files.existing()):
+        raise Refused(PREPARATION, f'{existing[0]} exists; use --force or another --report-name')
+    entries = _entries(args.exceptions)
+    made = _guarded(COLLECTION, 'Collection failed', _collect, args, source, wanted, transport)
+    return made, files, entries
 
 
 def _guarded(code, message, action, *arguments):
     """The stable code or the type of an error. Its text can hold sensitive values of an answer."""
     try:
         return action(*arguments)
+    except azure_report.SignInFailed as error:
+        raise Refused(AUTHENTICATION, f'Authentication failed: {error}') from None
     except (AzureError, SchemaError) as error:
         raise Refused(code, f'{message}: {error}') from None
     except Exception as error:
@@ -120,9 +148,8 @@ def _identity(args, dependencies):
 
 
 def _collect(args, source, wanted, transport):
-    services = set(args.services or AZURE_CATALOG.services) - set(args.skipped_services)
     time = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S%z')
-    request = azure_report.request_of(wanted.tenant_id, services, time, __version__, args.max_workers)
+    request = azure_report.request_of(wanted.tenant_id, _services(args), time, __version__, args.max_workers)
     return asyncio.run(azure_report.assess(source, wanted, request, transport))
 
 

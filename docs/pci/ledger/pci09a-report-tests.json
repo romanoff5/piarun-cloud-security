@@ -8,7 +8,10 @@
     "tests/contract/test_azure_report_*.py",
     "tests/test_pci09a_azure_cli.py",
     "tests/test_pci09a_azure_report_tools.py",
-    "tests/contract/test_azure_tags.py"
+    "tests/contract/test_azure_tags.py",
+    "tests/contract/test_azure_report_integrity.py",
+    "tests/pci09a_azure_command.py",
+    "tests/test_pci09a_azure_cli_review.py"
   ],
   "sources": [
     {

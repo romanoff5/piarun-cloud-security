@@ -5,7 +5,8 @@
   "kind": "component",
   "files": [
     "piarun/providers/azure/selection.py",
-    "piarun/providers/azure/evidence.py"
+    "piarun/providers/azure/evidence.py",
+    "piarun/providers/azure/tags.py"
   ],
   "sources": [
     {
@@ -20,17 +21,18 @@
     }
   ],
   "decisions": [
-    "Bind requested IDs and observed tenant; preserve original resource evidence, stable identity and scoped gaps."
+    "Bind requested IDs and observed tenant; preserve original resource evidence, stable identity and scoped gaps.",
+    "Subscription policies and tags are frozen values, so that a report can be written. Tags that are named like a secret are left out (review, 2026-12-31)."
   ],
   "author": {
     "responsible": "Repository owner",
-    "tool": "Codex independent writer",
+    "tool": "Codex independent writer. Tag filter by Claude Code (Opus 5.6)",
     "input": "Separate session and clean authoring directory; requirements-only inputs listed above and GLOSSARY.md"
   },
   "exposure": {
-    "level": "none",
-    "detail": "Writer had no inherited source, history, compatibility tests or reviewer crosswalk. Reviewer verified separate work."
+    "level": "inherited-source",
+    "detail": "Writer had no inherited source, history, compatibility tests or reviewer crosswalk. Reviewer verified separate work. Later, a session that had read inherited Azure collectors wrote tags.py and the changes for it in evidence.py."
   },
-  "reviewer": "Separate Codex foundation reviewer",
+  "reviewer": "Separate Codex foundation reviewer. The later change is pending (ticket 29)",
   "limits": "Only Azure Public ARM subscription selection. No directory, management group or service collection."
 }
