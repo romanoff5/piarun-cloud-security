@@ -16,7 +16,11 @@ General rule: **add, never change.** A field, value, flag, file or ID that is de
 | `scoutsuite-results/scoutsuite_exceptions_NAME.js` | Line 1 is `exceptions =`, then a JSON object; `{}` without exceptions |
 | `scoutsuite-results/scoutsuite_errors_NAME.json` | JSON list, only when errors were logged |
 
-A results file appears completely or not at all. A scan that cannot write its files leaves the earlier ones as they were.
+A results file appears completely or not at all. A scan that cannot write its files leaves the earlier ones as they were. Since [ticket 40](../../.scratch/pci-01r/issues/40-results-writer.md)
+results, exceptions and errors are replaced together. Results without a `collection_status`, and results that claim to be complete and list a gap, are not written (exit code 109).
+
+A reader takes the file as data: another first line, a name that occurs twice in one object, `NaN`, and more than 100 levels or 1 GiB are errors. Spaces in the first line have no meaning, and a file for `--exceptions` can have another one. SQLite values from before
+2026-12-24 are in a format of Python; only text, numbers, lists and objects in it are read.
 
 ## Results, schema 1
 
@@ -31,6 +35,8 @@ types.
 | `collection_status` | `status` is `success` or `partial`; `complete`; `issues` lists every gap with `scope`, `status`, `reason_code` and, if known, `region` |
 | `services_from_earlier_run` | Only after `--update`: time of collection of every service that was taken over from the earlier report |
 | `metadata` | Display data for the viewer |
+
+The reason code `UnreadableValue` in `issues` means that an object of the provider's SDK showed no fields. It is `{}` in the results.
 
 `result_format` is always `json`, also in SQLite files. Do not use it to recognise the format.
 

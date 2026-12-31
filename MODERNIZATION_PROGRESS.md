@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Own code writes and reads the files of a report (2026-12-31)
+
+- [Ticket 40](.scratch/pci-01r/issues/40-results-writer.md) of phase PCI-07, approved for this ticket only. Commits: "Independent code writes and reads the files of a report" and "Every scan writes and reads its files with piarun".
+- **Before:** inherited code wrote the results, exceptions and errors, one after the other. **After:** `piarun` writes them, all or none. The files are byte for byte the same, for AWS, Azure and Google Cloud, in both formats. The present viewer, the report server and earlier reports of schema 0 and 1 work without a change.
+- **Stricter:** results that have no status, or that claim to be complete and list a gap, are not written (exit code 109). An object of an SDK that shows no fields was `{}` without a word; now its service has the gap `UnreadableValue`. Which fields of a provider get into a report is a named list, and a test fails for a field that is in no list.
+- SQLite values from before 2026-12-24 are read by an own small reader that knows only data. Python's reader for this format is not used there any more.
+- Inherited lines: 38,185 before, 38,169 after; PCI-07 5,946 and 5,938.
+- Checks, Python 3.14 on Windows: four new files of contract tests and `tests/test_bridge_report_files.py`; 19 scans compared with the code of before; the browser, SQLite server, pipeline and budget gates; the whole test suite in eight processes (8,881 of 8,887 tests pass). Of the other six, none passes on `main` on this laptop either: one needs the right to make symbolic links, two have a name that is too long for Windows, and three need newer SDKs of Azure and Google Cloud than are installed here. The ledger, boundary, inherited line and architecture gates pass.
+- Limits: no live account was scanned. The appearance gate and the headless check of hostile content need Linux and have not run; the sample report of the first is byte for byte that of before. The CI has not run. Found: X-120, open, low.
+- Rollback: revert the second commit. The former writer stays in the tree until the owner agrees to its removal.
+
 ## Two rules of ACM and SES, and the status "review" (2026-12-31)
 
 - X-89, X-91 and X-103 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 118](.scratch/pci-01r/issues/118-acm-ses-and-review-status.md), E-94.

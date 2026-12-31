@@ -1,8 +1,8 @@
 # 40 — Results writer and reader
 
-Status: claimed
+Status: done
 Phase: PCI-07. Size: M. Blocked by: nothing; phase PCI-04 is done.
-Approval: owner, 2026-12-31, for this ticket only.
+Approval: owner, 2026-12-31, for this ticket only. Done on 2026-12-31 in the local `main`; the CI has not run on it yet.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -76,4 +76,26 @@ removal, at the latest with ticket 41. For collectors the owner chose removal in
 
 ## Rollback
 
-Revert the commit of the switch.
+Revert the commit of the switch, "Every scan writes and reads its files with piarun". The returned lines need an approved entry in `rollbacks`.
+
+## Result (2026-12-31)
+
+- **Code.** `piarun/contracts` has the values (`plain.py`), the tree of data (`payload.py`), both formats, old SQLite values (`old_values.py`) and the replacement of several files at once (`files.py`);
+  `piarun/report/scan_files.py` has the names and the set of files; `ScoutSuite/bridge/report_files.py` names the fields of a provider. Scans, `--local`, `--update`, `--exceptions` and `scout-report` use it.
+- **Same files.** 19 recorded scans of AWS, Azure and Google Cloud were made with the code of before and after. All 36 data files and the pages are the same, apart from times. In one, two gaps that were
+  found at the same time stand in the other order, which differs between two runs of the same code too. `tests/data/default-output.json` is unchanged.
+- **Viewer.** The gates for the browser, the actions of hostile content, the SQLite server, the whole pipeline and the budgets pass. The sample report of the appearance gate is byte for byte that of before, so its
+  102 images cannot change.
+- **Not written any more:** results without a status, or with a claim that their gaps contradict. No recorded scan is concerned.
+- **New gap `UnreadableValue`,** where an SDK object shows no fields. No recorded scan has one.
+- Inherited lines: 38,185 before, 38,169 after. `ScoutSuite/output/result_encoder.py` is not used by a scan any more and still counts.
+
+**Limits**
+
+- The appearance gate itself and the check of hostile content in a headless browser run on Linux only, so the CI has to show them after the next push.
+- The report server still reads with `safe_sqlite.py` (ticket 44).
+- A process that is killed while the files change places can leave the results of one scan beside the exceptions of the other. Each file is complete.
+- Old SQLite values are read about as fast as 1.5 MB in a second.
+- The errors of an earlier scan stay beside a scan without errors: X-120.
+
+**Open, for the owner:** when may `result_encoder.py` with its tests go? Proposed: after one real scan with the installed version, at the latest with ticket 41.
