@@ -9,7 +9,7 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 
 **Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions` go in here unchanged. The levels of [L2, L3 and the four IAM rules of L4](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
 
-**Found on 2026-12-31:** [X-109 to X-117](../../../docs/pci/PCI-02/DISAGREEMENTS.md). X-113 and X-117 are open, the others are repaired here (E-86). The [requirements](../../pci-06/iam-requirement.md) came in four batches, with [notes](../../pci-06/iam-notes.md) of the writer.
+**Found on 2026-12-31:** [X-109 to X-117](../../../docs/pci/PCI-02/DISAGREEMENTS.md). X-117 is open, X-113 is repaired by [ticket 114](114-inline-policy-allows-everything.md), the others are repaired here (E-86). The [requirements](../../pci-06/iam-requirement.md) came in four batches, with [notes](../../pci-06/iam-notes.md) of the writer.
 
 ## Goal
 

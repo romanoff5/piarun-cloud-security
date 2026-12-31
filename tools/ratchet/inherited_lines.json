@@ -62,6 +62,15 @@
    "lines": {
     "PCI-06": 6
    }
+  },
+  {
+   "date": "2026-12-31",
+   "ticket": ".scratch/pci-01r/issues/114-inline-policy-allows-everything.md",
+   "approval": "Owner, 2026-12-31 (E-87): once, for X-113 only, 37 lines",
+   "reason": "No code returns: a new rule has lines that the file format prescribes and that Git also finds in upstream files. findings/iam-inline-policy-allows-full-privileges.json: display_path and path, \"references\": [, the address of the AWS page best-practices.html, \"conditions\": [, \"and\", and a bracket. rulesets/default.json and rulesets/detailed.json: args, enabled, level and brackets of its three entries in each. No rule text, and no compared field, operator or value. Exact lines and origins: docs/pci/ledger/x113-iam-inline-full-privileges.json",
+   "lines": {
+    "PCI-06": 37
+   }
   }
  ],
  "rules": "36fdd5602b87c0557eeb58dcba88a626944b593c54354bd77a363133e8f7abc2",
@@ -69,7 +78,7 @@
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-06": 6854,
+  "PCI-06": 6891,
   "PCI-07": 5949,
   "PCI-08": 963,
   "PCI-09A": 8646,

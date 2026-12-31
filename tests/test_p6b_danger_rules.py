@@ -330,8 +330,7 @@ CASES = {
     'ec2-security-group-opens-plaintext-port': (security_group(23), [security_group(22), security_group(443)], 1),
     'elb-listener-allowing-cleartext': (classic_listener('HTTP', 80), [classic_listener('HTTPS', 443)], 1),
     'elbv2-http-request-smuggling': (drop_headers('false'), [drop_headers('true')], 1),
-    'elbv2-listener-allowing-cleartext': (
-        http_listener(FORWARD),
+    'elbv2-listener-allowing-cleartext': (http_listener(FORWARD),
         [http_listener(REDIRECT), load_balancer(listeners=[{'Port': 443, 'Protocol': 'HTTPS', 'DefaultActions': [FORWARD]}])], 1),
     'iam-assume-role-lacks-external-id-and-mfa': (
         role(assume({'AWS': 'arn:aws:iam::%s:root' % OTHER})),
@@ -344,6 +343,7 @@ CASES = {
     'iam-inline-policy-allows-NotActions': (
         inline({'Effect': 'Allow', 'NotAction': 'iam:*', 'Resource': '*'}),
         [inline(allow('s3:GetObject')), inline({'Effect': 'Deny', 'NotAction': 'iam:*', 'Resource': '*'})], 3),
+    'iam-inline-policy-allows-full-privileges': (inline(allow('*')), [inline(allow('s3:*')), inline(allow('*', 'arn:a'))], 3),
     'iam-inline-policy-for-role': (
         inline(allow(['iam:PassRole', 'sts:AssumeRole'])),
         [inline(allow('s3:GetObject')), inline(allow('iam:PassRole', 'arn:aws:iam::%s:role/demo' % ACCOUNT)),

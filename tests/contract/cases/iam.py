@@ -13,9 +13,9 @@ REFERENCE = 'https://docs.aws.amazon.com/service-authorization/latest/reference/
 INLINE = GUIDE + 'access_policies_managed-vs-inline.html'
 CONFUSED, PRINCIPAL = GUIDE + 'confused-deputy.html', GUIDE + 'reference_policies_elements_principal.html'
 
-INLINE_USERS = {'userinline', 'usernot', 'userassume', 'userpass'}
-INLINE_GROUPS = {'groupinline', 'groupnot', 'groupassume', 'grouppass'}
-INLINE_ROLES = {'roleinline', 'rolenot', 'roleassume', 'rolepass'}
+INLINE_USERS = {'userinline', 'usernot', 'userassume', 'userpass', 'useradmin'}
+INLINE_GROUPS = {'groupinline', 'groupnot', 'groupassume', 'grouppass', 'groupadmin'}
+INLINE_ROLES = {'roleinline', 'rolenot', 'roleassume', 'rolepass', 'roleadmin'}
 OTHER_EMPTY = INLINE_GROUPS | {'nobody'}  # No user belongs to any of them.
 ROOT_USER = {'<root_account>'}
 
@@ -72,3 +72,7 @@ CASES = [
     Case('kms-cmk-rotation-disabled', 'kms-cmk-rotation-disabled', 'warning', {'fixed'},
          'https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html'),
 ]
+# Rules of our own, which the original project does not have (X-113).
+OWN_CASES = [
+    Case('iam-inline-policy-allows-full-privileges', f'iam-inline-{kind}-policy-allows-full-privileges', 'danger',
+         {kind + 'admin'}, PRACTICE) for kind in ('user', 'group', 'role')]

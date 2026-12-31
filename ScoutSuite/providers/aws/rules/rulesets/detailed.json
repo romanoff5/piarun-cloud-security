@@ -488,6 +488,29 @@
                 "level": "danger"
             }
         ],
+        "iam-inline-policy-allows-full-privileges.json": [
+            {
+                "args": [
+                    "group"
+                ],
+                "enabled": true,
+                "level": "danger"
+            },
+            {
+                "args": [
+                    "role"
+                ],
+                "enabled": true,
+                "level": "danger"
+            },
+            {
+                "args": [
+                    "user"
+                ],
+                "enabled": true,
+                "level": "danger"
+            }
+        ],
         "iam-inline-policy-allows-non-sts-action.json": [
             {
                 "args": [

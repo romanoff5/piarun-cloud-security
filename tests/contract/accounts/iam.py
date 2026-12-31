@@ -12,6 +12,7 @@ ANY_ROLE = {'Action': 'sts:AssumeRole', 'Resource': '*'}
 PASS_ANY_ROLE = {'Action': 'iam:PassRole', 'Resource': '*'}
 PASS_ROLES_BY_PATTERN = {'Action': 'iam:PassRole', 'Resource': arn('role', '*')}  # A text, not a list.
 ALL_BUT_IAM = {'NotAction': 'iam:*', 'Resource': '*'}
+EVERYTHING = {'Action': '*', 'Resource': '*'}
 
 GOOD_USERS = {
     'anna': {'password': True, 'mfa': True, 'groups': ['staff']},
@@ -28,6 +29,7 @@ BAD_USERS = {
     'usernot': {'groups': ['staff'], 'inline': {'p': document(ALL_BUT_IAM)}},
     'userassume': {'groups': ['staff'], 'inline': {'p': document(ANY_ROLE)}},
     'userpass': {'groups': ['staff'], 'inline': {'p': document(PASS_ANY_ROLE)}},
+    'useradmin': {'groups': ['staff'], 'inline': {'p': document(EVERYTHING)}},
 }
 GOOD_GROUPS = {'staff': {}}
 BAD_GROUPS = {
@@ -36,6 +38,7 @@ BAD_GROUPS = {
     'groupnot': {'inline': {'p': document(ALL_BUT_IAM)}},
     'groupassume': {'inline': {'p': document(ANY_ROLE)}},
     'grouppass': {'inline': {'p': document(PASS_ANY_ROLE)}},
+    'groupadmin': {'inline': {'p': one_statement(EVERYTHING)}},
 }
 GOOD_ROLES = {
     'server': {'trust': EC2, 'profile': True},
@@ -52,6 +55,7 @@ BAD_ROLES = {
     'rolenot': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(ALL_BUT_IAM)}},
     'roleassume': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(ANY_ROLE)}},
     'rolepass': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(PASS_ROLES_BY_PATTERN)}},
+    'roleadmin': {'trust': trust({'Service': 'lambda.amazonaws.com'}), 'inline': {'p': document(EVERYTHING)}},
 }
 GOOD_POLICIES = {
     'reader': {'document': document({})},
@@ -59,7 +63,7 @@ GOOD_POLICIES = {
     'guard': {'document': document({'Effect': 'Deny', 'Action': 'iam:DeleteUser', 'Resource': arn('user', '*')})},
 }
 BAD_POLICIES = {
-    'admin': {'document': document({'Action': '*', 'Resource': '*'})},
+    'admin': {'document': document(EVERYTHING)},
     'allbut': {'document': document(ALL_BUT_IAM)},
     'assumeany': {'document': document(ANY_ROLE)},
     'passany': {'document': document(PASS_ANY_ROLE)},

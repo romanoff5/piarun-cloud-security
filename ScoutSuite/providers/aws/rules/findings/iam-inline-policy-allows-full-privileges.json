@@ -1,0 +1,62 @@
+{
+    "description": "Inline IAM _ARG_0_ Policy Allowing All Actions on All Resources",
+    "rationale": "The rights of this _ARG_0_ cover all actions on all resources, which is control of the account: they belong to the one user, to each member of the group, or to any person, program or AWS service that can assume the role. The policy is stored in this _ARG_0_ only, so somebody who reviews the managed policies does not come across it. Such rights can be intended for a small number of administrators; the rule cannot tell, and it does not see a <code>Deny</code> elsewhere, a permissions boundary or a service control policy that reduces them.",
+    "remediation": "First use the last accessed information to find out which services the _ARG_0_ has used, and attach a managed policy limited to them, because people and applications can lose access that they still use. Check that somebody else can still administer the account: administrators should get their rights from a role with temporary credentials, for example through IAM Identity Center, and only such a role should have <code>AdministratorAccess</code>. Then open the _ARG_0_ in the IAM console, select the inline policy under <b>Permissions</b> and choose <b>Remove</b>; this deletes the whole policy, so first move rights from its other statements that are still needed to the managed policy. If a role has a name that starts with <code>AWSReservedSSO_</code>, change the permission set in IAM Identity Center instead; this also changes the roles made from it in other accounts.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
+        "https://docs.aws.amazon.com/singlesignon/latest/userguide/using-service-linked-roles.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html"
+    ],
+    "dashboard_name": "Inline Policy Statements",
+    "display_path": "iam._ARG_0_s.id",
+    "path": "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id",
+    "conditions": [
+        "and",
+        [
+            "Effect",
+            "equal",
+            "Allow"
+        ],
+        [
+            "this",
+            "withKey",
+            "Action"
+        ],
+        [
+            "Action",
+            "containAtLeastOneOf",
+            [
+                "*",
+                "*:*"
+            ]
+        ],
+        [
+            "Resource",
+            "containAtLeastOneOf",
+            [
+                "*"
+            ]
+        ],
+        [
+            "this",
+            "allowsEveryRequest",
+            ""
+        ]
+    ],
+    "key": "iam-inline-_ARG_0_-policy-allows-full-privileges",
+    "arg_names": [
+        "IAM entity type"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam._ARG_0_s.id",
+        "fields": {
+            "inline_policy_collection_status": [
+                "complete"
+            ]
+        }
+    }
+}

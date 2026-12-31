@@ -208,6 +208,30 @@
     "decision": "E-76, X-97"
   },
   {
+    "rule": "iam-inline-group-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "60931635701622c9",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "fe17535139741e7b",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "6ad93c747f9d16e7",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
     "rule": "s3-bucket-world-policy-other",
     "kind": "rule is new",
     "number": 1,
@@ -218,18 +242,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 57,
-    "digest": "627588878b864a67",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85"
+    "number": 60,
+    "digest": "bc4cd031a226b244",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 58,
-    "digest": "dad3381a4f82d086",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85"
+    "number": 61,
+    "digest": "34ea296a352f9823",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -1523,7 +1547,7 @@
     "rule": "iam-user-with-managed-policies",
     "kind": "finding",
     "number": 28,
-    "digest": "e9f37dc3ef22b199",
+    "digest": "06b2d266634c9f03",
     "reason": "The level changes, and nothing else",
     "decision": "L3 of E-71"
   },

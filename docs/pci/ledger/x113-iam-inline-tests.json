@@ -1,0 +1,41 @@
+{
+  "component": "Tests of the rule about inline policies that allow everything",
+  "ticket": ".scratch/pci-01r/issues/114-inline-policy-allows-everything.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_aws_iam_inline_full_privileges.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/inline-full-privileges-requirement.md, docs/pci/PCI-02/DISAGREEMENTS.md (X-113)",
+      "used_for": "Expected outcomes for users, groups and roles"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html",
+      "used_for": "Elements of a statement; the path of a service-linked role"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/contract/declared.py, tests/contract/test_aws_iam_repairs.py",
+      "used_for": "Reading of the product rules, evaluation, small inventories"
+    }
+  ],
+  "decisions": [
+    "Expected outcomes are written by hand and not taken from the scanner",
+    "All 21 cases fail without the rule"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement of ticket 114 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited rule files. The tests ask for outcomes that the owner decided (E-87) and contain nothing of those files"
+  },
+  "reviewer": "pending",
+  "limits": "Small made-up inventories. The whole account is in tests/contract/cases/iam.py"
+}
