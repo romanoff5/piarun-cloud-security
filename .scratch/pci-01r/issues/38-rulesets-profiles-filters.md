@@ -1,6 +1,6 @@
 # 38 — AWS rulesets, profiles, conditions and filters
 
-Status: needs-triage
+Status: claimed
 Phase: PCI-06. Size: M. Blocked by: [33](33-rules-iam-kms.md), [34](34-rules-network.md), [35](35-rules-storage-databases.md), [36](36-rules-logging.md), [37](37-rules-messaging-compute.md).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

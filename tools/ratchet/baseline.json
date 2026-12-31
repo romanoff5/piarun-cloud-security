@@ -2082,13 +2082,6 @@
     "class_lines": 323
    }
   },
-  "tools/format_findings.py": {
-   "format_folder": {
-    "cognitive": 17,
-    "cyclomatic": 11,
-    "nesting": 6
-   }
-  },
   "tools/p3c_quality.py": {
    "": {
     "file_lines": 346
@@ -2147,13 +2140,6 @@
    },
    "units": {
     "cognitive": 25
-   }
-  },
-  "tools/utils.py": {
-   "get_capitalized_title": {
-    "cognitive": 44,
-    "cyclomatic": 13,
-    "nesting": 6
    }
   },
   "tools/verify_distribution.py": {
