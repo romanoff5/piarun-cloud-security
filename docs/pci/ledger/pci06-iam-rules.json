@@ -1,0 +1,54 @@
+{
+  "component": "AWS rules about IAM and AWS KMS",
+  "ticket": ".scratch/pci-01r/issues/33-rules-iam-kms.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-expiration-threshold.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-minimum-length.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-expiration.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-lowercase-required.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-number-required.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-symbol-required.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-uppercase-required.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-password-policy-reuse-enabled.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-root-account-used-recently.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-certs.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-keys.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/iam-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: guides of AWS IAM, AWS KMS, AWS Support and AWS Security Hub, and the service authorization reference",
+      "used_for": "Meaning of the fields, consequences; the pages are in .scratch/pci-06/iam-notes.md"
+    },
+    {
+      "type": "standard",
+      "reference": "https://pages.nist.gov/800-63-4/sp800-63b.html, section 3.1.1.2",
+      "used_for": "What NIST says about the expiration and the characters of passwords"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same, with made-up data and all synthetic accounts",
+    "iam-user-without-mfa and iam-inline-policy-allows-NotActions were accepted by the owner (E-71), and go in unchanged",
+    "Two rationales that we had changed still had sentences of the original project, and are written anew: iam-user-with-policies and kms-cmk-rotation-disabled",
+    "Fields that are ours or are data stay: evidence, IDs, items, mappings, and the texts and conditions that were not inherited",
+    "The levels of the rules change in an own commit, as the owner approved"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its earlier files, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the style of the old titles, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. The conditions that were written ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}
