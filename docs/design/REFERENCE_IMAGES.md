@@ -14,6 +14,12 @@ of the [offline CI](../../.github/workflows/offline.yml).
 | Fonts | Liberation Sans and Liberation Mono of the Ubuntu 24.04 package `fonts-liberation`, checked by SHA-256. The browser sees no other font |
 | System | Linux only. Windows draws text in another way, so its job does not compare |
 
+**Where the checksum of the browser comes from.** It is trust on first use: no checksum of the publisher was compared. It was
+recorded on 2026-12-31 from a download of version 156.0.8078.4 from `cdn.playwright.dev` to the owner's laptop. The CI run
+[52977843627](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52977843627) downloaded the same bytes on the same day
+over another network. The gate also compares the version that the browser reports. After a change of the browser, write the new date
+and source here.
+
 Two images are equal if no pixel differs by more than 2 of 255 in red, green or blue. One other pixel is enough to fail. In each run the
 gate also plants a slightly changed colour, a title that moved by one pixel and a missing icon, and fails if it does not find them.
 
