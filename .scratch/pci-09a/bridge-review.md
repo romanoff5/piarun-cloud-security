@@ -43,13 +43,13 @@ have to be decided again.
 
 | Isolated rule | Decision |
 | --- | --- |
-| `azure.key-vault.purge-protection-disabled` | Change: a setting that Azure does not report is insecure, see the [requirement](key-vault-rule-requirement.md). Not implemented yet. |
-| `azure.key-vault.legacy-authorization-mode` | Keep, with level "review" |
+| `azure.key-vault.purge-protection-disabled` | Change: a setting that Azure does not report is insecure, and so is a vault with soft delete off. Not implemented yet. |
+| `azure.key-vault.legacy-authorization-mode` | Change: a setting that Azure does not report counts as access policies. The level stays "review". Not implemented yet. |
 | `azure.sql.database-tde-disabled` | Keep. A missing state is unknown. |
 | `azure.app-service.https-only-disabled` | Keep, with slots and level "warning" |
 
-A check of Microsoft's documentation after the decision found two facts that speak for changes beyond it, about soft delete and about a missing access
-model. They are proposed in the [requirement](key-vault-rule-requirement.md) and wait for the owner. The remaining IDs above have no decision.
+The owner first decided to keep the access model rule and to ignore soft delete. After a check of Microsoft's documentation, the owner approved both changes.
+The [requirement](key-vault-rule-requirement.md) has the facts. The remaining IDs above have no decision.
 
 ## Verification
 

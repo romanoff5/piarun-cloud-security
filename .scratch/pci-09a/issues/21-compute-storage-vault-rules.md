@@ -1,7 +1,7 @@
 # 21 — Compute, Storage and Key Vault rules
 
 Status: needs-triage
-Isolated status: implemented and verified offline (15 rules). See the [rule review](../rule-review.md). One rule has to change, see the [requirement](../key-vault-rule-requirement.md).
+Isolated status: implemented and verified offline (15 rules). See the [rule review](../rule-review.md). Two Key Vault rules have to change, see the [requirement](../key-vault-rule-requirement.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [02](02-coverage-requirements.md), [11](11-compute-collector.md), [12](12-storage-collector.md), [13](13-keyvault-collector.md)
