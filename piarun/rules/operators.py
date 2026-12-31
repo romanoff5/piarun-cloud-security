@@ -5,7 +5,7 @@ from collections.abc import Callable, Mapping
 import datetime
 from typing import Any
 
-from piarun.rules import actions, addresses, dates, plain, policies, public, texts
+from piarun.rules import actions, addresses, dates, limits, plain, policies, public, texts
 from piarun.rules.answers import Answer, Truth, Undecided, answer_of
 from piarun.rules.reading import is_missing
 
@@ -36,7 +36,8 @@ UNKNOWN_WITHOUT: Mapping[str, Operator] = {
     'containAtLeastOneAction': actions.contain_one_action, 'containEveryAction': actions.contain_every_action,
     'containActionBesides': actions.contain_action_besides,
     'isCrossAccount': policies.is_cross_account, 'isSameAccount': policies.is_same_account,
-    'isAccountRoot': policies.is_account_root, 'allowsEveryone': public.allows_everyone}
+    'isAccountRoot': policies.is_account_root, 'allowsEveryone': public.allows_everyone,
+    'allowsEveryRequest': limits.allows_every_request}
 SINCE: Mapping[str, Callable[[Any, Any, datetime.datetime], bool]] = {
     'olderThan': dates.older_than, 'newerThan': dates.newer_than}
 KNOWN = frozenset((*ABOUT_ABSENCE, *MET_WITHOUT, *UNKNOWN_WITHOUT, *SINCE))

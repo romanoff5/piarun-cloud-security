@@ -17,7 +17,7 @@ INTO_OBJECTS = frozenset((
     'null', 'notNull', 'empty', 'notEmpty', 'lengthLessThan', 'lengthMoreThan', 'lengthEqual', 'withKey', 'withoutKey',
     'withKeyCaseInsensitive', 'withoutKeyCaseInsensitive', 'openToEveryoneWith', 'containAction', 'notContainAction',
     'containAtLeastOneAction', 'containEveryAction', 'containActionBesides', 'isCrossAccount', 'isSameAccount', 'isAccountRoot',
-    'allowsEveryone'))
+    'allowsEveryone', 'allowsEveryRequest'))
 
 
 def _expected(value: Any, item: Item) -> Any:

@@ -140,6 +140,8 @@ whose `AWS` holds one or several.
 | `isAccountRoot` | The principal is the expected account as a whole, by its number or as `root` |
 | `allowsEveryone` | The principal is everyone, and no condition limits who it is. A limit is a fixed value of a key that names the caller or its network. A wildcard may follow a fixed account or organization; with `ArnEquals` and `ArnLike`, it may also stand for the Region before the account. A condition such as `aws:SecureTransport` limits nobody |
 
+| `allowsEveryRequest` | For policies without a principal: no condition limits which requests of the identity the statement allows. A limit is a positive comparison with a key that only some requests have, such as `iam:PassedToService`, `aws:CalledVia` or `kms:ViaService`, or with an ARN other than that of the caller. A value of wildcards only is none. Keys that say who the caller is, such as `aws:PrincipalOrgID` or `aws:PrincipalArn`, limit nothing, and neither do operators with `IfExists` |
+
 A statement without what the operator asks for is unknown.
 
 ## Macros

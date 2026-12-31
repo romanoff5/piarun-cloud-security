@@ -161,6 +161,10 @@ _POLICIES = {
         (ALLOW, MET), ({**ALLOW, 'Condition': {'Bool': {'aws:SecureTransport': 'true'}}}, MET),
         ({**ALLOW, 'Condition': {'StringEquals': {'aws:SourceVpc': 'vpc-1'}}}, NOT_MET), ('x', UNKNOWN), (MISSING, UNKNOWN),
         ({}, Other(UNKNOWN, MET, LOOSE))],
+    ('allowsEveryRequest', ''): [
+        ({}, MET), ({'Condition': {'StringEquals': {'aws:PrincipalOrgID': 'o-1'}}}, MET),
+        ({'Condition': {'StringEquals': {'iam:PassedToService': 'ec2.amazonaws.com'}}}, NOT_MET),
+        ({'Condition': 'x'}, UNKNOWN), ('x', UNKNOWN), (MISSING, UNKNOWN)],
 }
 OPERATOR_CASES = [
     OperatorCase(operator, list(expected) if isinstance(expected, tuple) else expected, value,

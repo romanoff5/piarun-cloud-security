@@ -4,17 +4,18 @@
   "date": "2026-12-30",
   "kind": "component",
   "files": [
-    "piarun/rules/answers.py",
-    "piarun/rules/reading.py",
-    "piarun/rules/plain.py",
-    "piarun/rules/texts.py",
-    "piarun/rules/dates.py",
-    "piarun/rules/addresses.py",
-    "piarun/rules/patterns.py",
     "piarun/rules/actions.py",
+    "piarun/rules/addresses.py",
+    "piarun/rules/answers.py",
+    "piarun/rules/dates.py",
+    "piarun/rules/limits.py",
+    "piarun/rules/operators.py",
+    "piarun/rules/patterns.py",
+    "piarun/rules/plain.py",
     "piarun/rules/policies.py",
     "piarun/rules/public.py",
-    "piarun/rules/operators.py"
+    "piarun/rules/reading.py",
+    "piarun/rules/texts.py"
   ],
   "sources": [
     {
@@ -50,7 +51,8 @@
     "An expected action with a wildcard is met if the two patterns can mean one common action (until ticket 109)",
     "2026-12-26, ticket 95: a principal that is neither a text nor a list is undecided. That session had read inherited code; the change follows the rule on values of another type in RULE-FORMAT.md",
     "2026-12-26, ticket 100: a range inside of another listed range is not needed by openToEveryoneWith. The specification of ticket 88 and its test say so; the operator had said the opposite",
-    "Ticket 109 (E-84): the operators for actions and for patterns have files of their own, moved from policies.py. If two patterns overlap only in part, the table of actions decides. Without a table for the service, the comparison of texts decides as before, so that nothing is passed over. This replaces the older decision that a pattern is met if the two patterns can mean one common action. The session of ticket 109 had read conditions of inherited rules; the change comes from the documentation of IAM, the table of actions and the approval of the owner, and moves own code"
+    "Ticket 109 (E-84): the operators for actions and for patterns have files of their own, moved from policies.py. If two patterns overlap only in part, the table of actions decides. Without a table for the service, the comparison of texts decides as before, so that nothing is passed over. This replaces the older decision that a pattern is met if the two patterns can mean one common action. The session of ticket 109 had read conditions of inherited rules; the change comes from the documentation of IAM, the table of actions and the approval of the owner, and moves own code",
+    "Ticket 33 (E-86): allowsEveryRequest for policies without a principal. A key is a limit only if not every request of the identity has it, by the \"Availability\" of each key in the documentation of IAM. The session had read the conditions of inherited rules; the keys were compared with the documentation, and the owner approved the changed findings"
   ],
   "author": {
     "responsible": "Repository owner",
