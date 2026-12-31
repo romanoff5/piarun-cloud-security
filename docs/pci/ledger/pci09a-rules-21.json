@@ -8,6 +8,7 @@
     "piarun/rules/azure/storage.py",
     "piarun/rules/azure/storage_recovery.py",
     "piarun/rules/azure/vault.py",
+    "tests/contract/test_azure_rule_vault_network.py",
     "tests/contract/test_azure_rule_vault_settings.py"
   ],
   "sources": [
@@ -36,7 +37,8 @@
     "Use an isolated Azure catalogue with stable new IDs. Leave historical rule and exception identities unchanged.",
     "2026-12-31: Key Vault settings without a value (missing or null) are insecure for purge protection and for the access model. A vault without soft delete is insecure whatever its purge protection says. The evidence names the settings that Azure did not report and those that could not be used.",
     "2026-12-31: While the read of the vaults has a gap for a malformed field, an absent setting in that subscription is unknown, because the gap names neither the vault nor the field. A vault without readable properties is unknown too.",
-    "2026-12-31: The two Key Vault changes and their tests were written by a separate Claude Code session from the requirement and the new Azure code. It opened no inherited rule, crosswalk, old report or history. Beside its reading list it opened piarun/scan/azure/intake.py and tests/contract/test_azure_bridge_evidence.py."
+    "2026-12-31: The two Key Vault changes and their tests were written by a separate Claude Code session from the requirement and the new Azure code. It opened no inherited rule, crosswalk, old report or history. Beside its reading list it opened piarun/scan/azure/intake.py and tests/contract/test_azure_bridge_evidence.py.",
+    "2026-12-31: Public network access of vaults follows .scratch/pci-09a/key-vault-network-rule-requirement.md. Settings that Azure does not report count as Microsoft's documented defaults, and SecuredByPerimeter is secure. The same separate writer session wrote the rule and its tests from the requirement. It reported that beside its reading list it opened function and class names in piarun/report and piarun/scan/azure, the public signatures of AzurePage and the import lines of tests/contract/test_azure_report_page.py. Nobody verified its reading list."
   ],
   "author": {
     "responsible": "Repository owner",
