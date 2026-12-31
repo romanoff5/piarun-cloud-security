@@ -1,0 +1,40 @@
+{
+  "component": "Azure SQL, Flexible Servers, Defender, Monitor and App Service declarations",
+  "ticket": ".scratch/pci-09a/issues/14-sql-collector.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/azure/collectors/sql.py",
+    "piarun/providers/azure/collectors/postgresql.py",
+    "piarun/providers/azure/collectors/mysql.py",
+    "piarun/providers/azure/collectors/defender.py",
+    "piarun/providers/azure/collectors/monitor.py",
+    "piarun/providers/azure/collectors/appservice.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/14-sql-collector.md through 19-appservice-collector.md",
+      "used_for": "Read, support and evidence requirements"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/platform-operations.md",
+      "used_for": "ARM stable operations, sensitivity exclusions and permissions"
+    }
+  ],
+  "decisions": [
+    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate platform author",
+    "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "limits": "Validated with the repaired ARM identity projection and guarded synthetic tests. Preview or unsafe reads remain explicit gaps."
+}
