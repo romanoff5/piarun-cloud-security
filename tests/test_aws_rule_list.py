@@ -84,4 +84,5 @@ def test_reasons_and_questions_are_explained():
     assert all(f'`{row["reason"]}`' in text for row in ROWS)
     asked = collections.Counter(row['question'] for row in ROWS if row['question'])
     assert all(f'| {name} |' in text for name in asked if name.startswith('L'))
-    assert f'{sum(number for name, number in asked.items() if name.startswith("L"))} rows have a level' in text
+    left = sum(number for name, number in asked.items() if name.startswith('L'))
+    assert (f'{left} rows have a level' if left != 1 else '1 row has a level') in text

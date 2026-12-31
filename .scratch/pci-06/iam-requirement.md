@@ -3,7 +3,7 @@
 [Ticket 33](../pci-01r/issues/33-rules-iam-kms.md), 2026-12-31. For the writer, with the [guide](../../docs/pci/PCI-06/WRITING-GUIDE.md) and [RULE-FORMAT.md](../../docs/pci/RULE-FORMAT.md). The specifier has read the inherited rules. Nothing here quotes or describes an inherited text.
 
 - `given/33/<file>.json` has the fields that stay, because they are ours or are data. A given remediation, rationale or condition stays word for word, and the new texts have to fit it. Whoever finds that a source contradicts it writes that in the notes.
-- Of the 42 files, four are retired and two are [accepted samples](samples.md): `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions`. The other 36 come in four batches: the password policy and the root user; users, groups, roles and keys; policies; and the rules whose answers the owner decides about.
+- Of the 42 files, four are retired and two are [accepted samples](samples.md): `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions`. The other 36 come in four batches: the password policy and the root user; users, groups, roles and keys; policies; and the rules whose answers the owner repaired (E-86).
 - Write every one of `description`, `rationale`, `remediation`, `references` and `conditions` that is not given.
 - **Unknown** means: nobody can tell, and it is neither secure nor insecure. "No value" is an absent entry and also `null`.
 - "Level" is the level that counts after this ticket, so write the text for it.

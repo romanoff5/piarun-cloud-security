@@ -218,18 +218,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 41,
-    "digest": "e126c7cc5f0a3b03",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
+    "number": 57,
+    "digest": "627588878b864a67",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 41,
-    "digest": "e833ebcd8714b88a",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 33 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
-    "decision": "E-68, decisions A and F; L1, L4, L5, L7 and L8 of E-71; E-77; E-85"
+    "number": 58,
+    "digest": "dad3381a4f82d086",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rule about other actions of S3 is new",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -426,10 +426,10 @@
   {
     "rule": "cis-1.2.0.json",
     "kind": "ruleset",
-    "number": 15,
-    "digest": "f4b00756e102ae9b",
-    "reason": "15 levels change",
-    "decision": "L1 and L5 of E-71"
+    "number": 26,
+    "digest": "5681379564a0c0a6",
+    "reason": "26 levels change",
+    "decision": "L1, L2, L3 and L5 of E-71"
   },
   {
     "rule": "cloudformation-stack-with-role",
@@ -914,18 +914,18 @@
   {
     "rule": "iam-unused-credentials-not-disabled",
     "kind": "setting",
-    "number": 1,
-    "digest": "2f528cd9e1c60b68",
-    "reason": "The rule names more fields as evidence, because the answer needs them",
-    "decision": "E-86, X-109, X-110"
+    "number": 2,
+    "digest": "949beedfa069d197",
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes",
+    "decision": "E-86, X-109; L3 of E-71"
   },
   {
     "rule": "iam-unused-credentials-not-disabled (1)",
     "kind": "setting",
     "number": 1,
     "digest": "a595de6348884951",
-    "reason": "The rule names more fields as evidence, because the answer needs them",
-    "decision": "E-86, X-109, X-110"
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes",
+    "decision": "E-86, X-109; L3 of E-71"
   },
   {
     "rule": "iam-assume-role-lacks-external-id-and-mfa",
@@ -978,16 +978,16 @@
   {
     "rule": "iam-lightspin-user-action-denied-for-group",
     "kind": "newly insecure",
-    "number": 1,
-    "digest": "16ef77573cdda012",
+    "number": 2,
+    "digest": "62d27c85f87828a6",
     "reason": "Patterns, any case of an action and every partition count",
     "decision": "E-86, X-114, X-116"
   },
   {
     "rule": "iam-lightspin-user-action-denied-for-group",
     "kind": "exception",
-    "number": 1,
-    "digest": "5c4bced394562a97",
+    "number": 2,
+    "digest": "d2c6c7858f44ce0d",
     "reason": "Patterns, any case of an action and every partition count",
     "decision": "E-86, X-114, X-116"
   },
@@ -1270,5 +1270,269 @@
     "digest": "abaebced2bbf4bf3",
     "reason": "The rule is retired",
     "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-assume-role-no-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9b8724574369500a",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0dd1e9baf44abfa9",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 1,
+    "digest": "afa6a59452a8e479",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 1,
+    "digest": "768f3f34543330ef",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 1,
+    "digest": "56a7830c7421a6e7",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-expiration-threshold",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e1c5418384effd29",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-minimum-length",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3b75532aabcfd281",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-expiration",
+    "kind": "setting",
+    "number": 1,
+    "digest": "1df497d56c1c57f4",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-lowercase-required",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d8f34a4d93bba949",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-number-required",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9fac5e81ae72cdd0",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-symbol-required",
+    "kind": "setting",
+    "number": 1,
+    "digest": "26d3d5dac279f6b5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-uppercase-required",
+    "kind": "setting",
+    "number": 1,
+    "digest": "90d68bbef04afedd",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-reuse-enabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "295f9da3efff9581",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-root-account-used-recently",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e7a2f4ea4ba429bc",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-user-no-Active-key-rotation",
+    "kind": "setting",
+    "number": 1,
+    "digest": "821f9ab38e4e05b5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-user-with-managed-policies",
+    "kind": "setting",
+    "number": 1,
+    "digest": "05cca784819ade36",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-assume-role-no-mfa",
+    "kind": "finding",
+    "number": 15,
+    "digest": "481dc19f087e75ae",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 15,
+    "digest": "180a0a51b0d63e3b",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 15,
+    "digest": "4456acca626b3aa0",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 15,
+    "digest": "01a9a8c99c2e0338",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 16,
+    "digest": "127df31bc861128b",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-expiration-threshold",
+    "kind": "finding",
+    "number": 50,
+    "digest": "44fb6d090b49a031",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-minimum-length",
+    "kind": "finding",
+    "number": 37,
+    "digest": "33303063e46843eb",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-expiration",
+    "kind": "finding",
+    "number": 37,
+    "digest": "a0fe7622a27eab4f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-lowercase-required",
+    "kind": "finding",
+    "number": 21,
+    "digest": "d12551b206a9785e",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-number-required",
+    "kind": "finding",
+    "number": 21,
+    "digest": "149eb382ec9691d4",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-symbol-required",
+    "kind": "finding",
+    "number": 21,
+    "digest": "87477cbbc5a8790e",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-uppercase-required",
+    "kind": "finding",
+    "number": 21,
+    "digest": "19f5985136402a0e",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-reuse-enabled",
+    "kind": "finding",
+    "number": 37,
+    "digest": "e3567ed87430b7a8",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-root-account-used-recently",
+    "kind": "finding",
+    "number": 23,
+    "digest": "88a4e30d8d95aae4",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-user-no-Active-key-rotation",
+    "kind": "finding",
+    "number": 21,
+    "digest": "af845400f4005581",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-user-with-managed-policies",
+    "kind": "finding",
+    "number": 28,
+    "digest": "e9f37dc3ef22b199",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "finding",
+    "number": 10,
+    "digest": "43731915dd905d4d",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
   }
 ]

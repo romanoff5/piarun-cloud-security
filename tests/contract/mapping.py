@@ -76,7 +76,8 @@ def _same_elements(computed, saved, fields):
 
 
 # The ruleset gives the level and no policy does, so the report has no status (X-103).
-REVIEW_BY_LEVEL = ('cloudformation-stack-with-role', 'route53-domain-transferlock-not-authorized')
+REVIEW_BY_LEVEL = ('cloudformation-stack-with-role', 'iam-password-policy-expiration-threshold',
+                   'iam-password-policy-no-expiration', 'route53-domain-transferlock-not-authorized')
 
 
 def is_expected(path, computed, saved):

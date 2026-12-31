@@ -4,6 +4,26 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## AWS rules about IAM and AWS KMS (2026-12-31)
+
+- [Ticket 33](.scratch/pci-01r/issues/33-rules-iam-kms.md) is done: 38 rule files for users, groups, roles, policies, the password policy, the root user and AWS KMS have new titles, reasons, advice and conditions, and four are retired. Two are accepted samples. IDs and saved exceptions stay.
+- **Repaired, E-86. Accounts can have new findings of level "danger" (X-112, X-116, conditions of policies) and "warning" (X-109, X-115):**
+  - X-109. **Before:** a password or key that was never used counted as secure, however old it was. **After:** it counts from the day it was made or changed. Without that day it is unknown.
+  - X-110. **Before:** the root user was reported if its password was not used for 90 days. **After:** only its access keys count.
+  - X-111. **Before:** a root user without a password, key or certificate had two findings for missing MFA. **After:** it has none. If the status of a key is missing, the answer is unknown.
+  - X-112. **Before:** `BoolIfExists` with `aws:MultiFactorAuthPresent` counted as MFA in the trust of another account. **After:** it does not, because AWS lets long-term access keys through with it.
+  - X-114, X-116. **Before:** a refusal for an IAM group was found only in the partition `aws` and with the full name of an action. **After:** in every partition, with patterns and in any case. The exception for policies of service-linked roles works in every partition, too.
+  - X-115. **Before:** a role for EC2 whose trust policy lists several services was never reported as unused. **After:** it is.
+  - Decision C of E-68. **Before:** some conditions counted as a limit although every request of the identity meets them, such as the ARN or the organization of the caller, or a value of `*`. **After:** only a condition about the request counts, such as `iam:PassedToService`; the new operator `allowsEveryRequest` asks for it. `iam-assume-role-policy-allows-all` uses `allowsEveryone` like the rules for resource policies.
+  - X-48. **Before:** a credential report that AWS does not have left only a line in the log. **After:** it is a gap, and the rules that need it are incomplete.
+- Retired (decision A of E-68): `iam-human-user-with-policies`, `iam-service-user-with-password`, `iam-user-not-in-category-group` and `iam-user-not-in-common-group`. No ruleset had them on.
+- **Levels, approved with E-71, in `default`, `detailed` and `cis-1.2.0`:** from "danger" to "warning": minimum length and reuse of passwords, use of the root user, unused credentials, old active keys, managed policies at a user and roles without MFA. From "danger" to "review": expiration (2) and kinds of characters (4) of passwords, and the four `iam-*-policy-allows-non-sts-action`. Our own profiles stay.
+- The writer session wrote every text and condition from a [requirement](.scratch/pci-06/iam-requirement.md), with [notes](.scratch/pci-06/iam-notes.md). Runs in the engine showed one condition that answered differently, and the review showed two gaps in the requirement; all are corrected. Our own remediation of the rules for `iam:PassRole` said that AWS shows whether it is used, which is wrong, and is repaired.
+- Inherited lines: 49,059 before, 47,851 after, of them PCI-06 8,062 and 6,854. Files with copied texts: 45 before, 3 after, all of them rulesets.
+- Found on the way and open: X-113, no rule reports an inline policy that allows everything; X-117, the report shows the password length `1` for an account without a policy of its own.
+- Checks, Python 3.14 on Windows: `tests/contract/test_aws_iam_repairs.py` (121 cases; 43 of the first 116 fail with the rules of batch 3), `tests/test_limits_of_a_policy.py`, the comparison of the rules (2,378 approved differences, 0 problems; batches 1 to 3 changed no outcome), the whole test suite in six processes (8,389 of 8,390 tests pass; the one about symbolic links cannot run on this laptop, a missing Windows right, the same before), and the ledger, boundary, inherited line, rule text and architecture gates. The CI on GitHub has not run yet, because nothing is pushed
+- Limits: no live account was scanned. The list of IAM actions on users is that of 2026-12-31, so a new action of AWS is found only by a pattern. Rollback: revert the commit of a batch.
+
 ## AWS rules about network services (2026-12-31)
 
 - [Ticket 34](.scratch/pci-01r/issues/34-rules-network.md) is done: 45 rule files for EC2, VPC, CloudFront, the load balancers and Route 53 have new titles, reasons, advice and conditions, 62 rules in all with the two that are retired. One is an accepted sample. IDs and saved exceptions stay, except for the one named below.

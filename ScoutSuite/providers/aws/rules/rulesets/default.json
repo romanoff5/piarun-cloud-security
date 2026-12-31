@@ -515,7 +515,7 @@
         "iam-assume-role-no-mfa.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "iam-assume-role-policy-allows-all.json": [
@@ -571,21 +571,21 @@
                     "group"
                 ],
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             },
             {
                 "args": [
                     "role"
                 ],
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             },
             {
                 "args": [
                     "user"
                 ],
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-inline-policy-for-role.json": [
@@ -665,7 +665,7 @@
         "iam-managed-policy-allows-non-sts-action.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-managed-policy-for-role.json": [
@@ -704,7 +704,7 @@
                     "90"
                 ],
                 "enabled": true,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-minimum-length.json": [
@@ -713,43 +713,43 @@
                     "14"
                 ],
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "iam-password-policy-no-expiration.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-no-lowercase-required.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-no-number-required.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-no-symbol-required.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-no-uppercase-required.json": [
             {
                 "enabled": false,
-                "level": "danger"
+                "level": "review"
             }
         ],
         "iam-password-policy-reuse-enabled.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "iam-role-with-inline-policies.json": [
@@ -773,7 +773,7 @@
         "iam-root-account-used-recently.json": [
             {
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "iam-root-account-with-active-certs.json": [
@@ -794,7 +794,7 @@
                     "90"
                 ],
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             }
         ],
         "iam-user-no-key-rotation.json": [
@@ -804,7 +804,7 @@
                     "90"
                 ],
                 "enabled": true,
-                "level": "danger"
+                "level": "warning"
             },
             {
                 "args": [
