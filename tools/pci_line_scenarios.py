@@ -20,7 +20,7 @@ from tools.pci_provenance import UPSTREAM  # noqa: E402
 from tools.ratchet import inherited  # noqa: E402
 
 # Files of a provider that no ticket replaces soon, so that they are still there.
-CORE, AWS, OTHER = 'ScoutSuite/core/', 'ScoutSuite/providers/aws/facade/', 'ScoutSuite/providers/aliyun/facade/'
+CORE, OTHER = 'ScoutSuite/core/', 'ScoutSuite/providers/aliyun/facade/'
 
 
 def _half(text):
@@ -59,7 +59,7 @@ def renames(clone):
 
 
 def moves(clone):
-    clone.git('mv', AWS + 'utils.py', 'ScoutSuite/providers/gcp/facade/aws_utils.py')
+    clone.git('mv', OTHER + 'utils.py', 'ScoutSuite/providers/gcp/facade/other_utils.py')
     clone.git('mv', CORE + 'files.py', 'piarun/engine/files.py')
 
 
@@ -71,7 +71,7 @@ def copies(clone):
 def extensions(clone):
     clone.git('mv', CORE + 'old_copy.py', CORE + 'old_copy.txt')
     clone.git('mv', CORE + 'server_copy.py', CORE + 'server_copy.js')
-    clone.git('mv', 'ScoutSuite/output/result_encoder.py', 'ScoutSuite/output/result_encoder.png')
+    clone.git('mv', OTHER + 'rds.py', OTHER + 'rds.png')
 
 
 def windows_line_endings(clone):
