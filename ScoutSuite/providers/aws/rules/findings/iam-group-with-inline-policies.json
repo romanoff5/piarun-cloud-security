@@ -1,25 +1,18 @@
 {
-    "description": "Group with Inline Policies",
-    "rationale": "An inline policy is a policy that's embedded in an IAM identity (a user, group, or role). These policies are harder to audit and manage, and should be deprecated in favor of managed policies.",
+    "description": "IAM Group With Inline Policies",
+    "rationale": "Some rights of this group are written into the group itself and appear in no list of policies, so a review can miss them. IAM keeps no earlier version of such a policy: after a wrong change, the former text is gone. AWS recommends this form only where a policy and one identity belong closely together, and that can be true here.",
     "remediation": "Move the permissions to a customer managed policy, attach it, confirm that access still works, then delete the inline policy. Keep an inline policy only when it must never be reused by another identity.",
     "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#best-practice-managed-vs-inline",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-convert-inline-to-managed.html"
     ],
     "dashboard_name": "Groups",
     "path": "iam.groups.id",
     "conditions": [
         "and",
-        [
-            "iam.groups.id.",
-            "withKey",
-            "inline_policies"
-        ],
-        [
-            "iam.groups.id.inline_policies",
-            "notEmpty",
-            ""
-        ]
+        ["this", "withKey", "inline_policies"],
+        ["inline_policies", "notEmpty", ""]
     ],
     "id_suffix": "inline_policies",
     "evidence_policy": "aws-observed-fields-v1",

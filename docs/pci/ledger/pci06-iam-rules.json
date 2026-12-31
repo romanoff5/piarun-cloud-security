@@ -4,6 +4,10 @@
   "date": "2026-12-31",
   "kind": "component",
   "files": [
+    "ScoutSuite/providers/aws/rules/findings/iam-ec2-role-without-instances.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-group-with-inline-policies.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-group-with-no-users.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-no-support-role.json",
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-expiration-threshold.json",
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-minimum-length.json",
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-expiration.json",
@@ -12,9 +16,17 @@
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-symbol-required.json",
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-no-uppercase-required.json",
     "ScoutSuite/providers/aws/rules/findings/iam-password-policy-reuse-enabled.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-role-with-inline-policies.json",
     "ScoutSuite/providers/aws/rules/findings/iam-root-account-used-recently.json",
     "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-certs.json",
-    "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-keys.json"
+    "ScoutSuite/providers/aws/rules/findings/iam-root-account-with-active-keys.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-no-key-rotation.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-unused-access-key-initial-setup.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-with-multiple-access-keys.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-with-password-and-key.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-with-policies.json",
+    "ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json",
+    "ScoutSuite/providers/aws/rules/findings/kms-cmk-rotation-disabled.json"
   ],
   "sources": [
     {

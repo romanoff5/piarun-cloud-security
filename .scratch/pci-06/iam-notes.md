@@ -32,3 +32,33 @@ No source contradicts one. Incomplete: the remediation of `iam-password-policy-n
 - The rules with one Boolean ask `this` with `false`. No value is unknown.
 - `iam-root-account-used-recently` asks `notNull` before `newerThan`, so that no value is secure. A text such as `no_information` or `N/A` is unknown, as the table says for a text that is no date. AWS writes these two texts into its report, so the scan has to turn them into no value.
 - Certificates and keys: one `true` is enough, also if the other one has no value.
+
+## Batch 2: users, groups, roles and keys
+
+Eleven complete rule files. `iam-no-support-role` got a title and `references`, everything else there is given.
+
+### Open questions
+
+1. **`iam-user-unused-access-key-initial-setup`, `N/A`.** AWS writes `N/A` if it knows of no use. The rule needs no value there. If the scan keeps the text, no key would ever be reported. Does it turn `N/A` into no value?
+2. **The same rule, a status without a value.** The table says unknown if no key is insecure and a status has no value. If AWS knows a use of this key, the condition says secure, because the key is not insecure with any status. If you want unknown there too, the condition needs one more question.
+3. **The same rule, root user.** The row of the root user is an item too. Title and texts are true for it. The given `dashboard_name` is "Users".
+
+None of these holds up a file.
+
+### Given texts
+
+No source contradicts one. The remediation of `iam-group-with-no-users` says to detach the policies first; the console does this by itself, only the API does not.
+
+### What I found
+
+- **`security-support-access.html` does not exist any more.** The address leads to the start of the guide. The page about access to AWS Support is `accessing-support.html`, which is in `references`.
+- **`iam-ec2-role-without-instances`.** The given condition compares `Principal.Service` with one text, so a role with a list of services is secure. The new batch 4 has a repair for this.
+- **`kms-cmk-rotation-disabled`.** A rotation on demand is possible with automatic rotation turned off, and the condition does not show it. The rationale says so. AWS charges for the first and second rotation only. The period can be 90 to 2560 days. A replica of a multi-Region key takes the setting from the primary key.
+- **`iam-role-with-inline-policies`.** That many services and tools create such roles comes from the requirement; I found no page of AWS that says it.
+- **Credential report.** It has the first two access keys of a user only. AWS allows two.
+
+### Conditions
+
+- "Has policies" is `withKey` for the entry and `notEmpty` for its content. An absent entry is secure, `null` is insecure.
+- `iam-user-no-key-rotation`: if the status or the date makes the key secure, the other one can be missing.
+- `iam-group-with-no-users`: `empty` is also met by a list that holds only `null`.

@@ -1,7 +1,12 @@
 {
-    "description": "Users with Access Keys Created during Initial Setup and Not Used",
-    "rationale": "Not creating access keys during initial user setup will avoid unnecessary management work and give more control over keys used somewhere in the organization.",
-    "remediation": "Do not setup access keys during initial user setup. Instead, require users to create the keys themselves or put in a support ticket to have them created",
+    "description": "Active Access Key Without a Recorded Use",
+    "rationale": "AWS knows of no use of this active key, so it offers a way in that perhaps nobody needs and nobody watches. Its age and its purpose are not known here: a key from today is reported too, and so is one whose last use was before 22 April 2015, when AWS began to record this. The data can be four hours old.",
+    "remediation": "Ask the owner whether something is still going to use the key. If not, deactivate it on the <b>Security credentials</b> tab of the user in the IAM console, and delete it after some time without errors; a deleted key cannot be restored. For a program that needs access, prefer an IAM role, which works with temporary credentials. If the key belongs to the root user, only the root user can remove it.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -18,32 +23,8 @@
     "path": "iam.credential_reports.id",
     "conditions": [
         "or",
-        [
-            "and",
-            [
-                "iam.credential_reports.id.access_key_1_active",
-                "true",
-                ""
-            ],
-            [
-                "iam.credential_reports.id.access_key_1_last_used_date",
-                "equal",
-                "None"
-            ]
-        ],
-        [
-            "and",
-            [
-                "iam.credential_reports.id.access_key_2_active",
-                "true",
-                ""
-            ],
-            [
-                "iam.credential_reports.id.access_key_2_last_used_date",
-                "equal",
-                "None"
-            ]
-        ]
+        ["and", ["access_key_1_active", "true", ""], ["access_key_1_last_used_date", "null", ""]],
+        ["and", ["access_key_2_active", "true", ""], ["access_key_2_last_used_date", "null", ""]]
     ],
     "class_suffix": "unused_access_keys"
 }

@@ -1,7 +1,12 @@
 {
-    "description": "User without MFA",
-    "rationale": "All IAM users should have MFA. MFA adds an extra layer of protection on top of a user name and password. With MFA enabled, when a user signs in to an AWS website, they're prompted for their user name and password and for an authentication code from their AWS MFA device.",
-    "remediation": "Enable MFA for all users in the AWS account",
+    "description": "IAM User With a Console Password but No MFA Device",
+    "rationale": "Whoever learns the password of this user can open the AWS Management Console in the name of the user, because no device has to confirm the sign-in. A fake web page is enough to get such a password. The finding covers IAM users only, not the root user and not people who use IAM Identity Center or an external identity provider instead.",
+    "remediation": "Ask first whether the person still needs the console. If not, open the user in the IAM console and disable access under <b>Manage console access</b> on the <b>Security credentials</b> tab; access keys continue to work. Otherwise choose <b>Assign MFA device</b> on the same tab, together with the person, who must have the device at hand. Add a second device as well, because a person who loses the only one can no longer sign in.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -19,25 +24,8 @@
             "reference": "1.2"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#enable-mfa-for-privileged-users",
-        "https://docs.aws.amazon.com/organizations/latest/userguide/best-practices_member-acct.html#best-practices_mbr-acct_mfa"
-    ],
     "dashboard_name": "Users",
     "path": "iam.users.id",
-    "conditions": [
-        "and",
-        [
-            "iam.users.id.",
-            "withKey",
-            "LoginProfile"
-        ],
-        [
-            "iam.users.id.MFADevices",
-            "empty",
-            ""
-        ]
-    ],
     "keys": [
         "iam.users.id.name"
     ],
@@ -51,5 +39,10 @@
                 "complete"
             ]
         }
-    }
+    },
+    "conditions": [
+        "and",
+        ["this", "withKey", "LoginProfile"],
+        ["MFADevices", "empty", ""]
+    ]
 }

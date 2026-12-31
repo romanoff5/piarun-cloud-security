@@ -1,7 +1,12 @@
 {
-    "description": "User with _ARG_0_ Policies",
-    "rationale": "The user has _ARG_0_ policies of its own instead of permissions through a group. This can increase the complexity in user and policy management, and increase the risk of the user being assigned or retaining excessive permissions.",
-    "remediation": "Ensure IAM policies are only attached to groups or roles",
+    "description": "IAM User With Policies Set Directly on the User (_ARG_0_)",
+    "rationale": "At least one policy of the kind <code>_ARG_0_</code> belongs to this user directly, and not to a group or a role. When the task of the user changes, hardly anybody thinks of rights in such a place, and they stay although nothing needs them any more. The rule does not read the policy, so it can allow much or little.",
+    "remediation": "Find out which rights the user needs, for example from the dates of last access that the IAM console shows. Create a user group for the task, or choose one, attach a managed policy with these rights to it, and add the user. Compare both before you remove the policy from the user, because a right that the group does not have is gone at once. For people, IAM Identity Center is better than an IAM user with a password.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -23,16 +28,8 @@
     "path": "iam.users.id",
     "conditions": [
         "and",
-        [
-            "iam.users.id.",
-            "withKey",
-            "_ARG_1_"
-        ],
-        [
-            "iam.users.id._ARG_1_",
-            "notEmpty",
-            ""
-        ]
+        ["this", "withKey", "_ARG_1_"],
+        ["_ARG_1_", "notEmpty", ""]
     ],
     "key": "iam-user-with-_ARG_0_-policies",
     "arg_names": [
