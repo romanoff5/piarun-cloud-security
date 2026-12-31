@@ -16,7 +16,7 @@ With `--adapter piarun`, it uses the independent route.
 | Additional field | `azure_details`, version 1: scopes with their own gaps, references, declared reads, disputed observations and what became of each exception. Other readers ignore it. |
 | Files | The usual places, as `.js` or `.db`. The default name is `azure-tenant-TENANT-piarun`, so that neither route replaces files of the other. Without `--force`, existing files are kept and nothing is collected. If one file cannot be written or replaced, all earlier files stay. A killed process can leave new results beside the earlier page, and a folder `.staged-*`. A replay writes the results and the page again. |
 | Page | Independently written HTML without a script. Its policy allows nothing but its own style. It needs no server. |
-| Replay | `--local` runs the present rules over the saved evidence, without a credential or a connection. The writer checks that a file restores the exact inventory. Otherwise a replay is refused, as is a file that does not match its digest. Each read that the file does not have, or has in another API version, is a gap. So no rule decides from it. |
+| Replay | `--local` runs the present rules over the saved evidence, without a credential or a connection. The writer checks that a file restores the exact inventory. Otherwise a replay is refused, as is a file that does not match its digest. Each read that the file does not have, or has in another API version, is a gap, and the rules that use it are incomplete. |
 | Exceptions | An entry accepts exactly one item. An entry of the earlier route is used only through the verified storage HTTPS alias. All others stay in the file and are listed with a reason. A replay replaces other stored entries only with `--force`. |
 | Flags that it does not support | `--update`, `--ruleset`, `--serve`, `--host`, `--port`, `--max-rate`, `--timestamp` and user passwords end the command. They work with the earlier route. With `--local`, flags that select services or subscriptions and a client ID or secret end it too, as do unknown services. |
 
@@ -92,14 +92,28 @@ fixes", because of five new findings. They are repaired in `a3476ea22`, except f
 | A killed process could leave a new page beside old results | The page takes its place last |
 
 On `a3476ea22`, 382 Azure tests and 328 subtests passed, and the 76 shared tests and all gates again. Thirteen more safeguards were removed one at a time in
-copies, and a test failed for each. These repairs have not been reviewed.
+copies, and a test failed for each.
+
+The same session reviewed `7e7af76b6..30c80ea67` and closed all five. Its verdict: ticket 27 can be accepted after the repair of one more finding, without
+another full review. Commit `9adaed5d9` has this repair and the small ones:
+
+| Finding | Repair |
+| --- | --- |
+| **Medium:** the page said "Every declared read was answered" when a replay or an empty list of subscriptions had added gaps | The page lists every gap of the results. It says this sentence only without any. |
+| Built-in role definitions alone let `--force` replace a good report | They do not count as a read object. The message no longer says that reads failed. |
+| The test of the 70 reads had no data for some rules | Its tenant now has open MySQL, PostgreSQL and SQL servers and a required flow log. |
+
+On `9adaed5d9`, 390 Azure tests and 328 subtests passed, and the 76 shared tests and all gates again. Four more removed safeguards made a test fail. The
+session has not seen this last commit.
 
 ## Limits
 
 - The digest shows damage. It is no signature: somebody who changes a report on purpose can calculate a new one.
 - If the sign-in fails only after some objects were read, the report is written with gaps and the command gives 200. `--force` then replaces a better one.
 - A folder `.staged-*` that a killed process left has copies of confidential reports. No later run removes it, because it can be the only copy.
-- After a change of an API version, the rules about that read need a new collection.
+- After a change of an API version, rules treat objects of the old version differently: some items stay flagged, others become unknown. Their findings are
+  incomplete, so a new collection is needed.
+- If the earlier report was empty too, the same failed run gives 200 the first time and 104 with `--force`.
 - Only exact tag names are filtered. `db-password`, `sas` and `accountkey` stay in the report.
 
 - Tags of storage, network, compute and Key Vault were missing in `d16096d97`. Commit `f30982f1a` adds them for the 17 of 21 objects that have tags, with 24
@@ -113,10 +127,10 @@ copies, and a test failed for each. These repairs have not been reviewed.
 - The ledger entry of PCI-03 now names its 12 files. Its pattern also matched the new folder `piarun/contracts/azure/`.
 - M11 is unverified on this computer, see the [environment evidence](foundation-environment.md). Live behaviour, packaging, Actions and the full suite were
   not checked.
-- The other parts of this document are by the author, who had read inherited code of the command line and reports. Review of the repairs is pending in
+- The other parts of this document are by the author, who had read inherited code of the command line and reports. A review by a person is pending in
   [ticket 29](issues/29-independent-review.md).
 
 ## Rollback
 
-Leave `--adapter` out, or revert `a3476ea22`, `784c8c981`, `f30982f1a` and `d16096d97` in this order. Earlier report and exception files are not touched by either. There is no pushed or integration SHA.
+Leave `--adapter` out, or revert `9adaed5d9`, `a3476ea22`, `784c8c981`, `f30982f1a` and `d16096d97` in this order. Earlier report and exception files are not touched by either. There is no pushed or integration SHA.
 [Ticket 49](../pci-01r/issues/49-aws-gate.md) still gates integration.
