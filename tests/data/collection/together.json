@@ -198,7 +198,7 @@
   "route53": "b3c6155cf1132c4b",
   "s3": "36279212579b8c29",
   "secretsmanager": "c8920fa8fd51cd17",
-  "ses": "30622df61b24a664",
+  "ses": "331e66d0c411feb2",
   "sns": "930b6c2dfc83b7d6",
   "sqs": "5ab245ab9ed8c344",
   "vpc": "87dd2b03fc6e1b9a"

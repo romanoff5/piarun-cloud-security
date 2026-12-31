@@ -31,6 +31,7 @@ A level says how much is still between the configuration and the damage. It does
 | | `W-BROAD` | More is allowed than most need. It is not shown that everyone can use it |
 | **review** | `R-INTENT` | It can be exactly what the organization wants. Only it can say so |
 | | `R-PATH` | A possible path through several resources, which the scan has not proven |
+| | `R-LOOK` | The value alone does not decide it. A person has to look at a place that the scan cannot see (E-94) |
 
 ## Questions for the owner: approved
 

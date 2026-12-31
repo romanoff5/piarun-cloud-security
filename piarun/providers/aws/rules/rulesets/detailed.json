@@ -10,7 +10,7 @@
         "acm-certificate-with-transparency-logging-disabled.json": [
             {
                 "enabled": true,
-                "level": "warning"
+                "level": "review"
             }
         ],
         "cloudformation-stack-with-role.json": [

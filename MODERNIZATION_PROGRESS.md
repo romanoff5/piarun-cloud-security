@@ -4,6 +4,18 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Two rules of ACM and SES, and the status "review" (2026-12-31)
+
+- X-89, X-91 and X-103 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 118](.scratch/pci-01r/issues/118-acm-ses-and-review-status.md), E-94.
+- **Certificates with an opt-out from public logs (X-89). Before:** level "warning", with the advice to change a setting that nobody can change any more. **After:** level "review", with the advice to look for the certificate in the public logs. The same certificates are found.
+- **SES identities whose DKIM is not verified (X-91). Before:** an e-mail address was reported, too. **After:** only domains, because AWS gives the status only for them. An identity has the new field `IdentityType`, and the report shows it. No new request, no new permission.
+- **Found by the test for X-91:** a domain with the status `Failed` was reported as incomplete, because the proof took this word of AWS for a value that could not be read. Repaired. Two EC2 rules can have this with a security group of such a name: X-119, open, low.
+- **Findings that a person decides (X-103). Before:** only rules that depend on a policy had `assessment_status: review`. **After:** every finding of level "review" has it, unless data was missing. A program that reads the status sees more findings with `review`.
+- A separate writer changed the two rules from a [requirement](.scratch/pci-06/acm-ses-requirement.md), with [notes](.scratch/pci-06/acm-ses-notes.md).
+- Inherited lines: 38,185, no change.
+- Checks, Python 3.14 on Windows: `tests/test_ses_domains.py` (40 cases) and new cases in `tests/test_policy_review_severity.py`, three of which fail with the code of before; the page of the identities in a browser, with a made-up account; the comparison of the rules (3,964 approved differences, 0 problems); the whole test suite in four processes (8,548 of 8,579 tests pass at once). 29 compare recorded output, and one the list of the rules. Their old and new content was compared: outside of the two rules only `assessment_status` differs, 78 times, and it is always `review` now. They are recorded anew and pass. One is about symbolic links and cannot run on this laptop, the same before. The ledger, boundary, inherited line, rule text and architecture gates pass.
+- Limits: no live account was scanned. Not checked: the status that SES gives for a domain with an own key. Rollback: revert the commit.
+
 ## Three places where the AWS report showed something wrong (2026-12-31)
 
 - X-87, X-88 and X-117 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 117](.scratch/pci-01r/issues/117-three-display-repairs.md), E-92. **No finding of our rulesets changes.**

@@ -89,6 +89,25 @@ def test_no_review_candidates_is_not_a_verified_pass(tmp_path):
     assert f["evaluation_summary"]["compliance_verified"] is False
 
 
+@pytest.mark.parametrize("level, stacks, status", [
+    ("review", {"a": {"description_collection_status": "complete", "iam_role": "deploy"}}, "review"),
+    ("review", {"a": {"description_collection_status": "complete"}}, "review"),
+    ("review", {}, "review"),
+    ("review", {"a": {"description_collection_status": "failed"}}, "incomplete"),
+    ("warning", {"a": {"description_collection_status": "complete", "iam_role": "deploy"}}, None),
+    ("warning", {}, "not_applicable")])
+def test_a_level_review_from_the_ruleset_says_that_a_person_decides(tmp_path, level, stacks, status):
+    """The status is the same as for a rule that depends on a policy (X-103)."""
+    path = tmp_path / "level.json"
+    path.write_text(json.dumps({"rules": {"cloudformation-stack-with-role.json": [{"enabled": True, "level": level}]}}))
+    report = SimpleNamespace(services={"cloudformation": {"regions": {"eu-central-1": {"stacks": stacks}}}},
+                             service_list=["cloudformation"])
+    run_rules(Ruleset("aws", str(path)), report)
+    finding = report.services["cloudformation"]["findings"]["cloudformation-stack-with-role"]
+    assert finding["level"] == level and finding.get("assessment_status") == status
+    assert "finding_disposition" not in finding
+
+
 def test_opt_in_retention_threshold_boundary_and_unknown():
     profile = Ruleset("aws", str(POLICY))
     rule, = [one for one in profile.rules if one.file == "cloudwatch-log-group-retention-exceeds-policy.json"]

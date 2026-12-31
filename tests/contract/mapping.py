@@ -75,11 +75,6 @@ def _same_elements(computed, saved, fields):
     return known(computed) == known(saved)
 
 
-# The ruleset gives the level and no policy does, so the report has no status (X-103).
-REVIEW_BY_LEVEL = ('cloudformation-stack-with-role', 'iam-password-policy-expiration-threshold',
-                   'iam-password-policy-no-expiration', 'route53-domain-transferlock-not-authorized')
-
-
 def is_expected(path, computed, saved):
     """Whether today's reports may differ from the model here.
 
@@ -91,8 +86,6 @@ def is_expected(path, computed, saved):
     if name in ('issues', 'service_list'):
         return _same_elements(computed, saved, ('scope', 'status', 'reason_code', 'region'))
     if name == 'assessment_status':
-        if computed == 'review':
-            return path[3] in REVIEW_BY_LEVEL and repr(saved) == 'MISSING'
         return computed in ('not_applicable', 'incomplete') and repr(saved) == 'MISSING'
     if name == 'checked_items':
         return computed > saved

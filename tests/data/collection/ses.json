@@ -13,6 +13,7 @@
       "scoutid-1aaf37e4517eca1eeec864e54ac8c2e6a6804b68": {
        "DkimEnabled": true,
        "DkimVerificationStatus": "NotStarted",
+       "IdentityType": "Domain",
        "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-12-111",
        "name": "Identities-12-111",
        "policies": {
@@ -70,6 +71,7 @@
       "scoutid-8593043f51728edfeed278bc0911cdb6cb06293c": {
        "DkimEnabled": true,
        "DkimVerificationStatus": "NotStarted",
+       "IdentityType": "Domain",
        "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-22-111",
        "name": "Identities-22-111",
        "policies": {
@@ -127,6 +129,7 @@
       "scoutid-c20435715138f835014637fcf65297406e59b8a4": {
        "DkimEnabled": true,
        "DkimVerificationStatus": "NotStarted",
+       "IdentityType": "Domain",
        "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-11-111",
        "name": "Identities-11-111",
        "policies": {
@@ -184,6 +187,7 @@
       "scoutid-cbe9d6e35ec56faefc8508508faa8e95f92ca568": {
        "DkimEnabled": true,
        "DkimVerificationStatus": "NotStarted",
+       "IdentityType": "Domain",
        "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-21-111",
        "name": "Identities-21-111",
        "policies": {
@@ -258,7 +262,7 @@
      null
     ]
    ],
-   "resources": "61f5ea9d29904d33"
+   "resources": "583b4f3f1b00a7d6"
   },
   "ses:GetIdentityDkimAttributes": {
    "exit_code": 200,
@@ -270,7 +274,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "953569320a03f881"
+   "resources": "d88cb78bf4b64c6b"
   },
   "ses:GetIdentityPolicies": {
    "exit_code": 200,
@@ -282,7 +286,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "329ed72792373c01"
+   "resources": "1044ccf91945b065"
   },
   "ses:ListIdentities": {
    "exit_code": 200,
@@ -306,7 +310,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "329ed72792373c01"
+   "resources": "1044ccf91945b065"
   }
  },
  "requests": {
@@ -326,6 +330,7 @@
      "scoutid-1aaf37e4517eca1eeec864e54ac8c2e6a6804b68": {
       "DkimEnabled": true,
       "DkimVerificationStatus": "NotStarted",
+      "IdentityType": "Domain",
       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-12-111",
       "name": "Identities-12-111",
       "policies": {
@@ -383,6 +388,7 @@
      "scoutid-8593043f51728edfeed278bc0911cdb6cb06293c": {
       "DkimEnabled": true,
       "DkimVerificationStatus": "NotStarted",
+      "IdentityType": "Domain",
       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-22-111",
       "name": "Identities-22-111",
       "policies": {
@@ -440,6 +446,7 @@
      "scoutid-c20435715138f835014637fcf65297406e59b8a4": {
       "DkimEnabled": true,
       "DkimVerificationStatus": "NotStarted",
+      "IdentityType": "Domain",
       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-11-111",
       "name": "Identities-11-111",
       "policies": {
@@ -497,6 +504,7 @@
      "scoutid-cbe9d6e35ec56faefc8508508faa8e95f92ca568": {
       "DkimEnabled": true,
       "DkimVerificationStatus": "NotStarted",
+      "IdentityType": "Domain",
       "arn": "arn:aws:ses:eu-west-1:111111111111:identity/Identities-21-111",
       "name": "Identities-21-111",
       "policies": {
@@ -570,6 +578,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "447a19e0d85f00b3"
+  "resources": "1e0293e248c7c583"
  }
 }

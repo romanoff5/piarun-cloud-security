@@ -1,5 +1,21 @@
 [
   {
+    "rule": "acm-certificate-with-transparency-logging-disabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a3184aaf86179996",
+    "reason": "X-89: the level changes, and nothing else",
+    "decision": "E-94"
+  },
+  {
+    "rule": "acm-certificate-with-transparency-logging-disabled",
+    "kind": "finding",
+    "number": 26,
+    "digest": "33d49ccde022d464",
+    "reason": "X-89: the level changes, and with it the status (X-103), and nothing else",
+    "decision": "E-94"
+  },
+  {
     "rule": "filter ec2-instance-with-open-nacls",
     "kind": "newly insecure",
     "number": 1,
@@ -242,18 +258,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 67,
-    "digest": "b8afeba82c12133e",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E"
+    "number": 68,
+    "digest": "2a46f04feae68a1e",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. X-89: the level of the ACM rule is review",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-94"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 74,
-    "digest": "0fbd0ffcb5ccb9dc",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. Rules that are on by default were missing here (X-118)",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-90"
+    "number": 75,
+    "digest": "f251df186170da51",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. Rules that are on by default were missing here (X-118). X-89: the level of the ACM rule is review",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-90, E-94"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -458,10 +474,10 @@
   {
     "rule": "cloudformation-stack-with-role",
     "kind": "finding",
-    "number": 25,
-    "digest": "83f963c8594b5b2d",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 31,
+    "digest": "a1df1bf23606e095",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "cloudtrail-no-encryption-with-kms",
@@ -858,18 +874,18 @@
   {
     "rule": "ec2-instance-type-t2micro",
     "kind": "finding",
-    "number": 27,
-    "digest": "382c31bce4fcae55",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 39,
+    "digest": "25a25365b82b9d34",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "ec2-instance-type-beefy",
     "kind": "finding",
-    "number": 26,
-    "digest": "184bdfadf41fc65a",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 38,
+    "digest": "d23f3f08b6266dba",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "ec2-security-group-whitelists-aws",
@@ -914,10 +930,10 @@
   {
     "rule": "route53-domain-transferlock-not-authorized",
     "kind": "finding",
-    "number": 30,
-    "digest": "34eebc169f16ec79",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 37,
+    "digest": "5da2f18e8a35facb",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "iam-root-account-no-hardware-mfa",
@@ -1434,42 +1450,42 @@
   {
     "rule": "iam-inline-group-policy-allows-non-sts-action",
     "kind": "finding",
-    "number": 15,
-    "digest": "180a0a51b0d63e3b",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 21,
+    "digest": "ea4333dab2592a6b",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "iam-inline-role-policy-allows-non-sts-action",
     "kind": "finding",
-    "number": 15,
-    "digest": "4456acca626b3aa0",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 21,
+    "digest": "d38b13494b79ef71",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "iam-inline-user-policy-allows-non-sts-action",
     "kind": "finding",
-    "number": 15,
-    "digest": "01a9a8c99c2e0338",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 21,
+    "digest": "4326a296090d6c64",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "iam-managed-policy-allows-non-sts-action",
     "kind": "finding",
-    "number": 16,
-    "digest": "127df31bc861128b",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 20,
+    "digest": "0111cd3579e0a980",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
   },
   {
     "rule": "iam-password-policy-expiration-threshold",
     "kind": "finding",
-    "number": 81,
-    "digest": "cef899dcfc368c89",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L2 of E-71, E-91"
+    "number": 100,
+    "digest": "31101ad14f130144",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
   },
   {
     "rule": "iam-password-policy-minimum-length",
@@ -1482,42 +1498,42 @@
   {
     "rule": "iam-password-policy-no-expiration",
     "kind": "finding",
-    "number": 37,
-    "digest": "a0fe7622a27eab4f",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 47,
+    "digest": "9660a1e403c946ac",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-94"
   },
   {
     "rule": "iam-password-policy-no-lowercase-required",
     "kind": "finding",
-    "number": 42,
-    "digest": "fdf35e0cbd31f64d",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L2 of E-71, E-91"
+    "number": 46,
+    "digest": "7f08e4109dbc71b8",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
   },
   {
     "rule": "iam-password-policy-no-number-required",
     "kind": "finding",
-    "number": 42,
-    "digest": "59cd611f277b6c39",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L2 of E-71, E-91"
+    "number": 46,
+    "digest": "ec4860a4cedec8db",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
   },
   {
     "rule": "iam-password-policy-no-symbol-required",
     "kind": "finding",
-    "number": 42,
-    "digest": "c178fcb1bb900f7a",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L2 of E-71, E-91"
+    "number": 46,
+    "digest": "c5cb082ca82f8049",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
   },
   {
     "rule": "iam-password-policy-no-uppercase-required",
     "kind": "finding",
-    "number": 42,
-    "digest": "ddae0daed872a354",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L2 of E-71, E-91"
+    "number": 46,
+    "digest": "c594fd2b0d832166",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
   },
   {
     "rule": "iam-password-policy-reuse-enabled",
@@ -2462,5 +2478,53 @@
     "digest": "7a97d55a2d040d97",
     "reason": "X-88: the display filter for roles that Amazon EC2 can use also knows the name of the service in the Regions of China",
     "decision": "E-92"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "setting",
+    "number": 1,
+    "digest": "fc29518f154ff6b8",
+    "reason": "X-91: the proof applies to domains, and names the five values of AWS for the status, so Failed is a value",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "insecure becomes unknown",
+    "number": 19,
+    "digest": "3345003cb26202c3",
+    "reason": "X-91: a domain without a status, or an identity without a name, is unknown. The collector saves neither: it records a gap",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "exception",
+    "number": 10,
+    "digest": "361879211d5872f5",
+    "reason": "X-91: an exception for what is not reported any more hides nothing",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "4c21ad6c51ae6085",
+    "reason": "X-91: the rule is not about an e-mail address, so a value that is missing there decides nothing. The proof says not applicable, and the gap of the collector stays",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "85c2aea8ae517163",
+    "reason": "X-91: the status is only for domains, so an e-mail address is not reported",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "finding",
+    "number": 3,
+    "digest": "9f6946fdbc1fecc9",
+    "reason": "X-91: the proof says not applicable for data without the type of the identity, and the item without a value is named",
+    "decision": "E-94"
   }
 ]

@@ -1,12 +1,14 @@
 {
-    "description": "SES Identity With DKIM Signing On but Not Verified",
-    "rationale": "DKIM signing is on for this identity, but Amazon SES does not report the DNS records for it as verified, so its mail can go out without a DKIM signature. Receivers then have one sign less to tell your mail from a forgery, and depend on other checks such as SPF. The status can be temporary, for example soon after you turn signing on or during a DNS fault, and it says nothing about an identity that is a single email address.",
-    "remediation": "Compare the three CNAME records shown by SES with the published DNS records and correct missing or altered ones; some DNS providers append the domain name a second time. SES stops looking after 72 hours, so restart verification if needed. Remove identities that are no longer used.",
+    "description": "SES Domain With DKIM Signing On but Not Verified",
+    "rationale": "DKIM signing is on for this domain, but Amazon SES does not report its DNS records as verified, so mail can go out without a DKIM signature of the domain. Receivers then have one sign less to tell your mail from a forgery. The status can be temporary, for example soon after the setup or during a DNS fault, and the rule sees only the status at the time of the scan.",
+    "remediation": "Open the domain in SES and compare the DNS records shown there with the published ones: three CNAME records with Easy DKIM, a TXT record with a key of your own. Correct missing or altered records; some DNS providers append the domain name a second time. SES searches for the records for up to 72 hours, so a new setup can need some time. If SES has told you by email that it revoked the DKIM setup, start the setup again.",
     "references": [
-        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim.html",
+        "https://docs.aws.amazon.com/ses/latest/APIReference/API_GetIdentityDkimAttributes.html",
         "https://docs.aws.amazon.com/ses/latest/APIReference/API_IdentityDkimAttributes.html",
         "https://docs.aws.amazon.com/ses/latest/dg/troubleshoot-dkim.html",
-        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dmarc.html"
+        "https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_DkimAttributes.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy-managing.html"
     ],
     "dashboard_name": "Identities",
     "path": "ses.regions.id.identities.id",
@@ -15,12 +17,24 @@
         "resource": "ses.regions.id.identities.id",
         "fields": {
             "DkimEnabled": "boolean",
-            "DkimVerificationStatus": "string"
+            "DkimVerificationStatus": [
+                "Pending",
+                "Success",
+                "Failed",
+                "TemporaryFailure",
+                "NotStarted"
+            ]
+        },
+        "applies": {
+            "IdentityType": [
+                "Domain"
+            ]
         }
     },
     "conditions": [
         "and",
+        ["not", ["name", "containString", "@"]],
         ["DkimEnabled", "true", ""],
-        ["DkimVerificationStatus", "notEqual", "Success"]
+        ["not", ["DkimVerificationStatus", "equal", "Success"]]
     ]
 }

@@ -41,7 +41,7 @@ A finding, `services.SERVICE.findings.RULE`:
 | `level` | `danger`, `warning` or `review` |
 | `items`, `flagged_items` | Item paths, and their number |
 | `checked_items` | Number of evaluated objects |
-| `assessment_status` | Absent when evaluated. `incomplete`: data was missing, so no flagged item does **not** mean secure. `not_applicable`: nothing to evaluate. `review`: a person decides |
+| `assessment_status` | Absent when evaluated. `incomplete`: data was missing, so no flagged item does **not** mean secure. `not_applicable`: nothing to evaluate. `review`: a person decides; every finding of level `review` has it unless it is `incomplete`. Reports from before 2026-12-31 have it only for rules that depend on a policy |
 | `excepted_items` | Items that an exception removed from `items` |
 | `item_keys` | Only if an item is an element of a list: one key for each item, or an empty string |
 | `undetermined_items` | Items for which a value was missing. The finding is then `incomplete` |

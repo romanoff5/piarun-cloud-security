@@ -82,7 +82,6 @@
     "piarun/providers/aws/rules/findings/s3-bucket-no-versioning.json": "Written anew without the inherited file (ticket 32), and equal: one field that is true or false",
     "piarun/providers/aws/rules/findings/s3-bucket-world-acl.json": "Written anew without the inherited file (ticket 35), and equal: a group of AWS is known by its URI, and each right is a field",
     "piarun/providers/aws/rules/findings/ses-identity-dkim-not-enabled.json": "Written anew without the inherited file (ticket 32), and equal: one field that is true or false",
-    "piarun/providers/aws/rules/findings/ses-identity-dkim-not-verified.json": "Written anew without the inherited file (ticket 37), and equal: two fields, and only this operator is also met without a value",
     "piarun/providers/aws/rules/findings/sqs-queue-server-side-encryption-disabled.json": "Written anew without the inherited file (ticket 32), and equal: two fields for the two kinds of keys",
     "piarun/providers/aws/rules/findings/vpc-custom-network-acls-allow-all.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once",
     "piarun/providers/aws/rules/findings/vpc-default-network-acls-allow-all.json": "Written anew without the inherited file (ticket 34), and equal: the collector gives one field for each fact, and each is asked once",
