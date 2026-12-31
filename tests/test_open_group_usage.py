@@ -49,8 +49,8 @@ def test_a_service_that_was_not_selected_was_not_read_either(tmp_path):
 def test_the_use_matters_only_if_the_group_lets_everyone_in(ranges, use):
     services = join({'ec2': ec2([{**group('sg-1', {'22': ranges}), 'usage_inventory_status': 'complete'}])})
     found = services['ec2']['regions'][REGION]['vpcs']['vpc-1']['security_groups']['sg-1']
-    assert found['open_group_use'] == use and ('usage_unread_services' in found) == (use == 'unknown')
-    assert found['usage_inventory_status'] == 'complete', 'The rule for unused groups does not change (X-123)'
+    assert found['open_group_use'] == use
+    assert found['usage_unread_services'] == ['emr', 'codebuild', 'awslambda'], 'Whoever wants to delete the group needs it'
 
 
 @pytest.mark.parametrize('interfaces, services', [('complete', ['emr', 'codebuild']), ('failed', ['ec2', 'emr', 'codebuild'])])
@@ -63,6 +63,5 @@ def test_a_saved_report_gets_the_same_answer_again(interfaces, services):
     again = join(first, selected=['ec2', 'awslambda'])
     for joined in (first, again):
         found = joined['ec2']['regions'][REGION]['vpcs']['vpc-1']['security_groups']
-        assert found['sg-1']['usage_unread_services'] == [*services, 'awslambda']
-        assert found['sg-2']['usage_unread_services'] == ['awslambda']
+        assert {tuple(one['usage_unread_services']) for one in found.values()} == {(*services, 'awslambda')}
         assert {one['usage_inventory_status'] for one in found.values()} == {'failed'}

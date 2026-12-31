@@ -3,7 +3,7 @@ from tests.contract.accounts import network as account  # noqa: F401  Used by th
 from tests.contract.rule_cases import Case
 
 
-REFUSED = ('ec2',)
+REFUSED = ('ec2', 'emr', 'codebuild', 'lambda')
 VPC, EC2 = 'https://docs.aws.amazon.com/vpc/latest/userguide/', 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/'
 EBS = 'https://docs.aws.amazon.com/ebs/latest/userguide/'
 GROUPS, PORTS = VPC + 'security-group-rules.html', EC2 + 'security-group-rules-reference.html'

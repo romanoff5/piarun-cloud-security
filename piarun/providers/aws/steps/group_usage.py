@@ -1,4 +1,4 @@
-"""Security groups that look unused only because something that can use them was not read (X-68, X-121, X-122)."""
+"""Security groups that look unused only because something that can use them was not read (X-68, X-121 to X-123)."""
 from typing import NamedTuple
 
 from piarun.model.address_ranges import whole_internet
@@ -24,29 +24,26 @@ SOURCES = (Source('emr', 'clusters', True), Source('codebuild', 'build_projects'
 def mark_unknown_usage(data):
     """Say which services may use a group that has no known user, and what is known about its use where a rule asks for it.
 
-    `usage_inventory_status` is for unused groups: nobody can delete a default group, so it is never called unused, and only
-    selected services count (X-123). `default_group_use` and `open_group_use` are for default groups with their initial rules
-    and for groups that let everyone in: 'known' if something uses the group, 'none' if nothing does, 'unknown' if a possible
-    user was not read, 'not_applicable' for all other groups.
+    `usage_inventory_status` is for unused groups. Nobody can delete a default group, so it is never called unused, and what
+    is missing does not change its status. `default_group_use` and `open_group_use` are for default groups with their initial
+    rules and for groups that let everyone in: 'known' if something uses the group, 'none' if nothing does, 'unknown' if a
+    possible user was not read, 'not_applicable' for all other groups.
     """
     def mark(keys, group):
-        unread = [] if group.get('used_by') else _unread(data, keys[0], group)
-        _mark(group, unread, [service for service in unread if service != 'ec2' and service in data.selected])
+        _mark(group, [] if group.get('used_by') else _unread(data, keys[0], group))
     join_each('The use of the security group', data.services['ec2'], SECURITY_GROUPS, mark)
 
 
-def _mark(group, unread, selected):
-    """unread: services that can use the group and were not read, if it has no known user. selected: the ones of this scan."""
+def _mark(group, unread):
+    """unread: services that can use the group and were not read, if it has no known user."""
     use = 'known' if group.get('used_by') else 'unknown' if unread else 'none'
-    is_default, is_open = group.get('name') == 'default', _lets_everyone_in(group)
     group['default_group_use'] = _if_asked(_is_or_may_be_initial(group), use)
-    group['open_group_use'] = _if_asked(is_open, use)
-    if selected and not is_default:
+    group['open_group_use'] = _if_asked(_lets_everyone_in(group), use)
+    if unread and group.get('name') != 'default':
         group['usage_inventory_status'] = 'failed'
     group.pop('usage_unread_services', None)  # Of a saved report.
-    named = unread if is_default or is_open else selected
-    if named:
-        group['usage_unread_services'] = named
+    if unread:
+        group['usage_unread_services'] = unread
 
 
 def _if_asked(is_asked, use):

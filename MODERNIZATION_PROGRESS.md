@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## A security group is called unused only if every possible user was read (2026-12-31)
+
+- X-123 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 122](.scratch/pci-01r/issues/122-unused-groups-in-partial-scans.md), E-99.
+- **Before:** a scan of EC2 without EMR, CodeBuild and Lambda called a group without a known user unused, with a complete proof. **After:** the group is unknown, the finding is incomplete, and it names the services that are missing. Someone could have deleted a group that a function or a build needs.
+- **For users:** `ec2-unused-security-group` needs a scan with `ec2`, `emr`, `codebuild` and `awslambda`. A scan of all services finds the same groups as before. No new request to AWS and no new permission.
+- The synthetic network account of the contract scans these services now, too, because its unused group could not be found any more.
+- Checks, Python 3.14 on Windows: `tests/test_unused_groups_in_partial_scans.py` (7 cases, one for each service left out, all of them, a full scan, default groups, a Region without the services; the 4 cases with a service left out fail before the change); 1,386 recorded findings and 463 result files of synthetic accounts, compared before and after with everything read: no difference; the whole test suite in four processes (8,976 of 8,977 tests pass; the other one is about symbolic links and cannot run on this laptop). The CI has not run.
+- Limits: no live account was scanned, and the page of the report was not opened in a browser. Rollback: revert the commit.
+
 ## An open port in a group whose use is not known (2026-12-31)
 
 - X-122 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 121](.scratch/pci-01r/issues/121-open-ports-and-unknown-use.md), E-98. Only the ruleset `detailed` has the two rules, for SSH.

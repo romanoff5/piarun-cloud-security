@@ -724,6 +724,9 @@
 "kms-cmk-rotation-disabled":["99b09100c65611dd",0,0,0,0],
 "kms-p5d-cross-account-key":["d00c23453e86d5dc",0,0,0,0],
 "m10q-ec2-not-reported-by-inspector2":["1de8a95663d8530c",0,0,0,0]},"network-good":{
+"awslambda-function-deprecated-runtime":["a324bf14a05ab524",0,0,0,0],
+"awslambda-function-env-secrets":["85807cc98fc0c41e",0,0,0,0],
+"awslambda-p5d-external-privileged-invoke-review":["baf2e157b6d8a5e2",0,0,0,0],
 "context":["20aee76ac1d6cee5",0,0,0,0],
 "ec2-account-imdsv2-not-required-default":["c113c4ef92910fa6",0,0,1,0],
 "ec2-ami-public":["7df3ab516de21dac",1,0,0,0],
@@ -788,6 +791,9 @@
 "vpc-subnet-with-default-ingress-acls":["4058d7a1a643df68",0,0,0,0],
 "vpc-subnet-without-flow-log":["9574433c02c9f058",2,0,0,0],
 "vpc-without-active-flow-log":["3f4795d93a7803df",1,1,0,0]},"network-bad":{
+"awslambda-function-deprecated-runtime":["52a1fd70e964e64d",0,0,0,0],
+"awslambda-function-env-secrets":["c8bb20d34b5f3d4d",0,0,0,0],
+"awslambda-p5d-external-privileged-invoke-review":["edb343eb0b5415bf",0,0,0,0],
 "context":["0f3b1bbccbd468fb",0,0,0,0],
 "ec2-account-imdsv2-not-required-default":["ccb9f2ed58c990bf",0,0,4,0],
 "ec2-ami-public":["0729d7a5ae7c4c4a",6,3,3,0],
@@ -852,7 +858,10 @@
 "vpc-subnet-with-default-ingress-acls":["a8cc6d93dd81aeb6",0,0,0,0],
 "vpc-subnet-without-flow-log":["c6ce5471475a9467",15,3,6,0],
 "vpc-without-active-flow-log":["1f17a6f87c5609ed",0,6,2,0]},"network-refused":{
-"context":["726e54013857288e",0,0,0,0],
+"awslambda-function-deprecated-runtime":["a324bf14a05ab524",0,0,0,0],
+"awslambda-function-env-secrets":["85807cc98fc0c41e",0,0,0,0],
+"awslambda-p5d-external-privileged-invoke-review":["baf2e157b6d8a5e2",0,0,0,0],
+"context":["051efd887c88a49c",0,0,0,0],
 "ec2-account-imdsv2-not-required-default":["c113c4ef92910fa6",0,0,1,0],
 "ec2-ami-public":["496f5781da0f84c1",0,0,0,0],
 "ec2-default-security-group-in-use":["09afc699621624a5",0,0,0,0],

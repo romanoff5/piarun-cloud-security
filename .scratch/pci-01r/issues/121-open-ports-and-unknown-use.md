@@ -24,7 +24,7 @@ An unused group whose use is not known is no finding of `ec2-unused-security-gro
 
 The step of ticket 120 also gives every group `open_group_use`: `known`, `none`, `unknown`, or `not_applicable` for a group without a port that is open to everyone. Everyone is all IPv4 or all IPv6 addresses, also as two halves, as in the rules. The proof of both rules does not accept `unknown`. The conditions stay.
 
-The field is separate from `usage_inventory_status`, so `ec2-unused-security-group` does not change (X-123 stays open). The page of a group with an open port names the services that were not read, also those that were not selected.
+The field is separate from `usage_inventory_status`, so `ec2-unused-security-group` does not change (X-123, repaired by [ticket 122](122-unused-groups-in-partial-scans.md)). The page of a group with an open port names the services that were not read, also those that were not selected.
 
 `default_group_use` of a group without a name is `unknown` now, as the writer proposed. The proof asked for the name already, so no finding changes.
 
