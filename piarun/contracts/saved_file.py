@@ -8,15 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from piarun.contracts.checks import SchemaError, number, optional, typed
-from piarun.contracts.files import check_size
-from piarun.contracts.javascript import javascript_payload
+from piarun.contracts.files import read_content
 from piarun.contracts.json_text import Limits
+from piarun.contracts.payload import payload_in
 from piarun.contracts.schema_1 import from_schema_1
-from piarun.contracts.sqlite import sqlite_payload
 from piarun.model import Finding, Results
 
 
-SQLITE_START = b'SQLite format 3\0'
 FOR_A_PERSON = 'review'  # The status of a finding that a person has to judge.
 
 
@@ -71,12 +69,8 @@ def _check_unknown(finding: Finding, data: dict[str, Any], where: str) -> None:
 
 def read_saved_file(path: Path, limits: Limits = Limits()) -> SavedFile:
     """Read a .js or .db file once, so that digest and results belong to the same bytes. Raises SchemaError and OSError."""
-    if not path.is_file():
-        raise SchemaError(path.name, 'is not a file')
-    check_size(path, limits)
-    content = path.read_bytes()
-    read = sqlite_payload if content.startswith(SQLITE_START) else javascript_payload
-    payload = read(content, path.name, limits)
+    content = read_content(path, limits)
+    payload = payload_in(content, path.name, limits)
     results = from_schema_1(payload, limits).results
     judged = {}
     for finding in results.findings:

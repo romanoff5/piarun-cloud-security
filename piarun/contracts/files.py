@@ -1,13 +1,18 @@
-"""Files of results: a size limit for reading, and writing that leaves the earlier file or the complete new one."""
+"""Files of results: a size limit for reading, and writing that leaves the earlier files or the complete new ones."""
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+import contextlib
 import os
 from pathlib import Path
-import tempfile
+import shutil
+import uuid
 
 from piarun.contracts.checks import SchemaError
 from piarun.contracts.json_text import Limits
+
+
+Write = Callable[[Path], None]
 
 
 def check_size(path: Path, limits: Limits) -> None:
@@ -15,13 +20,72 @@ def check_size(path: Path, limits: Limits) -> None:
         raise SchemaError(path.name, f'larger than {limits.size} bytes')
 
 
-def replace_file(path: Path, write: Callable[[Path], None]) -> None:
-    """write() fills a new file beside the target, which then takes its place."""
-    handle, name = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix='.tmp')
-    os.close(handle)
+def read_content(path: Path, limits: Limits) -> bytes:
+    """All bytes of a file, so that every later step sees the same content."""
+    if not path.exists():
+        raise FileNotFoundError(f'{path} does not exist')
+    if not path.is_file():
+        raise SchemaError(path.name, 'is not a file')
+    check_size(path, limits)
+    return path.read_bytes()
+
+
+def _beside(path: Path) -> Path:
+    """A new name in the same folder, because only there one file can take the place of another in one step."""
+    return path.with_name(f'{path.name}.{uuid.uuid4().hex}.tmp')
+
+
+def _remove(paths: list[Path]) -> None:
+    for path in paths:
+        with contextlib.suppress(OSError):
+            path.unlink(missing_ok=True)
+
+
+def _prepare(path: Path, write: Write) -> None:
+    write(path)
+    with open(path, 'r+b') as written:
+        os.fsync(written.fileno())
+
+
+def _keep(path: Path, copy: Path) -> bool:
+    """A second name for an earlier file, or a copy where the file system has only one name for each file."""
+    if not path.exists():
+        return False
     try:
-        write(Path(name))
-        os.replace(name, path)
+        os.link(path, copy)
+    except OSError:
+        shutil.copy2(path, copy)
+    return True
+
+
+def _undo(done: list[tuple[Path, Path | None]]) -> None:
+    for path, earlier in reversed(done):
+        with contextlib.suppress(OSError):  # The error that led here is the one to report.
+            path.unlink(missing_ok=True) if earlier is None else os.replace(earlier, path)
+
+
+def replace_files(writers: Mapping[Path, Write]) -> None:
+    """Each writer fills a new file beside its target. When all are complete, they take the places of the targets.
+
+    After an error every target is as it was, and the error goes on to the caller. If the process is killed while the files
+    change places, some are new and some are not, but each is complete.
+    """
+    prepared = {path: _beside(path) for path in writers}
+    kept = {path: _beside(path) for path in writers}
+    done: list[tuple[Path, Path | None]] = []
+    try:
+        for path, write in writers.items():
+            _prepare(prepared[path], write)
+        for path, new in prepared.items():
+            earlier = kept[path] if _keep(path, kept[path]) else None
+            os.replace(new, path)
+            done.append((path, earlier))
     except BaseException:
-        Path(name).unlink(missing_ok=True)
+        _undo(done)
         raise
+    finally:
+        _remove([*prepared.values(), *kept.values()])
+
+
+def replace_file(path: Path, write: Write) -> None:
+    replace_files({path: write})

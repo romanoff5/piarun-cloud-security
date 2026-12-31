@@ -1,0 +1,65 @@
+{
+  "component": "Tests of the files of a report",
+  "ticket": ".scratch/pci-01r/issues/40-results-writer.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_old_values.py",
+    "tests/contract/test_payload_reading.py",
+    "tests/contract/test_plain_values.py",
+    "tests/contract/test_scan_files.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Names, first lines, versions, complete or not at all"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/adr/0002-internal-model-and-external-formats.md",
+      "used_for": "Formats in piarun.contracts only"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Files of 19 synthetic scans of tests/default_output.py for AWS, Azure and Google Cloud",
+      "used_for": "Order and spaces of the text, table and value types of the database, fields at the top"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Answers of the present writer and reader to 48 test values and 31 test files, and the names and types of what a scan hands to it",
+      "used_for": "Form of dates, sets and SDK objects; which files are refused"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/test_m09b_sqlite_hardening.py, tests/test_m09_versioned_reports.py, ScoutSuite/output/safe_sqlite.py, ScoutSuite/output/atomic_file.py, all own files",
+      "used_for": "Old SQLite values and what a failed write must leave"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/pickletools.html, https://docs.python.org/3/library/os.html#os.replace",
+      "used_for": "Operations of a pickle; replacing a file in one step"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 8259, https://www.rfc-editor.org/rfc/rfc8259; RFC 4648, https://www.rfc-editor.org/rfc/rfc4648",
+      "used_for": "JSON; Base64 for bytes"
+    }
+  ],
+  "decisions": [
+    "A failure is planted at each step that touches the disk, with and without earlier files, and with a file system without links",
+    "Every operation of a pickle is tried alone, so a new Python version cannot add one unnoticed",
+    "The operations and values are made with Python's own pickle writer, so the reader is not tested against itself"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 40 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session had not opened ScoutSuite/output/result_encoder.py, ScoutSuite/output/html.py or their history when it wrote these files and their tests. It has seen the names and parameters of their public functions, which Python listed, file names from searches, and the calls in tests"
+  },
+  "reviewer": "pending",
+  "limits": "They say what the files must be. That today's viewer opens them is shown by the browser gates"
+}

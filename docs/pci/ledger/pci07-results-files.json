@@ -1,0 +1,71 @@
+{
+  "component": "Files of a report: writer and reader",
+  "ticket": ".scratch/pci-01r/issues/40-results-writer.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/contracts/files.py",
+    "piarun/contracts/javascript.py",
+    "piarun/contracts/old_values.py",
+    "piarun/contracts/payload.py",
+    "piarun/contracts/plain.py",
+    "piarun/contracts/sqlite.py",
+    "piarun/report/scan_files.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Names, first lines, versions, complete or not at all"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/adr/0002-internal-model-and-external-formats.md",
+      "used_for": "Formats in piarun.contracts only"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Files of 19 synthetic scans of tests/default_output.py for AWS, Azure and Google Cloud",
+      "used_for": "Order and spaces of the text, table and value types of the database, fields at the top"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Answers of the present writer and reader to 48 test values and 31 test files, and the names and types of what a scan hands to it",
+      "used_for": "Form of dates, sets and SDK objects; which files are refused"
+    },
+    {
+      "type": "local-code",
+      "reference": "tests/test_m09b_sqlite_hardening.py, tests/test_m09_versioned_reports.py, ScoutSuite/output/safe_sqlite.py, ScoutSuite/output/atomic_file.py, all own files",
+      "used_for": "Old SQLite values and what a failed write must leave"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/pickletools.html, https://docs.python.org/3/library/os.html#os.replace",
+      "used_for": "Operations of a pickle; replacing a file in one step"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 8259, https://www.rfc-editor.org/rfc/rfc8259; RFC 4648, https://www.rfc-editor.org/rfc/rfc4648",
+      "used_for": "JSON; Base64 for bytes"
+    }
+  ],
+  "decisions": [
+    "The text is byte for byte that of today, so no reader and no recorded output changes",
+    "Old SQLite values are interpreted by an own list of operations. Python's reader is not used, so nothing can be looked up, called or run",
+    "All files are prepared before the first one takes its place, and earlier files come back after an error",
+    "Results that claim more completeness than their gaps allow are not written",
+    "An SDK object that shows no fields is reported to the caller and not left out silently",
+    "The tree of data is written, not the model, because the other providers have data that the model refuses"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 40 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session had not opened ScoutSuite/output/result_encoder.py, ScoutSuite/output/html.py or their history when it wrote these files and their tests. It has seen the names and parameters of their public functions, which Python listed, file names from searches, and the calls in tests"
+  },
+  "reviewer": "pending",
+  "limits": "The format itself is that of today's product. The description of the contract was written by a session that had read inherited code"
+}

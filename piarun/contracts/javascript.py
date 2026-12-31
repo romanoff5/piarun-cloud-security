@@ -1,6 +1,7 @@
-"""Results in a JavaScript file: a line with the name of the variable, then JSON. The file is read as text and never run."""
+"""JavaScript files of a report: a line with the name of the variable, then JSON. They are read as text and never run."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -11,18 +12,23 @@ from piarun.contracts.schema_1 import Carried, Saved, from_schema_1, to_schema_1
 from piarun.model import Results
 
 
-FIRST_LINE = 'scoutsuite_results ='
+RESULTS, EXCEPTIONS = 'scoutsuite_results =', 'exceptions ='  # The first line of each kind of file.
+
+
+def assigned(content: bytes, first_line: str, name: str, limits: Limits) -> Any:
+    """What a file gives to its variable. name: of the file, for messages. An editor may have put a byte order mark first."""
+    try:
+        head, _, body = content.decode('utf-8-sig').partition('\n')
+    except UnicodeDecodeError:
+        raise SchemaError(name, 'not UTF-8') from None
+    if head.split() != first_line.split():
+        raise SchemaError(name, f'the first line is not "{first_line}"')
+    return parse(body, limits, name)
 
 
 def javascript_payload(content: bytes, name: str, limits: Limits) -> Any:
-    """The object in the bytes of a file. name: of the file, for messages."""
-    try:
-        head, _, body = content.decode('utf-8').partition('\n')
-    except UnicodeDecodeError:
-        raise SchemaError(name, 'not UTF-8') from None
-    if head.strip() != FIRST_LINE:
-        raise SchemaError(name, 'the first line is not that of a results file')
-    return parse(body, limits, name)
+    """The object in the bytes of a results file."""
+    return assigned(content, RESULTS, name, limits)
 
 
 def read_javascript(path: Path, limits: Limits = Limits()) -> Saved:
@@ -31,8 +37,13 @@ def read_javascript(path: Path, limits: Limits = Limits()) -> Saved:
 
 
 def write_javascript(path: Path, results: Results, carried: Carried | None = None) -> None:
-    text = f'{FIRST_LINE}\n{dump(to_schema_1(results, carried))}\n'
-    replace_file(path, lambda target: _write(target, text))
+    replace_file(path, javascript_writer(RESULTS, to_schema_1(results, carried)))
+
+
+def javascript_writer(first_line: str, value: Any) -> Callable[[Path], None]:
+    """Fills a new file. A value that JSON does not have is an error now, before there is a file."""
+    text = f'{first_line}\n{dump(value)}\n'
+    return lambda target: _write(target, text)
 
 
 def _write(target: Path, text: str) -> None:
