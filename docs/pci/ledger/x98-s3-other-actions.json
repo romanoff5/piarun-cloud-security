@@ -4,7 +4,7 @@
   "date": "2026-12-30",
   "kind": "component",
   "files": [
-    "ScoutSuite/providers/aws/rules/findings/s3-bucket-world-policy-other.json"
+    "piarun/providers/aws/rules/findings/s3-bucket-world-policy-other.json"
   ],
   "sources": [
     {

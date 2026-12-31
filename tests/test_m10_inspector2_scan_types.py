@@ -207,7 +207,7 @@ def test_scan_type_rule_evidence_no_duplicate_account_or_coverage_rule(tmp_path)
 
 
 def test_no_duplicate_colliding_inspector_names_and_safe_partial():
-    root = ROOT / 'ScoutSuite/providers/aws/rules/findings'
+    root = ROOT / 'piarun/providers/aws/rules/findings'
     names = {file.name for file in root.glob('inspector2-*.json')}
     assert names == {
         'inspector2-account-disabled.json',

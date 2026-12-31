@@ -40,7 +40,7 @@ def _rule(text, *conditions):
 
 
 def test_equal_conditions_are_found_whatever_the_file_is_called():
-    texts, conditions = compare({'theirs': _rule(THEIRS[1], 'and', ['a', 'true', ''])},
+    texts, conditions, _ = compare({'theirs': _rule(THEIRS[1], 'and', ['a', 'true', ''])},
                                 {'copy': _rule('Ours', 'and', ['a', 'true', '']), 'own': _rule('Ours', 'and', ['b', 'true', ''])})
     assert (texts, conditions) == ({}, {'copy': ['theirs']})
 
@@ -54,7 +54,7 @@ def test_equal_conditions_are_found_whatever_the_file_is_called():
     (['not', ['and', ['active', 'true', ''], ['name', 'equal', 'x']]], False)])
 def test_another_form_of_the_same_question_is_equal(conditions, equal):
     theirs = _rule('', 'and', ['iam.users.id.active', 'true', ''], ['iam.users.id.name', 'equal', 'x'])
-    _, found = compare({'theirs': theirs}, {'copy': _rule('Ours', *conditions)})
+    _, found, _ = compare({'theirs': theirs}, {'copy': _rule('Ours', *conditions)})
     assert bool(found) == equal
 
 
@@ -62,11 +62,25 @@ def test_another_form_of_the_same_question_is_equal(conditions, equal):
     ({'a'}, {'a': 'why'}, None), ({'a'}, {}, 'too close'), (set(), {'a': 'why'}, 'not close any more'),
     ({'a'}, {'a': ''}, 'needs a reason'), ({'own'}, {'own': 'why'}, 'does not come from')])
 def test_the_record_names_exactly_what_is_close(texts, record, message):
-    found = problems(dict.fromkeys(texts), {}, {'texts': record, 'conditions': {}}, inherited={'a'})
+    found = problems({'texts': dict.fromkeys(texts)}, {'texts': record, 'conditions': {}}, inherited={'a'})
     assert found == [] if message is None else any(message in one for one in found)
+
+
+PAGE = 'https://docs.aws.amazon.com/a/page.html'
+
+
+@pytest.mark.parametrize('address, shared', [
+    (PAGE, True), (PAGE + '#part', True), (PAGE.replace('page', 'other'), False), ('https://example.org/a/page.html', False)])
+def test_a_shared_address_of_aws_needs_a_reason_in_own_files_too(address, shared):
+    theirs = {'theirs': {'references': [PAGE, 'https://example.org/a/page.html']}}
+    _, _, found = compare(theirs, {'piarun/own': {'references': [address]}})
+    assert found == ({'piarun/own': {PAGE}} if shared else {})
+    record = {'texts': {}, 'conditions': {}, 'addresses': {}}
+    assert len(problems({'addresses': found}, record, set())) == shared
+    assert not problems({'addresses': found}, record | {'addresses': dict.fromkeys(found, 'why')}, set())
 
 
 def test_the_record_names_files_that_exist():
     record = json.loads(RECORD.read_text(encoding='utf-8'))
-    assert set(record) == {'texts', 'conditions'}
+    assert set(record) == {'texts', 'conditions', 'addresses'}
     assert all((ROOT / path).is_file() for part in record.values() for path in part)

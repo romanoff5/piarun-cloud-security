@@ -227,7 +227,7 @@ def test_report_metadata_rules_and_html_are_safe_and_packaged():
     meta = AWSProvider(fetch_local=True).metadata
     assert meta['security']['accessanalyzer']['resources']['analyzers']['path'] == (
         'services.accessanalyzer.regions.id.analyzers')
-    catalog = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))
+    catalog = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))
     assert catalog['rules']['accessanalyzer-analyzer-inactive.json'][0]['enabled']
     template = (ROOT / 'ScoutSuite/output/data/html/partials/aws/'
                 'services.accessanalyzer.regions.id.analyzers.html').read_text(encoding='utf-8')

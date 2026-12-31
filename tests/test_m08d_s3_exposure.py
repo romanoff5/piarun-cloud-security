@@ -17,7 +17,7 @@ from piarun.providers.aws.resources.s3.exposure import (
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/aws-s3-evidence-2026-11.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/aws-s3-evidence-2026-11.json'
 
 
 def block(value):

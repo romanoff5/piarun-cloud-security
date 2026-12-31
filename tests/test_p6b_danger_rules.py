@@ -48,7 +48,7 @@ from piarun.providers.aws.steps.scan_data import ScanData
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+DEFAULT = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
 REGION, ACCOUNT, OTHER = 'eu-west-1', '111111111111', '222222222222'
 FACADE = SimpleNamespace(partition='aws', owner_id=ACCOUNT)
 

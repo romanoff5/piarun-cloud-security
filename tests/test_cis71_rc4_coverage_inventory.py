@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AWS = ROOT / 'ScoutSuite/providers/aws/rules'
+AWS = ROOT / 'piarun/providers/aws/rules'
 CATALOG = AWS / 'catalogs/cis-foundations-v7.1.0-coverage.json'
 PROFILE = AWS / 'rulesets/cis-foundations-7.1.0-partial.json'
 

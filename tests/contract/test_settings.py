@@ -8,7 +8,7 @@ from piarun.contracts import from_schema_1, to_schema_1
 from piarun.model import GLOBAL, FrozenMap, Inventory, Marker, Secret, SecretError, Setting
 from tests.contract.mapping import report, strict, there_and_back
 from tests.contract.model_samples import bucket, gap, place, ref
-from tests.fixtures import ROOT
+from tests.fixtures import shipped_rules
 
 
 POLICY = Setting(place('iam'), ('password_policy',), {'MinimumPasswordLength': 14, 'ExpirePasswords': None})
@@ -97,7 +97,7 @@ def _paths(value):
 
 def rule_paths():
     found = set()
-    for file in sorted((ROOT / 'ScoutSuite/providers').glob('*/rules/findings/*.json')):
+    for file in shipped_rules('findings'):
         rule = json.loads(file.read_text(encoding='utf-8'))
         paths = {rule['path'], *_paths(rule['conditions'])}
         found |= {re.sub(r'_GET_VALUE_AT_\(.*\)', 'one', path).strip('.') for path in paths

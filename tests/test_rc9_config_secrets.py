@@ -247,6 +247,6 @@ def test_partials_show_masked_evidence_and_never_raw_values():
     assert 'split_lines user_data' not in ec2 and '<samp>{{user_data_secret_status}}</samp>' in ec2
     assert "document = env_variables" not in lam and '<samp>{{env_secret_status}}</samp>' in lam
     for ruleset in ('default.json', 'detailed.json'):
-        rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
+        rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
         for name in ('awslambda-function-env-secrets.json', 'ecs-task-definition-environment-secrets.json'):
             assert rules[name] == [{'enabled': True, 'level': 'danger'}]

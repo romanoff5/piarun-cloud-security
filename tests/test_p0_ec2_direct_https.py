@@ -51,7 +51,7 @@ def test_missing_groups_do_not_become_clean():
 
 
 def test_p0_rule_is_in_default_profile():
-    root = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+    root = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
     rule = json.loads((root / 'findings/ec2-public-instance-https-open-to-world.json').read_text())
     profile = json.loads((root / 'rulesets/default.json').read_text())
     assert rule['evidence_policy'] == 'ec2-direct-public-https-v1'

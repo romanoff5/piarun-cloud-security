@@ -4,7 +4,7 @@
   "date": "2026-12-31",
   "kind": "component",
   "files": [
-    "ScoutSuite/providers/aws/rules/findings/iam-inline-policy-allows-full-privileges.json"
+    "piarun/providers/aws/rules/findings/iam-inline-policy-allows-full-privileges.json"
   ],
   "sources": [
     {

@@ -10,6 +10,20 @@ DATA = ROOT / 'tests/data'
 MANIFEST = DATA / 'rule-fixtures.json'
 
 
+def rules_folder(provider, root=ROOT):
+    """The rule files of a provider: in piarun, if they are there already."""
+    own = Path(root) / 'piarun/providers' / provider / 'rules'
+    return own if own.is_dir() else Path(root) / 'ScoutSuite/providers' / provider / 'rules'
+
+
+def shipped_rules(folder='*'):
+    """The rule files of every provider. folder: findings, rulesets and so on."""
+    return sorted(path for provider in RULE_PROVIDERS for path in rules_folder(provider).glob(f'{folder}/*.json'))
+
+
+RULE_PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir() if rules_folder(path.name).is_dir())
+
+
 class FixtureError(ValueError):
     pass
 
@@ -96,7 +110,7 @@ def validate_manifest_catalog(manifest, root=ROOT):
     if set(manifest['untested']) != providers or any(case['provider'] not in providers for case in manifest['cases']):
         raise FixtureError('Manifest must account for AWS, Azure and GCP')
     for provider, untested in manifest['untested'].items():
-        rules_path = Path(root) / 'ScoutSuite/providers' / provider / 'rules/rulesets/default.json'
+        rules_path = rules_folder(provider, root) / 'rulesets/default.json'
         catalog = set(json.loads(rules_path.read_text(encoding='utf-8'))['rules'])
         declared = {case['rule'] for case in manifest['cases'] if case['provider'] == provider}
         if len(untested) != len(set(untested)) or set(untested) & declared:
@@ -114,7 +128,7 @@ def provider_catalog(provider, root=ROOT):
     root = Path(root)
     base = root / 'ScoutSuite/providers' / provider
     core, optional, groups = _aws_services() if provider == 'aws' else _declared_services(base)
-    rules = json.loads((base / 'rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+    rules = json.loads((rules_folder(provider, root) / 'rulesets/default.json').read_text(encoding='utf-8'))['rules']
     templates = root / 'ScoutSuite/output/data/html'
     return {'core_services': sorted(core), 'optional_declarations': sorted(optional),
             'metadata_services': sorted({name for group in groups.values() for name in group}),

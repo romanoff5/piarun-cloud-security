@@ -18,7 +18,7 @@ from piarun.providers.aws.resources.rds.p4a_controls import classify_rds_instanc
 from piarun.providers.aws.resources.vpc.p4a_default_vpc import classify_default_vpc_gateway
 
 
-RULES = Path(__file__).resolve().parents[1] / "ScoutSuite/providers/aws/rules/findings"
+RULES = Path(__file__).resolve().parents[1] / "piarun/providers/aws/rules/findings"
 REGION = "eu-central-1"
 P4A = (
     "vpc-default-with-igw-and-no-network-interfaces-review.json",

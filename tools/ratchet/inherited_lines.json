@@ -73,12 +73,11 @@
    }
   }
  ],
- "rules": "36fdd5602b87c0557eeb58dcba88a626944b593c54354bd77a363133e8f7abc2",
+ "rules": "5b35dcaf4c941d585ec9226bb89992a098c47c0407a5dceaea80d18428c24092",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-06": 5681,
   "PCI-07": 5949,
   "PCI-08": 963,
   "PCI-09A": 8646,

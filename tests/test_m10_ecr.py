@@ -239,7 +239,7 @@ def test_registry_basic_scanning_real_report_contract_creates_finding():
     A synthetic resource in the same normalized shape must be flagged by the
     regular finding engine; ENHANCED must not, and absent data stays UNKNOWN.
     """
-    definition = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/findings/'
+    definition = json.loads((ROOT / 'piarun/providers/aws/rules/findings/'
                              'ecr-registry-not-enhanced-scanning.json').read_text(encoding='utf-8'))
     assert definition['conditions'] == ['and', ['scan_type', 'equal', 'BASIC']]
     ruleset = Ruleset('aws', 'default.json')

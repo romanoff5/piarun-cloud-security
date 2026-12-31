@@ -215,7 +215,7 @@ def test_every_partial_registration_selects_its_own_template():
 
 def test_rules_enabled_by_default_with_escaped_region_templates():
     for ruleset in ('default.json', 'detailed.json'):
-        rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
+        rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
         for name in ('guardduty-not-enabled.json', 'accessanalyzer-not-configured.json'):
             assert rules[name] == [{'enabled': True, 'level': 'warning'}], (ruleset, name)
     for service in ('guardduty', 'accessanalyzer'):

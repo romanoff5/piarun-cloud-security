@@ -23,7 +23,7 @@ def test_proxy_tls_status_and_rule():
     asyncio.run(obj.fetch_all())
     services={'rds':{'regions':{'eu-central-1':{'proxies':dict(obj)}}}}
     rule=json.loads((Path(__file__).resolve().parents[1]/
-                     'ScoutSuite/providers/aws/rules/findings'/NAME).read_text())
+                     'piarun/providers/aws/rules/findings'/NAME).read_text())
     cfg=SimpleNamespace(filename=NAME,conditions=rule['conditions'],path=rule['path'],
                         evidence_policy=rule['evidence_policy'],checked_items=0)
     hits=flagged(cfg, services)

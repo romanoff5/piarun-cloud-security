@@ -22,6 +22,14 @@ OTHER = ('.github', '.scratch', 'constraints', 'docker', 'docs', 'licenses', 'sc
 # and the signature of fetch_all, which the interface of the collectors gives. In the old packages they still count.
 COMMON = re.compile(rb"import [\w.]+( as \w+)?|from [\w.]+ import \w+( as \w+)?(, \w+( as \w+)?)*"
                     rb"|async def fetch_all\(self, regions=None, excluded_regions=None, partition_name='aws', \*\*kwargs\):")
+# Decision D of PCI-06 (E-68): in the rule files of the new package, lines that only the rule format gives are no sign of a
+# copy: brackets, fields, paths, operators, numbers and single values, the name of a dashboard and of a product. A text counts, and so does an address. Addresses of the AWS documentation do not (owner, 2026-12-31):
+# tools/pci_rule_texts.py wants a reason for each file that shares one.
+RULE_FOLDER = 'piarun/providers/aws/rules/'
+RULE_FORMAT = re.compile(
+    rb'(?!.*://)(?:[\[\]{}:,\s\d.-]|true|false|null|"(?:[^"\\\s]|\\.)*")*'
+    rb'|"dashboard_name": "[^"]*",?|"Oracle DB",?'
+    rb'|"https://docs\.aws\.amazon\.com/[^"\s]*",?')
 # Decision A of PCI-04 (E-39): text output, reading files and exception types are no part of the rule engine. They are replaced
 # with the application. The inventory of the audit still names the phase from before the decision.
 # Decision A of PCI-05 (E-50): the base that all providers share stays for the others, and goes when none needs it any more. That
@@ -65,6 +73,8 @@ def not_counted(paths):
 
 def common_lines(path):
     """The pattern of lines that do not count in this file, or None."""
+    if path.startswith(RULE_FOLDER) and path.endswith('.json'):
+        return RULE_FORMAT
     return COMMON if path.split('/')[0] == NEW_PACKAGE else None
 
 

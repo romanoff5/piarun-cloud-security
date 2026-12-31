@@ -10,7 +10,7 @@ from ScoutSuite.core.policy_profiles import PolicyProfileError
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
 
 
 def test_cis_7_1_0_partial_profile_is_explicit():

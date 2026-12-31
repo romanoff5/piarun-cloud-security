@@ -254,12 +254,12 @@ def test_s3_scope_parsing_and_v2_rules_registered():
     assert _bucket_from_scope('s3://*/') is None
     assert _bucket_from_reference('arn:aws:s3:::bucket') is None
     assert _bucket_from_reference('alpha') == 'alpha'
-    rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json')
+    rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json')
                        .read_text())['rules']
     for name in ('m10q-s3-access-point-bucket-unresolved.json',
                  'm10q-s3-directory-access-point-target-unresolved.json'):
         assert rules[name][0]['enabled'] is True
-        obj = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/findings'
+        obj = json.loads((ROOT / 'piarun/providers/aws/rules/findings'
                           / name).read_text())
         assert obj['evidence_policy'] in CLASSIFIERS
         assert obj['conditions'][1][1] == 'true'

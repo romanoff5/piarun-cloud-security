@@ -18,6 +18,7 @@ from ScoutSuite.core.run_context import RunContext, get_current_run_context
 from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.contract.declared import PRODUCT, inventory_of, product_reader
 from tests.contract.model_samples import ACCOUNT
+from tests.fixtures import rules_folder
 
 
 ON = {'enabled': True, 'level': 'danger'}
@@ -70,7 +71,7 @@ def objects_at(tree, parts):
 
 def nothing_of(rule):
     """The services after a complete collection that found no resource for a rule. {}: there is always one, as a Region."""
-    path = json.loads((PRODUCT / f'providers/aws/rules/findings/{rule}.json').read_text(encoding='utf-8'))['path']
+    path = json.loads((rules_folder('aws') / f'findings/{rule}.json').read_text(encoding='utf-8'))['path']
     service, *parts = path.split('.')
     region = parts[:2] == ['regions', 'id']
     way, found = parts[2 * region:], {}

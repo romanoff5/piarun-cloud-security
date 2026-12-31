@@ -6,10 +6,11 @@ import json
 
 import pytest
 
-from tests.contract.declared import PRODUCT, evaluate, inventory_of, product_reader
+from tests.contract.declared import evaluate, inventory_of, product_reader
+from tests.fixtures import rules_folder
 
 
-RULESET = json.loads((PRODUCT / 'providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+RULESET = json.loads((rules_folder('aws') / 'rulesets/default.json').read_text(encoding='utf-8'))['rules']
 READER = product_reader('aws')[1]
 OPEN_TO_ALL = ('ec2-security-group-opens-known-port-to-all', 'ec2-security-group-opens-plaintext-port',
                'ec2-security-group-opens-port-to-all', 'ec2-security-group-opens-all-ports-to-all')

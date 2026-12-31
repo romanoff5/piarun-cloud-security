@@ -30,7 +30,7 @@ def _json(relative_path):
 
 
 def _m10_default_rules():
-    rules = _json("ScoutSuite/providers/aws/rules/rulesets/default.json")["rules"]
+    rules = _json("piarun/providers/aws/rules/rulesets/default.json")["rules"]
     return {
         name: entries for name, entries in rules.items()
         if name.split("-", 1)[0] in RULE_PREFIXES
@@ -63,13 +63,13 @@ def test_all_m10_services_are_in_catalog_and_have_report_navigation():
 
 def test_detailed_ruleset_preserves_every_default_m10_rule_and_severity():
     default = _m10_default_rules()
-    detailed = _json("ScoutSuite/providers/aws/rules/rulesets/detailed.json")["rules"]
+    detailed = _json("piarun/providers/aws/rules/rulesets/detailed.json")["rules"]
     assert default
     assert not (default.keys() - detailed.keys()), sorted(
         default.keys() - detailed.keys()
     )
     for filename, config in default.items():
-        assert (ROOT / "ScoutSuite/providers/aws/rules/findings" / filename).is_file()
+        assert (ROOT / "piarun/providers/aws/rules/findings" / filename).is_file()
         assert detailed[filename] == config, filename
 
 

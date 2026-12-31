@@ -9,14 +9,14 @@ from tests.contract.rule_file_cases import RULE, RULE_FILE_CASES
 from tests.contract.rule_format import (
     ENTRY_FIELDS, MACROS, OPERATORS, RULE_OPTIONAL, RULE_REQUIRED, RULESET_FIELDS, condition_problems, rule_problems,
     ruleset_problems)
-from tests.fixtures import ROOT
+from tests.fixtures import ROOT, RULE_PROVIDERS, rules_folder
 
-PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 DOCUMENT = (ROOT / 'docs/pci/RULE-FORMAT.md').read_text(encoding='utf-8')
 
 
 def files(provider, folder):
-    for path in sorted((ROOT / 'ScoutSuite/providers' / provider / 'rules' / folder).glob('*.json')):
+    for path in sorted((rules_folder(provider) / folder).glob('*.json')):
         yield path.name, json.loads(path.read_text(encoding='utf-8'))
 
 

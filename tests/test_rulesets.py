@@ -8,11 +8,11 @@ import pytest
 from piarun.rules import DeclaredRule
 from ScoutSuite.bridge.rulesets import Ruleset, rules_folder, ruleset_file
 from ScoutSuite.core.policy_profiles import PolicyProfileError
-from tests.fixtures import ROOT
+from tests.fixtures import ROOT, RULE_PROVIDERS
 from tests.rule_runs import ON
 
 
-AWS = ROOT / 'ScoutSuite/providers/aws/rules'
+AWS = ROOT / 'piarun/providers/aws/rules'
 EXPIRY = 'iam-password-policy-no-expiration.json'
 
 
@@ -31,8 +31,7 @@ def test_a_ruleset_of_the_product_has_several_names(name, file):
     assert ruleset.rules and ruleset.problems == ()
 
 
-@pytest.mark.parametrize('provider', sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir()
-                                            if (path / 'rules/rulesets/default.json').is_file()))
+@pytest.mark.parametrize('provider', RULE_PROVIDERS)
 def test_every_provider_has_rules_and_filters_of_its_own(provider):
     ruleset = Ruleset(provider)
     assert ruleset.file.is_relative_to(rules_folder(provider)) and ruleset.provider == provider

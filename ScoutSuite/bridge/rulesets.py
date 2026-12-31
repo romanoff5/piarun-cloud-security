@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import piarun
 from piarun.contracts.json_text import thaw
 from piarun.rules import DeclaredRule, RangeFiles, RuleFolder, RulesetReader
 import ScoutSuite
@@ -18,7 +19,9 @@ FROM_THE_USER = 'ip-ranges-from-args'  # The name that rules use for the address
 
 
 def rules_folder(provider):
-    return PACKAGE / 'providers' / provider / 'rules'
+    """In piarun, if the rules of this provider are there already."""
+    own = Path(piarun.__file__).parent / 'providers' / provider / 'rules'
+    return own if own.is_dir() else PACKAGE / 'providers' / provider / 'rules'
 
 
 def ruleset_file(folder, name=None, environment='default'):

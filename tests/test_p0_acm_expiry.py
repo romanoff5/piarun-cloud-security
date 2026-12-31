@@ -67,7 +67,7 @@ def test_date_inputs_and_parser_does_not_mutate_raw():
 
 
 def test_rules_registered_and_old_newer_than_bug_not_used():
-    root = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+    root = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
     for filename in ('acm-certificate-with-close-expiration-date.json',
                      'acm-imported-certificate-renewal-review.json'):
         rule = json.loads((root / 'findings' / filename).read_text())

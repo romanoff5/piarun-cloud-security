@@ -58,7 +58,7 @@ unrequested risk-severity escalation in the standard ruleset.
 
 ### Safely customize the profile
 
-Copy `ScoutSuite/providers/aws/rules/rulesets/aws-compliance-policy-2026-11.json`
+Copy `piarun/providers/aws/rules/rulesets/aws-compliance-policy-2026-11.json`
 and select it by path. Change `profile_id` and `profile_version` for
 controlled updates. To change the retention maximum, change both
 `policy_thresholds.max_cloudwatch_retention_days` and the matching rule

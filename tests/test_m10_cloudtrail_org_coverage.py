@@ -219,7 +219,7 @@ def test_denied_account_regions_remain_unknown_not_gap():
 
 def test_default_reporting_rule_and_safe_escaped_evidence_template():
     root = Path(__file__).resolve().parents[1]
-    base = root / 'ScoutSuite/providers/aws/rules'
+    base = root / 'piarun/providers/aws/rules'
     rules = json.loads((base / 'rulesets/default.json').read_text(encoding='utf-8'))
     assert rules['rules']['m10s-org-cloudtrail-config-gap.json'][0]['enabled'] is True
     rule = json.loads((base / 'findings/m10s-org-cloudtrail-config-gap.json').read_text())

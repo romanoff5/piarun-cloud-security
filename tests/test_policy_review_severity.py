@@ -14,7 +14,7 @@ from ScoutSuite.providers.base.provider import BaseProvider
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RULES = ROOT / "ScoutSuite/providers/aws/rules/rulesets"
+RULES = ROOT / "piarun/providers/aws/rules/rulesets"
 POLICY = RULES / "aws-compliance-policy-2026-11.json"
 REVIEW_RULES = (
     "cloudwatch-log-group-unlimited-retention.json",

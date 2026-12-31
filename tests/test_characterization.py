@@ -31,7 +31,7 @@ from ScoutSuite.providers.azure.facade.storageaccounts import StorageAccountsFac
 from ScoutSuite.providers.azure.resources.storageaccounts.storage_accounts import StorageAccounts
 from ScoutSuite.providers.gcp.facade.cloudstorage import CloudStorageFacade
 from ScoutSuite.providers.gcp.resources.cloudstorage.buckets import Buckets
-from tests.fixtures import DATA, ROOT, case_key, load_fixture, read_manifest
+from tests.fixtures import DATA, case_key, load_fixture, read_manifest, rules_folder
 
 
 CASES = [case for case in read_manifest()['cases'] if case['kind'] == 'characterization']
@@ -136,7 +136,7 @@ def test_collection_rule_exceptions_and_report(case, tmp_path, record_property):
     normalized, services = asyncio.run(collect(case['provider'], copy.deepcopy(fixture['response'])))
     assert not ERRORS_LIST, 'Collector errors must not masquerade as successful characterization'
     assert normalized == expected['resources']
-    default = json.loads((ROOT / 'ScoutSuite/providers' / case['provider'] / 'rules/rulesets/default.json').read_text())
+    default = json.loads((rules_folder(case['provider']) / 'rulesets/default.json').read_text())
     rules_path = tmp_path / 'rules.json'
     rules_path.write_text(json.dumps({'rules': {case['rule']: default['rules'][case['rule']]}}))
     ruleset = Ruleset(case['provider'], str(rules_path))

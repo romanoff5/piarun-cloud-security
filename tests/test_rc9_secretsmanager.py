@@ -222,7 +222,7 @@ def test_rules_flag_only_verified_insecure_secrets(tmp_path):
 
 def test_rules_enabled_and_partial_shows_evidence():
     for ruleset in ('default.json', 'detailed.json'):
-        rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
+        rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets' / ruleset).read_text())['rules']
         for name in RULES:
             assert rules[name + '.json'][0]['enabled'] is True
     text = (ROOT / 'ScoutSuite/output/data/html/partials/aws/services.secretsmanager.regions.id.secrets.html'

@@ -7,7 +7,7 @@ from ScoutSuite.core.semantic_replay import ADAPTERS
 ROOT = Path(__file__).resolve().parents[1]
 UI = ROOT / "ScoutSuite/output/data/inc-scoutsuite/scan_history.js"
 HTML = ROOT / "ScoutSuite/output/data/html/report.html"
-RULES = ROOT / "ScoutSuite/providers/aws/rules/findings"
+RULES = ROOT / "piarun/providers/aws/rules/findings"
 
 
 def test_report_bundles_history_ui_without_altering_result_serialization():

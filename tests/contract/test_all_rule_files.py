@@ -6,12 +6,13 @@ import pytest
 from piarun.model import Outcome
 from piarun.rules import DeclaredRule
 from piarun.rules.answers import Truth
-from tests.contract.declared import PRODUCT, evaluate, inventory_of, product_reader
+from tests.contract.declared import evaluate, inventory_of, product_reader
 from tests.contract.rule_inventories import solve, unclear
 from tests.contract.rule_suite import RuleCase, decisions, outcome_of, rule_problems
+from tests.fixtures import RULE_PROVIDERS
 
 
-PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 # Rules for which the generator finds no data. "id" below the item can mean several objects, which nobody can decide.
 SEVERAL = {'ram-user-unused-api-key', 'ram-user-unused-console-password', 'ram-user-with-old-api-key'}
 # The item is a port, a text in a list, and the generator makes objects. tests/test_repaired_rule_files.py has both answers.

@@ -299,7 +299,7 @@ def test_org_template_uses_escaped_identifiers_and_no_duplicate_facade():
     assert 'Inspector2OrganizationMixin' in facade
     assert 'class Inspector2Facade(' in facade
     definitions = {path.name for path in (
-        ROOT / 'ScoutSuite/providers/aws/rules/findings').glob('inspector2-*.json')}
+        ROOT / 'piarun/providers/aws/rules/findings').glob('inspector2-*.json')}
     assert definitions == {
         'inspector2-account-disabled.json',
         'inspector2-scan-type-inactive.json',

@@ -11,8 +11,8 @@ import pytest
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.canonical import findings_of, status_of
-from tests.contract.declared import PRODUCT
 from tests.contract.rule_cases import RefusingAccount, problems_in_bad_account
+from tests.fixtures import rules_folder
 
 
 GROUPS = {name: importlib.import_module('tests.contract.optional_cases.' + name) for name in ('alarms', 'iam', 'network')}
@@ -23,7 +23,7 @@ WITHOUT_A_RESOURCE = {'iam-password-policy-no-' + kind + '-required' for kind in
 
 def options_of(group, folder):
     """A ruleset with the rules of the cases, as the default one has them, and the networks that the user knows."""
-    default = json.loads((PRODUCT / 'providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+    default = json.loads((rules_folder('aws') / 'rulesets/default.json').read_text(encoding='utf-8'))['rules']
     files = {f'{case.file}.json' for case in group.CASES}
     rules = {name: [{**entry, 'enabled': True} for entry in default[name]] for name in sorted(files)}
     contents = {'ruleset': {'about': 'synthetic', 'rules': rules}, 'ip_ranges': getattr(group.account, 'KNOWN', None)}

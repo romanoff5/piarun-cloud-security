@@ -2,11 +2,12 @@
 import dataclasses
 import json
 
-from tests.contract.declared import NOW, PRODUCT, product_reader
+from tests.contract.declared import NOW, product_reader
+from tests.fixtures import RULE_PROVIDERS
 
 
 ACCOUNT = '111111111111'  # As in tests/contract/model_samples.py.
-PROVIDERS = sorted(path.name for path in (PRODUCT / 'providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 
 
 @dataclasses.dataclass(frozen=True)

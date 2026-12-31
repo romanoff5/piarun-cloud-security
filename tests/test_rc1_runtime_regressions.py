@@ -17,7 +17,7 @@ from piarun.providers.aws.facade.ssm_public import SSMPublicFacade
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FINDINGS = ROOT / 'ScoutSuite/providers/aws/rules/findings'
+FINDINGS = ROOT / 'piarun/providers/aws/rules/findings'
 
 
 def rule(filename):

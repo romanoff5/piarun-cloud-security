@@ -11,7 +11,7 @@ from ScoutSuite.core.policy_profiles import PolicyProfileError
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
 
 
 @pytest.mark.parametrize('profile_fields', [

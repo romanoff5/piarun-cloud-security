@@ -45,6 +45,25 @@ def test_only_the_lines_that_are_left_count(upstream):
     assert upstream() == {}
 
 
+
+RULE = 'piarun/providers/aws/rules/findings/a.json'
+
+
+@pytest.mark.parametrize('line, common', [
+    ('{', True), ('],', True), ('"args": ["ingress", "22"],', True), ('["this", "withoutKey", "Encrypted"],', True),
+    ('"enabled": true, "level": "danger"', True), ('"dashboard_name": "Load Balancers",', True), ('"Oracle DB",', True),
+    ('"https://docs.aws.amazon.com/a/b.html",', True),
+    ('"description": "Buckets",', True), ('"description": "Open Buckets",', False), ('"Open buckets",', False),
+    ('"name": "CIS Amazon Web Services Foundations",', False), ('"https://example.org/a.html",', False), ('"about": "All rules",', False),
+    ('"See https://docs.aws.amazon.com/a.html",', False), ('"https://docs.aws.amazon.com.example.org/a.html",', False)])
+def test_only_the_format_of_a_rule_file_does_not_count(monkeypatch, line, common):
+    raw = f'{"a" * 40} 1 1 1\nboundary\n\t    {line}\n'.encode()
+    monkeypatch.setattr(pci_git, 'git', lambda *_, **__: raw)
+    assert pci_git.blame('old', 'new', RULE, {}, inherited.common_lines(RULE)) == (0 if common else 1, 1)
+    for path in (RULE.replace('piarun', 'ScoutSuite'), 'piarun/rules/data/a.json'):
+        assert inherited.common_lines(path) is not inherited.RULE_FORMAT
+
+
 SIGNATURE = "    async def fetch_all(self, regions=None, excluded_regions=None, partition_name='aws', **kwargs):"
 
 

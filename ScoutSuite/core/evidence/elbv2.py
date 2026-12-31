@@ -8,7 +8,7 @@ from ScoutSuite.core.evidence.states import _classify_p3b
 
 @lru_cache(maxsize=1)
 def _alb_tls_catalog():
-    path = (Path(__file__).resolve().parents[2] / 'providers/aws/rules/catalogs'
+    path = (Path(__file__).resolve().parents[3] / 'piarun/providers/aws/rules/catalogs'
             / 'alb-tls-2026-11.json')
     catalog = json.loads(path.read_text(encoding='utf-8'))
     if catalog.get('schema_version') != 1 or not catalog.get('catalog_version'):

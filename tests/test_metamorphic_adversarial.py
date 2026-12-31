@@ -29,7 +29,7 @@ REGION = 'eu-central-1'
 LB_DNS = 'web-123.eu-central-1.elb.amazonaws.com'
 CERT = 'arn:aws:acm:eu-central-1:111111111111:certificate/synthetic'
 TG = 'arn:aws:elasticloadbalancing:eu-central-1:111111111111:targetgroup/synthetic'
-RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
+RULES = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules/findings'
 SELECTED = ('elbv2', 'ec2', 'acm', 'route53')
 
 

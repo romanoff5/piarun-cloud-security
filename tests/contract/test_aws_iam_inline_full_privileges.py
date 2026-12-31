@@ -8,8 +8,8 @@ import json
 import pytest
 
 from tests.contract.aws_account import ACCOUNT
-from tests.contract.declared import PRODUCT
 from tests.contract.test_aws_iam_repairs import WITH_MFA, inline, managed, only, outcomes
+from tests.fixtures import rules_folder
 
 
 RULE, MANAGED = 'iam-inline-policy-allows-full-privileges', 'iam-managed-policy-allows-full-privileges'
@@ -58,7 +58,7 @@ def test_an_identity_without_an_inline_policy_has_no_item():
 
 @pytest.mark.parametrize('ruleset', ['default', 'detailed'])
 def test_the_rule_is_on_for_every_kind_of_identity(ruleset):
-    text = (PRODUCT / f'providers/aws/rules/rulesets/{ruleset}.json').read_text(encoding='utf-8')
+    text = (rules_folder('aws') / f'rulesets/{ruleset}.json').read_text(encoding='utf-8')
     entries = json.loads(text)['rules'][f'{RULE}.json']
     assert sorted(entry['args'] for entry in entries) == [[kind] for kind in sorted(KINDS)]
     assert {(entry['enabled'], entry['level']) for entry in entries} == {(True, 'danger')}

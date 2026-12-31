@@ -119,7 +119,7 @@ def test_successfully_empty_paginator_is_complete():
 
 
 def test_p0_rule_in_default_and_detailed_profiles():
-    base = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+    base = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
     rule = json.loads((base / 'findings/cloudwatch-security-metric-alerting-missing.json').read_text())
     assert rule['path'] == 'cloudwatch.regions.id'
     assert 'unlinked_security_filters' in str(rule['conditions'])

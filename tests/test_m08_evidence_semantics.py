@@ -14,7 +14,7 @@ from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/aws-security-focused-2026-11.json'
 
 
 def kms_key(**values):

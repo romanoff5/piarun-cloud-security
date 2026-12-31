@@ -172,6 +172,6 @@ def test_public_kubernetes_api(cidrs, everyone, tmp_path):
 @pytest.mark.parametrize('rule', ['ec2-public-instance-https-open-to-world', 'ec2-security-group-all-egress-to-world',
                                   'elbv2-internet-facing-alb-without-waf', 'eks-public-api-unrestricted'])
 def test_the_explanation_fits_split_ranges(rule):
-    path = ROOT / f'ScoutSuite/providers/aws/rules/findings/{rule}.json'
+    path = ROOT / f'piarun/providers/aws/rules/findings/{rule}.json'
     rationale = json.loads(path.read_text(encoding='utf-8'))['rationale']
     assert all(cidr in rationale for cidr in ['0.0.0.0/0', '::/0', *HALVES])

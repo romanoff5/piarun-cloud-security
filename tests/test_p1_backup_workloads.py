@@ -10,7 +10,7 @@ ACCOUNT='123456789012'
 EC2=f'arn:aws:ec2:{REGION}:{ACCOUNT}:instance/i-123'
 RDS=f'arn:aws:rds:{REGION}:{ACCOUNT}:cluster:prod'
 DB=f'arn:aws:rds:{REGION}:{ACCOUNT}:db:db1'
-ROOT=Path(__file__).resolve().parents[1]/'ScoutSuite/providers/aws/rules/findings'
+ROOT=Path(__file__).resolve().parents[1]/'piarun/providers/aws/rules/findings'
 
 def sample(complete=True, protected=None):
     return {

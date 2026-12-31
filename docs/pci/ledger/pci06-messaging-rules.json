@@ -4,13 +4,13 @@
   "date": "2026-12-30",
   "kind": "component",
   "files": [
-    "ScoutSuite/providers/aws/rules/findings/acm-certificate-with-transparency-logging-disabled.json",
-    "ScoutSuite/providers/aws/rules/findings/ses-identity-dkim-not-enabled.json",
-    "ScoutSuite/providers/aws/rules/findings/ses-identity-dkim-not-verified.json",
-    "ScoutSuite/providers/aws/rules/findings/ses-identity-world-policy.json",
-    "ScoutSuite/providers/aws/rules/findings/sns-topic-world-policy.json",
-    "ScoutSuite/providers/aws/rules/findings/sqs-queue-server-side-encryption-disabled.json",
-    "ScoutSuite/providers/aws/rules/findings/sqs-queue-world-policy.json"
+    "piarun/providers/aws/rules/findings/acm-certificate-with-transparency-logging-disabled.json",
+    "piarun/providers/aws/rules/findings/ses-identity-dkim-not-enabled.json",
+    "piarun/providers/aws/rules/findings/ses-identity-dkim-not-verified.json",
+    "piarun/providers/aws/rules/findings/ses-identity-world-policy.json",
+    "piarun/providers/aws/rules/findings/sns-topic-world-policy.json",
+    "piarun/providers/aws/rules/findings/sqs-queue-server-side-encryption-disabled.json",
+    "piarun/providers/aws/rules/findings/sqs-queue-world-policy.json"
   ],
   "sources": [
     {

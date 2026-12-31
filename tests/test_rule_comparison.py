@@ -4,14 +4,14 @@ import shutil
 
 import pytest
 
-from tests.contract.declared import PRODUCT
 from tests.contract.rule_inventories import _candidates
+from tests.fixtures import rules_folder
 from tests.rule_comparison import approved, outcomes, versions
 from tests.rule_comparison.everything import UNDECIDED, compare_folders
 from tests.rule_comparison.versions import Difference
 
 
-RULES = PRODUCT / 'providers/aws/rules'
+RULES = rules_folder('aws')
 TLS = 'findings/elbv2-listener-allowing-cleartext.json'
 LENGTH, WORLD = 'findings/iam-password-policy-minimum-length.json', 'findings/sns-topic-world-policy.json'
 DEFAULT = 'rulesets/default.json'

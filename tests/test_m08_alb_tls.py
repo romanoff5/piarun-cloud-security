@@ -9,7 +9,7 @@ from ScoutSuite.core.run_context import RunContext
 from tests.fixtures import ROOT
 
 
-CATALOG = ROOT / 'ScoutSuite/providers/aws/rules/catalogs/alb-tls-2026-11.json'
+CATALOG = ROOT / 'piarun/providers/aws/rules/catalogs/alb-tls-2026-11.json'
 
 
 def test_alb_tls_catalog_version_and_policy_sets():

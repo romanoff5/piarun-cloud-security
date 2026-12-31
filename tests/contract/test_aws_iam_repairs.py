@@ -7,10 +7,11 @@ import json
 import pytest
 
 from tests.contract.aws_account import ACCOUNT, OTHER_ACCOUNT, days_ago
-from tests.contract.declared import PRODUCT, evaluate, inventory_of, product_reader
+from tests.contract.declared import evaluate, inventory_of, product_reader
+from tests.fixtures import rules_folder
 
 
-RULESET = json.loads((PRODUCT / 'providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+RULESET = json.loads((rules_folder('aws') / 'rulesets/default.json').read_text(encoding='utf-8'))['rules']
 READER = product_reader('aws')[1]
 OLD, FRESH = days_ago(200).isoformat(), days_ago(5).isoformat()
 ROOT = '<root_account>'

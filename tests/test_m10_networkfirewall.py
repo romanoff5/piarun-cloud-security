@@ -230,7 +230,7 @@ def test_unknown_routing_never_emits_no_routes_finding():
 
 
 def test_default_rules_present_and_scoped_to_collected_resources():
-    config = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text())
+    config = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json').read_text())
     for slug in ('logging-disabled', 'stateless-default-pass',
                  'fragment-default-pass', 'broad-pass-rule',
                  'no-route-references', 'routes-not-ready'):
@@ -238,6 +238,6 @@ def test_default_rules_present_and_scoped_to_collected_resources():
         assert config['rules'][filename] == [{'enabled': True,
             'level': 'danger' if slug in ('stateless-default-pass', 'broad-pass-rule')
             else 'warning'}]
-        finding = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/findings' / filename).read_text())
+        finding = json.loads((ROOT / 'piarun/providers/aws/rules/findings' / filename).read_text())
         assert finding['path'].startswith('networkfirewall.regions.id.')
         assert finding['conditions'][1][1] == 'true'

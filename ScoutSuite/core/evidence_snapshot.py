@@ -28,7 +28,7 @@ _STATUS = frozenset(("incomplete", "evaluated", "not_applicable", "review",
                      "unknown", "unavailable"))
 _ISSUE_STATUS = frozenset(("partial", "failed", "denied", "unsupported"))
 _COUNTS = ("secure", "insecure", "unknown", "not_applicable")
-_RULES_DIR = Path(__file__).resolve().parents[1] / "providers" / "aws" / "rules" / "findings"
+_RULES_DIR = Path(__file__).resolve().parents[2] / "piarun/providers/aws/rules/findings"
 
 
 class SnapshotError(ValueError):

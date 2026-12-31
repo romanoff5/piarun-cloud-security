@@ -11,7 +11,7 @@ from piarun.providers.aws.resources.backup.base import BackupPublic
 from piarun.providers.aws.resources.backup.restore_assurance import (
     assess_restore_testing_plan)
 
-ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
+ROOT = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules/findings'
 REGION = 'eu-central-1'
 PLAN_ARN = 'arn:aws:backup:eu-central-1:123456789012:restore-testing-plan:alpha'
 NOW = datetime(2026, 11, 14, tzinfo=timezone.utc)

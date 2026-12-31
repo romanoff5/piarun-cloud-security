@@ -1,0 +1,40 @@
+{
+  "component": "AWS rules whose conditions and texts we replaced before PCI-06",
+  "ticket": ".scratch/pci-01r/issues/38-rulesets-profiles-filters.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/rules/findings/acm-certificate-with-close-expiration-date.json",
+    "piarun/providers/aws/rules/findings/cloudtrail-not-configured.json",
+    "piarun/providers/aws/rules/findings/rds-instance-ca-certificate-deprecated.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-no-default-encryption.json",
+    "piarun/providers/aws/rules/findings/vpc-routing-tables-with-peering.json"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "The same names below the former rule folder",
+      "used_for": "Files moved with ticket 38"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "The addresses in the references of each rule",
+      "used_for": "Facts and settings"
+    }
+  ],
+  "decisions": [
+    "PCI-06 did not write these files again, because their conditions and texts are our own already (E-47)",
+    "rds-instance-ca-certificate-deprecated has a new title: the former one was close to the inherited title. The separate writer wrote it, see .scratch/pci-06/rulesets-notes.md"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code and Codex",
+    "input": "The tickets of the features, named in MODERNIZATION_PROGRESS.md"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The sessions that changed these files worked in the inherited program and saw the inherited rules"
+  },
+  "reviewer": "pending",
+  "limits": "The files have the names of inherited ones. Independence is shown only by the count of inherited lines, which is 0, and by the search for copied texts"
+}

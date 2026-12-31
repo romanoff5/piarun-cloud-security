@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from tests.rule_runs import evidence_of, flagged
 from piarun.providers.aws.resources.iam.trust_review import review_trust
 from piarun.providers.aws.resources.iam.users import Users
-ROOT=Path(__file__).resolve().parents[1]/'ScoutSuite/providers/aws/rules'
+ROOT=Path(__file__).resolve().parents[1]/'piarun/providers/aws/rules'
 
 def run(name, service):
     definition=json.loads((ROOT/'findings'/name).read_text())
