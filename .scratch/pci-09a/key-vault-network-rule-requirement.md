@@ -3,7 +3,7 @@
 [Programme charter](../pci-programme/spec.md) · [Writer requirements](rule-writer-requirements.md) ·
 [Ticket 21](issues/21-compute-storage-vault-rules.md) · [Requirement for the other two Key Vault rules](key-vault-rule-requirement.md)
 
-Date: 2026-12-31. Status: **approved by the owner on 2026-12-31, not implemented.** The reviewing session wrote it for `.scratch/pci-09a/`, where
+Date: 2026-12-31. Status: **approved by the owner on 2026-12-31 and implemented in `69b5c4e25`.** The reviewing session wrote it for `.scratch/pci-09a/`, where
 the links work.
 
 The change concerns `azure.key-vault.broad-public-network-access` in `piarun/rules/azure/vault.py` and its tests. No other rule, no collector, no rule
@@ -100,6 +100,12 @@ The full suite does not run on the owner's computer. An own check for the review
 - **Perimeters in enforced mode** override the setting of the vault. The collector does not read them, so a vault flagged for `Allow` can be protected.
 - **The earlier rule** `keyvault-public-traffic-allowed` gets no alias. Its exceptions are not carried over.
 - **Saved reports:** `--local` uses the present rules, so an older report can show newly flagged vaults. That is intended.
+
+## Check
+
+The reviewing session accepted the change on 2026-12-31, without a finding above low. It compared 210 combinations of values with the table, live and replayed,
+and 182 combinations for the other two Key Vault rules, without a difference. It removed 19 safeguards one at a time in copies, and a test failed for each.
+319 tests and 564 subtests passed, and the quick gates. Live Azure, the full suite and a review by a person are open.
 
 ## Rollback
 
