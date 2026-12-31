@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Two lists of AWS are up to date (2026-12-31)
+
+- X-106 and X-108 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 115](.scratch/pci-01r/issues/115-lists-of-aws.md), E-88. **Accounts can have new findings of level "warning".**
+- **Security policies of load balancers (X-106). Before:** 15 of the 47 policies that AWS has were unknown. **After:** all are known. `ELBSecurityPolicy-2015-05`, `ELBSecurityPolicy-FS-2018-06` and `ELBSecurityPolicy-FS-1-1-2019-08` permit TLS 1.0 or 1.1 and are findings; the other 12 are secure.
+- **Addresses of AWS (X-108). Before:** the list of 2022-09-01. **After:** the one of 2026-12-31, with nine more Regions. A security group that admits a newer network of AWS has the finding for that, and no longer the one for unknown networks. 5.1 million IPv4 addresses that AWS does not list any more count as unknown now.
+- The owner added the list as `data/aws/ip-ranges.json`; the product has the same file under its old path, and a test compares both.
+- Checks, Python 3.14 on Windows: `tests/test_aws_address_ranges.py` (five cases fail with the list of 2022) and `tests/test_m08_alb_tls.py`; the comparison of the rules (3,788 approved differences, 0 problems); the whole test suite in five processes (8,484 of 8,486 tests pass at once). One is about symbolic links and cannot run on this laptop, a missing Windows right, the same before. The other compares recorded output: the finding for load balancers has the second address of AWS, and only its two digests are new. The ledger, boundary, inherited line, rule text and architecture gates pass.
+- The folder `data/` is new at the top of the repository. `tools/ratchet/inherited.py` names it as one without production files; the number of inherited lines stays at 38,188.
+- Limits: no live account was scanned. Both lists age again, and nothing updates them. Rollback: revert the commit of one list.
+
 ## AWS rulesets, and the rule files in piarun (2026-12-31)
 
 - [Ticket 38](.scratch/pci-01r/issues/38-rulesets-profiles-filters.md) is done, E-89 to E-91. With it, all AWS rule files are written anew or our own.
@@ -61,7 +71,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **Levels, approved with E-71, in `default` and `detailed`:** the rules for unencrypted EBS volumes and snapshots, the four `ec2-security-group-whitelists-*`, `elb-older-ssl-policy` and `elbv2-http-request-smuggling` change from "danger" to "warning"; `route53-domain-transferlock-not-authorized` from "danger" and the two rules for instance types from "warning" to "review". Our own profiles stay.
 - The writer session wrote every text and condition from a [requirement](.scratch/pci-06/network-requirement.md), with [notes](.scratch/pci-06/network-notes.md). Runs in the engine showed two mistakes in the requirement and six conditions that answered differently for made-up data; all are corrected. Six of our own older texts contradicted a page of AWS or were wrong for one kind of load balancer, and are repaired.
 - Inherited lines: 49,671 before, 49,059 after, of them PCI-06 8,674 and 8,062. Files with copied texts: 89 before, 45 after.
-- Found on the way and open: X-106, 15 of 47 TLS policies of AWS are not in our list, so such listeners are unknown; X-108, the list of AWS addresses is of 2022.
+- Found on the way and open: X-106, 15 of 47 TLS policies of AWS are not in our list, so such listeners are unknown; X-108, the list of AWS addresses is of 2022. Both are repaired since then, see above.
 - Checks, Python 3.14 on Windows: `tests/contract/test_aws_network_repairs.py` (84 cases for ports, listeners, domains and instance types), the comparison of the rules (1,396 approved differences, 0 problems; batches 1 to 4 changed no outcome), the whole test suite in five processes (8,228 of 8,231 tests pass; two counted the retired rules and pass since that was corrected, and one about symbolic links cannot run on this laptop, a missing Windows right, the same before), the same names of all tests with two hash seeds, the text checks of the report, and the ledger, boundary, inherited line, rule text and architecture gates. The browser part of the report check does not run on Windows. No new permission. Not tried with a real account. Pushed to `main` as `e5025b3c6`. [Full Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52868570797): all 8,231 tests pass on Linux and on Windows, also the one about symbolic links. Rollback: revert the commit of a batch.
 
 ## Patterns of actions mean the actions that AWS has (2026-12-30)

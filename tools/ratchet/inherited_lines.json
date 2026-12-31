@@ -73,7 +73,7 @@
    }
   }
  ],
- "rules": "5b35dcaf4c941d585ec9226bb89992a098c47c0407a5dceaea80d18428c24092",
+ "rules": "3121071fe43f12dbef9b10f9f76df13bd17f9100dc1dc4d6620f3aa0afe0d1bc",
  "not_counted": {
   "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
  },

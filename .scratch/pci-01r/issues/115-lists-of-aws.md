@@ -1,6 +1,6 @@
 # 115 — AWS: two lists that AWS publishes are up to date
 
-Status: claimed
+Status: done
 Phase: PCI-06. Size: S. Blocked by: nothing. Started by the owner on 2026-12-31 (E-88).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -12,7 +12,7 @@ Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for e
 ## Goal
 
 1. The catalog names all 47 policies, also `ELBSecurityPolicy-2015-05`, which only Network Load Balancers have. The rule names each policy that permits TLS 1.0 or 1.1; the [writer](../../../AGENTS.md#development-practice) adds them.
-2. `ScoutSuite/data/aws/ip-ranges/aws.json` is the file that AWS publishes, unchanged. Its path stays, because rules and users name it.
+2. `ScoutSuite/data/aws/ip-ranges/aws.json` is the file that AWS publishes, unchanged. Its path stays, because rules and users name it. The owner added the list of 2026-12-31 as `data/aws/ip-ranges.json`, and the product has a copy.
 
 ## Tests
 
@@ -27,3 +27,9 @@ Both lists age again: AWS changes the address ranges several times a week. A new
 ## Rollback
 
 Revert the commit of one list.
+
+## Result
+
+- The catalog has 47 policies, 36 secure and 11 that permit TLS 1.0 or 1.1, and the rule names the same 11.
+- The list of addresses has 10,913 IPv4 and 7,124 IPv6 entries (before: 7,098 and 1,495) in 43 Regions (34). 32.7 million IPv4 addresses are new in it, and 5.1 million are gone, because AWS does not list them any more.
+- To replace the list: put the published file at `data/aws/ip-ranges.json` and copy it to `ScoutSuite/data/aws/ip-ranges/aws.json`. A test compares both.
