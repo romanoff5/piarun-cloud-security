@@ -26,10 +26,15 @@ def _listed(value):
     return value if isinstance(value, list) else [value]
 
 
+def _is_unsupported(row):
+    """AWS does not support Allow with NotPrincipal, and does not say whom it lets in. See policy_exposure.py."""
+    return row.get('Effect') == 'Allow' and 'Principal' not in row
+
+
 def _is_for_everyone(row):
     principal = row.get('Principal')
     named = principal.get('AWS') if isinstance(principal, dict) else principal
-    return 'NotPrincipal' in row or '*' in _listed(named)
+    return 'NotPrincipal' in row or '*' in _listed(named) or _is_unsupported(row)
 
 
 def _covers(deny, allow, element):
@@ -45,9 +50,9 @@ def _still_open(allow, denials):
     """True, False or None (not known) for an Allow for everyone after the conditional Deny statements for everyone."""
     if not statement_limits.is_readable(allow.get('Condition') or {}):
         return None
-    if not statement_limits.allows_everyone(allow):
+    unclear = _is_unsupported(allow)
+    if not unclear and not statement_limits.allows_everyone(allow):
         return False
-    unclear = False
     for deny in denials:
         callers = denied_callers(deny['Condition'])
         if callers == ALL_CALLERS and _covers(deny, allow, 'Action') and _covers(deny, allow, 'Resource'):
@@ -59,7 +64,7 @@ def _still_open(allow, denials):
 def allows_everyone(policy):
     """True, False, or None if that cannot be told. A missing policy is for the caller to interpret.
 
-    An Allow counts unless its condition names a fixed network, organization or account. A conditional Deny closes it if
+    An Allow with NotPrincipal is not known. Any other counts unless its condition names a fixed network, organization or account. A conditional Deny closes it if
     just such callers are left. A Deny without a condition is not considered.
     """
     statements = policy.get('Statement') if isinstance(policy, dict) else None

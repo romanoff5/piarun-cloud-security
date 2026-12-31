@@ -26,7 +26,8 @@
   "decisions": [
     "Own code is moved and not written again (E-47)",
     "The verdict on a runtime is in piarun/model, because the evidence of saved reports uses it and must not load the AWS SDK",
-    "The program gives the detector of secrets to the collector of functions, as it does for EC2. Its patterns are inherited and stay outside"
+    "The program gives the detector of secrets to the collector of functions, as it does for EC2. Its patterns are inherited and stay outside",
+    "Allow with NotPrincipal is unknown and not public (X-100, E-102, ticket 112), because AWS does not support it and names no effect"
   ],
   "author": {
     "responsible": "Repository owner",

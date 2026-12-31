@@ -164,7 +164,7 @@ def test_policy_exposure_analysis():
     assert exposure(statement('*')) == 'public'
     assert exposure(statement({'AWS': ['*']})) == 'public'
     assert exposure(dict(statement({'AWS': 'arn:aws:iam::%s:root' % ACCOUNT}), Effect='Deny'),
-                    {'Effect': 'Allow', 'NotPrincipal': {'AWS': ACCOUNT}, 'Action': '*'}) == 'public'
+                    {'Effect': 'Allow', 'NotPrincipal': {'AWS': ACCOUNT}, 'Action': '*'}) == 'unknown'
     assert exposure(statement('*', Condition={'StringEquals': {'aws:PrincipalOrgID': 'o-synthetic'}})) == 'conditional'
     assert exposure(statement('*', Condition={'Bool': {'aws:SecureTransport': 'true'}})) == 'public'
     assert exposure(statement({'AWS': 'arn:aws:iam::%s:role/app' % ACCOUNT})) == 'private'

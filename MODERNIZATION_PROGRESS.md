@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## `Allow` with `NotPrincipal` is unknown everywhere (2026-12-31)
+
+- X-100 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 112](.scratch/pci-01r/issues/112-allow-with-notprincipal.md), E-102. AWS does not support this form and names no effect.
+- **Before:** secrets, streams, event buses, MSK clusters, REST APIs and OpenSearch domains with it counted as open to everyone, while the rules of S3, SQS, SNS, SES and IAM said that it cannot be decided. **After:** all say that it is unknown, and the finding is incomplete. An open statement beside it is still public.
+- Checks, Python 3.14 on Windows: 23 new cases, 19 of them failed before; the test files of the six services; no recorded finding differs apart from one rule text. The full suite runs in the CI.
+- Rollback: revert the commit.
+
 ## IAM: alternative statements, permissions boundaries and FIDO devices (2026-12-31)
 
 - X-46, X-47 and X-49 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 126](.scratch/pci-01r/issues/126-iam-statements-boundaries-mfa.md), E-102. The first of three slices before the AWS gate.

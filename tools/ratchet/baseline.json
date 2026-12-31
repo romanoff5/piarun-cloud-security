@@ -1491,12 +1491,6 @@
     "function_lines": 123
    }
   },
-  "piarun/providers/aws/resources/policy_exposure.py": {
-   "analyze_policy": {
-    "cognitive": 36,
-    "cyclomatic": 17
-   }
-  },
   "piarun/providers/aws/resources/rds/clusters.py": {
    "RDSClusters.fetch_all": {
     "cognitive": 17

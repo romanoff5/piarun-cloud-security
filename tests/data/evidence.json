@@ -308,7 +308,7 @@
 "sagemaker-notebook-imds-v1":["29e26def1ecb4ab9",0,2,6,0],
 "sagemaker-notebook-root-access":["0e00f6c2aa44d9bb",0,2,6,0],
 "secretsmanager-secret-policy-cross-account":["db6094b28d45a9e7",0,2,6,0],
-"secretsmanager-secret-policy-public":["31555345ed4e4458",0,2,6,0],
+"secretsmanager-secret-policy-public":["a388f2efee0acd52",0,2,6,0],
 "secretsmanager-secret-rotation-disabled":["0e77c0248d01d3f8",0,2,6,0],
 "secretsmanager-secret-unused":["0f67580cf5fd9994",0,2,6,0],
 "securityhub-region-not-subscribed":["b0858eecd6a65876",0,2,6,0],

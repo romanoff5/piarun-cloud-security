@@ -20,49 +20,52 @@ def _restricting_condition(condition):
                for block in condition.values())
 
 
+def _openness(statement):
+    """(public, conditional, unknown, or None if it is not for everyone; the principals of AWS that it names)
+
+    AWS does not support Allow with NotPrincipal and does not say whom it lets in, so it is unknown, whatever its condition.
+    https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notprincipal.html
+    """
+    if 'Principal' not in statement:
+        return 'unknown', []
+    principal = statement['Principal']
+    aws = principal.get('AWS') if isinstance(principal, dict) else principal
+    named = [] if aws is None else _as_list(aws)
+    if '*' in named and all(isinstance(value, str) for value in named):
+        return 'conditional' if _restricting_condition(statement.get('Condition')) else 'public', []
+    return None, named
+
+
+def _foreign(principals, account_id):
+    """Those of another account. None if the account of one cannot be read."""
+    accounts = [ACCOUNT_IN_PRINCIPAL.match(value) if isinstance(value, str) else None for value in principals]
+    if None in accounts:
+        return None
+    return [value for value, account in zip(principals, accounts) if account[1] != account_id]
+
+
 def analyze_policy(policy, policy_status, account_id):
-    """Return (exposure, external_principals) for a secret resource policy.
+    """Return (exposure, external_principals) for a resource policy.
 
     exposure is one of none, private, conditional, cross_account, public, unknown.
     """
     if policy_status == 'none':
         return 'none', []
-    if policy_status != 'present' or not isinstance(policy, dict):
+    statements = policy.get('Statement') if policy_status == 'present' and isinstance(policy, dict) else None
+    statements = [statements] if isinstance(statements, dict) else statements
+    if not isinstance(statements, list) or not all(isinstance(statement, dict) for statement in statements):
         return 'unknown', []
-    statements = policy.get('Statement')
-    if isinstance(statements, dict):
-        statements = [statements]
-    if not isinstance(statements, list):
-        return 'unknown', []
-    public = conditional = False
-    external = []
+    found, external = set(), []
     for statement in statements:
-        if not isinstance(statement, dict):
-            return 'unknown', []
         if statement.get('Effect') != 'Allow':
             continue
-        if 'NotPrincipal' in statement:
-            public = True  # Allow + NotPrincipal grants everyone outside the exclusion.
-            continue
-        principal = statement.get('Principal')
-        aws = principal.get('AWS') if isinstance(principal, dict) else principal
-        values = [] if aws is None else _as_list(aws)
-        if not all(isinstance(value, str) for value in values):
+        openness, named = _openness(statement)
+        foreign = _foreign(named, account_id)
+        if foreign is None:
             return 'unknown', []
-        if '*' in values:
-            if _restricting_condition(statement.get('Condition')):
-                conditional = True
-            else:
-                public = True
-            continue
-        for value in values:
-            match = ACCOUNT_IN_PRINCIPAL.match(value)
-            if match is None:
-                return 'unknown', []
-            if match.group(1) != account_id and value not in external:
-                external.append(value)
-    if public:
-        return 'public', external
+        found.add(openness)
+        external += foreign
+    external = list(dict.fromkeys(external))
     if external:
-        return 'cross_account', external
-    return ('conditional' if conditional else 'private'), external
+        found.add('cross_account')
+    return next((kind for kind in ('public', 'unknown', 'cross_account', 'conditional') if kind in found), 'private'), external

@@ -74,7 +74,7 @@ def test_the_names_of_resources_are_case_sensitive():
 
 def test_a_policy_can_have_one_statement_without_a_list():
     assert allows_everyone({'Statement': ALLOW}) is True
-    assert allows_everyone({'Statement': {**{key: ALLOW[key] for key in ('Effect', 'Action')}, 'NotPrincipal': {'AWS': '1'}}}) is True
+    assert allows_everyone({'Statement': {**{key: ALLOW[key] for key in ('Effect', 'Action')}, 'NotPrincipal': {'AWS': '1'}}}) is None
     assert allows_everyone({'Statement': 'malformed'}) is None and allows_everyone(None) is None
 
 
