@@ -10,17 +10,19 @@ import platform
 import shutil
 import subprocess
 import sys
-import tarfile
 import time
-import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
 
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE))
+
+from tools.appearance import environment as report_browser  # noqa: E402
+from tools.ci_downloads import fetch, take_binary  # noqa: E402
+
 PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
-          'sqlite_http', 'xss_browser', 'report_e2e', 'report_budgets', 'packaging', 'windows_install')
+          'sqlite_http', 'xss_browser', 'report_e2e', 'report_appearance', 'report_budgets', 'packaging', 'windows_install')
 CLI_CASES = {'test_empty', 'test_aws_provider', 'test_gcp_provider', 'test_azure_provider',
              'test_unauthenticated', 'test_keyboardinterrupted'}
 ACTIONLINT = {
@@ -234,19 +236,11 @@ class Pipeline:
         self.parallel([(name, lambda profile=name: prepare_profile(profile))
                        for name in ('core', 'aws')], max_workers=2)
         suffix, digest = ACTIONLINT[platform.system()]
-        archive = self.root / ('actionlint_' + suffix)
         url = 'https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_' + suffix
-        with urllib.request.urlopen(url, timeout=60) as response:
-            archive.write_bytes(response.read())
-        assert hashlib.sha256(archive.read_bytes()).hexdigest() == digest, 'actionlint digest mismatch'
         binary = 'actionlint.exe' if os.name == 'nt' else 'actionlint'
-        if archive.suffix == '.zip':
-            with zipfile.ZipFile(archive) as release:
-                (self.root / binary).write_bytes(release.read(binary))
-        else:
-            with tarfile.open(archive) as release:
-                (self.root / binary).write_bytes(release.extractfile(binary).read())
-            (self.root / binary).chmod(0o755)
+        take_binary(fetch(url, digest, self.root / ('actionlint_' + suffix)), binary, self.root / binary)
+        if platform.system() == 'Linux':
+            report_browser.acquire(self.root / 'report-browser')
 
     @staticmethod
     def independent_gates(system):
@@ -255,7 +249,7 @@ class Pipeline:
         phases = ['windows_install' if system == 'Windows' else 'report_budgets', 'tests']
         phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
         if system == 'Linux':
-            phases += ['sqlite_http']
+            phases += ['sqlite_http', 'report_appearance']
         return tuple(phases)
 
     def _verify_one(self, phase):
@@ -399,6 +393,11 @@ class Pipeline:
         """
         self._run_tool('tools/verify_report_e2e.py')
 
+    def report_appearance(self):
+        """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""
+        self._run_tool('tools/verify_report_appearance.py', '--browser', self.root / 'report-browser',
+                       '--output', self.root / 'report-appearance')
+
     def packaging(self):
         def smoke(name):
             profile = name if name in ('core', 'aws') else 'combined'
@@ -424,7 +423,8 @@ class Pipeline:
             if path.exists():
                 text += '\n```json\n' + path.read_text() + '```\n'
         text += ('\nExact interpreter/package versions are in the dependency-check step logs. '
-                 'Warnings remain visible. No reports or coverage were uploaded.\n')
+                 'Warnings remain visible. No reports or coverage were uploaded, only images of the '
+                 'synthetic report if its appearance gate failed.\n')
         print(text)
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:

@@ -1,0 +1,3876 @@
+{
+ "account_id": "000000000000",
+ "collection_status": {
+  "checked_items": 0,
+  "complete": false,
+  "compliance_verified": false,
+  "coverage_matrix": {
+   "incomplete_rows": 1,
+   "rows": [
+    {
+     "api": {
+      "absent": 0,
+      "denied": 1,
+      "failed": 0,
+      "success": 0,
+      "unsupported": 0
+     },
+     "checked_resources": 0,
+     "collection_issues": [
+      {
+       "reason_code": "AccessDenied",
+       "status": "denied"
+      }
+     ],
+     "collector_gaps": [
+      "analyzers"
+     ],
+     "denied_actions": [
+      "access-analyzer:ListAnalyzers"
+     ],
+     "flagged_rule_items": 0,
+     "inventory_records_observed": 0,
+     "issues_without_region": true,
+     "region": "eu-central-1",
+     "service": "accessanalyzer",
+     "skipped_checks": 3,
+     "status": "partial",
+     "unknown_resources": 1,
+     "zero_findings_interpretation": "not verified"
+    },
+    {
+     "api": {
+      "absent": 1,
+      "denied": 0,
+      "failed": 0,
+      "success": 12,
+      "unsupported": 0
+     },
+     "checked_resources": 1,
+     "collection_issues": [],
+     "collector_gaps": [],
+     "denied_actions": [],
+     "flagged_rule_items": 1,
+     "inventory_records_observed": 1,
+     "issues_without_region": false,
+     "region": "eu-central-1",
+     "service": "elbv2",
+     "skipped_checks": 0,
+     "status": "complete",
+     "unknown_resources": 0,
+     "zero_findings_interpretation": "findings present"
+    }
+   ],
+   "rows_count": 2,
+   "scope": "synthetic",
+   "status": "partial"
+  },
+  "evidence_evaluated": false,
+  "issues": [
+   {
+    "reason_code": "AccessDenied",
+    "scope": "accessanalyzer",
+    "status": "denied"
+   },
+   {
+    "reason_code": "RuleEvidenceUnknown",
+    "region": "eu-central-1",
+    "scope": "accessanalyzer",
+    "status": "partial"
+   },
+   {
+    "reason_code": "RuleEvidenceUnknown",
+    "region": "eu-central-1",
+    "scope": "awslambda",
+    "status": "partial"
+   },
+   {
+    "reason_code": "RuleEvidenceUnknown",
+    "region": "eu-central-1",
+    "scope": "elbv2",
+    "status": "partial"
+   }
+  ],
+  "status": "partial",
+  "version": 1
+ },
+ "environment": "default",
+ "last_run": {
+  "ruleset_about": "The scan uses this ruleset if you name no other. It has rules for each AWS service that the scan reads. A few are off, because they flag what is intended in many accounts, or because they need a list from you, for example your own networks.",
+  "ruleset_name": "default",
+  "run_parameters": {
+   "services": [
+    "guardduty",
+    "accessanalyzer",
+    "securityhub",
+    "eks",
+    "secretsmanager",
+    "awslambda",
+    "elbv2"
+   ]
+  },
+  "summary": {
+   "accessanalyzer": {
+    "checked_items": 2,
+    "collection_issues": 2,
+    "flagged_items": 0,
+    "incomplete_rules": 3,
+    "max_level": "warning",
+    "resources_count": 0,
+    "rules_count": 3,
+    "status": "incomplete"
+   },
+   "awslambda": {
+    "checked_items": 3,
+    "collection_issues": 1,
+    "flagged_items": 1,
+    "incomplete_rules": 1,
+    "max_level": "danger",
+    "resources_count": 1,
+    "review_items": 0,
+    "review_rules": 1,
+    "rules_count": 3,
+    "status": "issues"
+   },
+   "eks": {
+    "checked_items": 0,
+    "collection_issues": 0,
+    "flagged_items": 0,
+    "incomplete_rules": 0,
+    "max_level": "warning",
+    "resources_count": 0,
+    "review_items": 0,
+    "rules_count": 5,
+    "status": "not_in_use"
+   },
+   "elbv2": {
+    "checked_items": 19,
+    "collection_issues": 1,
+    "flagged_items": 1,
+    "incomplete_rules": 4,
+    "max_level": "warning",
+    "resources_count": 1,
+    "rules_count": 10,
+    "status": "issues"
+   },
+   "guardduty": {
+    "checked_items": 3,
+    "collection_issues": 0,
+    "flagged_items": 2,
+    "incomplete_rules": 0,
+    "max_level": "warning",
+    "resources_count": 1,
+    "rules_count": 2,
+    "status": "issues"
+   },
+   "secretsmanager": {
+    "checked_items": 4,
+    "collection_issues": 0,
+    "flagged_items": 3,
+    "incomplete_rules": 0,
+    "max_level": "danger",
+    "resources_count": 1,
+    "rules_count": 4,
+    "status": "issues"
+   },
+   "securityhub": {
+    "checked_items": 1,
+    "collection_issues": 0,
+    "flagged_items": 0,
+    "incomplete_rules": 0,
+    "max_level": "warning",
+    "resources_count": 0,
+    "rules_count": 2,
+    "status": "passed"
+   }
+  },
+  "time": "2026-11-02 00:00:00+0000",
+  "version": "5.14.0+romanoff5.main"
+ },
+ "metadata": {
+  "analytics": {
+   "athena": {
+    "resources": {
+     "work_groups": {
+      "cols": 2,
+      "path": "services.athena.regions.id.work_groups"
+     }
+    }
+   },
+   "emr": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.emr.regions.id.vpcs.id.clusters"
+     }
+    }
+   },
+   "glue": {
+    "resources": {
+     "regions": {
+      "cols": 2,
+      "path": "services.glue.regions"
+     }
+    }
+   },
+   "kinesis": {
+    "resources": {
+     "streams": {
+      "cols": 2,
+      "path": "services.kinesis.regions.id.streams"
+     }
+    }
+   },
+   "msk": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.msk.regions.id.clusters"
+     }
+    }
+   },
+   "sagemaker": {
+    "resources": {
+     "domains": {
+      "cols": 2,
+      "path": "services.sagemaker.regions.id.domains"
+     },
+     "models": {
+      "cols": 2,
+      "path": "services.sagemaker.regions.id.models"
+     },
+     "notebooks": {
+      "cols": 2,
+      "path": "services.sagemaker.regions.id.notebooks"
+     }
+    }
+   }
+  },
+  "compute": {
+   "awslambda": {
+    "resources": {
+     "functions": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.awslambda.regions.id.functions",
+      "path": "services.awslambda.regions.id.functions",
+      "script": "services.awslambda.regions.functions"
+     }
+    }
+   },
+   "ec2": {
+    "resources": {
+     "images": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.images"
+     },
+     "instances": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.vpcs.id.instances"
+     },
+     "network_interfaces": {
+      "cols": 2,
+      "hidden": true,
+      "path": "services.ec2.regions.id.vpcs.id.network_interfaces"
+     },
+     "regional_settings": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.regional_settings"
+     },
+     "security_groups": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.vpcs.id.security_groups"
+     },
+     "snapshots": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.snapshots"
+     },
+     "volumes": {
+      "cols": 2,
+      "path": "services.ec2.regions.id.volumes"
+     }
+    },
+    "summaries": {
+     "external attack surface": {
+      "cols": 1,
+      "path": "services.ec2.external_attack_surface"
+     }
+    }
+   },
+   "elb": {
+    "resources": {
+     "elb_policies": {
+      "cols": 2,
+      "path": "services.elb.regions.id.elb_policies"
+     },
+     "elbs": {
+      "cols": 2,
+      "path": "services.elb.regions.id.vpcs.id.elbs"
+     }
+    },
+    "summaries": {
+     "external attack surface": {
+      "cols": 1,
+      "path": "services.elb.external_attack_surface"
+     }
+    }
+   },
+   "elbv2": {
+    "resources": {
+     "dns_domains": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.elbv2.dns_domains",
+      "path": "services.elbv2.dns_domains",
+      "script": "services.elbv2.dns_domains"
+     },
+     "lbs": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.elbv2.regions.id.vpcs.id.lbs",
+      "path": "services.elbv2.regions.id.vpcs.id.lbs",
+      "script": "services.elbv2.regions.vpcs.lbs"
+     }
+    },
+    "summaries": {
+     "external attack surface": {
+      "cols": 1,
+      "path": "services.elbv2.external_attack_surface"
+     }
+    }
+   },
+   "summaries": {
+    "external attack surface": {
+     "cols": 1,
+     "path": "service_groups.compute.summaries.external_attack_surface"
+    }
+   }
+  },
+  "containers": {
+   "ecr": {
+    "resources": {
+     "images": {
+      "cols": 2,
+      "path": "services.ecr.regions.id.images"
+     },
+     "registry_scanning": {
+      "cols": 2,
+      "path": "services.ecr.regions.id.registry_scanning"
+     },
+     "repositories": {
+      "cols": 2,
+      "path": "services.ecr.regions.id.repositories"
+     }
+    }
+   },
+   "ecs": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.ecs.regions.id.clusters"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.ecs.regions"
+     },
+     "task_definitions": {
+      "cols": 2,
+      "path": "services.ecs.regions.id.task_definitions"
+     }
+    }
+   },
+   "eks": {
+    "resources": {
+     "access_entries": {
+      "cols": 2,
+      "count": 0,
+      "full_path": "services.eks.regions.id.clusters.id.access_entries",
+      "path": "services.eks.regions.id.clusters.id.access_entries",
+      "script": "services.eks.regions.clusters.access_entries"
+     },
+     "clusters": {
+      "cols": 2,
+      "count": 0,
+      "full_path": "services.eks.regions.id.clusters",
+      "path": "services.eks.regions.id.clusters",
+      "script": "services.eks.regions.clusters"
+     }
+    }
+   }
+  },
+  "database": {
+   "docdb": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.docdb.regions.id.clusters"
+     },
+     "snapshots": {
+      "cols": 2,
+      "path": "services.docdb.regions.id.snapshots"
+     }
+    }
+   },
+   "dynamodb": {
+    "resources": {
+     "tables": {
+      "cols": 2,
+      "path": "services.dynamodb.regions.id.tables"
+     }
+    }
+   },
+   "elasticache": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.elasticache.regions.id.vpcs.id.clusters"
+     },
+     "parameter_groups": {
+      "cols": 2,
+      "path": "services.elasticache.regions.id.parameter_groups"
+     },
+     "security_groups": {
+      "cols": 2,
+      "path": "services.elasticache.regions.id.security_groups"
+     },
+     "subnet_groups": {
+      "cols": 2,
+      "path": "services.elasticache.regions.id.vpcs.id.subnet_groups"
+     }
+    }
+   },
+   "opensearch": {
+    "resources": {
+     "domains": {
+      "cols": 2,
+      "path": "services.opensearch.regions.id.domains"
+     }
+    }
+   },
+   "rds": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.rds.regions.id.clusters"
+     },
+     "instances": {
+      "cols": 2,
+      "path": "services.rds.regions.id.vpcs.id.instances"
+     },
+     "parameter_groups": {
+      "cols": 2,
+      "path": "services.rds.regions.id.parameter_groups"
+     },
+     "security_groups": {
+      "cols": 2,
+      "path": "services.rds.regions.id.security_groups"
+     },
+     "snapshots": {
+      "cols": 2,
+      "path": "services.rds.regions.id.vpcs.id.snapshots"
+     },
+     "subnet_groups": {
+      "cols": 2,
+      "path": "services.rds.regions.id.vpcs.id.subnet_groups"
+     }
+    },
+    "summaries": {
+     "external attack surface": {
+      "cols": 1,
+      "path": "services.rds.external_attack_surface"
+     }
+    }
+   },
+   "redshift": {
+    "resources": {
+     "clusters": {
+      "cols": 2,
+      "path": "services.redshift.regions.id.vpcs.id.clusters"
+     },
+     "parameter_groups": {
+      "cols": 2,
+      "path": "services.redshift.regions.id.parameter_groups"
+     },
+     "security_groups": {
+      "cols": 2,
+      "path": "services.redshift.regions.id.security_groups"
+     }
+    },
+    "summaries": {
+     "external attack surface": {
+      "cols": 1,
+      "path": "services.redshift.external_attack_surface"
+     }
+    }
+   },
+   "summaries": {
+    "external attack surface": {
+     "cols": 1,
+     "path": "service_groups.database.summaries.external_attack_surface"
+    }
+   }
+  },
+  "management": {
+   "cloudformation": {
+    "resources": {
+     "stacks": {
+      "cols": 2,
+      "path": "services.cloudformation.regions.id.stacks"
+     }
+    }
+   },
+   "cloudtrail": {
+    "resources": {
+     "regions": {
+      "cols": 2,
+      "path": "services.cloudtrail.regions"
+     },
+     "trails": {
+      "cols": 2,
+      "path": "services.cloudtrail.regions.id.trails"
+     }
+    }
+   },
+   "cloudwatch": {
+    "resources": {
+     "alarms": {
+      "cols": 2,
+      "path": "services.cloudwatch.regions.id.alarms"
+     },
+     "log_groups": {
+      "cols": 2,
+      "path": "services.cloudwatch.regions.id.log_groups"
+     },
+     "metric_filters": {
+      "cols": 2,
+      "path": "services.cloudwatch.regions.id.metric_filters"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.cloudwatch.regions"
+     }
+    }
+   },
+   "config": {
+    "resources": {
+     "recorders": {
+      "cols": 2,
+      "path": "services.config.regions.id.recorders"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.config.regions"
+     },
+     "rules": {
+      "cols": 2,
+      "path": "services.config.regions.id.rules"
+     }
+    }
+   },
+   "organizations": {
+    "resources": {
+     "accounts": {
+      "cols": 2,
+      "path": "services.organizations.accounts"
+     },
+     "organizations": {
+      "cols": 1,
+      "path": "services.organizations.organizations"
+     },
+     "roots": {
+      "cols": 2,
+      "path": "services.organizations.roots"
+     }
+    }
+   },
+   "ssm": {
+    "resources": {
+     "documents": {
+      "cols": 2,
+      "path": "services.ssm.regions.id.documents"
+     },
+     "managed_nodes": {
+      "cols": 2,
+      "path": "services.ssm.regions.id.managed_nodes"
+     },
+     "patch_baselines": {
+      "cols": 2,
+      "path": "services.ssm.regions.id.patch_baselines"
+     },
+     "patch_groups": {
+      "cols": 2,
+      "path": "services.ssm.regions.id.patch_groups"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.ssm.regions"
+     }
+    }
+   },
+   "stepfunctions": {
+    "resources": {
+     "state_machines": {
+      "cols": 2,
+      "path": "services.stepfunctions.regions.id.state_machines"
+     }
+    }
+   }
+  },
+  "messaging": {
+   "eventbridge": {
+    "resources": {
+     "buses": {
+      "cols": 2,
+      "path": "services.eventbridge.regions.id.buses"
+     }
+    }
+   },
+   "ses": {
+    "resources": {
+     "identities": {
+      "cols": 2,
+      "path": "services.ses.regions.id.identities"
+     }
+    }
+   },
+   "sns": {
+    "resources": {
+     "topics": {
+      "cols": 2,
+      "path": "services.sns.regions.id.topics"
+     }
+    }
+   },
+   "sqs": {
+    "resources": {
+     "queues": {
+      "cols": 2,
+      "path": "services.sqs.regions.id.queues"
+     }
+    }
+   }
+  },
+  "network": {
+   "apigateway": {
+    "resources": {
+     "apis": {
+      "cols": 2,
+      "path": "services.apigateway.regions.id.apis"
+     },
+     "domains": {
+      "cols": 2,
+      "path": "services.apigateway.regions.id.domains"
+     }
+    }
+   },
+   "cloudfront": {
+    "resources": {
+     "distributions": {
+      "cols": 2,
+      "path": "services.cloudfront.distributions"
+     }
+    }
+   },
+   "directconnect": {
+    "resources": {
+     "connections": {
+      "cols": 2,
+      "path": "services.directconnect.connections"
+     }
+    }
+   },
+   "networkfirewall": {
+    "resources": {
+     "firewalls": {
+      "cols": 2,
+      "path": "services.networkfirewall.regions.id.firewalls"
+     },
+     "policies": {
+      "cols": 2,
+      "path": "services.networkfirewall.regions.id.policies"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.networkfirewall.regions"
+     },
+     "rule_groups": {
+      "cols": 2,
+      "path": "services.networkfirewall.regions.id.rule_groups"
+     }
+    }
+   },
+   "route53": {
+    "resources": {
+     "domains": {
+      "cols": 2,
+      "path": "services.route53.regions.id.domains"
+     },
+     "hosted_zones": {
+      "cols": 2,
+      "path": "services.route53.regions.id.hosted_zones"
+     }
+    }
+   },
+   "vpc": {
+    "resources": {
+     "flow_logs": {
+      "cols": 2,
+      "path": "services.vpc.regions.id.flow_logs"
+     },
+     "network_acls": {
+      "cols": 2,
+      "path": "services.vpc.regions.id.vpcs.id.network_acls"
+     },
+     "peering_connections": {
+      "cols": 2,
+      "path": "services.vpc.regions.id.peering_connections"
+     },
+     "subnets": {
+      "cols": 2,
+      "path": "services.vpc.regions.id.vpcs.id.subnets"
+     },
+     "vpcs": {
+      "cols": 2,
+      "path": "services.vpc.regions.id.vpcs"
+     }
+    }
+   }
+  },
+  "security": {
+   "accessanalyzer": {
+    "resources": {
+     "analyzers": {
+      "cols": 2,
+      "count": 0,
+      "full_path": "services.accessanalyzer.regions.id.analyzers",
+      "path": "services.accessanalyzer.regions.id.analyzers",
+      "script": "services.accessanalyzer.regions.analyzers"
+     },
+     "regions": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.accessanalyzer.regions",
+      "path": "services.accessanalyzer.regions",
+      "script": "services.accessanalyzer.regions"
+     }
+    }
+   },
+   "acm": {
+    "resources": {
+     "certificates": {
+      "cols": 2,
+      "path": "services.acm.regions.id.certificates"
+     }
+    }
+   },
+   "bedrock": {
+    "resources": {
+     "agents": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.agents"
+     },
+     "data_sources": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.knowledge_bases.id.data_sources"
+     },
+     "enforced_guardrails": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.enforced_guardrails"
+     },
+     "flows": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.flows"
+     },
+     "guardrails": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.guardrails"
+     },
+     "inference_profiles": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.inference_profiles"
+     },
+     "knowledge_bases": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.knowledge_bases"
+     },
+     "model_jobs": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.model_jobs"
+     },
+     "prompts": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.prompts"
+     },
+     "provisioned_models": {
+      "cols": 2,
+      "path": "services.bedrock.regions.id.provisioned_models"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.bedrock.regions"
+     }
+    }
+   },
+   "cognito": {
+    "resources": {
+     "identity_pools": {
+      "cols": 2,
+      "path": "services.cognito.regions.id.identity_pools"
+     },
+     "user_pools": {
+      "cols": 2,
+      "path": "services.cognito.regions.id.user_pools"
+     }
+    }
+   },
+   "guardduty": {
+    "resources": {
+     "detectors": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.guardduty.regions.id.detectors",
+      "path": "services.guardduty.regions.id.detectors",
+      "script": "services.guardduty.regions.detectors"
+     },
+     "regions": {
+      "cols": 2,
+      "count": 2,
+      "full_path": "services.guardduty.regions",
+      "path": "services.guardduty.regions",
+      "script": "services.guardduty.regions"
+     }
+    }
+   },
+   "iam": {
+    "resources": {
+     "credential_reports": {
+      "cols": 2,
+      "path": "services.iam.credential_reports"
+     },
+     "groups": {
+      "cols": 2,
+      "path": "services.iam.groups"
+     },
+     "policies": {
+      "cols": 2,
+      "path": "services.iam.policies"
+     },
+     "roles": {
+      "cols": 2,
+      "path": "services.iam.roles"
+     },
+     "security_contacts": {
+      "cols": 2,
+      "path": "services.iam.security_contacts"
+     },
+     "support_access": {
+      "cols": 2,
+      "path": "services.iam.support_access"
+     },
+     "users": {
+      "cols": 2,
+      "path": "services.iam.users"
+     }
+    },
+    "summaries": {
+     "password_policy": {
+      "cols": 1,
+      "path": "services.iam.password_policy"
+     },
+     "permissions": {
+      "cols": 1,
+      "path": "services.iam.permissions"
+     }
+    }
+   },
+   "identitycenter": {
+    "resources": {
+     "assignments": {
+      "cols": 2,
+      "path": "services.identitycenter.regions.id.instances.id.permission_sets.id.assignments"
+     },
+     "groups": {
+      "cols": 2,
+      "path": "services.identitycenter.regions.id.instances.id.groups"
+     },
+     "instances": {
+      "cols": 2,
+      "path": "services.identitycenter.regions.id.instances"
+     },
+     "permission_sets": {
+      "cols": 2,
+      "path": "services.identitycenter.regions.id.instances.id.permission_sets"
+     },
+     "users": {
+      "cols": 2,
+      "path": "services.identitycenter.regions.id.instances.id.users"
+     }
+    },
+    "summaries": {
+     "organization_coverage": {
+      "cols": 1,
+      "path": "services.identitycenter.organization_coverage"
+     }
+    }
+   },
+   "inspector2": {
+    "resources": {
+     "accounts": {
+      "cols": 2,
+      "path": "services.inspector2.regions.id.accounts"
+     },
+     "coverage": {
+      "cols": 2,
+      "path": "services.inspector2.regions.id.coverage"
+     },
+     "members": {
+      "cols": 2,
+      "path": "services.inspector2.regions.id.organization.members"
+     }
+    }
+   },
+   "kms": {
+    "resources": {
+     "keys": {
+      "cols": 2,
+      "path": "services.kms.regions.id.keys"
+     }
+    }
+   },
+   "macie": {
+    "resources": {
+     "buckets": {
+      "cols": 2,
+      "path": "services.macie.regions.id.buckets"
+     },
+     "jobs": {
+      "cols": 2,
+      "path": "services.macie.regions.id.jobs"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.macie.regions"
+     }
+    }
+   },
+   "secretsmanager": {
+    "resources": {
+     "secrets": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.secretsmanager.regions.id.secrets",
+      "path": "services.secretsmanager.regions.id.secrets",
+      "script": "services.secretsmanager.regions.secrets"
+     }
+    }
+   },
+   "securityhub": {
+    "resources": {
+     "hubs": {
+      "cols": 2,
+      "count": 0,
+      "full_path": "services.securityhub.regions.id.hubs",
+      "path": "services.securityhub.regions.id.hubs",
+      "script": "services.securityhub.regions.hubs"
+     },
+     "regions": {
+      "cols": 2,
+      "count": 1,
+      "full_path": "services.securityhub.regions",
+      "path": "services.securityhub.regions",
+      "script": "services.securityhub.regions"
+     }
+    }
+   },
+   "wafv2": {
+    "resources": {
+     "regions": {
+      "cols": 2,
+      "path": "services.wafv2.regions"
+     },
+     "web_acls": {
+      "cols": 2,
+      "path": "services.wafv2.regions.id.web_acls"
+     }
+    }
+   }
+  },
+  "storage": {
+   "backup": {
+    "resources": {
+     "backup_jobs": {
+      "cols": 2,
+      "path": "services.backup.regions.id.backup_jobs"
+     },
+     "plans": {
+      "cols": 2,
+      "path": "services.backup.regions.id.plans"
+     },
+     "protected_resources": {
+      "cols": 2,
+      "path": "services.backup.regions.id.protected_resources"
+     },
+     "regions": {
+      "cols": 2,
+      "path": "services.backup.regions"
+     },
+     "restore_jobs": {
+      "cols": 2,
+      "path": "services.backup.regions.id.restore_jobs"
+     },
+     "restore_testing_plans": {
+      "cols": 2,
+      "path": "services.backup.regions.id.restore_testing_plans"
+     },
+     "vaults": {
+      "cols": 2,
+      "path": "services.backup.regions.id.vaults"
+     }
+    }
+   },
+   "efs": {
+    "hidden": true,
+    "resources": {
+     "file_systems": {
+      "cols": 2,
+      "path": "services.efs.regions.id.file_systems"
+     }
+    }
+   },
+   "s3": {
+    "resources": {
+     "access_grants": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.access_grants"
+     },
+     "access_grants_instances": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.access_grants_instances"
+     },
+     "access_grants_locations": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.access_grants_locations"
+     },
+     "access_points": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.access_points"
+     },
+     "buckets": {
+      "cols": 2,
+      "path": "services.s3.buckets"
+     },
+     "directory_access_points": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.directory_access_points"
+     },
+     "directory_buckets": {
+      "cols": 2,
+      "path": "services.s3.advanced.regions.id.directory_buckets"
+     },
+     "multi_region_access_points": {
+      "cols": 2,
+      "path": "services.s3.advanced.multi_region_access_points"
+     }
+    }
+   }
+  }
+ },
+ "partition": "aws",
+ "provider_code": "aws",
+ "provider_name": "Amazon Web Services",
+ "report_schema_version": 1,
+ "result_format": "json",
+ "service_groups": {
+  "compute": {
+   "summaries": {
+    "external_attack_surface": {
+     "10.0.0.12": {
+      "protocols": {
+       "TCP": {
+        "ports": {
+         "80": {
+          "cidrs": [
+           {
+            "CIDR": "10.0.0.0/16"
+           }
+          ]
+         }
+        }
+       }
+      },
+      "vpc_only": true
+     },
+     "198.51.100.7": {
+      "InstanceName": "synthetic-web",
+      "PublicDnsName": "web-1.eu-central-1.elb.amazonaws.com",
+      "protocols": {
+       "TCP": {
+        "ports": {
+         "443": {
+          "cidrs": [
+           {
+            "CIDR": "0.0.0.0/0"
+           },
+           {
+            "CIDR": "::/0"
+           }
+          ]
+         },
+         "8443": {
+          "cidrs": [
+           {
+            "CIDR": "203.0.113.0/24",
+            "CIDRName": "Synthetic office"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "198.51.100.8": {
+      "protocols": {},
+      "unread_security_groups": [
+       "sg-0synthetic"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "service_list": [
+  "guardduty",
+  "accessanalyzer",
+  "securityhub",
+  "eks",
+  "secretsmanager",
+  "awslambda",
+  "elbv2"
+ ],
+ "services": {
+  "accessanalyzer": {
+   "analyzers_count": 0,
+   "findings": {
+    "accessanalyzer-analyzer-inactive": {
+     "assessment_status": "incomplete",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Analyzers",
+     "description": "IAM Access Analyzer is disabled or failed",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "access-analyzer-state-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "Inactive",
+     "items": [],
+     "level": "warning",
+     "path": "accessanalyzer.regions.id.analyzers.id",
+     "rationale": "An Access Analyzer with DISABLED or FAILED status cannot monitor its scope. Only account-visible analyzers in selected regions are assessed; this check does not establish organization-wide IAM policy coverage.",
+     "references": [
+      "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_ListAnalyzers.html"
+     ],
+     "remediation": "Investigate the status reason and restore the analyzer to ACTIVE. Separately verify organization and delegated administrator scope.",
+     "service": "ACCESSANALYZER"
+    },
+    "accessanalyzer-no-external-access-analyzer": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Regions",
+     "description": "No External Access Analyzer Among the Active Analyzers of the Region",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "aws-observed-fields-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=aws-observed-fields-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "accessanalyzer.regions.eu-central-1",
+          "state": "UNKNOWN"
+         }
+        ],
+        "resource_identity": {
+         "resource_id": "eu-central-1",
+         "resource_name": "eu-central-1"
+        },
+        "resource_path": "accessanalyzer.regions.eu-central-1"
+       }
+      ],
+      "policy": "aws-observed-fields-v1",
+      "unknown_resources": [
+       "accessanalyzer.regions.eu-central-1"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE",
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS"
+       ],
+       "required_conditions": 1,
+       "resource_arn": null,
+       "resource_id": "eu-central-1",
+       "resource_name": "eu-central-1",
+       "resource_path": "accessanalyzer.regions.eu-central-1",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=aws-observed-fields-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "accessanalyzer.regions.eu-central-1",
+         "state": "UNKNOWN"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "NoExternalAnalyzer",
+     "items": [],
+     "level": "warning",
+     "path": "accessanalyzer.regions.id",
+     "rationale": "The Region has analyzers, but none of them is an active external access analyzer (type ACCOUNT or ORGANIZATION). Analyzers for unused or internal access do not report external access. A Region without any analyzer is reported by accessanalyzer-not-configured. An organization analyzer owned by another account is not visible here.",
+     "references": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html"
+     ],
+     "remediation": "Create an external access analyzer in this Region, or confirm that the organization has one in its delegated administrator account.",
+     "service": "ACCESSANALYZER"
+    },
+    "accessanalyzer-not-configured": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Regions",
+     "description": "IAM Access Analyzer is not configured in the observed AWS Region",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "accessanalyzer-region-configured-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=accessanalyzer-region-configured-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "accessanalyzer.regions.eu-central-1",
+          "state": "UNKNOWN"
+         }
+        ],
+        "resource_identity": {
+         "resource_id": "eu-central-1",
+         "resource_name": "eu-central-1"
+        },
+        "resource_path": "accessanalyzer.regions.eu-central-1"
+       }
+      ],
+      "policy": "accessanalyzer-region-configured-v1",
+      "unknown_resources": [
+       "accessanalyzer.regions.eu-central-1"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE",
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS"
+       ],
+       "required_conditions": 1,
+       "resource_arn": null,
+       "resource_id": "eu-central-1",
+       "resource_name": "eu-central-1",
+       "resource_path": "accessanalyzer.regions.eu-central-1",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=accessanalyzer-region-configured-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "accessanalyzer.regions.eu-central-1",
+         "state": "UNKNOWN"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "NotConfigured",
+     "items": [],
+     "level": "warning",
+     "path": "accessanalyzer.regions.id",
+     "rationale": "The Access Analyzer inventory visible to this account was fully enumerated for the Region and contains no analyzer, so external access to resources in this account is not continuously analyzed there. A denied, unsupported or incomplete inventory remains UNKNOWN and never triggers this finding. DISABLED or FAILED analyzers are reported separately by accessanalyzer-analyzer-inactive. An organization analyzer owned by another account is not visible here; verify organization-level coverage before closing.",
+     "references": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html",
+      "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_ListAnalyzers.html"
+     ],
+     "remediation": "Create an account (or organization, from the management or delegated administrator account) analyzer in this Region and review its active findings.",
+     "service": "ACCESSANALYZER"
+    }
+   },
+   "regions": {
+    "eu-central-1": {
+     "active_analyzers_count": 0,
+     "analyzer_census_status": "incomplete",
+     "analyzer_not_configured": false,
+     "analyzer_status": "unknown",
+     "analyzers": {},
+     "analyzers_count": 0,
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1"
+    }
+   },
+   "regions_count": 1
+  },
+  "awslambda": {
+   "findings": {
+    "awslambda-function-deprecated-runtime": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Lambda Functions",
+     "description": "AWS Lambda ZIP Function Uses Deprecated Managed Runtime",
+     "display_path": "awslambda.regions.id.functions.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "lambda-managed-runtime-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "warning",
+     "path": "awslambda.regions.id.functions.id.runtime_lifecycle_status",
+     "rationale": "A managed Lambda runtime on or beyond its AWS deprecation date is deprecated. The dated catalog is evaluated against UTC scan date; unknown runtimes are incomplete, container images are not assessed, and upcoming deprecations are not yet deprecated.",
+     "references": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+     ],
+     "remediation": "Move the function to a supported runtime: test it on the new version, publish, shift traffic with an alias and keep the old version for rollback. Include layers in the test. Track the AWS runtime deprecation schedule for the remaining functions.",
+     "service": "Lambda"
+    },
+    "awslambda-function-env-secrets": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Lambda Functions",
+     "description": "Lambda Function Environment Variable Contains a Potential Secret",
+     "display_path": "awslambda.regions.id.functions.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "lambda-environment-secrets-v1",
+        "observed_attributes": {
+         "arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn"
+        },
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=lambda-environment-secrets-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "awslambda.regions.eu-central-1.functions.synthetic-fn",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn",
+         "resource_id": "synthetic-fn",
+         "resource_name": "synthetic-fn"
+        },
+        "resource_path": "awslambda.regions.eu-central-1.functions.synthetic-fn"
+       }
+      ],
+      "policy": "lambda-environment-secrets-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn",
+       "resource_id": "synthetic-fn",
+       "resource_name": "synthetic-fn",
+       "resource_path": "awslambda.regions.eu-central-1.functions.synthetic-fn",
+       "schema_version": 1,
+       "severity": "HIGH",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=lambda-environment-secrets-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "awslambda.regions.eu-central-1.functions.synthetic-fn",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [
+        {
+         "name": "arn",
+         "value": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn"
+        }
+       ],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "env_secret_status",
+     "items": [
+      "awslambda.regions.eu-central-1.functions.synthetic-fn.env_secret_status"
+     ],
+     "level": "danger",
+     "path": "awslambda.regions.id.functions.id",
+     "rationale": "A Lambda environment variable holds a literal value that matches a credential format (AWS keys, private keys, credentials in URLs, known token formats) or a literal value in a variable named like a password, secret, token or key. Environment variables are visible to anyone with lambda:GetFunction or lambda:GetFunctionConfiguration and are stored with the function version. Secrets Manager, SSM and KMS references are not flagged. The report shows only the variable name, detection type and a masked preview. Functions whose environment could not be read (Environment.Error) are UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html"
+     ],
+     "remediation": "Move the value to Secrets Manager or SSM Parameter Store (SecureString) and read it at runtime with the execution role, or use the AWS Parameters and Secrets Lambda Extension. Rotate the exposed credential and publish a new function version.",
+     "service": "Lambda"
+    },
+    "awslambda-p5d-external-privileged-invoke-review": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "RESOURCE_POLICY_REVIEW",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Functions",
+     "description": "External Invocation Policy on Lambda Execution Role: Review",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "p5d-external-invoke-review-v1",
+        "observed_attributes": {
+         "arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn"
+        },
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "Classifier state not collected or unsupported",
+          "label": "P5-D resource verdict",
+          "required": true,
+          "source": "awslambda.regions.eu-central-1.functions.synthetic-fn.p5d_resource_policy_review",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "Missing or inconsistent graph edge; source and target unverified",
+          "label": "Cross-service graph witness",
+          "required": true,
+          "source": "iam.attack_paths_p5d.edges",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "NOT_VERIFIED: remote IAM, SCP/RCP, session policies, API execution and live Pods not simulated",
+          "label": "Effective permission and workload execution",
+          "required": false,
+          "source": "iam.attack_paths_p5d.limitations",
+          "state": "NOT_VERIFIED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn",
+         "resource_id": "synthetic-fn",
+         "resource_name": "synthetic-fn"
+        },
+        "resource_path": "awslambda.regions.eu-central-1.functions.synthetic-fn"
+       }
+      ],
+      "policy": "p5d-external-invoke-review-v1",
+      "unknown_resources": [
+       "awslambda.regions.eu-central-1.functions.synthetic-fn"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "RESOURCE_POLICY_REVIEW",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE"
+       ],
+       "required_conditions": 2,
+       "resource_arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn",
+       "resource_id": "synthetic-fn",
+       "resource_name": "synthetic-fn",
+       "resource_path": "awslambda.regions.eu-central-1.functions.synthetic-fn",
+       "schema_version": 1,
+       "severity": "REVIEW",
+       "supporting_evidence": [
+        {
+         "detail": "Classifier state not collected or unsupported",
+         "label": "P5-D resource verdict",
+         "required": true,
+         "source": "awslambda.regions.eu-central-1.functions.synthetic-fn.p5d_resource_policy_review",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "Missing or inconsistent graph edge; source and target unverified",
+         "label": "Cross-service graph witness",
+         "required": true,
+         "source": "iam.attack_paths_p5d.edges",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "NOT_VERIFIED: remote IAM, SCP/RCP, session policies, API execution and live Pods not simulated",
+         "label": "Effective permission and workload execution",
+         "required": false,
+         "source": "iam.attack_paths_p5d.limitations",
+         "state": "NOT_VERIFIED"
+        }
+       ],
+       "technical_attributes": [
+        {
+         "name": "arn",
+         "value": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn"
+        }
+       ],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "P5DLambdaInvokeReview",
+     "items": [],
+     "level": "review",
+     "path": "awslambda.regions.id.functions.id",
+     "rationale": "Read-only P5-D cross-resource policy correlation. A scoped permission, workload association or resource-policy Allow is a potential path only, not proof of effective authorization, token access or exploitability. Unknown constraints and inaccessible APIs are not PASS.",
+     "references": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+     ],
+     "remediation": "Review the exact principal, action, resource, role trust and service configuration; restrict PassRole/role scope, cross-account principals and workload permissions. Validate organization guardrails and effective authorization separately.",
+     "service": "Lambda"
+    }
+   },
+   "functions_count": 1,
+   "regions": {
+    "eu-central-1": {
+     "functions": {
+      "synthetic-fn": {
+       "access_policy": {
+        "Statement": []
+       },
+       "arn": "arn:aws:lambda:eu-central-1:000000000000:function:synthetic-fn",
+       "env_secret_detections": [
+        {
+         "location": "environment: DB_PASSWORD",
+         "preview": "[redacted: 27 chars]",
+         "type": "Sensitive variable name with literal value"
+        }
+       ],
+       "env_secret_status": "detected",
+       "env_variable_names": [
+        "DB_PASSWORD",
+        "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role"
+       ],
+       "env_variables": {
+        "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role": "[redacted: 1 chars]",
+        "DB_PASSWORD": "[redacted: 27 chars]"
+       },
+       "env_variables_status": "complete",
+       "execution_role": null,
+       "name": "synthetic-fn",
+       "package_type": "Zip",
+       "runtime": "python3.13",
+       "runtime_lifecycle_status": "supported",
+       "secret_detector_version": "rc9-secret-detection-v2"
+      }
+     },
+     "functions_count": 1,
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1"
+    }
+   },
+   "regions_count": 1
+  },
+  "eks": {
+   "clusters_count": 0,
+   "findings": {
+    "eks-access-entry-cluster-admin": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "EKS Access Entries",
+     "description": "EKS Access Entry Has Cluster-Scoped Full Administrator Policy",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "eks-api-cluster-admin-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "eksaccessentryclusteradmin",
+     "items": [],
+     "level": "warning",
+     "path": "eks.regions.id.clusters.id.access_entries.id",
+     "rationale": "An EKS API access entry explicitly associates the AWS-managed AmazonEKSClusterAdminPolicy with cluster-wide scope. This review does not cover aws-auth or Kubernetes RBAC.",
+     "references": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html"
+     ],
+     "remediation": "Review least privilege and scope explicit EKS admin grants to approved principals.",
+     "service": "EKS"
+    },
+    "eks-access-entry-cluster-wide-admin": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "EKS Access Entries",
+     "description": "EKS Access Entry Has Cluster-Scoped Administrator Policy",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "eks-api-wide-admin-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "eksaccessentryclusterwideadmin",
+     "items": [],
+     "level": "warning",
+     "path": "eks.regions.id.clusters.id.access_entries.id",
+     "rationale": "An API Access Entry associates AmazonEKSAdminPolicy at cluster scope. This is a broad Kubernetes API grant; aws-auth and Kubernetes RBAC remain outside the assessment.",
+     "references": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html"
+     ],
+     "remediation": "Review scope and narrow admin access to approved namespaces or less privileged policies.",
+     "service": "EKS"
+    },
+    "eks-control-plane-audit-logging-disabled": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "Clusters",
+     "description": "Amazon EKS control-plane audit logging is explicitly disabled",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "eks-control-plane-audit-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "AuditLoggingDisabled",
+     "items": [],
+     "level": "warning",
+     "path": "eks.regions.id.clusters.id",
+     "rationale": "The EKS DescribeCluster response explicitly reports audit control-plane logging disabled. Audit events are therefore not exported through this setting; log ingestion and retention require separate checks.",
+     "references": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html"
+     ],
+     "remediation": "Enable audit control-plane logging for the affected EKS cluster; verify CloudWatch Logs retention and any required forwarding to the SIEM.",
+     "service": "EKS"
+    },
+    "eks-p5d-workload-identity": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "attack_execution_verified": false,
+      "claim_type": "POTENTIAL_ATTACK_PATH",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "iam_simulator_status": "NOT_RUN",
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "Clusters",
+     "description": "Potential EKS Workload Identity to Privileged IAM Role",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "p5d-eks-cluster-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "P5DEKSWorkload",
+     "items": [],
+     "level": "review",
+     "path": "eks.regions.id.clusters.id",
+     "rationale": "Read-only P5-D cross-resource policy correlation. A scoped permission, workload association or resource-policy Allow is a potential path only, not proof of effective authorization, token access or exploitability. Unknown constraints and inaccessible APIs are not PASS.",
+     "references": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+     ],
+     "remediation": "Review the exact principal, action, resource, role trust and service configuration; restrict PassRole/role scope, cross-account principals and workload permissions. Validate organization guardrails and effective authorization separately.",
+     "service": "EKS"
+    },
+    "eks-public-api-unrestricted": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "Clusters",
+     "description": "EKS Kubernetes API endpoint allows unrestricted public sources",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "eks-api-endpoint-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "UnrestrictedPublicAPI",
+     "items": [],
+     "level": "warning",
+     "path": "eks.regions.id.clusters.id",
+     "rationale": "The EKS endpoint is public and its allowed CIDRs cover the whole internet (0.0.0.0/0, ::/0, or parts that together cover it, such as 0.0.0.0/1 and 128.0.0.0/1). Authentication still applies, but unrestricted network reachability increases exposure.",
+     "references": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html"
+     ],
+     "remediation": "Restrict the public API endpoint CIDRs to trusted management networks, or use a private endpoint with a validated access path.",
+     "service": "EKS"
+    }
+   },
+   "regions": {
+    "eu-central-1": {
+     "clusters": {},
+     "clusters_count": 0,
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1"
+    }
+   },
+   "regions_count": 1
+  },
+  "elbv2": {
+   "dns_domains": {
+    "scoutid-068503358dddd23cf6cf00f5d6ad9a45cd0a8e03": {
+     "addresses": [
+      "198.51.100.7"
+     ],
+     "alb_dns_name": "web-1.eu-central-1.elb.amazonaws.com",
+     "alb_name": "web",
+     "classification": "direct_to_alb",
+     "cname_chain": [
+      "web-1.eu-central-1.elb.amazonaws.com"
+     ],
+     "error_type": null,
+     "front_door_provider": null,
+     "match_method": null,
+     "name": "www.example.com",
+     "resolution_status": "resolved",
+     "sources": [
+      "cli"
+     ]
+    }
+   },
+   "dns_domains_count": 1,
+   "external_attack_surface": {
+    "10.0.0.12": {
+     "protocols": {
+      "TCP": {
+       "ports": {
+        "80": {
+         "cidrs": [
+          {
+           "CIDR": "10.0.0.0/16"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "vpc_only": true
+    },
+    "198.51.100.7": {
+     "InstanceName": "synthetic-web",
+     "PublicDnsName": "web-1.eu-central-1.elb.amazonaws.com",
+     "protocols": {
+      "TCP": {
+       "ports": {
+        "443": {
+         "cidrs": [
+          {
+           "CIDR": "0.0.0.0/0"
+          },
+          {
+           "CIDR": "::/0"
+          }
+         ]
+        },
+        "8443": {
+         "cidrs": [
+          {
+           "CIDR": "203.0.113.0/24",
+           "CIDRName": "Synthetic office"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "198.51.100.8": {
+     "protocols": {},
+     "unread_security_groups": [
+      "sg-0synthetic"
+     ]
+    }
+   },
+   "external_waf_dns": {
+    "catalog_version": "2026.11.1",
+    "classification_counts": {
+     "direct_to_alb": 1
+    },
+    "domains_checked": 1,
+    "domains_found": 1,
+    "enabled": true,
+    "max_domains": 1000,
+    "truncated": false
+   },
+   "findings": {
+    "elbv2-alb-health-check-response-mismatch": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Load Balancers",
+     "description": "ALB targets return HTTP health-check responses outside their configured matcher",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "p3d-alb-health-mismatch-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=p3d-alb-health-mismatch-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+          "state": "UNKNOWN"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "resource_id": "web",
+         "resource_name": "web"
+        },
+        "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+       }
+      ],
+      "policy": "p3d-alb-health-mismatch-v1",
+      "unknown_resources": [
+       "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE",
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+       "resource_id": "web",
+       "resource_name": "web",
+       "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=p3d-alb-health-mismatch-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+         "state": "UNKNOWN"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "P3DHealthMismatch",
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "rationale": "AWS DescribeTargetHealth reports Target.ResponseCodeMismatch. Preserve the target group's health-check protocol, port, path and matcher for diagnosis. This is a verified mismatch symptom, not proof of a wrong health-check path or a connectivity exploit.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+     ],
+     "remediation": "Inspect the health-check path, matcher, protocol, application authentication/redirects and actual target responses, then adjust the application or ALB target group appropriately.",
+     "service": "ELBv2"
+    },
+    "elbv2-alb-other-unhealthy-targets": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Load Balancers",
+     "description": "ALB has unhealthy targets due to timeout or failed health checks",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "p3d-alb-other-unhealthy-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=p3d-alb-other-unhealthy-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+          "state": "UNKNOWN"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "resource_id": "web",
+         "resource_name": "web"
+        },
+        "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+       }
+      ],
+      "policy": "p3d-alb-other-unhealthy-v1",
+      "unknown_resources": [
+       "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE",
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+       "resource_id": "web",
+       "resource_name": "web",
+       "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=p3d-alb-other-unhealthy-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+         "state": "UNKNOWN"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "P3DUnhealthy",
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "rationale": "AWS target health reports unhealthy targets with non-response-mismatch reasons such as Target.Timeout or Target.FailedHealthChecks. This does not establish which network or application layer is responsible.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+     ],
+     "remediation": "Review target group evidence, health-check settings, task readiness, SG/NACL routes, application listeners and metrics.",
+     "service": "ELBv2"
+    },
+    "elbv2-http-request-smuggling": {
+     "checked_items": 4,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Load Balancer Attributes",
+     "description": "Application Load Balancer That Forwards Invalid Header Names",
+     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "aws-observed-fields-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id.attributes.id",
+     "rationale": "The load balancer hands header fields to the application even if their names are not valid. An application that reads such a request in another way than the load balancer could let somebody hide a second request inside the first, past the checks in front of it. No such weakness was found here: the rule sees one setting, and neither the application nor <code>routing.http.desync_mitigation_mode</code>, which protects against the same attack.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html"
+     ],
+     "remediation": "Set the load balancer attribute routing.http.drop_invalid_header_fields.enabled to true. Before that, check whether any client or application relies on header names outside letters, digits and hyphens, because those headers will be dropped.",
+     "service": "ELBv2"
+    },
+    "elbv2-https-hostname-not-in-listener-certificate": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "VISIBLE_HOSTNAME_CORRELATION",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "hostname_assurance": {
+       "production_hostname_census": "UNVERIFIED",
+       "sni_handshake": "UNVERIFIED",
+       "source_scope": "VISIBLE_ROUTE53_ALIAS_AND_ACM_ONLY"
+      },
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Load Balancers",
+     "description": "Public Route53 Hostname Not Covered by ALB HTTPS Listener Certificate",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "p3b-alb-hostname-cert-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "Classifier state not collected or unsupported",
+          "label": "https_hostname_coverage_status",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostname_coverage_status",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "Hostname census unavailable",
+          "label": "Visible Route 53 hostnames",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostnames_checked",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "Mismatch details unavailable",
+          "label": "Certificate hostname mismatches",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostname_mismatches",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "UNVERIFIED: no complete production census or TLS handshake",
+          "label": "Production hostname inventory and active SNI",
+          "required": false,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+          "state": "NOT_VERIFIED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "resource_id": "web",
+         "resource_name": "web"
+        },
+        "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+       }
+      ],
+      "policy": "p3b-alb-hostname-cert-v1",
+      "unknown_resources": [
+       "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "VISIBLE_HOSTNAME_CORRELATION",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE"
+       ],
+       "required_conditions": 3,
+       "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+       "resource_id": "web",
+       "resource_name": "web",
+       "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "Classifier state not collected or unsupported",
+         "label": "https_hostname_coverage_status",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostname_coverage_status",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "Hostname census unavailable",
+         "label": "Visible Route 53 hostnames",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostnames_checked",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "Mismatch details unavailable",
+         "label": "Certificate hostname mismatches",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.https_hostname_mismatches",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "UNVERIFIED: no complete production census or TLS handshake",
+         "label": "Production hostname inventory and active SNI",
+         "required": false,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+         "state": "NOT_VERIFIED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "P3BHostnameCertMismatch",
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "rationale": "An observed public Route53 alias/CNAME points to the ALB, but no certificate in the verified HTTPS/443 SNI certificate list covers its hostname. Unseen DNS outside the account or partial ACM/listener inventory remains UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeTargetGroups.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeListenerCertificates.html"
+     ],
+     "remediation": "Attach an appropriate SAN or single-label wildcard ACM certificate to the listener and verify the external TLS handshake.",
+     "service": "ELBv2"
+    },
+    "elbv2-internet-facing-alb-without-waf": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Load Balancers",
+     "description": "Internet-Facing ALB Without AWS WAF Is Open to the Whole Internet",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "alb-waf-protection-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=alb-waf-protection-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "resource_id": "web",
+         "resource_name": "web"
+        },
+        "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+       }
+      ],
+      "policy": "alb-waf-protection-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+       "resource_id": "web",
+       "resource_name": "web",
+       "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=alb-waf-protection-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "waf_protection_status",
+     "items": [
+      "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.waf_protection_status"
+     ],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "rationale": "No AWS WAF web ACL is associated with this internet-facing Application Load Balancer (wafv2:GetWebACLForResource) and its security groups allow a listener port from the whole internet (0.0.0.0/0, ::/0, or parts that together cover it, such as 0.0.0.0/1 and 128.0.0.0/1). Requests therefore reach the application without AWS WAF inspection, and any external WAF/CDN in front of it can be bypassed by connecting to the ALB address directly. ALBs whose listener ports only accept CloudFront's origin-facing prefix list or catalogued CDN/WAF proxy ranges are reported as external_waf_likely and are not flagged; denied lookups or unresolved security groups are UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-associating-aws-resource.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LocationsOfEdgeServers.html#managed-prefix-list"
+     ],
+     "remediation": "Associate an AWS WAF web ACL with the ALB, or put it behind CloudFront/an external WAF and restrict the security group to that proxy (CloudFront managed prefix list or the provider's published ranges), optionally with a secret origin header checked by a listener rule.",
+     "service": "ELBv2"
+    },
+    "elbv2-listener-allowing-cleartext": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Load Balancer Listeners",
+     "description": "HTTP Listener Without a Default Redirect to HTTPS",
+     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "aws-observed-fields-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "danger",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id.listeners.id",
+     "rationale": "Clients can use this listener without encryption, and then passwords, cookies and form data cross the network in readable form. Somebody on the way can copy them or change the answers. The rule asks only for the default action, so a redirect in another rule of the listener stays unseen, and it leaves out listeners for TCP or UDP, because their setting does not show what they carry.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"
+     ],
+     "remediation": "Add an HTTPS or TLS listener with an ACM certificate and a TLS 1.2 or later security policy. Change the HTTP listener of an Application Load Balancer to a redirect to HTTPS (status 301). Confirm that clients use the encrypted listener before removing the clear-text one.",
+     "service": "ELBv2"
+    },
+    "elbv2-no-access-logs": {
+     "checked_items": 4,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Load Balancer Attributes",
+     "description": "Application or Network Load Balancer With Access Logs to S3 Turned Off",
+     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "aws-observed-fields-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id.attributes.id",
+     "rationale": "The attribute that sends access logs to Amazon S3 is off, so it can be impossible to find out later which clients connected and what they asked for. A Network Load Balancer is reported only if it has a TLS listener, because AWS logs nothing else there. The rule does not see the newer way of logging, which is set up through CloudWatch Logs and can also end in a bucket; it does not promise either that files arrive or are kept once the attribute is on.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-access-logs.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html"
+     ],
+     "remediation": "Enable the access_logs.s3.enabled attribute with an S3 bucket in the same Region whose policy allows log delivery. Restrict access to that bucket and set a lifecycle rule for the retention you need.",
+     "service": "ELBv2"
+    },
+    "elbv2-no-deletion-protection": {
+     "checked_items": 4,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Load Balancer Attributes",
+     "description": "Load Balancer Without Deletion Protection",
+     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "aws-observed-fields-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id.attributes.id",
+     "rationale": "One mistaken click or one faulty script can delete this load balancer together with its listeners, and clients lose the way to everything behind it. There is no undo: a replacement has to be configured again and gets another DNS name, to which your records must then point. The rule does not know how important this load balancer is or who has the permission to delete it.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-delete.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DeleteLoadBalancer.html"
+     ],
+     "remediation": "Set the attribute deletion_protection.enabled to true on production load balancers. Teams that recreate load balancers from code must turn it off as an explicit step.",
+     "service": "ELBv2"
+    },
+    "elbv2-older-ssl-policy": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Load Balancer Listeners",
+     "description": "Load Balancer Listener TLS Policy Allows Deprecated Protocols",
+     "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "alb-listener-tls-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id.listeners.id.SslPolicy",
+     "rationale": "A listener TLS policy permitting TLS 1.0 or TLS 1.1 falls below the TLS 1.2 minimum in this versioned protocol profile. Known TLS 1.2/1.3-only policies do not trigger this control; unknown policies or missing TLS evidence are incomplete rather than presumed secure. Cipher-suite strength, FIPS and PQ suitability are outside this protocol-floor check.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
+     ],
+     "remediation": "Assign a TLS 1.2 and 1.3 policy such as ELBSecurityPolicy-TLS13-1-2-2021-06 to the listener. Check the ssl_protocol field in the access logs (tls_protocol_version for a Network Load Balancer) for clients that still use TLS 1.0 or 1.1.",
+     "service": "ELBv2"
+    },
+    "elbv2-waf-backend-public-bypass-candidate": {
+     "assessment_status": "incomplete",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "POTENTIAL_NETWORK_EXPOSURE",
+      "compliance_verified": false,
+      "confidence": "UNKNOWN",
+      "effective_permission_verified": false,
+      "evidence_quality": "PARTIAL",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "network_path_checks": {
+       "host_firewall": "UNVERIFIED",
+       "listener": "UNVERIFIED",
+       "nacl": "UNVERIFIED",
+       "routing": "UNVERIFIED"
+      },
+      "reason_codes": [
+       "INCOMPLETE_ASSESSMENT_SCOPE",
+       "UNKNOWN_NOT_PASS"
+      ],
+      "schema_version": 1,
+      "verification_status": "UNKNOWN"
+     },
+     "dashboard_name": "Load Balancers",
+     "description": "WAF-Fronted ALB Has Directly Public Instance Target (Potential Bypass)",
+     "evaluation_summary": {
+      "assessment_status": "incomplete",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 1
+      },
+      "evaluated_resources": 0,
+      "observations": [
+       {
+        "evidence_policy": "p3b-alb-backend-bypass-v1",
+        "observed_attributes": {},
+        "outcome": "unknown",
+        "predicate_checks": [
+         {
+          "detail": "Classifier state not collected or unsupported",
+          "label": "backend_bypass_status",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.backend_bypass_status",
+          "state": "UNKNOWN"
+         },
+         {
+          "detail": "No target/SG correlation witness collected",
+          "label": "Linked backend bypass witnesses",
+          "required": true,
+          "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.backend_bypass_evidence",
+          "state": "UNKNOWN"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "resource_id": "web",
+         "resource_name": "web"
+        },
+        "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+       }
+      ],
+      "policy": "p3b-alb-backend-bypass-v1",
+      "unknown_resources": [
+       "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web"
+      ],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "POTENTIAL_NETWORK_EXPOSURE",
+       "collection": "PARTIAL",
+       "confidence": "UNKNOWN",
+       "confirmed_required_conditions": 0,
+       "evidence_quality": "PARTIAL",
+       "outcome": "unknown",
+       "owner_id": null,
+       "reachability": "NOT_VERIFIED",
+       "reason_codes": [
+        "RESOURCE_EVIDENCE_UNKNOWN",
+        "REQUIRED_PREDICATE_UNVERIFIED",
+        "INCOMPLETE_COLLECTION_SCOPE",
+        "REACHABILITY_OR_AUTHORIZATION_NOT_VERIFIED"
+       ],
+       "required_conditions": 2,
+       "resource_arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+       "resource_id": "web",
+       "resource_name": "web",
+       "resource_path": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "Classifier state not collected or unsupported",
+         "label": "backend_bypass_status",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.backend_bypass_status",
+         "state": "UNKNOWN"
+        },
+        {
+         "detail": "No target/SG correlation witness collected",
+         "label": "Linked backend bypass witnesses",
+         "required": true,
+         "source": "elbv2.regions.eu-central-1.vpcs.vpc-1.lbs.web.backend_bypass_evidence",
+         "state": "UNKNOWN"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "UNKNOWN"
+      }
+     ],
+     "flagged_items": 0,
+     "id_suffix": "P3BBackendBypass",
+     "items": [],
+     "level": "warning",
+     "path": "elbv2.regions.id.vpcs.id.lbs.id",
+     "rationale": "A registered EC2 target on an internet-facing ALB protected by AWS WAF or a known CDN/WAF has a public network interface and security group permitting its actual target port from the Internet. This is potential exposure, not proven reachability through routes, NACLs, host firewall or an application listener.",
+     "references": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeTargetGroups.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/APIReference/API_DescribeListenerCertificates.html"
+     ],
+     "remediation": "Restrict backend security groups to ALB security groups and remove unnecessary public addresses; verify network reachability independently.",
+     "service": "ELBv2"
+    }
+   },
+   "lbs_count": 1,
+   "regions": {
+    "eu-central-1": {
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1",
+     "vpcs": {
+      "vpc-1": {
+       "lbs": {
+        "web": {
+         "DNSName": "web-1.eu-central-1.elb.amazonaws.com",
+         "Scheme": "internet-facing",
+         "Type": "application",
+         "arn": "arn:aws:elasticloadbalancing:eu-central-1:000000000000:loadbalancer/app/web/1",
+         "attributes": [
+          {
+           "Key": "access_logs.s3.enabled",
+           "Value": "true"
+          },
+          {
+           "Key": "deletion_protection.enabled",
+           "Value": "true"
+          },
+          {
+           "Key": "routing.http.drop_invalid_header_fields.enabled",
+           "Value": "true"
+          },
+          {
+           "Key": "routing.http.desync_mitigation_mode",
+           "Value": "defensive"
+          }
+         ],
+         "cdn_catalog_sources": {
+          "Akamai": "bundled",
+          "Cloudflare": "bundled",
+          "Fastly": "bundled",
+          "Gcore": "unavailable",
+          "Imperva": "bundled"
+         },
+         "cdn_catalog_version": "2026.11.1",
+         "cdn_prefix_lists": {},
+         "dns_domains": [
+          {
+           "classification": "direct_to_alb",
+           "front_door_provider": null,
+           "name": "www.example.com"
+          }
+         ],
+         "listener_protocols": [
+          "HTTPS"
+         ],
+         "listeners": {
+          "443": {
+           "Protocol": "HTTPS",
+           "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+          }
+         },
+         "name": "web",
+         "origin_cdn_providers": [],
+         "origin_exposure": "open_to_internet",
+         "origin_sources": [
+          {
+           "cdn_provider": null,
+           "group_id": "sg-0synthetic",
+           "ports": "443",
+           "source": "0.0.0.0/0"
+          }
+         ],
+         "security_groups": [
+          {
+           "id": "sg-0synthetic",
+           "name": "web",
+           "rules": {
+            "egress": {
+             "count": 0,
+             "protocols": {}
+            },
+            "ingress": {
+             "count": 1,
+             "protocols": {
+              "TCP": {
+               "ports": {
+                "443": {
+                 "cidrs": [
+                  {
+                   "CIDR": "0.0.0.0/0"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         ],
+         "tags": {
+          "Name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role"
+         },
+         "waf_protection_status": "open_without_waf",
+         "waf_web_acl": null,
+         "waf_web_acl_status": "none"
+        }
+       },
+       "lbs_count": 1
+      }
+     }
+    }
+   },
+   "regions_count": 1
+  },
+  "guardduty": {
+   "detectors_count": 1,
+   "findings": {
+    "guardduty-detector-disabled": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Detectors",
+     "description": "GuardDuty detector is disabled",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "guardduty-detector-state-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=guardduty-detector-state-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "guardduty.regions.eu-west-1.detectors.scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_id": "scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+         "resource_name": "synthetic-detector"
+        },
+        "resource_path": "guardduty.regions.eu-west-1.detectors.scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039"
+       }
+      ],
+      "policy": "guardduty-detector-state-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": null,
+       "resource_id": "scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+       "resource_name": "synthetic-detector",
+       "resource_path": "guardduty.regions.eu-west-1.detectors.scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=guardduty-detector-state-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "guardduty.regions.eu-west-1.detectors.scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "Disabled",
+     "items": [
+      "guardduty.regions.eu-west-1.detectors.scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039.Disabled"
+     ],
+     "level": "warning",
+     "path": "guardduty.regions.id.detectors.id",
+     "rationale": "A GuardDuty detector marked DISABLED is not actively monitoring the selected account and region. This check cannot prove absence of coverage when inventory is unavailable, and does not establish delegated-administrator or organization-wide coverage.",
+     "references": [
+      "https://docs.aws.amazon.com/guardduty/latest/APIReference/API_GetDetector.html"
+     ],
+     "remediation": "Re-enable the GuardDuty detector and separately verify account/region coverage and organization-level administration.",
+     "service": "GuardDuty"
+    },
+    "guardduty-not-enabled": {
+     "checked_items": 2,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Regions",
+     "description": "GuardDuty is not enabled in the observed AWS Region",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 2,
+      "observations": [
+       {
+        "evidence_policy": "guardduty-region-enablement-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=guardduty-region-enablement-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "guardduty.regions.eu-central-1",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_id": "eu-central-1",
+         "resource_name": "eu-central-1"
+        },
+        "resource_path": "guardduty.regions.eu-central-1"
+       }
+      ],
+      "policy": "guardduty-region-enablement-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": null,
+       "resource_id": "eu-central-1",
+       "resource_name": "eu-central-1",
+       "resource_path": "guardduty.regions.eu-central-1",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=guardduty-region-enablement-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "guardduty.regions.eu-central-1",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "NotEnabled",
+     "items": [
+      "guardduty.regions.eu-central-1.NotEnabled"
+     ],
+     "level": "warning",
+     "path": "guardduty.regions.id",
+     "rationale": "The GuardDuty detector inventory for the Region was fully enumerated and contains no detector, so the account receives no GuardDuty threat detection there. A denied, unsupported or incomplete inventory remains UNKNOWN and never triggers this finding. A DISABLED detector is reported separately by guardduty-detector-disabled. This does not assess delegated-administrator or organization-wide coverage.",
+     "references": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_settingup.html",
+      "https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html"
+     ],
+     "remediation": "Enable GuardDuty in this Region (or through the organization's delegated administrator with auto-enable for member accounts) and confirm that the expected protection plans are active.",
+     "service": "GuardDuty"
+    }
+   },
+   "regions": {
+    "eu-central-1": {
+     "detector_census_status": "complete",
+     "detectors": {},
+     "detectors_count": 0,
+     "enabled_detectors_count": 0,
+     "guardduty_not_enabled": true,
+     "guardduty_status": "not_enabled",
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1"
+    },
+    "eu-west-1": {
+     "detector_census_status": "complete",
+     "detectors": {
+      "scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039": {
+       "created_at": null,
+       "data_sources": {},
+       "detector_id": "synthetic-detector",
+       "disabled": true,
+       "features": [],
+       "finding_publishing_frequency": null,
+       "id": "scoutid-d90ffe5795896b7e0c03b5123c31559a45c80039",
+       "name": "synthetic-detector",
+       "region": "eu-west-1",
+       "service_role": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role",
+       "status": "DISABLED",
+       "tags": {},
+       "updated_at": null
+      }
+     },
+     "detectors_count": 1,
+     "enabled_detectors_count": 0,
+     "guardduty_not_enabled": false,
+     "guardduty_status": "detector_disabled",
+     "id": "eu-west-1",
+     "name": "eu-west-1",
+     "region": "eu-west-1"
+    }
+   },
+   "regions_count": 2
+  },
+  "secretsmanager": {
+   "findings": {
+    "secretsmanager-secret-policy-cross-account": {
+     "assessment_status": "not_applicable",
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Secrets",
+     "description": "Secrets Manager Secret Policy Grants Access to Other Accounts",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 1,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "secretsmanager-policy-cross-account-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "policy_exposure",
+     "items": [],
+     "level": "warning",
+     "path": "secretsmanager.regions.id.secrets.id",
+     "rationale": "The resource policy allows named principals from AWS accounts other than the secret's owning account. Cross-account access may be intended, but it extends who can read the secret and must be reviewed. Wildcard grants are reported by secretsmanager-secret-policy-public; an unreadable policy is UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html"
+     ],
+     "remediation": "Verify each external principal listed in the secret details is expected; remove grants that are not, and prefer role ARNs over account roots.",
+     "service": "Secrets Manager"
+    },
+    "secretsmanager-secret-policy-public": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Secrets",
+     "description": "Secrets Manager Secret Policy Allows Any Principal",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "secretsmanager-policy-public-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=secretsmanager-policy-public-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+         "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role"
+        },
+        "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440"
+       }
+      ],
+      "policy": "secretsmanager-policy-public-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+       "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role",
+       "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "schema_version": 1,
+       "severity": "HIGH",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=secretsmanager-policy-public-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "policy_exposure",
+     "items": [
+      "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440.policy_exposure"
+     ],
+     "level": "danger",
+     "path": "secretsmanager.regions.id.secrets.id",
+     "rationale": "The resource policy has an Allow statement for Principal '*' (or uses NotPrincipal) without a condition that binds callers to an organization, account, source or VPC endpoint, so principals outside the account may be able to read the secret. An unreadable or malformed policy is UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html"
+     ],
+     "remediation": "Restrict the policy to named principals or add aws:PrincipalOrgID / aws:PrincipalAccount / aws:SourceVpce conditions, and enable Block Public Policy validation (PutResourcePolicy BlockPublicPolicy).",
+     "service": "Secrets Manager"
+    },
+    "secretsmanager-secret-rotation-disabled": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Secrets",
+     "description": "Secrets Manager Secret Without Automatic Rotation",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "secretsmanager-rotation-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=secretsmanager-rotation-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+         "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role"
+        },
+        "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440"
+       }
+      ],
+      "policy": "secretsmanager-rotation-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+       "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role",
+       "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=secretsmanager-rotation-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "rotation_status",
+     "items": [
+      "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440.rotation_status"
+     ],
+     "level": "warning",
+     "path": "secretsmanager.regions.id.secrets.id",
+     "rationale": "Automatic rotation is not configured for this secret, so a leaked value stays valid until someone changes it manually. The verdict uses DescribeSecret metadata only (never the secret value). A secret whose details could not be read is UNKNOWN, and a secret scheduled for deletion is not applicable.",
+     "references": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+     ],
+     "remediation": "Configure automatic rotation (a managed rotation or a rotation Lambda function) with a schedule that matches the credential's risk, or document why this secret cannot be rotated.",
+     "service": "Secrets Manager"
+    },
+    "secretsmanager-secret-unused": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "DIRECT_CLASSIFIED_CONFIGURATION"
+      ],
+      "schema_version": 1,
+      "verification_status": "CONFIRMED_CONFIGURATION"
+     },
+     "dashboard_name": "Secrets",
+     "description": "Secrets Manager Secret Not Accessed in 90 Days",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 1,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [
+       {
+        "evidence_policy": "secretsmanager-unused-v1",
+        "observed_attributes": {},
+        "outcome": "insecure",
+        "predicate_checks": [
+         {
+          "detail": "evidence_policy=secretsmanager-unused-v1",
+          "label": "Versioned classifier observation",
+          "required": true,
+          "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+          "state": "CONFIRMED"
+         }
+        ],
+        "resource_identity": {
+         "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+         "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role"
+        },
+        "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440"
+       }
+      ],
+      "policy": "secretsmanager-unused-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [
+      {
+       "account_id": null,
+       "claim_type": "OBSERVED_CONFIGURATION",
+       "collection": "COMPLETE",
+       "confidence": "MEDIUM",
+       "confirmed_required_conditions": 1,
+       "evidence_quality": "COMPLETE",
+       "outcome": "insecure",
+       "owner_id": null,
+       "reachability": "NOT_ASSESSED",
+       "reason_codes": [
+        "CLASSIFIER_ONLY_NO_INDEPENDENT_WITNESS",
+        "NO_ALLOWLISTED_TECHNICAL_ATTRIBUTES"
+       ],
+       "required_conditions": 1,
+       "resource_arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+       "resource_id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "resource_name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role",
+       "resource_path": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "schema_version": 1,
+       "severity": "MEDIUM",
+       "supporting_evidence": [
+        {
+         "detail": "evidence_policy=secretsmanager-unused-v1",
+         "label": "Versioned classifier observation",
+         "required": true,
+         "source": "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+         "state": "CONFIRMED"
+        }
+       ],
+       "technical_attributes": [],
+       "verification_status": "CONFIRMED_CONFIGURATION"
+      }
+     ],
+     "flagged_items": 1,
+     "id_suffix": "unused_status",
+     "items": [
+      "secretsmanager.regions.eu-central-1.secrets.scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440.unused_status"
+     ],
+     "level": "warning",
+     "path": "secretsmanager.regions.id.secrets.id",
+     "rationale": "The secret was not retrieved in this Region for more than 90 days (or was never retrieved and is older than 90 days), so it is likely an orphaned credential that can still be used if leaked. LastAccessedDate is day-granular; a missing creation date or undescribed secret is UNKNOWN.",
+     "references": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_DescribeSecret.html"
+     ],
+     "remediation": "Confirm with the owner whether the secret is still needed; delete it (with a recovery window) or revoke the credential it holds.",
+     "service": "Secrets Manager"
+    }
+   },
+   "regions": {
+    "eu-central-1": {
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1",
+     "secrets": {
+      "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440": {
+       "arn": "arn:aws:secretsmanager:eu-central-1:000000000000:secret:synthetic-AbCdEf",
+       "created_date": "2025-09-28 00:00:00+00:00",
+       "days_since_last_access": 200,
+       "deleted_date": null,
+       "description": null,
+       "details_status": "complete",
+       "id": "scoutid-8fb5f8d6d68c7226a9caf04ac3dc1199987b8440",
+       "kms": null,
+       "kms_key_type": "aws_managed",
+       "last_accessed_date": "2026-04-16 00:00:00+00:00",
+       "last_changed_date": null,
+       "last_rotated_date": null,
+       "name": "<img src=x onerror=\"window.__scoutXss=1\">synthetic-role",
+       "next_rotation_date": null,
+       "owning_service": null,
+       "policy": {
+        "Statement": [
+         {
+          "Action": "secretsmanager:GetSecretValue",
+          "Effect": "Allow",
+          "Principal": "*"
+         }
+        ]
+       },
+       "policy_exposure": "public",
+       "policy_external_principals": [],
+       "policy_status": "present",
+       "primary_region": null,
+       "replication_status": null,
+       "rotation": false,
+       "rotation_enabled": null,
+       "rotation_interval": null,
+       "rotation_lambda_arn": null,
+       "rotation_schedule": null,
+       "rotation_status": "disabled",
+       "rotation_window": null,
+       "secret_versions_to_stages": null,
+       "tags": null,
+       "unused_status": "unused",
+       "unused_threshold_days": 90
+      }
+     },
+     "secrets_count": 1
+    }
+   },
+   "regions_count": 1,
+   "secrets_count": 1
+  },
+  "securityhub": {
+   "findings": {
+    "securityhub-region-not-subscribed": {
+     "checked_items": 1,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "RULE_SCOPE_ONLY_NOT_COMPLIANCE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NO_MATCH_OBSERVED"
+     },
+     "dashboard_name": "Regions",
+     "description": "Security Hub is not subscribed in the observed AWS Region",
+     "evaluation_summary": {
+      "assessment_status": "evaluated",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 1,
+       "unknown": 0
+      },
+      "evaluated_resources": 1,
+      "observations": [],
+      "policy": "cis71-securityhub-subscription-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "HubSubscription",
+     "items": [],
+     "level": "warning",
+     "path": "securityhub.regions.id",
+     "rationale": "An AWS Security Hub DescribeHub call explicitly returned ResourceNotFoundException or InvalidAccessException with the exact service-state message that the account is not subscribed to AWS Security Hub. A missing subscription in the observed Region is a configuration observation; API denials and malformed responses must remain UNKNOWN. This does not prove organizational aggregation or control effectiveness.",
+     "references": [
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-accounts.html"
+     ],
+     "remediation": "Determine whether AWS Security Hub CSPM is required in the Region, enable it and review applicable standards where appropriate. Verify delegated administration, findings ingestion and aggregation separately.",
+     "service": "SECURITYHUB"
+    },
+    "securityhub-standard-status-unhealthy": {
+     "assessment_status": "not_applicable",
+     "checked_items": 0,
+     "compliance": null,
+     "confidence_assessment": {
+      "claim_type": "OBSERVED_CONFIGURATION",
+      "compliance_verified": false,
+      "confidence": "HIGH",
+      "effective_permission_verified": false,
+      "evidence_quality": "COMPLETE",
+      "evidence_reference": "evaluation_summary.observations",
+      "external_reachability_verified": false,
+      "reason_codes": [
+       "EMPTY_OR_INAPPLICABLE_SCOPE"
+      ],
+      "schema_version": 1,
+      "verification_status": "NOT_APPLICABLE"
+     },
+     "dashboard_name": "Standards",
+     "description": "Security Hub standard subscription is failed or incomplete",
+     "evaluation_summary": {
+      "assessment_status": "not_applicable",
+      "compliance_verified": false,
+      "counts": {
+       "insecure": 0,
+       "not_applicable": 0,
+       "secure": 0,
+       "unknown": 0
+      },
+      "evaluated_resources": 0,
+      "observations": [],
+      "policy": "securityhub-standard-state-v1",
+      "unknown_resources": [],
+      "version": 1
+     },
+     "finding_cards": [],
+     "flagged_items": 0,
+     "id_suffix": "Unhealthy",
+     "items": [],
+     "level": "warning",
+     "path": "securityhub.regions.id.hubs.id.standards.id",
+     "rationale": "A regional Security Hub standards subscription reports FAILED or INCOMPLETE. PENDING, DELETING and missing status are not considered healthy. This check does not assert organization-wide coverage or compliance.",
+     "references": [
+      "https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetEnabledStandards.html"
+     ],
+     "remediation": "Inspect the subscription status reason and repair standard enablement or controls; independently confirm the intended standards and delegated administrator configuration.",
+     "service": "SECURITYHUB"
+    }
+   },
+   "hubs_count": 0,
+   "regions": {
+    "eu-central-1": {
+     "hub_subscription_status": "enabled",
+     "hubs": {},
+     "hubs_count": 0,
+     "id": "eu-central-1",
+     "name": "eu-central-1",
+     "region": "eu-central-1"
+    }
+   },
+   "regions_count": 1
+  }
+ },
+ "sg_map": {},
+ "subnet_map": {}
+}

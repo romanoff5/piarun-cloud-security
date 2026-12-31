@@ -2064,7 +2064,6 @@
   },
   "tools/capture_report_screens.py": {
    "capture": {
-    "nesting": 5,
     "parameters": 6
    }
   },
@@ -2079,7 +2078,7 @@
     "file_lines": 453
    },
    "Pipeline": {
-    "class_lines": 323
+    "class_lines": 321
    }
   },
   "tools/p3c_quality.py": {
