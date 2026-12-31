@@ -1,0 +1,45 @@
+{
+  "component": "Isolated Azure tenant report, replay and page",
+  "ticket": ".scratch/pci-09a/issues/27-cli-report-compatibility.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/contracts/azure/*.py",
+    "piarun/report/azure/*.py",
+    "piarun/scan/azure/decision.py",
+    "piarun/scan/azure/exceptions.py",
+    "piarun/scan/azure/replay.py",
+    "piarun/scan/azure/tenant_report.py",
+    "piarun/scan/azure/tenant_view.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/27-cli-report-compatibility.md, compatibility.md and docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Identity, files, exceptions, exit codes, replay and view that have to hold."
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/model, piarun/engine, piarun/contracts and piarun/scan/azure",
+      "used_for": "Owned model, exceptions, schema 1 mapping and assessment that the report joins."
+    }
+  ],
+  "decisions": [
+    "One report for a tenant. Each path names the subscription, and every checked item has a path of its own, because exceptions, comparisons and the evidence of schema 1 go by path.",
+    "What schema 1 has no place for is one additive field with its own version. The schema and its shared mapping are unchanged.",
+    "An exception accepts exactly one item. Every entry that accepts nothing is kept with its reason.",
+    "The writer checks that a file restores the collected inventory. Otherwise a replay of it is refused.",
+    "The page has no script and a policy that allows nothing but its own style. The inherited Azure templates are not used."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "Ticket 27, the phase spec, the external contracts and the owned model, engine and bridge."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited command-line parser, scan flow, report writer, exception handling and some Azure templates, and before that inherited Azure collectors and the legacy rule crosswalk. It opened no inherited rule file and wrote no rule text or condition."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "Offline only. No live service, integration or default switch. The page lists every object, so very large tenants give large pages."
+}

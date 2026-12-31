@@ -73,3 +73,7 @@ ends before any integration, Actions, push, merge or default switch. Ticket 49 s
 The owner accepted the isolated rule review and assigned [ticket 26](issues/26-engine-evidence.md) on `ticket-50`: the Azure-owned
 inventory and evidence bridge with offline validation and local commits. The assignment ends before ticket 27. It permits no
 Actions, push, merge or production integration. Ticket 49 still gates integration.
+
+The owner then resolved the local GCP import and started [ticket 27](issues/27-cli-report-compatibility.md) on `ticket-50` (2026-12-31): the
+opt-in Azure command, report, replay and historical exceptions. The same limits apply: isolated Azure-owned code, offline validation and local
+commits, with no Actions, push, merge, integration or default switch. Ticket 49 still gates integration.

@@ -5,7 +5,14 @@
   "kind": "component",
   "files": [
     "piarun/scan/__init__.py",
-    "piarun/scan/azure/*.py"
+    "piarun/scan/azure/__init__.py",
+    "piarun/scan/azure/assessment.py",
+    "piarun/scan/azure/catalogue.py",
+    "piarun/scan/azure/intake.py",
+    "piarun/scan/azure/object_index.py",
+    "piarun/scan/azure/relation_specs.py",
+    "piarun/scan/azure/relations.py",
+    "piarun/scan/azure/source.py"
   ],
   "sources": [
     {

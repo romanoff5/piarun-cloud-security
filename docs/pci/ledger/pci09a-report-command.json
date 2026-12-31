@@ -1,0 +1,37 @@
+{
+  "component": "Opt-in Azure command beside the earlier route",
+  "ticket": ".scratch/pci-09a/issues/27-cli-report-compatibility.md",
+  "date": "2026-12-31",
+  "kind": "adapter",
+  "files": [
+    "ScoutSuite/bridge/azure_cli.py",
+    "ScoutSuite/bridge/azure_report.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/27-cli-report-compatibility.md, compatibility.md and docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "Identity, files, exceptions, exit codes, replay and view that have to hold."
+    },
+    {
+      "type": "inherited-source",
+      "reference": "ScoutSuite/core/cli_parser.py, ScoutSuite/__main__.py, ScoutSuite/output/utils.py and result_encoder.py",
+      "used_for": "Called for the flags, the earlier route, file names and exception files."
+    }
+  ],
+  "decisions": [
+    "The earlier route is the default and gets its arguments unchanged. A flag that the independent route does not support ends the command.",
+    "The default report name differs from that of the earlier route, so that neither replaces files of the other."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "Ticket 27, the phase spec, the external contracts and the owned model, engine and bridge."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the inherited command-line parser, scan flow, report writer, exception handling and some Azure templates, and before that inherited Azure collectors and the legacy rule crosswalk. It opened no inherited rule file and wrote no rule text or condition."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "No installed command uses it. --update stays with the earlier route."
+}

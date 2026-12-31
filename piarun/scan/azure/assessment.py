@@ -7,7 +7,6 @@ and evidence of Entra ID is not attributed to a subscription.
 from contextlib import aclosing
 from dataclasses import dataclass, field, replace
 
-from piarun.engine import AssessmentEngine
 from piarun.model import Gap, GapStatus, Inventory, Place, Resource, Results, Run
 from piarun.providers.azure.evidence import Subscription
 from piarun.providers.azure.options import PUBLIC, AzureError, identifier
@@ -15,7 +14,8 @@ from piarun.providers.azure.selection import SubscriptionSelection
 from piarun.providers.contract import Selection
 from piarun.rules import Rule
 from piarun.rules.azure import rules as azure_rules
-from piarun.scan.azure.catalogue import ENTRA, OperationRecord, operation_records, undeclared_evidence
+from piarun.scan.azure.catalogue import ENTRA, OperationRecord, operation_records
+from piarun.scan.azure.decision import Decider
 from piarun.scan.azure.intake import Intake
 from piarun.scan.azure.object_index import ObjectIndex
 from piarun.scan.azure.relations import Relation, find_relations
@@ -138,12 +138,10 @@ class _Assessor:
         return decided
 
     def _decide(self, scope: Place, services: frozenset[str], collected: Inventory) -> Results:
-        rules = [rule for rule in self._request.rules if rule.service in services]
-        inventory = replace(collected, gaps=(*collected.gaps, *undeclared_evidence(scope, rules, self._catalog)))
-        findings = AssessmentEngine().evaluate(scope, inventory, rules)
         every = frozenset({ENTRA}) if ENTRA in services else self._catalog.services - {ENTRA}
         limited = bool(every - services or self._request.selection.regions and ENTRA not in services)
-        return Results(scope, self._request.run, tuple(services), inventory, findings, limited)
+        decider = Decider(self._request.run, self._request.rules, self._catalog)
+        return decider.decide(scope, services, collected, limited)
 
 
 def _scope(account: str) -> Place:
