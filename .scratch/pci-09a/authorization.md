@@ -81,3 +81,6 @@ commits, with no Actions, push, merge, integration or default switch. Ticket 49 
 The owner then had the missing `tags` added to the network, compute, storage and Key Vault collectors (2026-12-31), under the same limits.
 
 The owner then had a separate session review this work and its confirmed findings repaired (2026-12-31), under the same limits.
+
+The owner decided about the four rules with different answers (2026-12-31), see the [bridge review](bridge-review.md#equivalence). The change of the purge
+protection rule is approved and not assigned yet. It needs a separate writer.

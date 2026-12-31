@@ -123,7 +123,7 @@ session has not seen this last commit.
 - Every report is incomplete today, because the collectors declare gaps for most services.
 - If ARM changes the spelling of an identifier between two runs, exceptions still fit, but the shared comparison shows a new item.
 - With `--force` and without `--exceptions`, an existing exception file of the same report is kept and not applied.
-- Four earlier rules answer differently and need an owner decision, see the [bridge review](bridge-review.md#equivalence). Their exceptions are not applied.
+- Four earlier rules answer differently. The owner decided about them, see the [bridge review](bridge-review.md#equivalence). Their exceptions are not applied.
 - The ledger entry of PCI-03 now names its 12 files. Its pattern also matched the new folder `piarun/contracts/azure/`.
 - M11 is unverified on this computer, see the [environment evidence](foundation-environment.md). Live behaviour, packaging, Actions and the full suite were
   not checked.

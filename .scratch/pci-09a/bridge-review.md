@@ -38,7 +38,18 @@ This adds no API call, permission or credential.
 | `sqldatabase-servers-no-ad-admin-configured`, `storageaccount-soft-delete-enabled` | Entra administrator, Blob recovery profile | Not compared. No alias. |
 | `aad-users-create-security-groups-disabled`, `network-watcher-not-enabled`, `network-watcher-not-provisioned`, `virtual-machines-managed-disks` | None | No isolated counterpart. |
 
-The differences are recorded and not approved. An owner decision is needed before one of these IDs gets a disposition.
+The owner decided about the four different rules on 2026-12-31. None of them gets an alias, so their earlier exceptions are listed as not applied and
+have to be decided again.
+
+| Isolated rule | Decision |
+| --- | --- |
+| `azure.key-vault.purge-protection-disabled` | Change: a setting that Azure does not report is insecure, see the [requirement](key-vault-rule-requirement.md). Not implemented yet. |
+| `azure.key-vault.legacy-authorization-mode` | Keep, with level "review" |
+| `azure.sql.database-tde-disabled` | Keep. A missing state is unknown. |
+| `azure.app-service.https-only-disabled` | Keep, with slots and level "warning" |
+
+A check of Microsoft's documentation after the decision found two facts that speak for changes beyond it, about soft delete and about a missing access
+model. They are proposed in the [requirement](key-vault-rule-requirement.md) and wait for the owner. The remaining IDs above have no decision.
 
 ## Verification
 
