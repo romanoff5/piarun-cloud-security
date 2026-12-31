@@ -57,3 +57,22 @@ Installed baseline `google-cloud-kms 1.3.0` differs from the repo's combined pin
 does not provide that import. This reproduces the failure independently of Azure foundation work. No shared dependency,
 GCP source, or existing environment change was made. A separately authorized compatible combined environment is needed for
 overall cross-provider validation.
+
+## `pkg_resources` restored (2026-12-31)
+
+The owner installed `setuptools 80.9.0` from the pip cache in the user packages of `C:/Python314/python.exe` (3.14.4). All 511 hashed files match
+the wheel (SHA-256 `062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922`). `google.cloud.kms_v1` imports and `pip check` passes.
+No repository dependency, pin, code or gate changed. Runs are on `c6f41782b`, with the command above.
+
+| Target | Outcome |
+| --- | --- |
+| `tests/contract/test_schema.py` | 12 passed. The blocker is gone. |
+| Account and field mapping, harness, report contract, characterization, catalogues, gaps, earlier-provider values, rulesets, M07 | All passed |
+| `tests/test_m11_sdk_compatibility.py` alone | Still stops at collection, now with `collections.Callable` in `httplib2shim 0.0.3`. This is the pinned version. The import needs the bootstrap of the command line first, see [tests/README.md](../../tests/README.md). |
+| The same after a module that loads the bootstrap | 3 passed, 3 failed |
+
+The three failures come from installed SDKs that are older than the pins: `google-cloud-kms` 1.3.0 for 3.17.0, `google-cloud-monitoring` 1.1.0 for
+2.31.0 and `azure-mgmt-sql` 1.0.0 for 4.0.0. They are not failures of the code under test, and M11 stays unverified on this computer.
+
+This is a workaround for the old KMS SDK. The repository pins `setuptools 84.2.1`, also for builds, so package work such as
+[ticket 28](issues/28-package-boundaries.md) needs an environment with the pins.

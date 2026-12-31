@@ -4,6 +4,10 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Local GCP import restored (2026-12-31)
+
+- `pkg_resources` is available again on the owner's computer with `setuptools 80.9.0`, so the shared schema and mapping contracts pass for all three providers. No dependency, pin, code or gate changed. M11 stays unverified there, because three installed SDKs are older than the pins. See the [environment evidence](.scratch/pci-09a/foundation-environment.md).
+
 ## Isolated Azure bridge verified (2026-12-31)
 
 - PCI-09A.26 joins the isolated Azure collectors and rules with the shared Assessment Engine in local `ticket-50` commit `00c6addad`. The tenant and each subscription have results of their own, with references between services. One earlier rule, storage HTTPS, is shown equivalent and has an alias. Four other candidates answer differently and have none. The [bridge review](.scratch/pci-09a/bridge-review.md) has the evidence and limits.
