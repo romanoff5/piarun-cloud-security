@@ -79,3 +79,5 @@ opt-in Azure command, report, replay and historical exceptions. The same limits 
 commits, with no Actions, push, merge, integration or default switch. Ticket 49 still gates integration.
 
 The owner then had the missing `tags` added to the network, compute, storage and Key Vault collectors (2026-12-31), under the same limits.
+
+The owner then had a separate session review this work and its confirmed findings repaired (2026-12-31), under the same limits.
