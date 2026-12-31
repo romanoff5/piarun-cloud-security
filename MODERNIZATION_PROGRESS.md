@@ -26,7 +26,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - New field `cloudwatch.watched_events`, new page for it. The items of the 14 rules are new, so **exceptions saved for them have to be made again**. No new permission. Only the ruleset `detailed` uses these rules.
 - X-01 is a mandatory acceptance requirement of PCI-09B now, see [ticket 57](.scratch/pci-01r/issues/57-gcp-rules.md). No Google Cloud code changed.
 - One independent review of all four slices. It found an alarm for one value of a dimension that counted as enough, a read-only trail that was unknown and not missing, and a limit of X-46 that was not named. All are repaired or named; what it found from before is X-127.
-- Checks, Python 3.14 on Windows: 40 cases for the chain, the cases of the 14 rules in four accounts, the page rendered with the bundled Handlebars. The full suite runs in the CI.
+- Checks, Python 3.14 on Windows: 40 cases for the chain, the cases of the 14 rules in four accounts, the page rendered with the bundled Handlebars. The first full run in the CI (`f8f26c334`, run 53057054718) failed on both systems with one test: the 14 rules have a proof now, so their findings claim an observed configuration, and the record of claims still had the former counts. The record is corrected in a commit of its own; everything else passed.
 - Rollback: revert the commit.
 
 ## `Allow` with `NotPrincipal` is unknown everywhere (2026-12-31)
