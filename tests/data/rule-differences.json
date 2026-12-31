@@ -1683,9 +1683,9 @@
     "rule": "ec2-default-security-group-in-use",
     "kind": "setting",
     "number": 2,
-    "digest": "f9be4c005d1936d4",
-    "reason": "The numbers of old CIS versions are gone. X-119: the proof takes every name of a group",
-    "decision": "E-91, E-95"
+    "digest": "4610f8aff46fa18b",
+    "reason": "The numbers of old CIS versions are gone. X-119, X-121: the proof takes every name of a group, and asks whether the use of a default group is known",
+    "decision": "E-91, E-95, E-97"
   },
   {
     "rule": "ec2-default-security-group-with-rules",
@@ -2258,10 +2258,10 @@
   {
     "rule": "ec2-default-security-group-in-use",
     "kind": "finding",
-    "number": 27,
-    "digest": "453b03a41a967b2d",
-    "reason": "The numbers of old CIS versions are gone",
-    "decision": "E-91"
+    "number": 30,
+    "digest": "f8a0bc0cff6c9d5b",
+    "reason": "The numbers of old CIS versions are gone. X-121: made-up data without the field default_group_use has no proof",
+    "decision": "E-91, E-97"
   },
   {
     "rule": "ec2-default-security-group-with-rules",

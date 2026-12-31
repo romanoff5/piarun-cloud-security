@@ -35,6 +35,7 @@ Collection status fields added for this purpose:
 | CloudFormation stack | `description_collection_status` | `complete`, `failed` |
 | RDS snapshot | `attributes_collection_status` | `complete`, `failed`, `unknown` |
 | VPC subnet | `flow_logs_inventory_status` | `complete`, `failed` |
+| Security group | `default_group_use` | `known`, `none`, `unknown`; `not_applicable` for a group that is not a default one or has lost its initial rules |
 | Config, per Region | `recorders_inventory_status` | `complete`, `partial`, `failed`, `unknown` |
 
 A report saved before these fields existed has no proof that the data was read. When it is evaluated again with

@@ -262,7 +262,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "283ce2e20506b54d",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "4299f35d83c2cec9",
     "synthetic.html": "4251de5d24f557af",
     "account_id": "f86a2f4ddc74ed84",
     "collection_status": "9e3484ef263fa876",
@@ -280,7 +280,7 @@
     "subnet_map": "0758066b85d4ab12",
     "services.ec2.findings": "ec275a9d8c054db8",
     "services.ec2.filters": "ed0ed439d39ff61a",
-    "services.ec2": "b3793171124e930f",
+    "services.ec2": "7740e9d2d5e662c3",
     "services.vpc.findings": "2c936fbba9585581",
     "services.vpc.filters": "44136fa355b3678a",
     "services.vpc": "c87ea23b98765ae5",

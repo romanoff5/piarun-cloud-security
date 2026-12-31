@@ -272,7 +272,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "841d2adbcc661466"
+   "resources": "7a0660fc4236bd04"
   },
   "ec2:DescribeInstanceAttribute": {
    "exit_code": 200,
@@ -284,7 +284,7 @@
      null
     ]
    ],
-   "resources": "9cb5c68bd1e2b81d"
+   "resources": "935c47172ddccae9"
   },
   "ec2:DescribeInstances": {
    "exit_code": 200,
@@ -296,7 +296,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "789a919b6c1e7c0b"
+   "resources": "c13cfd54efaed4cf"
   },
   "ec2:DescribeNetworkInterfaces": {
    "exit_code": 200,
@@ -308,7 +308,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "660b93c67d53839d"
+   "resources": "eefadf9a20de90e3"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -320,7 +320,7 @@
      null
     ]
    ],
-   "resources": "f8327e65fabc8885"
+   "resources": "0425256a2d72f1dd"
   },
   "ec2:DescribeSecurityGroups": {
    "exit_code": 200,
@@ -356,7 +356,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "c156bff64437412b"
+   "resources": "05264dbe9301f332"
   },
   "ec2:DescribeSnapshots": {
    "exit_code": 200,
@@ -368,7 +368,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "4b49ba286bb6ca0d"
+   "resources": "4ced3147098cbe41"
   },
   "ec2:DescribeVolumes": {
    "exit_code": 200,
@@ -380,7 +380,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "7dfee33551def476"
+   "resources": "c0ee82de8c083414"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -398,7 +398,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "0db62ff69dec91d6"
+   "resources": "a2a4751279737c30"
   },
   "ec2:GetEbsDefaultKmsKeyId": {
    "exit_code": 200,
@@ -410,7 +410,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "44c96716cc209211"
+   "resources": "d7c0adb492a78641"
   },
   "ec2:GetEbsEncryptionByDefault": {
    "exit_code": 200,
@@ -422,7 +422,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "fbf904fbdfb87646"
+   "resources": "f8a8ecf99756071f"
   },
   "ec2:GetInstanceMetadataDefaults": {
    "exit_code": 200,
@@ -434,7 +434,7 @@
      null
     ]
    ],
-   "resources": "13953d3d5281f255"
+   "resources": "64c04f623b461ad9"
   },
   "kms:DescribeKey": {
    "exit_code": 200,
@@ -446,7 +446,7 @@
      null
     ]
    ],
-   "resources": "5b5159cc72f9abcf"
+   "resources": "7124c7ee9f530c08"
   }
  },
  "requests": {
@@ -2384,6 +2384,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-11-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -2492,6 +2493,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-12-602",
         "egress_active_instance_association": true,
         "egress_world_all_protocols_status": "restricted",
@@ -2600,6 +2602,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-21-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -2708,6 +2711,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-22-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -3729,6 +3733,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-11-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -3837,6 +3842,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-12-602",
         "egress_active_instance_association": true,
         "egress_world_all_protocols_status": "restricted",
@@ -3945,6 +3951,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-21-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -4053,6 +4060,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-22-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -5074,6 +5082,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-11-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -5182,6 +5191,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-12-602",
         "egress_active_instance_association": true,
         "egress_world_all_protocols_status": "restricted",
@@ -5290,6 +5300,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-21-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -5398,6 +5409,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-22-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -6419,6 +6431,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-11-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -6527,6 +6540,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-12-602",
         "egress_active_instance_association": true,
         "egress_world_all_protocols_status": "restricted",
@@ -6635,6 +6649,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-21-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -6743,6 +6758,7 @@
         "cifs_ipv4_status": "closed",
         "cifs_ipv6_open_ports": [],
         "cifs_ipv6_status": "closed",
+        "default_group_use": "not_applicable",
         "description": "Description-22-602",
         "egress_active_instance_association": false,
         "egress_world_all_protocols_status": "not_applicable",
@@ -6911,6 +6927,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "3ed46ebb71bca47d"
+  "resources": "4ec47e5a4175489c"
  }
 }

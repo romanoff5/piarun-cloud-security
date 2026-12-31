@@ -15,7 +15,8 @@ def judged(rule, tmp_path, **fields):
     services = {'ec2': ec2([group('sg-1')])}
     found = place(services, 'ec2', 'security_groups', 'sg-1')
     del found['name']
-    found.update({'usage_inventory_status': 'complete', 'is_default_configuration': False, **fields})
+    found.update({'usage_inventory_status': 'complete', 'default_group_use': 'not_applicable', 'is_default_configuration': False,
+                  **fields})
     finding, = evaluate(rule, services, tmp_path).values()
     return finding
 

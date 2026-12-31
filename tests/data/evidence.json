@@ -59,7 +59,7 @@
 "docdb-snapshot-public":["26fcc4a0b87aeae5",0,2,6,0],
 "ec2-account-imdsv2-not-required-default":["fe9f5ae283ae0a7e",0,2,6,0],
 "ec2-ami-public":["5a497929688ae3bb",2,2,4,0],
-"ec2-default-security-group-in-use":["dc3a96958ca720f9",3,4,11,0],
+"ec2-default-security-group-in-use":["9fa561ac94485cec",0,0,18,0],
 "ec2-default-security-group-with-rules":["cf36e3bc57f86d81",0,0,23,0],
 "ec2-ebs-default-encryption-disabled":["76aca41de12120d1",2,2,4,0],
 "ec2-ebs-snapshot-not-encrypted":["7f68f4b91d554653",2,2,4,0],

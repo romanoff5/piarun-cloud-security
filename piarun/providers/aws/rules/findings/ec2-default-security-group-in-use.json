@@ -15,7 +15,8 @@
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
         "fields": {
             "name": "text",
-            "is_default_configuration": "boolean"
+            "is_default_configuration": "boolean",
+            "default_group_use": ["known", "none", "not_applicable"]
         }
     },
     "conditions": [

@@ -222,8 +222,8 @@ def security_group(name='demo', cidr='192.0.2.0/24', to_self=False, protocol='tc
     raw['IpPermissionsEgress'] = [{'IpProtocol': '-1', 'UserIdGroupPairs': [], 'IpRanges': [{'CidrIp': '0.0.0.0/0'}],
                                    'Ipv6Ranges': []}]
     _, item = SecurityGroups(FACADE, REGION, 'vpc-1')._parse_security_group(raw)
-    if used:
-        item['used_by'] = {'ec2': {'resource_type': {'network_interfaces': ['eni-1']}}}
+    item.update({'used_by': {'ec2': {'resource_type': {'network_interfaces': ['eni-1']}}}} if used else {},
+                default_group_use='not_applicable' if name != 'default' else 'known' if used else 'none')
     return {'ec2': in_vpc(security_groups={'sg-1': item})}
 
 

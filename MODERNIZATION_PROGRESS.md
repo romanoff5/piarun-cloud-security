@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## A default security group is not called secure if its users were not all read (2026-12-31)
+
+- X-121 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 120](.scratch/pci-01r/issues/120-use-of-default-groups.md), E-97.
+- **Before:** `ec2-default-security-group-in-use` called a default group with its initial rules secure if it had no known user, also if AWS had refused a list of possible users. **After:** such a group is unknown, the finding is incomplete, and it names the service that was not read. A group with a known user stays a finding.
+- This holds for network interfaces, Lambda functions, CodeBuild projects and EMR clusters, for each Region on its own. A service that was not selected counts as not read. **A scan of EC2 without these services says "incomplete" here now.**
+- New in the results: `default_group_use` of a security group. No new request to AWS and no new permission. A separate writer changed the proof of the rule from a [requirement](.scratch/pci-06/default-group-use-requirement.md), with [notes](.scratch/pci-06/default-group-use-notes.md).
+- **Found, not repaired:** X-122 and X-123, for the owner.
+- Inherited lines: 38,134, no change.
+- Checks, Python 3.14 on Windows: `tests/test_default_group_usage.py` (20 cases; the 13 scans in which something was not read fail with the code of before); recorded output compared before it was written anew: in scans only the new field differs, and the recorded requests are the same; the comparison of the rules (3,968 approved differences, 0 problems); the whole test suite in four processes (8,953 of 8,954 tests pass; the other one is about symbolic links and cannot run on this laptop). The CI has not run.
+- Limits: no live account was scanned, and the page of the report was not opened in a browser. Rollback: revert the commit.
+
 ## Nothing to check is not a review (2026-12-31)
 
 - X-103 again, [ticket 118](.scratch/pci-01r/issues/118-acm-ses-and-review-status.md), E-96. The first repair (E-94, below) went further than the owner wants.
