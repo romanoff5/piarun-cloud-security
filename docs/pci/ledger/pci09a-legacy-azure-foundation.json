@@ -1,9 +1,13 @@
 {
-  "component": "Legacy Azure credential selection and subscription characterization",
+  "component": "Legacy Azure foundation and report characterization",
   "ticket": ".scratch/pci-09a/issues/03-legacy-characterization.md",
   "date": "2026-12-30",
   "kind": "regression-test",
-  "files": ["tests/test_pci09a_legacy_azure_foundation.py"],
+  "files": [
+    "tests/test_pci09a_legacy_azure_foundation.py",
+    "tests/test_pci09a_azure_compatibility.py",
+    "tests/data/characterization/azure-foundation.json"
+  ],
   "sources": [
     {
       "type": "inherited-source",
@@ -14,6 +18,11 @@
       "type": "requirement",
       "reference": ".scratch/pci-09a/issues/03-legacy-characterization.md",
       "used_for": "Credential source and account selection characterization"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Synthetic Azure storage results and effective historical profile selection",
+      "used_for": "Pin finding paths, legacy HTML template ID, exception round trip, profile counts and argument variants"
     }
   ],
   "decisions": [

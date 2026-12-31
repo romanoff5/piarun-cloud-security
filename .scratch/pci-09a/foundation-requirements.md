@@ -4,7 +4,7 @@
 
 This is the requirements-only handoff for tickets 05–07. Give the independent writer this file, the glossary, the listed
 Microsoft references, the owned Piarun contracts and independently specified fixtures. Keep reviewer-side characterization and
-the inherited tree out of the writer's inputs. Implement only after the SDK and compatibility prerequisites are accepted. Use
+the inherited tree out of the writer's inputs. Verify the SDK and compatibility prerequisites before accepting the slices. Use
 Azure Public for the initial isolated candidate. Supported cloud, credential deprecation, additional grants and production
 default decisions stay with the owner.
 
@@ -13,9 +13,9 @@ default decisions stay with the owner.
 | Caller selection | Required behavior for the isolated candidate |
 | --- | --- |
 | CLI | Select the CLI credential explicitly and supply expected tenant context where documented. Reject conflicting modes before constructing any credential. A wrong-tenant response is a typed authentication or selection failure. |
-| Device code | The explicit interactive selection may prompt only when execution permits interaction. A non-interactive call reports that interaction is required before invoking the credential. |
+| Device code | The compatibility route retains explicit device-code sign-in. A non-interactive request fails before prompting. The isolated path reports an explicit unsupported outcome until a cancellable device-code implementation is verified. |
 | Service principal or auth input | Require explicit tenant and client IDs and the supplied credential input. The compatibility input is parsed from an explicitly provided stream. Reject missing or ambiguous identity fields before token acquisition. |
-| Managed identity | Select it explicitly. Pass a caller-selected identity where the maintained credential supports it. Pin cloud and verify named tenant/account during selection. The test transport denies metadata access. |
+| Managed identity | Select it explicitly. Pass a caller-selected identity where the maintained credential supports it. The isolated foundation restricts it to the public VM path and refuses ambient workload or endpoint overrides. Verify named tenant/account during selection. The test transport denies metadata access. |
 | Username/password | Preserve the existing compatibility route. Independent default behavior awaits the credential decision. Do not select a different credential implicitly. |
 
 - Enforce exactly one explicit credential mode. No ambient chain, fallback, discovery or implicit token cache. Token objects remain

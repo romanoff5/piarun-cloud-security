@@ -20,3 +20,9 @@ Mark every inherited rule, argument, condition and profile equivalent candidate,
 All 81 IDs, expanded argument variants and profiles resolve to independently reviewed specifications or explicit historical dispositions. Every in-scope modern control has evidence and limitations. No unsupported compliance claim.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+2026-12-30. [Control requirements](../control-requirements.md) map proposed Azure Public evidence to specific MCSB v1 controls.
+The [historical crosswalk](../legacy-rules.md#argument-expanded-compatibility-surface) records every argument-bearing identity across
+the pinned profiles. Rule equivalence, exception migration and approved production profiles are separate acceptance decisions.

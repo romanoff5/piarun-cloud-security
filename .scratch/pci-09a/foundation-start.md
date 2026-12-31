@@ -14,7 +14,7 @@ adapter and the operation manifests still need their own acceptance. The stable 
 | SQL facade normalization helper and updated SDK call wiring | `32356b3c4` adds `_normalize_sql` and migrates operations inside the existing facade. Preserve normalized ARM shape and SDK boundary outcomes verified by the owned `d9fbb9cc1` tests. Treat the inherited facade as mixed. Review the standalone helper's authorship and reuse suitability before moving it. |
 | SQL alert parsing | `7ef15652e` and `9798a2650` repair empty alert destination handling in historical database and server resource paths. Keep the independently recorded regression. Future requirements describe the observable distinction between missing routing data and no configured routes. |
 | Storage and Security Center facade changes | `d77175094` contains Python 3.14 compatibility edits. Keep the supported behavior and preserve mixed status pending symbol-level review. |
-| Report and Azure profile changes | `90404c51d` records the report presentation changes and `f0f8ca491` the Azure CIS profile repair. Preserve compatible selection and navigation with the existing historical report path. |
+| Report and Azure profile changes | `c41c308ed` adjusted three Handlebars paths, `90404c51d` changed the subscription menu, and `f0f8ca491` repaired the Azure CIS profile. Preserve compatible selection and navigation with the existing historical report path. |
 
 The [foundation requirements](foundation-requirements.md) are ready for a separate author once 03–04 are accepted. The reviewer
 read inherited authentication and account selection code and produced the compatibility tests. That implementation and test

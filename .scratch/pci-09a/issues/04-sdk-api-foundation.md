@@ -23,5 +23,6 @@ Apply [shared phase acceptance](../compatibility.md), scope limits and provenanc
 
 ## Comments
 
-2026-12-30. [Offline SDK inventory and limits](../foundation-start.md#04--dependency-evidence) recorded. Acceptance requires a
-compatible offline wheel set and documented version and permissions evidence.
+2026-12-30. [Pinned offline SDK evidence](../foundation-environment.md) records the verified Azure-only wheel set and exact
+supported API strategy. Mixed GCP baseline failures were reproduced separately. Other providers and postponed APIs remain outside
+the Azure-only SDK compatibility verdict.

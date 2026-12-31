@@ -1,0 +1,8 @@
+{
+  "baseline": "e8628361d18d695f79fffd79279198f7bb246c51",
+  "schema_version": 1,
+  "service": "storageaccounts",
+  "rule": "storageaccount-account-allowing-clear-text",
+  "item": "storageaccounts.subscriptions.00000000-0000-0000-0000-000000000001.storage_accounts.scoutid-b45054ac3d2b2da102523bd742958d4159200cb9.https_traffic_enabled",
+  "html_template": "services.storageaccounts.subscriptions.id.storage_accounts.partial"
+}

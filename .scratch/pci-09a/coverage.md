@@ -8,6 +8,7 @@ and document the delta. Microsoft lists [MCSB v2 as preview](https://learn.micro
 preview additions separately from the supported profile. The family codes below are mapping candidates at planning resolution. Ticket
 02 records exact control IDs and versions per rule, Microsoft source, applicability and evidence limits. Measure coverage against the
 approved control and service matrix and record deferred or manually assessable controls. A target count does not substitute for evidence.
+The [control requirements](control-requirements.md) map proposed rules to specific MCSB v1 IDs and required evidence.
 
 | Service and existing observable surface | Modern scope proposed for PCI-09A and example evidence | MCSB families and Microsoft references |
 | --- | --- | --- |

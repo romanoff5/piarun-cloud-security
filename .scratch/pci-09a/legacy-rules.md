@@ -18,6 +18,27 @@ Keep the historical profile files and mapping evidence in the compatibility rout
 enabled rules, variants, arguments and levels. The three historical network conditions `allow-tcp`, `allow-udp` and
 `exposed-to-the-internet` must be covered by independent traffic selection requirements and their own boundary cases.
 
+## Argument-expanded compatibility surface
+
+The existing offline reader loads 84, 31, 4 and 50 effective rules for default, CIS 1.0.0, CIS 1.1.0 and CIS 1.2.0 respectively,
+with 14, 7, 0 and 8 argument-bearing entries. These are stored historical choices, without an assertion of current compliance
+or approval to migrate exceptions. Groups below list every effective argument-bearing identity across these four profiles.
+
+| Effective IDs | Arguments and profile scope | Disposition |
+| --- | --- | --- |
+| `network-security-groups-rule-inbound-RDP`, `network-security-groups-rule-inbound-SSH` | TCP selectors 3389 and 22 in default and CIS 1.0.0. | Changed candidate. Keep both historical IDs and check selector, priority and attachment semantics separately. |
+| `create_update_NSG_exist`, `delete_NSG_exist` | Historical Activity Log arguments for NSG create/update (5.2.2) and deletion (5.2.3), default and CIS 1.2.0. | Changed candidates. Verify current ARM Network operation families, event category and notification route. |
+| `create_update_NSG_rule_exist`, `delete_NSG_rule_exist` | NSG rule create/update (5.2.4) and deletion (5.2.5), default and CIS 1.2.0. | Changed candidates. Preserve NSG vs rule target and test independently. |
+| `create_delete_firewall_rule_exist` | SQL firewall rule write/delete (5.2.8), default and CIS 1.2.0. | Changed candidate. Verify current SQL firewall event coverage. |
+| `create_update_security_solution_exist`, `delete_security_solution_exist` | Security solution create/update (5.2.6) and deletion (5.2.7), default and CIS 1.2.0. | Changed candidates. Verify modern Defender event semantics and destination before any alias. |
+| `sqldatabase-databases-auditing-low-retention`, `sqldatabase-databases-threat-detection-low-retention`, `sqldatabase-servers-auditing-low-retention`, `sqldatabase-servers-threat-detection-low-retention` | 90 days in default and CIS 1.0.0. CIS 1.2.0 enables only the database threat detection variant with this threshold. | Changed candidates. Distinguish database and server policy, configured retention and destination, and legacy assessment modes. |
+| `storageaccount-access-keys-not-rotated` | 90 days in default and CIS 1.0.0. | Changed candidate. Require safe evidence, explicit shared-key state and verified ID semantics. |
+
+For the historic NSG conditions, a TCP-only selector excludes a UDP-only rule and vice versa. A wildcard protocol includes either
+under its own matching semantics. Public source candidates distinguish universal IPv4/IPv6 ranges, named service tags and scoped
+CIDRs. Missing source or protocol evidence is unknown. A syntactically matching deny or a shadowed allow is not established
+exposure. [Ticket 20](issues/20-identity-network-rules.md) keeps these boundary cases and any behavior differences in its evidence.
+
 | Historical rule ID | Proposed disposition | Stored profile levels | Ticket | Decision and evidence to verify |
 | --- | --- | --- | --- | --- |
 | `aad-guest-users` | C | warning / — / — / — | [20](issues/20-identity-network-rules.md) | Guest identity is context; prove risk from scoped privilege or review criteria. |
