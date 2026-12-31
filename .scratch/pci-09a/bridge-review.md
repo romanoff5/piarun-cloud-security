@@ -51,8 +51,9 @@ have to be decided again.
 The owner first decided to keep the access model rule and to ignore soft delete. After a check of Microsoft's documentation, the owner approved both changes.
 The [requirement](key-vault-rule-requirement.md) has the facts. The remaining IDs above have no decision.
 
-Since the change, both Key Vault rules answer almost like the earlier ones, as the first table says. They still have no alias, because the owner decided so before
-it. In the compared cases, the earlier rules flag every vault that the new ones flag, so the owner can decide again whether earlier exceptions apply.
+Since the change, both Key Vault rules answer almost like the earlier ones, as the first table says. In the compared cases, the
+earlier rules flag every vault that the new ones flag. The owner still decided on 2026-12-31 to keep them separate: they get no alias, and earlier exceptions
+for them have to be decided again.
 
 ## Verification
 
