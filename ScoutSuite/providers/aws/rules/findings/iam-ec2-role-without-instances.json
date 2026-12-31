@@ -14,7 +14,7 @@
         "and",
         ["iam.roles.id.instances_count", "equal", "0"],
         ["iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.", "withKey", "Service"],
-        ["iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.Service", "equal", "ec2.amazonaws.com"],
+        ["iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.Service", "containAtLeastOneOf", ["ec2.amazonaws.com", "ec2.amazonaws.com.cn"]],
         ["iam.roles.id.instances_inventory_status", "containNoneOf", ["failed", "regions_limited"]]
     ],
     "keys": [

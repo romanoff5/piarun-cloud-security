@@ -18,8 +18,8 @@ SEVERAL = {'ram-user-unused-api-key', 'ram-user-unused-console-password', 'ram-u
 TEXTS = {'computeengine-firewall-rule-' + name for name in (
     'allows-all-ports', 'allows-internal-traffic', 'allows-port-range', 'opens-all-ports-to-all',
     'opens-sensitive-port-to-all')}
-# The generator finds no text for this pattern. tests/contract/test_aws_network_repairs.py has all three answers.
-PATTERNS = {'route53-domain-transferlock-not-authorized'}
+# The generator finds no text for these patterns. The tests of the repairs for network and IAM have all three answers.
+PATTERNS = {'route53-domain-transferlock-not-authorized', 'iam-lightspin-user-action-denied-for-group'}
 # The condition names "daemonset" and the rule "daemon_set", so the value is always absent, and absence is flagged.
 ALWAYS = {'daemonset-container-allowing-privilege-escalation'}
 # They ask for a value at another object, for address ranges of the user, or for an argument that no ruleset gives.

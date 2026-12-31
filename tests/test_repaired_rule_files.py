@@ -96,14 +96,15 @@ def _report(owner, **changes):
     return {'iam': {'credential_reports': {'one': {name: value for name, value in row.items() if value is not Ellipsis}}}}
 
 
+# The rule does not ask about the password of the root user any more, whatever its state is (E-86, X-110).
 REPORTS = {
     'root without keys': (_report(ROOT), SECURE),
     'root with an old key': (_report(ROOT, access_key_1_active='true', access_key_1_last_used_date=LONG_AGO), INSECURE),
     'root with an old second key': (_report(ROOT, access_key_2_active='true', access_key_2_last_used_date=LONG_AGO), INSECURE),
     'root with a key in use': (_report(ROOT, access_key_1_active='true', access_key_1_last_used_date=FRESH), SECURE),
     'root with an unknown key': (_report(ROOT, access_key_1_active=..., access_key_1_last_used_date=LONG_AGO), UNKNOWN),
-    'root without a password state': (_report(ROOT, password_enabled=...), UNKNOWN),
-    'root with another password state': (_report(ROOT, password_enabled='no_information'), UNKNOWN),
+    'root without a password state': (_report(ROOT, password_enabled=...), SECURE),
+    'root with another password state': (_report(ROOT, password_enabled='no_information'), SECURE),
     'user with this password state': (_report('anna'), UNKNOWN),
     'user with an old password': (_report('anna', password_enabled='true'), INSECURE),
     'user without a password': (_report('anna', password_enabled='false'), SECURE),

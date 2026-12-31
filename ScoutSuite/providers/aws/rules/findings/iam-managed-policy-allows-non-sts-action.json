@@ -14,7 +14,7 @@
         "and",
         ["Effect", "equal", "Allow"],
         ["or", ["this", "withoutKey", "Action"], ["Action", "containAtLeastOneDifferentFrom", ["sts:AssumeRole"]]],
-        ["iam.policies.id.arn", "notContainString", "arn:aws:iam::aws:policy/aws-service-role"]
+        ["iam.policies.id.arn", "notContainString", ":iam::aws:policy/aws-service-role"]
     ],
     "arg_names": [
         "Service",

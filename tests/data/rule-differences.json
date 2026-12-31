@@ -894,5 +894,349 @@
     "digest": "34eebc169f16ec79",
     "reason": "The level changes, and nothing else",
     "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2222d9c4e88849e7",
+    "reason": "The rule names more fields as evidence, because the answer needs them",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f28bbfe0315c37a3",
+    "reason": "The rule names more fields as evidence, because the answer needs them",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2f528cd9e1c60b68",
+    "reason": "The rule names more fields as evidence, because the answer needs them",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a595de6348884951",
+    "reason": "The rule names more fields as evidence, because the answer needs them",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-assume-role-lacks-external-id-and-mfa",
+    "kind": "newly insecure",
+    "number": 37,
+    "digest": "c3753cf08ccaa556",
+    "reason": "Only Bool with true asks for MFA. BoolIfExists lets a request without this information through",
+    "decision": "E-86, X-112"
+  },
+  {
+    "rule": "iam-assume-role-lacks-external-id-and-mfa",
+    "kind": "exception",
+    "number": 4,
+    "digest": "eb8e15eb2cc74038",
+    "reason": "Only Bool with true asks for MFA. BoolIfExists lets a request without this information through",
+    "decision": "E-86, X-112"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "insecure becomes unknown",
+    "number": 4,
+    "digest": "cd9d3863f6104153",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "newly insecure",
+    "number": 74,
+    "digest": "008dbcbc8445db7c",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "newly unknown",
+    "number": 54,
+    "digest": "9e55eac3fe52f8e6",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "exception",
+    "number": 2,
+    "digest": "0c07e7511835dd6d",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-lightspin-user-action-denied-for-group",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "16ef77573cdda012",
+    "reason": "Patterns, any case of an action and every partition count",
+    "decision": "E-86, X-114, X-116"
+  },
+  {
+    "rule": "iam-lightspin-user-action-denied-for-group",
+    "kind": "exception",
+    "number": 1,
+    "digest": "5c4bced394562a97",
+    "reason": "Patterns, any case of an action and every partition count",
+    "decision": "E-86, X-114, X-116"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "478ad8205f948fcd",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "exception",
+    "number": 1,
+    "digest": "7c4c4a8da9a343bd",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "13f55a50638426b5",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "exception",
+    "number": 1,
+    "digest": "80b69e40f38b1a77",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-NotActions",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "9861df692470deec",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-NotActions",
+    "kind": "exception",
+    "number": 1,
+    "digest": "8d687a83aa8c362b",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-iam-PassRole",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "b2d7b7135f11c72f",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-iam-PassRole",
+    "kind": "exception",
+    "number": 1,
+    "digest": "fc977a4e53b68a42",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-sts-AssumeRole",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "302ff82108ffad2e",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-sts-AssumeRole",
+    "kind": "exception",
+    "number": 1,
+    "digest": "609e4b8206bdbe88",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "insecure is lost",
+    "number": 21,
+    "digest": "bba5a8e2ecfcfc56",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "7247ebd099608dce",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "newly unknown",
+    "number": 16,
+    "digest": "71a2ac091e4e1472",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "exception",
+    "number": 2,
+    "digest": "9741a323416fba5c",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "insecure is lost",
+    "number": 21,
+    "digest": "d7aeea947c8bc219",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3340c78825525640",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "newly unknown",
+    "number": 16,
+    "digest": "072f23f88544ceb5",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "exception",
+    "number": 2,
+    "digest": "3c4e7028d37159bb",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "newly unknown",
+    "number": 76,
+    "digest": "04ce6759d756b01f",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "insecure is lost",
+    "number": 2,
+    "digest": "1f37fcee2ee0b801",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "unknown looks clean",
+    "number": 2,
+    "digest": "a7c64580ac5f0e47",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "other item",
+    "number": 14,
+    "digest": "954a0811f804a1a2",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "exception",
+    "number": 3,
+    "digest": "1131b5fe5b945d60",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "newly insecure",
+    "number": 12,
+    "digest": "314704343c34466f",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "newly unknown",
+    "number": 76,
+    "digest": "ea21f6737ef5d6f4",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "insecure is lost",
+    "number": 2,
+    "digest": "ad5456b6901a2898",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "unknown looks clean",
+    "number": 2,
+    "digest": "9fa2eb9b7c6a1d3d",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "other item",
+    "number": 14,
+    "digest": "752bf5ed10d3c22c",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "exception",
+    "number": 3,
+    "digest": "da0fe199fae0484e",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "newly insecure",
+    "number": 12,
+    "digest": "9f7b1e93d931ee85",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "finding",
+    "number": 7,
+    "digest": "42f3b76eb5aed096",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
   }
 ]

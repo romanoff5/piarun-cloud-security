@@ -1,7 +1,12 @@
 {
-    "description": "Managed Policy Allows All Actions",
-    "rationale": "Providing full privileges instead of restricting to the minimum set of permissions that the principal requires exposes the resources to potentially unwanted actions.",
-    "remediation": "Ensure no managed policies are configured with <samp>Effect: Allow</samp>, <samp>Action: *</samp> and <samp>Resource: *</samp>",
+    "description": "Managed Policy That Allows Every Action on Every Resource",
+    "rationale": "Whoever has this policy controls the account: its data, its users and its logs. A few administrators need that much, so the question is who has it. The rule does not know this, and it does not see another policy that takes some of the rights away.",
+    "remediation": "In the IAM console, open the <b>Entities attached</b> tab of the policy. Ask for each user, group and role why it needs full access; leave it to a few administrators who sign in with MFA, and record an exception for them. Give the others a policy for their task first, and detach this one afterwards, so that no work stops. Make sure that somebody can still administer the account.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html"
+    ],
     "compliance": [
         {
             "name": "CIS Amazon Web Services Foundations",
@@ -14,57 +19,17 @@
             "reference": "1.22"
         }
     ],
-    "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
-        "https://aws.amazon.com/blogs/security/back-to-school-understanding-the-iam-policy-grammar/"
-    ],
     "dashboard_name": "Statements",
     "display_path": "iam.policies.id",
     "path": "iam.policies.id.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.policies.id.arn",
-            "notContainString",
-            "arn:aws:iam::aws:policy/aws-service-role"
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "and",
-            [
-                "iam.policies.id.PolicyDocument.Statement.id.",
-                "withKey",
-                "Action"
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id.Action",
-                "containAtLeastOneOf",
-                [
-                    "*",
-                    "*:*"
-                ]
-            ]
-        ],
-        [
-            "_INCLUDE_(conditions/policy-statement-poor-condition.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id"
-            ]
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.Resource",
-            "containAtLeastOneOf",
-            [
-                "*"
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["this", "withKey", "Action"],
+        ["Action", "containAtLeastOneOf", ["*", "*:*"]],
+        ["Resource", "containAtLeastOneOf", ["*"]],
+        ["this", "allowsEveryRequest", ""],
+        ["iam.policies.id.arn", "notContainString", ":iam::aws:policy/aws-service-role"]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

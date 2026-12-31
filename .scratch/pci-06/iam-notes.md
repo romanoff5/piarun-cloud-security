@@ -111,3 +111,65 @@ On 2026-12-31: all pages in `references`; in the IAM guide also `access_policies
 ### What I remember of the old rules
 
 I recognise the names of the files, the macros and the style of the paths as those of Scout Suite. I have a vague memory of short titles about the password policy, inline policies and `NotAction`. I looked nothing up and used none of it.
+
+## Batch 4: rules with repaired answers
+
+Nine complete rule files in `out/33/`, and three second versions in `out/33/repaired/`, where only `conditions` differ.
+
+### Corrections
+
+- **`iam-lightspin-user-action-denied-for-group`:** `iam:GenerateServiceLastAccessedDetails` and `iam:ListPoliciesGrantingServiceAccess` are no longer in the list of actions on users. AWS also checks them against the ARN of a group, so a refusal for the group works. Only `conditions` changed.
+- `iam:SimulatePrincipalPolicy` and `iam:GetContextKeysForPrincipalPolicy` also accept a group, but stay in the list, because they were reported before.
+- **`iam-managed-policy-allows-full-privileges`:** a statement that allows every action and has no entry `Resource`, for example because it has `NotResource`, is now unknown. It was secure, because the conditions asked first whether the entry is there. Without an entry `Action`, the statement stays secure. Only `conditions` changed.
+- **`iam-root-account-no-mfa` and `iam-root-account-no-hardware-mfa`:** a key or certificate whose status has no value no longer makes the root user look clean. If no credential is `true` and the password is `false`, the answer is now unknown. One credential that is `true` is enough for insecure, and MFA that is there still makes the answer secure. The requirement changed here. Only `conditions` changed.
+
+### Answered questions
+
+No question is open.
+
+1. **Actions with several resource types:** see the corrections.
+2. **`Principal` with `aws` in small letters:** unknown is right, because AWS writes `AWS`.
+3. **`Principal` as the text `*`:** secure in `iam-assume-role-lacks-external-id-and-mfa`. `iam-assume-role-policy-allows-all` reports it, unless a condition limits the callers.
+4. **Spelling and lists:** as in batch 3, another spelling is reported, and a list such as `["true"]` is unknown. The same holds for `sts:ExternalId`.
+5. **`N/A` and `no_information`:** the scan turns them into no value, so a password or key that nobody ever used is judged by the date on which it was set.
+
+### Given texts
+
+- **Repaired:** the remediation of `iam-managed-policy-for-role` and `iam-inline-policy-for-role`. It said that last-accessed data and policy generation show what is in use. AWS says on both pages that `iam:PassRole` is not tracked, and this is one of the two actions of these rules. I added the end of the last sentence: "except for iam:PassRole, which neither of them tracks". The rest is word for word the same.
+- The other two given remediations agree with their sources.
+
+### What I found
+
+- **Page for hardware MFA.** `id_credentials_mfa_enable-hw-for-root.html` is gone and leads to the start of the guide. Its replacement is `enable-hw-mfa-for-root.html`. It covers TOTP tokens only, so `enable-mfa-for-root.html` (all kinds) and `enable-fido-mfa-for-root.html` (security keys) are in the references too.
+- **`sts:ExternalId`** is not on `reference_policies_condition-keys.html`, but on `reference_policies_iam-condition-keys.html`. The source of the requirement stays, because it has the key for MFA. The external ID is explained in `confused-deputy.html`.
+- **Synchronized passkeys.** AWS lists them with security keys as one kind of MFA. The text for hardware MFA tells the reader to store the passkey on the key itself.
+- **Root keys of member accounts** can also be removed centrally by the organization.
+
+### Actions on users
+
+Read on **2026-12-31** in the [reference for IAM](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html), by a program, from the two tables of actions. They have 227 actions, and 50 of them name `user` as a resource type. 47 are asked with `containAtLeastOneAction`, and `iam:ListGroupsForUser` alone with `containAtLeastOneOf`. The other two are left out, see the corrections. `iam:AddUserToGroup` and `iam:RemoveUserFromGroup` name only `group`, and `iam:ListUsers` names nothing, so they are not in the list. If AWS adds an action, the list has to be renewed; patterns such as `iam:*User*` count anyway.
+
+### Conditions
+
+- **External ID:** for each of the two operators, there is no value, or no element that is not empty. `null`, `""` and `[]` count as "not asked for".
+- **MFA:** as in batch 3. A `Condition` with `null` counts as no condition here; in batch 3 it is unknown.
+- **Dates:** `olderThan` has no answer without a value, so a new key that nobody has used came out as unknown in my first version. The conditions now ask first whether there is a date.
+- **Credentials of the root user:** an `or` of five questions. The password is asked with `notMatch`, so that no value counts as a credential. The four keys and certificates are asked with `true`, which is unknown without a value.
+- **Exception for service-linked roles:** `notContainString`, which is met without an ARN.
+
+### Checks
+
+- **Conditions.** My evaluator from batches 1 to 3, with the missing operators added. About 180 000 combinations for the twelve files, no difference from the tables after the corrections. My expected answer for an absent `Resource` was wrong at first, like the conditions, so the engine found this one. They cover every row, absent and `null` entries, three partitions, and all arguments (`90` and `45`; both actions; user, group and role). `allowsEveryone`, `allowsEveryRequest` and `isCrossAccount` are simple in it and know only a few keys; `containAction` knows no table of actions. So these numbers test my conditions, not the operators. **The session for ticket 33 ran the batch in the engine of the product:** one outcome differed, see the corrections. Files that were corrected after this run have to run there again.
+- **First versions.** The 27 files and three notes of batches 1 to 3 had the same checksums after batch 4 as before. Later, one title and `NOTES-3.md` were corrected, see there.
+- **Given fields.** Compared by a program: unchanged, apart from the two repaired remediations.
+- **Titles.** All 36 in `out/33/` are different, and none is used elsewhere in `out/`.
+- **Equal words.** Compared with 106 pages of AWS and the requirement. Nine short phrases were reworded, and no six words in a row are left. A few phrases repeat between our own rules, and the two rules for wildcard resources share their remediation.
+- **References.** Every address leads to the page itself, and no rule has more than two beyond those of the requirement.
+
+### Pages read
+
+On 2026-12-31: all pages in `references`; in the IAM guide also `enable-virt-mfa-for-root`, `id_credentials_mfa`, `id_credentials_mfa_enable_fido`, `id_credentials_mfa_lost-or-broken`, `id_groups`, `id_root-enable-root-access`, `reference_policies_iam-condition-keys` and `reference_policies_evaluation-logic_policy-eval-denyallow`. Of the long ones, I read only the parts for these rules.
+
+### What I remember of the old rules
+
+I recognise the names of the files and the word `lightspin` in one of them. I have a vague memory of short titles about full privileges, `PassRole` and the MFA of the root user. I looked nothing up and used none of it.

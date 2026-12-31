@@ -1,130 +1,22 @@
 {
-    "description": "Cross-Account AssumeRole Policy Lacks External ID and MFA",
-    "rationale": "When authorizing cross-account role assumption, either an External ID or MFA should be required. If the role is intended for use by a service, an External ID can prevent \"confused deputy\" attacks. If the role is intended for use by an external user, then MFA will strengthen the authentication by requiring a second factor.",
+    "description": "Role Trust Statement for Another Account Without MFA or an External ID",
+    "rationale": "Whoever takes over the trusted identity in the other account, for example with a stolen access key, has this role too, because no second factor is demanded; an MFA condition with <code>BoolIfExists</code> lets such a key pass. If the other account belongs to a company that works for many customers, one of them could make it use your role, which an external ID prevents. If both accounts are yours, perhaps you need neither; the rule does not examine other conditions, for example one that asks for your organization.",
     "remediation": "For a third party, require a unique sts:ExternalId in the trust policy condition. For people in another account, require aws:MultiFactorAuthPresent. In both cases trust the specific role or user ARN, not the whole account, and remove the trust if it is no longer needed.",
     "references": [
-        "https://research.nccgroup.com/2019/12/18/demystifying-aws-assumerole-and-stsexternalid/",
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
     ],
     "dashboard_name": "Roles",
     "display_path": "iam.roles.id",
     "path": "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.",
-            "containAction",
-            "sts:AssumeRole"
-        ],
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal",
-            "withKeyCaseInsensitive",
-            "AWS"
-        ],
-        [
-            "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.AWS",
-            "isCrossAccount",
-            "_ACCOUNT_ID_"
-        ],
-        [
-            "or",
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.",
-                "withoutKey",
-                "Condition"
-            ],
-            [
-                "and",
-                [
-                    "or",
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition",
-                        "withoutKey",
-                        "Bool"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.Bool.",
-                        "withoutKey",
-                        "aws:MultiFactorAuthPresent"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.Bool.aws:MultiFactorAuthPresent",
-                        "notTrue",
-                        ""
-                    ]
-                ],
-                [
-                    "or",
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition",
-                        "withoutKey",
-                        "BoolIfExists"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.BoolIfExists.",
-                        "withoutKey",
-                        "aws:MultiFactorAuthPresent"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.BoolIfExists.aws:MultiFactorAuthPresent",
-                        "notTrue",
-                        ""
-                    ]
-                ]
-            ]
-        ],
-        [
-            "or",
-            [
-                "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.",
-                "withoutKey",
-                "Condition"
-            ],
-            [
-                "and",
-                [
-                    "or",
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition",
-                        "withoutKey",
-                        "StringEquals"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.StringEquals.",
-                        "withoutKey",
-                        "sts:ExternalId"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.StringEquals.sts:ExternalId",
-                        "empty",
-                        ""
-                    ]
-                ],
-                [
-                    "or",
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition",
-                        "withoutKey",
-                        "StringLike"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.StringLike.",
-                        "withoutKey",
-                        "sts:ExternalId"
-                    ],
-                    [
-                        "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Condition.StringLike.sts:ExternalId",
-                        "empty",
-                        ""
-                    ]
-                ]
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "sts:AssumeRole"],
+        ["Principal", "withKeyCaseInsensitive", "AWS"],
+        ["Principal.AWS", "isCrossAccount", "_ACCOUNT_ID_"],
+        ["or", ["Condition", "null", ""], ["and", ["or", ["Condition", "withoutKey", "Bool"], ["Condition.Bool", "withoutKey", "aws:MultiFactorAuthPresent"], ["Condition.Bool.aws:MultiFactorAuthPresent", "false", ""]], ["or", ["Condition.StringEquals.sts:ExternalId", "null", ""], ["not", ["Condition.StringEquals.sts:ExternalId", "containAtLeastOneDifferentFrom", [""]]]], ["or", ["Condition.StringLike.sts:ExternalId", "null", ""], ["not", ["Condition.StringLike.sts:ExternalId", "containAtLeastOneDifferentFrom", [""]]]]]]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

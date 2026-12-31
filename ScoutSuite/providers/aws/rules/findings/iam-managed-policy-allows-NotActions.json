@@ -13,7 +13,7 @@
         "and",
         ["Effect", "equal", "Allow"],
         ["this", "withKey", "NotAction"],
-        ["iam.policies.id.arn", "notContainString", "arn:aws:iam::aws:policy/aws-service-role"]
+        ["iam.policies.id.arn", "notContainString", ":iam::aws:policy/aws-service-role"]
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

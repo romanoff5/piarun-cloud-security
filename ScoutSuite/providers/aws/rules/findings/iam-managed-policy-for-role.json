@@ -1,72 +1,24 @@
 {
-    "description": "Managed Policy Allows \"_ARG_0_:_ARG_1_\" For All Resources",
-    "rationale": "Using \"*\" for the resource field might grant permissions to more resources than necessary, potentially introducing privilege escalation scenarios.",
-    "remediation": "Replace the \"*\" resource with the ARNs the identity needs, starting with sts:AssumeRole and iam:PassRole. For iam:PassRole, also add an iam:PassedToService condition. IAM last-accessed data and Access Analyzer policy generation show what is in use.",
+    "description": "Managed Policy That Allows _ARG_0_:_ARG_1_ With a Wildcard Resource",
+    "rationale": "With <code>iam:PassRole</code>, somebody can hand a role to a service of AWS, which then works with the rights of that role; with <code>sts:AssumeRole</code>, somebody takes on the role directly, if its trust policy agrees. This policy allows <code>_ARG_0_:_ARG_1_</code> for whatever the wildcard covers, which can include a role with far more rights than its holder has. The rule does not check which roles these are, and it leaves a statement for every action to another rule.",
+    "remediation": "Replace the \"*\" resource with the ARNs the identity needs, starting with sts:AssumeRole and iam:PassRole. For iam:PassRole, also add an iam:PassedToService condition. IAM last-accessed data and Access Analyzer policy generation show what is in use, except for iam:PassRole, which neither of them tracks.",
     "references": [
-        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
     ],
     "dashboard_name": "Statements",
     "display_path": "iam.policies.id",
     "path": "iam.policies.id.PolicyDocument.Statement.id",
     "conditions": [
         "and",
-        [
-            "iam.policies.id.arn",
-            "notContainString",
-            "arn:aws:iam::aws:policy/aws-service-role"
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.Effect",
-            "equal",
-            "Allow"
-        ],
-        [
-            "or",
-            [
-                "and",
-                [
-                    "iam.policies.id.PolicyDocument.Statement.id.",
-                    "withKey",
-                    "Action"
-                ],
-                [
-                    "iam.policies.id.PolicyDocument.Statement.id.Action",
-                    "containNoneOf",
-                    [
-                        "*",
-                        "*:*"
-                    ]
-                ]
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id.",
-                "withKey",
-                "NotAction"
-            ]
-        ],
-        [
-            "iam.policies.id.PolicyDocument.Statement.id.",
-            "containAction",
-            "_ARG_0_:_ARG_1_"
-        ],
-        [
-            "_INCLUDE_(conditions/policy-statement-any-resource.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id"
-            ]
-        ],
-        [
-            "_INCLUDE_(conditions/policy-statement-poor-condition.json)",
-            [
-                "_STATEMENT_"
-            ],
-            [
-                "iam.policies.id.PolicyDocument.Statement.id"
-            ]
-        ]
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "_ARG_0_:_ARG_1_"],
+        ["or", ["this", "withKey", "NotAction"], ["and", ["this", "withKey", "Action"], ["Action", "containNoneOf", ["*", "*:*"]]]],
+        ["_INCLUDE_(conditions/policy-statement-any-resource.json)", ["_STATEMENT_"], ["iam.policies.id.PolicyDocument.Statement.id"]],
+        ["this", "allowsEveryRequest", ""],
+        ["iam.policies.id.arn", "notContainString", ":iam::aws:policy/aws-service-role"]
     ],
     "key": "iam-managed-policy-allows-_ARG_0_-_ARG_1_",
     "keys": [
