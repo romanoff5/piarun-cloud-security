@@ -14,8 +14,11 @@ dedicated classifier use `aws-observed-fields-v1` and list the collected fields 
 
 - `resource`: the assessed resource. It is the rule's `path` or a prefix of it.
 - `fields`: each must match, otherwise the resource is `unknown` and the finding is `incomplete`. A dotted name reads a
-  nested value. The expected value is a type (`boolean`, `number`, `string`, `list`, `object`), a list of allowed values,
-  or `recorded` when any stored value will do, including null.
+  nested value. The expected value is a type (`boolean`, `number`, `string`, `text`, `list`, `object`), a list of allowed
+  values, or `recorded` when any stored value will do, including null.
+- `string` or `text`: `string` is for a value that AWS or a collector sets. It takes the words `unknown`, `failed`, `denied`,
+  `partial`, `unavailable` and `n/a`, in any case, for a value that could not be read. `text` is for text that a customer
+  chose, as a name: every text that is not empty was read. If one of these words is a real answer of AWS, list the values.
 - `applies` (optional): a resource that does not match is `not_applicable`, unless the rule flagged it. `absent` means
   that the field must not exist.
 

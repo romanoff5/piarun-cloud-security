@@ -14,7 +14,7 @@
     "evidence": {
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
         "fields": {
-            "name": "string",
+            "name": "text",
             "is_default_configuration": "boolean"
         }
     },

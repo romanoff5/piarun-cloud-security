@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## A security group can have any name (2026-12-31)
+
+- X-119 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 119](.scratch/pci-01r/issues/119-group-names.md), E-95.
+- **Before:** if one security group was called `unknown`, `failed`, `denied`, `partial`, `unavailable` or `n/a`, the findings of `ec2-unused-security-group` and `ec2-default-security-group-in-use` were incomplete, for all groups. **After:** these are names like any other. A group whose name was really not read is still incomplete. The same groups are reported as before.
+- The proof of a rule has a new type `text`, for text that a customer chose ([description](docs/modernization/RULE_EVIDENCE.md)). A separate writer changed the two rules from a [requirement](.scratch/pci-06/group-name-requirement.md), with [notes](.scratch/pci-06/group-name-notes.md).
+- No other rule has this fault. It was measured by replacing such texts in seven synthetic accounts and in made-up data for all AWS rules with a proof; the ticket has the numbers and the limits.
+- **Found, not repaired:** X-121, for the owner. A default security group can be called secure although a possible user of it was not read.
+- Inherited lines: 38,134, no change.
+- Checks, Python 3.14 on Windows: `tests/test_group_names.py` (44 cases, 16 fail with the code of before); the comparison of the rules (3,966 approved differences, 0 problems); the whole test suite in four processes (8,931 of 8,932 tests pass; the other one is about symbolic links and cannot run on this laptop). No recorded output changed. The CI has not run.
+- Limits: no live account was scanned. Rollback: revert the commit.
+
 ## Own code writes and reads the files of a report (2026-12-31)
 
 - [Ticket 40](.scratch/pci-01r/issues/40-results-writer.md) of phase PCI-07, approved for this ticket only. Commits: "Independent code writes and reads the files of a report" and "Every scan writes and reads its files with piarun".

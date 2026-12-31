@@ -1672,12 +1672,20 @@
     "decision": "E-91, decision D of E-68"
   },
   {
-    "rule": "ec2-default-security-group-in-use",
+    "rule": "ec2-unused-security-group",
     "kind": "setting",
     "number": 1,
-    "digest": "74f1b3b14d49ebe8",
-    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "E-91, decision D of E-68"
+    "digest": "dc5ab7c3fc7c20f3",
+    "reason": "X-119: the proof takes every name of a group, and nothing else changes",
+    "decision": "E-95"
+  },
+  {
+    "rule": "ec2-default-security-group-in-use",
+    "kind": "setting",
+    "number": 2,
+    "digest": "f9be4c005d1936d4",
+    "reason": "The numbers of old CIS versions are gone. X-119: the proof takes every name of a group",
+    "decision": "E-91, E-95"
   },
   {
     "rule": "ec2-default-security-group-with-rules",

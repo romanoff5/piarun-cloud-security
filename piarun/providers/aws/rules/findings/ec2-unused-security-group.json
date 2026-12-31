@@ -12,7 +12,7 @@
     "evidence": {
         "resource": "ec2.regions.id.vpcs.id.security_groups.id",
         "fields": {
-            "name": "string",
+            "name": "text",
             "usage_inventory_status": [
                 "complete"
             ]
