@@ -72,6 +72,8 @@ Guarded offline runs with Windows Python 3.14.4 and pytest 9.0.3, on `00c6addad`
 - **The review is by the author.** The session had read inherited collectors, so the ledger says `inherited-source`. It opened no inherited rule file and
   wrote no rule. Independent review of the new parts is pending in [ticket 29](issues/29-independent-review.md).
 
+Added on 2026-12-31: ticket 27 settled the limit of schema 1 and shows relations and disputed observations, see the [report review](report-review.md).
+
 ## Rollback
 
 Revert `00c6addad`. Nothing else uses the new modules. There is no pushed or integration SHA. [Ticket 49](../pci-01r/issues/49-aws-gate.md) still gates integration.

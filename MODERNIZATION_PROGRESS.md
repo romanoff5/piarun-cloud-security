@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Isolated Azure report verified (2026-12-31)
+
+- PCI-09A.27 adds an opt-in Azure command, tenant report, replay and exception handling in local `ticket-50` commit `d16096d97`. The earlier route stays the default and is unchanged. Each checked item has a path of its own, so an exception accepts one item and schema 1 keeps all evidence. The [report review](.scratch/pci-09a/report-review.md) has the evidence and limits.
+- 232 Azure tests and 328 subtests passed, with the shared schema, mapping and report tests. Architecture, provenance, inherited-line and import-boundary checks passed. Four collectors do not request tags. Independent review is pending. There is no pushed or integration SHA. Ticket 49 still gates integration.
+
 ## Local GCP import restored (2026-12-31)
 
 - `pkg_resources` is available again on the owner's computer with `setuptools 80.9.0`, so the shared schema and mapping contracts pass for all three providers. No dependency, pin, code or gate changed. M11 stays unverified there, because three installed SDKs are older than the pins. See the [environment evidence](.scratch/pci-09a/foundation-environment.md).
