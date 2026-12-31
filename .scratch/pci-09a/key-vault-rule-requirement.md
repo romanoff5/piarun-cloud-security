@@ -2,7 +2,7 @@
 
 [Programme charter](../pci-programme/spec.md) · [Writer requirements](rule-writer-requirements.md) · [Ticket 21](issues/21-compute-storage-vault-rules.md)
 
-Date: 2026-12-31. Status: approved by the owner, not assigned yet.
+Date: 2026-12-31. Status: approved by the owner and implemented in `1c07ff7d0`. A separate writer wrote the rules and their tests.
 
 An independent writer changes `piarun/rules/azure/vault.py` and its tests, under the [writer requirements](rule-writer-requirements.md). The writer opens
 only what they allow. No other rule, no collector and no rule ID changes.
@@ -24,7 +24,7 @@ The first line that fits decides about a vault that was read:
 | `enableSoftDelete` | `enablePurgeProtection` | Outcome |
 | --- | --- | --- |
 | `false` | Any | **Insecure**, because purge protection has no effect without soft delete |
-| Any | Missing, `null` or `false` | **Insecure** (today, missing and `null` are unknown) |
+| Any | Missing, `null` or `false` | **Insecure** |
 | Any | Another type, or a value that the collector left out as malformed | Unknown |
 | Another type, or left out as malformed | `true` | Unknown |
 | `true`, missing or `null` | `true` | Secure |
@@ -34,15 +34,15 @@ The first line that fits decides about a vault that was read:
 - Reason and remediation also fit a vault without soft delete.
 - Tests use answers in the form of ARM through the real collector, also for the malformed value. Without them, a dropped value would look like a missing one.
 
-**Risk today:** probably most vaults without the protection are unknown and not flagged. Somebody with the right to purge can delete such a vault and its
-keys for good before the retention period ends.
+**Risk:** somebody with the right to purge can delete a vault without the protection, and its keys, for good before the retention period ends. Before this
+change, such vaults were probably unknown and not flagged.
 
 ## `azure.key-vault.legacy-authorization-mode`
 
 | `enableRbacAuthorization` of a vault that was read | Outcome |
 | --- | --- |
 | `true` | Secure |
-| Missing, `null` or `false` | **Insecure** (today, missing and `null` are unknown) |
+| Missing, `null` or `false` | **Insecure** |
 | Another type, or a value that the collector left out as malformed | Unknown |
 
 The level stays "review". The points above about evidence, unread vaults and tests apply here too.
@@ -58,6 +58,14 @@ the vault nor the field. So a rule cannot tell which vault had the malformed val
 
 **Limit:** one malformed field of any vault, also a tag, makes the vaults without the setting in that subscription unknown and not flagged. The finding is
 incomplete then. To be exact, the collector has to name the vault and the field, which is a separate change without an assignment.
+
+A vault without readable `properties` is unknown. The requirement did not name this case, and the writer chose it.
+
+## Check
+
+The checking session compared 56 combinations of values with the tables in a probe of its own, without a difference. Eight safeguards of the rules were removed
+one at a time in copies, and a test failed for each. No text of the three Key Vault rules shares six consecutive words with an inherited rule of any provider.
+On the implemented code, 411 Azure tests, 481 subtests and the 76 shared tests passed, and all gates.
 
 ## To watch
 

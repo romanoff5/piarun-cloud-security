@@ -83,4 +83,4 @@ The owner then had the missing `tags` added to the network, compute, storage and
 The owner then had a separate session review this work and its confirmed findings repaired (2026-12-31), under the same limits.
 
 The owner decided about the four rules with different answers (2026-12-31), see the [bridge review](bridge-review.md#equivalence). The changes of two
-Key Vault rules are approved and not assigned yet. They need a separate writer.
+Key Vault rules were approved, and the owner started a separate writer session for them.

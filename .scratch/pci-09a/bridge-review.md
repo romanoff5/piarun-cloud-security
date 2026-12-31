@@ -31,8 +31,8 @@ This adds no API call, permission or credential.
 | Earlier rule | Isolated rule | Result |
 | --- | --- | --- |
 | `storageaccount-account-allowing-clear-text` | `azure.storage.non-https-transfer-allowed` | **Equivalent** on both routes in six cases: insecure, secure, missing value, denied, empty and mixed. Same accounts, level and incompleteness. Has an alias. |
-| `keyvault-not-recoverable` | `azure.key-vault.purge-protection-disabled` | Different. The earlier rule flags missing evidence, and also looks at soft delete. |
-| `keyvault-rbac-authorization-disabled` | `azure.key-vault.legacy-authorization-mode` | Different level, and the earlier rule flags missing evidence. |
+| `keyvault-not-recoverable` | `azure.key-vault.purge-protection-disabled` | Different only if soft delete is not reported and purge protection is on: the earlier rule flags such a vault. |
+| `keyvault-rbac-authorization-disabled` | `azure.key-vault.legacy-authorization-mode` | Same outcomes, different level. |
 | `sqldatabase-databases-no-transparent-data-encryption` | `azure.sql.database-tde-disabled` | Different. The earlier rule flags a missing state. |
 | `appservice-http-allowed` | `azure.app-service.https-only-disabled` | Different level, and the isolated rule also checks slots. |
 | `sqldatabase-servers-no-ad-admin-configured`, `storageaccount-soft-delete-enabled` | Entra administrator, Blob recovery profile | Not compared. No alias. |
@@ -43,13 +43,16 @@ have to be decided again.
 
 | Isolated rule | Decision |
 | --- | --- |
-| `azure.key-vault.purge-protection-disabled` | Change: a setting that Azure does not report is insecure, and so is a vault with soft delete off. Not implemented yet. |
-| `azure.key-vault.legacy-authorization-mode` | Change: a setting that Azure does not report counts as access policies. The level stays "review". Not implemented yet. |
+| `azure.key-vault.purge-protection-disabled` | Change: a setting that Azure does not report is insecure, and so is a vault with soft delete off. Implemented in `1c07ff7d0`. |
+| `azure.key-vault.legacy-authorization-mode` | Change: a setting that Azure does not report counts as access policies. The level stays "review". Implemented in `1c07ff7d0`. |
 | `azure.sql.database-tde-disabled` | Keep. A missing state is unknown. |
 | `azure.app-service.https-only-disabled` | Keep, with slots and level "warning" |
 
 The owner first decided to keep the access model rule and to ignore soft delete. After a check of Microsoft's documentation, the owner approved both changes.
 The [requirement](key-vault-rule-requirement.md) has the facts. The remaining IDs above have no decision.
+
+Since the change, both Key Vault rules answer almost like the earlier ones, as the first table says. They still have no alias, because the owner decided so before
+it. In the compared cases, the earlier rules flag every vault that the new ones flag, so the owner can decide again whether earlier exceptions apply.
 
 ## Verification
 
