@@ -1,6 +1,7 @@
 # 24 — Defender and monitoring rules
 
 Status: needs-triage
+Isolated status: implemented and verified offline (5 rules). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [02](02-coverage-requirements.md), [17](17-defender-collector.md), [18](18-monitor-collector.md)

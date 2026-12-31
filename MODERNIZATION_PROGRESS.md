@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Isolated Azure rules verified (2026-12-31)
+
+- PCI-09A.20–25 delivered 64 independent Azure rules across 12 services in local `ticket-50` commit `72d0534c224d`. The isolated catalogue includes 28 rules without optional policies. The [rule review](.scratch/pci-09a/rule-review.md) records independent authorship, tests, and remaining coverage gaps. Legacy profiles and exceptions are unchanged.
+- The guarded Azure regression passed 121 tests and 258 subtests. Architecture, provenance, inherited-line and import-boundary checks passed. The known GCP `pkg_resources` failure remains a separate environment blocker. There is no pushed or integration SHA. Ticket 49 still gates formal acceptance and production integration.
+
 ## Isolated Azure collectors verified (2026-12-31)
 
 - The [isolated review](.scratch/pci-09a/collector-review.md) records 70 stable operation declarations and the independent repair of ARM identity projection, continuation controls and collector traversal. Local `ticket-50` commits are `2250caa9`, `331d03aa` and `cbaa6f14`. Compatibility identifiers and other providers are unchanged.

@@ -1,6 +1,7 @@
 # 20 — Entra, RBAC and network rules
 
 Status: needs-triage
+Isolated status: implemented and verified offline (9 rules). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [02](02-coverage-requirements.md), [08](08-entra-collector.md), [09](09-rbac-collector.md), [10](10-network-collector.md)
