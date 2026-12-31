@@ -15,6 +15,17 @@ Older documents may still name the former repository, its branch `master`, or co
 - Checks, Python 3.14 on Windows: `tests/contract/test_aws_display_filters.py` (31 cases, eight fail with the filters of before); the page in a browser, with a made-up account; the comparison of the rules (3,789 approved differences, 0 problems); the whole test suite in five processes (8,501 of 8,517 tests pass at once). 15 compare recorded output: only the page itself, with the new text about passwords, and one description of a filter differ, and their digests are new. One is about symbolic links and cannot run on this laptop, a missing Windows right, the same before. The ledger, boundary, inherited line, rule text and architecture gates pass.
 - Limits: no live account was scanned. Rollback: revert the commit.
 
+## The CI notices a changed look of the report (2026-12-31)
+
+- [Ticket 39](.scratch/pci-01r/issues/39-visual-regression-gate.md), the first of PCI-07, E-93. The owner approved this ticket only; the others of the phase have no plan yet.
+- **Before:** nothing compared the look of the HTML report. **After:** the gate `report_appearance` compares 17 views in both themes at 1440, 768 and 390 pixels with [approved images](docs/design/REFERENCE_IMAGES.md). It fails for one different pixel, a missing image, browser or font, and names view, theme and width. The report itself did not change.
+- The browser is the headless shell 156.0.8078.4 of the pinned Playwright 1.64.1, and the fonts are those of Ubuntu 24.04. Both are checked by SHA-256. The online setup of the Linux CI downloads 126 MB more. No new Python dependency.
+- The results in the report are a fixed synthetic file, so a new rule or another text of a rule changes no image. 102 images have 6.7 MB in Git, and each approved change of all pages adds as much.
+- `tools/ci.py` downloads through `tools/ci_downloads.py` now, `actionlint` too, with the same checksums.
+- Commits `2fa0c70ee` (gate) and `c6a230bd2` (images); the branch `ticket-39` had `c6a230bd2`. Checks: [CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52977843627) with every gate green on Linux and Windows; the whole test suite in four processes on Windows with Python 3.14 (8,500 of 8,501 pass; the other one is about symbolic links and cannot run on this laptop, as before); the ledger, boundary, inherited line and architecture gates.
+- No file is governed by the [ledger](docs/pci/PROVENANCE-GOVERNANCE.md), so there is no entry. The number of inherited lines does not change.
+- Limits: one AWS sample, Linux fonts, no print view and no other provider. Rollback: revert the commits; nothing depends on them.
+
 ## Two lists of AWS are up to date (2026-12-31)
 
 - X-106 and X-108 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 115](.scratch/pci-01r/issues/115-lists-of-aws.md), E-88. **Accounts can have new findings of level "warning".**

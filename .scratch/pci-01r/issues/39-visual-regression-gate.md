@@ -1,8 +1,8 @@
 # 39 — Visual regression gate
 
-Status: claimed
+Status: done
 Phase: PCI-07. Size: M. Blocked by: nothing; phase PCI-04 is done.
-Approval: owner, 2026-12-31, for this ticket only. The other tickets of PCI-07 have no plan yet.
+Approval: owner, 2026-12-31, for this ticket only, with the download, the images in Git and the artifact (E-93). Done on 2026-12-31. The other tickets of PCI-07 have no plan yet.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -48,6 +48,16 @@ Not in scope: redesign.
 
 - An approved change replaces the reference image in its own commit.
 - The checks of the design system stay.
+
+## Result (2026-12-31)
+
+- The gate `report_appearance` of the offline CI compares 102 images of 17 views, on Linux. [Reference images](../../../docs/design/REFERENCE_IMAGES.md) says what is fixed and how to approve a change.
+- The images were made on Ubuntu 24.04 in WSL with the fixed browser and fonts. GitHub's Linux runner, another computer, draws them without a difference: [CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/52977843627), green on Linux and Windows.
+- A trial with a real change: the border colour of the badge "Good" in the dark theme, changed by 3 of 255 in red, gives 15 failures. Each names view, theme and width. No image of the light theme fails.
+- The self-test in each run finds a changed colour, a title moved by one pixel and a missing icon, in both themes, and no difference between two equal runs.
+- The checks of the design system are unchanged. `tools/capture_report_screens.py` uses the same list of views and stays a review aid.
+
+**Limits:** one AWS sample; no print view, SQLite page buttons or other providers. The upload of the images after a failed run has not happened yet; only the workflow validator has checked it.
 
 ## Rollback
 
