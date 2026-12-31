@@ -82,11 +82,11 @@ def test_a_report_that_is_being_made_is_waited_for():
 @pytest.mark.parametrize('answers, requests, statuses', [
     ({'GenerateCredentialReport': {'State': 'STARTED'}}, (3, 0), []),
     ({'GenerateCredentialReport': denied()}, (1, 0), ['denied']), ({'GetCredentialReport': denied()}, (1, 1), ['denied']),
-    ({'GetCredentialReport': error('ReportNotPresent', 410)}, (1, 1), [])],
+    ({'GetCredentialReport': error('ReportNotPresent', 410)}, (1, 1), ['failed'])],
     ids=['never ready', 'not allowed to make', 'not allowed to read', 'gone'])
 def test_a_missing_report_leaves_no_rows(answers, requests, statuses):
     service, gaps, account = collect(answers=answers)
     assert service['credential_reports'] == {}
     assert (account.requests['iam:GenerateCredentialReport'], account.requests['iam:GetCredentialReport']) == requests
     assert [gap[0] for gap in gaps] == statuses
-    assert account.messages == ('ReportNotPresent' not in str(answers))
+    assert account.messages
