@@ -7,23 +7,6 @@
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "1.1"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "1.1"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "1.1"
-        }
-    ],
     "dashboard_name": "Root account",
     "path": "iam.credential_reports.id",
     "conditions": [

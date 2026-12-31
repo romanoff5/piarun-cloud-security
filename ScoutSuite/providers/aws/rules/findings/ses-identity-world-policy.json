@@ -13,7 +13,7 @@
     "path": "ses.regions.id.identities.id.policies.id.Statement.id",
     "key": "ses-identity-world-_ARG_0_-policy",
     "arg_names": [
-        "SES action"
+        "Allowed action without prefix, such as SendEmail"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

@@ -2,18 +2,6 @@
     "description": "VPC Peering Route Covers a Whole Peer VPC",
     "rationale": "A route table in this Region sends traffic for a complete CIDR block of the peer VPC to the peering connection. Every resource in the associated subnets can then reach the whole peer network, as far as security groups and network ACLs allow. Narrow routes limit what a compromised workload can reach.",
     "remediation": "Replace the route with routes to the subnets or hosts that the peering is needed for.",
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "4.5"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "4.4"
-        }
-    ],
     "dashboard_name": "Peering connections",
     "path": "vpc.regions.id.peering_connections.id",
     "conditions": [

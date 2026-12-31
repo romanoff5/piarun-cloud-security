@@ -18,7 +18,7 @@
         "s3.buckets.id.policy.Statement.id.Principal"
     ],
     "arg_names": [
-        "Action shortname",
+        "Short action name in the rule ID, such as Get",
         "Service:Action"
     ],
     "evidence_policy": "aws-observed-fields-v1",

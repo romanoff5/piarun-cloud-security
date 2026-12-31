@@ -11,9 +11,9 @@
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id",
     "key": "ec2-security-group-opens-plaintext-port-_ARG_0_",
     "arg_names": [
-        "Network protocol name",
-        "Transport protocol name",
-        "Port number"
+        "Usual service on the port, such as Telnet",
+        "Transport protocol: TCP or UDP",
+        "Port number, such as 23"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

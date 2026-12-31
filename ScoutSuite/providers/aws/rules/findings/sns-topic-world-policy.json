@@ -12,7 +12,7 @@
     "path": "sns.regions.id.topics.id.Policy.Statement.id",
     "key": "sns-topic-world-_ARG_0_-policy",
     "arg_names": [
-        "SNS action"
+        "Allowed action without its prefix, such as Publish"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

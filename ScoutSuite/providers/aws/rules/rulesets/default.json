@@ -1,5 +1,5 @@
 {
-    "about": "This ruleset consists of numerous rules that are considered standard. The rules enabled range from violations of well-known security best practices to gaps resulting from less-known security implications of provider-specific mechanisms. Additional rules exist, some of them requiring extra-parameters to be configured, and some of them being applicable to a limited number of users.",
+    "about": "The scan uses this ruleset if you name no other. It has rules for each AWS service that the scan reads. A few are off, because they flag what is intended in many accounts, or because they need a list from you, for example your own networks.",
     "rules": {
         "securityhub-standard-status-unhealthy.json": [
             {
@@ -1105,7 +1105,7 @@
                 "args": [
                     "AllUsers",
                     "read",
-                    "Bucket world-listable (anonymous)",
+                    "Object List Open to Anyone on the Internet",
                     "warning"
                 ],
                 "enabled": true,
@@ -1115,7 +1115,7 @@
                 "args": [
                     "AllUsers",
                     "read_acp",
-                    "Bucket's permissions world-readable (anonymous)",
+                    "Bucket ACL Readable by Anyone on the Internet",
                     "warning"
                 ],
                 "enabled": true,
@@ -1125,7 +1125,7 @@
                 "args": [
                     "AllUsers",
                     "write",
-                    "Bucket world-writable (anonymous)",
+                    "Upload of New Objects Open to Anyone on the Internet",
                     "danger"
                 ],
                 "enabled": true,
@@ -1135,7 +1135,7 @@
                 "args": [
                     "AllUsers",
                     "write_acp",
-                    "Bucket's permissions world-writable (anonymous)",
+                    "Bucket ACL Changeable by Anyone on the Internet",
                     "danger"
                 ],
                 "enabled": true,
@@ -1145,7 +1145,7 @@
                 "args": [
                     "AuthenticatedUsers",
                     "read",
-                    "Bucket world-listable",
+                    "Object List Open to Every AWS Account",
                     "danger"
                 ],
                 "enabled": true,
@@ -1155,7 +1155,7 @@
                 "args": [
                     "AuthenticatedUsers",
                     "read_acp",
-                    "Bucket's permissions world-readable",
+                    "Bucket ACL Readable by Every AWS Account",
                     "warning"
                 ],
                 "enabled": true,
@@ -1165,7 +1165,7 @@
                 "args": [
                     "AuthenticatedUsers",
                     "write",
-                    "Bucket world-writable",
+                    "Upload of New Objects Open to Every AWS Account",
                     "danger"
                 ],
                 "enabled": true,
@@ -1175,7 +1175,7 @@
                 "args": [
                     "AuthenticatedUsers",
                     "write_acp",
-                    "Bucket's permissions world-writable",
+                    "Bucket ACL Changeable by Every AWS Account",
                     "danger"
                 ],
                 "enabled": true,

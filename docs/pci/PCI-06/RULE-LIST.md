@@ -35,7 +35,7 @@ A level says how much is still between the configuration and the damage. It does
 ## Questions for the owner: approved
 
 1 row has a level that does not fit its reason, of 50 at first: `iam-unused-credentials-not-disabled` with 45 days, which only a profile of our own has, so it stays. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of the tickets 33 to 36, which have no proposal in the list any more. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
-[AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default`, `detailed` and `cis-1.2.0`; our own profiles keep their levels.
+[AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default` and `detailed`, and were for `cis-1.2.0`, which ticket 38 retired; our own profiles keep their levels.
 
 | ID | Rules | Today | Approved | Why | Ticket |
 |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ What may be taken from a source is in the [plan](../../../.scratch/pci-06/spec.m
 | AWS documentation, `docs.aws.amazon.com` | Not versioned; "latest" on the day above. CC BY-SA 4.0 | Facts and links for all rows |
 | AWS Security Hub user guide, part of it | Same | Severity as a comparison for the levels, not as their source |
 | NIST SP 800-63B-4 | Page of 2025-08-26 | Question L2 |
-| CIS Amazon Web Services Foundations Benchmark | 1.2.0 and 7.1.0 by control number | Mappings. No text. Not opened for this list |
+| CIS Amazon Web Services Foundations Benchmark | 7.1.0 by control number. Old versions are not supported (E-91) | Mappings. No text. Not opened for this list |
 
 **Limits**
 

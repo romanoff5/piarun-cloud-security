@@ -7,23 +7,6 @@
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html",
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-digest-file-structure.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "2.2"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "2.2"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "2.2"
-        }
-    ],
     "dashboard_name": "Configurations",
     "display_path": "cloudtrail.regions.id.trails.id",
     "path": "cloudtrail.regions.id.trails.id",

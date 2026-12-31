@@ -12,7 +12,7 @@
     "path": "ec2.regions.id.vpcs.id.instances.id",
     "key": "ec2-instance-type-_STRIPDOTS_(_ARG_0_)",
     "arg_names": [
-        "Type of EC2 instance (e.g. t2.micro)"
+        "Flagged instance type, such as t2.micro"
     ],
     "conditions": [
         "and",

@@ -6,23 +6,6 @@
         "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
         "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "2.8"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "2.8"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "2.8"
-        }
-    ],
     "dashboard_name": "Keys",
     "display_path": "kms.regions.id.keys.id",
     "path": "kms.regions.id.keys.id",

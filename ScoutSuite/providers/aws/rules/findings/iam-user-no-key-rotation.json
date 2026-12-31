@@ -7,23 +7,6 @@
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "1.4"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "1.4"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "1.4"
-        }
-    ],
     "dashboard_name": "Access keys",
     "display_path": "iam.users.id",
     "path": "iam.users.id.AccessKeys.id",
@@ -34,8 +17,8 @@
     ],
     "key": "iam-user-no-_ARG_0_-key-rotation.json",
     "arg_names": [
-        "Key status",
-        "Rotation period"
+        "Status of the checked keys: Active or Inactive",
+        "Highest accepted key age in days, such as 90"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

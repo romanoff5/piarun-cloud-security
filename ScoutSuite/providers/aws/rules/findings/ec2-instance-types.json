@@ -12,8 +12,8 @@
     "path": "ec2.regions.id.vpcs.id.instances.id",
     "key": "ec2-instance-type-_STRIPDOTS_(_ARG_0_)",
     "arg_names": [
-        "Display name of types of instances",
-        "Type of EC2 instances that may not be used."
+        "List name in the rule ID, such as beefy",
+        "Flagged instance types, such as [\"g3.4xlarge\"]"
     ],
     "conditions": [
         "and",

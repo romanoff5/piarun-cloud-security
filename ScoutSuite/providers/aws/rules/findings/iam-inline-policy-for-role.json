@@ -24,7 +24,7 @@
         "iam._ARG_0_s.id.inline_policies.id.name"
     ],
     "arg_names": [
-        "IAM entity type",
+        "Policy holder: user, group or role",
         "Service",
         "Action"
     ],

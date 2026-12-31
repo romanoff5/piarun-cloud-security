@@ -7,23 +7,6 @@
         "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/changing-security-group.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "4.4"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "4.4"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "4.3"
-        }
-    ],
     "dashboard_name": "Rulesets",
     "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id",

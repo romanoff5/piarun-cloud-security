@@ -7,23 +7,6 @@
         "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-basics.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "4.3"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "4.3"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "2.9"
-        }
-    ],
     "dashboard_name": "Subnets",
     "path": "vpc.regions.id.vpcs.id.subnets.id",
     "id_suffix": "no_flowlog",

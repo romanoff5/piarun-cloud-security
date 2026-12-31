@@ -8,23 +8,6 @@
         "https://docs.aws.amazon.com/config/latest/developerguide/manual-setup.title.html",
         "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
     ],
-    "compliance": [
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.0.0",
-            "reference": "2.5"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.1.0",
-            "reference": "2.5"
-        },
-        {
-            "name": "CIS Amazon Web Services Foundations",
-            "version": "1.2.0",
-            "reference": "2.5"
-        }
-    ],
     "dashboard_name": "Regions",
     "path": "config.regions.id",
     "id_suffix": "NotConfigured",

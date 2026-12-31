@@ -16,7 +16,7 @@
     ],
     "key": "iam-inline-_ARG_0_-policy-allows-non-sts-action",
     "arg_names": [
-        "IAM entity type",
+        "Policy holder: user, group or role",
         "Service",
         "Action"
     ]

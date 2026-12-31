@@ -48,7 +48,7 @@
     ],
     "key": "iam-inline-_ARG_0_-policy-allows-full-privileges",
     "arg_names": [
-        "IAM entity type"
+        "Policy holder: user, group or role"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

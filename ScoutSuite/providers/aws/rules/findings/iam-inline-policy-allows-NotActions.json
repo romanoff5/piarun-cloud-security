@@ -11,7 +11,7 @@
     "path": "iam._ARG_0_s.id.inline_policies.id.PolicyDocument.Statement.id",
     "key": "iam-inline-_ARG_0_-policy-allows-NotActions",
     "arg_names": [
-        "IAM entity type"
+        "Policy holder: user, group or role"
     ],
     "evidence_policy": "aws-observed-fields-v1",
     "evidence": {

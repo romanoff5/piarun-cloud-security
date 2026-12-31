@@ -13,7 +13,7 @@ from tests.fixtures import ROOT
 PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
 
 
-def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
+def test_cis_7_1_0_partial_profile_is_explicit():
     profile = json.loads(PROFILE.read_text(encoding='utf-8'))
     assert profile['benchmark']['version'] == '7.1.0'
     assert profile['benchmark']['coverage'] == 'partial'
@@ -21,10 +21,18 @@ def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
     assert len(profile['control_mappings']) == len(profile['rules']) == 44
     assert profile['control_mappings']['ec2-instance-imdsv1-enabled.json'][0]['control_id'] == '6.7'
     assert profile['control_mappings']['iam-password-policy-minimum-length.json'][0]['control_id'] == '2.8'
-    assert (ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json').exists()
     ruleset = Ruleset('aws', str(PROFILE))
     assert ruleset.benchmark['version'] == '7.1.0'
     assert ruleset.control_mappings['ec2-instance-imdsv1-enabled.json']
+
+
+def test_no_rule_or_ruleset_names_an_old_cis_version():
+    """Owner, 2026-12-31: old versions are not supported. Asking for the former ruleset is an error and no other ruleset."""
+    rules = PROFILE.parents[1]
+    named = {path.name for path in rules.rglob('*.json') if '"compliance"' in path.read_text(encoding='utf-8')}
+    assert named == set() and [path.name for path in rules.glob('rulesets/cis*')] == [PROFILE.name]
+    with pytest.raises(FileNotFoundError):
+        Ruleset('aws', 'cis-1.2.0')
 
 
 def test_partial_profile_emits_candidate_control_without_claiming_compliance():

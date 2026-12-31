@@ -1,5 +1,5 @@
 {
-    "about": "Default set of filters",
+    "about": "Selections of resources for the report, for example roles open to another account. You can show each selection alone. A selection is not a finding and does not say that something is wrong.",
     "rules": {
         "ec2-instance-with-open-nacls.json": [
             {

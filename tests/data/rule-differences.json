@@ -242,18 +242,18 @@
   {
     "rule": "default.json",
     "kind": "ruleset",
-    "number": 60,
-    "digest": "bc4cd031a226b244",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87"
+    "number": 67,
+    "digest": "b8afeba82c12133e",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E"
   },
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 61,
-    "digest": "34ea296a352f9823",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87"
+    "number": 68,
+    "digest": "aa2ae968d03f6014",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",
@@ -330,130 +330,130 @@
   {
     "rule": "cloudtrail-no-encryption-with-kms",
     "kind": "setting",
-    "number": 1,
-    "digest": "7394798296a78e52",
-    "reason": "The level changes, and nothing else",
-    "decision": "L1 of E-71"
+    "number": 2,
+    "digest": "35414fda45b1b316",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L1 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-aws-configuration-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "472e5c269064bb16",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "f5fda8e84cdc6897",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-cloudtrail-configuration-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "bb798b93089122de",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "bf09663755353514",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-cmk-deletion",
     "kind": "setting",
-    "number": 1,
-    "digest": "5977a6f1a2e7135f",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "da57cfca3d2cd91b",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-console-authentication-failures",
     "kind": "setting",
-    "number": 1,
-    "digest": "12f3a3563e49c305",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "d3606c2baa2b7b7d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-iam-policy-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "86a6962ec342c6f7",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "ea690d7e3d0f3a3c",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-nacl-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "1837cd385e3de483",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "4eeeb6890cdac7ed",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-network-gateways-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "a4a0637ccbe25ec1",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "cb55b1f1f42a9c2b",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-root-usage",
     "kind": "setting",
-    "number": 1,
-    "digest": "8c15d76ea3c8bcd5",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "d2c0b09057d377da",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-route-table-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "6342475a4b6de366",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "a306626aa7f88541",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-s3-policy-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "599f6baf41bab05f",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "a5f142cd4a271a17",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-security-group-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "51d5fb10f76f82d8",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "4041c56cfe1915b4",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-signin-without-mfa",
     "kind": "setting",
-    "number": 1,
-    "digest": "b24073571ed0799f",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "7fcf87d169f7112a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-unauthorized-api-calls",
     "kind": "setting",
-    "number": 1,
-    "digest": "a911dd33b1500494",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "8347fae9950b4b3f",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "logs-no-alarm-vpc-changes",
     "kind": "setting",
-    "number": 1,
-    "digest": "0cb644db1f36cf15",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 2,
+    "digest": "eb538dc787074402",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L5 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "cis-1.2.0.json",
     "kind": "ruleset",
-    "number": 26,
-    "digest": "5681379564a0c0a6",
-    "reason": "26 levels change",
-    "decision": "L1, L2, L3 and L5 of E-71"
+    "number": 1,
+    "digest": "07e73f881f83274b",
+    "reason": "26 levels change. The ruleset is retired",
+    "decision": "L1, L2, L3 and L5 of E-71, E-91"
   },
   {
     "rule": "cloudformation-stack-with-role",
@@ -466,122 +466,122 @@
   {
     "rule": "cloudtrail-no-encryption-with-kms",
     "kind": "finding",
-    "number": 40,
-    "digest": "3a074a96a538ce91",
-    "reason": "The level changes, and nothing else",
-    "decision": "L1 of E-71"
+    "number": 69,
+    "digest": "23c3b51d2c35954a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L1 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-aws-configuration-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "4fc7baec421cda58",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "d7d8371451bf3264",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-cloudtrail-configuration-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "080bdb460af72fdd",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "ec048ce8f90c3088",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-cmk-deletion",
     "kind": "finding",
-    "number": 15,
-    "digest": "9c9bdce73a5254d3",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "0c72f43207c861ce",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-console-authentication-failures",
     "kind": "finding",
-    "number": 15,
-    "digest": "a8af3a7fd7fd0c20",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "bcaf7b6fca1bf4fc",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-iam-policy-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "f6f4cdbc8e53a753",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "2dfcc3134a56351e",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-nacl-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "020aac67f9f201b4",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "8209bf9a1b58f98c",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-network-gateways-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "a3a335e63c8dba27",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "5a7b51142d3b659c",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-root-usage",
     "kind": "finding",
-    "number": 15,
-    "digest": "ab6d37909a71affe",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "d9596baedc3d4f62",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-route-table-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "a6cf8f1d8022da8e",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "d32794e9c1804343",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-s3-policy-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "5f0161d2dc20ca1b",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "d6ba722660e5761f",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-security-group-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "ba6f11624eac5d9f",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "1eaae82e796135c6",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-signin-without-mfa",
     "kind": "finding",
-    "number": 15,
-    "digest": "72847b4f4ba144de",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "c780eeefe6b0d95d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-unauthorized-api-calls",
     "kind": "finding",
-    "number": 15,
-    "digest": "4487f96bde7ee926",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "45ad23dadaeb1a96",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "logs-no-alarm-vpc-changes",
     "kind": "finding",
-    "number": 15,
-    "digest": "e1bd3d98543e7cc1",
-    "reason": "The level changes, and nothing else",
-    "decision": "L5 of E-71"
+    "number": 30,
+    "digest": "81ce6b0f5121426b",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "aws-security-focused-2026-11.json",
@@ -786,18 +786,18 @@
   {
     "rule": "ec2-instance-type-t2micro",
     "kind": "setting",
-    "number": 1,
-    "digest": "f807b2d520d90b32",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 2,
+    "digest": "7596bf7e68734f21",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "ec2-instance-type-beefy",
     "kind": "setting",
-    "number": 1,
-    "digest": "7a41cd742b575f0c",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 2,
+    "digest": "5c55aac389123828",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "ec2-security-group-whitelists-aws",
@@ -922,34 +922,34 @@
   {
     "rule": "iam-root-account-no-hardware-mfa",
     "kind": "setting",
-    "number": 1,
-    "digest": "2222d9c4e88849e7",
-    "reason": "The rule names more fields as evidence, because the answer needs them",
-    "decision": "E-86, X-111"
+    "number": 2,
+    "digest": "4f5402115e52ff1d",
+    "reason": "The rule names more fields as evidence, because the answer needs them. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-111, E-91, decision D of E-68"
   },
   {
     "rule": "iam-root-account-no-mfa",
     "kind": "setting",
-    "number": 1,
-    "digest": "f28bbfe0315c37a3",
-    "reason": "The rule names more fields as evidence, because the answer needs them",
-    "decision": "E-86, X-111"
+    "number": 2,
+    "digest": "4e48fa7c7fff872f",
+    "reason": "The rule names more fields as evidence, because the answer needs them. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-111, E-91, decision D of E-68"
   },
   {
     "rule": "iam-unused-credentials-not-disabled",
     "kind": "setting",
-    "number": 2,
-    "digest": "949beedfa069d197",
-    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes",
-    "decision": "E-86, X-109; L3 of E-71"
+    "number": 4,
+    "digest": "13e5c306105ea462",
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-109; L3 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-unused-credentials-not-disabled (1)",
     "kind": "setting",
-    "number": 1,
-    "digest": "a595de6348884951",
-    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes",
-    "decision": "E-86, X-109; L3 of E-71"
+    "number": 3,
+    "digest": "535c5babdc8b8cf8",
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-109; L3 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-assume-role-lacks-external-id-and-mfa",
@@ -1258,10 +1258,10 @@
   {
     "rule": "iam-root-account-no-mfa",
     "kind": "finding",
-    "number": 7,
-    "digest": "42f3b76eb5aed096",
-    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
-    "decision": "E-86, X-111"
+    "number": 22,
+    "digest": "0e7024b2ca8fea72",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell. The numbers of old CIS versions are gone",
+    "decision": "E-86, X-111, E-91"
   },
   {
     "rule": "iam-human-user-with-managed-policies",
@@ -1306,26 +1306,26 @@
   {
     "rule": "iam-inline-group-policy-allows-non-sts-action",
     "kind": "setting",
-    "number": 1,
-    "digest": "0dd1e9baf44abfa9",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 2,
+    "digest": "7ca2d51ba93fbba9",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-inline-role-policy-allows-non-sts-action",
     "kind": "setting",
-    "number": 1,
-    "digest": "afa6a59452a8e479",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 2,
+    "digest": "0d6c12a0af309573",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-inline-user-policy-allows-non-sts-action",
     "kind": "setting",
-    "number": 1,
-    "digest": "768f3f34543330ef",
-    "reason": "The level changes, and nothing else",
-    "decision": "L4 of E-71"
+    "number": 2,
+    "digest": "838f5877bb1a745a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-managed-policy-allows-non-sts-action",
@@ -1338,18 +1338,18 @@
   {
     "rule": "iam-password-policy-expiration-threshold",
     "kind": "setting",
-    "number": 1,
-    "digest": "e1c5418384effd29",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 3,
+    "digest": "b9e22ad8087d193b",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-minimum-length",
     "kind": "setting",
-    "number": 1,
-    "digest": "3b75532aabcfd281",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 3,
+    "digest": "7125535d04eb93eb",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-no-expiration",
@@ -1362,66 +1362,66 @@
   {
     "rule": "iam-password-policy-no-lowercase-required",
     "kind": "setting",
-    "number": 1,
-    "digest": "d8f34a4d93bba949",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 2,
+    "digest": "7903004a1f8da2d1",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-no-number-required",
     "kind": "setting",
-    "number": 1,
-    "digest": "9fac5e81ae72cdd0",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 2,
+    "digest": "75154c850f1b9582",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-no-symbol-required",
     "kind": "setting",
-    "number": 1,
-    "digest": "26d3d5dac279f6b5",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 2,
+    "digest": "babd404f729403a0",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-no-uppercase-required",
     "kind": "setting",
-    "number": 1,
-    "digest": "90d68bbef04afedd",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 2,
+    "digest": "a0e975a55e39289d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-password-policy-reuse-enabled",
     "kind": "setting",
-    "number": 1,
-    "digest": "295f9da3efff9581",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 2,
+    "digest": "9f3fd82bb568e2eb",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-root-account-used-recently",
     "kind": "setting",
-    "number": 1,
-    "digest": "e7a2f4ea4ba429bc",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 2,
+    "digest": "2e9c156d1d75c1d9",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-user-no-Active-key-rotation",
     "kind": "setting",
-    "number": 1,
-    "digest": "821f9ab38e4e05b5",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 3,
+    "digest": "5528b557a472a0c6",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-user-with-managed-policies",
     "kind": "setting",
-    "number": 1,
-    "digest": "05cca784819ade36",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 3,
+    "digest": "e2d045acd9124604",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
   },
   {
     "rule": "iam-assume-role-no-mfa",
@@ -1466,18 +1466,18 @@
   {
     "rule": "iam-password-policy-expiration-threshold",
     "kind": "finding",
-    "number": 50,
-    "digest": "44fb6d090b49a031",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 81,
+    "digest": "cef899dcfc368c89",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-minimum-length",
     "kind": "finding",
-    "number": 37,
-    "digest": "33303063e46843eb",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 58,
+    "digest": "ec158b6ffbbc16ad",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-no-expiration",
@@ -1490,74 +1490,74 @@
   {
     "rule": "iam-password-policy-no-lowercase-required",
     "kind": "finding",
-    "number": 21,
-    "digest": "d12551b206a9785e",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 42,
+    "digest": "fdf35e0cbd31f64d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-no-number-required",
     "kind": "finding",
-    "number": 21,
-    "digest": "149eb382ec9691d4",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 42,
+    "digest": "59cd611f277b6c39",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-no-symbol-required",
     "kind": "finding",
-    "number": 21,
-    "digest": "87477cbbc5a8790e",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 42,
+    "digest": "c178fcb1bb900f7a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-no-uppercase-required",
     "kind": "finding",
-    "number": 21,
-    "digest": "19f5985136402a0e",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 42,
+    "digest": "ddae0daed872a354",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-password-policy-reuse-enabled",
     "kind": "finding",
-    "number": 37,
-    "digest": "e3567ed87430b7a8",
-    "reason": "The level changes, and nothing else",
-    "decision": "L2 of E-71"
+    "number": 58,
+    "digest": "05165cad266b2561",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
   },
   {
     "rule": "iam-root-account-used-recently",
     "kind": "finding",
-    "number": 23,
-    "digest": "88a4e30d8d95aae4",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 40,
+    "digest": "e3001a876c0c073e",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
   },
   {
     "rule": "iam-user-no-Active-key-rotation",
     "kind": "finding",
-    "number": 21,
-    "digest": "af845400f4005581",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 36,
+    "digest": "4ade5e8ab04a86d5",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
   },
   {
     "rule": "iam-user-with-managed-policies",
     "kind": "finding",
-    "number": 28,
-    "digest": "06b2d266634c9f03",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 47,
+    "digest": "f86a2cef752db02d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
   },
   {
     "rule": "iam-unused-credentials-not-disabled",
     "kind": "finding",
-    "number": 10,
-    "digest": "43731915dd905d4d",
-    "reason": "The level changes, and nothing else",
-    "decision": "L3 of E-71"
+    "number": 18,
+    "digest": "ae1bf9d8a56ee84d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
   },
   {
     "rule": "ec2-ebs-volume-not-encrypted",
@@ -1622,5 +1622,837 @@
     "digest": "83a10d097ee2cbe0",
     "reason": "The level changes to danger, and nothing else. The comparison took the level from another ruleset until ticket 38",
     "decision": "E-68, decision F, X-13"
+  },
+  {
+    "rule": "cloudtrail-no-cloudwatch-integration",
+    "kind": "setting",
+    "number": 1,
+    "digest": "46b383b81fe49e28",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-log-file-validation",
+    "kind": "setting",
+    "number": 1,
+    "digest": "03ab638b1e33db16",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-logging",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5f7cae241850a777",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "config-recorder-not-configured",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d6432b67245239a6",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-default-security-group-in-use",
+    "kind": "setting",
+    "number": 1,
+    "digest": "74f1b3b14d49ebe8",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-default-security-group-with-rules",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5baad7bf54288f9a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
+    "kind": "setting",
+    "number": 2,
+    "digest": "a35ff370c3588b26",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
+    "kind": "setting",
+    "number": 2,
+    "digest": "222a350b00cf992e",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-MySQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "58d772764c8fcf49",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-DNS-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "9af5abfeba83e272",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-MongoDB-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "bfc7ee6781307143",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-MsSQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "8675c6f699fdc7e7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-Oracle DB-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "0b2364748163e29c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-PostgreSQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "d6cdc3374066abff",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-RDP-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "bc971cca60d8e4e1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "4696bd3b4c343694",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-NFS-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "464f2a7ec4c515bc",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SMTP-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "71efc8445ddf8e6d",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-plaintext-port-FTP",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ecb0810a9f0c9628",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-plaintext-port-Telnet",
+    "kind": "setting",
+    "number": 1,
+    "digest": "44bf12c90a2da6af",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a289737ca44de520",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "setting",
+    "number": 1,
+    "digest": "4adc431432b91384",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9a50c3fd0d5d6e33",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "cac5535fd51a8505",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2e038cbfc1e339be",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "1a4c034166cdd291",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "87c286f91f64b552",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "857ffc7a962c6c7a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d5a843c11e2ff284",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "00998cdeec8fd76b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f9ae1dbd09f645e1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "setting",
+    "number": 1,
+    "digest": "55f8fdfb80b85228",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-no-support-role",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9711fdcd486cc4f1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-root-account-with-active-keys",
+    "kind": "setting",
+    "number": 1,
+    "digest": "15cef38a1d151cc3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-no-Inactive-key-rotation",
+    "kind": "setting",
+    "number": 2,
+    "digest": "99f5e8898fe70837",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-unused-access-key-initial-setup",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d4911091e0c89eef",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-with-inline-policies",
+    "kind": "setting",
+    "number": 2,
+    "digest": "aaadd48f7d2df522",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-without-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "fb39c3ec197a02c3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "kms-cmk-rotation-disabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d4fae833eb4e70ea",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ff583661909472b7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Delete-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a3388f89ef3872e8",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Get-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "aee8ba8c6fb7d4a9",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-List-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "4642077fdea5ed40",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Put-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "94a239b0cc1e8bfe",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-policy-star",
+    "kind": "setting",
+    "number": 2,
+    "digest": "575e93e77e17b49b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ses-identity-world-SendEmail-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0ca7adce4f891daf",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ses-identity-world-SendRawEmail-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f418f1d69bc82ce2",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-Publish-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5e498e5b4e4f30c1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-Subscribe-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "948227da739df560",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-AddPermission-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d448e970ae7ac012",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-RemovePermission-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3a5739de59c9c724",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-GetTopicAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f875508c4ae3a069",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-SetTopicAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f8b7b2cf37f8c8e3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-ListSubscriptionsByTopic-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "6bfb98d58990da41",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-DeleteTopic-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f4b5a47f929ae9fb",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-SendMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "93ad66f229db21a3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-ReceiveMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "b4eab8c58e159155",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-PurgeQueue-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "15583f99c72f53db",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-DeleteMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0df351feb037681f",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-ChangeMessageVisibility-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e0b1c3c9266ed38a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3648b43e016bd798",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueUrl-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3c583465a6d5fd6c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-custom-network-acls-allow-all-ingress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "394fc1a4d70848cb",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-custom-network-acls-allow-all-egress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "dc86547725b0ad6b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-default-network-acls-allow-all-ingress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e1b344a9d0cdf57e",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-default-network-acls-allow-all-egress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "674b9dca9fe50a78",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-routing-tables-with-peering",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a7d442ce677e242c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-allow-all-ingress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "189ff886c15c349b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-allow-all-egress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "465cd396f23fd5f7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-default-ingress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3da5da59d83ccca3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-default-egress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "66b091fe96956f7e",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-without-flow-log",
+    "kind": "setting",
+    "number": 1,
+    "digest": "706c8367ccc542f4",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-cloudwatch-integration",
+    "kind": "finding",
+    "number": 27,
+    "digest": "c45a27f067cb0290",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "cloudtrail-no-log-file-validation",
+    "kind": "finding",
+    "number": 27,
+    "digest": "6faeb812fdcaa827",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "cloudtrail-no-logging",
+    "kind": "finding",
+    "number": 27,
+    "digest": "c14b205f4c9cf0c6",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "config-recorder-not-configured",
+    "kind": "finding",
+    "number": 15,
+    "digest": "dc86c21eeb0b7510",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-default-security-group-in-use",
+    "kind": "finding",
+    "number": 27,
+    "digest": "453b03a41a967b2d",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-default-security-group-with-rules",
+    "kind": "finding",
+    "number": 27,
+    "digest": "a334319e68e44655",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
+    "kind": "finding",
+    "number": 29,
+    "digest": "c419e6abf208598f",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
+    "kind": "finding",
+    "number": 29,
+    "digest": "78ddc6a68952c9be",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-MySQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "16305591e6ed6c26",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-DNS-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "50ba9d8355c5acfe",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-MongoDB-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "2ba1dba3e5f9de06",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-MsSQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "9ba241490595beb2",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-Oracle DB-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "97a0fa1bda03f6b7",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-PostgreSQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "bf068ad172990edf",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-RDP-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "ad5c9aabeb0d21ec",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "457cfc528ab5baf0",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-NFS-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "e384ca6ed1f38806",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SMTP-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "6f6805b4a8e47472",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "finding",
+    "number": 16,
+    "digest": "15cefc573dcfbb63",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-no-support-role",
+    "kind": "finding",
+    "number": 15,
+    "digest": "75aa3dcf75b41582",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "finding",
+    "number": 15,
+    "digest": "c18c6d7350b5d1de",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-root-account-with-active-keys",
+    "kind": "finding",
+    "number": 15,
+    "digest": "9aa6010dfa3de98e",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-no-Inactive-key-rotation",
+    "kind": "finding",
+    "number": 15,
+    "digest": "5f10cf662be3a066",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-unused-access-key-initial-setup",
+    "kind": "finding",
+    "number": 16,
+    "digest": "ed4d1f810c736c92",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-with-inline-policies",
+    "kind": "finding",
+    "number": 19,
+    "digest": "d023adb99e21ecd7",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-without-mfa",
+    "kind": "finding",
+    "number": 19,
+    "digest": "cb9d32d30e55fb7d",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "kms-cmk-rotation-disabled",
+    "kind": "finding",
+    "number": 15,
+    "digest": "8020402b9f456e57",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "finding",
+    "number": 16,
+    "digest": "698299a37deb02be",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "s3-bucket-world-policy-star",
+    "kind": "finding",
+    "number": 19,
+    "digest": "46bfc29393a61d44",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "vpc-routing-tables-with-peering",
+    "kind": "finding",
+    "number": 15,
+    "digest": "0ac4d85d48e91076",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "vpc-subnet-without-flow-log",
+    "kind": "finding",
+    "number": 15,
+    "digest": "cca47024a0b7d84d",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "finding",
+    "number": 8,
+    "digest": "005d151c028fcd83",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
   }
 ]

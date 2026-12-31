@@ -10,8 +10,8 @@
     "path": "vpc.regions.id.vpcs.id.subnets.id",
     "key": "vpc-subnet-with-allow-all-_ARG_0_-acls",
     "arg_names": [
-        "Direction of traffic (ingress or egress)",
-        "Corresponding target (source or destination)"
+        "Traffic direction: ingress or egress",
+        "Remote end: source (ingress), destination (egress)"
     ],
     "id_suffix": "bad_nacls",
     "evidence_policy": "aws-observed-fields-v1",

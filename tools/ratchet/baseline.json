@@ -1606,7 +1606,7 @@
   },
   "tests/test_cis71_rc4_additions.py": {
    "": {
-    "file_lines": 216
+    "file_lines": 214
    },
    "test_s3_effective_bpa_and_securityhub_state_fail_closed": {
     "function_lines": 63
