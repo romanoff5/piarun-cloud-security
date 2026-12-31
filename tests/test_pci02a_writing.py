@@ -7,14 +7,14 @@ from pathlib import Path
 import pytest
 
 from piarun.contracts import files as contract_files
+from ScoutSuite.bridge.report_files import ReportFiles, load_exceptions
 from ScoutSuite.output import atomic_file, html
-from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
+from ScoutSuite.output.utils import prompt_for_overwrite
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.fixtures import ROOT
 
 
-ENCODERS = [JavaScriptEncoder, SqlLiteEncoder]
 EARLIER = {'services': {'s3': {'buckets': {'one': {'name': 'one'}}}}}
 
 
@@ -27,35 +27,40 @@ def contents(root):
     return {path.name: path.read_bytes() for path in folder(root).iterdir()}
 
 
-@pytest.fixture(params=ENCODERS)
-def encoder(request, tmp_path):
-    encoder = request.param('demo', str(tmp_path))
-    encoder.save_to_file(EARLIER, 'RESULTS', True, False)
-    return encoder
+def results(**changes):
+    return {**EARLIER, 'collection_status': {'status': 'success', 'complete': True, 'issues': []}, **changes}
+
+
+@pytest.fixture(params=['json', 'sqlite'])
+def files(request, tmp_path):
+    files = ReportFiles(tmp_path, 'demo', request.param)
+    files.save(results(), {}, [], lambda _: True)
+    return files
 
 
 def fail(*_, **__):
     raise OSError(28, 'No space left on device')
 
 
-@pytest.mark.parametrize('payload', [{'services': object.__new__(type('Slots', (), {'__slots__': ()}))},
-                                     {'services': float('nan')}, ['not a mapping']])
-def test_unusable_results_leave_the_earlier_file(encoder, tmp_path, payload):
+@pytest.mark.parametrize('changes', [{'services': object.__new__(type('Slots', (), {'__slots__': ()}))},
+                                     {'services': float('nan')}])
+def test_unusable_results_leave_the_earlier_file(files, tmp_path, changes):
     before = contents(tmp_path)
-    with pytest.raises((TypeError, ValueError)):
-        encoder.save_to_file(payload, 'RESULTS', True, False)
+    with pytest.raises(ValueError):
+        files.save(results(**changes), {}, [], lambda _: True)
     assert contents(tmp_path) == before
 
 
 @pytest.mark.parametrize('stage', ['fsync', 'replace'])
-def test_a_full_disk_leaves_the_earlier_file(encoder, tmp_path, monkeypatch, stage):
-    before = contents(tmp_path)
+def test_a_full_disk_leaves_the_earlier_page(tmp_path, monkeypatch, stage):
+    """The page. tests/contract/test_scan_files.py has the same for the data files."""
+    page = tmp_path / 'demo.html'
+    atomic_file.write_text(page, 'earlier')
     monkeypatch.setattr(atomic_file.os, stage, fail)
-    with pytest.raises(OSError):
-        encoder.save_to_file({'services': {}}, 'RESULTS', True, False)
+    with pytest.raises(OSError, match='No space'):
+        atomic_file.write_text(page, 'later')
     monkeypatch.undo()
-    assert contents(tmp_path) == before
-    assert encoder.load_from_file('RESULTS')['services'] == EARLIER['services']
+    assert [path.name for path in tmp_path.iterdir()] == ['demo.html'] and page.read_text(encoding='utf-8') == 'earlier'
 
 
 def test_a_short_file_is_noticed(tmp_path, monkeypatch):
@@ -66,10 +71,10 @@ def test_a_short_file_is_noticed(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize('answer, kept', [('n', True), ('y', False)])
-def test_the_user_decides_about_an_existing_file(encoder, tmp_path, monkeypatch, answer, kept):
+def test_the_user_decides_about_an_existing_file(files, tmp_path, monkeypatch, answer, kept):
     before = contents(tmp_path)
     monkeypatch.setattr(builtins, 'input', lambda: answer)
-    assert encoder.save_to_file({'services': {}}, 'RESULTS', False, False) is not kept
+    files.save(results(services={}), {}, [], lambda path: prompt_for_overwrite(path, False))
     assert (contents(tmp_path) == before) is kept
 
 
@@ -95,10 +100,9 @@ def test_a_failed_write_ends_the_scan_with_109(tmp_path, monkeypatch, result_for
 def test_text_outside_ascii_survives(tmp_path):
     path = tmp_path / 'exceptions.js'
     path.write_bytes('exceptions =\n{"s3": {"rule": ["s3.buckets.Größe-日本"]}}'.encode())
-    loaded = JavaScriptEncoder().load_from_file('EXCEPTIONS', str(path), True)
+    loaded = load_exceptions(str(path))
     assert loaded == {'s3': {'rule': ['s3.buckets.Größe-日本']}}
-    encoder = JavaScriptEncoder('demo', str(tmp_path))
-    encoder.save_to_file(loaded, 'EXCEPTIONS', True, False)
+    ReportFiles(tmp_path, 'demo').save(results(), loaded, [], lambda _: True)
     written = (folder(tmp_path) / 'scoutsuite_exceptions_demo.js').read_bytes()
     assert written.startswith(b'exceptions =\n') and json.loads(written.partition(b'\n')[2]) == loaded
 

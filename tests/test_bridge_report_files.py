@@ -10,7 +10,6 @@ from piarun.contracts import SchemaError
 from ScoutSuite.bridge.collected import as_data
 from ScoutSuite.bridge.report_files import NOT_REPORTED, REPORTED, ReportFiles, fields_of
 from ScoutSuite.core.findings_report import load_results
-from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
 from tests.contract.mapping import report
@@ -55,24 +54,26 @@ def test_no_secret_from_a_provider_or_a_saved_report():
     assert fields_of(SimpleNamespace(**secret)) == fields_of(secret) == {'account_id': '1'}
 
 
-@pytest.mark.parametrize('result_format, encoder', [('json', JavaScriptEncoder), ('sqlite', SqlLiteEncoder)])
-@pytest.mark.parametrize('debug', [False, True])
-def test_the_files_are_those_of_the_earlier_writer(tmp_path, result_format, encoder, debug):
-    """As long as the earlier writer is the way back."""
-    exceptions, errors = {'s3': {'a': ['s3.ä'], 'b': []}}, [{'service': 's3', 'exception': 'ä'}]
+@pytest.mark.parametrize('result_format', ['json', 'sqlite'])
+@pytest.mark.parametrize('debug, indent', [(False, None), (True, 4)])
+def test_the_form_of_the_files_stays(tmp_path, result_format, debug, indent):
+    """The bytes that reports had before piarun wrote them. Other programs read these files too."""
+    exceptions, errors = {'s3': {'b': [], 'a': ['s3.ä']}}, [{'service': 's3', 'exception': 'ä'}]
     payload = {**report(), 'credentials': SECRET, 'odd': {'z', 'a'}}
-    ReportFiles(tmp_path / 'new', 'demo', result_format).save(payload, exceptions, errors, lambda _: True, debug)
-    encoder('demo', str(tmp_path / 'old')).save_to_file(payload, 'RESULTS', True, debug)
-    for kind, content in (('EXCEPTIONS', exceptions), ('ERRORS', errors)):
-        JavaScriptEncoder('demo', str(tmp_path / 'old')).save_to_file(content, kind, True, debug or kind == 'ERRORS')
-    new, old = ({path.name: path for path in (tmp_path / side).rglob('*') if path.is_file()} for side in ('new', 'old'))
-    assert set(new) == set(old) and len(new) == 3
-    for name in new:
-        if name.endswith('.db'):
-            assert ReportFiles(tmp_path / 'old', 'demo', 'sqlite').load_from_file('RESULTS') == load_results(new[name])
-            assert encoder('demo', str(tmp_path / 'new')).load_from_file('RESULTS') == load_results(new[name])
-        else:
-            assert new[name].read_bytes() == old[name].read_bytes()
+    ReportFiles(tmp_path, 'demo', result_format).save(payload, exceptions, errors, lambda _: True, debug)
+    found = {path.name: path.read_bytes() for path in (tmp_path / 'scoutsuite-results').iterdir()}
+
+    def text(content, indent):
+        return json.dumps(content, sort_keys=True, separators=(',', ': '), indent=indent).encode('ascii') + b'\n'
+
+    results = {**report(), 'odd': ['a', 'z']}
+    assert found.pop('scoutsuite_exceptions_demo.js') == b'exceptions =\n' + text(exceptions, indent)
+    assert found.pop('scoutsuite_errors_demo.json') == text(errors, 4)
+    if result_format == 'json':
+        assert found == {'scoutsuite_results_demo.js': b'scoutsuite_results =\n' + text(results, indent)}
+    else:
+        assert set(found) == {'scoutsuite_results_demo.db'}
+        assert load_results(tmp_path / 'scoutsuite-results/scoutsuite_results_demo.db') == results
 
 
 def test_an_unknown_field_of_a_saved_report_stays(tmp_path):

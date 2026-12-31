@@ -76,7 +76,7 @@ removal, at the latest with ticket 41. For collectors the owner chose removal in
 
 ## Rollback
 
-Revert the commit of the switch, "Every scan writes and reads its files with piarun". The returned lines need an approved entry in `rollbacks`.
+Revert "The inherited writer of the report files is deleted" first, and then the commit of the switch, "Every scan writes and reads its files with piarun". The returned lines need an approved entry in `rollbacks`.
 
 ## Result (2026-12-31)
 
@@ -88,7 +88,8 @@ Revert the commit of the switch, "Every scan writes and reads its files with pia
   102 images cannot change.
 - **Not written any more:** results without a status, or with a claim that their gaps contradict. No recorded scan is concerned.
 - **New gap `UnreadableValue`,** where an SDK object shows no fields. No recorded scan has one.
-- Inherited lines: 38,185 before, 38,169 after. `ScoutSuite/output/result_encoder.py` is not used by a scan any more and still counts.
+- Inherited lines: 38,185 before, 38,134 after.
+- **The inherited writer is deleted** (owner, 2026-12-31), before a scan with the installed version. The tests that used it now test the new writer and state the form of the files themselves.
 
 **Limits**
 
@@ -97,5 +98,3 @@ Revert the commit of the switch, "Every scan writes and reads its files with pia
 - A process that is killed while the files change places can leave the results of one scan beside the exceptions of the other. Each file is complete.
 - Old SQLite values are read about as fast as 1.5 MB in a second.
 - The errors of an earlier scan stay beside a scan without errors: X-120.
-
-**Open, for the owner:** when may `result_encoder.py` with its tests go? Proposed: after one real scan with the installed version, at the latest with ticket 41.

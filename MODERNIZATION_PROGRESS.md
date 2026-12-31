@@ -13,7 +13,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - Inherited lines: 38,185 before, 38,169 after; PCI-07 5,946 and 5,938.
 - Checks, Python 3.14 on Windows: four new files of contract tests and `tests/test_bridge_report_files.py`; 19 scans compared with the code of before; the browser, SQLite server, pipeline and budget gates; the whole test suite in eight processes (8,881 of 8,887 tests pass). Of the other six, none passes on `main` on this laptop either: one needs the right to make symbolic links, two have a name that is too long for Windows, and three need newer SDKs of Azure and Google Cloud than are installed here. The ledger, boundary, inherited line and architecture gates pass.
 - Limits: no live account was scanned. The appearance gate and the headless check of hostile content need Linux and have not run; the sample report of the first is byte for byte that of before. The CI has not run. Found: X-120, open, low.
-- Rollback: revert the second commit. The former writer stays in the tree until the owner agrees to its removal.
+- **The former writer is deleted** (owner, 2026-12-31), in a commit of its own; nothing used it any more. Its tests now test the new writer. The whole suite ran again, with the same six failures (8,882 of 8,888 tests pass). Inherited lines: 38,134; PCI-07 5,903.
+- Rollback: revert the commit of the deletion, and then the second commit.
 
 ## Two rules of ACM and SES, and the status "review" (2026-12-31)
 

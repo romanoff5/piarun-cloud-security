@@ -7,10 +7,10 @@ from types import SimpleNamespace
 
 import pytest
 
+from ScoutSuite.bridge.report_files import ReportFiles
 from ScoutSuite.core.exceptions import RuleExceptions
 from ScoutSuite.core.findings_report import (
     COLUMNS, compare_results, finding_rows, load_results, to_csv, to_jsonl, to_ocsf, to_sarif)
-from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from ScoutSuite.report_tools import main
 
 VOLUME = 'ec2.regions.eu-west-1.volumes.vol-1'
@@ -125,11 +125,11 @@ def test_sarif_and_ocsf_outcomes(level, status, kind, sarif_level, compliance):
     assert event['finding_info']['uid'] == result['partialFingerprints']['scoutsuiteFinding/v1']
 
 
-@pytest.mark.parametrize('encoder,name', [(JavaScriptEncoder, 'scoutsuite_results_demo.js'),
-                                          (SqlLiteEncoder, 'scoutsuite_results_demo.db')])
-def test_saved_reports_load_in_both_formats(encoder, name, tmp_path):
-    results = report(finding([VOLUME]))
-    encoder('demo', str(tmp_path)).save_to_file(results, 'RESULTS', True, False)
+@pytest.mark.parametrize('result_format,name', [('json', 'scoutsuite_results_demo.js'),
+                                                ('sqlite', 'scoutsuite_results_demo.db')])
+def test_saved_reports_load_in_both_formats(result_format, name, tmp_path):
+    results = report(finding([VOLUME]), collection_status={'status': 'partial', 'complete': False, 'issues': [gap()]})
+    ReportFiles(tmp_path, 'demo', result_format).save(results, {}, [], lambda _: True)
     path = tmp_path / 'scoutsuite-results' / name
     assert finding_rows(load_results(path)) == finding_rows(results)
 
