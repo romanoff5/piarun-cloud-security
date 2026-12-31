@@ -1,0 +1,38 @@
+{
+  "component": "Azure infrastructure collector synthetic fixtures",
+  "ticket": ".scratch/pci-09a/issues/10-network-collector.md",
+  "date": "2026-12-31",
+  "kind": "contract-test",
+  "files": [
+    "tests/pci09a_infrastructure/__init__.py",
+    "tests/pci09a_infrastructure/fixtures.py",
+    "tests/pci09a_infrastructure/test_network_compute.py",
+    "tests/pci09a_infrastructure/test_storage_keyvault.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/10-network-collector.md",
+      "used_for": "Approved scope and synthetic acceptance cases"
+    },
+    {
+      "type": "sdk-model",
+      "reference": ".scratch/pci-09a/infrastructure-operations.md",
+      "used_for": "Microsoft ARM response shapes"
+    }
+  ],
+  "decisions": [
+    "Use strict mock transport and verify resource projections, scoped gaps and secret-field exclusion."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate collector writer; integration reviewer tightened fixture wiring and exact expected scope",
+    "input": "Approved scope, the independent Azure contracts and Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The independent writer relied on requirements, owned contracts and disclosed Microsoft sources."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector author",
+  "limits": "Verified with synthetic fixtures only. Does not assert production or full cross-provider acceptance."
+}

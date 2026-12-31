@@ -1,0 +1,1 @@
+"""Infrastructure collector acceptance fixtures."""

@@ -1,0 +1,38 @@
+{
+  "component": "Azure network, compute, storage and vault declarations",
+  "ticket": ".scratch/pci-09a/issues/10-network-collector.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/azure/collectors/network.py",
+    "piarun/providers/azure/collectors/compute.py",
+    "piarun/providers/azure/collectors/storage.py",
+    "piarun/providers/azure/collectors/keyvault.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/10-network-collector.md through 13-keyvault-collector.md",
+      "used_for": "Resource and evidence scope"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": ".scratch/pci-09a/infrastructure-operations.md",
+      "used_for": "Pinned stable schemas, field allowlists and management-plane permissions"
+    }
+  ],
+  "decisions": [
+    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Separate infrastructure author",
+    "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+  },
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "limits": "Key Vault diagnostics are explicitly unsupported."
+}
