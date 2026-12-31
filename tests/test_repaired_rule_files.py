@@ -179,10 +179,10 @@ def test_open_ssh_without_an_address_or_access(suffix):
 
 def test_the_azure_ruleset_has_all_its_rules_in_the_right_place():
     folder = PRODUCT / 'providers/azure/rules'
-    content = json.loads((folder / 'rulesets/cis-1.2.0.json').read_text(encoding='utf-8'))
+    content = json.loads((folder / 'rulesets/default.json').read_text(encoding='utf-8'))
     assert set(content) == {'about', 'rules'}
     assert [name for name in content['rules'] if not (folder / 'findings' / name).is_file()] == []
-    enabled = dict(_enabled('azure', 'cis-1.2.0.json'))
+    enabled = dict(_enabled('azure', 'default.json'))
     assert {'appservice-ftp-deployment-enabled', 'appservice-tls-v1-supported', 'create_update_security_solution_exist',
             'delete_security_solution_exist', 'logging-monitoring-profile-does-not-capture-all-activities'} <= set(enabled)
     assert 'logging-monitoring-logging-key-vault-disabled' not in enabled

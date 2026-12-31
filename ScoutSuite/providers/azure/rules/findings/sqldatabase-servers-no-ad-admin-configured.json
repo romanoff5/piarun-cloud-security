@@ -2,18 +2,6 @@
     "description": "Azure Active Directory Admin Not Configured for SQL Servers",
     "rationale": "Azure Active Directory authentication is a mechanism to connect to Microsoft Azure SQL Database and SQL Data Warehouse by using identities in Azure Active Directory (Azure AD). With Azure AD authentication, identities of database users and other Microsoft services can be managed in one central location. Central ID management provides a single place to manage database users and simplifies permission management.",
     "remediation": "From Azure console:<ol><li>Go to <samp>SQL servers</samp></li><li>For each SQL server, click on <samp>Active Directory admin</samp></li><li>Click on <samp>Set admin</samp></li><li>Select an admin</li><li>Click <samp>Save</samp></li></ol>",
-    "compliance": [
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.0.0",
-            "reference": "4.1"
-        },
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.2.0",
-            "reference": "4.4"
-        }
-    ],
     "references": [
         "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure?tabs=azure-powershell",
         "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-overview",

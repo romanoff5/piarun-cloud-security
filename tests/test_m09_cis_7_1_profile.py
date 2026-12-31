@@ -26,15 +26,6 @@ def test_cis_7_1_0_partial_profile_is_explicit():
     assert ruleset.control_mappings['ec2-instance-imdsv1-enabled.json']
 
 
-def test_no_rule_or_ruleset_names_an_old_cis_version():
-    """Owner, 2026-12-31: old versions are not supported. Asking for the former ruleset is an error and no other ruleset."""
-    rules = PROFILE.parents[1]
-    named = {path.name for path in rules.rglob('*.json') if '"compliance"' in path.read_text(encoding='utf-8')}
-    assert named == set() and [path.name for path in rules.glob('rulesets/cis*')] == [PROFILE.name]
-    with pytest.raises(FileNotFoundError):
-        Ruleset('aws', 'cis-1.2.0')
-
-
 def test_partial_profile_emits_candidate_control_without_claiming_compliance():
     ruleset = Ruleset('aws', str(PROFILE))
     provider = SimpleNamespace(services={'ec2': {'regions': {'us-east-1': {

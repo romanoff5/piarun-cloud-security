@@ -1,18 +1,6 @@
 {
     "description": "Lack of Container-Optimized OS Node Images",
     "rationale": "It is recommended to use container-optimized OS images, as they provide improved support, security and stability.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "7.9"
-        },
-        {
-            "name": "CIS GKE Benchmark",
-            "version": "1.0.0",
-            "reference": "6.5.1"
-        }
-    ],
     "references": [
         "https://www.cisecurity.org/benchmark/kubernetes/",
         "https://cloud.google.com/container-optimized-os/docs/concepts/features-and-benefits",

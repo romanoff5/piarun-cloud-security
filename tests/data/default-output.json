@@ -796,7 +796,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "7a9d580721215f42",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "2f18c70f01d4c180",
     "synthetic.html": "97a07c887b0d1a65",
     "account_id": "b07c3f2a44ed8bf6",
     "all_subscriptions": "fcbcf165908dd18a",
@@ -811,7 +811,7 @@
     "result_format": "4e23b392048439ac",
     "service_list": "698cd2ad81a0123c",
     "subscription_ids": "4f53cda18c2baa0c",
-    "services.storageaccounts.findings": "70c44e4482ac2e3e",
+    "services.storageaccounts.findings": "d517c13e54f568e2",
     "services.storageaccounts.filters": "44136fa355b3678a",
     "services.storageaccounts": "8b5290fe91c05188",
     "other services": "137653a1ccf20144"
@@ -831,7 +831,7 @@
    ],
    "parts": {
     "scoutsuite-results/scoutsuite_exceptions_synthetic.js": "8b31907ba94174d4",
-    "scoutsuite-results/scoutsuite_results_synthetic.js": "5cf3c33680ccb0ce",
+    "scoutsuite-results/scoutsuite_results_synthetic.js": "f0a6a5eef6a96324",
     "synthetic.html": "e293ab78735fd6f0",
     "account_id": "e1bee582ad5c1129",
     "all_projects": "fcbcf165908dd18a",
@@ -847,7 +847,7 @@
     "report_schema_version": "6b86b273ff34fce1",
     "result_format": "4e23b392048439ac",
     "service_list": "9c7a87ecd3022c13",
-    "services.cloudstorage.findings": "307c155ebf0c27bc",
+    "services.cloudstorage.findings": "6ab36d6be12b0605",
     "services.cloudstorage.filters": "44136fa355b3678a",
     "services.cloudstorage": "293f4f105741278e",
     "other services": "4658d35c1b76efa9"

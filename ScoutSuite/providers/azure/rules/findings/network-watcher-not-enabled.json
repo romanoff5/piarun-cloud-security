@@ -1,18 +1,6 @@
 {
     "description": "Network Watchers Not Enabled",
     "rationale": "Network watchers should be enabled.",
-    "compliance": [
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.0.0",
-            "reference": "6.5"
-        },
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.2.0",
-            "reference": "6.5"
-        }
-    ],
     "references": [
         "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview",
         "https://docs.azure.cn/zh-cn/cli/network/watcher?view=azure-cli-latest",

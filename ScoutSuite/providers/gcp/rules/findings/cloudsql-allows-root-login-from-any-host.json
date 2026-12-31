@@ -1,13 +1,6 @@
 {
     "description": "Instance Allows Root Login from Any Host",
     "rationale": "Root access to MySQL Database Instances should be allowed only through trusted IPs.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "6.4"
-        }
-    ],
     "references": [
         "https://forsetisecurity.org/docs/latest/concepts/best-practices.html#cloud-sql",
         "https://cloud.google.com/blog/products/gcp/best-practices-for-securing-your-google-cloud-databases"

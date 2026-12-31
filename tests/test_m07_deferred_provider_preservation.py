@@ -54,11 +54,10 @@ PCI02A_BLOBS = {
         'resources/functions/utils.py': 'd30dd4a936edc792b9cb824ef50ff2a9926358d1',
     },
 }
-# PCI-04 (approved by the owner on 2026-12-26, ticket 95): five rules name each port and not the list of ports, one ruleset
-# has all its entries under "rules", and another names two files with ".json". Exactly these files, exactly this content.
+# PCI-04 (approved by the owner on 2026-12-26, ticket 95): five rules name each port and not the list of ports. Exactly
+# these files, exactly this content. Its two repaired rulesets were for old CIS versions and are gone (E-91).
 PCI04_BLOBS = {
     'azure': {
-        'rules/rulesets/cis-1.2.0.json': '43e646281ff41cf4b59701b118105e07412c463b',
     },
     'gcp': {
         'rules/findings/computeengine-firewall-rule-allows-all-ports.json': '7d1f25c8e0ee2cf86d33f9520f408f1378ae993a',
@@ -67,11 +66,12 @@ PCI04_BLOBS = {
         'rules/findings/computeengine-firewall-rule-opens-all-ports-to-all.json': 'ff956ddc8a9093c757ae04786e97bad3b2106e65',
         'rules/findings/computeengine-firewall-rule-opens-sensitive-port-to-all.json':
             '5dce06f35d4906c2af8adadca377c7454fadc953',
-        'rules/rulesets/cis-1.1.0.json': 'd49733c5d7dab7ac618ff74701911d6d950cbffa',
     },
 }
-REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider], **PCI04_BLOBS[provider]}
-                  for provider in PY314_COMPAT_BLOBS}
+# E-91 (ticket 116): no old CIS versions. The record names each file without its numbers, and the rulesets that are gone.
+OLD_CIS = json.loads((ROOT / 'tests/data/old-cis-versions-removed.json').read_text(encoding='utf-8'))
+REVIEWED_BLOBS = {provider: {**PY314_COMPAT_BLOBS[provider], **PCI02A_BLOBS[provider], **PCI04_BLOBS[provider],
+                             **OLD_CIS['files'][provider]} for provider in PY314_COMPAT_BLOBS}
 
 M11_DEPENDENCIES = {
     'google-cloud-kms==1.3.0': 'google-cloud-kms==3.17.0',
@@ -110,7 +110,8 @@ def test_deferred_provider_source_rules_and_assets_are_unchanged(provider):
         if path.is_file() and path.suffix in ('.py', '.json')
     }
 
-    missing = sorted(set(expected) - set(actual_paths))
+    assert set(OLD_CIS['removed'][provider]) <= set(expected) - set(actual_paths)
+    missing = sorted(set(expected) - set(actual_paths) - set(OLD_CIS['removed'][provider]))
     unexpected = sorted(set(actual_paths) - set(expected))
     assert not missing, f'{provider} files removed: {missing[:12]}'
     assert not unexpected, f'{provider} files added: {unexpected[:12]}'

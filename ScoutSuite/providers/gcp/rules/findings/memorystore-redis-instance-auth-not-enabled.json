@@ -1,7 +1,6 @@
 {
     "description": "Memory Instance Allows Unauthenticated Connections",
     "rationale": "All incoming connections to Cloud Memorystore databases should require the use of authentication and SSL.",
-    "compliance": [],
     "references": [
         "https://cloud.google.com/memorystore/docs/redis/managing-auth"
     ],
