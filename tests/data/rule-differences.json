@@ -250,10 +250,10 @@
   {
     "rule": "detailed.json",
     "kind": "ruleset",
-    "number": 68,
-    "digest": "aa2ae968d03f6014",
-    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew",
-    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E"
+    "number": 74,
+    "digest": "0fbd0ffcb5ccb9dc",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. Rules that are on by default were missing here (X-118)",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-90"
   },
   {
     "rule": "cloudtrail-duplicated-global-services-logging",

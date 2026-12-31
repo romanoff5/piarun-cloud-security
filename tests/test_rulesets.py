@@ -88,3 +88,15 @@ def test_a_profile_is_checked_and_kept(tmp_path):
     assert (ruleset.profile_id, ruleset.profile_version) == (content['profile_id'], content['profile_version'])
     with pytest.raises(PolicyProfileError):
         Ruleset('aws', _written(tmp_path, **{**content, 'policy_thresholds': {'max_cloudwatch_retention_days': 0}}))
+
+
+def test_detailed_has_every_rule_that_is_on_by_default():
+    """X-118: whoever asks for more findings must not lose some. detailed asks about the SSH port in two rules of its own."""
+    def enabled(name):
+        entries = json.loads((AWS / f'rulesets/{name}.json').read_text(encoding='utf-8'))['rules']
+        return {(file, str(entry.get('args'))) for file, found in entries.items() for entry in found if entry['enabled']}
+
+    default, detailed = enabled('default'), enabled('detailed')
+    ssh = ('ec2-security-group-opens-known-port-to-all', "['SSH', 'TCP', '22']")
+    assert default - detailed == {(f'{ssh[0]}.json', ssh[1])}
+    assert {(f'{ssh[0]}-in-use.json', ssh[1]), (f'{ssh[0]}-not-used.json', ssh[1])} <= detailed

@@ -2489,6 +2489,42 @@
                 "enabled": true,
                 "level": "danger"
             }
+        ],
+        "ec2-instance-imdsv1-enabled.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "awslambda-function-deprecated-runtime.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-access-point-policy-public-review.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-directory-access-point-policy-public-review.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-mrap-policy-public-review.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
+        ],
+        "s3-access-grants-broad-write-review.json": [
+            {
+                "enabled": true,
+                "level": "warning"
+            }
         ]
     }
 }
