@@ -1,6 +1,6 @@
 # 116 — No support for old CIS versions
 
-Status: claimed
+Status: done
 Phase: PCI-06 for AWS, the others before their own phase. Size: S. Blocked by: [38](38-rulesets-profiles-filters.md), which does the AWS part.
 Approval: owner, 2026-12-31 (E-91): "We do not need old deprecated CIS versions support at all", with the table below.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
