@@ -74,5 +74,5 @@ No repository dependency, pin, code or gate changed. Runs are on `c6f41782b`, wi
 The three failures come from installed SDKs that are older than the pins: `google-cloud-kms` 1.3.0 for 3.17.0, `google-cloud-monitoring` 1.1.0 for
 2.31.0 and `azure-mgmt-sql` 1.0.0 for 4.0.0. They are not failures of the code under test, and M11 stays unverified on this computer.
 
-This is a workaround for the old KMS SDK. The repository pins `setuptools 84.2.1`, also for builds, so package work such as
+This is a workaround for the old KMS SDK, with a [follow-up for Google Cloud](gcp-dependency-follow-up.md). The repository pins `setuptools 84.2.1`, also for builds, so package work such as
 [ticket 28](issues/28-package-boundaries.md) needs an environment with the pins.

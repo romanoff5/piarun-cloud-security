@@ -11,7 +11,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Local GCP import restored (2026-12-31)
 
-- `pkg_resources` is available again on the owner's computer with `setuptools 80.9.0`, so the shared schema and mapping contracts pass for all three providers. No dependency, pin, code or gate changed. M11 stays unverified there, because three installed SDKs are older than the pins. See the [environment evidence](.scratch/pci-09a/foundation-environment.md).
+- `pkg_resources` is available again on the owner's computer with `setuptools 80.9.0`, so the shared schema and mapping contracts pass for all three providers. No dependency, pin, code or gate changed. M11 stays unverified there, because three installed SDKs are older than the pins. See the [environment evidence](.scratch/pci-09a/foundation-environment.md) and the [follow-up for ticket 54](.scratch/pci-09a/gcp-dependency-follow-up.md), which the owner has to move there.
 
 ## Isolated Azure bridge verified (2026-12-31)
 
