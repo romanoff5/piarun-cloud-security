@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Isolated Azure bridge verified (2026-12-31)
+
+- PCI-09A.26 joins the isolated Azure collectors and rules with the shared Assessment Engine in local `ticket-50` commit `00c6addad`. The tenant and each subscription have results of their own, with references between services. One earlier rule, storage HTTPS, is shown equivalent and has an alias. Four other candidates answer differently and have none. The [bridge review](.scratch/pci-09a/bridge-review.md) has the evidence and limits.
+- 259 guarded tests and 328 subtests passed. Architecture, provenance, inherited-line and import-boundary checks passed. Schema 1 keeps one observation for each resource, which ticket 27 has to settle. Independent review is pending. The GCP `pkg_resources` failure remains. There is no pushed or integration SHA. Ticket 49 still gates integration.
+
 ## Isolated Azure rules verified (2026-12-31)
 
 - PCI-09A.20–25 delivered 64 independent Azure rules across 12 services in local `ticket-50` commit `72d0534c224d`. The isolated catalogue includes 28 rules without optional policies. The [rule review](.scratch/pci-09a/rule-review.md) records independent authorship, tests, and remaining coverage gaps. Legacy profiles and exceptions are unchanged.
