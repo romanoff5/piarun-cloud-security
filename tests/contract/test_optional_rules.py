@@ -17,8 +17,10 @@ from tests.fixtures import rules_folder
 
 GROUPS = {name: importlib.import_module('tests.contract.optional_cases.' + name) for name in ('alarms', 'iam', 'network')}
 ALL = [pytest.param(name, case, id=f'{name}:{case.rule}') for name, group in GROUPS.items() for case in group.CASES]
+# An account without a trail watches no event, and one without a password policy has the default of AWS.
 # AWS requires three of four kinds of characters if the account has no policy, so each single kind can be missing.
 WITHOUT_A_RESOURCE = {'iam-password-policy-no-' + kind + '-required' for kind in ('lowercase', 'uppercase', 'number', 'symbol')}
+WITHOUT_A_RESOURCE |= {case.rule for case in GROUPS['alarms'].CASES}
 
 
 def options_of(group, folder):
@@ -67,7 +69,8 @@ def test_careful_account(scan, group, case):
 def test_without_access(scan, group, case):
     results = scan(group, 'refused')
     finding = finding_of(results, case.rule)
-    assert (finding['items'], finding['checked_items'], status_of(finding)) == ([], 0, 'incomplete')
+    items = int(group == 'alarms')  # These rules always have one, the event, and here it is unknown.
+    assert (finding['items'], finding['checked_items'], status_of(finding)) == ([], items, 'incomplete')
     assert any(issue['status'] == 'denied' for issue in results['collection_status']['issues'])
 
 
@@ -88,10 +91,11 @@ def test_a_wrong_rule_is_noticed(scan, tmp_path, group):
     assert not {case.rule for case in module.CASES if not problems_in_bad_account(results, case)}
 
 
-def test_a_filter_without_an_alarm_is_not_noticed(scan):
-    """X-85: these rules look at filters only. The rule cloudwatch-security-metric-alerting-missing looks at alarms, too."""
+def test_a_filter_without_an_alarm_is_noticed(scan):
+    """X-85: before ticket 113, the text of the filter was enough."""
     results = scan('alarms', 'silent')
-    assert not any(finding_of(results, case.rule)['items'] for case in GROUPS['alarms'].CASES)
+    for case in GROUPS['alarms'].CASES:
+        assert finding_of(results, case.rule)['items'] == [f'cloudwatch.watched_events.{min(case.insecure)}.alarm_status'], case.rule
 
 
 def test_cases_name_their_source():

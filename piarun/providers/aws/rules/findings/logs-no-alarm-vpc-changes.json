@@ -1,7 +1,7 @@
 {
-    "description": "Region Without the Expected Metric Filter for VPC and VPC Peering Changes",
-    "rationale": "A peering connection can join two networks that were separate until then, also between accounts, as soon as routes lead through it. If somebody accepts such a connection, or creates or deletes a VPC, this may come to light late, because this Region has none of the metric filters that the rule expects for these events. It would not find one with different wording or in a second Region or account, nor a solution with Amazon EventBridge, and alarms are not its subject.",
-    "remediation": "See first whether an existing filter or tool already reports these events, in which case an exception is enough. If none does, extend your trail's log group in the CloudWatch console by a metric filter that has the pattern given for <code>CloudWatch.14</code>; any extra term makes it unknown to the rule. An alarm for the metric completes it. Only events from then on are counted, so review once which peering connections exist today and who asked for them.",
+    "description": "No Working Alarm Found for VPC and VPC Peering Changes",
+    "rationale": "A peering connection can join two networks that were separate until then, also between accounts, as soon as routes lead through it. If somebody accepts such a connection, or creates or deletes a VPC, this may come to light late, because the rule expects a multi-Region trail, its log group, a known metric filter and an alarm with an active action, and did not find them all. It would not see a filter with different wording, a composite alarm, Amazon EventBridge, Security Hub or a tool outside of AWS, and it does not follow the message any further, so it cannot notice a topic without a subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.14</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The filter counts nothing from before it existed, so review once which peering connections exist today and who asked for them. If an existing filter or tool already reports these events, an exception is enough.",
     "references": [
         "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
         "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
@@ -9,9 +9,17 @@
         "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
     ],
     "dashboard_name": "Alarms",
-    "path": "cloudwatch.regions.id.metric_filters.id",
+    "path": "cloudwatch.watched_events.vpc_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.vpc_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
     "conditions": [
         "and",
-        ["cloudwatch.regions.id.metric_filters_pattern_checks.vpc_changes", "false", ""]
+        ["cloudwatch.watched_events.vpc_changes.watched", "false", ""]
     ]
 }

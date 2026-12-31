@@ -1,16 +1,24 @@
 {
-    "description": "Region Without the Expected Metric Filter for Root User Activity",
-    "rationale": "In this Region, no metric filter has the exact text from the CIS AWS Foundations Benchmark for watching the root user. If nothing else watches for it, a person who signs in as root, with unrestricted access to the account, can stay unnoticed for longer. The rule compares text and nothing more, so it misses a filter with the same purpose but different wording, and it says nothing about alarms.",
-    "remediation": "First check whether a filter with another text, or one in another Region, already covers the root user; if so, record an exception. Otherwise open the log group of your trail in the CloudWatch console, choose <b>Create metric filter</b>, and enter the pattern that AWS gives for the control <code>CloudWatch.1</code> without any change. The filter counts only events that arrive after you create it. It sends no message by itself, so create an alarm for its metric as well.",
+    "description": "No Working Alarm Found for Root User Activity",
+    "rationale": "A person who signs in as root has unrestricted access to the account and should not stay unnoticed. The rule looks for a multi-Region trail that writes to a log group, a metric filter there with the exact text for this event, and an alarm for its metric whose action is turned on; it did not find all of them. It overlooks a filter that has the same aim but different wording, a composite alarm, Amazon EventBridge, Security Hub and tools outside of AWS, and it cannot tell whether the message reaches anybody, because a topic can be without a subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.1</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The filter counts only events that arrive after you create it, so what the root user did before stays uncounted. If root activity is already watched in another way, record an exception.",
     "references": [
         "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
         "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
     ],
     "dashboard_name": "Alarms",
-    "path": "cloudwatch.regions.id.metric_filters.id",
+    "path": "cloudwatch.watched_events.root_usage",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.root_usage",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
     "conditions": [
         "and",
-        ["cloudwatch.regions.id.metric_filters_pattern_checks.root_usage", "false", ""]
+        ["cloudwatch.watched_events.root_usage.watched", "false", ""]
     ]
 }

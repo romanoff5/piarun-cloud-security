@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## An event is watched only if an alarm follows its filter (2026-12-31)
+
+- X-85 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 113](.scratch/pci-01r/issues/113-alarms-for-metric-filters.md), E-102.
+- **Before:** the 14 rules `logs-no-alarm-*` looked at the text of metric filters. A filter without an alarm counted as watched, and a Region without a filter was silent. **After:** each event is judged once for the account: trail, log group, filter, alarm, action. The report names the first missing link, and says unknown for what it cannot see.
+- New field `cloudwatch.watched_events`, new page for it. The items of the 14 rules are new, so **exceptions saved for them have to be made again**. No new permission. Only the ruleset `detailed` uses these rules.
+- X-01 is a mandatory acceptance requirement of PCI-09B now, see [ticket 57](.scratch/pci-01r/issues/57-gcp-rules.md). No Google Cloud code changed.
+- One independent review of all four slices. It found an alarm for one value of a dimension that counted as enough, a read-only trail that was unknown and not missing, and a limit of X-46 that was not named. All are repaired or named; what it found from before is X-127.
+- Checks, Python 3.14 on Windows: 40 cases for the chain, the cases of the 14 rules in four accounts, the page rendered with the bundled Handlebars. The full suite runs in the CI.
+- Rollback: revert the commit.
+
 ## `Allow` with `NotPrincipal` is unknown everywhere (2026-12-31)
 
 - X-100 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 112](.scratch/pci-01r/issues/112-allow-with-notprincipal.md), E-102. AWS does not support this form and names no effect.

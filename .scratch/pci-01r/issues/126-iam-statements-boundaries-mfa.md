@@ -35,6 +35,7 @@ New fields only: `mfa_device_types`, and the count of boundary uses that the syn
 
 ## Limits
 
+- **Statements are alternatives only if the action and the resource are the same text.** `s3:*` without a condition beside `s3:GetObject` with MFA has an entry of its own, so the entry of `s3:GetObject` shows MFA alone. The page says that a wider statement can allow the same. No rule reads these entries. Found by the review.
 - The first list and the second one are read one after the other. A change in between can show an identity as "boundary only" that got the policy in this moment.
 - Reports from before have neither mark; for them the number of attachments decides, as before.
 - Found, not repaired: X-126, names on the page of permissions.

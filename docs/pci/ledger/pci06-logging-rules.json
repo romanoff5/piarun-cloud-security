@@ -47,7 +47,8 @@
     "cloudtrail-partial-data-logging no longer repeats the findings of two other rules (X-101, E-81)",
     "cloudtrail-no-log-file-validation and logs-no-alarm-root-usage were accepted by the owner (E-71), and go in unchanged",
     "Fields that are ours or are data stay: evidence, IDs, items, mappings. Four of our own texts contradicted a page of AWS and are repaired with few words, see the requirement",
-    "The levels of the rules change in an own commit, as the owner approved"
+    "The levels of the rules change in an own commit, as the owner approved",
+    "Ticket 113 (X-85, E-102): the 14 rules logs-no-alarm-* ask for the alarm, once for the account. The writer changed texts and conditions after .scratch/pci-06/event-alarms-requirement.md"
   ],
   "author": {
     "responsible": "Repository owner",

@@ -63,7 +63,8 @@
      "regions": {"cols": 2, "path": "services.cloudwatch.regions"},
      "alarms": {"cols": 2, "path": "services.cloudwatch.regions.id.alarms"},
      "metric_filters": {"cols": 2, "path": "services.cloudwatch.regions.id.metric_filters"},
-     "log_groups": {"cols": 2, "path": "services.cloudwatch.regions.id.log_groups"}
+     "log_groups": {"cols": 2, "path": "services.cloudwatch.regions.id.log_groups"},
+     "watched_events": {"cols": 2, "path": "services.cloudwatch.watched_events"}
     }
    },
    "config": {

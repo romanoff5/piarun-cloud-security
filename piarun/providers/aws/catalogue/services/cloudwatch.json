@@ -4,7 +4,8 @@
     "regions": "",
     "alarms": "regions.id",
     "metric_filters": "regions.id",
-    "log_groups": "regions.id"
+    "log_groups": "regions.id",
+    "watched_events": ""
   },
   "also_known_as": ["logs"],
   "operations": {

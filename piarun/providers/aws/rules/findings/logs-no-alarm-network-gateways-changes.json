@@ -1,7 +1,7 @@
 {
-    "description": "Region Without the Expected Metric Filter for Network Gateway Changes",
-    "rationale": "An internet gateway that somebody attaches to a private VPC is a first step out to the internet, even if a route and a public address are still missing. To detach one cuts off whatever depends on it, and a new customer gateway can prepare a VPN to a device that you do not know. What the rule expects for these events is missing from the metric filters of the Region; other wording, other places, other tools and the alarms themselves are beyond its view.",
-    "remediation": "Before you add anything, look in the CloudWatch console through the filters of your trail's log group for one that already counts gateway events in other words, and record an exception if there is one. For a new metric filter, use the pattern of <code>CloudWatch.12</code> without changes, then create an alarm for it. The pattern covers internet gateways and customer gateways only. If you also use virtual private gateways or transit gateways, plan further filters for them.",
+    "description": "No Working Alarm Found for Network Gateway Changes",
+    "rationale": "An internet gateway that somebody attaches to a private VPC is a first step out to the internet, even if a route and a public address are still missing; to detach one cuts off whatever depends on it, and a new customer gateway can prepare a VPN to a device that you do not know. You may not be told, because one of the parts that the rule expects is absent: a multi-Region trail, a log group for it, a metric filter with a known pattern, or an alarm whose action is turned on. Other wording, composite alarms, Amazon EventBridge, Security Hub and tools outside of AWS are beyond its view, and so is the last step, where a topic without a subscription passes the message to nobody.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.12</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The pattern covers internet gateways and customer gateways only: if you also use virtual private gateways or transit gateways, plan further filters and alarms for them. If gateway events are already counted in other words or by another tool, record an exception.",
     "references": [
         "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
         "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
@@ -9,9 +9,17 @@
         "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
     ],
     "dashboard_name": "Alarms",
-    "path": "cloudwatch.regions.id.metric_filters.id",
+    "path": "cloudwatch.watched_events.network_gateways_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.network_gateways_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
     "conditions": [
         "and",
-        ["cloudwatch.regions.id.metric_filters_pattern_checks.network_gateways_changes", "false", ""]
+        ["cloudwatch.watched_events.network_gateways_changes.watched", "false", ""]
     ]
 }

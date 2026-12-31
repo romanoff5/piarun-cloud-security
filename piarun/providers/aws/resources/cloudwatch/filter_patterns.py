@@ -48,6 +48,7 @@ _CONDITIONS = {
         'DeleteVpcPeeringConnection', 'RejectVpcPeeringConnection', 'AttachClassicLinkVpc', 'DetachClassicLinkVpc',
         'DisableVpcClassicLink', 'EnableVpcClassicLink'),
 }
+EVENTS = tuple(_CONDITIONS)
 # AWS gives another pattern for these four events. Like those above, except for spaces, for the other ten (X-86).
 # https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html, CloudWatch.3, .4, .8 and .13
 _CONDITIONS_OF_AWS = {

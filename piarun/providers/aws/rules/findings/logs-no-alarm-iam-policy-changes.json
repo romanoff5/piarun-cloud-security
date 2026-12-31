@@ -1,7 +1,7 @@
 {
-    "description": "Region Without the Expected Metric Filter for IAM Policy Changes",
-    "rationale": "Whoever may change IAM policies can give an identity more rights, for example by attaching an administrator policy to a user. The rule found nothing in this Region that counts new, changed, deleted, attached or detached policies with a pattern it knows, so such a step can remain hidden until somebody reviews the permissions. This says nothing about a filter that you wrote yourself, about other Regions and accounts, about Amazon EventBridge, or about alarms, which the rule leaves out.",
-    "remediation": "IAM events are recorded in US East (N. Virginia), so you need a trail that covers that Region, such as a multi-Region trail, and its log group. Add a metric filter there in the CloudWatch console and take the pattern from <code>CloudWatch.4</code>; AWS limits it to calls to IAM, unlike the one of the CIS benchmark. Build an alarm on it too, and expect a message whenever your own deployments change a policy. If the log group is in another Region, or something else already watches policies, record an exception here.",
+    "description": "No Working Alarm Found for IAM Policy Changes",
+    "rationale": "Whoever may change IAM policies can give an identity more rights, for example by attaching an administrator policy to a user. Such a step can remain hidden until somebody reviews the permissions, since the rule could not follow new, changed, deleted, attached or detached policies all the way from a multi-Region trail to its log group, to a metric filter with a known pattern and to an alarm whose action is active. This says nothing about a filter that you worded yourself, a composite alarm, or what Amazon EventBridge, Security Hub and tools outside of AWS report, and not even a complete chain proves that the topic behind it has a subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events, because IAM events are recorded in US East (N. Virginia).</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.4</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>Expect a message whenever your own deployments change a policy. If something else already watches your policies, record an exception.",
     "references": [
         "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html",
@@ -9,9 +9,17 @@
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
     ],
     "dashboard_name": "Alarms",
-    "path": "cloudwatch.regions.id.metric_filters.id",
+    "path": "cloudwatch.watched_events.iam_policy_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.iam_policy_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
     "conditions": [
         "and",
-        ["cloudwatch.regions.id.metric_filters_pattern_checks.iam_policy_changes", "false", ""]
+        ["cloudwatch.watched_events.iam_policy_changes.watched", "false", ""]
     ]
 }
