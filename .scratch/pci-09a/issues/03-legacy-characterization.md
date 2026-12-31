@@ -1,6 +1,7 @@
 # 03 — Legacy interfaces and characterization
 
 Status: needs-triage
+Isolated status: legacy compatibility checks passed
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [01](01-provenance-architecture.md)
@@ -25,3 +26,8 @@ Apply [shared phase acceptance](../compatibility.md), scope limits and provenanc
 
 2026-12-30. Started in `ticket-50`. [Initial evidence](../foundation-start.md#03--observed-legacy-behavior)
 covers legacy credential and subscription selection with guarded mocks. Historical exception and HTML evidence remain pending.
+
+The [pinned synthetic receipt](../../../tests/data/characterization/azure-foundation.json) verifies the item ID, report formats,
+historical storage template and exception round trip. All six legacy credential selections, update/replay behavior and the
+guarded HTML browser check passed. No archived Azure report inputs were available locally. Historical artifacts beyond the
+synthetic baseline and package acceptance remain later gates.

@@ -21,6 +21,10 @@ Public SDK signatures verified async CLI, client-secret and managed-identity tok
 SQL client constructors with fail-on-request transports and fail-on-token credentials exposed the expected subscription and
 SQL operation groups. No SDK token request, CLI invocation, metadata access or transport request was made by the probe.
 
+The cached wheel metadata declares MIT for Azure Identity, Azure Core, MSAL, MSAL Extensions and asyncio-throttle, Apache-2.0
+for yarl, and Apache-2.0 AND MIT for aiohttp. The existing notices remain in place. Artifact-specific notice and advisory
+review still applies before packaging.
+
 - Azure Identity exposes a synchronous `DeviceCodeCredential` but no async equivalent in this release. Device-code and password
   remain available on the compatibility route; an isolated caller receives an explicit failure for unsupported modes, with no
   implicit substitution. Expanding device support needs a cancellable verified design. Password deprecation and the fallback

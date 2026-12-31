@@ -38,6 +38,6 @@
     "level": "inherited-source",
     "detail": "The reviewer read the compatibility adapter to identify its mock boundaries and observable behavior"
   },
-  "reviewer": "pending",
+  "reviewer": "Separate Codex foundation reviewer",
   "limits": "Synthetic compatibility characterization only. Separate writer tests must derive their expectations from the approved new requirements."
 }

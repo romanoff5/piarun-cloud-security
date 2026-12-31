@@ -18,6 +18,7 @@ Parent tickets remain [50 — foundation](../pci-01r/issues/50-azure-foundation.
 [Authorization PCI-09A-01](authorization.md) approves isolated foundation work on `ticket-50` and retains ticket 49 for integration
 and default switch. The other decisions in that record remain open.
 [Foundation start](foundation-start.md) records the first guarded checks, compatibility evidence and SDK blockers.
+[Foundation review](foundation-review.md) records isolated implementation, verification and the boundary before service collectors.
 
 ## Boundaries and reuse
 

@@ -1,6 +1,7 @@
 # 04 — SDK, API and dependency decision
 
 Status: needs-triage
+Isolated status: pinned Azure Public SDK and API proof passed
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [01](01-provenance-architecture.md)

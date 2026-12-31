@@ -1,6 +1,7 @@
 # 07 — Collection operation contract
 
 Status: needs-triage
+Isolated status: operation manifest and read boundary verified with synthetic transports
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [04](04-sdk-api-foundation.md), [05](05-explicit-authentication.md)
@@ -20,3 +21,9 @@ Verify cursor structure and URI host before sending credentials, Retry-After and
 Received pages remain on partial failure, with scope/operation-specific gaps. Clean empty stays empty. No missing/failed evidence becomes secure. Synthetic large and repeated runs verify determinism and bounded cleanup.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+The reviewed [operation receipt](../foundation-operations.md) names the enabled endpoints and evidence boundary. Guarded tests
+passed for redirects, continuation/marker rejection, bounded responses, retries, scoped gaps and teardown including repeated
+cancellation. TLS and network setting assertions use mocked session/SDK boundaries. Real cloud behavior remains untested.

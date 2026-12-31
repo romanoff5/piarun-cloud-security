@@ -1,6 +1,7 @@
 # 02 — Coverage requirements and rule crosswalk
 
 Status: needs-triage
+Isolated status: control requirements and historical profile mapping verified
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [01](01-provenance-architecture.md)

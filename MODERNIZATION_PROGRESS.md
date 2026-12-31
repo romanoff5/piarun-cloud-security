@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Azure foundation reaches isolated review (2026-12-30)
+
+- [PCI-09A foundation review](.scratch/pci-09a/foundation-review.md) records the completion of the isolated work in tickets 01–07, for review before any collector work. Local commits `af9e156cf`, `750dcffe9` and `bd1c76f74` deliver the baseline evidence, independent Azure Public credential and collection interfaces, and final transport correction.
+- 37 replacement tests and 57 subtests passed in the pinned Azure Python 3.14.4 environment. The default guarded selection passed 67 tests and 57 subtests. The offline Azure browser, provenance and architecture gates passed. The GCP `pkg_resources` blocker reproduces on the unchanged base and remains separate. Broader historical report inputs, live behavior and the full repository gate remain pending. No pushed or integration SHA. Ticket 49 still gates formal parent acceptance and integration.
+
 ## Azure foundation starts in isolation (2026-12-30)
 
 - The owner approved [PCI-09A-01](.scratch/pci-09a/authorization.md). Governance amendments are in local `ticket-50` commit `9516ce065`. The [foundation slice](.scratch/pci-09a/foundation-start.md) adds guarded Azure-only characterization for the six legacy credential selections and subscription visibility. It supplies [requirements for a separate author](.scratch/pci-09a/foundation-requirements.md) and records independently authored work to retain. The compatibility adapter and dependency pins are unchanged.

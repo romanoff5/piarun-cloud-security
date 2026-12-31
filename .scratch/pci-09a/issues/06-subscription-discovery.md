@@ -1,6 +1,7 @@
 # 06 — Tenant and subscription selection
 
 Status: needs-triage
+Isolated status: implemented and passed selection contract tests
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [05](05-explicit-authentication.md)
@@ -20,3 +21,9 @@ Verify membership/state, duplicates, disabled or denied accounts, partial pages,
 Selection identifies tenant, cloud and subscription deterministically and records denied or partial scope. No guessing a subscription from list order, tenant crossover or dropping requested account IDs.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+Reviewed explicit IDs, verified tenant/account scope, deterministic ordering, case-only duplicates, disabled state, partial
+continuations and 13,000 observed synthetic subscriptions. Tenant-wide selection requires a tenant-bound credential. The
+[operation receipt](../foundation-operations.md) records the named-only VM managed identity scope and unavailable capabilities.

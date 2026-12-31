@@ -1,6 +1,7 @@
 # 05 — Explicit Azure authentication
 
 Status: needs-triage
+Isolated status: implemented and passed pinned-SDK guarded tests
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [03](03-legacy-characterization.md), [04](04-sdk-api-foundation.md)
@@ -20,3 +21,9 @@ Mock six existing mode paths, absence, conflicts, wrong tenant, rejected audienc
 Wrong or absent credentials fail with safe error codes. No DefaultAzureCredential, ambient environment/CLI/MSI fallback, automatic cloud guessing or credential disclosure. A network guard observes zero real token or metadata access.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Comments
+
+The isolated implementation validates one explicit mode, tenant and two audience boundaries. CLI, service principal, supplied
+stream and eligible public VM managed identity have guarded tests. Password and device-code stay on the existing compatibility
+route with explicit unsupported outcomes in the isolated API. See [SDK evidence](../foundation-environment.md).
