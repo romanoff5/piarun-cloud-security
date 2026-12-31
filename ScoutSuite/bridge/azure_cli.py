@@ -114,6 +114,9 @@ def _now(args, dependencies, transport):
         raise Refused(PREPARATION, f'{existing[0]} exists; use --force or another --report-name')
     entries = _entries(args.exceptions)
     made = _guarded(COLLECTION, 'Collection failed', _collect, args, source, wanted, transport)
+    if (files.results.exists() or files.page.exists()) and azure_report.read_nothing(made):
+        raise Refused(COLLECTION, 'Reads failed and no object was read, so the earlier report is kept; '
+                                  'use another --report-name to write the gaps')
     return made, files, entries
 
 

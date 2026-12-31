@@ -6,14 +6,18 @@ from typing import Any
 
 from piarun.contracts import SchemaError
 from piarun.contracts.azure import AzureDetails, ReadRecord, TenantReport, check_seal, from_payload, read_scopes
-from piarun.model import Inventory, Place, Resource, Results
+from piarun.model import Gap, GapStatus, Inventory, Place, Resource, Results
+from piarun.providers.azure.collectors.api import CollectionOperation
 from piarun.providers.azure.collectors.catalog import CollectorCatalog
 from piarun.rules import Rule
 from piarun.rules.azure import rules as azure_rules
-from piarun.scan.azure.catalogue import AZURE_CATALOG, kinds_read
+from piarun.scan.azure.catalogue import AZURE_CATALOG
 from piarun.scan.azure.decision import Decider
 from piarun.scan.azure.tenant_report import kinds_of
 from piarun.scan.azure.tenant_view import TenantView
+
+
+NOT_IN_REPORT = 'azure_read_not_in_saved_report'
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,25 +39,35 @@ def replay(payload: Mapping[str, Any], version: str, rules: tuple[Rule, ...] = a
     if not earlier.details.replayable:
         raise SchemaError('azure_details.replayable', 'the file does not have the exact inventory')
     check_seal(payload)
-    kinds = _kinds(earlier.details.reads, catalog)
+    missing = _missing(earlier.details.reads, catalog)
     by_account: dict[str, list[Resource]] = {}
     for resource in read_scopes(payload, kinds_of(catalog)):
         by_account.setdefault(resource.ref.place.account.casefold(), []).append(resource)
-    decider = Decider(replace(earlier.results.run, version=version), rules, kinds)
+    decider = Decider(replace(earlier.results.run, version=version), rules, catalog)
     partition = earlier.results.account.partition
-    scopes = tuple(decider.decide(Place('azure', scope.id, partition=partition), scope.services,
-                                  Inventory(tuple(by_account.pop(scope.id.casefold(), ())), scope.gaps), scope.limited)
-                   for scope in earlier.details.scopes)
+    scopes = []
+    for scope in earlier.details.scopes:
+        place = Place('azure', scope.id, partition=partition)
+        gaps = (*scope.gaps, *_gaps(place, scope.services, missing))
+        found = tuple(by_account.pop(scope.id.casefold(), ()))
+        scopes.append(decider.decide(place, scope.services, Inventory(found, gaps), scope.limited))
     if by_account:
         raise SchemaError('azure_details.scopes', 'a resource belongs to none of them')
-    return ReplayedScopes(scopes, earlier)
+    return ReplayedScopes(tuple(scopes), earlier)
 
 
-def _kinds(reads: tuple[ReadRecord, ...], catalog: CollectorCatalog) -> frozenset[tuple[str, str]]:
-    """What was read for this file, as far as the present rules can use it."""
-    if {read.key for read in reads} - {op.key for op in catalog.operations}:
+def _missing(reads: tuple[ReadRecord, ...], catalog: CollectorCatalog) -> tuple[CollectionOperation, ...]:
+    """What the present catalogue reads and the file does not have. Another API version is another read."""
+    if {read.key for read in reads} - {operation.key for operation in catalog.operations}:
         raise SchemaError('azure_details.reads', 'this version does not know one of them')
-    return kinds_read(catalog, ((read.key, read.version) for read in reads))
+    made = {(read.key, read.version) for read in reads}
+    return tuple(operation for operation in catalog.operations if (operation.key, operation.version) not in made)
+
+
+def _gaps(place: Place, services: tuple[str, ...], missing: tuple[CollectionOperation, ...]) -> tuple[Gap, ...]:
+    """A rule asks for a gap by the key of the read, for the objects that it starts from and for all others that it uses."""
+    return tuple(Gap(replace(place, service=operation.service), GapStatus.UNSUPPORTED, NOT_IN_REPORT, operation.key)
+                 for operation in missing if operation.service in services)
 
 
 def replayed_report(replayed: ReplayedScopes) -> TenantReport:

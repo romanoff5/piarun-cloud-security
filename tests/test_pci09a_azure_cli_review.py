@@ -103,15 +103,22 @@ def test_a_failure_while_files_take_their_places_is_undone(tmp_path, command, mo
 
 
 def test_what_cannot_be_put_back_is_kept_and_named(tmp_path, monkeypatch, capsys):
-    (tmp_path / 'a').write_text('earlier')
+    """The first file takes its place. After that, every replacement fails, also the one that would undo it."""
+    move, moved = os.replace, []
 
-    def fail(*_):
-        raise PermissionError('in use')
+    def once(source, target):
+        moved.append(target)
+        if len(moved) > 1:
+            raise PermissionError('in use')
+        return move(source, target)
+    for name in ('a', 'b'):
+        (tmp_path / name).write_text('earlier')
     with pytest.raises(PermissionError), azure_files.staged(tmp_path) as folder:
-        (folder / 'a').write_text('new')
-        monkeypatch.setattr(os, 'replace', fail)
-    copy, = tmp_path.glob('.staged-*/earlier/a')
-    assert copy.read_text() == 'earlier' == (tmp_path / 'a').read_text()
+        for name in ('a', 'b'):
+            (folder / name).write_text('new')
+        monkeypatch.setattr(os, 'replace', once)
+    copy, = tmp_path.glob('.staged-*/earlier/*')
+    assert (copy.name, copy.read_text()) == ('a', 'earlier')
     assert str(copy.parent) in ''.join(capsys.readouterr())
 
 

@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 
 from piarun.contracts.azure import read_tenant_report, write_tenant_report
-from piarun.model import Place, Run
+from piarun.model import GapStatus, Place, Run
 from piarun.providers.azure import PUBLIC, AzureCredential, AzureHttpTransport, AzureOperations, select_subscriptions
 from piarun.providers.contract import Selection
 from piarun.report.azure import AzurePage
 from piarun.scan.azure import AssessmentRequest, assess_azure
+from piarun.scan.azure.catalogue import ENTRA
 from piarun.scan.azure.exceptions import check_entries, with_exceptions
 from piarun.scan.azure.replay import replay, replayed_report
 from piarun.scan.azure.tenant_report import tenant_report
@@ -76,6 +77,13 @@ def _check_sign_in(selected):
     reasons = sorted({gap.reason for gap in selected.gaps})
     if reasons and not selected.observations and NO_SIGN_IN.issuperset(reasons):
         raise SignInFailed(', '.join(reasons))
+
+
+def read_nothing(made):
+    """Reads failed, and no object of a subscription was read. If only Entra ID was asked for, no object of it."""
+    scopes = [scope for scope in made.scopes if ENTRA not in scope.services] or made.scopes
+    failed = any(gap.status is not GapStatus.UNSUPPORTED for gap in made.report.results.inventory.gaps)
+    return failed and not any(scope.inventory.resources for scope in scopes)
 
 
 def assess_again(files, version):

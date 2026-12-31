@@ -41,21 +41,12 @@ def operation_records(catalog: CollectorCatalog, services: Iterable[str],
                  for op in sorted(catalog.operations, key=lambda op: op.key) if op.service in wanted)
 
 
-def kinds_read(catalog: CollectorCatalog, reads: Iterable[tuple[str, str]] | None = None) -> frozenset[tuple[str, str]]:
-    """(service, kind) of every object that the catalogue reads completely.
-
-    reads: (key, version) of the reads that evidence really comes from. A kind with another read is left out.
-    """
-    made = None if reads is None else frozenset(reads)
-    missing = {(op.service, op.kind) for op in catalog.operations if made is not None and (op.key, op.version) not in made}
-    return frozenset((op.service, op.kind) for op in catalog.operations) - missing
-
-
-def undeclared_evidence(scope: Place, rules: Iterable[Rule], declared: frozenset[tuple[str, str]]) -> Iterator[Gap]:
-    """A gap for each kind that a rule decides about and that is not in declared, as (service, kind).
+def undeclared_evidence(scope: Place, rules: Iterable[Rule], catalog: CollectorCatalog) -> Iterator[Gap]:
+    """A gap for each kind that a rule decides about and no operation reads.
 
     Without it, such a rule has no subjects and looks as if there were nothing to check.
     """
+    declared = {(op.service, op.kind) for op in catalog.operations}
     for service, kind in sorted({(rule.service, kind) for rule in rules for kind in rule.kinds if kind != SERVICE}):
         if (service, kind) not in declared:
             place = Place(scope.provider, scope.account, service, partition=scope.partition)

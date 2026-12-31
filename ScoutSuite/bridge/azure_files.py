@@ -2,6 +2,7 @@
 import contextlib
 import os
 import shutil
+import stat
 import tempfile
 from pathlib import Path
 
@@ -22,39 +23,55 @@ def staged(folder):
         if _files_in(earlier):
             console.print_error(f'Earlier files could not be put back. They are in {earlier}')
         else:
-            shutil.rmtree(stage, ignore_errors=True)
+            _discard(stage)
         raise
-    shutil.rmtree(stage, ignore_errors=True)
+    _discard(stage)
 
 
 def _files_in(folder):
-    return sorted(path for path in folder.rglob('*') if path.is_file())
+    """Those of the subfolders first. The page is at the top, so it never stands beside older results."""
+    return sorted((path for path in folder.rglob('*') if path.is_file()), key=lambda path: (-len(path.parts), path))
 
 
 def _take_places(new, folder, earlier):
     """Each file is replaced in one step, so that a killed process leaves whole files. Copies of the earlier ones undo it."""
-    taken = []
+    begun = []
     try:
         for source in _files_in(new):
             name = source.relative_to(new)
             target, copy = folder / name, earlier / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            existed = target.exists()
-            if existed:
-                copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            begun.append((source, target, copy, target.exists()))
+            if target.exists():
                 shutil.copy2(target, copy)
-            taken.append((target, copy if existed else None))
             os.replace(source, target)
     except BaseException:
-        _put_back(taken)
+        for entry in reversed(begun):
+            _put_back(*entry)
         raise
 
 
-def _put_back(taken):
+def _put_back(source, target, copy, existed):
     """What cannot be put back stays as a copy, and staged() says where."""
-    for target, copy in reversed(taken):
+    with contextlib.suppress(OSError):
+        if source.exists():  # It did not take its place, so the earlier file is still there.
+            _remove(copy)
+        elif existed:
+            os.replace(copy, target)
+        else:
+            target.unlink(missing_ok=True)
+
+
+def _remove(path):
+    """A copy of a read-only file is read-only, and Windows does not delete such a file."""
+    if path.exists():
+        path.chmod(stat.S_IREAD | stat.S_IWRITE)
+        path.unlink()
+
+
+def _discard(stage):
+    for path in _files_in(stage):
         with contextlib.suppress(OSError):
-            if copy is None:
-                target.unlink(missing_ok=True)
-            elif copy.exists():
-                os.replace(copy, target)
+            _remove(path)
+    shutil.rmtree(stage, ignore_errors=True)
