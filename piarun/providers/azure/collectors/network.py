@@ -5,6 +5,7 @@ from piarun.providers.azure.collectors.api import CollectionOperation
 _SUBSCRIPTION = '/subscriptions/{subscription}/providers/Microsoft.Network'
 _VERSION = '2025-05-01'
 _RESOURCE = ('id', 'name', 'type', 'location', 'properties.provisioningState')
+_TAGGED = (*_RESOURCE, 'tags')
 _RULE = (
     'properties.access',
     'properties.direction',
@@ -36,7 +37,7 @@ OPERATIONS = (
     CollectionOperation(
         'network.virtual_networks', f'{_SUBSCRIPTION}/virtualNetworks', _VERSION, 'virtual_network',
         'Microsoft.Network/virtualNetworks/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.addressSpace.addressPrefixes',
             'properties.subnets.id',
             'properties.virtualNetworkPeerings.properties.remoteVirtualNetwork.id',
@@ -67,7 +68,7 @@ OPERATIONS = (
     CollectionOperation(
         'network.network_security_groups', f'{_SUBSCRIPTION}/networkSecurityGroups', _VERSION, 'network_security_group',
         'Microsoft.Network/networkSecurityGroups/read', (
-            *_RESOURCE,
+            *_TAGGED,
             *_DEFAULT_RULES,
             'properties.securityRules.id',
             'properties.networkInterfaces.id',
@@ -82,12 +83,12 @@ OPERATIONS = (
     ),
     CollectionOperation(
         'network.application_security_groups', f'{_SUBSCRIPTION}/applicationSecurityGroups', _VERSION,
-        'application_security_group', 'Microsoft.Network/applicationSecurityGroups/read', _RESOURCE,
+        'application_security_group', 'Microsoft.Network/applicationSecurityGroups/read', _TAGGED,
     ),
     CollectionOperation(
         'network.network_interfaces', f'{_SUBSCRIPTION}/networkInterfaces', _VERSION, 'network_interface',
         'Microsoft.Network/networkInterfaces/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.networkSecurityGroup.id',
             'properties.virtualMachine.id',
             'properties.privateEndpoint.id',
@@ -109,7 +110,7 @@ OPERATIONS = (
     CollectionOperation(
         'network.public_ip_addresses', f'{_SUBSCRIPTION}/publicIPAddresses', _VERSION, 'public_ip_address',
         'Microsoft.Network/publicIPAddresses/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'sku.name',
             'sku.tier',
             'properties.ipAddress',
@@ -126,7 +127,7 @@ OPERATIONS = (
     CollectionOperation(
         'network.private_endpoints', f'{_SUBSCRIPTION}/privateEndpoints', _VERSION, 'private_endpoint',
         'Microsoft.Network/privateEndpoints/read', (
-            *_RESOURCE,
+            *_TAGGED,
             *_PRIVATE_LINKS,
             'properties.subnet.id',
             'properties.networkInterfaces.id',
@@ -139,7 +140,7 @@ OPERATIONS = (
     CollectionOperation(
         'network.route_tables', f'{_SUBSCRIPTION}/routeTables', _VERSION, 'route_table',
         'Microsoft.Network/routeTables/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.disableBgpRoutePropagation',
             'properties.subnets.id',
             'properties.routes.id',
@@ -153,12 +154,12 @@ OPERATIONS = (
     ),
     CollectionOperation(
         'network.network_watchers', f'{_SUBSCRIPTION}/networkWatchers', _VERSION, 'network_watcher',
-        'Microsoft.Network/networkWatchers/read', _RESOURCE,
+        'Microsoft.Network/networkWatchers/read', _TAGGED,
     ),
     CollectionOperation(
         'network.flow_logs', '{parent}/flowLogs', _VERSION, 'flow_log',
         'Microsoft.Network/networkWatchers/flowLogs/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.targetResourceId',
             'properties.targetResourceGuid',
             'properties.storageId',

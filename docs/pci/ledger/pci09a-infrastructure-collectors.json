@@ -22,17 +22,18 @@
     }
   ],
   "decisions": [
-    "Preserve the compatibility route and share only independently owned Azure and model contracts."
+    "Preserve the compatibility route and share only independently owned Azure and model contracts.",
+    "Tags are read for the 17 objects that have them (2026-12-31). The installed Azure SDK models show which ones. The shared projection leaves out tags that are named like a secret."
   ],
   "author": {
     "responsible": "Repository owner",
-    "tool": "Separate infrastructure author",
+    "tool": "Separate infrastructure author. Tags added by Claude Code (Opus 5.6)",
     "input": "Approved Azure scope, clean-room Piarun contracts and the cited Microsoft sources."
   },
   "exposure": {
-    "level": "none",
-    "detail": "Independent authors were instructed to work from the requirements, owned contracts and Microsoft sources. No inherited code or fixtures were supplied."
+    "level": "inherited-source",
+    "detail": "The declarations are by independent authors, who were instructed to work from the requirements, owned contracts and Microsoft sources, and got no inherited code or fixtures. Only the field name \"tags\" was added later, by a session that had read inherited Azure collectors."
   },
-  "reviewer": "Primary integration reviewer, separate from the independent collector authors",
+  "reviewer": "Primary integration reviewer, separate from the independent collector authors. The tags are pending (ticket 29)",
   "limits": "Key Vault diagnostics are explicitly unsupported."
 }

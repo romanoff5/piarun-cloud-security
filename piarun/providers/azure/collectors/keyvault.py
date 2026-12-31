@@ -6,13 +6,14 @@ from piarun.providers.azure.collectors.catalog import CapabilityGap
 _SUBSCRIPTION = '/subscriptions/{subscription}/providers/Microsoft.KeyVault'
 _VERSION = '2024-11-01'
 _RESOURCE = ('id', 'name', 'type', 'location', 'properties.provisioningState')
+_TAGGED = (*_RESOURCE, 'tags')
 _POLICY = 'properties.accessPolicies'
 _CONNECTION = 'properties.privateLinkServiceConnectionState'
 
 OPERATIONS = (
     CollectionOperation(
         'keyvault.vaults', f'{_SUBSCRIPTION}/vaults', _VERSION, 'key_vault', 'Microsoft.KeyVault/vaults/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.tenantId',
             'properties.sku.name',
             'properties.enableRbacAuthorization',
@@ -42,7 +43,7 @@ OPERATIONS = (
     CollectionOperation(
         'keyvault.private_endpoint_connections', '{parent}/privateEndpointConnections', _VERSION,
         'key_vault_private_endpoint_connection', 'Microsoft.KeyVault/vaults/privateEndpointConnections/read', (
-            *_RESOURCE,
+            *_TAGGED,
             'properties.privateEndpoint.id',
             f'{_CONNECTION}.status',
             f'{_CONNECTION}.actionsRequired',

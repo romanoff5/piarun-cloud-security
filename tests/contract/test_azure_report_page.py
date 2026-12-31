@@ -71,7 +71,8 @@ def test_every_open_item_is_shown_with_its_identifier_and_evidence(report, page)
         for item in (*one.flagged, *one.excepted):
             assert item.resource.id in page.text
     for value in (FIRST, SECOND, REFUSED, 'owner@example.com', '8.8.0.0/24', '"supportsHttpsTrafficOnly": false', 'one.two',
-                  'Tags: note=', '/firewallRules/all'):
+                  'Tags: note=', '/firewallRules/all', 'Tags: owner=network-owner@example.com',
+                  'Tags: owner=storage-owner@example.com'):
         assert value in page.text
 
 

@@ -2,6 +2,13 @@
 
 PCI-09A tickets 10–13 were specified from the ticket, permission, coverage and control requirements, the independent Piarun Azure API contract and the Microsoft sources below. The writer did not inspect inherited implementation, tests, rules, templates or Git history. Fixtures are synthetic ARM wire shapes. All operations are management-plane GETs scoped to the selected subscription and, when applicable, to an admitted parent ID. Runtime projection preserves the paths and original scalar values listed in the manifests. The two Compute VHD URI leaves are represented only by presence booleans. Missing properties stay absent. This slice introduces no credentials, permissions grants, SDK dependency, output schema migration or default-route change. Rollback uses the existing compatibility route or removes the new service operations from the independent registry.
 
+## Tags
+
+Added on 2026-12-31. All objects of these tickets keep their ARM `tags`, except subnets, security rules, Blob services and Blob containers, which have
+none. The installed Microsoft SDK models show this (network 17.1.0, compute 18.2.0, storage 17.0.0, Key Vault 8.0.0). They are older than the API
+versions here, and a field that an answer does not have stays absent. The value and the name of a tag that is named like a secret, such as `password`
+or `connectionString`, are left out. A secret under another name cannot be recognised. Malformed tags are a gap. This adds no request and no permission.
+
 ## Ticket 10 — Network
 
 Every network GET pins `2025-05-01`. The subscription prefix is `/subscriptions/{subscription}/providers/Microsoft.Network`. Child prefixes are the admitted parent's ARM ID. The [Network OpenAPI contract](https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/network/resource-manager/Microsoft.Network/Network/stable/2025-05-01/virtualNetwork.json) and [Watcher OpenAPI contract](https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/network/resource-manager/Microsoft.Network/Network/stable/2025-05-01/networkWatcher.json) pin the schemas where the Microsoft Learn reference redirects to a newer version. [Networking RBAC actions](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/networking) lists the separate read actions.

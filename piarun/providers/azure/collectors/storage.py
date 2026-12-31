@@ -5,6 +5,7 @@ from piarun.providers.azure.collectors.api import CollectionOperation
 _SUBSCRIPTION = '/subscriptions/{subscription}/providers/Microsoft.Storage'
 _VERSION = '2025-06-01'
 _RESOURCE = ('id', 'name', 'type')
+_TAGGED = (*_RESOURCE, 'tags')
 _ENCRYPTION_SERVICES = tuple(
     f'properties.encryption.services.{service}.{field}'
     for service in ('blob', 'file', 'queue', 'table')
@@ -17,7 +18,7 @@ OPERATIONS = (
     CollectionOperation(
         'storageaccounts.accounts', f'{_SUBSCRIPTION}/storageAccounts', _VERSION, 'storage_account',
         'Microsoft.Storage/storageAccounts/read', (
-            *_RESOURCE,
+            *_TAGGED,
             *_ENCRYPTION_SERVICES,
             'kind',
             'location',

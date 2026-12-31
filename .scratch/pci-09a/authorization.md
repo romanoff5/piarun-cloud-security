@@ -77,3 +77,5 @@ Actions, push, merge or production integration. Ticket 49 still gates integratio
 The owner then resolved the local GCP import and started [ticket 27](issues/27-cli-report-compatibility.md) on `ticket-50` (2026-12-31): the
 opt-in Azure command, report, replay and historical exceptions. The same limits apply: isolated Azure-owned code, offline validation and local
 commits, with no Actions, push, merge, integration or default switch. Ticket 49 still gates integration.
+
+The owner then had the missing `tags` added to the network, compute, storage and Key Vault collectors (2026-12-31), under the same limits.

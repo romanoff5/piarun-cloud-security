@@ -25,7 +25,7 @@ def security_group(cloud, subscription, *names):
     rules = [record(f'{group}/securityRules/{name}', properties={
         **OPEN, 'priority': 100 + number, 'sourceAddressPrefix': f'8.8.{number}.0/24'}) for number, name in enumerate(names)]
     cloud.replies[f'{group}/securityRules'] = rules
-    cloud.put(subscription, NSG, record(group, properties={
+    cloud.put(subscription, NSG, record(group, tags={'owner': 'network-owner@example.com'}, properties={
         'subnets': [{'id': arm_id(subscription, 'Microsoft.Network/virtualNetworks/subnets', 'v/s')}],
         'securityRules': [{'id': rule['id']} for rule in rules]}))
 
@@ -35,7 +35,8 @@ def storage(subscription, name='one.two', https_only=False):
     connection = {'id': f'{identity}/privateEndpointConnections/pe', 'name': 'pe', 'properties': {
         'privateEndpoint': {'id': arm_id(subscription, 'Microsoft.Network/privateEndpoints', 'pe')},
         'privateLinkServiceConnectionState': {'status': 'Approved', 'description': 'Synthetic'}}}
-    return record(identity, primaryAccessKey=SECRET, properties={
+    tags = {'owner': 'storage-owner@example.com', 'password': SECRET}
+    return record(identity, primaryAccessKey=SECRET, tags=tags, properties={
         'supportsHttpsTrafficOnly': https_only, 'privateEndpointConnections': [connection],
         'networkAcls': {'defaultAction': 'Allow', 'bypass': 'AzureServices'},
         'connectionString': SECRET, 'adminPassword': SECRET})
