@@ -47,6 +47,18 @@ keys for good before the retention period ends.
 
 The level stays "review". The points above about evidence, unread vaults and tests apply here too.
 
+## Missing or malformed
+
+The collector leaves out an object or a list with objects, and records the gap `malformed_response_field` for the read and the subscription. It names neither
+the vault nor the field. So a rule cannot tell which vault had the malformed value (found by the writer, reproduced on 2026-12-31).
+
+- A setting that is absent while its own subscription has this gap for `keyvault.vaults` counts as malformed in both tables, so not as missing.
+- `null`, `true`, `false` and values of another simple type are in the inventory and are decided from the value.
+- Other gaps, and gaps of other subscriptions, change nothing.
+
+**Limit:** one malformed field of any vault, also a tag, makes the vaults without the setting in that subscription unknown and not flagged. The finding is
+incomplete then. To be exact, the collector has to name the vault and the field, which is a separate change without an assignment.
+
 ## To watch
 
 The collector uses the stable version `2024-11-01`. Microsoft retires preview versions and
