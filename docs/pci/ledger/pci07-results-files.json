@@ -55,7 +55,8 @@
     "All files are prepared before the first one takes its place, and earlier files come back after an error",
     "Results that claim more completeness than their gaps allow are not written",
     "An SDK object that shows no fields is reported to the caller and not left out silently",
-    "The tree of data is written, not the model, because the other providers have data that the model refuses"
+    "The tree of data is written, not the model, because the other providers have data that the model refuses",
+    "X-120 (ticket 125, E-101): the errors file belongs to the results beside it. No file is deleted: an empty list takes the place of an earlier file, with the same question to the user as for every other file"
   ],
   "author": {
     "responsible": "Repository owner",

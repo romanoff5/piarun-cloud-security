@@ -150,10 +150,10 @@ class ScoutReport(HTMLReport):
 
         super().__init__(report_name, report_dir, timestamp, exceptions, result_format)
 
-    def save(self, config, exceptions, force_write=False, debug=False):
+    def save(self, config, exceptions, force_write=False, debug=False, read_now=None):
         self.prepare_html_report_dir()
         context = get_current_run_context()
-        errors = context.errors if context is not None else ERRORS_LIST
+        errors = self.encoder.errors_behind_results(context.errors if context is not None else ERRORS_LIST, read_now)
         self.encoder.save(config, exceptions, errors, lambda path: self._may_write(path, force_write), debug)
         return self.create_html_report(force_write)
 

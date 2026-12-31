@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The errors file belongs to the results beside it (2026-12-31)
+
+- X-120 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 125](.scratch/pci-01r/issues/125-errors-of-earlier-scans.md), E-101. All providers.
+- **Before:** a scan without errors left `scoutsuite_errors_NAME.json` of an earlier scan with the same name. **After:** the file is an empty list then. Without an earlier file there is still none, and no file is deleted.
+- `--update` keeps the errors of services that it did not read again, also if it has new ones, which replaced them before. `--local` keeps all errors.
+- No finding, gap or exit code changes. Nothing in the product reads this file as data, except the two options above.
+- Inherited lines: 38,132, two fewer.
+- Checks, Python 3.14 on Windows: `tests/test_errors_of_earlier_scans.py` (9 cases); all recorded scans of the three providers give the same files as before; 175 tests of the ten test files about reports and saved results. The full suite has not run; that is for the CI after the push, as AGENTS.md says since today.
+- The CI has passed on Linux and Windows for tickets 122 to 124 (`2e5584ef7`, run 53039953935).
+- Limits: an error that names no service stays after `--update`, because nobody knows what it belongs to. Rollback: revert the commit.
+
 ## Five more texts about open groups claim only what the rule sees (2026-12-31)
 
 - X-125 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 124](.scratch/pci-01r/issues/124-open-group-texts.md), E-100: the rules for DB security groups, Redshift cluster security groups, ICMP, port ranges and other open ports.

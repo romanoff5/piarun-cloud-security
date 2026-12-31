@@ -14,7 +14,7 @@ General rule: **add, never change.** A field, value, flag, file or ID that is de
 | `scoutsuite-results/scoutsuite_results_NAME.js` | Line 1 is `scoutsuite_results =`, the rest is one JSON object |
 | `scoutsuite-results/scoutsuite_results_NAME.db` | The same object in SQLite, one row for each top-level field; instead of the `.js` file with `--result-format sqlite` |
 | `scoutsuite-results/scoutsuite_exceptions_NAME.js` | Line 1 is `exceptions =`, then a JSON object; `{}` without exceptions |
-| `scoutsuite-results/scoutsuite_errors_NAME.json` | JSON list, only when errors were logged |
+| `scoutsuite-results/scoutsuite_errors_NAME.json` | JSON list of the errors behind these results. Only when errors were logged, or as an empty list in the place of an earlier file. After `--update` it keeps the errors of services that were not read again, and after `--local` all |
 
 A results file appears completely or not at all. A scan that cannot write its files leaves the earlier ones as they were. Since [ticket 40](../../.scratch/pci-01r/issues/40-results-writer.md)
 results, exceptions and errors are replaced together. Results without a `collection_status`, and results that claim to be complete and list a gap, are not written (exit code 109).

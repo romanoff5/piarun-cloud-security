@@ -21,7 +21,7 @@ from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.bridge.run import add_filters, evaluate
 from ScoutSuite.core.cli_parser import ScoutSuiteArgumentParser
 from ScoutSuite.core.console import set_logger_configuration, print_info, print_exception
-from ScoutSuite.core.earlier_run import restore_coverage, restore_report, take_over_services
+from ScoutSuite.core.earlier_run import restore_coverage, restore_report, services_read_now, take_over_services
 from ScoutSuite.core.exceptions import RuleExceptions
 from ScoutSuite.core.logged_errors import record_logged_errors
 from ScoutSuite.core.run_context import RunContext
@@ -587,7 +587,7 @@ async def _run_impl(context: RunContext,
 
     # Save config and create HTML report
     try:
-        html_report_path = report.save(cloud_provider, exceptions, force_write, debug)
+        html_report_path = report.save(cloud_provider, exceptions, force_write, debug, services_read_now(cloud_provider, fetch_local))
     except Exception as e:
         print_exception('Failure while generating HTML report: {}'.format(e))
         return 109

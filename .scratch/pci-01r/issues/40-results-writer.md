@@ -97,4 +97,4 @@ Revert "The inherited writer of the report files is deleted" first, and then the
 - The report server still reads with `safe_sqlite.py` (ticket 44).
 - A process that is killed while the files change places can leave the results of one scan beside the exceptions of the other. Each file is complete.
 - Old SQLite values are read about as fast as 1.5 MB in a second.
-- The errors of an earlier scan stay beside a scan without errors: X-120.
+- The errors of an earlier scan stay beside a scan without errors: X-120, repaired by [ticket 125](125-errors-of-earlier-scans.md).
