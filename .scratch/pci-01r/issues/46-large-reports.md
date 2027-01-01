@@ -1,6 +1,6 @@
 # 46 — Large reports
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-07. Size: M. Blocked by: [42](42-resource-renderer.md), [43](43-finding-pages.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -39,3 +39,71 @@ Revert the commit; nothing else depends on it.
 ## Independence and downstream handoff
 
 Use independent report boundaries; no new inherited runtime, assets or compatibility distribution. Deliver stable report contracts and synthetic fixtures to [47](47-scan-application.md) and [48](48-two-distributions.md). Record temporary migration dependencies and their retirement owners for PCI-11; preserve historical data through independent readers. Supply artifact/report inventory and provenance evidence to PCI-12 zero-upstream-reference verification; retain mandatory notices and do not rewrite history.
+
+## Result of steps 1 and 2 (2027-01-01)
+
+On the branch `ticket-46`, from `main` at `befb0dda7`. Affected: the HTML report and the report server. No collector, rule, permission or
+field of the results changes, and the results files have the same format.
+
+### Before and after
+
+Windows 11, 16 processors, Python 3.14.4, Chrome 159, synthetic account of [`large.py`](../../../tests/contract/accounts/large.py).
+
+| Measurement | Before | After |
+|---|---|---|
+| SQLite report with 6,000 resources from the report server | "The report cannot be shown", the server refuses the summary with 413 | Opens in 2.7 s |
+| Page with 1,000 security groups: time, elements in the document | 0.92 s, 72,644 | 0.15 s, 8,674 |
+| Page with 1,000 instances | 0.93 s, 78,544 | 0.17 s, 9,264 |
+| Finding preview of ticket 43, 1,000 items | all in the document | 0.15 s, 100 at a time |
+
+Three runs with the limits of PCI-02, medians. No limit was changed.
+
+| Resources | Evaluate, s | Write, s | Results, MB | Memory, MB | Open, s | Search, s | List of a finding, s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 300, before / after | 0.27 / 0.25 | 0.34 / 0.30 | 1.79 | 152 / 166 | 0.24 / 0.21 | 0.07 / 0.06 | 0.25 / 0.16 |
+| 1,500 | 1.20 / 1.15 | 0.67 / 0.65 | 8.07 | 194 / 208 | 0.26 / 0.27 | 0.26 / 0.22 | 1.61 / 1.10 |
+| 6,000 | 5.24 / 4.66 | 2.00 / 1.96 | 31.62 | 329 / 329 | 0.62 / 0.61 | 1.22 / 1.02 | 12.18 / 8.91 |
+
+The last column is the former finding page, which this ticket does not change, so the difference is chance. It stays the slowest step for a reader
+until the owner switches to the pages of [43](43-finding-pages.md).
+
+Stress, one run, no limits: 15,000 and 30,000 resources need 9.6 and 22.3 s to evaluate, 3.4 and 8.8 s to write, 79 and 157 MB, and 533 and 849 MB
+of memory. From a file, a page with 2,500 or 5,000 resources opens in 0.2 s, and the browser uses 54 and 104 MB for its data. Memory of the browser is the
+heap of JavaScript only. **As SQLite the report server refuses both sizes, see below.**
+
+### What changed
+
+- **Answers in parts.** The new question `part` of the report server has as many entries as fit into 8 MiB, in the order of the results. An entry that is too
+  large alone is named, and the viewer asks for its parts. A single value above the limit is an error with its path. The questions `summary`, `data`, `full`
+  and `page`, and all limits, are the same. Reports of earlier versions work with the new server. A new report with more than 8 MiB of findings needs the new server.
+- **One decoding.** The server keeps the decoded fields of its one report and reads them again if the file changes. Before, each question decoded everything.
+- **Names of large lists.** IDs of holders and linked resources have their names now, also if the list is above 8 MiB. Before, they stayed IDs.
+- **Pages.** More than 100 resources or checked items have pages with First, Previous, Next and Last, and resources have a search in all their values. Counts, search,
+  and the CSV and JSON files are about the whole list. Lists with up to 100 entries look as before, so no reference image changes.
+- **Finding preview:** it uses the whole width. Checked items stood in a column of 300 pixels, because its class name belongs to an older layout as well.
+
+### Threats
+
+Report files can be damaged or hostile, so a limit stays on each answer, field and depth. `part` is behind the same checks of host and origin as the other questions.
+A part has to come closer to the end, so a wrong answer cannot make the viewer ask for ever. Names and values of a report only become text.
+
+### Checks
+
+`tools/verify_large_pages.py` is new in the gate `report_frame`: 2,500 resources in three Regions and a finding with 2,500 items, from a file and from the report server. It
+goes through all pages with the keyboard and compares them with the results, and it checks search, hidden Regions, many clicks at once, an empty page, the JSON file and a name that is a script.
+`tests/contract/test_report_parts.py` puts all parts of a report together and compares them with the original. All browser gates, the budgets, the quick gates and the targeted tests pass on Windows. **The full suite and Linux have not run.**
+
+### Decisions for the owner
+
+1. **Visible change:** the pages and the search for lists with more than 100 entries.
+2. **SQLite reports with more than about 12,600 resources** cannot be read: the field `services` has more than 2,000,000 values, a limit of [44](44-report-server.md). The scanner writes such a report without a warning.
+   With limits of 6,000,000 values and 256 MiB, 30,000 resources fit: 786 MB of memory and 6 s, once per server. The risk of a higher limit is that a hostile file can take that much memory on the computer of the reader.
+3. **Repeated evidence:** `supporting_evidence` of the cards is a copy of `predicate_checks` of the observations, 14% of the file. Storing it once needs a new schema version, and every program that reads
+   results files has to know it. Large reports open without that, so the proposal is to leave the format as it is.
+
+### Open
+
+- The decisions above, and the acceptance of [43](43-finding-pages.md), on which this ticket depends.
+- Printing a long list prints the open page. The search of the browser sees only the open page as well.
+
+Rollback: revert the commits. Reports and results files stay as they are.

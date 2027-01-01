@@ -31,6 +31,9 @@ files have the same bytes, so what the browser needs does not depend on the tick
 **After [ticket 41](../../../.scratch/pci-01r/issues/41-viewer-shell.md), 2027-01-01:** the new frame waited for the disk once for each copied file. That is 0.02 s on this computer, but 1.3 to 1.7 s
 on a hosted Windows computer with four processes, so writing 300 resources took 2.0 s and once 4.6 s. Only files of the scan itself wait now, and it takes 0.3 s there. A test counts the waits. The limits are the same.
 
+**After [ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md), 2027-01-01:** the limits are the same. Pages of resources with more than 100 entries show 100 at a time. 15,000 and 30,000 resources were
+measured once as a stress test, without limits; the numbers are in the ticket.
+
 ## What it found
 
 - **[D-17](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md):** a report of 6,000 resources never opened. The limit was near 3,400 resources. Repaired.
@@ -69,4 +72,4 @@ A measurement of 0 fails now. On 2026-12-26 the stopwatch of the evaluation was 
 
 ## Limits of the measurement
 
-Collection from AWS itself is not measured, since it depends on the APIs. SQLite reports and the report server were not measured. Windows jobs do not run the gate.
+Collection from AWS itself is not measured, since it depends on the APIs. SQLite reports and the report server are not part of the gate; ticket 46 has measurements. Windows jobs do not run the gate.

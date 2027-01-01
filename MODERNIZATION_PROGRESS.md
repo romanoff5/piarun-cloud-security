@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Large reports (2027-01-01)
+
+- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#result-of-steps-1-and-2-2027-01-01), steps 1 and 2, on the branch `ticket-46`. Not in `main`: three decisions of the owner are open.
+- Before: an SQLite report with 6,000 resources did not open from the report server, and a page had all resources of a type at once. After: answers come in parts, the report is decoded once, and lists with more than 100 entries have pages and a search. No collector, rule, permission or format of results changes.
+- SQLite reports with more than about 12,600 resources are still refused, by a limit against damaged files.
+- New gate `tools/verify_large_pages.py` in `report_frame`. The preview of ticket 43 uses the whole width now.
+- Inherited lines: 38,103 as before.
+- Checks: on Windows with Python 3.14.4, all browser gates of `report_frame`, `verify_finding_preview.py`, the budgets with three runs, the quick gates and the targeted tests. The full suite and Linux have not run.
+- Rollback: revert the commits. Reports that were already written stay as they are.
+
 ## All AWS resource pages of `piarun` (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. The owner has approved the 17 visible differences (E-111).

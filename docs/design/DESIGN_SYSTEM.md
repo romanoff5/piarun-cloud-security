@@ -160,7 +160,8 @@ WCAG audit, and nobody has tried the report with a screen reader. `tools/capture
 and compares the texts and the saved files. `tools/old_page_differences.py` lists the visible differences that a resource page with a declaration may have. Both go with the former frame.
 `tools/verify_page_fields.py` compares every AWS page with the former one: each field, and the words in their order. It also puts values of a wrong form and hostile texts into each field. `tools/page_words.py` names what a page may leave out.
 `tools/verify_resource_pages.py` checks missing and unread values, addresses, both themes at six widths, and that every page is the same from the report server.
-`tools/verify_resource_files.py` compares their CSV and JSON files with those of the former pages.
+`tools/verify_resource_files.py` compares their CSV and JSON files with those of the former pages. `tools/verify_large_pages.py` goes
+through lists with 2,500 entries, which have pages of 100 (`pager.js`).
 The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
 works the same.
 
