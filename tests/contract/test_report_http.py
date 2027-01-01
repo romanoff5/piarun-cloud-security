@@ -100,3 +100,17 @@ def test_archived_wal_report_is_read_without_creating_sidecars(tmp_path):
     with open_results(database) as fields:
         assert fields['account_id'] == 123
     assert sorted(path.name for path in tmp_path.iterdir()) == paths == ['fixture.db']
+
+
+def test_rollback_mode_read_observes_committed_snapshot(tmp_path):
+    database = _database(tmp_path / 'fixture.db', """
+        CREATE TABLE unnamed (key TEXT PRIMARY KEY, value BLOB);
+        INSERT INTO unnamed VALUES ('account_id', '123');
+    """)
+    with contextlib.closing(sqlite3.connect(database)) as connection, connection:
+        connection.execute("UPDATE unnamed SET value = '456' WHERE key = 'account_id'")
+        assert database.with_name('fixture.db-journal').exists()
+        with open_results(database) as fields:
+            assert fields['account_id'] == 123
+    with open_results(database) as fields:
+        assert fields['account_id'] == 456

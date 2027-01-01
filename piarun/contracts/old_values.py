@@ -80,22 +80,27 @@ def _value(content: bytes) -> Any:
     return stack.values[0]
 
 
-def _check_extent(value: Any, limit: int) -> None:
+def _check_extent(value: Any, limit: int, where: str, limit_message: str) -> None:
     waiting, seen = [value], 0
     while waiting:
         node = waiting.pop()
         seen += 1
-        if seen > limit or node is MARK or isinstance(node, float) and not math.isfinite(node):
-            raise ValueError('no data of JSON, or endless')
-        if isinstance(node, (dict, list)):
-            waiting.extend(node.values() if isinstance(node, dict) else node)
+        if node is MARK or isinstance(node, float) and not math.isfinite(node):
+            raise SchemaError(where, 'not the data of an old report')
+        children = node.values() if isinstance(node, dict) else node if isinstance(node, list) else ()
+        if seen + len(waiting) + len(children) > limit:
+            raise SchemaError(where, limit_message)
+        waiting.extend(children)
 
 
-def old_value(content: bytes, where: str) -> Any:
+def old_value(content: bytes, where: str, *, node_limit: int | None = None) -> Any:
     """The data in the bytes. Raises SchemaError for everything else."""
     try:
         value = _value(content)
-        _check_extent(value, max(ALWAYS_ALLOWED, FOR_EACH_BYTE * len(content)))
     except (ValueError, KeyError, IndexError, StopIteration):  # The message could show a value, so it is not used.
         raise SchemaError(where, 'not the data of an old report') from None
+    if node_limit is None:
+        _check_extent(value, max(ALWAYS_ALLOWED, FOR_EACH_BYTE * len(content)), where, 'not the data of an old report')
+    else:
+        _check_extent(value, node_limit, where, 'exceeds the SQLite field node limit')
     return value

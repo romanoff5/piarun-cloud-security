@@ -30,9 +30,9 @@ def _check_table(database: sqlite3.Connection, name: str) -> None:
         raise SchemaError(name, 'has not the table of a results file')
 
 
-def _value(value: Any, limits: Limits, key: str) -> Any:
+def _value(value: Any, limits: Limits, key: str, *, node_limit: int | None = None) -> Any:
     if isinstance(value, bytes) and value.startswith(START):
-        return old_value(value, key)
+        return old_value(value, key, node_limit=node_limit)
     return parse(typed(value, str, key), limits, key)
 
 
@@ -113,7 +113,7 @@ class SqliteResults(Mapping[str, Any]):
         raw = rows[0][0]
         if raw is None:
             raise SchemaError(key, 'missing value or exceeds the SQLite field size limit')
-        value = _value(raw, self._limits.report, key)
+        value = _value(raw, self._limits.report, key, node_limit=self._limits.field_nodes)
         _check_field(value, self._limits, key)
         return value
 
@@ -130,10 +130,7 @@ def open_results(path: Path, limits: SqliteResultLimits = SqliteResultLimits()) 
     """Open a finalized report without creating SQLite journal sidecars."""
     path = path.resolve()
     check_size(path, limits.report)
-    wal = path.with_name(path.name + '-wal')
-    if wal.exists() and wal.stat().st_size:
-        raise SchemaError(path.name, 'has an uncheckpointed SQLite journal; close the authoring application first')
-    address = path.as_uri() + '?mode=ro&immutable=1'
+    address = _archive_address(path)
     try:
         with contextlib.closing(sqlite3.connect(address, uri=True, timeout=2)) as database:
             database.execute('PRAGMA query_only = ON')
@@ -143,6 +140,19 @@ def open_results(path: Path, limits: SqliteResultLimits = SqliteResultLimits()) 
             yield SqliteResults(database, path.name, limits)
     except (sqlite3.Error, UnicodeDecodeError):
         raise SchemaError(path.name, 'not a readable SQLite database') from None
+
+
+def _archive_address(path: Path) -> str:
+    with path.open('rb') as source:
+        wal_mode = source.read(20)[18:20] == b'\x02\x02'
+    address = path.as_uri() + '?mode=ro'
+    if not wal_mode:
+        return address
+    wal = path.with_name(path.name + '-wal')
+    if wal.exists() and wal.stat().st_size:
+        raise SchemaError(path.name, 'has an uncheckpointed SQLite journal; close the authoring application first')
+    # A finalized WAL database can otherwise create journal sidecars even in read-only mode.
+    return address + '&immutable=1'
 
 
 def write_sqlite(path: Path, results: Results, carried: Carried | None = None) -> None:
