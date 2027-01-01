@@ -145,9 +145,9 @@ Azure and Kubernetes replacement implementations are under separate development 
 
 ## Report viewer preview
 
-![AWS dashboard reference](docs/design/screenshots/dashboard.webp)
+![AWS dashboard reference](tests/appearance/images/dashboard-dark-1440.png)
 
-These existing design reference images illustrate the report interface, not a fresh capture of the current commit. See [report viewer examples](docs/wiki/Reports-and-Evidence.md) for findings and resource views.
+These approved synthetic Piarun visual regression images illustrate the report interface, not a fresh capture of the current commit. See [report viewer examples](docs/wiki/Reports-and-Evidence.md) for findings and resource views.
 
 ## Read and export results
 
