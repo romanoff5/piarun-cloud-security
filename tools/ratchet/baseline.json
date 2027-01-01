@@ -125,26 +125,6 @@
     "function_lines": 104
    }
   },
-  "ScoutSuite/core/findings_report.py": {
-   "": {
-    "file_lines": 354
-   },
-   "_finding_rows": {
-    "cognitive": 34
-   },
-   "_identity": {
-    "cognitive": 18
-   },
-   "compare_results": {
-    "cognitive": 29
-   },
-   "to_ocsf": {
-    "cognitive": 26
-   },
-   "to_sarif": {
-    "cognitive": 20
-   }
-  },
   "ScoutSuite/core/fs.py": {
    "read_ip_ranges": {
     "cognitive": 21
@@ -1636,7 +1616,7 @@
     "file_lines": 486
    },
    "anonymous": {
-    "cognitive": 299,
+    "cognitive": 297,
     "function_lines": 480
    },
    "anonymous.compare": {

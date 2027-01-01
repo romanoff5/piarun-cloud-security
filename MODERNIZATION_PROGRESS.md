@@ -4,6 +4,20 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Independent report exports and history (2027-01-01)
+
+- [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) on local `ticket-45`, based on ticket 44. Export and
+  comparison run from `piarun` using the saved-data contract. SARIF, OCSF, CSV, JSON Lines, and the original CLI
+  entry point preserve fingerprints, exception associations and schema 0/1 behavior. No provider permissions change.
+- `scout-report history RESULTS --output previous.json` opens SQLite history through the existing offline picker.
+  The scan history keeps recorded exceptions out of the resolved count. Native SQLite import and shared viewer
+  work await coordination. The renderer and shell interfaces remain as in ticket 42.
+- Windows validation passed 100 targeted Python tests with Python 3.14.4, pytest 9.0.3 and SQLite 3.50.4, plus
+  three Node history tests. The original implementation matched all four synthetic exports byte for byte and all
+  nine comparisons. Independent review passed. Full CI, browser equivalence and default-branch integration remain pending.
+- The previous AWS coverage lookup is available with `PIARUN_LEGACY_REPORT_EXPORTS=1`. Reverting the ticket
+  also restores the former report-tool layout. Ticket 47's readiness notes record its remaining prerequisites.
+
 ## Independent SQLite report server (2027-01-01)
 
 - [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) on local `ticket-44` from `origin/main` at `3938b3289`.

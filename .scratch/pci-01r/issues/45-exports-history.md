@@ -25,3 +25,36 @@ Exports and old reports work with the new code.
 ## Rollback
 
 Switch back to the inherited implementation through the bridge; it stays for one release.
+
+The bridge retains the existing command and import paths. `PIARUN_LEGACY_REPORT_EXPORTS=1` uses the former AWS
+scope lookup. The owner's established row, format and item-identity code is shared across both paths. Revert this
+ticket to remove the independent entry points and history export.
+
+## Local implementation
+
+- SARIF 2.1, OCSF 1.3, CSV and JSON Lines use the existing row fields, order, fingerprints and exception statuses.
+  The independent formatter and comparer need neither ScoutSuite nor provider SDKs.
+- Synthetic reports cover schema 0 JavaScript and historical SQLite BLOB values, plus schema 1 JavaScript and
+  SQLite JSON values. Existing flagged counts and recorded exceptions are preserved. Missing schema 0 coverage stays
+  unverified. The portable copy preserves the matching sidecar as exception configuration. Applied exceptions come
+  from the saved finding's `excepted_items`.
+- Run `scout-report history RESULTS --output previous.json` and select that file in Scan history. The same command
+  takes SQLite or JavaScript results. The browser continues to accept JavaScript and JSON inputs. Its existing
+  64 MiB import limit applies to the portable file. Recorded exceptions are excluded from the resolved count.
+  If a changed list position leaves an exception association uncertain, the viewer marks the rule comparison
+  unverified. The CLI comparison uses the stable item identity.
+- [Provenance](../../../docs/pci/ledger/pci07-exports-history.json) and the independent review are complete locally.
+  Windows validation passed 100 targeted Python tests and three Node history tests. A side-by-side synthetic check
+  matched all four export formats byte for byte and matched all nine comparisons. Browser and full CI acceptance remain open.
+
+## Viewer coordination
+
+- The history script keeps the existing `ScoutScanHistory.start()` and `runResults` interface used by ticket 42.
+  The portable JSON path works with the existing picker and neither changes the resource and finding renderers nor
+  adds a route that can read other SQLite reports.
+- The final file comparison against Claude Code's `ticket-42-files` branch at `183617267` found only
+  `MODERNIZATION_PROGRESS.md` in common with this ticket's edits.
+- Coordinate any native SQLite picker support and exception detail display with the viewer owners. Shell changes
+  would touch the asset registration and initialization in `piarun/report/page.py` and
+  `piarun/report/viewer/js/start.js`, both changed by ticket 42. A native picker needs an offline, data-only SQLite
+  reader and the existing import bounds. Keep those changes out of this branch pending coordination.
