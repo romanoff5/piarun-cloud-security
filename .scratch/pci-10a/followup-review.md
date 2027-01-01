@@ -55,4 +55,5 @@ and [`fcde574a5`](https://github.com/romanoff5/piarun-cloud-security/actions/run
 [`0794b5a2a`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53161105806), with PCI-10A.32 and `main` at `2cdcf4d86`: Windows passed. On Linux all
 10,405 tests and every other gate passed, but the lint gate failed on the record of inherited lines: PCI-08 has 955, and the record says 957. That comes from
 `main`, whose [own run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53160741565) fails with the same line. This branch changes no inherited line.
-The gate stops there, so the checks of rule texts and of compared rules ran on the owner's computer only, and passed. The branch needs a green run after the repair.
+The gate stops there, so the checks of rule texts and of compared rules ran on the owner's computer only, and passed. `51401d383` on
+`main` repairs the record, see [ticket 44](../pci-01r/issues/44-report-server.md#correction-of-the-record-of-inherited-lines-2027-01-01). The branch contains it and needs a green run.
