@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Synthetic reports for every page of an AWS resource type (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md), first half of step 1, E-106, on the branch `ticket-42-plan`. Tests only; no scan and no report changes.
+- A generated account and two more reports have content for 145 of the 150 types. Before, the synthetic reports of the comparison had 55.
+- The other five are empty in every scan: EventBridge, MSK, Direct Connect, ECR images, EFS. The reasons are in the ticket, and the owner decides about them.
+- Checks: the targeted tests and the quick gates on Windows. The full suite has not run.
+- Rollback: revert the commits.
 ## EventBridge and MSK are read (2027-01-01)
 
 - [Ticket 130](.scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md), X-128, E-107, AWS only. Before, both services stopped in every scan, because the SDK has other names for them. The report said "failed".

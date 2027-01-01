@@ -88,6 +88,20 @@ Each is a commit, or a short series, that can be reverted alone.
 
 Steps 1 and 2 can run at the same time. They touch different files: step 1 `tests/`, step 2 `piarun/report/viewer/`.
 
+## Progress
+
+- **Step 1, first half, done 2027-01-01:** `tests/pages` writes reports with content for 145 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content or without a reason. The field lists are the second half and are not done.
+- **Found by it.** Five types stay empty in every scan, which is a fault of the scanner or of the menu:
+
+| Type | What happens | Effect |
+|---|---|---|
+| EventBridge buses, MSK clusters | The list of Regions asks the SDK for `eventbridge` and `msk`. The SDK calls them `events` and `kafka`, so each scan stops for both services with `ServiceFetchFailed` | Neither is ever read, and none of their rules can give a result. The report says "failed" and not "passed" |
+| Direct Connect connections | They are collected for each Region, and the menu looks for them without a Region | The connections are in the results file and on no page |
+| ECR images | No list of images is stored where the menu looks; the scans of images are inside each repository | An entry in the menu that is always empty |
+| EFS file systems | They are stored as `filesystems`, and the menu has `file_systems`. The entry is hidden | The file systems are in the results file and on no page |
+
+  They are not repaired here. The owner decides about them.
+
 ## Tests
 
 - Every field that is visible today is visible. The list of fields is compared by a program for each type, not by eye.
