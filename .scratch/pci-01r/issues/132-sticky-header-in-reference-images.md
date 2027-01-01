@@ -1,6 +1,6 @@
 # 132 — The appearance gate fails by chance for the scan history
 
-Status: ready-for-human
+Status: done
 Phase: PCI-07, correction of [ticket 39](39-visual-regression-gate.md). Size: S. Blocked by: nothing.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
@@ -41,12 +41,11 @@ All other gates of that [Linux job](https://github.com/romanoff5/piarun-cloud-se
 |---|---|---|
 | Table headers in the pictures | `position: sticky`, sometimes a layer of their own | `position: relative`, never a layer. The report itself is not changed |
 | Tolerance, views, window | | Not changed |
-| Reference images | | Six need the approval of the owner, see below |
+| Reference images | | Six are new, approved by the owner on 2027-01-01, see below |
 
 **Six images change.** In `history`, both themes and three widths, the header was cut at the round corners of its box as a layer. Now it is cut
-with the box. In an older Linux browser (147.0.7727.15) 3 to 8 pixels at these corners differ from the approved images, by about 4 of 255 in the
-light theme. The gate allows 2, so it fails for these six until they are approved as in
-[REFERENCE_IMAGES.md](../../../docs/design/REFERENCE_IMAGES.md#how-to-approve-a-change). Without a layer these pixels cannot stay, and a layer is the cause.
+with the box. 3 to 8 pixels at these corners differ from the former images, by 3 or 4 of 255. The gate allows 2. The new images are those of
+[CI run 53173180043](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53173180043). The owner saw and approved them on 2027-01-01, and `2eef53547` has them alone. Without a layer these pixels cannot stay, and a layer is the cause.
 
 ## Checks
 
@@ -54,7 +53,9 @@ light theme. The gate allows 2, so it fails for these six until they are approve
 - Linux in WSL, browser 147.0.7727.15: 12 pictures of each of the six are one image. In the other 96 no new difference from the approved images.
 - The self-test of the gate finds its planted changes. Planted into `history` by hand: a header one pixel lower, and a side bar of `99vh`. Both are found.
 - `tests/test_report_appearance.py`.
-- Open: the six images from the CI, their approval, then the gate and its 16 repetitions with the check `appearance` of `.github/workflows/targeted.yml`.
+- GitHub, `f7653ad86`, before the new images: [16 of 16 runs](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53173183239) named the same six images with the same numbers of pixels.
+- GitHub, `2eef53547`: [16 of 16 runs](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175300672) of the gate passed on four runners, with the self-test in each. The full
+  [offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175296533) passed on both systems.
 
 ## Limits
 

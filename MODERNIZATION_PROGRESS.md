@@ -9,8 +9,10 @@ Older documents may still name the former repository, its branch `master`, or co
 - [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), on the branch `ticket-132`, not yet integrated. The browser
   sometimes draws the sticky header of the second table of the scan history one pixel too high. The pictures of the gate now have headers
   without `position: sticky`. Tolerance and views are unchanged, and so is the report.
-- A first attempt, `97fdcf9a3`, passed on Windows and failed in 16 of 16 runs on GitHub. The second one has not run there yet. It changes
-  a few pixels at round corners in six reference images, which the owner has to approve.
+- A first attempt, `97fdcf9a3`, passed on Windows and failed in 16 of 16 runs on GitHub. The second one, `f7653ad86`, changes 3 to 8 pixels
+  at round corners in six reference images. The owner approved them on 2027-01-01 (`2eef53547`).
+- At `2eef53547` the gate passed in [16 of 16 runs](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175300672), and the
+  [full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175296533) passed on both systems.
 
 ## Independent report exports and history (2027-01-01)
 
