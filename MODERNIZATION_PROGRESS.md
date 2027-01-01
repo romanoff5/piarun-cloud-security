@@ -6,12 +6,14 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Independent SQLite report server (2027-01-01)
 
-- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) on local `ticket-44` from `origin/main` at `6a16da42e`.
+- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) on local `ticket-44` from `origin/main` at `3938b3289`.
   The SQLite viewer uses the standard-library loopback server and the ticket 40 decoder. Existing reports, routes and permissions stay compatible.
 - Host and Origin checks protect saved assessment data from cross-site requests. Read-only SQLite, a file allowlist and an 8 MiB cap
   constrain report access. `PIARUN_LEGACY_REPORT_SERVER=1` selects the previous server for rollback.
 - Targeted Windows checks with Python 3.14.4 and pytest 9.0.3 covered the native HTTP gate, legacy WSGI, versioned reports and historical decoding.
   The broader legacy selection hit the machine's symlink privilege and test path limits. Full CI and cross-provider browser gates remain pending.
+- The standalone server command opens a saved SQLite report without initializing a provider. Independent review confirmed the field bounds,
+  archived WAL and rollback-mode handling, and the request queue.
 - Ticket 42 overlaps in viewer and CI scheduler files. Ticket 44 kept the browser helper's interface, registered the Windows gate in the workflow
   and left viewer and scheduler files untouched. Local branch only, with no default-branch integration under the owner's instructions.
 

@@ -13,6 +13,7 @@ from piarun.contracts.json_text import Limits
 from piarun.contracts.sqlite import SqliteResultLimits, open_results
 from piarun.report.http_data import ResponseError, result_response
 from piarun.report.http_files import ReportFiles
+from piarun.report import http_server
 from piarun.report.http_server import _ReportHandler, create_server
 
 
@@ -25,6 +26,13 @@ def _database(path, statements):
 def test_non_loopback_bind_is_refused_before_opening_a_report():
     with pytest.raises(ValueError, match='loopback'):
         create_server(Path('missing.db'), '192.0.2.1', 12345)
+
+
+def test_standalone_command_uses_the_named_report_without_a_provider(monkeypatch):
+    calls = []
+    monkeypatch.setattr(http_server, 'serve', lambda *args: calls.append(args))
+    http_server.main(['sample.db', '--port', '0'])
+    assert calls == [('sample.db', '127.0.0.1', 0)]
 
 
 def test_missing_or_unexpected_authority_is_rejected():

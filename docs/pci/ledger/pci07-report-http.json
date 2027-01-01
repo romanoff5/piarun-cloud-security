@@ -24,7 +24,7 @@
     },
     {
       "type": "standard",
-      "reference": "https://docs.python.org/3.14/library/http.server.html, https://www.sqlite.org/uri.html and https://www.sqlite.org/wal.html#read_only_databases",
+      "reference": "https://docs.python.org/3.14/library/http.server.html, https://www.sqlite.org/uri.html, https://www.sqlite.org/lockingv3.html and https://www.sqlite.org/wal.html#read_only_databases",
       "used_for": "Standard-library request handler and read-only SQLite connection"
     },
     {
@@ -48,6 +48,6 @@
     "level": "inherited-source",
     "detail": "The implementer read the legacy server's route and status behavior and its protections to preserve compatibility."
   },
-  "reviewer": "Pending independent review",
+  "reviewer": "Independent OpenAI Codex review of local server, field limits, archive locks and retained HTTP behavior",
   "limits": "Formal acceptance requires full CI, including cross-provider browser checks."
 }

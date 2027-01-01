@@ -35,6 +35,7 @@ Reverting this ticket also restores the former default. Both serve the same save
 
 - The standard-library server keeps the `/api` routes, report page and asset URLs. It uses a read-only SQLite transaction
   and ticket 40's data-only legacy decoder. No cloud permissions or saved schema change.
+- `python -m piarun.report.http_server RESULTS.db` opens a saved report directly without constructing a scan provider.
 - Host and Origin are checked against the bound loopback interface and port. Cross-site requests are refused. Only the
   report page, recognized assets and viewer sidecars can be downloaded. JSON and static replies have an 8 MiB limit.
 - A field is rejected above 128 MiB, 96 levels or 2,000,000 nodes, as with the previous server. The report file limit is
@@ -42,4 +43,5 @@ Reverting this ticket also restores the former default. Both serve the same save
   Active WAL reports are refused, so the server neither changes sidecars nor serves data missing from the journal.
 - The [implementation ledger](../../../docs/pci/ledger/pci07-report-http.json) records source exposure and design.
   The existing HTTP gate runs on the independent server on Linux and Windows. Legacy WSGI tests still exercise rollback.
-- Formal acceptance remains open pending independent review, cross-provider browser evidence, and full CI.
+- The independent implementation review passed. Formal acceptance remains open pending cross-provider browser evidence
+  and full CI.

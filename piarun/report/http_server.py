@@ -1,4 +1,5 @@
 """Read-only HTTP access to a saved SQLite report on a loopback address."""
+import argparse
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import ip_address
@@ -150,3 +151,19 @@ def serve(database, host, port):
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description='Serve a saved SQLite report on loopback.')
+    parser.add_argument('database', help='Path to scoutsuite_results_*.db')
+    parser.add_argument('--host', default='127.0.0.1', help='Numeric loopback address')
+    parser.add_argument('--port', type=int, default=8000, help='HTTP port (0 selects a free port)')
+    options = parser.parse_args(arguments)
+    try:
+        serve(options.database, options.host, options.port)
+    except (OSError, ValueError, OverflowError) as error:
+        parser.error(str(error))
+
+
+if __name__ == '__main__':
+    main()
