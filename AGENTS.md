@@ -129,3 +129,6 @@ The five default labels, as a `Status:` line in each ticket. See `docs/agents/tr
 ### Domain docs
 
 Single-context. Before naming a concept in code, rules, report texts or documentation, take the term from [GLOSSARY.md](GLOSSARY.md). See `docs/agents/domain.md`.
+
+## Owner decision: single independent distribution (2027-01-01)
+The programme charter supersedes earlier requirements to preserve legacy provider runtime availability or build two distributions. Target AWS, Azure and Kubernetes only; defer GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean as unsupported planned capabilities. Preserve existing working code until retirement gates pass. Do not start retirement in concurrent tickets 42/43. Optional upstream reference belongs outside the repository or in ignored `.reference/scoutsuite/`; never commit, import or package it. Preserve mandatory notices, provenance and historical report data compatibility. No history rewrite. Ticket 49 remains mandatory before Azure/Kubernetes integration; repeat independence checks for combined artifacts. Ticket 48 owns packaging exclusions and tracked legacy retirement coordination.
