@@ -1,10 +1,13 @@
 {
-  "component": "Large reports: answers of the report server in parts",
+  "component": "Large reports: answers of the report server in parts, and long lists in pages",
   "ticket": ".scratch/pci-01r/issues/46-large-reports.md",
   "date": "2027-01-01",
   "kind": "component",
   "files": [
     "piarun/report/kept_results.py",
+    "piarun/report/viewer/js/pager.js",
+    "piarun/report/viewer/js/resource_list.js",
+    "piarun/report/viewer/js/resource_view.js",
     "piarun/report/viewer/js/stored_results.js"
   ],
   "sources": [
@@ -27,7 +30,8 @@
   "decisions": [
     "A new question, \"part\", answers with as many entries as fit. The limit of 8 MiB and the limits for a field of the database stay.",
     "An entry that is too large alone is only named, and the viewer asks for its parts. A single value above the limit is an error that names it.",
-    "The report server keeps the decoded fields of its one report and reads the file again if it has changed."
+    "The report server keeps the decoded fields of its one report and reads the file again if it has changed.",
+    "Lists with more than 100 entries have pages. Search, counts and files are about all entries. Shorter lists look as before."
   ],
   "author": {
     "responsible": "Repository owner",

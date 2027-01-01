@@ -148,7 +148,14 @@ def _budget_case(context, folder, size):
 
         searched = _seconds(find)
         last = f'q-{(size - 1) // 6 * 6:06}'
-        listed = _seconds(lambda: _view(page, url, data.ITEMS, last))
+
+        def reach_last():
+            listing = _view(page, url, data.ITEMS, 'q-000000')
+            if not listing.get_by_text(last).count():  # A long list has pages.
+                listing.get_by_role('button', name='Last page').first.click()
+                listing.get_by_text(last).first.wait_for()
+
+        listed = _seconds(reach_last)
         assert not problems, problems
         return {'open': [opened], 'search': [searched], 'list': [listed]}
     finally:

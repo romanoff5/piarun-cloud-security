@@ -24,8 +24,8 @@ STYLES = tuple(f'css/{name}.css' for name in (
     'base', 'tokens', 'icons', 'components', 'modal', 'shell', 'dashboard', 'findings', 'resources', 'history', 'frame', 'print'))
 SCRIPTS = tuple(f'js/{name}.js' for name in (
     'theme', 'names', 'dom', 'results', 'stored_results', 'navigation_model', 'address', 'status', 'csv', 'declarations',
-    'resource_data', 'resource_values', 'resource_others', 'resource_fields', 'resource_tables', 'resource_sections', 'resource_page',
-    'resource_files', 'pages', 'navigation', 'sidebar', 'dashboard', 'menus', 'dialogs', 'coverage', 'settings', 'about', 'scan_history', 'start'))
+    'resource_data', 'resource_values', 'resource_others', 'resource_fields', 'resource_tables', 'resource_sections', 'pager', 'resource_list',
+    'resource_view', 'resource_page', 'resource_files', 'pages', 'navigation', 'sidebar', 'dashboard', 'menus', 'dialogs', 'coverage', 'settings', 'about', 'scan_history', 'start'))
 RESOURCE_TYPES = 'js/resource_types.js'  # Made from the declarations. One file, whatever their number.
 
 

@@ -94,14 +94,13 @@ globalThis.Piarun ??= {}
             (!query || data.searchText(row.path, row.key, row.value, row.observations, row.cards).includes(query))
     }
 
-    function showItems(groups, {results, stored, filters}) {
+    /** The items of the open page under their types. page.items: [type, entry], all entries of a type together. */
+    function showItems({items: open}, {results, stored}) {
         const result = document.createDocumentFragment()
-        for (const [type, group] of groups) {
-            const items = group.filter(entry => visibleItem(entry, filters))
-            if (!items.length) continue
+        for (const [type, items] of Map.groupBy(open, ([name]) => name)) {
             const part = make('section', {class: 'finding-resource-group'},
                 make('h3', {}, type ? make('samp', {}, type) : 'Other checked items'))
-            for (const {row, match} of items) part.append(checkedItem(row, match, {results, stored}))
+            for (const [, {row, match}] of items) part.append(checkedItem(row, match, {results, stored}))
             result.append(part)
         }
         return result
@@ -116,12 +115,28 @@ globalThis.Piarun ??= {}
         }
         list.append(make('p', {}, 'Reading resource details…'))
         const groups = await data.findingResourceGroups(model.rows, results, stored)
-        function redraw() {
-            const items = showItems(groups, {results, stored, filters})
-            list.replaceChildren(items.childNodes.length ? items : make('p', {class: 'finding-empty'}, 'No checked items match these filters.'))
+        const all = [...groups].flatMap(([type, entries]) => entries.map(entry => [type, entry]))
+        const turn = number => {
+            filters.page = number
+            redraw()
+            toolbar.scrollIntoView()
         }
-        filterControl(toolbar, filters, {key: 'query', title: 'Search checked items', choices: null}, redraw)
-        filterControl(toolbar, filters, {key: 'outcome', title: 'Item outcome', choices: choices('All outcomes', kinds)}, redraw)
+        const pagers = Piarun.isLong(all) ? ['above', 'below'].map(place => Piarun.pager(`checked items, ${place}`, turn)) : []
+        function redraw() {
+            const page = Piarun.pageOf(all.filter(([, entry]) => visibleItem(entry, filters)), filters.page ?? 0)
+            list.replaceChildren(page.total ? showItems(page, {results, stored}) : make('p', {class: 'finding-empty'}, 'No checked items match these filters.'))
+            for (const {show} of pagers) show(page)
+        }
+        const filtered = () => {
+            filters.page = 0
+            redraw()
+        }
+        filterControl(toolbar, filters, {key: 'query', title: 'Search checked items', choices: null}, filtered)
+        filterControl(toolbar, filters, {key: 'outcome', title: 'Item outcome', choices: choices('All outcomes', kinds)}, filtered)
+        if (pagers.length) {
+            list.before(pagers[0].box)
+            list.after(pagers[1].box)
+        }
         redraw()
     }
 

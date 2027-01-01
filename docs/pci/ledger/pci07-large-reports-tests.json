@@ -4,7 +4,10 @@
   "date": "2027-01-01",
   "kind": "contract-test",
   "files": [
-    "tests/contract/test_report_parts.py"
+    "tests/contract/test_report_parts.py",
+    "tests/contract/viewer/pager.test.js",
+    "tests/pages/long_lists.py",
+    "tools/verify_large_pages.py"
   ],
   "sources": [
     {

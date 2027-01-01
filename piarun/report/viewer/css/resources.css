@@ -4,6 +4,15 @@
 .resource-page :is(.value, .resource-list a, .resource-name) { overflow-wrap: anywhere; unicode-bidi: isolate; }
 .resource-list { display: grid; gap: 8px; }
 .resource-all { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 8px 10px; }
+.resource-tools { display: grid; gap: 8px; padding: 8px 10px 10px; }
+.resource-tools .form-control { width: 100%; min-width: 0; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pager > [role="status"] { flex: 1 1 auto; font-variant-numeric: tabular-nums; }
+.pager > .btn { min-height: 28px; padding: 4px 8px; font-size: 12px; }
+.resource-tools > .pager { gap: 4px; }
+.resource-tools > .pager > [role="status"] { flex-basis: 100%; }
+.resource-tools > .pager > .btn { flex: 1 1 auto; padding: 4px 5px; }
+.resource-details > .pager { padding: 0 2px; }
 .resource-group { overflow: hidden; }
 .resource-group-name {
   display: flex;
