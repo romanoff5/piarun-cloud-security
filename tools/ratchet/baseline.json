@@ -2175,10 +2175,10 @@
   },
   "tools/ci.py": {
    "": {
-    "file_lines": 453
+    "file_lines": 452
    },
    "Pipeline": {
-    "class_lines": 321
+    "class_lines": 320
    }
   },
   "tools/p3c_quality.py": {
