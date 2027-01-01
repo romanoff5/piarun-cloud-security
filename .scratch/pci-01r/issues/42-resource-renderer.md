@@ -1,8 +1,8 @@
 # 42 — Viewer: resource pages
 
-Status: needs-triage
-Phase: PCI-07. Size: L. Blocked by: the owner's answer to the [decisions](#decisions-for-the-owner). [41](41-viewer-shell.md) is done.
-Approval: with the phase. The plan below waits for the owner.
+Status: ready-for-agent
+Phase: PCI-07. Size: L. Blocked by: nothing. [41](41-viewer-shell.md) is done.
+Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106). The removal (step 10) follows decision H.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -45,6 +45,8 @@ By the name of the template, the 150 types are:
 - Most pages have the same form: a list of names, and for each name a block "Information" with labels and values. Few are special: security groups, IAM policies and their users, S3 buckets, load balancers.
 
 ## Decisions for the owner
+
+All accepted on 2027-01-01 (E-106).
 
 | | Question | Recommendation | Why |
 |---|---|---|---|
