@@ -4,6 +4,11 @@
     overflow-wrap: anywhere;
 }
 
+/* findings.css has a page with two columns under this name. */
+.finding-preview.finding-details {
+    display: block;
+}
+
 .finding-preview .finding-toolbar,
 .finding-preview .finding-related,
 .finding-preview .finding-summary,
