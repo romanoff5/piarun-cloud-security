@@ -1,6 +1,6 @@
 # 44 — Report server
 
-Status: needs-triage
+Status: done
 Phase: PCI-07. Size: S. Blocked by: [40](40-results-writer.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -46,3 +46,4 @@ Reverting this ticket also restores the former default. Both serve the same save
 - The independent implementation review passed. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157564734)
   passed at `bc1eb1e77` on main base `10e2a9d1c`. Both Linux and Windows passed 9,313 tests with Python 3.14.10.
   The SQLite HTTP and report browser gates passed on both systems.
+- Integrated into local `main` at `bc1eb1e77`, before ticket 45.

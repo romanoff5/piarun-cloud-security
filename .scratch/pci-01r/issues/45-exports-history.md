@@ -1,6 +1,6 @@
 # 45 — Exports, comparison and historical reports
 
-Status: needs-triage
+Status: done
 Phase: PCI-07. Size: M. Blocked by: [40](40-results-writer.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -49,6 +49,7 @@ ticket to remove the independent entry points and history export.
 - The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
   `c1ec31bff` on main base `10e2a9d1c`. Both Linux and Windows passed 9,319 tests with Python 3.14.10.
   On each system the browser checked 593 legacy addresses and 13 resource exports, including SQLite reports.
+- Integrated into local `main` at `ad0ad8354`, after ticket 44. The commits after the CI-tested revision record acceptance evidence.
 
 ## Viewer coordination
 

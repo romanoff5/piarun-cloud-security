@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Independent report exports and history (2027-01-01)
 
-- [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) on local `ticket-45`, based on ticket 44. Export and
+- [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) integrated into local `main` at `ad0ad8354`, after ticket 44. Export and
   comparison run from `piarun` using the saved-data contract. SARIF, OCSF, CSV, JSON Lines, and the original CLI
   entry point preserve fingerprints, exception associations and schema 0/1 behavior. No provider permissions change.
 - `scout-report history RESULTS --output previous.json` opens SQLite history through the existing offline picker.
@@ -22,10 +22,11 @@ Older documents may still name the former repository, its branch `master`, or co
   directory. The only golden update reflects the two packaged copies of the scan history script on `10e2a9d1c`.
 - The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
   `c1ec31bff` on main base `10e2a9d1c`, with 9,319 tests per operating system, the browser checks and both SQLite HTTP gates.
+- Ticket 47's direct dependencies are complete. PCI-07 acceptance still depends on tickets 42, 43 and 46.
 
 ## Independent SQLite report server (2027-01-01)
 
-- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) on local `ticket-44` from `origin/main` at `3938b3289`.
+- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) integrated into local `main` at `bc1eb1e77` from `origin/main` at `10e2a9d1c`.
   The SQLite viewer uses the standard-library loopback server and the ticket 40 decoder. Existing reports, routes and permissions stay compatible.
 - Host and Origin checks protect saved assessment data from cross-site requests. Read-only SQLite, a file allowlist and an 8 MiB cap
   constrain report access. `PIARUN_LEGACY_REPORT_SERVER=1` selects the previous server for rollback.
