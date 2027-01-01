@@ -46,12 +46,20 @@ jobs:
           UPSTREAM: 7909f2fc6186063e5c9e7ddef8c4d7d1072c8f3d  # tools/pci_provenance.py; part of our own history.
           RULES: c1112d05db200b3b2cd8f92e3795a7f89f138754  # tools/compare_rules.py; the rules before PCI-06.
         run: |
-          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then  # Started by hand, or a new branch.
-            git fetch --quiet --depth=2 origin "$GITHUB_SHA"
-            BASE=$(git rev-parse 'HEAD^')
-          else
-            git fetch --quiet --depth=1 origin "$BASE"
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then  # Started by hand: the commit where the branch left main.
+            # The history without files, in a repository of its own: the gates have no network to load a missing file.
+            commits="$RUNNER_TEMP/ratchet-commits"
+            git init --quiet --bare "$commits"
+            git -C "$commits" remote add origin "$(git remote get-url origin)"
+            git -C "$commits" fetch --quiet --no-tags --filter=tree:0 origin refs/heads/main "$GITHUB_SHA"
+            BASE=$(git -C "$commits" merge-base FETCH_HEAD "$GITHUB_SHA") || { echo '::error::No common commit with main'; exit 1; }
+            if [[ "$BASE" == "$GITHUB_SHA" ]]; then  # On main already. A comparison with itself would always pass.
+              BASE=$(git -C "$commits" rev-parse "$GITHUB_SHA^")
+              echo '::notice::This commit is on main. The ratchets compare it with its parent only; the run of the push compared the whole push.'
+            fi
           fi
+          git fetch --quiet --depth=1 origin "$BASE"
+          echo "The ratchets compare with $BASE"
           git fetch --quiet --depth=1 origin "$UPSTREAM" "$RULES"
           echo "RATCHET_BASE=$BASE" >> "$GITHUB_ENV"
       - name: Select verified interpreter

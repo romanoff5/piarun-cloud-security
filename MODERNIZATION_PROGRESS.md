@@ -6,13 +6,19 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## The appearance gate no longer fails by chance (2027-01-01)
 
-- [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), on the branch `ticket-132`, not yet integrated. The browser
-  sometimes draws the sticky header of the second table of the scan history one pixel too high. The pictures of the gate now have headers
+- [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), pushed as `ticket-132` and integrated into local `main`. The
+  browser sometimes draws the sticky header of the second table of the scan history one pixel too high. The pictures of the gate now have headers
   without `position: sticky`. Tolerance and views are unchanged, and so is the report.
 - A first attempt, `97fdcf9a3`, passed on Windows and failed in 16 of 16 runs on GitHub. The second one, `f7653ad86`, changes 3 to 8 pixels
   at round corners in six reference images. The owner approved them on 2027-01-01 (`2eef53547`).
 - At `2eef53547` the gate passed in [16 of 16 runs](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175300672), and the
   [full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175296533) passed on both systems.
+
+## A run of the CI by hand checks every commit of a branch (2027-01-01)
+
+- [Ticket 131](.scratch/pci-01r/issues/131-base-of-a-run-by-hand.md), correction of PCI-03, CI only. Before, the ratchets of a run by hand compared with the parent commit. After, with the commit
+  where the branch left `main`. A run of `main` by hand still compares with the parent, and now says so. No change of the product, of a provider or of a permission.
+- Implemented in `3d8757700`, pushed as `ticket-131`. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53172467015) passed there on Linux and Windows, 9,321 tests each. Integrated into local `main` at `552edc3a9`.
 
 ## Independent report exports and history (2027-01-01)
 
