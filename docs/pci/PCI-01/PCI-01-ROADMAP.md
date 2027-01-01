@@ -214,11 +214,9 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 ### PCI-08 Application and packaging - effort L
 
 - **Objective:** replace C01, C02 and C19.
-- **Scope:** stages, command line, own names for package and commands, containers, install scripts, and **two distribution profiles of one codebase**: `piarun` with
-  AWS, and a multi-provider profile that adds the inherited adapters of the other providers. Both are built from the same commit, version, engine, viewer and tests.
-- **Exclusions:** hosted service; removal of a provider or of the `scout` commands. **Prerequisites:** PCI-05, PCI-06, PCI-07.
-- **Tests:** flags, exit codes, cancellation, installation, rollback, both distributions together and alone.
-- **Acceptance:** an AWS scan runs with only `piarun` installed; Azure and Google Cloud scans still work with the compatibility distribution.
+- **Scope:** stages, command line, independent package and commands, containers and install scripts for one independent distribution. Initially AWS only; Azure and Kubernetes follow ticket 49 and their own gates. No legacy provider runtime or compatibility distribution.
+- **Tests:** flags, exit codes, cancellation, installation, rollback, and exclusion of inherited runtime.
+- **Acceptance:** AWS scans run with only `piarun` installed; unsupported providers are not registered or advertised as available.
 - **Risk:** scripts that use internals.
 
 ### AWS Independence Gate - effort M
@@ -239,7 +237,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Method:** every file has a ledger entry or is named third-party material. Each file is compared with the upstream reference. A reviewer examines all hits
   and a sample of files without hits. Then the installed artefact runs a synthetic scan in an environment without `ScoutSuite`.
 - **Result:** pass or fail for each artefact, with the list of findings. A failure returns to its phase.
-- **Not decided here:** the repository, its history and the compatibility distribution still contain inherited code. Licensing autonomy is decided in PCI-12.
+- **Not decided here:** the repository and its history may still contain inherited code. Licensing autonomy is decided in PCI-12.
 - **Parallel KSPM work (E-64):** the AWS gate neither waits for ticket 58 nor includes the unmerged replacement or its SDK in AWS-only artefacts. A pass is required for subsequent KSPM integration into `main` and the default switch.
 - **Then the owner decides** on the order of PCI-09A, PCI-09B and PCI-10 integration; isolated PCI-10A work may already be underway under E-64.
 
@@ -265,7 +263,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-10B Alibaba Cloud, PCI-10C Oracle Cloud, PCI-10D DigitalOcean
 
-- **Objective:** a decision for each provider, based on evaluation: replace, keep in the compatibility distribution, or retire.
+- **Objective:** a decision for each provider, based on evaluation: independently implement when prioritised; otherwise remain unsupported.
 - **Scope of the evaluation:** use, demand, SDK state, quality of present results, cost. No test covers these adapters today.
 - **Prerequisites:** AWS gate for the work; the evaluation can start earlier.
 - **Acceptance:** written decision of the owner. A replacement follows PCI-05 and PCI-06. Retirement needs explicit approval, a notice and a last supporting release.
@@ -308,3 +306,8 @@ stays in force until the owner ends it.
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
 The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../../.scratch/pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+
+
+## Owner decision — Single Independent Distribution (2027-01-01)
+
+The owner supersedes the former two-distribution and legacy-provider availability requirements. AWS, Azure and Kubernetes are the target supported platforms; GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned, not supported in the target distribution. Preserve current working code until the relevant replacement and retirement gates pass. Do not remove historical report data compatibility, mandatory notices, provenance records or existing acceptance gates. Keep any optional upstream reference checkout outside the tracked source tree or under ignored `/.reference/scoutsuite/`; never package, import or commit it. Existing tracked inherited files require explicit removal after dependency and test migration; ignore rules alone do not untrack them. No history rewrite. See tickets 47–49 and the programme charter.
