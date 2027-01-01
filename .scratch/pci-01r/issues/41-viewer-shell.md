@@ -1,6 +1,6 @@
 # 41 — Viewer: frame, navigation, dashboard
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-07. Size: L. Blocked by: nothing for steps 1 and 3 to 6. Tickets [39](39-visual-regression-gate.md), [40](40-results-writer.md) and [73](73-ratchet-javascript.md) are done.
 Approval: owner, 2027-01-01: all recommendations A to I are accepted (E-104). The switch (step 8) and the removal (step 9) follow decision F.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -155,7 +155,7 @@ Each is one commit that can be reverted alone. Nobody sees a difference before s
 | 6 | Dialogs and saved files | This one | Focus, W3, formulas in CSV |
 | 7 | The bridge (C, D); history in the new frame | The other one, [ticket 128](128-bridge-for-old-pages.md); history this one | The old pages in the new frame, hostile values, SQLite |
 | 8 | **The switch**, for all providers | This one | All gates below, in the CI before the merge, on the branch `ticket-41` |
-| 9 | Removal of the old frame, after your word | The other one | Inherited lines fall |
+| 9 | Removal of the old frame, after your word | Its own ticket, [129](129-remove-old-frame.md) | Inherited lines fall |
 
 Functions without a page are tested with the test runner that Node brings along; Node is already needed by the gate for templates.
 
@@ -174,12 +174,21 @@ Functions without a page are tested with the test runner that Node brings along;
   - **The contract for the old pages** is in `piarun/report/viewer/js/pages.js`, for [ticket 128](128-bridge-for-old-pages.md): a script that is read before those of the viewer fills `Piarun.pages`.
   - **Display filters,** found by the session of ticket 128: `#services.SERVICE.filters.NAME.items` is an address too. It has the description as title, and the page comes from the old pages.
 - **Step 7, done 2027-01-01:** [ticket 128](128-bridge-for-old-pages.md), by the other session.
-- **Step 8, ready on the branch `ticket-41`, not on `main`.** It is one line, `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`, and the tests that go with it. The differences are approved (E-105). It waits for the CI.
+- **Step 8, done 2027-01-01,** on `main` as `395cf4857`, after the same commit passed the CI on the branch. It is one line, `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`, and the tests that go with it. The differences are approved (E-105).
   - **Passed on Windows with the switch on:** end to end, design, the frame, the old pages (593 addresses), the report server, the P5 pipeline, budgets for 300 resources, hostile content without its browser part, which needs Linux, and every test file that reads a report.
   - **Found by the P5 pipeline and repaired:** two analysis pages of IAM are in no list, and the frame said that they do not exist. It now asks the old pages for each path of a service that was read.
   - **Found by the first CI run and repaired:** on Linux the new checks had no network for a server on the same computer, so they are a gate of their own, `report_frame`, with loopback only. On Windows today's report needs more than 8 seconds to load from a database. The title of a dialog was one pixel too low at 768 pixels. The recorded values of `tests/default_output.py` have the new page and its files; results, exit codes and lists of files are equal.
   - **Images, 17 views in both themes at 1440 and 390 pixels:** equal, except Resources Details (2 pixels higher), and the smoothing of the letters of one button in the history at 390 pixels.
-  - **In the CI only:** the 102 reference images, Linux, the installed package, the full suite. The images of Resources Details have to be replaced.
+  - **Found by the later CI runs and repaired,** all in the checks and not in the report: days until expiry were compared to a hundredth of a day; the styles of the other theme were not waited for; the small report server of the checks answered one request at a time, and a waiting connection stopped a file of the page. The last one was shown with a slow server on this computer, but the failure of the CI itself was not repeated here.
+  - **CI, run [53113639121](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53113639121) on `395cf4857`:** all gates pass on Linux and Windows, with the full suite, the installed package and the 102 reference images. Six of these are new: Resources Details, 2 pixels higher (E-105).
+  - **Seconds on Linux, median of three,** run 53059304792 with the former frame and run 53113639121 with the new one. Different machines, so small differences say nothing. The list of a finding comes from the old pages in both.
+
+    | Resources | Open, before | Open, now | List of the largest finding, before | Now |
+    |---:|---:|---:|---:|---:|
+    | 300 | 1.51 | 0.42 | 0.30 | 0.45 |
+    | 1,500 | 4.18 | 0.55 | 1.68 | 1.68 |
+    | 6,000 | 14.64 | 1.08 | 21.56 | 25.89 |
+- **Step 9, not done:** it waits for the owner's word, as [ticket 129](129-remove-old-frame.md).
 
 ### Differences for the owner's approval
 
