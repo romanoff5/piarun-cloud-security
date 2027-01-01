@@ -115,22 +115,22 @@ These instructions describe the current main interface, not future PCI-07/08 beh
 
 ## Report viewer examples
 
-Existing design reference images illustrate the navigation and review workflow. They are not freshly captured from this revision; labels and layout may differ from the installed build.
+Approved synthetic Piarun visual regression images illustrate the navigation and review workflow. They are not freshly captured from this revision; labels and layout may differ from the installed build.
 
 ### Dashboard
 
-![Dashboard reference](../design/screenshots/dashboard.webp)
+![Dashboard reference](../../tests/appearance/images/dashboard-dark-1440.png)
 
 ### Finding details
 
-![Finding details reference](../design/screenshots/finding-details.webp)
+![Finding details reference](../../tests/appearance/images/finding-details-dark-1440.png)
 
 ### Resource view
 
-![Resource reference](../design/screenshots/resource.webp)
+![Resource reference](../../tests/appearance/images/resource-dark-1440.png)
 
 ### Narrow-screen findings
 
-![Mobile findings reference](../design/screenshots/findings-390.webp)
+![Mobile findings reference](../../tests/appearance/images/findings-dark-390.png)
 
 For reproducible synthetic screenshots and the approved visual regression procedure, see [reference images](../design/REFERENCE_IMAGES.md). Ticket 46 adds large-report acceptance requirements; these are not a claim that the optimisation has already shipped.
