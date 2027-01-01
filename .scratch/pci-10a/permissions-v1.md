@@ -45,6 +45,7 @@ distinct subjects. Standalone ReplicaSet and PodTemplate definitions and arbitra
 
 ID-03 resolves the ServiceAccount in the workload namespace through P01 when required. ID-03 and ID-06 use the observed P21 server
 version only for versioned defaults. A projected audience class must be supplied by the approved reader when needed for a decision.
+The [filter inside the scanner](issues/32-scanner-filter.md) supplies the declared audience word for word.
 Identity list pages marked incomplete keep the page gap and mark their returned role, binding and ServiceAccount evidence incomplete.
 
 NET-03 and NET-05 use P22 Pod evidence and a namespace-specific P06 completion observation. It is emitted only after the existing
@@ -94,6 +95,9 @@ an unreadable portion of required inventory is a collection gap even when anothe
 wildcard, broad `view` grant or OpenAPI resource introspection is required by these controls.
 
 ## Data boundary and forbidden access
+
+Since 2027-01-01 the [filter inside the scanner](issues/32-scanner-filter.md) provides the approved projection, by decision of the owner. A raw list may be in
+the memory of the scanner until it is filtered. Nothing below changes for what the scanner keeps, assesses, logs or reports.
 
 - No permissions for Secret objects, token values, credential reviews, Pod logs/exec/attach/port forwarding, proxy subresources, mounted
   content, cloud APIs, mutation, impersonation, or wildcard resources/verbs. Exclude `watch`. Policy rule text describing a permission is

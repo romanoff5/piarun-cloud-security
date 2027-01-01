@@ -26,8 +26,8 @@ No new permission, request or rule ID. Rollback: revert the commit.
 | K8S-18, host-only Ingress rule | No defect. The API [leaves it to the controller](https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/api/networking/v1/types.go#L425-L431) where such traffic goes, so "unknown" is right |
 | K8S-19, a port range such as 1–65534 is not broad | Open, a choice of the owner: from which width a range counts as broad |
 | K8S-20, no upper bound for requests and limits | Open, a choice of the owner: the bounds |
-| K8S-22, one identity has the list grants that the scanner does not use itself | Open. Belongs to the design of the projector: one role for the scanner, one for the projector |
-| K8S-24, image tag and the name of an invalid item are not projected | Open. Extends the projection, so it follows the projector |
+| K8S-22, one identity has the list grants that the scanner does not use itself | Closed by [PCI-10A.32](32-scanner-filter.md): the scanner reads the lists itself, so one identity needs them |
+| K8S-24, image tag and the name of an invalid item are not projected | Open. It would add fields to the evidence |
 | K8S-26, repeated code between the domains | Accepted. Revisit when controls are added |
 | K8S-27, documentation differences | Corrected in [spec.md](../spec.md) |
 

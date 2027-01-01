@@ -89,3 +89,15 @@ RESOURCE_FIELDS = {
 }
 
 LABELED = frozenset({ApiResource('', 'namespaces'), ApiResource('', 'pods')})
+_PODS = ApiResource('', 'pods')
+_OWNER_REFERENCE = {'apiVersion': str, 'kind': str, 'name': str, 'uid': str, 'controller': bool}
+
+
+def item_fields(key: ApiResource) -> dict:
+    """Every field that one object of this resource may have, with its identity."""
+    metadata = {'name': str, 'uid': str, 'namespace': str}
+    if key in LABELED:
+        metadata['labels'] = LABELS
+    if key == _PODS:
+        metadata['ownerReference'] = _OWNER_REFERENCE
+    return {'metadata': metadata, 'apiVersion': str, **RESOURCE_FIELDS[key][1]}

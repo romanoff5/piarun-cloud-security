@@ -1,0 +1,29 @@
+{
+  "component": "Kubernetes list filter inside the scanner",
+  "ticket": ".scratch/pci-10a/issues/32-scanner-filter.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/providers/kubernetes/list_filter.py",
+    "piarun/providers/kubernetes/list_reader.py",
+    "piarun/providers/kubernetes/raw_objects.py",
+    "piarun/providers/kubernetes/workload_filter.py"
+  ],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/permissions-v1.md and .scratch/pci-10a/issues/32-scanner-filter.md", "used_for": "Approved fields, derived fields, and the owner's decision to filter inside the scanner"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/api/core/v1/types.go", "used_for": "Field names of Pods, volumes, environment references and persistent volumes"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/storageclass.go and staging/src/k8s.io/component-helpers/storage/volume/helpers.go", "used_for": "Annotations of the default class and of the older class name"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/blob/v1.37.4/staging/src/k8s.io/pod-security-admission/policy/check_hostProbesAndhostLifecycle.go", "used_for": "Probe and lifecycle fields with a host"},
+    {"type": "provider-documentation", "reference": "https://github.com/distribution/reference/blob/v0.6.0/normalize.go", "used_for": "Where an image reference is split"},
+    {"type": "local-code", "reference": "piarun/providers/kubernetes/{resource_fields,projection,rbac,responses,transport}.py", "used_for": "Field schema, reader contract, read routes and limits"}
+  ],
+  "decisions": [
+    "A second client, which only the filter holds, opens the list route; operations of the session still cannot fetch a list.",
+    "Copy the approved fields into new objects and drop everything else, so that an unknown field is never kept.",
+    "Leave the origin of a token volume of a live Pod open, because the API does not show it."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Opus 5.6", "input": "Owner decision of 2027-01-01, the approved field matrix and the official sources"},
+  "exposure": {"level": "none", "detail": "Independent Piarun code, tickets and the official sources. No inherited Kubernetes adapter, rule, template or fixture was opened."},
+  "reviewer": "pending, PCI-10A.15",
+  "limits": "Synthetic lists in the shape of the API. No live cluster. A raw list is in the memory of the scanner until it is filtered."
+}

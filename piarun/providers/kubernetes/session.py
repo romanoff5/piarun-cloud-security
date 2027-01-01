@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING, TypeVar
 
 from piarun.model import Place
 from piarun.providers.kubernetes.auth import ClusterTarget, Credentials, SessionError, check_expiry
+from piarun.providers.kubernetes.list_reader import FilteredListReader
+from piarun.providers.kubernetes.projection import ProjectedListReader
 from piarun.providers.kubernetes.request_retry import RetryBudget
 
 if TYPE_CHECKING:
@@ -40,6 +42,12 @@ class KubernetesSession:
     def origin(self) -> str:
         """The exact approved HTTPS origin used by this session."""
         return self._target.origin
+
+    def filtered_lists(self) -> ProjectedListReader:
+        """A reader for the object lists of this cluster, which keeps the approved fields only."""
+        if self._closing is not None:
+            raise SessionError('session_closed')
+        return FilteredListReader(self._target, self._transport.list_client())
 
     async def call(self, operation: SdkOperation[T]) -> T:
         """Run one adapter SDK operation, including its response read, within the session limits."""

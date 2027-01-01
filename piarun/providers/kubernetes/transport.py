@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Awaitable, Callable, Iterator
 from contextlib import contextmanager
+from functools import partial
 import os
 from pathlib import Path
 import ssl
@@ -18,18 +19,21 @@ from kubernetes.aio.client.exceptions import ApiException
 from yarl import URL
 
 from piarun.providers.kubernetes.auth import ClusterTarget, Credentials, SessionError
-from piarun.providers.kubernetes.rbac import require_metadata_read
+from piarun.providers.kubernetes.rbac import require_collection_read, require_metadata_read
 from piarun.providers.kubernetes.request_retry import http_failure
 
 
 SDK_VERSION = '37.0.3'
 T = TypeVar('T')
 SdkOperation = Callable[[ApiClient], Awaitable[T]]
+ReadGuard = Callable[..., None]
 
 
 class SdkTransport:
     def __init__(self, target: ClusterTarget, material: Credentials, parallel: int):
-        self._client: ApiClient | None = _open_client(target, material, parallel)
+        self._client: ApiClient | None = _open_client(target, material, parallel, require_metadata_read)
+        self._open_lists = partial(_open_client, target, material, parallel, require_collection_read)
+        self._lists: ApiClient | None = None
 
     async def call(self, operation: SdkOperation[T], timeout: float) -> T:
         client = self._client
@@ -42,19 +46,23 @@ class SdkTransport:
             failure = _request_failure(error)
         raise failure
 
+    def list_client(self) -> ApiClient:
+        """The client that may fetch object lists. Only the list filter may hold it."""
+        if self._client is None:
+            raise SessionError('session_closed')
+        if self._lists is None:
+            self._lists = self._open_lists()
+        return self._lists
+
     async def close(self) -> None:
-        client, self._client = self._client, None
-        if client is None:
-            return
-        try:
-            await client.close()
-            return
-        except Exception:
-            pass
-        raise SessionError('client_close_failed')
+        clients = [client for client in (self._client, self._lists) if client is not None]
+        self._client = self._lists = None
+        results = await asyncio.gather(*(client.close() for client in clients), return_exceptions=True)
+        if any(isinstance(result, Exception) for result in results):
+            raise SessionError('client_close_failed')
 
 
-def _open_client(target: ClusterTarget, material: Credentials, parallel: int) -> ApiClient:
+def _open_client(target: ClusterTarget, material: Credentials, parallel: int, guard: ReadGuard) -> ApiClient:
     if kubernetes.__version__ != SDK_VERSION:
         raise SessionError('sdk_unavailable')
     # The SDK uses ssl.create_default_context, which would open this path during construction.
@@ -70,7 +78,7 @@ def _open_client(target: ClusterTarget, material: Credentials, parallel: int) ->
                 connection_pool_maxsize=parallel, tcp_connector_limit_per_host=parallel,
                 client_session_kwargs={
                     'trust_env': False, 'cookie_jar': aiohttp.DummyCookieJar(),
-                    'middlewares': (_bound_read(URL(target.origin), bearer),),
+                    'middlewares': (_bound_read(URL(target.origin), bearer, guard),),
                 },
             )
             client = ApiClient(config)
@@ -97,15 +105,16 @@ def _client_files(material: Credentials) -> Iterator[tuple[str | None, str | Non
         yield str(cert), str(key)
 
 
-def _bound_read(origin: URL, bearer: str | None = None) -> aiohttp.ClientMiddlewareType:
+def _bound_read(origin: URL, bearer: str | None = None,
+                guard: ReadGuard = require_metadata_read) -> aiohttp.ClientMiddlewareType:
     async def read(request, handler):
         if request.url.origin() != origin:
             raise SessionError('request_outside_session')
         hosts = request.headers.getall('Host', [])
         if hosts and hosts != [request.url.host_port_subcomponent]:
             raise SessionError('request_outside_session')
-        require_metadata_read(request.method, request.url.raw_path, request.url.raw_query_string,
-                              headers=request.headers, has_body=bool(request.body))
+        guard(request.method, request.url.raw_path, request.url.raw_query_string,
+              headers=request.headers, has_body=bool(request.body))
         supplied = request.headers.getall('Authorization', [])
         if supplied and supplied != [bearer]:
             raise SessionError('credential_override')

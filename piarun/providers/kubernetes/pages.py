@@ -25,6 +25,8 @@ _READ_ERRORS = {
     'server_unavailable': (GapStatus.FAILED, 'ListServerUnavailable'),
     'connection_failed': (GapStatus.FAILED, 'ListConnectionFailed'),
     'expired_credentials': (GapStatus.FAILED, 'ListCredentialsExpired'),
+    'invalid_response': (GapStatus.FAILED, 'InvalidListPage'),
+    'response_too_large': (GapStatus.FAILED, 'ListPageTooLarge'),
 }
 
 

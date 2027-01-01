@@ -4,7 +4,8 @@ Status: independent preparation. This record supplements [PCI-10A.14](issues/14-
 and [PCI-10A.16](issues/16-switch.md) under the [programme charter](../pci-programme/spec.md). Formal acceptance remains open.
 
 See the later [PCI-10A.20–30 acceptance record](remediation-acceptance.md) for updated isolated regression and report measurements, and the
-[follow-up review](followup-review.md) of 2027-01-01 for the reconciliation with `main`, the SDK pin and what still blocks the integration.
+[follow-up review](followup-review.md) of 2027-01-01 for the reconciliation with `main`, the SDK pin and what still blocks the integration. Where this page
+asks for an upstream projector, the [filter inside the scanner](issues/32-scanner-filter.md) has replaced it by decision of the owner.
 
 ## Independent review and disposition
 

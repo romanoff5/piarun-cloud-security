@@ -47,7 +47,7 @@ These SDK/plugin workflows are not live-tested here. Never use cluster-admin or 
 
 Verified offline with synthetic data only. No live cluster was tested.
 
-**It cannot assess a cluster on its own yet.** It reads the server version and the list of served APIs itself. It does not read lists of objects, because they can contain literal environment values. These must come from a separate, approved component that removes such values first, and no such component exists yet. Without it each service reports the gap `ProjectionUnavailable`, never a passed check.
+**How it treats secret values.** It never requests Secret objects. The lists of Pods and other objects can contain secret values too, for example in environment variables, arguments and annotations. The scanner receives these lists, copies the approved fields out of them in memory and drops the rest. Errors, logs and the report get the approved fields only. Labels are kept: do not put secrets in labels.
 
 | Topic | Supported |
 |---|---|
@@ -58,7 +58,9 @@ Verified offline with synthetic data only. No live cluster was tested.
 | Never used | Exec plugins, auth providers, in-cluster or environment credentials, `.netrc`, proxies, redirects, impersonation, automatic refresh, disabled TLS checks. |
 | Versions | Kubernetes 1.36 and 1.37, SDK 37.0.3 exactly, Python 3.14. On other versions a check that depends on the version reports "unknown"; an explicit violation is still reported. |
 | Namespaces | All, or an explicit selection. A selection is reported as partial. |
+| Lists | Pages of 250 objects. A page above 64 MiB, or one that is not valid, is a gap. |
 | Temporary errors | Up to three attempts for a read, and at most ten seconds of waiting in a scan. What stays unread is a gap. |
+| Known limit | For a live Pod the API does not show who added a token volume, so the check KSPM-ID-06 is "unknown" for it. It works for Deployments and other controllers. |
 
 ### Managed clusters
 

@@ -1,0 +1,16 @@
+{
+  "component": "Kubernetes list filter tests",
+  "ticket": ".scratch/pci-10a/issues/32-scanner-filter.md",
+  "date": "2027-01-01",
+  "kind": "regression-test",
+  "files": ["tests/pci_10a_raw_lists.py", "tests/test_pci_10a_list_filter.py", "tests/test_pci_10a_list_reader.py"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/issues/32-scanner-filter.md", "used_for": "Expected evidence, gaps and limits"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/tree/v1.37.4/staging/src/k8s.io/api", "used_for": "Shape of the synthetic lists"}
+  ],
+  "decisions": ["Put one marked value wherever a user can write free text, and search for it in the inventory, the findings and the errors."],
+  "author": {"responsible": "Repository owner", "tool": "Claude Opus 5.6", "input": "Ticket PCI-10A.32 and the official types"},
+  "exposure": {"level": "none", "detail": "Independent Piarun code and official sources only."},
+  "reviewer": "pending, PCI-10A.15",
+  "limits": "Synthetic data. No live authorization or runtime claims."
+}

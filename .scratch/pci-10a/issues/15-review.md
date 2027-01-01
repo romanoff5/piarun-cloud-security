@@ -38,5 +38,5 @@ artifacts. Formal acceptance requires [PCI-10A.14](14-reporting.md), [Ticket 49]
 ## State on 2027-01-01
 
 Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. Ready as input: the first canonical comparison of inherited lines (59 production files, 0 problems) and the
-[follow-up review](../followup-review.md) of tickets 20 to 30. Still to review here: [PCI-10A.31](31-valid-declarations.md), the report candidates of
+[follow-up review](../followup-review.md) of tickets 20 to 30. Still to review here: [PCI-10A.31](31-valid-declarations.md), [PCI-10A.32](32-scanner-filter.md), the report candidates of
 tickets 25 and 29, and everything that the integration changes.

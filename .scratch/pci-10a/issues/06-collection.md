@@ -68,3 +68,5 @@ Started from `f0bdf5595a08c9dcbf4681b615a35800e6672243`. Implementation commit `
 [Progress](../progress.md#2026-12-29--pci-10a06) records changed files, 335 passing tests and the scoped architecture checks.
 [PCI-10A.07](07-workloads.md) is eligible for offline work. Cluster object availability in production still depends on an independently
 reviewed upstream projection and a separate integration gate. Managed-cluster behavior and live authorization remain unverified.
+
+Update of 2027-01-01: the adapter now has its own reader, which filters the lists inside the scanner. See [PCI-10A.32](32-scanner-filter.md).

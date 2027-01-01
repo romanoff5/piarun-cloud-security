@@ -1,4 +1,4 @@
-"""Bounded SDK response reads and strict decoding for Kubernetes metadata endpoints."""
+"""Bounded SDK response reads and strict decoding of JSON objects."""
 
 from __future__ import annotations
 
@@ -19,8 +19,9 @@ class InvalidDocument(ValueError):
     """The response is not a complete JSON object."""
 
 
-async def read_body(client: ApiClient, *, path: str, accept: str = 'application/json') -> bytearray | None:
-    """Read an approved metadata response. None denotes a response above the byte limit."""
+async def read_body(client: ApiClient, *, path: str, accept: str = 'application/json',
+                    limit: int = _MAX_DOCUMENT_BYTES) -> bytearray | None:
+    """Read an approved response. None denotes a response above the byte limit."""
     wrapped = await client.call_api('GET', client.configuration.host + path, header_params={'Accept': accept})
     response = wrapped.response
     try:
@@ -28,7 +29,7 @@ async def read_body(client: ApiClient, *, path: str, accept: str = 'application/
             raise http_failure(response.status, getattr(response, 'headers', None))
         body = bytearray()
         async for chunk in response.content.iter_chunked(_CHUNK_BYTES):
-            if len(body) + len(chunk) > _MAX_DOCUMENT_BYTES:
+            if len(body) + len(chunk) > limit:
                 return None
             body.extend(chunk)
         return body

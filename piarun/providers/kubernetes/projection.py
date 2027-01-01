@@ -1,4 +1,4 @@
-"""An explicit upstream field-projection boundary for Kubernetes resource lists."""
+"""The boundary between raw Kubernetes resource lists and the approved fields."""
 
 from __future__ import annotations
 
@@ -60,9 +60,9 @@ class ProjectedListReader(Protocol):
         """The immutable approved Kubernetes HTTPS origin of the projected cluster."""
 
     async def read_page(self, request: ListRequest) -> ProjectedPage:
-        """Read one page from a separately approved projection in this scan's scope.
+        """Read one page in this scan's scope and return the approved fields only.
 
-        Apply the projection before transferring data to the scanner, preserve the snapshot and continuation,
-        and mark incomplete projection or propagate a sanitized SessionError. Absent approved fields in
-        complete evidence mean observed absence. Raw Kubernetes lists and metadata fallbacks are prohibited.
+        Preserve the snapshot and continuation, and mark incomplete projection or propagate a sanitized
+        SessionError. Absent approved fields in complete evidence mean observed absence. Never return, keep or
+        log a raw object, and never fall back to metadata only.
         """

@@ -10,12 +10,10 @@ from piarun.providers.kubernetes.capabilities import ApiResource
 from piarun.providers.kubernetes.discovery_formats import group_version
 from piarun.providers.kubernetes.projection import LabelCoverage, ListRequest, valid_label_coverage
 from piarun.providers.kubernetes.rbac import collection_path
-from piarun.providers.kubernetes.resource_fields import LABELED, LABELS, RESOURCE_FIELDS
+from piarun.providers.kubernetes.resource_fields import LABELED, LABELS, RESOURCE_FIELDS, item_fields
 
 
 _NAMESPACES = ApiResource('', 'namespaces')
-_PODS = ApiResource('', 'pods')
-_OWNER_REFERENCE = {'apiVersion': str, 'kind': str, 'name': str, 'uid': str, 'controller': bool}
 
 
 class InvalidProjection(ValueError):
@@ -26,13 +24,8 @@ def normalize(place: Place, request: ListRequest, item: Mapping[str, object],
               label_coverage: LabelCoverage = None) -> Resource:
     """Map an approved object using account, API resource, scope and name, preserving the object UID."""
     key = request.resource
-    metadata = {'name': str, 'uid': str, 'namespace': str}
-    if key in LABELED:
-        metadata['labels'] = LABELS
-    if key == _PODS:
-        metadata['ownerReference'] = _OWNER_REFERENCE
     _, fields = RESOURCE_FIELDS[key]
-    _validate(item, {'metadata': metadata, 'apiVersion': str, **fields})
+    _validate(item, item_fields(key))
     meta = item.get('metadata', {})
     name, uid = meta.get('name', ''), meta.get('uid', '')
     api_version = group_version(key.group)

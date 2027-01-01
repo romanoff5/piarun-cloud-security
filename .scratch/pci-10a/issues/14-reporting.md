@@ -62,5 +62,5 @@ PCI-10A.14 acceptance stay blocked. [PCI-10A.15](15-review.md) depends on both P
 ## State on 2027-01-01
 
 Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. The isolated report, command line, browser and wheel checks pass again after the merge with
-`main`, with the versions of the CI. Before the production work can start, it also needs a projector that the owner has approved. See the
+`main`, with the versions of the CI. The filter of [PCI-10A.32](32-scanner-filter.md) now supplies the evidence; the command line has to ask for it. See the
 [follow-up review](../followup-review.md#what-still-blocks-the-integration).

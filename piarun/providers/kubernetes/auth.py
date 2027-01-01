@@ -38,6 +38,8 @@ _MESSAGES = {
     'timed_out': 'The Kubernetes request exceeded its time limit.',
     'server_unavailable': 'The Kubernetes API returned a temporary server failure.',
     'connection_failed': 'The Kubernetes request could not maintain a connection to the approved endpoint.',
+    'invalid_response': 'The Kubernetes API returned a list that cannot be interpreted.',
+    'response_too_large': 'The Kubernetes API returned a list above the size limit.',
     'request_failed': 'The Kubernetes request failed.',
     'session_closed': 'The Kubernetes session is closed.',
     'client_close_failed': 'The Kubernetes client could not be closed.',

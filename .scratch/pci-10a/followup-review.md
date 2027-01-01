@@ -34,16 +34,14 @@ No such path was found.
    `2d0677cce` pins 37.0.3 and its five new dependencies on this branch. No known advisory for the 162 pinned packages. The existing adapter uses the
    same pin, so this commit reaches `main` only with the integration. Python 3.11 cannot have this SDK, because of its older `python-dateutil`.
 2. **Twelve audit findings without a disposition**, K8S-16 to K8S-27. One gave a false secure result. See [PCI-10A.31](issues/31-valid-declarations.md).
-3. **No production source of evidence**, audit finding K8S-01. See below.
+3. **No production source of evidence**, audit finding K8S-01. The owner decided on 2027-01-01 to filter inside the scanner, and
+   [PCI-10A.32](issues/32-scanner-filter.md) does it. It has not been reviewed independently yet.
 
 ## What still blocks the integration
 
 1. [Ticket 49](../pci-01r/issues/49-aws-gate.md), the AWS gate, is open. Before it come 42, 43, 44, 45, 46, 47 and [48](../pci-01r/issues/48-two-distributions.md).
-2. **The projector.** The adapter never reads a raw list of objects, because such a list can contain literal environment values. It needs a
-   `ProjectedListReader` that removes them before the scanner receives the data. Only tests have one. Without it every scan gives the server version and
-   otherwise `ProjectionUnavailable`, so a switch today would replace a working scan by an empty one. The owner decides who filters the data and where.
-3. The licence question of the [compatibility matrix](compatibility-v1.md#dependency-licensing-and-advisories): GPL-2.0-only code together with the Apache-2.0 SDK.
-4. Registration, CLI, report format, restoration of old reports, and formal review: [PCI-10A.14](issues/14-reporting.md), [.15](issues/15-review.md), [.16](issues/16-switch.md).
+2. The licence question of the [compatibility matrix](compatibility-v1.md#dependency-licensing-and-advisories): GPL-2.0-only code together with the Apache-2.0 SDK.
+3. Registration, CLI, report format, restoration of old reports, and formal review: [PCI-10A.14](issues/14-reporting.md), [.15](issues/15-review.md), [.16](issues/16-switch.md).
 
 ## Checks
 

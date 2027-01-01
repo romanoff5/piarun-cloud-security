@@ -41,4 +41,4 @@ Keep the existing adapter and historical reports until the approved switch; reta
 
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
-The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Tickets 01 to 13 and 17 to 31 are done on `ticket-58`; 14 to 16 are blocked, see the [follow-up review](../../pci-10a/followup-review.md#what-still-blocks-the-integration). E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Tickets 01 to 13 and 17 to 32 are done on `ticket-58`; 14 to 16 are blocked, see the [follow-up review](../../pci-10a/followup-review.md#what-still-blocks-the-integration). E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.

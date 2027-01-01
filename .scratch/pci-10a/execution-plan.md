@@ -35,6 +35,7 @@ Parent: [Ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Approved req
 | [PCI-10A.29](issues/29-compact-evidence.md) | Audit repair: compact report evidence | PCI-10A.13, PCI-10A.25 |
 | [PCI-10A.30](issues/30-condition-tests.md) | Audit repair: tests of security conditions | PCI-10A.07 to PCI-10A.10 |
 | [PCI-10A.31](issues/31-valid-declarations.md) | Audit repair: valid declarations and the version of a policy | PCI-10A.07, PCI-10A.09, PCI-10A.11 |
+| [PCI-10A.32](issues/32-scanner-filter.md) | Filter object lists inside the scanner | PCI-10A.05, PCI-10A.06, PCI-10A.27 |
 
 ## Agent workflow
 
