@@ -13,6 +13,8 @@ Older documents may still name the former repository, its branch `master`, or co
 - The next run of the same commit, 53114313569, failed on Linux: with reduced motion, numbers of the dashboard had the wrong colour for a moment on a slow computer. Repaired in `components.css`, with a check that slows the processor; details are in the ticket.
 - The run of `680c68497`, 53115396547, failed on Linux in two other places. The speed test of the collection needed 25.77 s of 25 on a busy computer; it now measures again, at most three times, with the same limit.
   One reference image (history, dark, 390 px) differed in the header of a table. The cause is not known, no image and no gate was changed, and the next run shows whether it comes back.
+- The run of `35e737177`, 53117390680: Linux passes with all 102 images, so the difference did not come back. Windows failed in the test that the time budget notices a slow scanner.
+  It compared two measurements, and the one without the slowdown had been slow too. Now the deliberate pause takes the whole limit.
 - The old frame stays in the repository until the owner agrees to its removal, [ticket 129](.scratch/pci-01r/issues/129-remove-old-frame.md).
 - Rollback: revert the commit, or set `NEW_FRAME` in `ScoutSuite/bridge/report_page.py` to `False`.
 
