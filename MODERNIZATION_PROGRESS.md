@@ -15,8 +15,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - Targeted Windows validation passed 64 Python and 50 Node checks. Browser checks preserved 54 legacy evidence
   values in both themes, exercised both schemas and formats, and passed the existing browser budgets at 300, 1,500
   and 6,000 resources. Architecture, provenance, inherited-lines and import-boundary gates passed. Inherited-line delta: 0.
-- The checkpoint commit is on the isolated branch. Main integration, Linux and full CI, the pinned wheel and
-  reference-image acceptance, and the default switch remain pending. The ticket records the rollback and proposed
+- Integrated into `main` at `b1c1cb0af` on 2027-01-01, on request of the owner and with `[skip ci]`. The full CI passed on the
+  branch at `cc1c4b5da`, on Linux and Windows. It has not run on the merge. The owner's approval of the visible differences,
+  the reference images and the default switch remain pending. The ticket records the rollback and proposed
   shared SQLite context contract.
 
 ## Storage and database pages of `piarun` (2027-01-01)
