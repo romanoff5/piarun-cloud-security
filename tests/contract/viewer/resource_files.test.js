@@ -5,7 +5,8 @@ const {load, plain} = require('./load.js')
 
 const viewer = load(['dom', 'results', 'csv', 'resource_files'])
 const TYPE = 'services.sqs.regions.id.queues'
-const resource = (fields, key = 'k') => ({key, fields, places: new Map([['regions', 'eu-west-1']]), path: `services.sqs.regions.eu-west-1.queues.${key}.view`})
+const REGION = [['regions', 'eu-west-1']]
+const resource = (fields, key = 'k', places = []) => ({key, fields, places: new Map(places), path: `services.sqs.regions.eu-west-1.queues.${key}.view`})
 const file = (objects, format = 'csv', path = TYPE) => viewer.resourceFile({path, type: TYPE}, objects.map(fields => resource(fields)), format)
 /** The cell of one value under the column "a". */
 const cell = value => file([{a: value}]).text.slice(2, -1)
@@ -45,12 +46,12 @@ test('a JSON file has the resources as they are', () => {
 })
 
 test('the same name in two Regions is two resources', () => {
-    const two = [resource({arn: 'one'}), resource({arn: 'two'})]
+    const two = [resource({arn: 'one'}, 'k', REGION), resource({arn: 'two'}, 'k', [['regions', 'us-east-1']])]
     assert.equal(viewer.resourceFile({path: TYPE, type: TYPE}, two, 'csv').text, 'arn\none\ntwo\n')
 })
 
 test('the name of a file has nothing that a system refuses', () => {
-    const named = key => viewer.resourceFile({path: `services.sqs.regions.r.queues.${key}.view`, type: TYPE}, [resource({}, key)], 'csv').name
+    const named = key => viewer.resourceFile({path: `services.sqs.regions.r.queues.${key}.view`, type: TYPE}, [resource({}, key, REGION)], 'csv').name
     assert.equal(named('jobs.fifo'), 'jobs.fifo.csv')
     assert.equal(named('a/b\\c:d*e?f"g<h>i|j\n\0k'), 'a_b_c_d_e_f_g_h_i_j__k.csv')
     assert.equal(named('\u202efdp.exe'), '_fdp.exe.csv')

@@ -52,6 +52,11 @@ def addresses(results):
         yield '.'.join([*names, 'view'])
 
 
+def content(text, name):
+    """What of a file is compared with the former one."""
+    return text
+
+
 def saved(page, address):
     """{format: (name, text, media type)} of the files that the buttons of a page save."""
     page.evaluate("address => { location.hash = location.hash.slice(1) === address ? '' : location.hash }", address)
@@ -64,8 +69,14 @@ def same_as_former(page, paths, where):
         new, former = saved(page, address), page.evaluate(FORMER, address)
         equal(sorted(new), ['CSV', 'JSON'], f'{where}: files of {address}')
         for name, (file, text, media) in former.items():
-            equal(new[name][:2], (file, text), f'{where}: {name} of {address}')
+            check(right_name(new[name][0], file, address), f'{where}: the name {new[name][0]} instead of {file}')
+            equal(content(new[name][1], name), content(text, name), f'{where}: {name} of {address}')
         equal(new['JSON'][2], former['JSON'][2], f'{where}: kind of {address}')
+
+
+def right_name(new, former, address):
+    """Whether the name of a file is the expected one."""
+    return new == former
 
 
 def odd_values(page, results):
