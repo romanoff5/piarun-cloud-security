@@ -144,6 +144,7 @@ Further instructions of the same day:
 | E-113 | Owner, 2027-01-01: ticket 43 is accepted, with its visible differences. The default of the report does not change with this decision | [Ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#acceptance-2027-01-01) |
 | E-114 | Owner, 2027-01-01: steps 1 and 2 of ticket 46 go to `main`, and the Offline CI runs there. The limits for SQLite reports and the format of repeated evidence are not decided | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#decisions-for-the-owner) |
 | E-115 | Owner, 2027-01-01: reports do not use the former finding pages any more. The pages of ticket 43 are the default, and no reader can open the former ones | [Ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01) |
+| E-116 | Owner, 2027-01-01: the 36 reference images of the new finding pages (six views) are approved in advance, before the CI made them | [Ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

@@ -117,4 +117,4 @@ Checks: `tools/verify_old_pages.py` compares the counts of every list and every 
 and Google Cloud reports: 593 addresses without a problem. With a row, a field or a finding taken away on purpose, it reports 40, 40 and 7 problems.
 `tools/verify_finding_pages.py` is part of the CI gate `report_frame` now.
 
-Integrated into `main` without CI on request of the owner. Open: new reference images of the finding views, which the owner has to approve, and the full CI.
+Integrated into `main`. The 36 new reference images of six views come from CI run 53212647954. The owner approved them in advance, without looking at each one (E-116).
