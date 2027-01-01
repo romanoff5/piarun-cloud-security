@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Phase: PCI-07. Size: L. Blocked by: nothing. [41](41-viewer-shell.md) is done.
-Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), and the twelve visible differences of step 2 (E-108). The removal (step 10) follows decision H.
+Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), the twelve visible differences of step 2 (E-108), and differences 1 and 2 of step 3 (E-109). The removal (step 10) follows decision H.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -224,9 +224,9 @@ The ranges of today and new overlap for every type, so there is no measurable di
 - **All or nothing.** A file is made from the resources that the page has loaded, so it has what the page has. If a part does not arrive, or arrives damaged, the page says which one, and there is no button to save. An answer that is too large is asked for resource by resource.
 - **Without the former scripts.** The buttons work when `Piarun.pages` is not there.
 
-### Differences for the owner
+### Differences of step 3
 
-Each of the first two is a commit of its own and can be reverted alone; both were tried. After it, record `tests/data/default-output.json` again with `python -m tests.default_output --record`.
+The owner approved 1 and 2 on 2027-01-01 (E-109). Number 3 follows from the requirement and was not part of the question, so it is still open. Each of the first two is a commit of its own and can be reverted alone; both were tried. After it, record `tests/data/default-output.json` again with `python -m tests.default_output --record`.
 
 | # | Today | New |
 |---|---|---|
