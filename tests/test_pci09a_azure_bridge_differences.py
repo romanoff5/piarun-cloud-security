@@ -1,4 +1,4 @@
-"""Why four rules that look equivalent have no alias: the routes answer differently, so an exception could hide a finding."""
+"""Compare plausible historical mappings on synthetic evidence before accepting an exception alias."""
 
 import asyncio
 from types import SimpleNamespace
@@ -12,10 +12,13 @@ from ScoutSuite.providers.azure.resources.sqldatabase.transparent_data_encryptio
 from piarun.contracts import from_schema_1, to_schema_1
 from piarun.engine import AssessmentEngine
 from piarun.model import Place, Results
+from piarun.rules.azure import AzureProfile, InfrastructureProfile, rules
+from piarun.rules.azure.storage_recovery import RecoveryPolicy
 from tests.contract.azure_bridge_harness import FIRST, RUN, TENANT, Cloud, arm_id, assess, finding_of, record
 
 
 VAULT, SERVER, SITE = 'Microsoft.KeyVault/vaults', 'Microsoft.Sql/servers', 'Microsoft.Web/sites'
+STORAGE = 'Microsoft.Storage/storageAccounts'
 
 
 def earlier(rule_id, service, collection, resource):
@@ -28,8 +31,8 @@ def earlier(rule_id, service, collection, resource):
     return finding.level.value, sorted({item.outcome.value for item in finding.items})
 
 
-def isolated(rule_id, service, cloud):
-    results, = asyncio.run(assess(cloud, {service})).scopes
+def isolated(rule_id, service, cloud, **request):
+    results, = asyncio.run(assess(cloud, {service}, **request)).scopes
     finding = finding_of(results, rule_id)
     return finding.level.value, sorted({item.outcome.value for item in finding.items})
 
@@ -90,7 +93,35 @@ def test_app_service_https_differs_in_level_and_slots():
     assert isolated('azure.app-service.https-only-disabled', 'appservice', cloud) == ('warning', ['insecure', 'secure'])
 
 
+def test_sql_admin_requires_more_than_the_presence_of_a_login():
+    server = arm_id(FIRST, SERVER, 'one')
+    admin = f'{server}/administrators/ActiveDirectory'
+    cloud = Cloud({f'{server}/administrators': [
+        record(admin, properties={'administratorType': 'ActiveDirectory', 'login': 'Synthetic Operator'})
+    ]}).put(FIRST, SERVER, record(server, properties={}))
+    legacy = earlier('sqldatabase-servers-no-ad-admin-configured', 'sqldatabase', 'servers',
+                     {'ad_admin': {'login': 'Synthetic Operator'}})
+
+    assert legacy == ('warning', ['secure'])
+    assert isolated('azure.sql.entra-administrator-missing', 'sqldatabase', cloud) == ('warning', ['unknown'])
+
+
+def test_soft_delete_enabled_does_not_establish_the_required_retention():
+    account = arm_id(FIRST, STORAGE, 'one')
+    blob = f'{account}/blobServices/default'
+    service = record(blob, properties={'deleteRetentionPolicy': {'enabled': True, 'days': 7}})
+    cloud = Cloud({blob: service}).put(FIRST, STORAGE, record(account, properties={}))
+    legacy = earlier('storageaccount-soft-delete-enabled', 'storageaccounts', 'storage_accounts',
+                     {'blob_services': {'default': {'id': 'default', 'soft_delete_enabled': True}}})
+    profile = AzureProfile(infrastructure=InfrastructureProfile(blob_recovery=RecoveryPolicy(blob_soft_delete_days=14)))
+
+    assert legacy == ('warning', ['secure'])
+    assert isolated('azure.storage.blob-soft-delete-required', 'storageaccounts', cloud, rules=rules(profile)) == (
+        'warning', ['insecure'])
+
+
 def test_none_of_them_has_an_alias():
     assert not {rule.legacy_rule_id for rule in EQUIVALENT_RULES} & {
         'keyvault-not-recoverable', 'keyvault-rbac-authorization-disabled', 'appservice-http-allowed',
-        'sqldatabase-databases-no-transparent-data-encryption'}
+        'sqldatabase-databases-no-transparent-data-encryption', 'sqldatabase-servers-no-ad-admin-configured',
+        'storageaccount-soft-delete-enabled'}

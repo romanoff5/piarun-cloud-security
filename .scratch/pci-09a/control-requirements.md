@@ -45,7 +45,7 @@ or a collection gap. Owner-approved Key Vault defaults apply only to the documen
 | Eligible VM missing Trusted Launch settings | Policy rule for named eligible VMs. |
 | Effective anonymous blobs | Default rule joins account and container read evidence. |
 | Storage HTTPS/TLS or encryption profile | Default HTTPS rule; TLS floor and CMK require profile policy. |
-| Shared-key and account bypass review | Policy rules for shared keys and trusted-service bypass. Safe key age and rotation policy are open. |
+| Shared-key and account bypass review | Policy rules for shared keys and trusted-service bypass. The collector retains reported key creation times. A rotation rule needs an agreed threshold and applicability. |
 | Required storage recovery | Policy rules for Blob/container soft delete, versioning and restore. |
 | Vault recovery and public access configuration | Default purge-protection and broad network access rules with approved documented defaults. |
 | Vault authorization and logging review | Default authorization-mode review. Diagnostic settings and delivery remain blocked. |
@@ -56,8 +56,8 @@ or a collection gap. Owner-approved Key Vault defaults apply only to the documen
 | Flexible Server logging and recovery | Policy configuration and backup checks. Diagnostic export and delivery remain explicit gaps. |
 | Required Defender plan and assessment freshness | Policy selection and freshness checks. Plan defaults and safe contact evidence remain out of scope. |
 | Diagnostic categories, alerts and retention | Default alert target reference. Scoped required alerts and legacy retention require policy. Diagnostic destination evidence is open. |
-| Web/slot transport and publishing state | Default HTTPS and basic FTP/SCM publishing checks. Safe TLS, slot parity for publishing and broader publishing configuration remain open. |
-| Web workload identity, auth and runtime review | Named workload identity and public network policies. Safe site auth, certificates and runtime version catalogue remain blocked. |
+| Web/slot transport and publishing state | Default HTTPS and basic FTP/SCM publishing checks cover sites and slots. TLS minimums and broader publishing transport configuration remain open. |
+| Web workload identity, auth and runtime review | Named workload identity and public network policies. Site/slot certificate flags are collected; a workload certificate policy is pending. Auth still needs a verified read grant and approved policy. Runtime evidence and its dated catalogue remain blocked. |
 
 ## Rule-level targets and read operations
 

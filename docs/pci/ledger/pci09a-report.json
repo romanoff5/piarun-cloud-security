@@ -41,6 +41,6 @@
     "level": "inherited-source",
     "detail": "The session had read the inherited command-line parser, scan flow, report writer, exception handling and some Azure templates, and before that inherited Azure collectors and the legacy rule crosswalk. It opened no inherited rule file and wrote no rule text or condition."
   },
-  "reviewer": "pending (ticket 29)",
+  "reviewer": "Earlier independent report review accepted the fixes through 9adaed5d9. A separate Codex ticket 29 review passed the targeted tag-filter and merge follow-up. Installed artifact acceptance remains pending.",
   "limits": "Offline only. No live service, integration or default switch. The page lists every object, so very large tenants give large pages."
 }

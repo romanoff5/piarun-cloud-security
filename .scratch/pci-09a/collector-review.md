@@ -58,6 +58,32 @@ from the compatibility adapter and no report identity or exception was migrated.
 acceptance, integration and default selection. Rules 20–25 are the next isolated workstream for reviewed evidence,
 subject to separate assignment and each rule ticket's collector dependencies.
 
+## Declared gap dispositions (2027-01-01)
+
+The [runtime catalogue](../../piarun/scan/azure/catalogue.py) declares 70 reads and 22 capability gaps. The table accounts for
+all 22 statuses. Optional reads disabled by the caller and runtime denial, malformed responses, unsupported resources and
+pagination failures are separate. Existing gap codes still apply to saved reports.
+
+| Gap keys or declarations | Count | Disposition and evidence |
+| --- | ---: | --- |
+| `aad.group_members` service principals | 1 | Documented Graph v1.0 list limitation. The workaround is outside the approved paged contract. [Graph group members](https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0) |
+| `aad.group_members` hidden members | 1 | Graph supports the read with `Member.Read.Hidden`. That grant and the visibility contract are outside the approved profile. [Graph group members](https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0) |
+| `aad.applications`, `aad.service_principals` credential expiry | 2 | Expiry fields exist. The password credential shape includes part of the credential in its hint. A server-side metadata-only projection for these reads has not been approved. [Password credential](https://learn.microsoft.com/en-us/graph/api/resources/passwordcredential?view=graph-rest-1.0) · [Key credential](https://learn.microsoft.com/en-us/graph/api/resources/keycredential?view=graph-rest-1.0) |
+| `aad.role_eligibility`, `rbac.assignment_schedules` | 2 | Stable reads exist. Directory PIM and active ARM schedule instances are not implemented in the approved profile. Ordinary role assignments and the separate optional ARM eligibility operation are collected. [Graph eligibility](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleeligibilityscheduleinstances?view=graph-rest-1.0) · [ARM schedule instances](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-schedule-instances/list-for-scope?view=rest-authorization-2020-10-01) |
+| `keyvault.diagnostic_settings`, `loggingmonitoring.subscription_diagnostic_settings`, `loggingmonitoring.resource_diagnostic_settings`, `loggingmonitoring.diagnostic_categories`, `mysqldatabase.diagnostic_settings`, `postgresqldatabase.diagnostic_settings`, `sqldatabase.audit_diagnostic_destinations` | 7 | The reviewed diagnostic-settings contract is preview. Scope, destination and log-delivery proof remain separate. [Azure Monitor diagnostics](https://learn.microsoft.com/en-us/rest/api/monitor/diagnostic-settings/list?view=rest-monitor-2021-05-01-preview) · [API history](https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/change-log/diagnosticsettings) |
+| `securitycenter.notification_contacts` | 1 | The contacts list reviewed is preview. A subscription pricing or assessment response does not supply notification policy. [Defender contacts](https://learn.microsoft.com/en-us/rest/api/defenderforcloud/security-contacts/list?view=rest-defenderforcloud-2023-12-01-preview) |
+| `securitycenter.resource_plan_coverage` | 1 | Stable pricing GET supports documented resource scopes. The profile only collects subscription plans and scoped assessment data. A supported resource and plan matrix is needed. [Defender pricing](https://learn.microsoft.com/en-us/rest/api/defenderforcloud/pricings/get?view=rest-defenderforcloud-2024-01-01) |
+| `loggingmonitoring.action_group_recipients` | 1 | Excluded response can contain credential-bearing callback URLs. Observed alert target IDs remain available. [Platform field decisions](platform-operations.md) |
+| `sqldatabase.classic_assessment`, `sqldatabase.legacy_security_alert_policy` | 2 | The classic response families can contain credentials. Safe audit, current threat protection and express configuration are covered independently. [SQL field decisions](platform-operations.md) · [Classic SQL assessment GET](https://learn.microsoft.com/en-us/rest/api/sql/server-vulnerability-assessments/get?view=rest-sql-2025-01-01) |
+| `appservice.site_config`, `appservice.slot_config` | 2 | General configuration schemas can contain storage keys and machine keys. Site/slot HTTPS, certificate flags and publishing allow booleans already use separate safe reads. [App Service field decisions](platform-operations.md) |
+| `appservice.auth_settings` | 1 | Stable no-secret GETs exist for sites and slots at `2025-05-01`. The current pinned profile has no verified least-privilege grant, safe field manifest or approved workload policy for them. [Site auth GET](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/get-auth-settings-v-2-without-secrets?view=rest-appservice-2025-05-01) · [Slot auth GET](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/get-auth-settings-v-2-without-secrets-slot?view=rest-appservice-2025-05-01) |
+| `appservice.slot_private_endpoints` | 1 | Stable slot list exists. The site read grant is documented; equivalent scope for the slot route is unverified. [Slot list](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/get-private-endpoint-connection-list-slot?view=rest-appservice-2025-05-01) · [Web permissions](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/web-and-mobile) |
+
+Coverage candidates need the indicated grant, safe projection, approved preview exception, or scope/policy decision before
+implementation. The approved stable-only baseline retains the declared gaps, and they remain visible in reports. Missing
+evidence does not become a secure result. Key creation times are already collected when available; the outstanding historical
+rotation mapping needs an approved threshold and applicability. Those decisions do not change the default 28-rule selection.
+
 ## Changed files
 
 - Azure production changes are under `piarun/providers/azure/`: the `collectors/` modules and the Azure-only credential

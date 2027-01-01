@@ -38,6 +38,6 @@
     "level": "inherited-source",
     "detail": "The session had read the inherited Azure storage, vault, SQL and App Service normalization, the generation of earlier resource IDs, the legacy rule crosswalk and the existing bridge before writing. It opened no inherited rule file, condition or template, and wrote no rule text or condition."
   },
-  "reviewer": "pending (ticket 29)",
+  "reviewer": "Separate Codex session reconciled alias evidence and scoped bridge behavior under ticket 29. The primary checker added focused comparisons for SQL administrator completeness and Blob retention using two inherited predicates solely as reference. No rule sources or aliases were edited.",
   "limits": "One rule, storage HTTPS. Moves no exception and changes no report."
 }

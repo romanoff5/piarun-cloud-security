@@ -124,8 +124,20 @@ The guarded Python 3.14.4 / pytest 9.0.3 selection passed 195 tests and 449 subt
   `tests/contract/test_azure_rule_vault_settings.py` and `tests/contract/test_azure_rule_vault_network.py`.
 
 The existing dateutil deprecation and Windows pytest teardown message remain. No prior accepted review was reopened.
-The new tag repair remains in the targeted independent review scope of [ticket 29](issues/29-independent-review.md).
-Revert this follow-up commit to roll back the tag repair. Accepted report fixes have their existing rollback below.
+Revert that follow-up to roll back the first tag repair. Accepted report fixes have their existing rollback below.
+
+## Independent tag review (2027-01-01)
+
+The [independent ticket 29 review](issues/29-independent-review.md#source-and-behavior-verdict-2027-01-01) reproduced a residual
+tag filter defect. Explicit labels for SAS tokens and credential values could carry secret values through collection or replay.
+The narrow fix recognizes those labels through the existing common filter. Ordinary tag metadata, including expiry and
+rotation dates and owners, stays available. Confirmed synthetic coverage spans ARM resource and subscription tags and replay
+of resource, subscription and disputed observations to JSON/SQLite and rendered HTML. The reviewer reran five targeted checks
+and passed the repair. Revert this final stabilization commit to revert the added tag-name recognition.
+
+Existing saved input reports can still contain previous values, and arbitrary innocuous tag names can contain confidential
+material. Microsoft advises against storing sensitive values in tag metadata.
+[Azure tag guidance](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)
 
 ## Limits
 

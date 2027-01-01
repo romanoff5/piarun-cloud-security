@@ -1,7 +1,7 @@
 # 30 — Integrate the Azure opt-in adapter
 
 Status: needs-triage
-Isolated status: blocked by ticket 49 and the outstanding package and independent review evidence.
+Isolated status: blocked by ticket 49, package acceptance, unresolved coverage decisions and cross-provider CI.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [29](29-independent-review.md), [AWS independence gate](../../pci-01r/issues/49-aws-gate.md)

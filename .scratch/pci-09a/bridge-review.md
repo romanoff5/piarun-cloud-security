@@ -35,7 +35,8 @@ This adds no API call, permission or credential.
 | `keyvault-rbac-authorization-disabled` | `azure.key-vault.legacy-authorization-mode` | Same outcomes, different level. |
 | `sqldatabase-databases-no-transparent-data-encryption` | `azure.sql.database-tde-disabled` | Different. The earlier rule flags a missing state. |
 | `appservice-http-allowed` | `azure.app-service.https-only-disabled` | Different level, and the isolated rule also checks slots. |
-| `sqldatabase-servers-no-ad-admin-configured`, `storageaccount-soft-delete-enabled` | Entra administrator, Blob recovery profile | Not compared. No alias. |
+| `sqldatabase-servers-no-ad-admin-configured` | `azure.sql.entra-administrator-missing` | 2027-01-01 comparison found different evidence requirements. A nonempty legacy administrator can have an incomplete ARM identity. The independent rule returns unknown for an incomplete administrator. No alias. |
+| `storageaccount-soft-delete-enabled` | `azure.storage.blob-soft-delete-required` | 2027-01-01 comparison found distinct requirements. Seven days passes the legacy enabled check and fails a 14-day recovery profile. No alias. |
 | `aad-users-create-security-groups-disabled`, `network-watcher-not-enabled`, `network-watcher-not-provisioned`, `virtual-machines-managed-disks` | None | No isolated counterpart. |
 
 The owner decided about the four different rules on 2026-12-31. None of them gets an alias, so their earlier exceptions are listed as not applied and
@@ -49,7 +50,7 @@ have to be decided again.
 | `azure.app-service.https-only-disabled` | Keep, with slots and level "warning" |
 
 The owner first decided to keep the access model rule and to ignore soft delete. After a check of Microsoft's documentation, the owner approved both changes.
-The [requirement](key-vault-rule-requirement.md) has the facts. The remaining IDs above have no decision.
+The [requirement](key-vault-rule-requirement.md) has the facts. The SQL Entra administrator and Blob soft-delete comparisons establish distinct behavior. Their historical disposition still needs an owner decision.
 
 Since the change, both Key Vault rules answer almost like the earlier ones, as the first table says. In the compared cases, the
 earlier rules flag every vault that the new ones flag. The owner still decided on 2026-12-31 to keep them separate: they get no alias, and earlier exceptions

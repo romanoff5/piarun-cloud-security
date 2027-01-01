@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: isolated foundation, collectors and baseline rules implemented and verified offline. Integration and formal acceptance gated.
+Status: isolated implementation and targeted independent source review complete. Package proof, coverage decisions, integration and formal acceptance remain gated.
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).

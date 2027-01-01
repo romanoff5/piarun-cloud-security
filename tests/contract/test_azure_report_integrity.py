@@ -31,7 +31,8 @@ def report():
 def test_what_arm_says_about_a_subscription_is_in_the_files(tmp_path, suffix):
     cloud = Cloud().put(FIRST, STORAGE, storage(FIRST))
     observed = cloud.replies[f'/subscriptions/{FIRST}']['tags']
-    observed.update(dict.fromkeys(('storage-accountKey', 'db-password', 'sas'), 'PLANTED-SUBSCRIPTION-SECRET'))
+    labels = ('storage-accountKey', 'db-password', 'sas', 'sasToken', 'storageSasToken', 'dbClientSecretValue')
+    observed.update(dict.fromkeys(labels, 'PLANTED-SUBSCRIPTION-SECRET'))
     report = report_of(assessed(cloud, {'storageaccounts'}, (FIRST,)))
     path = tmp_path / f'results{suffix}'
     write_tenant_report(path, report)
@@ -49,7 +50,8 @@ def test_what_arm_says_about_a_subscription_is_in_the_files(tmp_path, suffix):
 def test_replay_does_not_republish_credential_named_tags(tmp_path, report, suffix):
     payload = to_payload(report)
     redacted = 'PLANTED-OLDER-TAG-CREDENTIAL'
-    tags = {'owner': 'owner@example.com', 'db-password': redacted}
+    retained = {'owner': 'owner@example.com', 'sas-token-expiry': '2027-01-01'}
+    tags = {**retained, **dict.fromkeys(('db-password', 'sasToken', 'storageSasToken', 'dbClientSecretValue'), redacted)}
     resources = payload['services']['storageaccounts']['regions']['westeurope']['subscriptions'][FIRST]['storage_account']
     identity, record = next(iter(resources.items()))
     record['tags'] = tags.copy()
@@ -65,10 +67,10 @@ def test_replay_does_not_republish_credential_named_tags(tmp_path, report, suffi
     page = AzurePage('synthetic', again.details).render(again.results)
     assert redacted in repr(older)
     assert redacted not in repr(saved) and redacted not in page
-    assert again.details.disputed[-1].properties['tags'] == {'owner': 'owner@example.com'}
-    assert next(scope for scope in again.details.scopes if scope.id == FIRST).observed['tags'] == {'owner': 'owner@example.com'}
+    assert again.details.disputed[-1].properties['tags'] == retained
+    assert next(scope for scope in again.details.scopes if scope.id == FIRST).observed['tags'] == retained
     account, = (one for one in again.results.inventory.resources if one.ref.id == identity)
-    assert account.tags == {'owner': 'owner@example.com'}
+    assert account.tags == retained
 
 
 def saved_without(key):

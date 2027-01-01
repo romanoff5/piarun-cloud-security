@@ -3,17 +3,18 @@
 
 _SENSITIVE = frozenset({
     'accesstoken', 'apikey', 'authorization', 'clientsecret', 'connectionstring', 'credential',
-    'credentials', 'password', 'privatekey', 'refreshtoken', 'secret', 'sharedaccesssignature',
+    'credentials', 'password', 'privatekey', 'refreshtoken', 'sas', 'secret', 'sharedaccesssignature',
     'storageaccountkey', 'token',
 })
 
 _CREDENTIAL_SUFFIXES = (
     'accesskey', 'accesstoken', 'accountkey', 'apikey', 'clientsecret', 'connectionstring', 'password',
-    'privatekey', 'refreshtoken', 'sessiontoken', 'sharedaccesssignature',
+    'privatekey', 'refreshtoken', 'sastoken', 'sessiontoken', 'sharedaccesssignature',
 )
 
 
 def is_sensitive(name: str) -> bool:
-    """True for a tag that is named like a secret, whatever its case and punctuation."""
-    normalized = ''.join(char for char in name.casefold() if char.isalnum())
-    return normalized == 'sas' or normalized in _SENSITIVE or normalized.endswith(_CREDENTIAL_SUFFIXES)
+    """Match known credential labels, keeping metadata such as rotation dates and expiry settings."""
+    label = ''.join(char for char in name.casefold() if char.isalnum())
+    credential = label.removesuffix('value')
+    return credential in _SENSITIVE or credential.endswith(_CREDENTIAL_SUFFIXES)

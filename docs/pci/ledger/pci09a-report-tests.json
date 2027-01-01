@@ -29,7 +29,8 @@
   ],
   "decisions": [
     "Run the real collectors, rules, engine and command over synthetic answers with planted secret values and hostile names.",
-    "On 2027-01-01 Codex added synthetic collection and replay regressions for recognized credential tag names and suffixes. The tests verify retained ordinary tags and exercise JSON/SQLite and rendered HTML."
+    "On 2027-01-01 Codex added synthetic collection and replay regressions for recognized credential tag names and suffixes. The tests verify retained ordinary tags and exercise JSON/SQLite and rendered HTML.",
+    "The final stabilization adds the credential labels reproduced by the independent reviewer and asserts that ordinary expiry and owner metadata survive the same paths."
   ],
   "author": {
     "responsible": "Repository owner",
@@ -40,6 +41,6 @@
     "level": "inherited-source",
     "detail": "The session had read the inherited command-line parser, scan flow, report writer, exception handling and some Azure templates, and before that inherited Azure collectors and the legacy rule crosswalk. It opened no inherited rule file and wrote no rule text or condition."
   },
-  "reviewer": "pending (ticket 29)",
+  "reviewer": "Separate Codex session verified the targeted tag-filter regressions under ticket 29. Installed artifact acceptance remains pending.",
   "limits": "Synthetic values. Shows no live service behaviour."
 }

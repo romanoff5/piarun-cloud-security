@@ -1,7 +1,7 @@
 # 26 — Engine, inventory mapping and evidence
 
 Status: needs-triage
-Isolated status: implemented and verified offline, independent review pending. See the [bridge review](../bridge-review.md).
+Isolated status: implemented and verified offline. The earlier independent review accepted this slice and the latest review checked its remaining merge and provenance evidence. See [ticket 29](29-independent-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [03](03-legacy-characterization.md), [07](07-collection-runtime.md), [20](20-identity-network-rules.md), [21](21-compute-storage-vault-rules.md), [22](22-sql-rules.md), [23](23-flexible-database-rules.md), [24](24-monitor-defender-rules.md), [25](25-appservice-rules.md)

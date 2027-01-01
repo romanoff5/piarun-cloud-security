@@ -1,7 +1,7 @@
 # 19 — App Service collector
 
 Status: needs-triage
-Isolated status: validated offline for safe App Service metadata; sensitive configuration and unverified permissions remain gaps
+Isolated status: validated offline for the approved safe reads. Stable no-secret auth and slot private-endpoint routes lack a verified grant for this profile.
 Phase: PCI-09A
 Parent: [52](../../pci-01r/issues/52-azure-collectors-2.md)
 Blocked by: [02](02-coverage-requirements.md), [06](06-subscription-discovery.md), [07](07-collection-runtime.md)

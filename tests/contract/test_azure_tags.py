@@ -53,8 +53,10 @@ def test_every_tagged_object_keeps_its_tags(key):
 
 def test_a_tag_that_is_named_like_a_secret_is_left_out():
     secret = dict.fromkeys(('Client-Secret', 'connectionString', 'Password', 'db-password',
-                            'sas', 'accountkey', 'app_clientSecret', 'infrastructure.api-key'), 'planted')
-    ordinary = {**TAGS, 'password-rotation-date': '2026-12-31', 'public-key-owner': 'Synthetic', 'key': 'synthetic'}
+                            'sas', 'accountkey', 'app_clientSecret', 'infrastructure.api-key',
+                            'sasToken', 'storageSasToken', 'dbClientSecretValue'), 'planted')
+    ordinary = {**TAGS, 'password-rotation-date': '2026-12-31', 'public-key-owner': 'Synthetic',
+                'key': 'synthetic', 'sas-token-expiry': '2027-01-01', 'client-secret-owner': 'Synthetic'}
     account, _ = storage_account(tags={**ordinary, **secret})
     assert dict(account.tags) == ordinary and 'planted' not in repr(account)
 

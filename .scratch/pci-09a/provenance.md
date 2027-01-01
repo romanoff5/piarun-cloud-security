@@ -56,3 +56,11 @@ The tag-filter repair used the existing Azure projection and replay contracts an
 The compatibility route still carries 81 finding definitions, three shared conditions, its default profile and filters, inherited
 provider/SDK paths and Azure report templates. Three historical CIS profiles were retired under E-91. The isolated Azure route
 still uses a ScoutSuite CLI/report bridge for opt-in wiring. Installed artifact and licensing independence remain acceptance items.
+
+The [independent ticket 29 reviewer](issues/29-independent-review.md) did not edit code. The primary author read the existing Azure
+owned filter, two inherited predicates solely to make synthetic reviewer comparisons, and official API contracts to classify gaps.
+No rule condition, text, ID, level, alias or permission changed.
+The current Git inventory contains 225 legacy Azure paths in the provider and template trees. This comprises 104 provider
+files, 81 findings, three conditions, two ruleset files and 35 report templates. Four Azure bridge modules remain outside
+those trees. The provider file count includes locally modified code and does not attest that every file matches upstream. The [alias test ledger](../../docs/pci/ledger/pci09a-bridge-aliases.json)
+records the comparison exposure. The targeted verdict does not extend to an installed package.

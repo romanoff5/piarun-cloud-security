@@ -4,6 +4,23 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-09A Azure stabilization review (2027-01-01)
+
+- Resumed isolated `ticket-50` at `266cc9af2`. A separate reviewer reproduced a remaining credential-tag filter defect in the
+  replacement. Codex fixed the recognized labels and kept ordinary expiry and owner metadata. The reviewer passed five targeted
+  repair checks after 77 baseline tests. No other regression was found in the scoped source review.
+  [Ticket 29 evidence](.scratch/pci-09a/issues/29-independent-review.md)
+- The modern catalogue remains 64 rules with 28 enabled by the opt-in command. All 81 historical IDs are classified. The SQL
+  administrator and Blob retention comparisons confirmed distinct behavior without adding an exception alias. The 22 declared
+  gap dispositions distinguish unavailable evidence, available APIs outside the approved profile, and missing policy decisions.
+  [Coverage](.scratch/pci-09a/coverage.md) · [Collector gaps](.scratch/pci-09a/collector-review.md#declared-gap-dispositions-2027-01-01)
+- Targeted offline validation used Windows Python 3.14.4 and pytest 9.0.3. The four comparison, tags and report-integrity files
+  and the two package metadata cases ran under the repository guard. Architecture, inherited-line, provenance and import
+  boundary gates passed. The full suite and cross-provider CI have not run. Revert the stabilization commit to roll back the
+  tag label recognition. This changes neither Azure permissions nor report formats.
+- The independent source review is complete. Installed artifact checks need tickets 28 and 48 outputs. Historical decisions,
+  approved profile limits, ticket 49 and the prescribed cross-provider CI also remain open. No pushed or integration SHA.
+
 ## PCI-09A Azure rules checkpoint (2027-01-01)
 
 - Resumed local `ticket-50` at `e89beee70`. That branch incorporates main through `08b9f66e2`. Local `main` was

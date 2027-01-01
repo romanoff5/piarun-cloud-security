@@ -1,7 +1,7 @@
 # 09 — Azure RBAC collector
 
 Status: needs-triage
-Isolated status: validated offline for the supported RBAC reads; broader ancestry remains unverified
+Isolated status: validated offline for the supported RBAC reads. Stable active schedule instances remain outside the approved profile; broader ancestry is unverified.
 Phase: PCI-09A
 Parent: [51](../../pci-01r/issues/51-azure-collectors-1.md)
 Blocked by: [02](02-coverage-requirements.md), [06](06-subscription-discovery.md), [07](07-collection-runtime.md)

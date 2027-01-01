@@ -44,6 +44,11 @@ The [runtime catalogue](../../piarun/rules/azure/__init__.py) defines the enable
 [historical crosswalk](legacy-rules.md#current-dispositions) classifies all 81 historical IDs separately. The modern list includes
 different subjects and checks, so these two inventories have different totals.
 
+The [independent review](issues/29-independent-review.md) confirmed 81 historical IDs and the 64-rule catalogue.
+The latest comparisons confirmed distinct SQL Entra administrator and Storage Blob retention behavior without changing
+historical exception associations. The [collector gap dispositions](collector-review.md#declared-gap-dispositions-2027-01-01)
+separate provider limitations, safe-evidence requirements and supported operations outside the approved profile.
+
 ## Changed and historical coverage
 
 - Single Server service lifecycle moves the modern database rules to Flexible Server. Same objectives, such as TLS or logging, often
