@@ -6,12 +6,13 @@ fields are checked by other tests.
 from pathlib import Path
 from typing import NamedTuple
 
+from tools.report_frame import (
+    CURRENT, FILTERS, MENU, SERVICE_ROWS, SETTINGS, entry as settings_entry, group, wait_until_loaded)
+
 DATA = Path(__file__).resolve().parents[2] / 'tests/appearance'
 THEMES = ('dark', 'light')
 WIDTHS = (1440, 768, 390)
 HEIGHT = 900
-GEAR = 'a.dropdown-toggle:has(i.fa-cog)'
-FILTERS = 'a.dropdown-toggle:has(i.ui-icon-filter)'
 FINDING = '#list-secretsmanager-secret-policy-public'
 HISTORY = '#scout-history-'
 
@@ -28,13 +29,13 @@ def _click(*selectors):
 
 
 def _dialog(entry):
-    return View('', GEAR, _click(GEAR, f'a.dropdown-item:has-text("{entry}")'), whole=False)
+    return View('', SETTINGS, _click(SETTINGS, settings_entry(entry)), whole=False)
 
 
 VIEWS = {
-    'dashboard': View('', '#last_run .service-status'),
-    'navigation': View('#services.elbv2.findings', '.nav-current',
-                       (('click if shown', '#nav-menu-toggle', None), *_click('#security_navbar > .nav-toggle')), whole=False),
+    'dashboard': View('', SERVICE_ROWS),
+    'navigation': View('#services.elbv2.findings', CURRENT, (('click if shown', MENU, None), *_click(group('Security'))),
+                       whole=False),
     'findings': View('#services.secretsmanager.findings', FINDING),
     'finding-details': View('#services.secretsmanager.findings', FINDING, _click(FINDING + ' button.finding')),
     'findings-incomplete': View('#services.accessanalyzer.findings', '#list-accessanalyzer-not-configured'),
@@ -48,7 +49,7 @@ VIEWS = {
         *_click(HISTORY + 'toggle'), ('files', HISTORY + 'files', ('earlier.json', 'later.json')),
         ('select', HISTORY + 'before', '1'), ('select', HISTORY + 'after', '2'))),
     'filters-menu': View('', FILTERS, _click(FILTERS), whole=False),
-    'settings-menu': View('', GEAR, _click(GEAR), whole=False),
+    'settings-menu': View('', SETTINGS, _click(SETTINGS), whole=False),
     'dialog': _dialog('Execution Details'),
     'dialog-resources': _dialog('Resources Details'),
     'dialog-about': _dialog('About Piarun Cloud Security'),
@@ -86,7 +87,7 @@ def open_view(page, report, view, width):
     page.emulate_media(reduced_motion='reduce')
     page.goto(report.resolve().as_uri() + view.fragment)
     page.locator(view.ready).first.wait_for(state='attached', timeout=8000)
-    page.wait_for_selector('#please-wait-modal', state='hidden', timeout=8000)
+    wait_until_loaded(page)
     for action, selector, value in view.steps:
         _step(page, action, selector, value)
     page.evaluate('document.fonts.ready.then(() => null)')

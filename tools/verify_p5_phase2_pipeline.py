@@ -37,6 +37,7 @@ from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_att
 from tests.test_p5_phase1_synthetic_aws import (
     CASES, CATALOG, _p5_fixture, assert_p5_graph_goldens,
 )
+from tools.report_frame import SERVICE_ROWS
 from tools.p5_finding_goldens import (
     load as load_finding_goldens, validate_manifest, assert_rule_finding, status_of_nothing,
 )
@@ -354,15 +355,14 @@ def _browser_check(url, expected_arn, profile):
         try:
             page.goto(url, wait_until='domcontentloaded')
             try:
-                page.wait_for_selector('#last_run .service-status', timeout=12000)
+                page.wait_for_selector(SERVICE_ROWS, timeout=12000)
             except Exception as exc:
                 raise AssertionError('P5 SQLite HTML dashboard did not load; '
                                      'browser errors=' + repr(errors[:8]) +
                                      '; page title=' + page.title() +
                                      '; page ready=' + page.evaluate(
                                          "document.readyState") +
-                                     '; dashboard summary=' + str(page.locator(
-                                         '#last_run').count())) from exc
+                                     '; dashboard summary=' + str(page.locator(SERVICE_ROWS).count())) from exc
             page.goto(url + '#services.iam.findings')
             selector = '#list-iam-p5d-role-workload-delegation'
             page.locator(selector + ' .finding-badge').wait_for(timeout=10000)

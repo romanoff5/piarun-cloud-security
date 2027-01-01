@@ -8,8 +8,8 @@ from tools.appearance.views import VIEWS, WIDTHS, open_view, photograph
 VIEW = 'dashboard'
 # One step of one colour, one pixel and one small icon: the smallest changes that must not pass.
 CHANGES = {
-    'a changed colour': '.metric { background-color: color-mix(in srgb, var(--panel), var(--lime) 3%) !important; }',
-    'a moved element': '#section_title-h2 { position: relative; left: 1px; }',
+    'a changed colour': 'main dt { background-color: color-mix(in srgb, var(--panel), var(--lime) 3%) !important; }',
+    'a moved element': 'h1 { position: relative; left: 1px; }',
     'a missing icon': '#scout-history-toggle .ui-icon { visibility: hidden; }',
 }
 

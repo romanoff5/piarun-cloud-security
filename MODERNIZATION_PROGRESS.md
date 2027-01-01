@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The report checks look for what a reader sees (2027-01-01)
+
+- Step 1 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. The plan for the new frame of the report is approved.
+- **Before:** the browser checks found the frame by ids and classes of today's page. **After:** by role, name and text, from one place, `tools/report_frame.py`. So they can judge a new frame without old names in it. Nothing in the report changed, and no expectation is weaker: the colours of theme and status are now measured on the screen and not read from the name of a file or class.
+- Checks, Python 3.14 and Chrome 159 on Windows: design, end to end, budgets for 300 resources, the P5 pipeline. 68 photographs (17 views, both themes, 1440 and 390 pixels) are the same byte for byte with the former and the new way to open a view. The planted changes are found. The 102 reference images need the fixed browser on Linux, so the CI has to show them.
+- The P5 pipeline check ends with an error on Windows, before this change too: a database is still open when its folder is deleted. With that error ignored it passes.
+
 ## Our own styles and scripts of the report are in `piarun` (2027-01-01)
 
 - [Ticket 127](.scratch/pci-01r/issues/127-own-viewer-files.md), step 2 of ticket 41 (E-104). Own files moved, not written again. `report_sanitizer.js` stays with the old pages. The ticket has the result for each file.
