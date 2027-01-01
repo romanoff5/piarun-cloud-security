@@ -149,7 +149,7 @@
         {"kind": "each", "path": "instance_profiles", "when": "instance_profiles", "parts": [{"kind": "code", "path": "name"}], "fields": [
           {"kind": "each", "path": "instances", "when": "instances"}]}]},
       {"kind": "fields", "title": "Lambda functions", "count": "awslambdas_count", "fields": [
-        {"kind": "each", "path": "awslambdas", "when": "awslambdas", "parts": [
+        {"kind": "each", "path": "awslambdas", "parts": [
           {"kind": "code", "path": "name"},
           {"kind": "code", "path": "region", "when": "region", "before": " (", "after": ")"}]}]},
       {"kind": "fields", "title": "Inline Policies", "count": "inline_policies_count", "fields": [

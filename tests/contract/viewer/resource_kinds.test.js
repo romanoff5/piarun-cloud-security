@@ -4,7 +4,8 @@ const {test} = require('node:test')
 const {document, linksOf, textOf} = require('./fake_document.js')
 const {load, plain} = require('./load.js')
 
-const SCRIPTS = ['results', 'dom', 'declarations', 'resource_data', 'resource_others', 'resource_values', 'resource_fields']
+const SCRIPTS = ['results', 'dom', 'declarations', 'resource_data', 'resource_others', 'resource_values', 'resource_fields',
+    'resource_tables', 'resource_sections']
 const viewer = load(SCRIPTS, {document, encodeURI})
 const USERS = 'services.iam.users', SUBNETS = 'services.vpc.regions.id.vpcs.id.subnets'
 const results = {services: {iam: {users: {u1: {name: 'anna'}}}, vpc: {regions: {r: {vpcs: {v: {name: 'main', subnets: {s1: {name: 'left'}}}}}}}}}
@@ -94,4 +95,13 @@ test('a declaration has one way to name its resources', () => {
     const named = more => viewer.declarationMistake({unread: [], sections: [{kind: 'tree', title: 'T'}], ...more})
     assert.deepEqual([{name: 'a.b'}, {place: 'regions'}, {single: 'Password policy'}].map(named), [null, null, null])
     for (const wrong of [{}, {name: 'a', single: 'x'}, {place: ''}, {single: 7}]) assert.match(named(wrong), /"name"/)
+})
+
+test('a heading without lines is left out, and one with a number stays', () => {
+    const fields = [{kind: 'text', label: 'X', path: 'a', when: 'a'}]
+    const headings = (values, more) => viewer.resourceSections({...resource, fields: values}, {sections: [{kind: 'fields', title: 'T', fields, ...more}]},
+        context).filter(Boolean).slice(0, -1).map(textOf)  // The last one is "All fields".
+    assert.equal(headings({}).length, 0)
+    assert.deepEqual(plain(headings({a: 1})), ['TX: 1'])
+    assert.equal(headings({b: 0}, {count: 'b'}).length, 1)
 })

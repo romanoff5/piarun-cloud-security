@@ -23,9 +23,12 @@ globalThis.Piarun ??= {}
         return isMissing(value) ? null : badge(String(typeof value === 'object' ? Object.keys(value).length : value))
     }
 
-    const fieldList = ({title: text, count, fields}, resource, context) => section(
-        text === undefined ? null : title(text, counted(count, resource, context)),
-        element('ul', {class: 'resource-fields'}, ...fieldLines(fields, resource.fields, resource, context)))
+    /** Nothing if all lines depend on something that the resource does not have, unless the heading has a number. */
+    function fieldList({title: text, count, fields}, resource, context) {
+        const lines = fieldLines(fields, resource.fields, resource, context), number = counted(count, resource, context)
+        if (!lines.length && number === null) return null
+        return section(text === undefined ? null : title(text, number), element('ul', {class: 'resource-fields'}, ...lines))
+    }
 
     /** A table, or the value itself if it has no rows or another form than the declaration expects. */
     function tablePart({title: text, path, columns}, resource, context) {

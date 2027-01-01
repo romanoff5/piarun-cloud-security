@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## All AWS resource pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. Not in `main` yet: the owner has to approve 17 visible differences.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. The owner has approved the 17 visible differences (E-111). Not in `main` yet: four views of the reference images change.
 - Before: 133 types come from the former templates, and 20 of them show names only. After: all from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages.
 - New gate `tools/verify_page_fields.py` in `report_frame`: fields, words, values of a wrong form and hostile texts for 149 types. Two fields of the S3 page that step 4 had left to "All fields" have their lines again.
 - Inherited lines: 38,103 as before. The former templates stay (step 10), by decision of the owner of the same day.

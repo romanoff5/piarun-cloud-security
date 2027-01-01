@@ -138,7 +138,7 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. Written and checked on Windows; the differences wait for the owner, then the full CI follows. Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
+- **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. The owner has approved the differences (E-111). The reference images that change need an approval of their own before the merge. Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
 - **Checkpoint, 2027-01-01:** steps 1 to 4 are published in `main` on GitHub, with the decisions E-106 and E-108 to E-110. The owner asked for it, with `[skip ci]`. Steps 5 to 10 are open, so the ticket stays open. The full suite, Linux and the reference images have not run for step 4. None of the 17 views of the reference images shows a page that steps 2 to 4 changed. [Interfaces for ticket 43](#interfaces-for-ticket-43).
 - **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In `main` at `9f710e366`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
 - **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. In `main`. See [Result of step 3](#result-of-step-3).
@@ -384,7 +384,7 @@ All 150 types of the menu and the two summaries of whole groups have a declarati
 
 ### Differences of steps 5 to 8
 
-Waiting for the owner. None of them hides a value: what has no line of its own is in "All fields".
+Approved by the owner on 2027-01-01, all 17 (E-111). None of them hides a value: what has no line of its own is in "All fields".
 
 | # | Page | Today | New |
 |---|---|---|---|
