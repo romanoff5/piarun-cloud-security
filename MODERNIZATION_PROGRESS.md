@@ -14,12 +14,14 @@ Older documents may still name the former repository, its branch `master`, or co
   work await coordination. The renderer and shell interfaces remain as in ticket 42.
 - Windows validation passed 100 targeted Python tests with Python 3.14.4, pytest 9.0.3 and SQLite 3.50.4, plus
   three Node history tests. The original implementation matched all four synthetic exports byte for byte and all
-  nine comparisons. Independent review passed. Full CI, browser equivalence and default-branch integration remain pending.
+  nine comparisons. Independent review passed.
 - The previous AWS coverage lookup is available with `PIARUN_LEGACY_REPORT_EXPORTS=1`. Reverting the ticket
   also restores the former report-tool layout. Ticket 47's readiness notes record its remaining prerequisites.
 - [The first full CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154408787) at `7bad5e642`
   found an integration test in the contract harness and a stale asset digest. The test moved out of the contract
   directory. The only golden update reflects the two packaged copies of the scan history script on `10e2a9d1c`.
+- The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
+  `c1ec31bff` on main base `10e2a9d1c`, with 9,319 tests per operating system, the browser checks and both SQLite HTTP gates.
 
 ## Independent SQLite report server (2027-01-01)
 
@@ -34,7 +36,8 @@ Older documents may still name the former repository, its branch `master`, or co
   archived WAL and rollback-mode handling, and the request queue.
 - Ticket 42 overlaps in viewer and CI scheduler files. Ticket 44 kept the browser helper's interface, registered the Windows gate in the workflow
   and left viewer and scheduler files untouched. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154404399)
-  passed on Linux and Windows at `fc3a1e145`, based on `3938b3289`. The branch now includes `10e2a9d1c` for another full run.
+  passed on Linux and Windows at `fc3a1e145`, based on `3938b3289`. The [rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157564734)
+  passed at `bc1eb1e77` on main base `10e2a9d1c`, with 9,313 tests per operating system, the browser checks and both SQLite HTTP gates.
 
 ## CSV and JSON of the first four resource pages (2027-01-01)
 

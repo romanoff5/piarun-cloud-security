@@ -43,5 +43,6 @@ Reverting this ticket also restores the former default. Both serve the same save
   Active WAL reports are refused, so the server neither changes sidecars nor serves data missing from the journal.
 - The [implementation ledger](../../../docs/pci/ledger/pci07-report-http.json) records source exposure and design.
   The existing HTTP gate runs on the independent server on Linux and Windows. Legacy WSGI tests still exercise rollback.
-- The independent implementation review passed. Formal acceptance remains open pending cross-provider browser evidence
-  and full CI.
+- The independent implementation review passed. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157564734)
+  passed at `bc1eb1e77` on main base `10e2a9d1c`. Both Linux and Windows passed 9,313 tests with Python 3.14.10.
+  The SQLite HTTP and report browser gates passed on both systems.

@@ -45,7 +45,10 @@ ticket to remove the independent entry points and history export.
   unverified. The CLI comparison uses the stable item identity.
 - [Provenance](../../../docs/pci/ledger/pci07-exports-history.json) and the independent review are complete locally.
   Windows validation passed 100 targeted Python tests and three Node history tests. A side-by-side synthetic check
-  matched all four export formats byte for byte and matched all nine comparisons. Browser and full CI acceptance remain open.
+  matched all four export formats byte for byte and matched all nine comparisons.
+- The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
+  `c1ec31bff` on main base `10e2a9d1c`. Both Linux and Windows passed 9,319 tests with Python 3.14.10.
+  On each system the browser checked 593 legacy addresses and 13 resource exports, including SQLite reports.
 
 ## Viewer coordination
 
