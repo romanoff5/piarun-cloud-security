@@ -11,13 +11,10 @@ from tests.pages.account import PagesAccount
 
 # Pages that no scan can fill today. A reason here is a fault of the scanner or of the menu, and not of the synthetic account.
 NEVER = 'the resources are stored under another path than the one in the menu'
-NOT_READ = 'the service is never read: the SDK has another name for it'
 EMPTY = {
     'services.directconnect.connections': NEVER,
     'services.ecr.regions.id.images': NEVER,
     'services.efs.regions.id.file_systems': NEVER,  # Hidden in the menu.
-    'services.eventbridge.regions.id.buses': NOT_READ,
-    'services.msk.regions.id.clusters': NOT_READ,
 }
 
 

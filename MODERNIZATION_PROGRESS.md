@@ -7,8 +7,8 @@ Older documents may still name the former repository, its branch `master`, or co
 ## Synthetic reports for every page of an AWS resource type (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md), first half of step 1, E-106, on the branch `ticket-42-plan`. Tests only; no scan and no report changes.
-- A generated account and two more reports have content for 145 of the 150 types. Before, the synthetic reports of the comparison had 55.
-- The other five are empty in every scan: EventBridge, MSK, Direct Connect, ECR images, EFS. The reasons are in the ticket, and the owner decides about them.
+- A generated account and two more reports have content for 147 of the 150 types. Before, the synthetic reports of the comparison had 55.
+- The other three are empty in every scan: Direct Connect, ECR images, EFS. The reasons are in the ticket, and the owner decides about them. EventBridge and MSK were empty too, and are repaired (X-128).
 - Checks: the targeted tests and the quick gates on Windows. The full suite has not run.
 - Rollback: revert the commits.
 ## EventBridge and MSK are read (2027-01-01)
