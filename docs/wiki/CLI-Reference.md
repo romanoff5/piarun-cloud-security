@@ -14,7 +14,7 @@ scout PROVIDER --help
 scout-report --help
 ```
 
-Providers: aws, azure, gcp, kubernetes, aliyun, oci, do. Global flags: -h/--help, -v/--version. Each provider also has -h/--help. Historical hidden compatibility switches are not public interfaces.
+Transitional parser entries: aws, azure, gcp, kubernetes, aliyun, oci, do. AWS is the first delivery target; other entries are not evidence of independent provider acceptance. Global flags: -h/--help, -v/--version. Each provider also has -h/--help. Historical hidden compatibility switches are not public interfaces.
 
 ## Common scan options
 
@@ -87,7 +87,7 @@ Select exactly one authentication mode.
 
 Subscription list and all-subscriptions are mutually exclusive. Prefer explicit scope and modern identity. Avoid passwords and secrets in arguments. Example: az login followed by scout azure --cli --subscriptions SUBSCRIPTION_ID. Verify the selected tenant/subscription separately.
 
-## GCP (compatibility)
+## GCP (historical transitional interface; unsupported target)
 
 | Flag | Purpose |
 |---|---|
@@ -112,7 +112,7 @@ Exactly one authentication mode is required. Select only the authorised scope. D
 
 Use a trusted kubeconfig and read-only identity. Example: scout kubernetes --config-file audit-kubeconfig --context audit --do-not-persist-config. The persistence flag does not control every external credential plugin.
 
-## Alibaba Cloud (aliyun), Oracle Cloud (oci), DigitalOcean (do)
+## Alibaba Cloud (aliyun), Oracle Cloud (oci), DigitalOcean (do) — historical transitional interfaces
 
 | Provider | Flag | Purpose |
 |---|---|---|
