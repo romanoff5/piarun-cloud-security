@@ -388,10 +388,10 @@ class Pipeline:
     def report_e2e(self):
         """Drive a synthetic report in a real browser (Playwright) with OS network isolation.
 
-        Uses the runner's installed Chrome/Edge; the gate never downloads a
-        browser and fails on any non-file request, page error or console error.
+        Uses the installed Chrome/Edge, downloads none, and fails on any non-file request, page error or console error.
         """
         self._run_tool('tools/verify_report_e2e.py')
+        self._run_tool('tools/verify_report_frame.py')
 
     def report_appearance(self):
         """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""

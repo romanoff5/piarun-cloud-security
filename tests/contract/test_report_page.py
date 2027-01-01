@@ -13,6 +13,8 @@ from piarun.report.scan_files import Format, ScanFiles
 
 # Names that Windows and Linux both allow for a file.
 NAMES = ['demo', 'a b', 'a&amp;b', "it's", '100%25', 'a#b', 'ä', '$styles', '${x}', '$$', 'x;y=1', "' onload='x"]
+# It changes the theme by another file. They go with its frame in step 9 of ticket 41.
+ONLY_IN_TODAYS_REPORT = {'css/scoutsuite-dark.css', 'css/scoutsuite-light.css'}
 OLD = OldPages(('inc-old/a.css',), ('inc-old/b.js', 'inc-old/c.js'), '<template id="old">$stored ${scripts} {{x}}</template>')
 
 
@@ -44,7 +46,7 @@ def scripts(text):
 def viewer(tmp_path, monkeypatch):
     """A viewer with one style and two scripts."""
     source = tmp_path / 'source'
-    for name in ('css/one.css', 'js/one.js', 'js/two.js'):
+    for name in (page.ICON, 'css/one.css', 'js/one.js', 'js/two.js'):
         (source / name).parent.mkdir(parents=True, exist_ok=True)
         (source / name).write_bytes(f'/* {name} */\r\n'.encode())
     (source / page.TEMPLATE).write_bytes((page.SOURCE / page.TEMPLATE).read_bytes())
@@ -67,7 +69,7 @@ def files(tmp_path):
 def test_the_page_and_its_files(viewer, files):
     assert write_page(files) == files.folder / 'demo.html'
     assert set(contents(files.folder)) == {
-        'demo.html', 'inc-piarun/css/one.css', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js'}
+        'demo.html', 'inc-piarun/favicon.ico', 'inc-piarun/css/one.css', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js'}
     assert contents(files.folder / 'inc-piarun') == {
         name: content for name, content in contents(viewer).items() if name != page.TEMPLATE}
 
@@ -78,7 +80,8 @@ def test_order_of_data_old_pages_and_viewer(viewer, files):
         'scoutsuite-results/scoutsuite_results_demo.js', 'scoutsuite-results/scoutsuite_exceptions_demo.js',
         'inc-old/b.js', 'inc-old/c.js', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js']
     assert all('defer' in attributes for attributes in Elements(text).of('script'))
-    assert [link['href'] for link in Elements(text).of('link')] == ['inc-old/a.css', 'inc-piarun/css/one.css']
+    styles = [link['href'] for link in Elements(text).of('link') if link['rel'] == 'stylesheet']
+    assert styles == [page.STATUS_GLYPHS, 'inc-old/a.css', 'inc-piarun/css/one.css']
 
 
 def test_the_markup_of_old_pages_is_not_changed(viewer, files):
@@ -90,7 +93,7 @@ def test_a_database_is_not_a_script(files, stored, results):
     text = page_text(ScanFiles(files.folder, 'demo', stored))
     assert ('scoutsuite-results/scoutsuite_results_demo.js' in scripts(text)) is results
     assert 'scoutsuite-results/scoutsuite_exceptions_demo.js' in scripts(text) and '.db' not in ''.join(scripts(text))
-    assert Elements(text).of('html') == [{'lang': 'en', 'data-results': stored.value}]
+    assert Elements(text).of('html') == [{'lang': 'en', 'data-results': stored.value, 'data-theme': 'dark'}]
 
 
 @pytest.mark.parametrize('name', NAMES)
@@ -120,7 +123,7 @@ def test_the_notice_of_the_license_is_on_the_page(files):
 def test_every_file_of_the_viewer_is_used():
     """A style or script that the page does not name would be forgotten in each report."""
     there = {path.relative_to(page.SOURCE).as_posix() for path in page.SOURCE.rglob('*') if path.is_file()}
-    assert there == {page.TEMPLATE, *page.STYLES, *page.SCRIPTS}
+    assert there - ONLY_IN_TODAYS_REPORT == {page.TEMPLATE, page.ICON, *page.STYLES, *page.SCRIPTS}
 
 
 @pytest.mark.parametrize('earlier', [False, True])

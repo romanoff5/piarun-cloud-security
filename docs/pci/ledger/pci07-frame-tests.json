@@ -1,0 +1,47 @@
+{
+  "component": "Tests of the frame of the HTML report",
+  "ticket": ".scratch/pci-01r/issues/41-viewer-shell.md",
+  "date": "2027-01-01",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_viewer_scripts.py",
+    "tests/contract/viewer/address.test.js",
+    "tests/contract/viewer/fake_pages.js",
+    "tests/contract/viewer/load.js",
+    "tests/contract/viewer/model.test.js",
+    "tests/contract/viewer/sample.js"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/41-viewer-shell.md, sections Requirement, Decisions (E-104) and Contract for the old pages",
+      "used_for": "Pages, addresses, menus, dialogs, files, the repairs W1 to W4, the contract"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's report in a browser with synthetic results: accessibility tree, addresses, positions, colours and photographs; the navigation data of each provider and every status of a service",
+      "used_for": "Names of services and types, words and looks of a status, sizes and positions"
+    },
+    {
+      "type": "standard",
+      "reference": "HTML Living Standard (dialog element, hashchange, deferred scripts), https://html.spec.whatwg.org/; WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/; RFC 4180",
+      "used_for": "Dialogs, history of the browser, names and states for screen readers, CSV"
+    }
+  ],
+  "decisions": [
+    "Functions without a page run in Node. tools/verify_report_frame.py starts them, because pytest here starts no other program",
+    "Small pages take the place of the old ones, so the tests of the contract need none of the inherited files",
+    "Nine planted faults are each found by the gate"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 41 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. One search for file names ran over the whole folder and so through html.py and copies of it; it printed names of files only. Error messages of the browser showed two names of functions of today's scripts. Names of files, ids and classes are known from the design system, the inventory and own test tools. Ticket 41 has the details. The own styles and scripts of ticket 127 were read after they were moved"
+  },
+  "reviewer": "pending",
+  "limits": "No browser. The browser gates look at the page after the frame exists"
+}

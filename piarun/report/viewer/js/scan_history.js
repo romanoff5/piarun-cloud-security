@@ -478,7 +478,7 @@
     })
   }
 
-  root.ScoutScanHistory = Object.freeze({ decode, inspect, semantic, observations, compare, importFiles, rules: RULES })
+  root.ScoutScanHistory = Object.freeze({ start: initialize, decode, inspect, semantic, observations, compare, importFiles, rules: RULES })
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize)
     else initialize()

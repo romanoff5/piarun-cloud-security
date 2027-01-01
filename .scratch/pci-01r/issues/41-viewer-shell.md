@@ -159,14 +159,19 @@ Each is one commit that can be reverted alone. Nobody sees a difference before s
 
 Functions without a page are tested with the test runner that Node brings along; Node is already needed by the gate for templates.
 
-**Not known yet:** how today's report shows results from SQLite, and whether earlier reports have other values of a status. Both are observed before steps 4 and 5. The new frame asks the server only for what
+**Observed before steps 4 and 5:** how today's report shows results from SQLite, and each status. The new frame asks the server only for what
 `tools/verify_sqlite_http.py` proves: `summary`, `data`, `page`, `full`.
 
 ## Progress
 
 - **Step 1, done 2027-01-01.** The checks find the frame by role, name and text, in `tools/report_frame.py`. All of them pass on today's report, and 68 photographs are the same with the former and the new way. The 102 reference images wait for the CI.
 - **Step 3, done 2027-01-01.** `piarun/report/page.py` with an empty page. No scan uses it.
-- **Steps 4 to 6 wait for [ticket 127](127-own-viewer-files.md):** the new frame takes its styles from there, and they are not written again.
+- **Steps 4 to 6, done 2027-01-01,** in one commit, because the parts are only useful together. Also the history panel, which step 7 has in the table. No scan uses the frame yet.
+  - **Checks:** `tools/verify_report_frame.py`, with small pages in place of the old ones: Back and Forward (W1), pages without content (W2), dialog and file with the same rows (W3), titles (W4), the contract for the old pages, both themes at six widths, print, keyboard and focus, hostile values in each text, a damaged file, `file://` and a report server. The CI runs it after the end-to-end check. Nine faults that were planted are each found.
+  - **Images:** dashboard, both menus, history and three dialogs, in both themes at 1440 and 390 pixels, against today's report. Equal but for edges of single letters, and for the dialog Resources Details, which is 2 pixels higher.
+  - **The results of a report server:** it answers `summary` with the same data but without the lists of resources. The frame needs no more than that.
+  - **Different from today, for your approval before step 8:** today's report shows a service with an unknown status, or with none, in green and without a word, and "Passed" also if there are gaps. The new frame writes "Not verified", or the unknown word with "(not verified)", and "Incomplete". A resource type that was not read has "not read" in the sidebar and not "0". A value in a CSV file that starts like a formula gets a leading `'`, as in `report-tools`.
+  - **The contract for the old pages** is in `piarun/report/viewer/js/pages.js`, for [ticket 128](128-bridge-for-old-pages.md): a script that is read before those of the viewer fills `Piarun.pages`.
 
 ## Tests
 

@@ -151,6 +151,7 @@ stayed open behind a dialog, a broken image in the footer, and a cut-off print p
 and target sizes, overflow at 1440, 1280, 1024, 768, 720 (1440 at 200% zoom) and 390 pixels, print, and the keyboard paths. It is not a full
 WCAG audit, and nobody has tried the report with a screen reader. `tools/capture_report_screens.py` makes comparable screenshots.
 
+`tools/verify_report_frame.py` checks the frame of `piarun` with small pages in place of those for resources and findings, until ticket 41 switches the report to it.
 The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
 works the same.
 

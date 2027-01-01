@@ -1,19 +1,81 @@
 <!doctype html>
-<html lang="en" data-results="$stored">
+<html lang="en" data-results="$stored" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piarun Cloud Security report</title>
+<link rel="icon" href="inc-piarun/favicon.ico">
 $styles
 $scripts
 </head>
 <body>
 <noscript>This report needs JavaScript. It runs in your browser only and sends nothing.</noscript>
-<main id="report"></main>
-<footer>
-<p>Piarun Cloud Security. Based on Scout Suite, copyright NCC Group and contributors, GNU GPL version 2.
-<a href="$licenses/GPL-2.0.txt">License</a>, <a href="$licenses/NOTICE.txt">notices of bundled software</a></p>
+<a class="skip-link" href="#" id="skip-link">Skip to content</a>
+<div class="app-shell">
+<nav class="sidebar navbar" aria-label="Report">
+<div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><strong>Piarun</strong><small>Cloud Security</small></div></div>
+<button type="button" class="nav-entry" id="nav-menu-toggle" aria-expanded="false" aria-controls="nav-scroll"><span class="ui-icon ui-icon-menu" aria-hidden="true"></span><span>Services</span></button>
+<div class="nav-scroll" id="nav-scroll">
+<ul class="nav-tree" id="nav-tree">
+<li><a class="nav-entry active" id="nav-home" href="#" aria-current="page"><span class="ui-icon ui-icon-dashboard" aria-hidden="true"></span><span>Dashboard</span></a></li>
+</ul>
+</div>
+<ul class="nav-tools">
+<li><button type="button" class="nav-entry" data-menu="filters-menu" aria-expanded="false" aria-controls="filters-menu"><span class="ui-icon ui-icon-filter" aria-hidden="true"></span><span>Filters</span></button>
+<ul class="dropdown-menu" id="filters-menu"></ul></li>
+<li><button type="button" class="nav-entry" data-menu="settings-menu" aria-expanded="false" aria-controls="settings-menu"><span class="ui-icon ui-icon-settings" aria-hidden="true"></span><span>Settings</span></button>
+<ul class="dropdown-menu" id="settings-menu"></ul></li>
+</ul>
+</nav>
+<main class="workspace">
+<header class="topbar">
+<div class="topbar-title">
+<nav class="eyebrow" id="report-breadcrumb" aria-label="Breadcrumb" hidden></nav>
+<p class="eyebrow" id="report-account" hidden></p>
+<h1 id="report-title" tabindex="-1"></h1>
+</div>
+<div class="session">
+<div class="page-files" id="page-files" hidden>
+<button type="button" class="btn" data-save="csv"><span class="ui-icon ui-icon-download" aria-hidden="true"></span>CSV</button>
+<button type="button" class="btn" data-save="json"><span class="ui-icon ui-icon-download" aria-hidden="true"></span>JSON</button>
+</div>
+<button type="button" class="btn" id="scout-history-toggle" aria-expanded="false" aria-controls="scout-history-panel"><span class="ui-icon ui-icon-history" aria-hidden="true"></span>Scans &amp; Snapshots</button>
+</div>
+</header>
+<section class="scout-history" aria-label="Local scan and snapshot history">
+<div class="panel" id="scout-history-panel" hidden>
+<div class="history-heading"><h2>Scan history &amp; P4-F2 semantic facts</h2><span class="small text-muted">Local browser view · No keys or cloud API calls</span></div>
+<p class="small">Load previous <code>RESULTS.js</code>/<code>RESULTS.json</code> files or exported P4-F/P4-F2 snapshots. The current report is already included. Real resource IDs and names stay visible for regular RESULTS; signed snapshot identities remain pseudonymous. Select files manually because the browser cannot enumerate your disk.</p>
+<div class="form-group">
+<label for="scout-history-files"><strong>Add versions from local files</strong></label>
+<input class="form-control-file" id="scout-history-files" type="file" accept=".js,.json,application/json" multiple>
+<small class="form-text text-muted">Data remains in this browser tab, is not uploaded, and is not saved to browser storage. Maximum 24 versions; 64 MiB per file. Reload clears imported files.</small>
+</div>
+<div class="text-muted small" id="scout-history-message" role="status"></div>
+<div class="form-row">
+<div class="history-version"><label for="scout-history-before">Baseline version</label><select class="form-control" id="scout-history-before"></select></div>
+<div class="history-version"><label for="scout-history-after">Compare against</label><select class="form-control" id="scout-history-after"></select></div>
+<div class="history-clear"><button type="button" class="btn" id="scout-history-reset">Clear imports</button></div>
+</div>
+<p class="small"><strong id="scout-history-summary"></strong></p>
+<p class="small text-warning" id="scout-history-warning" role="note"></p>
+<div class="table-responsive scout-history-table"><table class="table" aria-label="Finding changes by version">
+<thead><tr><th scope="col">Finding rule</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">New</th><th scope="col">Resolved</th><th scope="col">Evidence</th></tr></thead>
+<tbody id="scout-history-rows"></tbody></table></div>
+<h3>P4-F2 semantic replay preview (five allowlisted AWS checks)</h3>
+<p class="small" id="scout-history-replay-note"></p>
+<div class="table-responsive scout-history-table"><table class="table" aria-label="Semantic AWS rule checks">
+<thead><tr><th scope="col">Rule</th><th scope="col">Matched</th><th scope="col">Unknown facts</th><th scope="col">Scope</th></tr></thead>
+<tbody id="scout-history-semantic"></tbody></table></div>
+<p class="small text-muted">The UI compares recorded observations; it does not certify effective IAM permissions, confirm remediation or verify a P4-F HMAC signature without its private key. The authenticated Python P4-F2 replay remains available separately.</p>
+</div>
+</section>
+<div class="report-body" id="report-page"><p role="status">Loading the report…</p></div>
+<footer id="report-footer">
+<p>Piarun Cloud Security. Based on Scout Suite, copyright NCC Group and contributors, GNU GPL version 2. <a href="$licenses/GPL-2.0.txt">License</a>, <a href="$licenses/NOTICE.txt">notices of bundled software</a></p>
 </footer>
+</main>
+</div>
 $old_pages
 </body>
 </html>

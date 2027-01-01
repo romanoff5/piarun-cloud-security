@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The frame of the report has an independent implementation (2027-01-01)
+
+- Steps 4 to 6 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104: sidebar, header, dashboard, themes, menus, dialogs, saved files, history. **No scan uses it yet.** The old pages come with [ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), the switch in step 8.
+- No jQuery, Handlebars or Bootstrap. One function makes each element and sets only text, so a value of a scan cannot become markup or run. A test refuses every other way.
+- A service counts as passed only if the scanner says so and nothing is missing. The ticket lists this and the other small differences from today, for the owner's approval before the switch.
+- Checks, Python 3.14, Node and Chrome 159 on Windows: the new gate `tools/verify_report_frame.py` with nine planted faults, design and end-to-end checks of today's report, tests of the page and of the scripts, ledger, boundaries, inherited lines (38,112, unchanged) and ratchet. The full suite, Linux and the packages run in the CI after a push.
+- Rollback: revert the commit.
+
 ## The page of a report has an independent writer (2027-01-01)
 
 - Step 3 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. `piarun/report/page.py` writes `NAME.html` and the folder `inc-piarun` with the files of the viewer: all of them or none. **No scan uses it yet**, and the page is still empty; the frame follows in steps 4 to 7, the switch in step 8.

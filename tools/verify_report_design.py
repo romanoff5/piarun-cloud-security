@@ -4,9 +4,8 @@ Called by tools/verify_report_e2e.py on its synthetic report, or alone:
 
     python -B tools/verify_report_design.py REPORT.html
 
-This is not a full WCAG audit. It measures text contrast against composited backgrounds in both
-themes, control names and target sizes, page overflow at the supported widths, and the keyboard
-paths through the sidebar, the settings menu and a dialog.
+This is not a full WCAG audit. It measures text contrast against composited backgrounds in both themes, control names, target
+sizes, page overflow at the supported widths, and the keyboard paths through the sidebar, the settings menu and a dialog.
 """
 from pathlib import Path
 import sys
@@ -74,11 +73,12 @@ AUDIT = r'''() => {
         // A link to another resource takes its name from the scan; the fixture's security group has no GroupId.
         if (!text && e.dataset.scoutAction !== 'showObject') problems.add('no name ' + (e.className || e.outerHTML.slice(0, 80)))
         const box = e.getBoundingClientRect()
-        if (e.matches('button, nav[aria-label=Report] a, input:not([type=checkbox])') && visible(e) &&
+        if (e.matches('button, [aria-label=Report] a, input:not([type=checkbox])') && visible(e) &&
                 Math.min(box.width, box.height) < 24) {
             problems.add('target below 24px ' + name(e))
         }
     }
+    if (!document.querySelector('[aria-label=Report] a')) problems.add('no sidebar')
     for (const e of document.querySelectorAll('button, .badge, h1, h2, h3, dt, dd')) {
         if (!visible(e) || getComputedStyle(e).display === 'inline') continue
         if (e.scrollWidth > e.clientWidth + 2) problems.add('clipped ' + name(e))

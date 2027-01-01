@@ -1,0 +1,63 @@
+/* Positions of menus, dialogs and the history panel, and the status icons. */
+.sidebar .brand-mark { flex: 0 0 34px; }
+@media (min-width: 900.02px) { .nav-tools > li { position: relative; } } /* narrow: the menu belongs to the whole bar */
+.dropdown-menu { position: absolute; z-index: 1000; display: none; margin: 0; list-style: none; }
+.dropdown-menu.show { display: block; }
+button.dropdown-item { width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left; }
+.menu-empty { padding: 6px 8px; color: var(--muted); }
+.menu-line { height: 0; margin: 8px 0; border-top: 1px solid var(--row-line); }
+.menu-setting label { flex: 1 1 auto; margin: 0; color: inherit; font-size: inherit; }
+
+/* The dialog fills the window, so that a click beside its content reaches it. */
+.report-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 28px 0;
+  border: 0;
+  background: transparent;
+  overflow-y: auto;
+}
+.report-dialog[open] { display: flex; }
+.report-dialog:focus { outline: none; }
+.report-dialog::backdrop { background: rgb(24, 36, 48); opacity: .6; }
+.report-dialog .modal-content { display: flex; flex-direction: column; width: min(500px, calc(100% - 16px)); margin: auto; }
+.report-dialog .modal-header { display: flex; flex: 0 0 auto; justify-content: space-between; }
+.report-dialog .modal-body { flex: 1 1 auto; }
+.ruleset-text { padding: 0 24px; text-align: justify; }
+.report-dialog .table thead th { background: light-dark(#212529, #adb5bd); color: light-dark(#ffffff, #212529); }
+.resources-table td { font-weight: 600; }
+.resources-table tbody tr:last-child > td { border-bottom: 1px solid var(--row-line); }
+@media (min-width: 992px) { .report-dialog .modal-content { width: 800px; } }
+@media (min-width: 1200px) { .report-dialog.wide .modal-content { width: 1140px; } }
+@media (max-width: 576px) { .report-dialog { padding: 8px 0; } }
+
+.page-files { display: flex; gap: 10px; }
+.page-notice { padding: 14px; }
+.page-notice p:last-child { margin: 0; }
+
+#last_run { margin-bottom: 42px; }
+.table-panel .badge { white-space: nowrap; }
+
+#scout-history-panel { display: grid; margin-bottom: 16px; padding: 16px; }
+#scout-history-panel h2 { font-size: 15px; }
+#scout-history-panel h3 { margin-top: 8px; font-size: 14px; }
+#scout-history-panel .form-group > :not(label) { display: block; width: 100%; }
+#scout-history-panel .form-group > small { margin-top: 4px; }
+.form-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 10px; margin: 8px 0; }
+.history-version { grid-column: span 5; }
+.history-clear { grid-column: span 2; }
+.form-row .btn { width: 100%; }
+@media (max-width: 767.98px) { .history-version, .history-clear { grid-column: 1 / -1; } }
+.form-row .form-control { display: block; width: 100%; }
+
+/* A status is always a word as well; the icon repeats it. The glyphs are from Font Awesome. */
+.state-icon { display: inline-block; width: 16px; margin-right: 8px; font: 900 13px/1 "Font Awesome 5 Free"; text-align: center; }
+.state-danger::before { content: "\f06a"; color: var(--red); }
+.state-warning::before { content: "\f071"; color: var(--amber); }
+.state-good::before { content: "\f058"; color: var(--green); }
+.state-incomplete::before { content: "\f059"; color: var(--muted); }
+.state-review::before { content: "\f059"; color: var(--slate); }
+.state-notused::before { content: "\f056"; color: var(--slate); }
+.state-unknown::before { content: "\f111"; color: var(--slate); }
