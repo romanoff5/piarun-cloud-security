@@ -2,7 +2,7 @@
 
 [![Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/workflows/offline.yml/badge.svg)](https://github.com/romanoff5/piarun-cloud-security/actions/workflows/offline.yml)
 
-Piarun Cloud Security is an open source multi-cloud security assessment tool. It reads the configuration of a cloud account through the
+Piarun Cloud Security is an open source cloud security assessment tool with AWS as its current delivery priority. It reads the configuration of a cloud account through the
 provider's APIs and writes an offline HTML report of risk areas for manual review. It gives a point-in-time view and does
 not change the account.
 
@@ -141,16 +141,13 @@ Do not enable them without the account owner's agreement.
 ## Other providers
 
 The current development checkout temporarily retains legacy commands during migration. The target product is a single independent distribution: AWS first, then Azure and Kubernetes after their acceptance gates. GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned and will not be supported in that distribution.
-Use provider-specific help before selecting credentials and scope:
+Azure and Kubernetes replacement implementations are under separate development and are not accepted as part of the independent distribution. See the [provider documentation](docs/wiki/Home.md) for planning and transitional interfaces.
 
-```bash
-scout azure --help
-scout kubernetes --help
+## Report viewer preview
 
+![AWS dashboard reference](docs/design/screenshots/dashboard.webp)
 
-
-
-```
+These existing design reference images illustrate the report interface, not a fresh capture of the current commit. See [report viewer examples](docs/wiki/Reports-and-Evidence.md) for findings and resource views.
 
 ## Read and export results
 
@@ -186,12 +183,12 @@ See [report tools](docs/report-tools.md) for CSV, JSON Lines, SARIF and OCSF, an
 
 Piarun Cloud Security is undergoing a staged transition from its Scout Suite heritage to a fully independent implementation.
 The project develops its own assessment engine, provider adapters, security rules, reporting and scan orchestration.
-AWS, Azure and Kubernetes are the current delivery priorities; modernisation of the remaining providers is deferred, not discontinued.
+AWS, Azure and Kubernetes are the current delivery priorities; the remaining providers are deferred and unsupported in the target distribution.
 
 | Provider | Current implementation and delivery status |
 |---|---|
 | Amazon Web Services | Independently developed replacement collectors and rules in the main development line; shared reporting, orchestration and artifact acceptance are still in progress |
-| Microsoft Azure | Independently developed replacement adapter and rules in isolated development; the existing compatibility implementation remains available pending integration and artifact acceptance |
+| Microsoft Azure | Independently developed replacement adapter and rules in isolated development; transitional checkout may retain legacy interfaces; no compatibility distribution is planned |
 | Kubernetes | Independently developed KSPM replacement in isolated development; integration and formal acceptance are pending |
 | Google Cloud Platform | Planned independent implementation; not supported in the target distribution |
 | Alibaba Cloud, Oracle Cloud, DigitalOcean | Planned independent implementations; not supported in the target distribution |
