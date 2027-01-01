@@ -1,0 +1,45 @@
+{
+ "component": "Independent viewer finding pages and opt-in report generation",
+ "ticket": ".scratch/pci-01r/issues/43-finding-pages.md",
+ "date": "2027-01-01",
+ "kind": "component",
+ "files": [
+  "piarun/report/finding_preview.py",
+  "piarun/report/finding_viewer/css/finding_preview.css",
+  "piarun/report/finding_viewer/js/finding_driver.js",
+  "piarun/report/finding_viewer/js/finding_evidence.js",
+  "piarun/report/finding_viewer/js/finding_items.js",
+  "piarun/report/finding_viewer/js/finding_model.js",
+  "piarun/report/finding_viewer/js/finding_pages.js",
+  "piarun/report/finding_viewer/js/finding_resources.js"
+ ],
+ "sources": [
+  {
+   "type": "requirement",
+   "reference": ".scratch/pci-01r/issues/43-finding-pages.md and docs/design/DESIGN_SYSTEM.md",
+   "used_for": "Finding behavior, visible evidence, design tokens, offline and theme requirements"
+  },
+  {
+   "type": "local-code",
+   "reference": ".scratch/pci-01r/issues/42-resource-renderer.md#interfaces-for-ticket-43, piarun/contracts/findings.py, piarun/report/page.py",
+   "used_for": "Saved results, preview registration, and the published rendering and resource source contracts"
+  }
+ ],
+ "decisions": [
+  "The preview uses the existing addresses and delegates unrelated pages to the existing driver.",
+  "An affected item retains its path and evidence while its resource details are unavailable.",
+  "The additional resources of a finding use the public resource source and section renderer.",
+  "The preview is enabled by explicit report generation and retains the former driver."
+ ],
+ "author": {
+  "responsible": "Repository owner",
+  "tool": "OpenAI Codex separate clean-room authoring session",
+  "input": "Ticket requirements, data shape and behavior handoff, published Piarun APIs and design system"
+ },
+ "exposure": {
+  "level": "none",
+  "detail": "The authoring session started without conversation history and was restricted to the ticket requirements and independent files. The source-aware session specified and tested behavior separately. Prior model training exposure is unknown."
+ },
+ "reviewer": "Separate OpenAI Codex checkpoint reviewer, corrective review passed for the opt-in preview",
+ "limits": "The original renderer is retained. The ticket requires Linux, CI and reference-image acceptance before default selection."
+}

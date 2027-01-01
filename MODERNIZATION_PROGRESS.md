@@ -4,6 +4,21 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Finding and evidence preview (2027-01-01)
+
+- [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md) reached the opt-in checkpoint on `ticket-43`, based on
+  `85fd457a7`. A separate clean-room session wrote the finding pages. The comparison and corrected implementation
+  were independently reviewed. There are no provider, permission or report schema changes.
+- The preview adds lists, detail pages, evidence and status filters while preserving saved identifiers, uncertainty,
+  exception associations and the former view and export route. It reuses the public resource interfaces. The full
+  resource page provides related context missing from the SQLite summary.
+- Targeted Windows validation passed 64 Python and 50 Node checks. Browser checks preserved 54 legacy evidence
+  values in both themes, exercised both schemas and formats, and passed the existing browser budgets at 300, 1,500
+  and 6,000 resources. Architecture, provenance, inherited-lines and import-boundary gates passed. Inherited-line delta: 0.
+- The checkpoint commit is on the isolated branch. Main integration, Linux and full CI, the pinned wheel and
+  reference-image acceptance, and the default switch remain pending. The ticket records the rollback and proposed
+  shared SQLite context contract.
+
 ## Storage and database pages of `piarun` (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated at `9f710e366` and published with steps 1 to 3 as a checkpoint, with `[skip ci]` on request of the owner.
