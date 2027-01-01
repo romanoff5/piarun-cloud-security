@@ -28,6 +28,9 @@ In the CI (4 processors, other gates running at the same time) 6,000 resources t
 **After [ticket 40](../../../.scratch/pci-01r/issues/40-results-writer.md), 2026-12-31**, same computer: writing takes 0.25, 0.59 and 1.86 s (1.82-1.87), because every value is looked at before a file is made. The
 files have the same bytes, so what the browser needs does not depend on the ticket. Peak memory for 6,000 resources is 350 MB.
 
+**After [ticket 41](../../../.scratch/pci-01r/issues/41-viewer-shell.md), 2027-01-01:** the new frame waited for the disk once for each copied file. That is 0.02 s on this computer, but 1.3 to 1.7 s
+on a hosted Windows computer with four processes, so writing 300 resources took 2.0 s and once 4.6 s. Only files of the scan itself wait now, and it takes 0.3 s there. A test counts the waits. The limits are the same.
+
 ## What it found
 
 - **[D-17](../../../.scratch/pci-01r/issues/70-d17-large-report-does-not-open.md):** a report of 6,000 resources never opened. The limit was near 3,400 resources. Repaired.

@@ -4,6 +4,27 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Writing a report no longer waits for the disk 34 times (2027-01-01)
+
+- After step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md) the Windows CI took 683 to 800 s for its gates, before 401 to 494 s. Run 53119943672 failed: writing a report of 300 resources took 4.6 s of 2.
+- **Cause:** each new file of a report waited until the disk had it (`os.fsync`). The new frame has 31 files that are copied from the package, so a scan waited 34 times and not 3 times. Affected: the reports of all providers.
+- **Now** only the results, the exceptions and the page wait, 3 times with either frame. Content and look of the report are the same. After a power failure a copied file may be empty until the next report is written; that was already so for the older copied files.
+- **Measured** on one hosted Windows computer, run 53135443697, 300 resources, four processes at once, median of seven scans in each process:
+
+  | | Waits | Write, s | Whole scan, s |
+  |---|---:|---:|---:|
+  | Old frame | 3 | 0.20-0.33 | 1.3-1.5 |
+  | New frame, before | 34 | 1.97-2.01 | 3.0 |
+  | New frame, before, with the waits switched off | 0 | 0.21-0.26 | 1.3-1.4 |
+  | New frame, after | 3 | 0.28-0.34 | 1.4-1.5 |
+
+  `tests/contract/test_failures.py` in four processes on one such computer, in turn: 99 and 104 s before, 81 and 71 s after. On Linux writing takes 0.17-0.18 s before and 0.16-0.17 s after. Real-time virus scanning is off on the hosted Windows computers, so it is not a cause.
+- Full CI run 53134818333 on `a39033ad0` passes on Linux and Windows. The Windows gates took 559 s. Test files without a report need as long as before ticket 41, so the waits had slowed down other work too.
+- **Still slower than before ticket 41** by 65 s or more. A scan itself is not. The probable reason is the gate `report_frame`, which runs for about 200 s beside the tests; this was not measured separately, and the gate stays as it is.
+- Two tests count the waits, so a slow or fast computer does not change their result. Both fail without the repair. No limit, test or gate was weakened.
+- Checks on this computer, Python 3.14: tests of the page, the bridge, the data files, writing and the default output, flake8 on the changed files, ratchet, boundaries and ledger.
+- Rollback: revert the commit.
+
 ## Every scan writes the report with the new frame (2027-01-01)
 
 - Step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104, for all providers. Pages of resources and findings are still the former ones, through the bridge of ticket 128.
