@@ -33,7 +33,7 @@ def rich_bucket(page):
 
 
 def names_from_server(page, results):
-    """The report server sends the names behind the IDs of holders. If the list is too large for it, the page has the IDs."""
+    """The report server sends the names behind the IDs of holders. A list that is too large for one answer comes in parts."""
     role, policy = (next(iter(results['services']['iam'][kind])) for kind in ('roles', 'policies'))
 
     def with_holder(route):
@@ -45,7 +45,7 @@ def names_from_server(page, results):
     names = [results['services']['iam'][kind][key]['name'] for kind, key in (('roles', role), ('policies', policy))]
     check(' '.join([*names, 'false']) in text_of(page, BUCKETS), 'the names of a role and its policy from the server')
     page.route('**/full?key=*roles', lambda route: route.fulfill(status=413))
-    check(f'{role} {names[1]} false' in text_of(page, BUCKETS), 'the ID of a role whose name is too much for the server')
+    check(' '.join([*names, 'false']) in text_of(page, BUCKETS), 'the name of a role from a list that comes in parts')
 
 
 def words_for_gaps(page, results):

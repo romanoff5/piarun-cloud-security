@@ -15,7 +15,7 @@ globalThis.Piarun ??= {}
     const nameOf = path => path.join('.') || 'the summary'
 
     function failure(path, problem) {
-        return new Error(`The report server ${problem} for ${nameOf(path)}.`)
+        return new Error(`The report server ${problem}${path.length ? ` for ${nameOf(path)}` : ''}.`)
     }
 
     function addressOf(question, path, parameters) {

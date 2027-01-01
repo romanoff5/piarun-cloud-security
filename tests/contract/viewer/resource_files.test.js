@@ -139,7 +139,7 @@ test('the summary of a large report arrives in parts', async () => {
     assert.deepEqual(plain(await read({summary: {status: 413},
         'part?start=0&of=summary': part([['last_run', {}], ['metadata', {}]], 3, {large: 'services'}),
         'part?start=3&of=summary': part([]), 'part?key=services&start=0&of=summary': part([['ec2', {findings: {}}]])})), results)
-    await assert.rejects(read({summary: {status: 403}}), /answered with 403 for the summary/)
+    await assert.rejects(read({summary: {status: 403}}), /^Error: The report server answered with 403\.$/)
     await assert.rejects(read({summary: {status: 413}, 'part?start=0&of=summary': part([['last_run', {}]])}), /no part "metadata"|no part "services"/)
 })
 
