@@ -9,6 +9,11 @@ Start with the [product README](../../README.md). This versioned documentation i
 
 - [AWS assessment examples](AWS-Assessment-Examples.md): scoped, cross-account, multi-account and remediation workflows.
 
+## Azure and Kubernetes
+
+- [Azure authentication and permissions](Azure-Authentication-and-Permissions.md): Entra ID, federation, ARM and Graph access.
+- [Kubernetes authentication and RBAC](Kubernetes-Authentication-and-RBAC.md): kubeconfig, managed clusters and independent read-only permission contract.
+
 ## Using the scanner
 
 - [CLI reference](CLI-Reference.md): public flags, providers and exit codes.
@@ -20,4 +25,4 @@ Start with the [product README](../../README.md). This versioned documentation i
 - [Report export and comparison](../report-tools.md)
 - [Documentation roadmap](../wiki-plan.md)
 
-Azure, Kubernetes and compatibility-provider guides will follow. Examples are source-verified unless otherwise stated; no live assessment is implied.
+Remaining compatibility-provider guides will follow. Examples are source-verified unless otherwise stated; no live assessment is implied.
