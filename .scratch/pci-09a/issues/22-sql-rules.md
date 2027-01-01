@@ -1,6 +1,6 @@
 # 22 — Azure SQL Database rules
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and verified offline (12 rules, 10 enabled by the opt-in baseline and 2 policy-dependent). Historical dispositions are in the [crosswalk](../legacy-rules.md#current-dispositions). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)

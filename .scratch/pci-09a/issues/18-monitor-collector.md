@@ -1,6 +1,6 @@
 # 18 — Azure Monitor collector
 
-Status: needs-triage
+Status: done
 Isolated status: validated offline for stable Monitor reads; diagnostics and unsafe recipient reads remain unavailable
 Phase: PCI-09A
 Parent: [52](../../pci-01r/issues/52-azure-collectors-2.md)

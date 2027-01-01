@@ -1,6 +1,6 @@
 # 13 — Key Vault collector
 
-Status: needs-triage
+Status: done
 Isolated status: validated offline for Key Vault metadata. Diagnostic settings rely on a preview API outside the approved profile.
 Phase: PCI-09A
 Parent: [51](../../pci-01r/issues/51-azure-collectors-1.md)

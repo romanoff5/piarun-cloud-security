@@ -1,6 +1,6 @@
 # 21 — Compute, Storage and Key Vault rules
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and verified offline (15 rules, 5 enabled by the opt-in baseline and 10 policy-dependent). Historical dispositions are in the [crosswalk](../legacy-rules.md#current-dispositions). See the [rule review](../rule-review.md). Two Key Vault rules changed later, see the [requirement](../key-vault-rule-requirement.md). A third followed, see its [requirement](../key-vault-network-rule-requirement.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)

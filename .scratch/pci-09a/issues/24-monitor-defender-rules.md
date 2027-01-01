@@ -1,6 +1,6 @@
 # 24 — Defender and monitoring rules
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and verified offline (5 rules, 1 enabled by the opt-in baseline and 4 policy-dependent). Historical dispositions are in the [crosswalk](../legacy-rules.md#current-dispositions). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)

@@ -1,6 +1,6 @@
 # 11 — Compute collector
 
-Status: needs-triage
+Status: done
 Isolated status: validated offline for compute configuration
 Phase: PCI-09A
 Parent: [51](../../pci-01r/issues/51-azure-collectors-1.md)

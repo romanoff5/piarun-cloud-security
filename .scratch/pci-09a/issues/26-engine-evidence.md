@@ -1,6 +1,6 @@
 # 26 — Engine, inventory mapping and evidence
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and verified offline. The earlier independent review accepted this slice and the latest review checked its remaining merge and provenance evidence. See [ticket 29](29-independent-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)

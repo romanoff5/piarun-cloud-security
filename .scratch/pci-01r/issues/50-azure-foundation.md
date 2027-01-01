@@ -1,7 +1,7 @@
 # 50 — Azure: SDK choice, authentication, fixtures
 
 Status: needs-triage
-Isolated status: foundation implemented and verified in children 01–07. Formal acceptance awaits ticket 49.
+Isolated status: children 01 and 03 to 07 are done. Formal acceptance awaits ticket 49.
 Phase: PCI-09A. Size: L. Blocked by: [49](49-aws-gate.md).
 Approval: The owner ended the deferral on 2026-12-26 (E-56).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

@@ -1,5 +1,8 @@
 # Azure permissions, endpoints and SDK strategy
 
+**This is the plan.** What the collectors really need is in the generated [matrix](../../docs/azure/PERMISSIONS.md) and
+[custom role](../../docs/azure/piarun-azure-reader-role.json). `tools/azure_permissions.py` writes them, and a test compares them with the collectors.
+
 [Spec](spec.md) · [Programme charter](../pci-programme/spec.md)
 
 ## Credentials and cloud profiles

@@ -1,6 +1,6 @@
 # 06 — Tenant and subscription selection
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and passed selection contract tests
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)

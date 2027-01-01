@@ -1,6 +1,6 @@
 # 07 — Collection operation contract
 
-Status: needs-triage
+Status: done
 Isolated status: operation manifest and read boundary verified with synthetic transports
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)

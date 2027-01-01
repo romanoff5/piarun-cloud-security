@@ -26,8 +26,8 @@ The [isolated collector review](collector-review.md) records the verified read s
 ## Isolated catalogue at the 2027-01-01 checkpoint
 
 The runtime registers 64 distinct independently authored rules with all policy inputs supplied. It registers 28 with the baseline
-profile (2 review, 23 warning, 3 danger). The remaining 36 require explicit programmatic policy inputs. The opt-in Azure command uses the baseline
-profile and applies service selection. The compatibility command still uses the historical Azure ruleset.
+profile (2 review, 23 warning, 3 danger). The remaining 36 require explicit policy inputs, programmatic or from a [rule profile](#policy-dependent-rules).
+The opt-in Azure command uses the baseline unless a profile is given, and applies service selection. The compatibility command still uses the historical Azure ruleset.
 
 | Child ticket | Baseline | Explicit policy | Total |
 | --- | ---: | ---: | ---: |
@@ -120,11 +120,9 @@ Conditional Access needs `aad.conditional_access`, directory privilege context n
 `aad.role_definitions`, and eligible ARM assignments need `rbac.eligible_assignments`. An opt-in grant and rule
 activation are separate inputs. Evidence that was not collected remains a gap during replay.
 
-The [opt-in command](../../ScoutSuite/bridge/azure_cli.py) uses the baseline for both collection and replay.
-It rejects a non-default `--ruleset` and has no end-user profile file, policy flag or optional-read selector.
-Reports record declared reads and results but do not capture a reusable policy configuration. A versioned,
-validated user profile for consistent assessment and replay is a [follow-up proposal](issues/32-follow-up-scope.md#user-facing-azure-policy-proposal).
-The accepted isolated criteria cover the callable catalogue and opt-in baseline. Artifact acceptance remains pending.
+The [opt-in command](../../ScoutSuite/bridge/azure_cli.py) uses the baseline without further flags. `--rule-profile FILE` reads the same fields from a
+versioned JSON file, with the optional reads that it asks for. See the [guide](../../docs/wiki/Azure-Authentication-and-Permissions.md#rule-profile) and the
+[example](../../docs/azure/rule-profile-example.json). Reports keep the file, and a replay uses it. `--ruleset` stays refused.
 
 ## Changed and historical coverage
 

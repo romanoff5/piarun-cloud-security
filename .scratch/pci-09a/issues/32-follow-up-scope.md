@@ -17,11 +17,9 @@ Write separate scope proposals for Azure Policy, AKS ARM only, sovereign environ
 
 ## User-facing Azure policy proposal
 
-The 36 policy-dependent rules use the typed [programmatic profile](../coverage.md#rule-inventory-and-policy-activation).
-Propose a versioned user profile format and opt-in command selection, with validated thresholds, IDs and explicit optional
-read requirements. Define how replay selects the same policy revision and how reports retain enough safe metadata to identify it.
-Obtain approval for any new grants or interface commitments. Keep the approved baseline and compatibility routes as the defaults.
-This proposal does not gate the accepted isolated source scope or the baseline artifact criteria.
+Done on 2027-01-01, by the owner's completion task. `--rule-profile FILE` of the opt-in command turns on the 36 policy-dependent rules and, by name, the
+optional reads. The report keeps the file, so a replay uses the same one. See the [guide](../../../docs/wiki/Azure-Authentication-and-Permissions.md#rule-profile)
+and the [example](../../../docs/azure/rule-profile-example.json). No permission was added to the baseline. Management group scopes stay out of the file.
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # 12 — Storage collector
 
-Status: needs-triage
+Status: done
 Isolated status: validated offline for management-plane Storage and Blob metadata
 Phase: PCI-09A
 Parent: [51](../../pci-01r/issues/51-azure-collectors-1.md)

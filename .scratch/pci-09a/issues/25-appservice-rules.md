@@ -1,6 +1,6 @@
 # 25 — App Service rules
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and verified offline (5 rules, 3 enabled by the opt-in baseline and 2 policy-dependent). Historical dispositions are in the [crosswalk](../legacy-rules.md#current-dispositions). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)

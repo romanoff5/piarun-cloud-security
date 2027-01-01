@@ -1,6 +1,6 @@
 # 17 — Defender for Cloud collector
 
-Status: needs-triage
+Status: done
 Isolated status: validated offline for Defender plans and assessment state; notification contacts remain unavailable
 Phase: PCI-09A
 Parent: [52](../../pci-01r/issues/52-azure-collectors-2.md)

@@ -1,6 +1,6 @@
 # 05 — Explicit Azure authentication
 
-Status: needs-triage
+Status: done
 Isolated status: implemented and passed pinned-SDK guarded tests
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
