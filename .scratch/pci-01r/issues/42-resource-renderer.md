@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Phase: PCI-07. Size: L. Blocked by: nothing. [41](41-viewer-shell.md) is done.
-Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106). The removal (step 10) follows decision H.
+Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), and the twelve visible differences of step 2 (E-108). The removal (step 10) follows decision H.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -148,7 +148,7 @@ SQS queues, SNS topics, EBS snapshots and RDS subnet groups have pages of `piaru
 
 ### What a reader sees differently
 
-The owner decides about these. None of them hides something that today's page shows.
+Approved by the owner on 2027-01-01, all twelve (E-108). None of them hides something that today's page shows.
 
 | # | Page | Today | New |
 |---|---|---|---|

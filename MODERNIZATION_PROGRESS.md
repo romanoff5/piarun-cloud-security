@@ -9,7 +9,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
 - Before: every resource page comes from the former templates. After: a type with a declaration is drawn by `piarun`, all others as before. No collector, rule, permission or field of the results changes.
 - No field that a reader sees today is lost; a program compares them. The section "All fields" shows the rest. A value that could not be read says "Not read" and no longer looks empty, "False" or "0".
-- Twelve visible differences wait for the owner. They are in the ticket.
+- The owner has approved the twelve visible differences (E-108). They are in the ticket.
 - 1,500 resources are drawn as fast as before. A report has seven more files and waits for the disk as often as before.
 - Checks: the targeted tests and the quick gates on Windows with Python 3.14, among them `verify_old_pages.py` with 593 addresses and the new `verify_resource_pages.py`, which the gate `report_frame` starts. The full suite has not run.
 - Rollback: revert the commit. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
