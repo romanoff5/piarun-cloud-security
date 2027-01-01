@@ -1,0 +1,45 @@
+{
+  "services.msk.regions.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Type", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "state", "before": "; state: "},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "line", "label": "Kafka version", "parts": [
+          {"kind": "text", "path": "kafka_version"},
+          {"kind": "text", "path": "broker_count", "before": "; brokers: "},
+          {"kind": "text", "path": "instance_type", "when": "instance_type", "before": " "}]},
+        {"kind": "line", "label": "Subnets", "parts": [{"kind": "entries", "path": "subnet_ids"}]},
+        {"kind": "line", "label": "Security groups", "parts": [{"kind": "entries", "path": "security_group_ids"}]},
+        {"kind": "line", "label": "Public access", "parts": [
+          {"kind": "code", "path": "public_access"},
+          {"kind": "code", "path": "public_access_type", "when": "public_access_type", "before": " "}]},
+        {"kind": "line", "label": "Client authentication", "parts": [
+          {"kind": "entries", "path": "authentication_methods"},
+          {"kind": "code", "path": "unauthenticated_access", "before": "; without authentication: "}]},
+        {"kind": "line", "label": "Traffic from clients", "parts": [
+          {"kind": "code", "path": "client_encryption"},
+          {"kind": "code", "path": "broker_encryption", "before": "; between brokers: encryption "}]},
+        {"kind": "code", "label": "Key for data at rest", "path": "kms_key_id"},
+        {"kind": "code", "label": "Broker logs", "path": "broker_logs"},
+        {"kind": "each", "label": "Broker log destination", "path": "broker_log_destinations", "parts": [
+          {"kind": "name"},
+          {"kind": "code", "path": "log_group", "when": "log_group", "before": " "},
+          {"kind": "code", "path": "bucket", "when": "bucket", "before": " "},
+          {"kind": "code", "path": "delivery_stream", "when": "delivery_stream", "before": " "}]},
+        {"kind": "line", "label": "Policy", "parts": [
+          {"kind": "code", "path": "policy_status"},
+          {"kind": "code", "path": "policy_exposure", "before": "; access: "},
+          {"kind": "entries", "path": "policy_external_principals", "when": "policy_external_principals", "before": " "}]},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]},
+      {"kind": "document", "title": "Cluster policy", "path": "policy", "optional": true}
+    ],
+    "unread": [
+      {"status": "policy_status", "read": ["present", "absent", "none", "complete"], "fields": ["policy"]}
+    ]
+  }
+}

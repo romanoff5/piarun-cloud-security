@@ -1,0 +1,34 @@
+{
+  "services.accessanalyzer.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Access Analyzer status", "path": "analyzer_status"},
+        {"kind": "code", "label": "External access analyzer", "path": "external_access_analyzer_status"},
+        {"kind": "code", "label": "Analyzer inventory", "path": "analyzer_census_status"},
+        {"kind": "line", "label": "Analyzers visible to this account", "parts": [
+          {"kind": "text", "path": "analyzers_count"},
+          {"kind": "text", "path": "active_analyzers_count", "before": " (active: ", "after": ")"}]}]}
+    ],
+    "unread": []
+  },
+  "services.accessanalyzer.regions.id.analyzers": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Analyzer configuration", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Type", "path": "type"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "text", "label": "Status reason", "path": "status_reason"},
+        {"kind": "text", "label": "Evaluation", "path": "evaluation_status"},
+        {"kind": "text", "label": "Created", "path": "created_at"},
+        {"kind": "code", "label": "Last resource analyzed", "path": "last_resource_analyzed"},
+        {"kind": "text", "label": "Last analysis", "path": "last_resource_analyzed_at"},
+        {"kind": "list", "label": "Tags", "fields": [
+          {"kind": "each", "path": "tags", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]}]}
+    ],
+    "unread": []
+  }
+}

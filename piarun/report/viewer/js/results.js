@@ -19,16 +19,9 @@ globalThis.Piarun ??= {}
         return results
     }
 
-    /** From a server the lists of resources are missing. Whoever shows them asks for them. */
-    async function fromServer() {
-        const answer = await fetch('summary')
-        if (!answer.ok) throw new Error(`The report server answered with ${answer.status}.`)
-        return (await answer.json()).data
-    }
-
     async function loadResults() {
         const stored = document.documentElement.dataset.results
-        return checked(stored === 'db' ? await fromServer() : globalThis.scoutsuite_results)
+        return checked(stored === 'db' ? await Piarun.askSummary() : globalThis.scoutsuite_results)
     }
 
     Object.assign(Piarun, {isObject, checkedResults: checked, loadResults})

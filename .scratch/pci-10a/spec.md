@@ -1,6 +1,6 @@
 # PCI-10A — Independent Kubernetes Security Posture Management (KSPM)
 
-Date: 2026-12-29. Status: **implemented on the isolated branch `ticket-58`; integration blocked**, see the [follow-up review](followup-review.md#what-still-blocks-the-integration) (E-62, E-64).
+Date: 2026-12-29. Status: **implemented on the isolated branch `ticket-58` (PCI-10A.01–13 and 17–32 done; 14–16 blocked)**; see the [follow-up review](followup-review.md#what-still-blocks-the-integration) (E-62, E-64). Under the 2027-01-02 owner decision, inactive source integration is separated from production activation: source-integration gates (including the unresolved GPL-2.0-only / Apache-2.0 SDK licence check, shared `constraints/combined-py314.txt` review, full CI and AWS-only exclusion proof) remain open, and ticket 49 blocks AWS-only acceptance, supported-distribution inclusion and production activation.
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-10A](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-10a-independent-kubernetes-security-posture-management---effort-xl).
 Tracker: [ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Before implementation, decompose this phase into independently reviewable tickets with dependencies and acceptance evidence.
 
@@ -16,8 +16,8 @@ or rule-for-rule parity with ScoutSuite. Do not reproduce obsolete checks merely
 tests, and useful rules (E-47); do not rewrite them without a justified separate change. Keep the existing Kubernetes adapter working until the replacement passes its gate and is switched over under
 owner approval. No provider or supported capability is silently removed.
 
-This approval changes future requirements only. E-64 permits isolated PCI-10A development in parallel with the AWS workstream, on the owner's separate explicit instruction to start. The
-[AWS Independence Gate](../pci-01r/issues/49-aws-gate.md) still precedes integration into `main` and the default switch; PCI-09A/B and PCI-10B–D retain their existing scope and order
+This approval changes future requirements only. E-64 permits isolated PCI-10A development in parallel with the AWS workstream, on the owner's separate explicit instruction to start. Earlier wording required the
+[AWS Independence Gate](../pci-01r/issues/49-aws-gate.md) before any integration into `main`; under the 2027-01-02 owner decision below, inactive source integration is separated from activation while ticket 49 remains mandatory for AWS-only acceptance, supported-distribution inclusion, production activation and the default switch; PCI-09A/B and PCI-10B–D retain their existing scope and order
 decisions. No running scanner, dependencies, permissions, CLI, result schema, license, or deployment is changed by this specification.
 
 ## Parallel implementation and integration boundary (E-64)
@@ -31,8 +31,8 @@ decisions. No running scanner, dependencies, permissions, CLI, result schema, li
 - Defer shared registry, CLI, model, engine, runtime, report pipeline, packaging, dependency manifest/lockfile and canonical ledger changes to coordinated integration. If a contract change
   is indispensable, record the proposed change, rationale, affected files and tests, coordinate with the AWS workstream and owner, and keep it isolated until resolved. Maintain branch-specific
   provenance, dependency and acceptance evidence for subsequent reconciliation. No conflicting edits, weakened gates, or inherited Kubernetes implementation access to solve integration.
-- Slices 1–3 and isolated integration/contract testing from slice 4 may proceed before ticket 49. No merge of the replacement into `main`, inclusion in AWS-only artefacts, shared production
-  registration, default switch or retirement before ticket 49 passes. The AWS gate remains independently testable and is not blocked by PCI-10A.
+- Slices 1–3 and isolated integration/contract testing from slice 4 may proceed before ticket 49. Under the 2027-01-02 owner decision below, inactive source may integrate into `main` once source-integration gates (including licence compatibility and AWS-only artifact exclusion) pass. No inclusion in AWS-only artefacts, shared production
+  registration, production activation, default switch or retirement before ticket 49 passes. The AWS gate remains independently testable and is not blocked by PCI-10A.
 - After the AWS gate, reconcile the branch with current `main` without rewriting published history; integrate in reviewable commits, resolve contract drift, reconcile provenance, review
   dependencies and rerun the full existing acceptance and cross-provider gates. The owner must separately approve the Kubernetes switch; preserve the legacy adapter and rollback until
   its retirement criteria are met.
@@ -115,7 +115,7 @@ Any new capability that requires a different permission or data boundary needs a
 1. Requirements, selected SDK, capability/version matrix, read-only permission matrix, compatibility inventory and independently specified coverage targets.
 2. Authentication, API Discovery, adapter runtime and typed collection, with synthetic response contracts.
 3. Independent rule groups and evidence coverage, using the existing Assessment Engine; complete the rule disposition and exception mapping.
-4. Isolated report/contract testing and integration preparation may proceed on the branch; after ticket 49 passes, integrate against current `main`, verify explicit incomplete coverage, packaging, security/quality gates and owner-reviewed acceptance.
+4. Isolated report/contract testing and integration preparation may proceed on the branch; under the 2027-01-02 owner decision below, inactive source integration into `main` may proceed once source-integration, provenance, licence, full-CI and AWS-only exclusion gates pass. Production activation, shared registration and supported-distribution inclusion wait for ticket 49 and owner-reviewed acceptance.
 5. Controlled default switch after acceptance and explicit owner approval, and legacy retirement evidence, with rollback and preserved old reports.
 
 The phase specification and its future tickets must keep these gates; split the implementation into smaller tickets before starting, not one large rewrite.
@@ -123,4 +123,15 @@ The phase specification and its future tickets must keep these gates; split the 
 
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
-The owner-approved planning decomposition is recorded in the [16-ticket execution plan](execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started (historical 2026-12-29 note). E-64 isolation, ticket 49 activation/supported-distribution gate and separate owner switch approval remain unchanged; inactive source integration is separated by the 2027-01-02 owner decision below.
+
+
+## Owner decision — source integration versus activation (2027-01-02)
+
+This decision supersedes earlier wording that prohibits merging independent Azure or Kubernetes source into main before ticket 49. It does not waive any quality, security, provenance, dependency or licence gate.
+
+- Source integration: reconcile existing ticket-50 and ticket-58 work with current origin/main, preserving completed work and review evidence. Integrate separately in reversible commits only after applicable targeted and full offline/cross-provider gates, shared-contract review, provenance and licence compatibility checks pass. Resolve actual conflicts and reconcile central records; do not restart completed work. No force push, live testing or deployment.
+- Before each merge, prove that inactive provider source, SDKs (including transitive dependencies), assets, plugins, entry points and registration are excluded from AWS-only wheel, sdist and image. Use explicit package boundaries and negative tests; unsupported provider requests must fail before authentication, SDK construction or network access. No default change, advertised support or production activation. If isolation or licensing cannot be demonstrated, keep that provider on its branch.
+- Ticket 49 remains mandatory for AWS-only artifact acceptance and before either new provider is activated or included in the supported distribution. It may run on a clean main commit containing inactive source, provided the same strict artifact exclusion, independent installation and provenance evidence is demonstrated. Tickets 46–48 remain prerequisites. Source integration is not provider acceptance; preserve provider-specific acceptance and separate owner switch approval. Repeat artifact, dependency, SBOM, provenance and regression checks after each activation and for the combined distribution.
+- PCI-11 retirement and PCI-12 combined independence, Zero Upstream References, mandatory notices, archival evidence and separately approved history publication requirements remain unchanged. Do not remove required attribution or rewrite history. Record source integration and activation as distinct statuses with exact SHAs and evidence. Delete redundant branches/worktrees only after verified integration and preservation of evidence; never discard unmerged work.
+- This owner decision authorises preparation and source integration of the existing two workstreams under these conditions, not an unconditional merge or activation. Reconcile branch-local PCI-09A and PCI-10A plans and child tickets with this decision before implementation integration.

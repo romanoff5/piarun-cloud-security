@@ -1,0 +1,75 @@
+{
+  "services.eks.regions.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Amazon EKS cluster", "fields": [
+        {"kind": "code", "label": "Cluster ARN", "path": "cluster_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "text", "label": "Kubernetes version", "path": "version"},
+        {"kind": "code", "label": "Endpoint", "path": "endpoint"},
+        {"kind": "code", "label": "Role ARN", "path": "cluster_role_arn"},
+        {"kind": "text", "label": "Public endpoint", "path": "public_endpoint_access"},
+        {"kind": "text", "label": "Private endpoint", "path": "private_endpoint_access"},
+        {"kind": "text", "label": "Control-plane audit logging enabled", "path": "audit_logging_enabled"},
+        {"kind": "text", "label": "Unrestricted public endpoint", "path": "public_endpoint_unrestricted"}]},
+      {"kind": "fields", "title": "Allowed public CIDRs", "fields": [{"kind": "each", "path": "public_access_cidrs"}]},
+      {"kind": "fields", "title": "Control-plane log types", "fields": [
+        {"kind": "each", "label": "Enabled", "path": "logging.clusterLogging", "parts": [
+          {"kind": "text", "path": "enabled"},
+          {"kind": "entries", "path": "types", "before": "; Types: "}]}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]},
+      {"kind": "fields", "title": "EKS Pod Identity association evidence (AWS API)", "fields": [
+        {"kind": "line", "label": "Inventory", "parts": [
+          {"kind": "code", "path": "pod_identity_inventory_status"},
+          {"kind": "text", "path": "pod_identity_associations_count", "before": "; associations retained: "},
+          {"kind": "text", "path": "pod_identity_described_count", "before": "; descriptions verified: "},
+          {"kind": "text", "path": "pod_identity_unresolved_count", "before": "; unresolved: "},
+          {"kind": "code", "path": "oidc_issuer", "before": "; issuer: "}]},
+        {"kind": "note", "text": "Pod Identity is independent of IRSA. Association configuration is not proof that its ServiceAccount or Pod exists or currently obtains credentials."},
+        {"kind": "each", "label": "Association", "path": "pod_identity_associations", "parts": [{"kind": "code", "path": "association_arn"}], "fields": [
+          {"kind": "line", "label": "Namespace/service account", "parts": [
+            {"kind": "code", "path": "namespace"},
+            {"kind": "code", "path": "service_account", "before": "/"}]},
+          {"kind": "code", "label": "Primary role", "path": "role_arn"},
+          {"kind": "code", "label": "Chained target role", "path": "target_role_arn", "when": "target_role_arn"},
+          {"kind": "line", "label": "Describe", "parts": [
+            {"kind": "code", "path": "detail_collection_status"},
+            {"kind": "code", "path": "session_policy_status", "before": "; session policy: "},
+            {"kind": "text", "path": "disable_session_tags", "before": "; session tags disabled: "}]}]},
+        {"kind": "note", "text": "Zero retained associations may indicate a verified empty inventory or unavailable collection; inspect inventory status above.", "unless": "pod_identity_associations_count"}]},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "EKS workload identity", "path": "p5d_workload_identity_status", "when": "p5d_workload_identity_status"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]}
+    ],
+    "unread": []
+  },
+  "services.eks.regions.id.clusters.id.access_entries": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "EKS API access entry policy evidence", "fields": [
+        {"kind": "code", "label": "Principal ARN", "path": "principal_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Cluster", "path": "cluster"},
+        {"kind": "code", "label": "Policy collection", "path": "policy_collection_status"},
+        {"kind": "code", "label": "Explicit managed admin grant", "path": "admin_grant_status"},
+        {"kind": "note", "text": "Covers EKS Access Entries only; aws-auth and Kubernetes RBAC can grant other permissions."}]}
+    ],
+    "unread": []
+  }
+}

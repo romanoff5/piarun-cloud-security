@@ -39,9 +39,18 @@ No such path was found.
 
 ## What still blocks the integration
 
-1. [Ticket 49](../pci-01r/issues/49-aws-gate.md), the AWS gate, is open. Before it come 42, 43, 46, 47 and [48](../pci-01r/issues/48-two-distributions.md).
-2. The licence question of the [compatibility matrix](compatibility-v1.md#dependency-licensing-and-advisories): GPL-2.0-only code together with the Apache-2.0 SDK.
-3. Registration, CLI, report format, restoration of old reports, and formal review: [PCI-10A.14](issues/14-reporting.md), [.15](issues/15-review.md), [.16](issues/16-switch.md).
+Under the 2027-01-02 owner decision, inactive source integration into `main` is separated from production activation:
+
+### Source-integration blockers (before inactive merge into `main`)
+
+1. The unresolved licence question of the [compatibility matrix](compatibility-v1.md#dependency-licensing-and-advisories): GPL-2.0-only repository code together with the Apache-2.0 `kubernetes==37.0.3` SDK. Dynamic imports, optional dependencies or exclusion from the AWS-only distribution do not by themselves establish licence compatibility.
+2. Shared manifest review: `constraints/combined-py314.txt` on `ticket-58` pins `kubernetes==37.0.3` and five transitive dependencies (`aiohttp-retry`, `annotated-types`, `pydantic`, `pydantic-core`, `typing-inspection`); confirm AWS-only wheel/sdist/image exclusion before merging into `main`.
+3. Source-integration review of [PCI-10A.31](issues/31-valid-declarations.md), [PCI-10A.32](issues/32-scanner-filter.md), candidate report code of tickets 25/29, provenance/inherited-line accounting, and full offline/cross-provider CI on the exact integration candidate SHA (historical run `53164325896` on `4e28d9ba5` does not cover the 2027-01-02 sync commit).
+
+### Production-activation blockers (after inactive source integration)
+
+1. [Ticket 49](../pci-01r/issues/49-aws-gate.md), the AWS independence gate, is open (after tickets 42, 43, 46, 47 and [48](../pci-01r/issues/48-two-distributions.md)).
+2. Registration, CLI, report format, restoration of old reports, formal artifact review and separate owner switch approval: [PCI-10A.14](issues/14-reporting.md) (B), [.15](issues/15-review.md) (B), [.16](issues/16-switch.md).
 
 ## Checks
 

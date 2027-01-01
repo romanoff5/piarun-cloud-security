@@ -1,0 +1,81 @@
+"""Checks of the resource pages of storage and databases (ticket 42, step 4), for tools/verify_resource_pages.py."""
+from tools.report_frame import shows_theme
+from tools.report_frame_checks import check, equal
+from tools.resource_page_checks import text_of
+from tools.verify_report_design import AUDIT, WIDTHS
+from tools.storage_page_values import (
+    ANSWERED, BUCKETS, REFUSED, RICH, RICH_LINES, WITH_CHANGES,
+)
+
+
+def storage_types():
+    from piarun.report.resource_types import read_declarations
+    services = ('dynamodb', 'elasticache', 'rds', 'redshift', 's3')
+    return [path for path in read_declarations()['aws'] if path.split('.')[1] in services]
+
+
+def rich_bucket(page):
+    """A bucket with everything that a collector can store. Gives the way to it."""
+    names = page.evaluate(RICH)
+    text = text_of(page, '.'.join([*names, 'view']))
+    for line in RICH_LINES:
+        check(line in text, f'{line!r} is not in {text}')
+    check('No candidate edge established' not in text, 'a bucket with a candidate says that there is none')
+    former = page.evaluate('fieldsOf', [BUCKETS, names])
+    needed = [field for field, seen in former.items() if seen in ('shown', 'closed')]
+    new = page.evaluate('newFieldsOf', [BUCKETS, names, needed])
+    equal(sorted(field for field in needed if new.get(field) != 'page'), [], 'fields that the page of a full bucket lost')
+    equal([field for field, place in new.items() if place == 'missing'], [], 'fields of a full bucket that are nowhere')
+    page.evaluate("address => { location.hash = address }", '.'.join([*names, 'view']))
+    page.click('role=link[name="RoleName-11"] >> nth=0')
+    page.wait_for_function("document.querySelector('#report-title').textContent === 'IAM Roles'")
+    return names
+
+
+def names_from_server(page, results):
+    """The report server sends the names behind the IDs of holders. A list that is too large for one answer comes in parts."""
+    role, policy = (next(iter(results['services']['iam'][kind])) for kind in ('roles', 'policies'))
+
+    def with_holder(route):
+        answer = route.fetch()
+        buckets = answer.json()
+        next(iter(buckets['data'].values()))['roles'] = {role: {'policies': {policy: {'condition': None}}}}
+        route.fulfill(response=answer, json=buckets)
+    page.route('**/full?key=*buckets', with_holder)
+    names = [results['services']['iam'][kind][key]['name'] for kind, key in (('roles', role), ('policies', policy))]
+    check(' '.join([*names, 'false']) in text_of(page, BUCKETS), 'the names of a role and its policy from the server')
+    page.route('**/full?key=*roles', lambda route: route.fulfill(status=413))
+    check(' '.join([*names, 'false']) in text_of(page, BUCKETS), 'the name of a role from a list that comes in parts')
+
+
+def words_for_gaps(page, results):
+    """What AWS refused, what it answered, and what the results do not have look different."""
+    from tests.pages.fields import example
+    for cases in (REFUSED, ANSWERED):
+        for path, (changes, lines) in cases.items():
+            names = example(results, path)
+            before = page.evaluate('names => JSON.stringify(names.reduce((node, name) => node[name], runResults))', names)
+            page.evaluate(WITH_CHANGES, [names, changes])
+            text = text_of(page, '.'.join([*names, 'view']))
+            for line in lines:
+                check(line in text, f'{path}: {line!r} is not in {text}')
+            check(cases is REFUSED or 'Not read' not in text, f'{path}: an answer looks like a gap in {text}')
+            page.evaluate("""([names, text]) => {
+                names.slice(0, -1).reduce((node, name) => node[name], runResults)[names.at(-1)] = JSON.parse(text)
+            }""", [names, before])
+
+
+def both_themes(page, addresses):
+    """Contrast, names and sizes of controls, in both themes and at every width."""
+    page.emulate_media(reduced_motion='reduce')  # Otherwise colours still change while they are measured.
+    for theme in ('light', 'dark'):
+        page.evaluate('name => Piarun.setDark(name === "dark")', theme)
+        check(shows_theme(page, theme), f'the page does not have the colours of the {theme} theme')
+        for width in WIDTHS:
+            page.set_viewport_size({'width': width, 'height': 900})
+            for address in addresses:
+                text_of(page, address)
+                page.evaluate("document.querySelectorAll('#report-page details').forEach(part => { part.open = true })")
+                equal(page.evaluate(AUDIT), [], f'{address}, {theme}, {width} pixels')
+                fits = page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                check(fits, f'{address} is wider than {width} pixels')

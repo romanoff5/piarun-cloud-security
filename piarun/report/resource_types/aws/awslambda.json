@@ -1,0 +1,56 @@
+{
+  "services.awslambda.regions.id.functions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "date", "label": "Last Modified", "path": "last_modified"},
+        {"kind": "line", "label": "Runtime", "parts": [
+          {"kind": "code", "path": "runtime"},
+          {"kind": "code", "path": "runtime_lifecycle_status", "when": "runtime_lifecycle_status", "before": " (lifecycle: ", "after": ")"}]},
+        {"kind": "code", "label": "Version", "path": "version"},
+        {"kind": "code", "label": "Revision ID", "path": "revision_id"},
+        {"kind": "link", "label": "Execution Role", "path": "execution_role.RoleId", "type": "services.iam.roles", "name": "execution_role.RoleName"},
+        {"kind": "code", "label": "Handler", "path": "handler"},
+        {"kind": "code", "label": "Code Size", "path": "code_size"},
+        {"kind": "code", "label": "Memory Size", "path": "memory_size"},
+        {"kind": "code", "label": "Timeout", "path": "timeout"}]},
+      {"kind": "fields", "title": "Network", "fields": [
+        {"kind": "code", "label": "VPC", "path": "vpc_config.VpcId"},
+        {"kind": "list", "label": "Subnets", "fields": [{"kind": "each", "path": "vpc_config.SubnetIds"}]},
+        {"kind": "list", "label": "Security groups", "fields": [{"kind": "each", "path": "vpc_config.SecurityGroupIds"}]}]},
+      {"kind": "document", "title": "Resource-Based Policy", "path": "access_policy"},
+      {"kind": "fields", "title": "Environment variables", "count": "env_variables", "fields": [
+        {"kind": "code", "label": "Collection", "path": "env_variables_status"},
+        {"kind": "code", "label": "Secret detection", "path": "env_secret_status"},
+        {"kind": "note", "text": "Literal values are not stored in this report; Secrets Manager, SSM and KMS references are shown as-is."},
+        {"kind": "each", "path": "env_variables", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]},
+        {"kind": "list", "label": "Potential Secrets", "when": "env_secret_detections", "fields": [
+          {"kind": "each", "path": "env_secret_detections", "parts": [
+            {"kind": "text", "path": "type"},
+            {"kind": "code", "path": "location", "before": " at "},
+            {"kind": "code", "path": "preview", "before": ": "}]}]}]},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "Resource-policy review", "path": "p5d_resource_policy_review", "when": "p5d_resource_policy_review"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]}
+    ],
+    "unread": [
+      {"status": "env_variables_status", "fields": ["env_variables"]}
+    ]
+  }
+}

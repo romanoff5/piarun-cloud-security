@@ -1,0 +1,26 @@
+{
+  "services.cloudformation.regions.id.stacks": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Description", "when": "Description", "fields": [
+        {"kind": "line", "parts": [{"kind": "text", "path": "Description"}]}]},
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Created on", "path": "CreationTime"},
+        {"kind": "link", "label": "Role", "path": "iam_role.id", "type": "services.iam.roles", "name": "iam_role.name", "when": "iam_role"},
+        {"kind": "text", "label": "Termination protection enabled", "path": "termination_protection"},
+        {"kind": "text", "label": "Configuration has drifted", "path": "drifted"},
+        {"kind": "text", "label": "Deletion policy", "path": "deletion_policy"},
+        {"kind": "note", "text": "The template was not returned, is not JSON, or has a part that cannot be judged", "unless": "deletion_policy"},
+        {"kind": "list", "label": "Notification ARNs", "fields": [{"kind": "each", "path": "notificationARNs"}]}]},
+      {"kind": "fields", "title": "Capabilities", "count": "Capabilities", "fields": [
+        {"kind": "each", "path": "Capabilities", "parts": [{"kind": "text"}]}]},
+      {"kind": "document", "title": "Stack Policy", "path": "policy"}
+    ],
+    "unread": [
+      {"status": "description_collection_status", "fields": ["termination_protection"]},
+      {"fields": ["drifted", "iam_role", "policy", "deletion_policy"]}
+    ]
+  }
+}

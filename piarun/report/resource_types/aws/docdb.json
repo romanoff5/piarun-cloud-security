@@ -1,0 +1,65 @@
+{
+  "services.docdb.regions.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Status", "parts": [
+          {"kind": "text", "path": "status"},
+          {"kind": "text", "path": "engine_version", "before": "; engine version: "},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "line", "label": "Endpoint", "parts": [{"kind": "code", "path": "endpoint"}, {"kind": "text", "path": "port", "before": " port "}]},
+        {"kind": "list", "label": "Instances", "fields": [
+          {"kind": "each", "path": "instances", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "mark", "path": "writer", "text": " (writer)"},
+            {"kind": "text", "path": "parameter_group_status", "before": ", parameters "}]}]},
+        {"kind": "line", "label": "Subnet group", "parts": [
+          {"kind": "code", "path": "subnet_group"},
+          {"kind": "entries", "path": "security_group_ids", "before": "; security groups: "}]},
+        {"kind": "line", "label": "Encryption at rest", "parts": [
+          {"kind": "code", "path": "encryption_status"},
+          {"kind": "code", "path": "kms_key_id", "before": "; key: "}]},
+        {"kind": "code", "label": "Parameter group", "path": "parameter_group"},
+        {"kind": "line", "label": "TLS", "parts": [
+          {"kind": "code", "path": "tls_status"},
+          {"kind": "code", "path": "tls_setting", "before": "; parameter: "}]},
+        {"kind": "line", "label": "Audit logs in CloudWatch", "parts": [
+          {"kind": "code", "path": "audit_log_status"},
+          {"kind": "code", "path": "audit_logs_setting", "before": "; parameter: "},
+          {"kind": "entries", "path": "log_exports", "before": "; exported logs: "}]},
+        {"kind": "code", "label": "Deletion protection", "path": "deletion_protection"},
+        {"kind": "line", "label": "Automatic backups", "parts": [{"kind": "text", "path": "backup_retention_days", "after": " days"}]},
+        {"kind": "line", "label": "Main user", "parts": [
+          {"kind": "code", "path": "master_username"},
+          {"kind": "code", "path": "master_secret_arn", "before": "; managed secret: "}]},
+        {"kind": "line", "label": "Roles", "parts": [{"kind": "entries", "path": "role_arns"}]},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.docdb.regions.id.snapshots": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Cluster", "parts": [
+          {"kind": "code", "path": "cluster_id"},
+          {"kind": "text", "path": "type", "before": "; type: "},
+          {"kind": "text", "path": "status", "before": "; status: "},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "line", "label": "Engine version", "parts": [
+          {"kind": "text", "path": "engine_version"},
+          {"kind": "code", "path": "vpc_id", "before": "; VPC: "}]},
+        {"kind": "line", "label": "Encryption at rest", "parts": [
+          {"kind": "code", "path": "encryption_status"},
+          {"kind": "code", "path": "kms_key_id", "before": "; key: "}]},
+        {"kind": "line", "label": "Sharing", "parts": [
+          {"kind": "code", "path": "sharing"},
+          {"kind": "entries", "path": "shared_with", "before": "; may be restored by: "}]}]}
+    ],
+    "unread": []
+  }
+}

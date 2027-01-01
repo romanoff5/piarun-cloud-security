@@ -1,0 +1,222 @@
+{
+  "services.backup.regions": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Backup service activity", "path": "backup_service_activity"},
+        {"kind": "text", "label": "Plans", "path": "plans_count"},
+        {"kind": "text", "label": "Vaults", "path": "vaults_count"},
+        {"kind": "text", "label": "Protected resources", "path": "protected_resources_count"},
+        {"kind": "text", "label": "Backup jobs", "path": "backup_jobs_count"},
+        {"kind": "text", "label": "Restore jobs", "path": "restore_jobs_count"},
+        {"kind": "text", "label": "Restore testing plans", "path": "restore_testing_plans_count"}]},
+      {"kind": "fields", "title": "Inventory status", "fields": [
+        {"kind": "each", "path": "backup_inventory_status", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.backup_jobs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "BackupJobId", "path": "BackupJobId"},
+        {"kind": "code", "label": "State", "path": "State"},
+        {"kind": "code", "label": "MessageCategory", "path": "MessageCategory"},
+        {"kind": "code", "label": "StatusMessage", "path": "StatusMessage"},
+        {"kind": "code", "label": "ResourceArn", "path": "ResourceArn"},
+        {"kind": "code", "label": "ResourceType", "path": "ResourceType"},
+        {"kind": "code", "label": "CreatedBy.BackupPlanId", "path": "CreatedBy.BackupPlanId"},
+        {"kind": "code", "label": "CreatedBy.BackupPlanArn", "path": "CreatedBy.BackupPlanArn"},
+        {"kind": "code", "label": "BackupVaultArn", "path": "BackupVaultArn"},
+        {"kind": "code", "label": "RecoveryPointArn", "path": "RecoveryPointArn"},
+        {"kind": "code", "label": "CreationDate", "path": "CreationDate"},
+        {"kind": "code", "label": "CompletionDate", "path": "CompletionDate"},
+        {"kind": "code", "label": "EncryptionKeyArn", "path": "EncryptionKeyArn"}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.plans": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Backup plan", "fields": [
+        {"kind": "code", "label": "ARN", "path": "backup_plan_arn"},
+        {"kind": "text", "label": "Plan ID", "path": "backup_plan_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Version", "path": "version_id"},
+        {"kind": "text", "label": "Creation date", "path": "creation_date"},
+        {"kind": "text", "label": "Last execution date", "path": "last_execution_date"},
+        {"kind": "text", "label": "Creator request ID", "path": "creator_request_id"}]},
+      {"kind": "fields", "title": "Backup selections", "count": "selection_count", "fields": [
+        {"kind": "text", "label": "Selections inventory complete", "path": "selection_collection_complete"},
+        {"kind": "each", "label": "ID", "path": "selections", "parts": [
+          {"kind": "text", "path": "SelectionId"},
+          {"kind": "text", "path": "BackupPlanId", "before": "; plan ID: "}], "fields": [
+          {"kind": "text", "label": "Name", "path": "BackupSelection.SelectionName"},
+          {"kind": "code", "label": "IAM role ARN", "path": "BackupSelection.IamRoleArn"},
+          {"kind": "each", "label": "Include ARN/pattern", "path": "BackupSelection.Resources"},
+          {"kind": "each", "label": "Exclude ARN/pattern", "path": "BackupSelection.NotResources"},
+          {"kind": "each", "label": "Tag", "path": "BackupSelection.ListOfTags", "parts": [
+            {"kind": "text", "path": "ConditionType"},
+            {"kind": "text", "path": "ConditionKey", "before": " "},
+            {"kind": "text", "path": "ConditionValue", "before": " = "}]},
+          {"kind": "each", "label": "StringEquals", "path": "BackupSelection.Conditions.StringEquals", "parts": [
+            {"kind": "text", "path": "ConditionKey"},
+            {"kind": "text", "path": "ConditionValue", "before": " = "}]},
+          {"kind": "each", "label": "StringLike", "path": "BackupSelection.Conditions.StringLike", "parts": [
+            {"kind": "text", "path": "ConditionKey"},
+            {"kind": "text", "path": "ConditionValue", "before": " = "}]},
+          {"kind": "each", "label": "StringNotEquals", "path": "BackupSelection.Conditions.StringNotEquals", "parts": [
+            {"kind": "text", "path": "ConditionKey"},
+            {"kind": "text", "path": "ConditionValue", "before": " = "}]},
+          {"kind": "each", "label": "StringNotLike", "path": "BackupSelection.Conditions.StringNotLike", "parts": [
+            {"kind": "text", "path": "ConditionKey"},
+            {"kind": "text", "path": "ConditionValue", "before": " = "}]}]}]},
+      {"kind": "fields", "title": "Protection evidence and observed execution", "fields": [
+        {"kind": "text", "label": "Correlation completeness", "path": "correlation_status"},
+        {"kind": "text", "label": "Tag/ARN selection evaluation", "path": "selection_evaluation_status"},
+        {"kind": "text", "label": "Selection scope", "path": "selection_evidence_scope"},
+        {"kind": "each", "label": "Resource with verified tag evidence", "path": "tag_condition_evaluated_resource_arns"},
+        {"kind": "each", "label": "Selection could not be verified", "path": "selection_unresolved_resource_arns"},
+        {"kind": "text", "label": "Tagged candidate discovery", "path": "tagged_candidate_inventory_status"},
+        {"kind": "text", "label": "Potential gap verification", "path": "tagged_resource_gap_evidence_status"},
+        {"kind": "each", "label": "Tagged selection candidate", "path": "tagged_selection_candidate_arns"},
+        {"kind": "each", "label": "Potentially selected resource without reported recovery point", "path": "selected_tagged_resource_arns_without_reported_recovery_point"},
+        {"kind": "line", "parts": [{"kind": "text", "path": "correlation_note"}], "when": "correlation_note"},
+        {"kind": "each", "label": "Selected ARN with reported recovery point", "path": "matching_protected_resource_arns"},
+        {"kind": "each", "label": "Completed job and recovery point", "path": "completed_job_resource_arns_with_recovery_point"},
+        {"kind": "each", "label": "Selected ARN without reported recovery point (review)", "path": "explicit_resource_arns_without_reported_recovery_point"}]},
+      {"kind": "fields", "title": "Operational RPO evidence (observed window; not a continuous SLA attestation)", "fields": [
+        {"kind": "each", "label": "Resource", "path": "operational_rpo_evidence", "parts": [
+          {"kind": "code", "path": "resource_arn"},
+          {"kind": "text", "path": "state", "before": "; status: "},
+          {"kind": "text", "path": "latest_available_point_at", "before": "; last available recovery point: "},
+          {"kind": "text", "path": "age_minutes", "before": "; age (min): "},
+          {"kind": "text", "path": "max_observed_gap_minutes", "before": "; maximum observed interval (min): "}], "fields": [
+          {"kind": "each", "label": "Limitation", "path": "reasons", "parts": [{"kind": "text"}]},
+          {"kind": "each", "label": "Failed job", "path": "failed_job_ids", "parts": [{"kind": "text"}]}]}]},
+      {"kind": "fields", "title": "Recent observed backup jobs", "fields": [
+        {"kind": "each", "label": "Job ID", "path": "observed_backup_jobs", "parts": [
+          {"kind": "text", "path": "BackupJobId"},
+          {"kind": "text", "path": "State", "before": "; state: "},
+          {"kind": "text", "path": "MessageCategory", "before": "; message category: "}], "fields": [
+          {"kind": "code", "label": "Resource", "path": "ResourceArn"},
+          {"kind": "line", "label": "Created / completed", "parts": [
+            {"kind": "text", "path": "CreationDate"},
+            {"kind": "text", "path": "CompletionDate", "before": " / "}]},
+          {"kind": "text", "label": "Status", "path": "StatusMessage"}]}]},
+      {"kind": "fields", "title": "Backup rules", "count": "rule_count", "fields": [
+        {"kind": "each", "label": "Name", "path": "rules", "parts": [{"kind": "text", "path": "RuleName"}, {"kind": "text", "path": "RuleId", "before": "; ID: "}], "fields": [
+          {"kind": "code", "label": "Target vault", "path": "TargetBackupVaultName"},
+          {"kind": "line", "label": "Schedule", "parts": [
+            {"kind": "text", "path": "ScheduleExpression"},
+            {"kind": "text", "path": "ScheduleExpressionTimezone", "before": "; timezone: "}]},
+          {"kind": "line", "label": "Start / completion windows (minutes)", "parts": [
+            {"kind": "text", "path": "StartWindowMinutes"},
+            {"kind": "text", "path": "CompletionWindowMinutes", "before": " / "}]},
+          {"kind": "line", "label": "Lifecycle transition / deletion (days)", "parts": [
+            {"kind": "text", "path": "Lifecycle.MoveToColdStorageAfterDays"},
+            {"kind": "text", "path": "Lifecycle.DeleteAfterDays", "before": " / "}]},
+          {"kind": "text", "label": "Opt in for continuous backup", "path": "EnableContinuousBackup"},
+          {"kind": "each", "path": "CopyActions", "parts": [
+            {"kind": "code", "path": "DestinationBackupVaultArn", "before": "Copy to "},
+            {"kind": "text", "path": "Lifecycle.DeleteAfterDays", "before": "; delete after: ", "after": " days"}]},
+          {"kind": "each", "path": "RecoveryPointTags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "text", "before": ": "}]}]}]},
+      {"kind": "fields", "title": "Advanced backup settings", "fields": [
+        {"kind": "each", "label": "Resource type", "path": "advanced_backup_settings", "parts": [{"kind": "text", "path": "ResourceType"}], "fields": [
+          {"kind": "each", "path": "BackupOptions", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.protected_resources": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ResourceArn", "path": "ResourceArn"},
+        {"kind": "code", "label": "ResourceName", "path": "ResourceName"},
+        {"kind": "code", "label": "ResourceType", "path": "ResourceType"},
+        {"kind": "code", "label": "LastBackupTime", "path": "LastBackupTime"},
+        {"kind": "code", "label": "LastBackupVaultArn", "path": "LastBackupVaultArn"},
+        {"kind": "code", "label": "LastRecoveryPointArn", "path": "LastRecoveryPointArn"}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.restore_jobs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "RestoreJobId", "path": "RestoreJobId"},
+        {"kind": "code", "label": "Status", "path": "Status"},
+        {"kind": "code", "label": "StatusMessage", "path": "StatusMessage"},
+        {"kind": "code", "label": "ValidationStatus", "path": "ValidationStatus"},
+        {"kind": "code", "label": "ValidationStatusMessage", "path": "ValidationStatusMessage"},
+        {"kind": "code", "label": "CreatedBy.RestoreTestingPlanArn", "path": "CreatedBy.RestoreTestingPlanArn"},
+        {"kind": "code", "label": "SourceResourceArn", "path": "SourceResourceArn"},
+        {"kind": "code", "label": "CreatedResourceArn", "path": "CreatedResourceArn"},
+        {"kind": "code", "label": "RecoveryPointArn", "path": "RecoveryPointArn"},
+        {"kind": "code", "label": "CreationDate", "path": "CreationDate"},
+        {"kind": "code", "label": "CompletionDate", "path": "CompletionDate"},
+        {"kind": "code", "label": "DeletionStatus", "path": "DeletionStatus"}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.restore_testing_plans": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "RestoreTestingPlanArn", "path": "RestoreTestingPlanArn"},
+        {"kind": "code", "label": "ScheduleExpression", "path": "ScheduleExpression"},
+        {"kind": "code", "label": "ScheduleExpressionTimezone", "path": "ScheduleExpressionTimezone"},
+        {"kind": "code", "label": "LastExecutionTime", "path": "LastExecutionTime"},
+        {"kind": "code", "label": "selection_collection_complete", "path": "selection_collection_complete"},
+        {"kind": "code", "label": "results_status", "path": "results_status"},
+        {"kind": "code", "label": "Latest observed restore outcome", "path": "latest_restore_job_status"},
+        {"kind": "code", "label": "Latest observed validation outcome", "path": "latest_validation_status"},
+        {"kind": "code", "label": "Latest observed job ID", "path": "last_observed_restore_job_id"},
+        {"kind": "code", "label": "Last restore job duration (minutes)", "path": "last_observed_restore_duration_minutes"},
+        {"kind": "code", "label": "Restore testing cadence evidence", "path": "restore_testing_schedule_status"},
+        {"kind": "code", "label": "RTO assessment", "path": "rto_assessment_status"},
+        {"kind": "code", "label": "Restore evidence basis", "path": "restore_assurance_basis"}]},
+      {"kind": "fields", "title": "Restore test selections", "fields": [
+        {"kind": "each", "label": "Selection", "path": "selections", "parts": [{"kind": "text", "path": "RestoreTestingSelectionName"}], "fields": [
+          {"kind": "text", "label": "Protected resource type", "path": "ProtectedResourceType"},
+          {"kind": "code", "label": "Role ARN", "path": "IamRoleArn"},
+          {"kind": "text", "label": "Validation window (hours)", "path": "ValidationWindowHours"}]}]},
+      {"kind": "fields", "title": "Observed restore jobs and validation", "fields": [
+        {"kind": "each", "label": "Job", "path": "observed_restore_jobs", "parts": [
+          {"kind": "text", "path": "RestoreJobId"},
+          {"kind": "code", "path": "SourceResourceArn", "before": "; resource: "}], "fields": [
+          {"kind": "line", "label": "Restore status", "parts": [
+            {"kind": "text", "path": "Status"},
+            {"kind": "text", "path": "ValidationStatus", "before": "; validation status: "}]},
+          {"kind": "text", "label": "Status detail", "path": "StatusMessage"},
+          {"kind": "text", "label": "Validation detail", "path": "ValidationStatusMessage"}]}]}
+    ],
+    "unread": []
+  },
+  "services.backup.regions.id.vaults": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Backup vault", "fields": [
+        {"kind": "code", "label": "ARN", "path": "backup_vault_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Type / state", "parts": [
+          {"kind": "text", "path": "vault_type"},
+          {"kind": "text", "path": "vault_state", "before": " / "}]},
+        {"kind": "code", "label": "Encryption key", "path": "encryption_key_arn"},
+        {"kind": "text", "label": "Encryption key type", "path": "encryption_key_type"},
+        {"kind": "text", "label": "Vault Lock enabled", "path": "locked"},
+        {"kind": "text", "label": "Vault access policy state", "path": "access_policy_status"},
+        {"kind": "code", "label": "Vault access policy (HTML-escaped)", "path": "access_policy", "when": "access_policy"},
+        {"kind": "line", "label": "Minimum / maximum retention (days)", "parts": [
+          {"kind": "text", "path": "min_retention_days"},
+          {"kind": "text", "path": "max_retention_days", "before": " / "}]},
+        {"kind": "text", "label": "Lock date", "path": "lock_date"},
+        {"kind": "text", "label": "Recovery points reported by AWS", "path": "number_of_recovery_points"},
+        {"kind": "text", "label": "Creation date", "path": "creation_date"},
+        {"kind": "code", "label": "Source vault", "path": "source_backup_vault_arn"},
+        {"kind": "text", "label": "Creator request ID", "path": "creator_request_id"}]}
+    ],
+    "unread": []
+  }
+}

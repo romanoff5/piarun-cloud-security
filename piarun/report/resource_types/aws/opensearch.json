@@ -1,0 +1,57 @@
+{
+  "services.opensearch.regions.id.domains": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "line", "label": "Engine", "parts": [
+          {"kind": "text", "path": "engine_version"},
+          {"kind": "text", "path": "state", "before": "; state: "},
+          {"kind": "mark", "path": "being_deleted", "text": " (being deleted)"}]},
+        {"kind": "line", "label": "Service software", "parts": [
+          {"kind": "text", "path": "software_version"},
+          {"kind": "text", "path": "software_update_available", "before": "; update available: "},
+          {"kind": "text", "path": "software_update_version", "when": "software_update_version", "before": " "}]}]},
+      {"kind": "fields", "title": "Access", "fields": [
+        {"kind": "code", "label": "Access", "path": "access_status"},
+        {"kind": "line", "label": "Endpoints", "parts": [{"kind": "entries", "path": "endpoints"}]},
+        {"kind": "line", "label": "Custom endpoint", "parts": [
+          {"kind": "code", "path": "custom_endpoint"},
+          {"kind": "code", "path": "custom_endpoint_certificate_arn", "when": "custom_endpoint_certificate_arn", "before": " "}]},
+        {"kind": "line", "label": "VPC", "parts": [
+          {"kind": "code", "path": "vpc_id"},
+          {"kind": "entries", "path": "subnet_ids", "before": "; subnets: "},
+          {"kind": "entries", "path": "security_group_ids", "before": "; security groups: "}]},
+        {"kind": "code", "label": "Access policy", "path": "policy_status"},
+        {"kind": "line", "label": "Fine-grained access control", "parts": [
+          {"kind": "code", "path": "fine_grained_access"},
+          {"kind": "choice", "path": "anonymous_access", "yes": "Enabled", "no": "Disabled", "before": "; anonymous access: "}]},
+        {"kind": "line", "label": "Internal user database", "parts": [
+          {"kind": "choice", "path": "internal_user_database", "yes": "Enabled", "no": "Disabled"},
+          {"kind": "choice", "path": "saml_enabled", "yes": "Enabled", "no": "Disabled", "before": "; SAML: "},
+          {"kind": "choice", "path": "dashboards_cognito_enabled", "yes": "Enabled", "no": "Disabled", "before": "; Cognito for Dashboards: "}]}]},
+      {"kind": "fields", "title": "Encryption", "fields": [
+        {"kind": "line", "label": "At rest", "parts": [
+          {"kind": "code", "path": "encryption_at_rest"},
+          {"kind": "code", "path": "kms_key_id", "when": "kms_key_id", "before": " "}]},
+        {"kind": "code", "label": "Between nodes", "path": "node_to_node_encryption"},
+        {"kind": "line", "label": "HTTPS required", "parts": [
+          {"kind": "code", "path": "https_required"},
+          {"kind": "code", "path": "tls_policy", "before": "; TLS policy: "},
+          {"kind": "text", "path": "tls_status", "before": " (", "after": ")"}]}]},
+      {"kind": "fields", "title": "Logs", "fields": [
+        {"kind": "code", "label": "Audit logs", "path": "audit_logs"},
+        {"kind": "each", "path": "logs", "parts": [
+          {"kind": "name"},
+          {"kind": "choice", "path": "enabled", "yes": "Enabled", "no": "Disabled", "before": ": "},
+          {"kind": "code", "path": "log_group_arn", "when": "log_group_arn", "before": " "}]}]},
+      {"kind": "document", "title": "Access policy", "path": "policy", "optional": true}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["engine_version", "state", "software_version", "software_update_available", "software_update_version", "endpoints", "custom_endpoint", "custom_endpoint_certificate_arn", "vpc_id", "subnet_ids", "security_group_ids", "fine_grained_access", "anonymous_access", "internal_user_database", "saml_enabled", "dashboards_cognito_enabled", "encryption_at_rest", "kms_key_id", "node_to_node_encryption", "https_required", "tls_policy", "audit_logs", "enabled", "log_group_arn", "logs"]},
+      {"status": "policy_status", "read": ["present", "absent", "none", "complete"], "fields": ["policy"]}
+    ]
+  }
+}

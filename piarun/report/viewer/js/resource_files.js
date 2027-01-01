@@ -60,14 +60,23 @@ globalThis.Piarun ??= {}
         json: {write: objects => JSON.stringify(objects), media: 'application/json'},
     }
 
-    /** {name, text, media} of the file for a page with these resources. format: csv or json. */
-    function resourceFile(page, resources, format) {
+    /** Some resources have their name only in the address, for example an address on the internet. key: what this name is. */
+    const withName = (resources, key) => resources.map(resource => ({
+        ...resource, places: key === undefined || resource.places.has(key) ? resource.places : new Map([...resource.places, [key, resource.key]])}))
+
+    /** {name, text, media} of the file for a page with these resources. format: csv or json. key: "place" of the declaration. */
+    function resourceFile(page, resources, format, key) {
         if (isSingle(page.path) && !resources.length) throw new Error('This resource is not in the report.')
         const wrong = resources.find(({fields}) => !isObject(fields))
         if (wrong) throw new Error(`${wrong.path} is no resource with fields.`)
-        const {write, media} = FORMATS[format]
-        return {name: `${safeName(fileName(page, resources))}.${format}`, text: write(withPlaces(resources)), media}
+        return tableFile(fileName(page, resources), withName(resources, key), format)
     }
 
-    Object.assign(Piarun, {resourceFile})
+    /** The same for any rows with {places, fields}. name: without its ending. */
+    function tableFile(name, rows, format) {
+        const {write, media} = FORMATS[format]
+        return {name: `${safeName(name)}.${format}`, text: write(withPlaces(rows)), media}
+    }
+
+    Object.assign(Piarun, {resourceFile, tableFile})
 }

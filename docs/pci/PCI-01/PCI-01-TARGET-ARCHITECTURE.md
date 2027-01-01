@@ -57,12 +57,7 @@ flowchart LR
 - Each part goes through the same steps: written contract, contract tests, implementation, both versions side by side on synthetic data, switch
   with a way back, one release of observation, deletion of the old part and of tests that are proven to be replaced.
 - The provenance tool counts inherited lines for each phase. After PCI-03 CI lets the number only go down. This shows progress, not independence.
-- From PCI-08 there are **two distribution profiles of one codebase**, built from the same commit: `piarun` with AWS, and a multi-provider profile (compatibility
-  distribution) that adds the inherited adapters of the other providers. They share engine, viewer, version and tests; they are not two products. Without this
-  split no artefact could pass the [AWS gate](PCI-01-ROADMAP.md#aws-independence-gate---effort-m), and no provider would have to be removed for it.
-
-### Alternatives
-
+- From PCI-08 there is **one independent distribution**, initially AWS-only. Azure and Kubernetes follow the AWS gate and their own acceptance gates. Deferred providers are not registered, packaged or required. Historical report reading is a data compatibility contract, not a legacy scanner runtime.
 | Option | For | Against | Decision |
 |---|---|---|---|
 | A. Edit inherited files step by step | Smallest steps | The result remains derived from the original; independence cannot be shown | Rejected |
@@ -103,5 +98,10 @@ Prerequisites and tests are in the [roadmap](PCI-01-ROADMAP.md), sizes in the [a
 | C11 inherited AWS rules | Own rules and texts | Four outcomes for every rule, maintained remediation | Ruleset version | Different judgement from users' habits |
 | C14, C15, C16 reporting | `piarun.report` | Atomic files (D-03), one generic renderer, smaller reports | Old renderer reads schema 1 | Details users rely on in old pages |
 | C01, C02, C19 application | `piarun.scan`, own packaging | Clear stages, provider extras | Old command stays installed | Scripts that use internals |
-| C07, C12 Azure and Google Cloud | New adapters and rules | Supported SDKs, real gaps | Compatibility distribution | Size of the work |
-| C08, C12 other four providers | Decided for each after evaluation | Clear state for users | Compatibility distribution | Cost against real use |
+| C07, C12 Azure and Google Cloud | New adapters and rules | Supported SDKs, real gaps | Deferred independent implementation | Size of the work |
+| C08, C12 other four providers | Decided for each after evaluation | Clear state for users | Deferred independent implementation | Cost against real use |
+
+
+## Owner decision — Single Independent Distribution (2027-01-01)
+
+The owner supersedes the former two-distribution and legacy-provider availability requirements. AWS, Azure and Kubernetes are the target supported platforms; GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned, not supported in the target distribution. Preserve current working code until the relevant replacement and retirement gates pass. Do not remove historical report data compatibility, mandatory notices, provenance records or existing acceptance gates. Keep any optional upstream reference checkout outside the tracked source tree or under ignored `/.reference/scoutsuite/`; never package, import or commit it. Existing tracked inherited files require explicit removal after dependency and test migration; ignore rules alone do not untrack them. No history rewrite. See tickets 47–49 and the programme charter.

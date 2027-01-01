@@ -1,0 +1,30 @@
+{
+  "services.securityhub.regions": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Hub subscription", "path": "hub_subscription_status"},
+        {"kind": "text", "label": "Hubs", "path": "hubs_count"}]}
+    ],
+    "unread": []
+  },
+  "services.securityhub.regions.id.hubs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Regional Security Hub", "fields": [
+        {"kind": "code", "label": "Hub ARN", "path": "hub_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Auto-enable controls", "path": "auto_enable_controls"},
+        {"kind": "text", "label": "Control finding generator", "path": "control_finding_generator"},
+        {"kind": "text", "label": "Standards", "path": "standards_count"},
+        {"kind": "text", "label": "Standards inventory complete", "path": "standards_inventory_complete"},
+        {"kind": "each", "path": "standards", "parts": [{"kind": "code", "path": "standards_arn"}, {"kind": "text", "path": "status", "before": ": "}], "fields": [
+          {"kind": "code", "label": "Subscription ARN", "path": "subscription_arn"},
+          {"kind": "text", "label": "Status reason", "path": "status_reason"},
+          {"kind": "text", "label": "Controls updatable", "path": "standards_controls_updatable"},
+          {"kind": "text", "label": "Provider", "path": "provider"}]}]}
+    ],
+    "unread": []
+  }
+}

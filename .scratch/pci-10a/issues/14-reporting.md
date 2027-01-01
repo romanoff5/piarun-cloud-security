@@ -2,12 +2,15 @@
 
 Status: blocked
 Parent: [Ticket 58](../../pci-01r/issues/58-kubernetes-evaluation.md). Size: M.
-Dependencies: [PCI-10A.13](13-engine.md).
+Dependencies: [PCI-10A.13](13-engine.md); source-integration gates (including licence compatibility and AWS-only exclusion) for (A); [AWS Independence Gate](../../pci-01r/issues/49-aws-gate.md) for (B).
 Charter: [PCI programme charter](../../pci-programme/spec.md). This slice records independent behavior, compatibility and provenance evidence.
 
 ## Scope
 
-Prepare isolated report/CLI/package tests and integration proposals; production shared changes only after ticket 49 and coordination.
+Split into two distinct milestones without renumbering this ticket (2027-01-02 owner decision):
+
+- **A. Inactive source integration into `main`:** prepare and verify isolated report/CLI/package boundaries, AWS-only wheel/sdist/image exclusion (including `constraints/combined-py314.txt` pinning `kubernetes==37.0.3` and five transitive dependencies), and resolve the open GPL-2.0-only / Apache-2.0 SDK licence question. Dynamic imports, optional dependencies or exclusion from the AWS-only distribution do not by themselves establish licence compatibility.
+- **B. Production activation / supported-distribution inclusion:** production shared registration, CLI wiring, supported distribution inclusion and post-gate cross-provider checks remain blocked by ticket 49 and ticket 48.
 
 ## Out of scope
 
@@ -15,7 +18,7 @@ Unrelated providers, inherited implementation reuse, live assessments, remediati
 
 ## Implementation requirements
 
-Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and [execution plan](../execution-plan.md). Before ticket 49 only isolated preparation is permitted.
+Follow [PCI-10A](../spec.md), [AGENTS.md](../../../AGENTS.md) and [execution plan](../execution-plan.md). Under the 2027-01-02 owner decision, inactive source integration is separated from production activation; earlier blanket wording prohibiting any merge before ticket 49 is superseded for inactive source only, while source-integration gates (including licence compatibility and AWS-only exclusion) remain mandatory for (A) and ticket 49 remains mandatory for (B).
 
 ## Acceptance criteria and required tests
 
@@ -64,3 +67,10 @@ PCI-10A.14 acceptance stay blocked. [PCI-10A.15](15-review.md) depends on both P
 Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. The isolated report, command line, browser and wheel checks pass again after the merge with
 `main`, with the versions of the CI. The filter of [PCI-10A.32](32-scanner-filter.md) now supplies the evidence; the command line has to ask for it. See the
 [follow-up review](../followup-review.md#what-still-blocks-the-integration).
+
+## State on 2027-01-02 (owner strategy update)
+
+Separated into (A) inactive source integration and (B) production activation under the 2027-01-02 owner decision:
+
+- **(A) Source-integration blockers:** unresolved GPL-2.0-only / Apache-2.0 `kubernetes==37.0.3` licence compatibility question ([compatibility matrix](../compatibility-v1.md#dependency-licensing-and-advisories)), review of the shared `constraints/combined-py314.txt` pin change (`kubernetes==37.0.3` plus `aiohttp-retry`, `annotated-types`, `pydantic`, `pydantic-core`, `typing-inspection`), AWS-only wheel/sdist/image exclusion proof, and full offline/cross-provider CI on the integration candidate SHA (historical run `53164325896` on `4e28d9ba5` does not cover the synchronised commit).
+- **(B) Production-activation blockers:** [ticket 49](../../pci-01r/issues/49-aws-gate.md) (after ticket 48), CLI registration of the PCI-10A.32 filter, historical report restoration/compatibility, installed-artifact acceptance and separate owner approval.

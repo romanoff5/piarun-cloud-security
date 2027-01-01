@@ -1,0 +1,60 @@
+{
+  "services.kms.regions.id.keys": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "date", "label": "Creation Date", "path": "creation_date"},
+        {"kind": "choice", "label": "Status", "path": "key_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Origin", "path": "origin"},
+        {"kind": "code", "label": "Key Manager", "path": "key_manager"},
+        {"kind": "choice", "label": "Rotation", "path": "rotation_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "P5-D key policy collection", "path": "policy_collection_status"},
+        {"kind": "code", "label": "P5-D grants collection", "path": "grants_collection_status"}]},
+      {"kind": "fields", "title": "Aliases", "count": "aliases", "fields": [
+        {"kind": "each", "path": "aliases", "parts": [{"kind": "code", "path": "name"}]}]},
+      {"kind": "fields", "title": "Grants", "count": "grants_count", "fields": [
+        {"kind": "each", "label": "Name", "path": "grants", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "code", "label": "arn", "path": "arn"},
+          {"kind": "list", "label": "constraints", "fields": [
+            {"kind": "list", "label": "EncryptionContextEquals", "when": "constraints.EncryptionContextEquals", "fields": [
+              {"kind": "flat", "path": "constraints.EncryptionContextEquals"}]},
+            {"kind": "list", "label": "EncryptionContextSubset", "when": "constraints.EncryptionContextSubset", "fields": [
+              {"kind": "flat", "path": "constraints.EncryptionContextSubset"}]},
+            {"kind": "code", "label": "SourceArn", "path": "constraints.SourceArn", "when": "constraints.SourceArn"}]},
+          {"kind": "code", "label": "create_date", "path": "create_date"},
+          {"kind": "code", "label": "grant_id", "path": "grant_id"},
+          {"kind": "code", "label": "grantee_principal", "path": "grantee_principal"},
+          {"kind": "code", "label": "issuing_account", "path": "issuing_account"},
+          {"kind": "code", "label": "key_id", "path": "key_id"},
+          {"kind": "line", "label": "operations", "parts": [{"kind": "entries", "path": "operations"}]},
+          {"kind": "code", "label": "retiring_principal", "path": "retiring_principal"}]}]},
+      {"kind": "document", "title": "Key Policy", "path": "policy"},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "Cross-account policy/grant", "path": "p5d_cross_account_status", "when": "p5d_cross_account_status"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]}
+    ],
+    "unread": [
+      {"status": "rotation_status", "read": ["enabled", "disabled", "aws_managed", "not_supported"], "fields": ["rotation_enabled"]},
+      {"status": "policy_collection_status", "read": ["success", "complete", "absent"], "fields": ["policy"]},
+      {"status": "grants_collection_status", "fields": ["grants", "grants_count"]},
+      {"fields": ["key_enabled"]}
+    ]
+  }
+}

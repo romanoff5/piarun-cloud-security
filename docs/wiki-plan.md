@@ -1,3 +1,5 @@
+> **Distribution strategy update (2027-01-01):** One independent distribution replaces the former compatibility plan. AWS first; Azure and Kubernetes after acceptance. GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are deferred, unsupported in the target product. Any legacy CLI entries below describe the transitional checkout only, not a supported target contract.
+
 # User documentation and Wiki plan
 
 Publish product-oriented documentation in English. Maintain versioned Markdown in the main repository as the source of truth;

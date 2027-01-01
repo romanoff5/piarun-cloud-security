@@ -1,0 +1,77 @@
+{
+  "services.apigateway.regions.id.apis": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Protocol", "path": "protocol"},
+        {"kind": "text", "label": "Description", "path": "description"},
+        {"kind": "text", "label": "Created", "path": "created"},
+        {"kind": "line", "label": "Endpoint types", "parts": [{"kind": "entries", "path": "endpoint_types"}]},
+        {"kind": "line", "label": "VPC endpoints", "parts": [{"kind": "entries", "path": "vpc_endpoint_ids"}]},
+        {"kind": "choice", "label": "Default execute-api endpoint", "path": "default_endpoint_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Authorization", "path": "authorization_status"},
+        {"kind": "code", "label": "Resource policy", "path": "policy_status"},
+        {"kind": "line", "label": "Route list", "parts": [
+          {"kind": "code", "path": "routes_status"},
+          {"kind": "code", "path": "stages_status", "before": "; stage list: "}]},
+        {"kind": "each", "label": "AWS warning", "path": "warnings", "parts": [{"kind": "text"}]},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]},
+      {"kind": "fields", "title": "Routes without authorization", "when": "open_routes", "fields": [
+        {"kind": "each", "path": "open_routes", "when": "open_routes"}]},
+      {"kind": "fields", "title": "Stages", "count": "stages", "fields": [
+        {"kind": "each", "path": "stages", "parts": [{"kind": "text", "path": "name", "before": "Stage "}], "fields": [
+          {"kind": "code", "label": "ARN", "path": "arn"},
+          {"kind": "line", "label": "Logging", "parts": [
+            {"kind": "code", "path": "logging_status"},
+            {"kind": "code", "path": "access_log_destination", "before": "; access log: "}]},
+          {"kind": "list", "label": "Execution log levels", "fields": [
+            {"kind": "each", "path": "execution_log_levels", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]}]},
+          {"kind": "line", "label": "Data tracing", "parts": [
+            {"kind": "code", "path": "data_trace_status"},
+            {"kind": "entries", "path": "data_trace_methods", "when": "data_trace_methods", "before": " "}]},
+          {"kind": "line", "label": "Web ACL", "parts": [
+            {"kind": "code", "path": "waf_status"},
+            {"kind": "code", "path": "web_acl_arn", "when": "web_acl_arn", "before": " "}]},
+          {"kind": "line", "label": "Response cache", "parts": [
+            {"kind": "code", "path": "cache_status"},
+            {"kind": "entries", "path": "unencrypted_cache_methods", "when": "unencrypted_cache_methods", "before": " "}]},
+          {"kind": "list", "label": "Throttling", "fields": [
+            {"kind": "each", "path": "throttling", "parts": [
+              {"kind": "name"},
+              {"kind": "text", "path": "rate", "before": ": "},
+              {"kind": "text", "path": "burst", "before": " per second, burst "}]}]},
+          {"kind": "code", "label": "Client certificate", "path": "client_certificate_id"},
+          {"kind": "line", "label": "Stage variables (names only)", "parts": [{"kind": "entries", "path": "variable_names"}]}]}]},
+      {"kind": "fields", "title": "Routes", "fields": [
+        {"kind": "each", "path": "routes", "parts": [
+          {"kind": "code", "path": "route"},
+          {"kind": "text", "path": "authorization", "before": ": "},
+          {"kind": "code", "path": "authorizer_id", "before": " "},
+          {"kind": "mark", "path": "api_key_required", "text": " API key"}]}]},
+      {"kind": "document", "title": "Resource policy", "path": "policy", "optional": true}
+    ],
+    "unread": [
+      {"status": "policy_status", "read": ["present", "absent", "none", "complete"], "fields": ["policy"]}
+    ]
+  },
+  "services.apigateway.regions.id.domains": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "line", "label": "Endpoint types", "parts": [{"kind": "entries", "path": "endpoint_types"}]},
+        {"kind": "line", "label": "Security policy", "parts": [
+          {"kind": "code", "path": "security_policy"},
+          {"kind": "text", "path": "tls_status", "before": " (", "after": ")"}]},
+        {"kind": "code", "label": "Mutual TLS truststore", "path": "mutual_tls_truststore"},
+        {"kind": "line", "label": "Certificates", "parts": [{"kind": "entries", "path": "certificate_arns"}]},
+        {"kind": "code", "label": "Target", "path": "target"},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  }
+}

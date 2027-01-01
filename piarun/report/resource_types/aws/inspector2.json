@@ -1,0 +1,55 @@
+{
+  "services.inspector2.regions.id.accounts": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Account", "path": "account_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Inspector status", "path": "status"},
+        {"kind": "text", "label": "EC2", "path": "scan_types.ec2.status"},
+        {"kind": "text", "label": "ECR", "path": "scan_types.ecr.status"},
+        {"kind": "text", "label": "Lambda", "path": "scan_types.lambda.status"},
+        {"kind": "text", "label": "Lambda code", "path": "scan_types.lambdaCode.status"},
+        {"kind": "text", "label": "Coverage enumeration", "path": "coverage_summary.status"},
+        {"kind": "text", "label": "Inspector records collected", "path": "coverage_summary.collected_records"},
+        {"kind": "text", "label": "Inspector API statistical total", "path": "coverage_summary.inspector_reported_records"},
+        {"kind": "text", "label": "Organization role", "path": "organization.role"},
+        {"kind": "text", "label": "Organization assessment", "path": "organization.status"},
+        {"kind": "text", "label": "Delegated administrator", "path": "organization.delegated_admin_account_id"},
+        {"kind": "text", "label": "Inspector member accounts", "path": "organization.members_count"},
+        {"kind": "text", "label": "Code Repository", "path": "scan_types.codeRepository.status"}]}
+    ],
+    "unread": []
+  },
+  "services.inspector2.regions.id.coverage": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Resource ID", "path": "resource_id"},
+        {"kind": "text", "label": "Type", "path": "resource_type"},
+        {"kind": "text", "label": "Account", "path": "account_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Scan type", "path": "scan_type"},
+        {"kind": "text", "label": "Scan status", "path": "scan_status"},
+        {"kind": "text", "label": "Reason", "path": "scan_reason"}]}
+    ],
+    "unread": []
+  },
+  "services.inspector2.regions.id.organization.members": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Account", "path": "account_id"},
+        {"kind": "text", "label": "Delegated administrator", "path": "delegated_admin_account_id"},
+        {"kind": "text", "label": "Relationship", "path": "relationship_status"},
+        {"kind": "text", "label": "Account scan state", "path": "account_status"},
+        {"kind": "text", "label": "Relationship updated", "path": "updated_at"},
+        {"kind": "text", "label": "EC2 scanning", "path": "scan_types.ec2"},
+        {"kind": "text", "label": "ECR scanning", "path": "scan_types.ecr"},
+        {"kind": "text", "label": "Lambda scanning", "path": "scan_types.lambda"},
+        {"kind": "text", "label": "Lambda Code scanning", "path": "scan_types.lambdaCode"},
+        {"kind": "text", "label": "Code Repository scanning", "path": "scan_types.codeRepository"}]}
+    ],
+    "unread": []
+  }
+}

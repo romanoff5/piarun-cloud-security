@@ -83,3 +83,6 @@ report-*
 # P4-F local identities and evidence snapshots (never commit client material)
 *.snapshot-key
 *.p4f.snapshot.json
+
+# Local upstream reference only; never commit or package
+/.reference/

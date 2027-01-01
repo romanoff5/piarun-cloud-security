@@ -1,0 +1,132 @@
+{
+  "services.vpc.regions.id.flow_logs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Name", "path": "name"},
+        {"kind": "code", "label": "Resource ID", "path": "resource_id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "date", "label": "Creation Time", "path": "creation_time"},
+        {"kind": "code", "label": "Flow Log Status", "path": "flow_log_status"},
+        {"kind": "code", "label": "Deliver Logs Status", "path": "deliver_logs_status"},
+        {"kind": "code", "label": "Deliver Logs Error Message", "path": "deliver_logs_error_message"},
+        {"kind": "code", "label": "Traffic Type", "path": "traffic_type"},
+        {"kind": "code", "label": "Log Destination Type", "path": "log_destination_type"},
+        {"kind": "code", "label": "Log Destination", "path": "log_destination"},
+        {"kind": "code", "label": "Delivery Role", "path": "deliver_logs_permission_arn"},
+        {"kind": "code", "label": "Log Format", "path": "log_format"},
+        {"kind": "code", "label": "Max Aggregation Interval", "path": "max_aggregation_interval"}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "code", "path": "Key"}, {"kind": "code", "path": "Value", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.vpc.regions.id.peering_connections": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "text", "label": "Status", "path": "Status.Message"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Widest route in this Region", "path": "peering_route_status"},
+        {"kind": "each", "path": "peering_routes", "when": "peering_routes", "parts": [
+          {"kind": "code", "path": "route_table_id"},
+          {"kind": "text", "path": "vpc_id", "before": " ("},
+          {"kind": "code", "path": "destination", "before": "): "},
+          {"kind": "text", "path": "scope", "before": " - "}]}]},
+      {"kind": "fields", "title": "Requester VPC", "fields": [
+        {"kind": "code", "label": "Account ID", "path": "RequesterVpcInfo.OwnerId"},
+        {"kind": "code", "label": "VPC ID", "path": "RequesterVpcInfo.VpcId"},
+        {"kind": "code", "label": "CIDR", "path": "RequesterVpcInfo.CidrBlock"},
+        {"kind": "list", "label": "Peering options", "when": "RequesterVpcInfo.PeeringOptions", "fields": [
+          {"kind": "choice", "label": "AllowDnsResolutionFromRemoteVpc", "path": "RequesterVpcInfo.PeeringOptions.AllowDnsResolutionFromRemoteVpc", "yes": "Enabled", "no": "Disabled"},
+          {"kind": "choice", "label": "AllowEgressFromLocalClassicLinkToRemoteVpc", "path": "RequesterVpcInfo.PeeringOptions.AllowEgressFromLocalClassicLinkToRemoteVpc", "yes": "Enabled", "no": "Disabled"},
+          {"kind": "choice", "label": "AllowEgressFromLocalVpcToRemoteClassicLink", "path": "RequesterVpcInfo.PeeringOptions.AllowEgressFromLocalVpcToRemoteClassicLink", "yes": "Enabled", "no": "Disabled"}]}]},
+      {"kind": "fields", "title": "Accepter VPC", "fields": [
+        {"kind": "code", "label": "Account ID", "path": "AccepterVpcInfo.OwnerId"},
+        {"kind": "code", "label": "VPC ID", "path": "AccepterVpcInfo.VpcId"},
+        {"kind": "code", "label": "CIDR", "path": "AccepterVpcInfo.CidrBlock"},
+        {"kind": "list", "label": "Peering options", "when": "AccepterVpcInfo.PeeringOptions", "fields": [
+          {"kind": "choice", "label": "AllowDnsResolutionFromRemoteVpc", "path": "AccepterVpcInfo.PeeringOptions.AllowDnsResolutionFromRemoteVpc", "yes": "Enabled", "no": "Disabled"},
+          {"kind": "choice", "label": "AllowEgressFromLocalClassicLinkToRemoteVpc", "path": "AccepterVpcInfo.PeeringOptions.AllowEgressFromLocalClassicLinkToRemoteVpc", "yes": "Enabled", "no": "Disabled"},
+          {"kind": "choice", "label": "AllowEgressFromLocalVpcToRemoteClassicLink", "path": "AccepterVpcInfo.PeeringOptions.AllowEgressFromLocalVpcToRemoteClassicLink", "yes": "Enabled", "no": "Disabled"}]}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "Tags", "parts": [{"kind": "code", "path": "Key"}, {"kind": "code", "path": "Value", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.vpc.regions.id.vpcs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Owner account", "path": "owner_id"},
+        {"kind": "code", "label": "State", "path": "state"},
+        {"kind": "code", "label": "CIDR Block", "path": "cidr_block"},
+        {"kind": "code", "label": "Default", "path": "default"},
+        {"kind": "code", "label": "Flow log for rejected traffic", "path": "flow_log_status"},
+        {"kind": "code", "label": "P4-A default VPC gateway usage", "path": "default_vpc_gateway_status"},
+        {"kind": "code", "label": "IGW count", "path": "default_vpc_igw_count"},
+        {"kind": "code", "label": "ENI count (includes managed ENIs)", "path": "default_vpc_eni_count"},
+        {"kind": "note", "text": "No ENIs is a possible unused VPC, not proof it can safely be deleted."}]},
+      {"kind": "fields", "title": "Network ACLs", "count": "network_acls", "fields": [
+        {"kind": "each", "path": "network_acls", "parts": [
+          {"kind": "link", "path": "id", "type": "services.vpc.regions.id.vpcs.id.network_acls", "name": "name"}]}]},
+      {"kind": "fields", "title": "Instances", "count": "instances", "fields": [
+        {"kind": "each", "path": "instances", "link": "services.ec2.regions.id.vpcs.id.instances"}]},
+      {"kind": "fields", "title": "Flow logs", "count": "flow_logs", "fields": [
+        {"kind": "each", "path": "flow_logs", "link": "services.vpc.regions.id.flow_logs"}]},
+      {"kind": "fields", "title": "Peering Connections", "count": "peering_connections", "fields": [
+        {"kind": "each", "path": "peering_connections", "link": "services.vpc.regions.id.peering_connections", "also": ["Status.Message", "AccepterVpcInfo.OwnerId"]}]}
+    ],
+    "unread": [
+      {"fields": ["default"]}
+    ]
+  },
+  "services.vpc.regions.id.vpcs.id.network_acls": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Default", "path": "IsDefault"},
+        {"kind": "line", "label": "SSH/RDP from any address", "parts": [
+          {"kind": "code", "path": "remote_admin_ingress_status"},
+          {"kind": "entries", "path": "remote_admin_open_ports", "when": "remote_admin_open_ports", "before": " (", "after": ")"}]}]},
+      {"kind": "table", "title": "Egress rules", "path": "rules.egress", "columns": [
+        {"kind": "name", "label": "Rule number"},
+        {"kind": "text", "path": "port_range", "label": "Port"},
+        {"kind": "text", "path": "protocol", "label": "Protocol"},
+        {"kind": "text", "path": "CidrBlock", "label": "IP address"},
+        {"kind": "text", "path": "RuleAction", "label": "Action"}]},
+      {"kind": "table", "title": "Ingress rules", "path": "rules.ingress", "columns": [
+        {"kind": "name", "label": "Rule number"},
+        {"kind": "text", "path": "port_range", "label": "Port"},
+        {"kind": "text", "path": "protocol", "label": "Protocol"},
+        {"kind": "text", "path": "CidrBlock", "label": "IP address"},
+        {"kind": "text", "path": "RuleAction", "label": "Action"}]},
+      {"kind": "fields", "title": "Associated Subnets", "fields": [
+        {"kind": "each", "path": "Associations", "parts": [{"kind": "link", "path": "SubnetId", "type": "services.vpc.regions.id.vpcs.id.subnets"}]}]}
+    ],
+    "unread": []
+  },
+  "services.vpc.regions.id.vpcs.id.subnets": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Name", "path": "name"},
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "VPC ID", "path": "VpcId"},
+        {"kind": "code", "label": "Availability Zone", "path": "AvailabilityZone"},
+        {"kind": "code", "label": "CIDR Block", "path": "CidrBlock"},
+        {"kind": "text", "label": "IPv6 CIDR Block", "path": "CidrBlockv6"},
+        {"kind": "choice", "label": "Public IP on Launch", "path": "MapPublicIpOnLaunch", "yes": "Enabled", "no": "Disabled"}]},
+      {"kind": "fields", "title": "Instances", "count": "instances", "fields": [
+        {"kind": "each", "path": "instances", "link": "services.ec2.regions.id.vpcs.id.instances"}]},
+      {"kind": "fields", "title": "Flow logs", "count": "flow_logs", "fields": [{"kind": "each", "path": "flow_logs"}]}
+    ],
+    "unread": []
+  }
+}

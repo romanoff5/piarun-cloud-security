@@ -1,0 +1,86 @@
+{
+  "services.cognito.regions.id.identity_pools": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Configuration read", "parts": [
+          {"kind": "code", "path": "configuration_status"},
+          {"kind": "code", "path": "roles_status", "before": "; roles read: "}]},
+        {"kind": "line", "label": "Guest access", "parts": [
+          {"kind": "code", "path": "guest_access"},
+          {"kind": "code", "path": "guest_role_arn", "before": "; guest role: "}]},
+        {"kind": "code", "label": "Role for signed-in users", "path": "authenticated_role_arn"},
+        {"kind": "code", "label": "Basic (classic) flow", "path": "classic_flow"},
+        {"kind": "each", "path": "role_mappings", "parts": [
+          {"kind": "name", "before": "Role mapping for "},
+          {"kind": "text", "path": "Type", "before": ": "},
+          {"kind": "text", "path": "AmbiguousRoleResolution", "before": "; if ambiguous: "}], "fields": [
+          {"kind": "each", "path": "RulesConfiguration.Rules", "when": "RulesConfiguration.Rules", "parts": [
+            {"kind": "text", "path": "Claim"},
+            {"kind": "text", "path": "MatchType", "when": "MatchType", "before": " "},
+            {"kind": "text", "path": "Value", "before": " "},
+            {"kind": "code", "path": "RoleARN", "before": " gives "}]}]},
+        {"kind": "each", "label": "User pool", "path": "user_pool_providers", "parts": [
+          {"kind": "code", "path": "name"},
+          {"kind": "code", "path": "client_id", "before": ", client "},
+          {"kind": "choice", "path": "server_side_token_check", "yes": "Enabled", "no": "Disabled", "before": "; token check at the server: "}]},
+        {"kind": "each", "path": "login_providers", "parts": [{"kind": "name", "before": "Login provider "}, {"kind": "code", "before": ": "}]},
+        {"kind": "line", "label": "OpenID Connect providers", "parts": [{"kind": "entries", "path": "openid_provider_arns"}]},
+        {"kind": "line", "label": "SAML providers", "parts": [{"kind": "entries", "path": "saml_provider_arns"}]},
+        {"kind": "code", "label": "Developer provider", "path": "developer_provider"},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["guest_access", "guest_role_arn", "authenticated_role_arn", "classic_flow", "role_mappings", "user_pool_providers", "login_providers", "openid_provider_arns", "saml_provider_arns", "developer_provider", "tags"]}
+    ]
+  },
+  "services.cognito.regions.id.user_pools": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "line", "label": "Created", "parts": [
+          {"kind": "text", "path": "created"},
+          {"kind": "text", "path": "modified", "before": "; changed: "}]},
+        {"kind": "line", "label": "Feature plan", "parts": [
+          {"kind": "text", "path": "tier"},
+          {"kind": "text", "path": "estimated_users", "before": "; users (estimate): "}]},
+        {"kind": "line", "label": "Domain", "parts": [
+          {"kind": "code", "path": "domain"},
+          {"kind": "code", "path": "custom_domain", "when": "custom_domain", "before": " "}]},
+        {"kind": "line", "label": "Multi-factor authentication", "parts": [
+          {"kind": "code", "path": "mfa_status"},
+          {"kind": "entries", "path": "first_factors", "before": "; first factors: "}]},
+        {"kind": "line", "label": "Password policy", "parts": [
+          {"kind": "code", "path": "password_policy_status"},
+          {"kind": "text", "path": "password_policy.MinimumLength", "before": "; minimum length "},
+          {"kind": "text", "path": "password_policy.TemporaryPasswordValidityDays", "before": "; temporary passwords valid for ", "after": " days"}]},
+        {"kind": "each", "label": "Password policy", "path": "password_weaknesses", "parts": [{"kind": "text"}]},
+        {"kind": "code", "label": "Threat protection", "path": "threat_protection"},
+        {"kind": "code", "label": "Self-registration", "path": "self_registration"},
+        {"kind": "code", "label": "Deletion protection", "path": "deletion_protection"},
+        {"kind": "line", "label": "Sign-in names", "parts": [
+          {"kind": "entries", "path": "sign_in_attributes"},
+          {"kind": "entries", "path": "verified_attributes", "before": "; verified: "},
+          {"kind": "entries", "path": "verified_before_update", "before": "; verified before a change: "}]},
+        {"kind": "line", "label": "Account recovery", "parts": [{"kind": "entries", "path": "recovery_mechanisms"}]},
+        {"kind": "line", "label": "Email sender", "parts": [
+          {"kind": "code", "path": "email_sender"},
+          {"kind": "code", "path": "email_source_arn", "when": "email_source_arn", "before": " "},
+          {"kind": "code", "path": "sms_role_arn", "before": "; SMS role: "}]},
+        {"kind": "code", "label": "Key", "path": "kms_key_id"},
+        {"kind": "each", "path": "lambda_triggers", "parts": [{"kind": "name", "before": "Lambda trigger "}, {"kind": "code", "before": ": "}]},
+        {"kind": "code", "label": "App clients, list", "path": "clients_status"},
+        {"kind": "each", "label": "App client", "path": "clients", "parts": [{"kind": "text", "path": "name"}, {"kind": "code", "path": "id", "when": "id", "before": " "}]},
+        {"kind": "note", "text": "The settings of app clients are not assessed, because AWS returns them only together with the client secret."},
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name", "before": "Tag "}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["modified", "tier", "estimated_users", "domain", "custom_domain", "first_factors", "password_policy.MinimumLength", "password_policy.TemporaryPasswordValidityDays", "password_weaknesses", "threat_protection", "self_registration", "deletion_protection", "sign_in_attributes", "verified_attributes", "verified_before_update", "recovery_mechanisms", "email_sender", "email_source_arn", "sms_role_arn", "kms_key_id", "lambda_triggers", "clients", "tags"]}
+    ]
+  }
+}

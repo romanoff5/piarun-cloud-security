@@ -1,0 +1,43 @@
+{
+  "services.config.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "present", "label": "AWS Config Recorder enabled", "path": "recorders", "yes": "true", "no": "false"}]},
+      {"kind": "fields", "title": "Recorders", "count": "recorders_count", "fields": [
+        {"kind": "each", "path": "recorders", "parts": [{"kind": "named", "type": "services.config.regions.id.recorders", "name": "name"}]}]},
+      {"kind": "fields", "title": "Rules", "count": "rules_count", "fields": [
+        {"kind": "each", "path": "rules", "parts": [{"kind": "named", "type": "services.config.regions.id.rules", "name": "name"}]}]}
+    ],
+    "unread": [
+      {"status": "recorders_inventory_status", "fields": ["recorders", "recorders_count"]}
+    ]
+  },
+  "services.config.regions.id.recorders": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Enabled", "path": "enabled"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Role ARN", "path": "role_ARN"},
+        {"kind": "text", "label": "Last Status", "path": "last_status"},
+        {"kind": "text", "label": "Last Start Time", "path": "last_start_time"},
+        {"kind": "text", "label": "Last Status Change Time", "path": "last_status_change_time"}]}
+    ],
+    "unread": [
+      {"fields": ["enabled", "last_status"]}
+    ]
+  },
+  "services.config.regions.id.rules": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Description", "path": "description"},
+        {"kind": "text", "label": "State", "path": "state"}]}
+    ],
+    "unread": []
+  }
+}

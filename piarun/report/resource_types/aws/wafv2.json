@@ -1,0 +1,75 @@
+{
+  "services.wafv2.regions": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "text", "label": "Web ACLs", "path": "web_acls_count"}]}
+    ],
+    "unread": []
+  },
+  "services.wafv2.regions.id.web_acls": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "WAFv2 Web ACL", "fields": [
+        {"kind": "code", "label": "Web ACL ARN", "path": "web_acl_arn"},
+        {"kind": "code", "label": "Web ACL ID", "path": "web_acl_id"},
+        {"kind": "line", "label": "Region", "parts": [{"kind": "place", "path": "regions"}, {"kind": "text", "path": "scope", "before": "; Scope: "}]},
+        {"kind": "text", "label": "Default action", "path": "default_action"},
+        {"kind": "text", "label": "Rule count", "path": "rule_count"},
+        {"kind": "text", "label": "Managed by Firewall Manager", "path": "managed_by_firewall_manager"},
+        {"kind": "text", "label": "Logging status", "path": "logging_status"},
+        {"kind": "text", "label": "Association state", "path": "association_status"},
+        {"kind": "text", "label": "Association scope complete", "path": "association_scope_complete"},
+        {"kind": "text", "label": "Confirmed associated resources", "path": "associated_resource_count"}]},
+      {"kind": "fields", "title": "Associated resources", "fields": [
+        {"kind": "each", "path": "associated_resources", "parts": [
+          {"kind": "text", "path": "resource_type"},
+          {"kind": "code", "path": "resource_arn", "before": ": "}], "fields": [
+          {"kind": "line", "label": "CloudFront ID", "when": "distribution_id", "parts": [
+            {"kind": "code", "path": "distribution_id"},
+            {"kind": "code", "path": "domain_name", "before": "; Domain: "},
+            {"kind": "text", "path": "distribution_status", "before": "; Status: "}]}]}]},
+      {"kind": "fields", "title": "Types checked", "fields": [
+        {"kind": "each", "path": "checked_resource_types", "parts": [{"kind": "text"}]}]},
+      {"kind": "fields", "title": "Association checks incomplete", "fields": [
+        {"kind": "each", "path": "unknown_resource_types", "parts": [{"kind": "text"}]}]},
+      {"kind": "fields", "title": "Rule inventory", "fields": [
+        {"kind": "each", "label": "Rule", "path": "rules", "parts": [
+          {"kind": "text", "path": "name"},
+          {"kind": "text", "path": "priority", "before": " (priority ", "after": ")"}], "fields": [
+          {"kind": "line", "label": "Statement types", "parts": [{"kind": "entries", "path": "statement_types"}]},
+          {"kind": "line", "label": "Managed rule group", "parts": [
+            {"kind": "text", "path": "managed_group_vendor"},
+            {"kind": "text", "path": "managed_group_name", "before": " / "}]},
+          {"kind": "code", "label": "Referenced group ARN", "path": "rule_group_arn"}]}]},
+      {"kind": "fields", "title": "Logging destinations", "fields": [{"kind": "each", "path": "log_destinations"}]},
+      {"kind": "fields", "title": "Cross-service coverage (M10-Q)", "fields": [
+        {"kind": "text", "label": "Independent target observation", "path": "m10q_protected_targets.state"},
+        {"kind": "text", "label": "Actual request traffic independently verified", "path": "m10q_protected_targets.traffic_routing_through_waf_verified"},
+        {"kind": "text", "label": "Target resource existence observed", "path": "m10q_protected_targets.independent_target_existence_confirmed"},
+        {"kind": "text", "label": "Independent WAF attachment verified", "path": "m10q_protected_targets.independent_waf_attachment_verified"},
+        {"kind": "text", "label": "WAF-observed requests (not proof of complete ingress coverage)", "path": "m10q_protected_targets.observed_request_processing"},
+        {"kind": "line", "label": "CloudWatch evidence", "parts": [
+          {"kind": "text", "path": "operational_traffic.status"},
+          {"kind": "text", "path": "operational_traffic.completeness", "before": ", completeness: "}]},
+        {"kind": "line", "label": "UTC window", "parts": [
+          {"kind": "text", "path": "operational_traffic.window_start"},
+          {"kind": "text", "path": "operational_traffic.window_end", "before": " – "}]},
+        {"kind": "line", "label": "Allowed / blocked / counted", "parts": [
+          {"kind": "text", "path": "operational_traffic.metrics.AllowedRequests"},
+          {"kind": "text", "path": "operational_traffic.metrics.BlockedRequests", "before": " / "},
+          {"kind": "text", "path": "operational_traffic.metrics.CountedRequests", "before": " / "}]},
+        {"kind": "line", "label": "CAPTCHA / challenge", "parts": [
+          {"kind": "text", "path": "operational_traffic.metrics.CaptchaRequests"},
+          {"kind": "text", "path": "operational_traffic.metrics.ChallengeRequests", "before": " / "}]},
+        {"kind": "each", "label": "Telemetry", "path": "operational_traffic.reasons", "parts": [{"kind": "text"}]},
+        {"kind": "text", "label": "Real request inspection verified", "path": "m10q_protected_targets.inspection_applied_to_requests_verified"},
+        {"kind": "text", "label": "WAF attachment evidence", "path": "m10q_protected_targets.association_evidence_source"},
+        {"kind": "each", "label": "Discovered target", "path": "m10q_protected_targets.verified_resource_arns"},
+        {"kind": "each", "label": "WAF association ARN", "path": "m10q_protected_targets.waf_association_arns"},
+        {"kind": "text", "label": "Scope", "path": "m10q_protected_targets.scope_note"}]}
+    ],
+    "unread": []
+  }
+}

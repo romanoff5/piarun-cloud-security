@@ -1,0 +1,117 @@
+{
+  "services.ssm.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "SSM document public-sharing control", "fields": [
+        {"kind": "code", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Account/Region setting", "path": "document_public_sharing_setting_status"},
+        {"kind": "code", "label": "Document sharing inventory", "path": "document_sharing_collection_status"},
+        {"kind": "note", "text": "Allowing future public shares is not equivalent to an already public document. An unknown setting does not prove the block is enabled."}]}
+    ],
+    "unread": []
+  },
+  "services.ssm.regions.id.documents": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "SSM document sharing", "fields": [
+        {"kind": "code", "label": "Document name", "path": "name"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Public sharing", "path": "public_sharing_status"},
+        {"kind": "note", "text": "Public sharing exposes document content to other AWS accounts; it does not grant execution permissions by itself."}]}
+    ],
+    "unread": []
+  },
+  "services.ssm.regions.id.managed_nodes": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Managed node and patch evidence", "fields": [
+        {"kind": "line", "label": "Instance ID", "parts": [
+          {"kind": "code", "path": "instance_id"},
+          {"kind": "place", "path": "regions", "before": "; AWS Region: "}]},
+        {"kind": "line", "label": "EC2 state", "parts": [
+          {"kind": "text", "path": "ec2_state"},
+          {"kind": "text", "path": "instance_type", "before": "; EC2 type: "}]},
+        {"kind": "text", "label": "Private IP", "path": "private_ip_address"},
+        {"kind": "line", "label": "SSM managed", "parts": [
+          {"kind": "text", "path": "ssm_managed"},
+          {"kind": "text", "path": "ping_status", "before": "; agent ping: "}]},
+        {"kind": "line", "label": "Last agent ping", "parts": [
+          {"kind": "text", "path": "last_ping_at"},
+          {"kind": "text", "path": "agent_ping_age_hours", "before": "; age hours: "}]},
+        {"kind": "text", "label": "Agent ping fresh (24 hours)", "path": "agent_ping_fresh"},
+        {"kind": "text", "label": "Agent connectivity unverified", "path": "agent_ping_unverified"},
+        {"kind": "text", "label": "Assessment", "path": "patch_assessment"},
+        {"kind": "text", "label": "Last reported scan", "path": "last_reported_scan_at"},
+        {"kind": "text", "label": "Last confirmed successful Scan (Run Command)", "path": "last_successful_scan_at"},
+        {"kind": "text", "label": "Successful Scan corroborated", "path": "successful_scan_confirmed"},
+        {"kind": "text", "label": "Command history complete", "path": "scan_command_history_complete"},
+        {"kind": "text", "label": "Last patch operation", "path": "last_patch_operation_at"},
+        {"kind": "line", "label": "Scan age in days", "parts": [
+          {"kind": "text", "path": "scan_age_days"},
+          {"kind": "text", "path": "scan_fresh", "before": "; scan fresh: "}]},
+        {"kind": "text", "label": "Patch counts evidence complete", "path": "compliance_evidence_complete"},
+        {"kind": "text", "label": "Full patch inventory evidence complete", "path": "inventory_evidence_complete"},
+        {"kind": "text", "label": "Patch baseline resolution", "path": "baseline_resolution_status"},
+        {"kind": "code", "label": "Patch baseline", "path": "patch_baseline_id"},
+        {"kind": "text", "label": "Patch group", "path": "patch_group"}]},
+      {"kind": "fields", "title": "Reported patch counts", "fields": [
+        {"kind": "line", "label": "Missing", "parts": [
+          {"kind": "text", "path": "patch_state.MissingCount"},
+          {"kind": "text", "path": "patch_state.FailedCount", "before": "; failed: "}]},
+        {"kind": "text", "label": "Critical noncompliant", "path": "patch_state.CriticalNonCompliantCount"},
+        {"kind": "text", "label": "Security noncompliant", "path": "patch_state.SecurityNonCompliantCount"},
+        {"kind": "text", "label": "Other noncompliant", "path": "patch_state.OtherNonCompliantCount"},
+        {"kind": "text", "label": "Pending reboot", "path": "patch_state.InstalledPendingRebootCount"},
+        {"kind": "text", "label": "Rejected", "path": "patch_state.InstalledRejectedCount"},
+        {"kind": "text", "label": "Available security updates", "path": "patch_state.AvailableSecurityUpdateCount"},
+        {"kind": "text", "label": "Reported operation", "path": "patch_state.Operation"},
+        {"kind": "text", "label": "Operation start", "path": "patch_state.OperationStartTime"},
+        {"kind": "text", "label": "Operation end", "path": "patch_state.OperationEndTime"}]},
+      {"kind": "fields", "title": "Missing/failed security and other patches", "fields": [
+        {"kind": "text", "label": "Patch details inventory complete", "path": "missing_patches_collection_complete"},
+        {"kind": "each", "path": "missing_patches", "parts": [{"kind": "text", "path": "Title"}], "fields": [
+          {"kind": "line", "label": "KB", "parts": [{"kind": "text", "path": "KBId"}, {"kind": "entries", "path": "CVEIds", "before": "; CVE: "}]},
+          {"kind": "line", "label": "Classification", "parts": [
+            {"kind": "text", "path": "Classification"},
+            {"kind": "text", "path": "Severity", "before": "; severity: "},
+            {"kind": "text", "path": "State", "before": "; state: "}]}]},
+        {"kind": "note", "text": "Classification is platform-specific; use AWS noncompliant counters for authoritative severity."}]}
+    ],
+    "unread": []
+  },
+  "services.ssm.regions.id.patch_baselines": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Patch baseline", "fields": [
+        {"kind": "line", "label": "Baseline ID", "parts": [
+          {"kind": "code", "path": "BaselineId"},
+          {"kind": "text", "path": "OperatingSystem", "before": "; operating system: "}]},
+        {"kind": "line", "label": "Default baseline", "parts": [
+          {"kind": "text", "path": "DefaultBaseline"},
+          {"kind": "text", "path": "BaselineDescription", "before": "; description: "}]},
+        {"kind": "text", "label": "Details retrieved", "path": "detail_complete"},
+        {"kind": "text", "label": "Approval compliance level", "path": "detail.ApprovedPatchesComplianceLevel"},
+        {"kind": "line", "label": "Approved patches", "parts": [{"kind": "entries", "path": "detail.ApprovedPatches"}]},
+        {"kind": "line", "label": "Rejected patches", "parts": [{"kind": "entries", "path": "detail.RejectedPatches"}]},
+        {"kind": "text", "label": "Rejected patches action", "path": "detail.RejectedPatchesAction"},
+        {"kind": "list", "label": "Critical approval rules", "fields": [
+          {"kind": "each", "path": "detail.ApprovalRules.PatchRules", "parts": [
+            {"kind": "text", "path": "ApproveAfterDays"},
+            {"kind": "text", "path": "ApproveUntilDate", "before": " / "},
+            {"kind": "text", "path": "ComplianceLevel", "before": " / "}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.ssm.regions.id.patch_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Patch group registration", "fields": [
+        {"kind": "text", "label": "Patch group", "path": "PatchGroup"},
+        {"kind": "code", "label": "Baseline", "path": "BaselineIdentity.BaselineId"},
+        {"kind": "text", "label": "Baseline name", "path": "BaselineIdentity.BaselineName"},
+        {"kind": "text", "label": "Operating system", "path": "BaselineIdentity.OperatingSystem"},
+        {"kind": "text", "label": "Default baseline", "path": "BaselineIdentity.DefaultBaseline"}]}
+    ],
+    "unread": []
+  }
+}

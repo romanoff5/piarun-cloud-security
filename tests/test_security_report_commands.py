@@ -45,11 +45,16 @@ def send(*more, file=EXAMPLE):
 
 def test_export_writes_a_file_and_shows_only_numbers(tmp_path, capsys):
     path = write_results(tmp_path, results({'rule-name': finding(['s3.buckets.b-1'])}))
-    output = tmp_path / 'out.json'
+    output = tmp_path / 'job-1' / 'out.json'
+    output.parent.mkdir()
     assert main(['export-security-report', str(path), '--output', str(output)]) == 0
     shown = capsys.readouterr().out
     assert 'Findings: 1 (1 danger, 0 warning, 0 review)' in shown and 'Complete scan: yes' in shown
-    assert not any(detail in shown for detail in ('111111111111', 'b-1', 'rule-name', 'Bucket is open'))
+    lines = shown.splitlines()
+    expected = f'Written: {output}'
+    assert lines.count(expected) == 1
+    remaining = '\n'.join(line for line in lines if line != expected)
+    assert not any(detail in remaining for detail in ('111111111111', 'b-1', 'rule-name', 'Bucket is open'))
     assert json.loads(output.read_text(encoding='utf-8'))['findings'][0]['rule_id'] == 'rule-name'
     before = output.read_bytes()
     assert main(['export-security-report', str(path), '--output', str(output)]) == 2

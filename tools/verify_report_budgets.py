@@ -1,7 +1,7 @@
 """Measure reports of 300, 1,500 and 6,000 synthetic resources, and fail if one is slower or larger than its budget.
 
 Each size is scanned and evaluated in a process of its own, behind the guard of the offline tests. A browser then opens the
-report from file://, filters the findings of a service, and lists every item of the largest finding. Any other request fails.
+report from file://, filters the findings of a service, and lists the items of the largest finding, a page of 100 at a time. Any other request fails.
 The limits and their reasons are in tests/contract/budgets.py and docs/pci/PCI-02/BUDGETS.md.
 """
 import argparse
@@ -18,11 +18,16 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))  # Exercise this checkout, not an older installed wheel.
 
+from tools.finding_page import COUNT, SEARCH  # noqa: E402
 from tools.report_frame import SERVICE_ROWS, wait_until_loaded  # noqa: E402
 
 LARGEST = 'ec2-running-instance-detailed-monitoring-disabled-review'  # Flags every instance.
-SHOWN = """[...document.querySelectorAll('.list-group[id$=".view"]')]
-    .filter(row => row.offsetParent !== null).length"""
+# The items on the open page of the list, and the number that the controls of a long list name.
+SHOWN = """(() => {
+    const items = [...document.querySelectorAll('.finding-checked-item')].filter(item => item.offsetParent !== null).length
+    const total = document.querySelector('.finding-page .pager [role=status]')?.textContent.split(' of ')[1].replaceAll(',', '')
+    return items === Math.min(100, Number(total ?? items)) ? Number(total ?? items) : 0
+})()"""
 
 
 def measure_scanner(resources, folder, runs):
@@ -54,9 +59,8 @@ def _open_report(page, url):
 
 
 def _filter_findings(page, wanted):
-    page.locator('.dashboard-filter >> visible=true').fill(wanted)
-    page.keyboard.press('End')
-    page.locator('.finding-count:has-text("1 of ") >> visible=true').wait_for()
+    page.locator(SEARCH).fill(wanted)
+    page.locator(f'{COUNT}:has-text("1 of ")').wait_for()
 
 
 def measure_browser(context, report, items, runs):
@@ -67,7 +71,7 @@ def measure_browser(context, report, items, runs):
         page.set_default_timeout(180000)
         values['open'].append(_seconds(lambda: _open_report(page, url)))
         page.goto(url + '#services.ec2.findings')
-        page.wait_for_selector('.dashboard-filter >> visible=true')
+        page.wait_for_selector(SEARCH)
         values['search'].append(_seconds(lambda: _filter_findings(page, 'detailed monitoring')))
         values['list'].append(_seconds(lambda: _list_items(page, url, items)))
         page.close()

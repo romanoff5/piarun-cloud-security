@@ -1,0 +1,37 @@
+{
+  "services.acm.regions.id.certificates": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Domain Name", "path": "DomainName"},
+        {"kind": "code", "label": "Subject", "path": "Subject"},
+        {"kind": "list", "label": "Subject Alternative Names", "fields": [{"kind": "each", "path": "SubjectAlternativeNames"}]},
+        {"kind": "code", "label": "Status", "path": "Status"},
+        {"kind": "code", "label": "Issuer", "path": "Issuer"},
+        {"kind": "code", "label": "Type", "path": "Type"},
+        {"kind": "date", "label": "Created", "path": "CreatedAt"},
+        {"kind": "date", "label": "Expiration", "path": "NotAfter"},
+        {"kind": "code", "label": "Renewal Eligibility", "path": "RenewalEligibility"},
+        {"kind": "code", "label": "Transparency Logging Preference", "path": "Options.CertificateTransparencyLoggingPreference"}]},
+      {"kind": "fields", "title": "Validation", "fields": [
+        {"kind": "list", "label": "Domain Validation Options", "fields": [
+          {"kind": "each", "path": "DomainValidationOptions", "parts": [
+            {"kind": "code", "path": "DomainName"},
+            {"kind": "code", "path": "ValidationDomain", "when": "ValidationDomain", "before": " - "},
+            {"kind": "code", "path": "ValidationMethod", "when": "ValidationMethod", "before": " - "},
+            {"kind": "code", "path": "ValidationStatus", "when": "ValidationStatus", "before": " - "}]}]}]},
+      {"kind": "fields", "title": "Keys", "fields": [
+        {"kind": "code", "label": "Key Algorithm", "path": "KeyAlgorithm"},
+        {"kind": "code", "label": "Signature Algorithm", "path": "SignatureAlgorithm"},
+        {"kind": "list", "label": "Key Usages", "fields": [
+          {"kind": "each", "path": "KeyUsages", "parts": [{"kind": "code", "path": "Name"}]}]},
+        {"kind": "list", "label": "Extended Key Usages", "fields": [
+          {"kind": "each", "path": "ExtendedKeyUsages", "parts": [
+            {"kind": "code", "path": "Name"},
+            {"kind": "code", "path": "OID", "when": "OID", "before": " - "}]}]}]},
+      {"kind": "fields", "title": "In Use By", "count": "InUseBy", "fields": [{"kind": "each", "path": "InUseBy"}]}
+    ],
+    "unread": []
+  }
+}

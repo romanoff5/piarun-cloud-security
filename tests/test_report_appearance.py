@@ -5,12 +5,13 @@ import hashlib
 import io
 import json
 import re
+from unittest import mock
 import zipfile
 
 import pytest
 
 from tools import ci_downloads, verify_report_appearance as gate
-from tools.appearance import compare, data, environment, planted
+from tools.appearance import compare, data, environment, planted, views
 from tools.appearance.views import DATA, THEMES, VIEWS, WIDTHS, expected_images, image_name
 
 
@@ -35,6 +36,17 @@ def test_every_view_has_both_themes_and_three_widths():
     assert (set(THEMES), set(WIDTHS)) == ({'dark', 'light'}, {1440, 768, 390})
     assert len(expected_images()) == len(VIEWS) * 6
     assert image_name('dashboard', 'dark', 390) in expected_images()
+
+
+@pytest.mark.parametrize('name', VIEWS)
+def test_table_headers_are_no_layers_of_their_own_before_the_first_step(monkeypatch, tmp_path, name):
+    page, step = mock.MagicMock(), mock.Mock()
+    page.attach_mock(step, 'step')
+    monkeypatch.setattr(views, '_step', step)
+    views.open_view(page, tmp_path / 'report.html', VIEWS[name], 390)
+    calls = [call[0] for call in page.mock_calls]
+    assert page.add_style_tag.call_args == mock.call(content=views.STILL_HEADERS)
+    assert calls.index('goto') < calls.index('add_style_tag') < (calls.index('step') if VIEWS[name].steps else len(calls))
 
 
 def test_equal_images_give_no_difference():

@@ -14,17 +14,19 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.finding_page import COUNT, DETAILS, PAGE, SEVERITY, finding_row, link  # noqa: E402
 from tools.report_frame import (  # noqa: E402
     BREADCRUMB, CURRENT, DIALOG, SERVICE_ROWS, SETTINGS, SETTINGS_LIST, SIDEBAR, group, wait_until_loaded)
 
 WIDTHS = (1440, 1280, 1024, 768, 720, 390)  # 720 is 1440 at 200% zoom.
-FINDING = '#list-secretsmanager-secret-policy-public button.finding'
+FINDING = link('secretsmanager-secret-policy-public')
+ELBV2 = '#services.elbv2.findings.elbv2-internet-facing-alb-without-waf.items'
 PAGES = (  # name, fragment, selector to wait for, selector to click
     ('dashboard', '', SERVICE_ROWS, None),
     ('history', '', '#scout-history-toggle', '#scout-history-toggle'),
     ('finding', '#services.secretsmanager.findings', FINDING, FINDING),
-    ('incomplete', '#services.accessanalyzer.findings', '#list-accessanalyzer-not-configured', None),
-    ('resource', '#services.elbv2.findings.elbv2-internet-facing-alb-without-waf.items', 'text=Origin exposure:', None),
+    ('incomplete', '#services.accessanalyzer.findings', finding_row('accessanalyzer-not-configured'), None),
+    ('resource', ELBV2, DETAILS, DETAILS),
     ('settings', '', SETTINGS, SETTINGS),
 )
 AUDIT = r'''() => {
@@ -170,15 +172,13 @@ def design_problems(context, url):
           'breadcrumb: %r' % page.locator(BREADCRUMB).inner_text())
 
     # Filters say what they show, and every finding has its status as a word.
-    page.locator('#finding-title-danger >> visible=true').click()
-    bar = page.locator('.finding-toolbar >> visible=true')
-    check(bar.locator('[aria-pressed="true"]').inner_text().strip() == 'Danger', 'the active filter is not marked')
-    check(bar.locator('.finding-count').inner_text() == '1 of 4 shown', 'count: ' + bar.locator('.finding-count').inner_text())
-    page.locator('#finding-title-review >> visible=true').click()
+    words = page.eval_on_selector_all(f'{PAGE} tbody tr', "els => els.map(e => e.querySelector('.badge')?.textContent.trim())")
+    check(list(map(bool, words)) == [True] * 4, 'findings show their status by colour only: %s' % words)
+    page.select_option(SEVERITY, 'danger')
+    check(page.locator(SEVERITY).evaluate('e => e.selectedOptions[0].text') == 'Danger', 'the active filter is not marked')
+    check(page.locator(COUNT).inner_text() == '1 of 4 shown', 'count: ' + page.locator(COUNT).inner_text())
+    page.select_option(SEVERITY, 'review')
     check(page.locator('.finding-empty >> visible=true').count() == 1, 'an empty filter result has no message')
-    words = page.eval_on_selector_all('.finding_items .finding-title', "els => els.filter(e => !e.querySelector('.badge')"
-                                                                       "?.textContent.trim()).length")
-    check(words == 0, '%s findings show their status by colour only' % words)
 
     # Print: light surfaces at the paper's width, also when the report is dark.
     page.set_viewport_size({'width': 794, 'height': 900})

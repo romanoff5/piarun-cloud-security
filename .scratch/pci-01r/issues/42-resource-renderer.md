@@ -138,8 +138,11 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
-- **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
+- **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. The owner has approved the differences (E-111). The owner has approved the 24 reference images that change (E-112). Integrated into `main` at `593de83c4`. Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
+- **Checkpoint, 2027-01-01:** steps 1 to 4 are published in `main` on GitHub, with the decisions E-106 and E-108 to E-110. The owner asked for it, with `[skip ci]`. Steps 5 to 10 are open, so the ticket stays open. The full suite, Linux and the reference images have not run for step 4. None of the 17 views of the reference images shows a page that steps 2 to 4 changed. [Interfaces for ticket 43](#interfaces-for-ticket-43).
+- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In `main` at `9f710e366`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
+- **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. In `main`. See [Result of step 3](#result-of-step-3).
+- **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. In `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
   - `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content, without a reason or without a field list.
   - `tests/data/page-fields.json` has the field list of each of the 147 pages. `python -B -m tests.pages.fields` compares today's pages with it in about a minute; `--record` writes it again.
@@ -167,6 +170,25 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 | EFS file systems | They are stored as `filesystems`, and the menu has `file_systems`. The entry is hidden | The file systems are in the results file and on no page |
 
   The other three are not repaired. The owner decides about them.
+
+## Interfaces for ticket 43
+
+What `piarun/report/viewer/js` offers to draw a resource, since steps 5 to 9. All are on `Piarun`. They need `dom.js`, `results.js` and `declarations.js`, and no former script.
+
+| Function | What it does |
+|---|---|
+| `isDeclared(provider, type)`, `declarationOf(provider, type)` | Whether a type has a declaration, and the checked declaration. The second one throws if it is damaged |
+| `groupsOf(type, resourceSource(results, stored))` | The resources of a type by place, from the file or from the report server (`stored` is `"db"`). Each one is `{key, fields, places, path, href}` |
+| `resourceSections(resource, declaration, {rules, results, homes})` | The elements of one resource: its sections, and "All fields" at the end. `rules` is `declaration.unread`. `homes` can be left out, then a VPC has only its ID |
+| `withOthers(results, declaration, groups, stored)` | `{results, homes}` with the names and lists of other services that these sections need. From the report server it asks for them, from a file nothing is missing. This is the context that ticket 43 asked for |
+| `resourceName(resource, declaration)` | The element with the name. Not every declaration has `name`: some have `place` or `single` |
+| `drawResources({path, type}, element, results)` | The whole page of a type, a place or a single resource. Gives the resources that it shows |
+| `resourceFile(page, resources, format, place)` | `{name, text, media}` of a CSV or JSON file with these resources. `place` is that of the declaration |
+| `shownValue`, `note`, `unread`, `isUnread`, `valueAt`, `isEmpty`, `isMissing` | One value, and the words for a value that is missing, empty or not read |
+
+- **Use it for the resources of a finding:** `resourceSections` takes any resource with `fields` and `places`, so a finding page does not need `drawResources`.
+- **Not there yet:** nothing marks the field that a finding is about. A list of items that spans several types has no function either.
+- **Every AWS type has a declaration.** A finding page no longer needs the former pages for the details of an AWS resource.
 
 ## Result of step 2
 
@@ -257,6 +279,157 @@ JSON takes 4 to 6 ms. No limit was raised.
 
 - The full suite, Linux, and a spreadsheet program. The CSV files were read with Python.
 - Firefox and Safari. Real accounts; all data is synthetic.
+
+## Result of step 4
+
+13 more types have pages of `piarun`, so all 14 types of storage and databases with an inherited page have one. 17 types have a declaration, 133 keep their former page.
+
+| Service | Types |
+|---|---|
+| S3 | buckets |
+| DynamoDB | tables |
+| ElastiCache | clusters, subnet groups, parameter groups, security groups |
+| RDS | instances, snapshots, parameter groups, security groups; subnet groups since step 2 |
+| Redshift | clusters, parameter groups, security groups |
+
+**Not in this step:**
+
+| Type | Why |
+|---|---|
+| DocumentDB clusters and snapshots, OpenSearch domains, RDS clusters, seven types of S3 (advanced), six types of Backup | Their templates are our own; step 8 converts them |
+| `backup.regions` | No page with details and no field list. It needs a list that the owner approves (decision F), and belongs to Backup |
+| `efs.regions.id.file_systems` | The menu looks for a name that the results do not have. Found in step 1, the owner decides |
+| External attack surface of RDS and Redshift | One page for several services; step 7 |
+| EBS volumes | A page of EC2; step 5 |
+
+- **No field is lost.** The same program as in step 2 changes one value at a time. Everything that a page showed or had in a closed part is on the new page, and every other field is in "All fields". Fields that the new page had to have, and has:
+
+| Type | Fields | Type | Fields |
+|---|---:|---|---:|
+| S3 buckets | 46 | RDS security groups | 8 |
+| DynamoDB tables | 9 | RDS snapshots | 7 |
+| ElastiCache clusters | 67 | RDS parameter groups | 6 |
+| ElastiCache parameter groups | 6 | Redshift clusters | 18 |
+| ElastiCache security groups | 7 | Redshift parameter groups | 6 |
+| ElastiCache subnet groups | 9 | Redshift security groups | 6 |
+| RDS instances | 23 | | |
+
+- **New kinds,** each with tests: a date, a word with a capital letter, a value of the scan, several values in one line, a list, a note, a table, and the users, groups and roles that have a policy for a bucket. A field can depend on another one. One function decides what a page shows, and "All fields" has the rest.
+- **Every difference is named in a program.** `tools/old_page_differences.py` lists them by type, and `tools/verify_old_pages.py` fails for any other one.
+- **What the synthetic account does not have** is put into the results by `tools/storage_page_checks.py`: a bucket with everything a collector can store, questions that AWS refused, values of another kind in every field, and hostile texts in every value and name.
+- **Files of a report:** two more scripts. CSV and JSON work for all 17 types, from a file and from the report server.
+- **Inherited lines:** the same number as before. The former templates stay until step 10.
+
+### Differences of step 4
+
+Approved by the owner on 2027-01-01, all twelve (E-110). None of them hides something that today's page shows.
+
+| # | Page | Today | New |
+|---|---|---|---|
+| 1 | All | A place without a value is blank | "None", "(empty)", "(empty list)", "Not in the results" or "Not read", as approved for the first four types (E-108, 3 to 5) |
+| 2 | Redshift parameter groups | An empty "ARN:" before each parameter | It is gone |
+| 3 | Redshift security groups | "AWS account ID" of an EC2 group is always blank | The ID |
+| 4 | S3, bucket ACLs | The first column has no heading, rights are icons, the heading has a background | "Grantee", ✓ and ✗ as text, no background |
+| 5 | S3, policies of IAM | Names open dialogs. Without users, groups or roles there is a heading only. If a policy or its holder is not in the report, the name is blank | Names are links to their pages, and policies inside a holder are text. "Not in the results" if there is nobody. The ID if there is no name |
+| 6 | S3 | "Show all" | "Show all" and the number of buckets |
+| 7 | S3, Object Lock, backup, and edges to other accounts | Paragraphs | Lines of a list, closer together and indented; notes are a little smaller |
+| 8 | S3, RDS snapshots | Several values in one line have a space or a comma between them | A comma and a space |
+| 9 | RDS, status | | Only the first letter is made large; the rest is as AWS wrote it |
+| 10 | RDS, DynamoDB | A date that cannot be read is "Invalid date format" | The original text. The original time of every date is in "All fields" |
+| 11 | All, from the report server | Two resources at a time. "Bucket census" is blank | All resources at once (E-108, 9). "Bucket census" has its value |
+| 12 | RDS, DynamoDB, S3 | | The Region, the date of creation and the reasons of the backup section have a slightly different font |
+
+**For the owner to know, a possible password in the results:** a pending change of the master password of a Redshift cluster is the field `PendingModifiedValues.MasterUserPassword`, and the SDK marks it as sensitive. The collector stores what AWS sends, so the field was in the results file, in CSV and in JSON before, and "All fields" shows it now too. AWS should send asterisks there; that was not checked. A repair belongs to the collector, which should store only that a change is pending. It is not part of this step.
+
+### Speed of step 4
+
+1,500 resources of one type, drawn on the computer of the owner, in milliseconds. Median of three, with the range:
+
+| Type | Today, file | New, file | New, report server |
+|---|---:|---:|---:|
+| S3 buckets | 2,830 (2,745-3,360) | 2,744 (2,661-3,083) | 3,382 (3,163-3,492) |
+| DynamoDB tables | 771 (754-1,013) | 1,246 (899-1,658) | 1,248 (1,161-1,252) |
+| ElastiCache clusters | 4,493 (4,413-4,614) | 5,363 (5,095-5,700) | 7,188 (6,698-8,483) |
+| RDS instances | 1,549 (1,385-1,688) | 1,349 (1,246-1,654) | 2,019 (2,004-2,091) |
+| Redshift clusters | 1,019 (947-1,084) | 1,243 (1,088-1,650) | See below. 1,200 clusters, with another run beside it: 3,960 (3,948-4,052) |
+
+ElastiCache clusters are about a fifth slower, because their page lists all 67 fields and each value is an element of its own now. DynamoDB and Redshift were slower in this run with overlapping ranges; with 300 resources each, one run per type, both were faster than before. The gate for speed and size passed with 300, 1,500 and 6,000 resources, one run each. No limit was raised.
+
+**Above 8 MiB the report server is very slow, for [ticket 46](46-large-reports.md).** This is the limit that step 3 describes, and step 4 brings more types to it. It concerns only results in a database. The list of one place is too large from about 1,370 Redshift clusters, 2,700 buckets, 2,800 ElastiCache clusters, 3,200 tables or 4,900 RDS instances, calculated from the synthetic resources. The page then asks for each resource alone. With 1,500 Redshift clusters 100 answers took 32 s, so the page would need about 8 minutes, and it says only "Loading the pages…". The run was stopped there. The former page shows two resources at a time and does not need the whole list. A scan with the results in a file is not concerned.
+
+
+### Not checked
+
+- The full suite, Linux, and the reference images; they run in the CI after a push.
+- The speed of today's pages from the report server, which show two resources at a time. 6,000 resources of one of these types (ticket 46).
+- Markup from values in the page is checked in a browser by `verify_resource_pages.py`. The browser part of `verify_report_xss.py` does not run on Windows.
+- A screen reader, and Firefox or Safari. Real accounts; all data is synthetic.
+
+## Result of steps 5 to 9
+
+All 150 types of the menu and the two summaries of whole groups have a declaration, 152 in all. `tests/contract/test_resource_types.py` compares them with the menu, so a new type without one is a failure.
+
+| Step | Types | How |
+|---|---:|---|
+| 5 Network, 6 IAM and KMS, 7 the other inherited types, types without details, and the summaries | 65 | Written from what today's pages show |
+| 8 Our own templates | 70 | Converted from 76 templates. Each was checked before it was opened: class P4 in the inventory, and no inherited line (decision D) |
+
+- **No field is lost.** `tools/verify_page_fields.py` is new and part of the gate `report_frame`. For 149 types it changes each value, compares the words of the new page with those of the former one in their order, puts a value of a wrong form into each field, and hostile text into every value and name. Anything that is not named in `tools/page_words.py` is a failure.
+- **Fields that are empty in most accounts** were found in another way: a program filled every empty field and looked what the former page does. It found 18 fields that the new pages did not have, among them the open ports of security groups and two fields of the S3 page that step 4 had published (IDs of backup jobs, ARNs of recovery points; they were in "All fields"). All are on their pages now.
+- **Three types have no content:** `directconnect.connections`, `ecr…images` and `efs…file_systems`. The menu looks for a name that the results do not have. They have a declaration that shows every field, so they work as soon as the menu or the collector is repaired.
+- **20 types had only a list of names.** They have a page with all fields now (decision F). Two of them, `organizations.organizations` and `identitycenter.organization_coverage`, could not be shown at all before.
+- **Files:** CSV and JSON for every type. `tools/verify_resource_files.py` compares 565 addresses. A resource whose name is only in its address, such as an address of the attack surface, has it in the file as "address". For the password policy and the coverage of the organization the former files were damaged (one letter per column); the new ones have the object.
+- **From the report server** the 146 pages of resources have the same text as from a file. Names behind IDs are asked for once per list.
+- **Step 10 is not done.** The owner decided on 2027-01-01 that tickets 42 and 43 do not start the removal (`AGENTS.md`, single independent distribution). The pages of findings also still draw resources with the former templates until ticket 43 switches. Inherited lines: 38,103, as before.
+
+### Differences of steps 5 to 8
+
+Approved by the owner on 2027-01-01, all 17 (E-111). None of them hides a value: what has no line of its own is in "All fields".
+
+| # | Page | Today | New |
+|---|---|---|---|
+| 1 | All | A place without a value is blank, "None" or "No date available" | "None", "(empty)", "(empty list)", "Not in the results" or "Not read", as approved before (E-108, E-110). Also the section "All fields", all resources at once from the report server, and commas in lists |
+| 2 | 20 types without details, see above | Only a list of names, or an error | A page with all fields |
+| 3 | IAM permissions | Actions, resources and conditions are partly "[object Object]" | A list in lists: action, who, resource, and the policy that grants it. Conditions can be opened |
+| 4 | External attack surface, all services | One long list, "Public Address: …" | A list on the left and a block for each address. An address inside the VPC has a note |
+| 5 | Instances, policies, trust policies, users of policies | Details, documents and names open dialogs | Parts that open in the page, and links to the page of the resource |
+| 6 | Security groups | Services that use a group are headings without entries for some of them. For ICMP the heading is "Message types" | The entries are there. One heading, "Ports or ICMP types" |
+| 7 | Security groups, network ACLs, domains of Route 53 | Advice: default security groups should have no rules; an ACL is not used; the top-level domain does not support locking | The advice is gone. Its facts are on the page. The one about domains was shown for every domain, also where it is wrong. The findings say what to do |
+| 8 | CloudWatch alarms, VPCs, subnets, IAM groups, roles and users | The number beside a heading is 0 although there are entries, or although the results have no list | The real number, or "Not in the results" |
+| 9 | Certificates (ACM) | "Extended Key Usages" repeats the key usages, and "In Use By" says "None" | The real values |
+| 10 | Load balancers | Additional attributes are "[object Object]" | Their values |
+| 11 | Lambda | "Last Modified: Invalid Date" | The text that AWS sent |
+| 12 | Support access of IAM | "Attached to roles: [object Object]" | The names, with links |
+| 13 | CloudTrail, EMR, KMS grants, Inspector coverage, SES identities | The bucket, the VPC and the security groups are names or blank; a grant has its ID twice; the type is "coverage" or "domain" | The bucket with its ID, links where the resource is known, one line for operations, and the type as AWS writes it |
+| 14 | CloudFormation | Reason for an unknown deletion policy | The same in other words |
+| 15 | API Gateway, EventBridge, ECS, SageMaker | A heading for each stage, rule or container | One section with an entry for each |
+| 16 | S3 Access Grants, directory buckets, multi-Region access points | Lines that this type never has, always blank: bucket, account, network origin, policy | They are gone |
+| 17 | All files | `id.csv`, `advanced.csv`, `summaries.csv` | Service and type, as approved for the first types (E-109) |
+
+**For the owner to know, possible passwords in the results:** besides the Redshift field of step 4, the collectors store `AuthenticateOidcConfig.ClientSecret` of load balancer listeners and the passwords in `KerberosAttributes` of EMR clusters, as far as AWS sends them. AWS should leave them out or mask them; that was not checked. They were in the results file before, and "All fields" shows what is stored. **Threat:** who gets a report could read a credential. **Repair:** the collectors drop these fields. It is not part of this ticket, which changes no collector.
+
+### Speed of steps 5 to 8
+
+Copies of one resource, from a file, on the computer of the owner, one run each, in milliseconds:
+
+| Type, 1,500 resources | Today | New |
+|---|---:|---:|
+| IAM roles | 6,488 | 3,941 |
+| IAM policies | 3,388 | 1,376 |
+| EC2 instances | 3,045 | 3,022 |
+| Security groups | 5,774 | 3,725 |
+| Lambda functions | 2,626 | 2,114 |
+| WAF web ACLs | 4,535 | 3,681 |
+| Network interfaces, only names before | 1,728 | 5,357 |
+| Network Firewall rule groups, only names before | 1,487 | 7,509 |
+
+With 200 resources each, 144 types together take 31 s instead of 52 s. Slower by more than a fifth are 17, most of them those that had only names before. The gate for speed and size passed with 300, 1,500 and 6,000 resources, one run each. No limit was raised. Above 8 MiB from the report server the limit of step 4 holds for these types too (ticket 46).
+
+### Not checked
+
+- Nothing of the CI is open. The full CI run 53203454004 at `593de83c4` passed on Linux and Windows, with the 24 new reference images that the owner approved (E-112) and with the preview of ticket 43. `main` was fast-forwarded to this commit on 2027-01-01.
+- Three widths and both themes were measured for the bucket, security groups, IAM permissions and network ACLs, which have all kinds of parts, and not for each type.
+- A screen reader, and Firefox or Safari. Real accounts; all data is synthetic.
 
 ## Tests
 

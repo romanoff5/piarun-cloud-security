@@ -20,19 +20,10 @@ def text_of(page, address):
     return page.evaluate(READ, [address, False])['text']
 
 
-def every_field(page, results):
-    """What a reader sees on a former page is on the new one, and every other field is in "All fields"."""
-    from piarun.report.resource_types import read_declarations
-    from tests.pages.fields import example, recorded
-    page.evaluate((ROOT / 'tests/pages/fields.js').read_text(encoding='utf-8') + 'null')
-    page.evaluate((ROOT / 'tests/pages/new_pages.js').read_text(encoding='utf-8') + 'null')
-    former, types = recorded(), read_declarations()['aws']
-    for path in types:
-        found = page.evaluate('newFieldsOf', [path, example(results, path)])
-        needed = {*former[path]['shown'], *former[path]['closed']}
-        equal(sorted(field for field in needed if found.get(field) != 'page'), [], f'{path}: fields that the page lost')
-        equal([field for field, place in found.items() if place == 'missing'], [], f'{path}: fields that are nowhere')
-    return len(types)
+def read_scripts(page):
+    """The functions of tests/pages that change a value and read the page again."""
+    for name in ('fields.js', 'new_pages.js'):
+        page.evaluate((ROOT / 'tests/pages' / name).read_text(encoding='utf-8') + 'null')
 
 
 def states(page, results):

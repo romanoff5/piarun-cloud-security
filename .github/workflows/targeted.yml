@@ -8,7 +8,7 @@ on:
       check:
         description: What to run
         type: choice
-        options: [violations, line-counts, shallow, tests, strength, all]
+        options: [violations, line-counts, shallow, tests, strength, appearance, all]
         default: violations
       tests:
         description: Test files for "tests", or the new tests for "strength", separated by a space
@@ -95,6 +95,36 @@ jobs:
           for command in check full compare; do
             python -B -W ignore tools/pci_inherited_lines.py "$command" --base 'HEAD^'
           done
+  appearance:
+    name: Look of the report, four times / ${{ matrix.runner }}
+    if: inputs.check == 'appearance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4]
+    env:
+      SCOUT_CI_ENFORCE_OS_ISOLATION: '1'
+      SOURCE_DATE_EPOCH: '1793404800'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+      - name: Repeat the gate, also after a failure
+        run: |
+          export SCOUT_CI_ROOT="$RUNNER_TEMP/scoutsuite-ci"
+          python -B tools/ci.py acquire
+          python -B tools/ci.py build
+          failed=0
+          for run in 1 2 3 4; do
+            python -B tools/ci.py report_appearance || failed=$((failed + 1))
+          done
+          echo "$failed of 4 runs failed"
+          [[ "$failed" == 0 ]]
   tests:
     name: Selected tests
     if: inputs.check == 'tests' || inputs.check == 'strength'
