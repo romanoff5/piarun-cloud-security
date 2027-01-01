@@ -37,12 +37,13 @@ The step was taken from the workflow before and after the change and run as it i
 | `main` | passes | passes, with the notice |
 
 `tests/test_ratchet_base.py` keeps both decisions in the workflow. Tests may not start Git, so it reads the text only. actionlint 1.7.12 accepts the workflows; 88 tests of
-four files pass with Python 3.14, and both ratchets pass against `origin/main`. The full suite has not run.
+four files pass with Python 3.14, and both ratchets pass against `origin/main`.
+The [full CI, started by hand](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53172467015), passed at `3d8757700` on Linux and Windows, 9,321 tests each. Both compared with `86a8a2b8b`, the newest commit of `main`.
 
 ## Limits
 
 - A run of `main` by hand still does not find a violation that is older than its last commit.
-- The step has not run in a workflow yet. Run from Windows against the repository on GitHub, it fetched the history without files (2.1 MB) and found the base.
+- The branch of that run had one commit, so its parent and its merge base are the same. Only the disposable clones show the difference for longer branches.
 
 ## Rollback
 
