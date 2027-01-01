@@ -1,0 +1,35 @@
+{
+  "component": "Each AWS service has a name that the SDK knows",
+  "ticket": ".scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md",
+  "date": "2027-01-01",
+  "kind": "contract-test",
+  "files": [
+    "tests/test_aws_service_names.py"
+  ],
+  "sources": [
+    {
+      "type": "sdk-model",
+      "reference": "List of services and endpoints of botocore 1.43.123",
+      "used_for": "Names of the services and their Regions"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md",
+      "used_for": "Both services are read, and a refusal is a gap"
+    }
+  ],
+  "decisions": [
+    "The collectors say which names they ask for, so a new service is checked without an entry in the test"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "X-128 and E-107"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session has read inherited code before. The changed file and the collectors are own code"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic accounts only"
+}

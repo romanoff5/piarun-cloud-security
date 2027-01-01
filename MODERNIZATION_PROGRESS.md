@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## EventBridge and MSK are read (2027-01-01)
+
+- [Ticket 130](.scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md), X-128, E-107, AWS only. Before, both services stopped in every scan, because the SDK has other names for them. The report said "failed".
+- Scans now use permissions that the documented policy already had. A role with a smaller policy gets gaps for them.
+- Checks on Windows with Python 3.14 and botocore 1.43.123: the targeted tests and the quick gates. The full suite has not run.
+- Rollback: revert the commit.
+
 ## Writing a report no longer waits for the disk 34 times (2027-01-01)
 
 - After step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md) the Windows CI took 683 to 800 s for its gates, before 401 to 494 s. Run 53119943672 failed: writing a report of 300 resources took 4.6 s of 2.
