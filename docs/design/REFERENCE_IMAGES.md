@@ -26,11 +26,9 @@ gate also plants a slightly changed colour, a title that moved by one pixel and 
 It fails as well if an image is missing, if an image belongs to no view, if a view cannot be opened, and if the browser or a font is
 missing or has another checksum.
 
-**Tables in a scroll box.** The scan history has a table that scrolls in a box of its own, and its header has `position: sticky`. On a page
-that is higher than the window, the browser draws this header one pixel too high or too low in some runs, and then keeps it there. For such a
-page the gate first makes the window as high as the page. Elements that are measured by the window, such as the side bar, keep the height
-that they have at 900 pixels. Other pages are photographed as before. See
-[ticket 132](../../.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md).
+**Table headers.** In the report they have `position: sticky`. The browser can draw such a header as a layer of its own and place it one
+pixel too high in some runs. For the pictures the header has `position: relative`, which looks the same as long as no table is scrolled.
+A view that scrolls a table would need another way. See [ticket 132](../../.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md).
 
 To repeat the gate 16 times on GitHub, start `.github/workflows/targeted.yml` by hand with the check `appearance`.
 

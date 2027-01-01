@@ -7,10 +7,10 @@ Older documents may still name the former repository, its branch `master`, or co
 ## The appearance gate no longer fails by chance (2027-01-01)
 
 - [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), on the branch `ticket-132`, not yet integrated. The browser
-  sometimes draws the sticky header of the second table of the scan history one pixel too high. The gate now photographs such a page in a
-  window that holds all of it. Images, tolerance and views are unchanged.
-- Checked on Windows with the browser version of the CI: 0 of 128 wrong pictures, and 12 of 128 with the former capture beside it.
-  The gate itself runs on Linux only and has not run on this change.
+  sometimes draws the sticky header of the second table of the scan history one pixel too high. The pictures of the gate now have headers
+  without `position: sticky`. Tolerance and views are unchanged, and so is the report.
+- A first attempt, `97fdcf9a3`, passed on Windows and failed in 16 of 16 runs on GitHub. The second one has not run there yet. It changes
+  a few pixels at round corners in six reference images, which the owner has to approve.
 
 ## Independent report exports and history (2027-01-01)
 

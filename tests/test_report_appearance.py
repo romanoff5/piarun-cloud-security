@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+from unittest import mock
 import zipfile
 
 import pytest
@@ -24,35 +25,6 @@ class FakePage:
         return self.answer
 
 
-class FakeWindow:
-    """A page of a given size in a window, which is asked for pictures."""
-
-    def __init__(self, size, scroll_box):
-        self.viewport_size = {'width': 390, 'height': views.HEIGHT}
-        self.size, self.scroll_box, self.kept = size, scroll_box, []
-
-    def evaluate(self, script):
-        if script == views.KEEP_SIZES:
-            return self.kept.append(self.viewport_size['height'])
-        return {views.TABLE_IN_A_SCROLL_BOX: self.scroll_box, views.PAGE_SIZE: self.size}[script]
-
-    def evaluate_handle(self, script):
-        assert script == views.SIZES and self.viewport_size['height'] == views.HEIGHT, 'measured before the window grows'
-        return self
-
-    def set_viewport_size(self, size):
-        self.viewport_size = size
-
-    def screenshot(self, **_options):
-        return b'%d' % self.viewport_size['height']
-
-    def wait_for_timeout(self, _milliseconds):
-        pass
-
-    def dispose(self):
-        pass
-
-
 def run_gate(monkeypatch, tmp_path, problems=None, unproved=(), arguments=()):
     monkeypatch.setattr(gate, 'IMAGES', tmp_path / 'images')
     monkeypatch.setattr(gate, 'check', lambda folder: (problems or {}, list(unproved)))
@@ -66,21 +38,15 @@ def test_every_view_has_both_themes_and_three_widths():
     assert image_name('dashboard', 'dark', 390) in expected_images()
 
 
-@pytest.mark.parametrize('size, scroll_box, view, height', [
-    ([390, 2215], True, 'history', b'2215'),  # The window holds the whole page, so a sticky header has one place only.
-    ([390, 500], True, 'history', b'900'),
-    ([390, 2215], False, 'history', b'900'),
-    ([390, 2215], True, 'dialog', b'900'),  # Only the screen.
-])
-def test_the_window_holds_a_page_with_a_table_in_a_scroll_box(size, scroll_box, view, height):
-    page = FakeWindow(size, scroll_box)
-    assert views.photograph(page, VIEWS[view]) == height
-    assert page.kept == ([int(height)] if scroll_box and view == 'history' else []), '100vh keeps its height'
-
-
-def test_a_page_that_does_not_fit_into_the_window_is_not_photographed():
-    with pytest.raises(RuntimeError, match='400x1000 pixels does not fit'):
-        views.photograph(FakeWindow([400, 1000], True), VIEWS['history'])
+@pytest.mark.parametrize('name', VIEWS)
+def test_table_headers_are_no_layers_of_their_own_before_the_first_step(monkeypatch, tmp_path, name):
+    page, step = mock.MagicMock(), mock.Mock()
+    page.attach_mock(step, 'step')
+    monkeypatch.setattr(views, '_step', step)
+    views.open_view(page, tmp_path / 'report.html', VIEWS[name], 390)
+    calls = [call[0] for call in page.mock_calls]
+    assert page.add_style_tag.call_args == mock.call(content=views.STILL_HEADERS)
+    assert calls.index('goto') < calls.index('add_style_tag') < (calls.index('step') if VIEWS[name].steps else len(calls))
 
 
 def test_equal_images_give_no_difference():
