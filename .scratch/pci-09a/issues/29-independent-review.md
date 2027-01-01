@@ -77,6 +77,10 @@ run ended with 104 and wrote nothing. `7b4552962` repairs it, with a test that f
 combinations of services, tenants and missing objects, each with a replay. The agent did not measure complexity, could not repeat the comparison with the
 documentation of Microsoft offline, and did not review the merges of `main`.
 
+## 2027-01-02 review scope for source integration
+
+See [source-integration-readiness.md](../source-integration-readiness.md#independent-review-scope-for-the-owner). Accepted Codex review covers `e8628361d..9b8307c67`. Completion work `9b8307c67..7b4552962` (12 files, +467/-55) was reviewed by a separate same-model agent (not human review). Merge deltas `06b0ccd4c`, `90fa2457b` and `9a123beee` (`7b4552962..5dd5a4f10`, docs and `origin/main` updates only; zero Azure code changes) have not been independently reviewed.
+
 ## Installed artifact verdict
 
 Artifact acceptance remains blocked. [Ticket 28](28-package-boundaries.md#installed-azure-only-prototype-evidence) records the verified isolated prototype, independent source verdict, current combined package contract and

@@ -110,3 +110,9 @@ Under the 2027-01-02 owner decision, inactive source integration into `main` sep
 source, SDKs (including transitive dependencies), assets, plugins, entry points and registration are excluded from AWS-only
 artifacts. Formal artifact acceptance also needs cross-provider CI, remaining historical and profile dispositions, and the
 staged integration and activation approvals in the [checklist](30-integrate-opt-in.md#integration-checklist).
+
+## 2027-01-02 source-integration audit
+
+- **Runtime isolation (clean):** zero references from `ScoutSuite/__main__.py`, `ScoutSuite/core/`, `ScoutSuite/providers/base/`, `ScoutSuite/report_tools.py`, or non-Azure `piarun/` to `piarun.*.azure` or `ScoutSuite.bridge.azure_*`. `constraints/aws-core-py314.txt` contains zero Azure-exclusive SDKs (only shared `asyncio-throttle`, `typing-extensions`, `urllib3`).
+- **Artifact isolation (BLOCKED):** `pyproject.toml` (`include = ["ScoutSuite*", "piarun*"]`, `dependencies = {file = ["requirements.txt"]}`), `MANIFEST.in` (`recursive-include piarun *.py`, `recursive-include ScoutSuite *.py`), `docker/Dockerfile-base` (copies whole trees and installs `constraints/combined-py311.txt`), and `docker/Dockerfile-aws` (`FROM scoutsuite-fork-base:local`) include all Azure modules and SDKs; `tests/test_packaging.py` and `tools/verify_distribution.py` enforce full-tree shipping. Local `build`/`wheel` packages are absent in `C:\Python314\python.exe`, and Docker daemon (`dockerDesktopLinuxEngine`) is not running.
+- Full audit matrix, dependency/licence inventory and ticket-58 handoff: [source-integration-readiness.md](../source-integration-readiness.md).

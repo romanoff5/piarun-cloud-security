@@ -31,10 +31,11 @@ Apply [shared phase acceptance](../compatibility.md), scope limits and provenanc
 
 - [x] [28 — Isolated prototype](28-package-boundaries.md#installed-azure-only-prototype-evidence). Verify wheel/sdist payloads,
   clean offline installation and package upgrade/rollback, cross-version report replay and installed dependency/notice inventory.
-- [ ] Reconcile shared contracts, architecture ratchet, import boundaries, provenance ledger and inherited-line accounting on the integration candidate SHA.
-- [ ] Verify licence compatibility and dependency boundaries; note that `tools/pci09a_azure_artifact.py`, `ScoutSuite/bridge/azure_*.py` and Azure packages must remain outside AWS-only runtime, entry points, plugins, assets and dependencies.
-- [ ] Prove before merging into `main` that AWS-only wheel, sdist and image exclude inactive Azure source, SDKs (including transitive dependencies), assets, plugins, entry points and registration, and that unsupported provider requests fail before authentication, SDK construction or network access.
-- [ ] Run full offline/cross-provider CI on the exact integration candidate SHA (historical run `53157543554` on `eaf8d0bf4` does not cover the synchronised commit).
+- [x] Reconcile shared contracts, architecture ratchet, import boundaries, provenance ledger and inherited-line accounting on `5dd5a4f10` (see [source-integration-readiness.md](../source-integration-readiness.md); re-run after future changes).
+- [ ] Resolve licence compatibility (`L-04`: `GPL-2.0-only` vs direct `aiohttp` `Apache-2.0 AND MIT`, `yarl` `Apache-2.0`, 5 transitive `Apache-2.0` packages and `certifi` `MPL-2.0`). Dependency inventory recorded in [source-integration-readiness.md](../source-integration-readiness.md#dependency-and-licence-inventory-independent-azure-route).
+- [ ] Prove before merging into `main` that AWS-only wheel, sdist and image exclude inactive Azure source, SDKs (including transitive dependencies), assets, plugins, entry points and registration (BLOCKED by ticket 48 packaging split, `tests/test_packaging.py` / `tools/verify_distribution.py` full-tree assertions, missing local `build`/`wheel`, and Docker daemon not running).
+- [ ] Complete independent review of the integration candidate delta (`9b8307c67..7b4552962` if cross-model/human review required, plus unreviewed `main` merges `7b4552962..5dd5a4f10`).
+- [ ] Run full offline/cross-provider CI on the exact integration candidate SHA (historical run `53157543554` on `eaf8d0bf4` does not cover `5dd5a4f10`; intentionally not triggered while the blockers above prevent merging).
 - [ ] Integrate inactive source into `main` in reversible commits with exact SHAs recorded; no provider activation, advertised support or default change.
 
 ### B. Production activation and supported-distribution inclusion
