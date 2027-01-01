@@ -31,7 +31,7 @@
     },
     {
       "type": "requirement",
-      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, section Step 4; decisions E-106, E-108 and E-109",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, section Step 4; decisions E-106, E-108, E-109 and E-110",
       "used_for": "The 14 types of storage and databases, and which differences are approved"
     },
     {

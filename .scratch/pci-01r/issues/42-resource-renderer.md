@@ -138,7 +138,7 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. Not pushed, not in `main`. Its differences wait for the owner. See [Result of step 4](#result-of-step-4).
+- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. Not pushed, not in `main`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
 - **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
 - **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
@@ -301,7 +301,7 @@ JSON takes 4 to 6 ms. No limit was raised.
 
 ### Differences of step 4
 
-**Not yet approved.** None of them hides something that today's page shows.
+Approved by the owner on 2027-01-01, all twelve (E-110). None of them hides something that today's page shows.
 
 | # | Page | Today | New |
 |---|---|---|---|

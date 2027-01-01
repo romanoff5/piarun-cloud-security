@@ -8,7 +8,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Not pushed and not in `main`.
 - Before: these pages come from the former templates. After: from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages; their reports have two more script files.
-- No field that a reader sees today is lost; a program compares them. Twelve visible differences are in the ticket and **wait for the owner**.
+- No field that a reader sees today is lost; a program compares them. The owner has approved the twelve visible differences (E-110). They are in the ticket.
 - 1,500 resources: RDS and S3 as fast as before, no clear difference for DynamoDB and Redshift, ElastiCache clusters about a fifth slower (5.4 s instead of 4.5 s). No limit was raised.
 - **Above 8 MiB for one list, for example about 2,700 buckets, a page from the report server needs minutes.** Results in a file are not concerned. That is for ticket 46.
 - Inherited lines: 38,103 as before, because the templates stay until step 10.
