@@ -96,3 +96,8 @@ Generate the report with the former renderer from the same results.
   The pinned wheel, Linux and full CI gates, and owner acceptance of the visible differences and reference images
   remain required for a default switch. Ticket 42's remaining steps and the shared context decision are independent
   of the local preview. The default generation path still selects the former finding driver.
+
+### Acceptance (2027-01-01)
+
+The owner has accepted this ticket with the visible differences above (E-113). Reports still use the former finding pages by default.
+Open is the switch of the default, with new reference images of the finding views, which need their own approval.

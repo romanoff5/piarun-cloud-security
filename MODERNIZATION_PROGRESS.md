@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Large reports (2027-01-01)
 
-- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#result-of-steps-1-and-2-2027-01-01), steps 1 and 2, on the branch `ticket-46`. Not in `main`: three decisions of the owner are open.
+- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#result-of-steps-1-and-2-2027-01-01), steps 1 and 2, integrated into `main` on request of the owner (E-114). Two decisions are open: the limits for SQLite reports and repeated evidence.
 - Before: an SQLite report with 6,000 resources did not open from the report server, and a page had all resources of a type at once. After: answers come in parts, the report is decoded once, and lists with more than 100 entries have pages and a search. No collector, rule, permission or format of results changes.
 - SQLite reports with more than about 12,600 resources are still refused, by a limit against damaged files.
 - New gate `tools/verify_large_pages.py` in `report_frame`. The preview of ticket 43 uses the whole width now.
@@ -35,8 +35,8 @@ Older documents may still name the former repository, its branch `master`, or co
   values in both themes, exercised both schemas and formats, and passed the existing browser budgets at 300, 1,500
   and 6,000 resources. Architecture, provenance, inherited-lines and import-boundary gates passed. Inherited-line delta: 0.
 - Integrated into `main` at `b1c1cb0af` on 2027-01-01, on request of the owner and with `[skip ci]`. The full CI passed on the
-  branch at `cc1c4b5da`, on Linux and Windows. It has not run on the merge. The owner's approval of the visible differences,
-  the reference images and the default switch remain pending. The ticket records the rollback and proposed
+  branch at `cc1c4b5da`, on Linux and Windows. It has not run on the merge. The owner has accepted
+  the ticket (E-113). The default switch and its reference images remain pending. The ticket records the rollback and proposed
   shared SQLite context contract.
 
 ## Storage and database pages of `piarun` (2027-01-01)

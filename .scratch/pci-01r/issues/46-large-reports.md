@@ -95,7 +95,7 @@ goes through all pages with the keyboard and compares them with the results, and
 
 ### Decisions for the owner
 
-1. **Visible change:** the pages and the search for lists with more than 100 entries.
+1. **Visible change:** the pages and the search for lists with more than 100 entries. The owner has sent them to `main` (E-114).
 2. **SQLite reports with more than about 12,600 resources** cannot be read: the field `services` has more than 2,000,000 values, a limit of [44](44-report-server.md). The scanner writes such a report without a warning.
    With limits of 6,000,000 values and 256 MiB, 30,000 resources fit: 786 MB of memory and 6 s, once per server. The risk of a higher limit is that a hostile file can take that much memory on the computer of the reader.
 3. **Repeated evidence:** `supporting_evidence` of the cards is a copy of `predicate_checks` of the observations, 14% of the file. Storing it once needs a new schema version, and every program that reads
@@ -103,7 +103,7 @@ goes through all pages with the keyboard and compares them with the results, and
 
 ### Open
 
-- The decisions above, and the acceptance of [43](43-finding-pages.md), on which this ticket depends.
+- Decisions 2 and 3 above. [43](43-finding-pages.md) is accepted (E-113), but its pages are not the default yet.
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.
