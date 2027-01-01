@@ -9,6 +9,7 @@ from string import Template
 from urllib.parse import quote
 
 from piarun.contracts.files import Write, replace_files
+from piarun.report import resource_types
 from piarun.report.scan_files import FOLDER, Format, ScanFiles
 
 
@@ -20,10 +21,12 @@ STATUS_GLYPHS = 'inc-fontawesome/css/all.min.css'  # A bundled library with the 
 ICON = 'favicon.ico'
 # In the order in which the browser reads them.
 STYLES = tuple(f'css/{name}.css' for name in (
-    'base', 'tokens', 'icons', 'components', 'modal', 'shell', 'dashboard', 'findings', 'history', 'frame', 'print'))
+    'base', 'tokens', 'icons', 'components', 'modal', 'shell', 'dashboard', 'findings', 'resources', 'history', 'frame', 'print'))
 SCRIPTS = tuple(f'js/{name}.js' for name in (
-    'theme', 'names', 'dom', 'results', 'navigation_model', 'address', 'status', 'csv', 'pages', 'navigation', 'sidebar',
-    'dashboard', 'menus', 'dialogs', 'coverage', 'settings', 'about', 'scan_history', 'start'))
+    'theme', 'names', 'dom', 'results', 'navigation_model', 'address', 'status', 'csv', 'declarations', 'resource_data',
+    'resource_values', 'resource_sections', 'resource_page', 'pages', 'navigation', 'sidebar', 'dashboard', 'menus', 'dialogs',
+    'coverage', 'settings', 'about', 'scan_history', 'start'))
+RESOURCE_TYPES = 'js/resource_types.js'  # Made from the declarations. One file, whatever their number.
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -47,7 +50,7 @@ def _address(path: str) -> str:
 def _scripts(files: ScanFiles, old: OldPages) -> list[str]:
     # The report server hands out no data as a script: every website could read it from there.
     data = [] if files.stored is Format.SQLITE else [files.results, files.exceptions]
-    return [*(f'{FOLDER}/{path.name}' for path in data), *old.scripts, *(f'{TARGET}/{name}' for name in SCRIPTS)]
+    return [*(f'{FOLDER}/{path.name}' for path in data), *old.scripts, *(f'{TARGET}/{name}' for name in (RESOURCE_TYPES, *SCRIPTS))]
 
 
 def page_text(files: ScanFiles, old: OldPages = OldPages()) -> str:
@@ -74,6 +77,7 @@ def _text(content: bytes) -> Write:
 def write_page(files: ScanFiles, old: OldPages = OldPages()) -> Path:
     """Write the page and the files of the viewer into the folder of the report: all or none of them. Raises OSError."""
     writers: dict[Path, Write] = {files.folder / TARGET / name: _copy(SOURCE / name) for name in (ICON, *STYLES, *SCRIPTS)}
+    writers[files.folder / TARGET / RESOURCE_TYPES] = _text(resource_types.script())
     packaged = frozenset(writers)
     writers[files.page] = _text(page_text(files, old).encode('utf-8'))  # Last, so a new page never has old files beside it.
     for path in writers:

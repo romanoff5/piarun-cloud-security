@@ -44,7 +44,7 @@ globalThis.Piarun ??= {}
             .sort((a, b) => b.path.length - a.path.length)[0]
         if (!found) return unlistedPage(results, path)
         const title = `${found.service ? serviceName(found.owner) : words(found.owner)} ${words(found.path.split('.').at(-1))}`
-        return {kind: 'resources', path, service: found.service, title}
+        return {kind: 'resources', path, service: found.service, title, type: found.path}
     }
 
     function known(results, path) {
@@ -56,7 +56,7 @@ globalThis.Piarun ??= {}
     }
 
     /** kind: dashboard, findings, items, resources, unlisted (perhaps a page), unread (the scan did not read this service) or
-     * unknown (no such page). */
+     * unknown (no such page). type: of the resources, as it is in the list of contents. */
     function readAddress(hash, results) {
         const path = decoded(hash.replace(/^#/, ''))
         if (path === '') return {kind: 'dashboard', path, service: null, title: 'Dashboard'}

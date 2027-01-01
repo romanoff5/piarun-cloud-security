@@ -39,7 +39,7 @@ globalThis.Piarun ??= {}
         const mine = turn, place = element('div')
         setContent(place)
         try {
-            const {savable, filters} = await drawPage(page.path, place)
+            const {savable, filters} = await drawPage(page, place)
             if (mine !== turn) return  // The reader has gone on in the meantime.
             byId('page-files').hidden = !savable
             showFilters(filters)
@@ -53,7 +53,7 @@ globalThis.Piarun ??= {}
 
     function showPage() {
         turn += 1
-        if (open && !DRAWN_HERE.has(open.kind)) leavePage()
+        if (open && !DRAWN_HERE.has(open.kind)) leavePage(open)
         open = readAddress(location.hash, results)
         showFilters([])
         showHeader(open)

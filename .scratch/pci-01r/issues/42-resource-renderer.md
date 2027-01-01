@@ -108,6 +108,7 @@ Started by the owner on 2027-01-01, as one step: after it the work stops and the
 
 ## Progress
 
+- **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
   - `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content, without a reason or without a field list.
   - `tests/data/page-fields.json` has the field list of each of the 147 pages. `python -B -m tests.pages.fields` compares today's pages with it in about a minute; `--record` writes it again.
@@ -135,6 +136,54 @@ Started by the owner on 2027-01-01, as one step: after it the work stops and the
 | EFS file systems | They are stored as `filesystems`, and the menu has `file_systems`. The entry is hidden | The file systems are in the results file and on no page |
 
   The other three are not repaired. The owner decides about them.
+
+## Result of step 2
+
+SQS queues, SNS topics, EBS snapshots and RDS subnet groups have pages of `piarun`. The other 146 types keep theirs.
+
+- **Parts:** `piarun/report/resource_types/aws/*.json` has the declarations. `declarations.js` knows the kinds of fields and sections, `resource_data.js` reads the results or asks the report server, `resource_values.js`, `resource_sections.js` and `resource_page.js` draw.
+- **Files of a report:** seven more, whatever the number of types: five scripts, one style, and one file with all declarations. The report still waits for the disk three times.
+- **No field is lost.** A program changes one value at a time: every field under `shown` and `closed` is on the new page, and every other field of these resources is in "All fields".
+- **CSV and JSON** of the four types still come from the former pages, and are compared as before. Step 3 replaces them.
+
+### What a reader sees differently
+
+The owner decides about these. None of them hides something that today's page shows.
+
+| # | Page | Today | New |
+|---|---|---|---|
+| 1 | All | Fields without a place on the page are only in the results file | The closed section "All fields" has them (decision E) |
+| 2 | SQS | "SQS-managed encryption keys" always says "Disabled", because AWS writes the value as text | The real value |
+| 3 | SQS, SNS | A value that AWS did not let the scan read is blank; encryption says "False", and the number of subscriptions "0" | "Not read", in a dashed border |
+| 4 | SQS, SNS, snapshots | A value without content is blank. Snapshots say "None" for most | "None", "(empty)" or "Not in the results", in italics |
+| 5 | All | An empty list looks the same if AWS refused it | "Not read completely", if the scan has a gap for this service and Region |
+| 6 | SQS | A queue without a policy has the heading only | "Details" opens what is stored, `{"Statement": []}` |
+| 7 | Snapshots | The volume opens a dialog. If the volume is not in the report, the line is blank | A link to the page of the volume. If it is not in the report, its ID as text |
+| 8 | RDS subnet groups | Nested values are in one column | They are indented |
+| 9 | All, from the report server | Two resources at a time with "Back" and "Next", and a group "id" that does not exist | All resources at once, as from a file |
+| 10 | All | "Hide group" cannot be undone, and the list stays short after a Region was opened | "Show all" brings everything back |
+| 11 | All | An object where a text is expected is "[object Object]" | Its content as JSON |
+| 12 | All | | Positions differ by 1 or 2 pixels |
+
+### Speed
+
+Time until 1,500 resources of one type are drawn, from a file, in Chrome or Edge on the computer of the owner. Median of 5, "All fields" median of 3. In milliseconds:
+
+| Type | Today | New | Open one "All fields" | Open all 1,500 |
+|---|---:|---:|---:|---:|
+| SQS queues | 528 | 522 | 57 | 151 |
+| SNS topics | 882 | 936 | 103 | 480 |
+| EBS snapshots | 605 | 516 | 77 | 477 |
+| RDS subnet groups | 954 | 936 | 107 | 202 |
+
+The ranges of today and new overlap for every type, so there is no measurable difference. Opening one part takes that long because the browser arranges the whole page again. No limit was raised. Not measured: 1,500 resources from the report server, and 6,000 resources (ticket 46).
+
+### Not checked
+
+- The full suite, Linux, and the reference images. None of the 17 views shows one of the four types; new images belong to step 9.
+- A screen reader, and Firefox or Safari.
+- Real accounts. All data is synthetic.
+- Two cases of `tests/test_m09b_sqlite_hardening.py` end with an error on this Windows computer, with and without this change: pytest puts the name of the test into an environment variable, which is too long.
 
 ## Tests
 

@@ -8,6 +8,7 @@
     "tests/pages/account.py",
     "tests/pages/fields.js",
     "tests/pages/fields.py",
+    "tests/pages/new_pages.js",
     "tests/pages/reports.py",
     "tests/test_report_page_types.py"
   ],

@@ -78,5 +78,5 @@
         }
     }
 
-    globalThis.fieldsOf = fieldsOf
+    Object.assign(globalThis, {fieldsOf, leaves, other})  // new_pages.js compares in the same way.
 }

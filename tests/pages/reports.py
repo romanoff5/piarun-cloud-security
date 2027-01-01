@@ -6,6 +6,9 @@ from piarun.providers.aws.catalogue import services as known_services
 from piarun.providers.aws.catalogue.menu import menu
 from tests.collection.record import ONE_RULE
 from tests.contract import adapter_current as scanner
+from tests.contract.accounts import messaging
+from tests.contract.aws_account import SyntheticAccount
+from tests.contract.aws_errors import denied
 from tests.pages.account import PagesAccount
 
 
@@ -18,10 +21,16 @@ EMPTY = {
 }
 
 
-def _generated(folder, services, **options):
+def generated(folder, services, **options):
     ruleset = folder / 'one-rule.json'  # Pages of resources do not depend on rules, and all of them take long.
     ruleset.write_text(ONE_RULE, encoding='utf-8')
     return scanner.scan_aws(PagesAccount(), services, folder, ruleset=str(ruleset), **options)
+
+
+def refused(folder):
+    """Queues and topics whose names AWS gives, but neither their attributes nor their subscriptions."""
+    names = ('sqs:GetQueueAttributes', 'sns:GetTopicAttributes', 'sns:ListSubscriptions')
+    return scanner.scan_aws(SyntheticAccount({**messaging.bad(), **{name: denied() for name in names}}), ['sqs', 'sns'], folder)
 
 
 def paths():
@@ -44,8 +53,8 @@ def first(data, names):
 # Domains behind a firewall service need a question to public name servers, which no test may ask. This saved report has them.
 SAVED = Path(__file__).parents[1] / 'appearance/results.json'
 SCANS = {
-    'generated': lambda folder: _generated(folder, list(known_services())),
-    'domains': lambda folder: _generated(folder, ['route53'], regions=['us-east-1']),  # The only Region with registered domains.
+    'generated': lambda folder: generated(folder, list(known_services())),
+    'domains': lambda folder: generated(folder, ['route53'], regions=['us-east-1']),  # The only Region with registered domains.
 }
 
 

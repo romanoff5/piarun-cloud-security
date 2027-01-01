@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 import pytest
 
-from piarun.report import page
+from piarun.report import page, resource_types
 from piarun.report.page import OldPages, page_text, write_page
 from piarun.report.scan_files import Format, ScanFiles
 
@@ -69,8 +69,10 @@ def files(tmp_path):
 def test_the_page_and_its_files(viewer, files):
     assert write_page(files) == files.folder / 'demo.html'
     assert set(contents(files.folder)) == {
-        'demo.html', 'inc-piarun/favicon.ico', 'inc-piarun/css/one.css', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js'}
-    assert contents(files.folder / 'inc-piarun') == {
+        'demo.html', 'inc-piarun/favicon.ico', 'inc-piarun/css/one.css', 'inc-piarun/js/one.js', 'inc-piarun/js/resource_types.js',
+        'inc-piarun/js/two.js'}
+    made = {page.RESOURCE_TYPES: resource_types.script()}
+    assert contents(files.folder / 'inc-piarun') == made | {
         name: content for name, content in contents(viewer).items() if name != page.TEMPLATE}
 
 
@@ -78,7 +80,7 @@ def test_order_of_data_old_pages_and_viewer(viewer, files):
     text = page_text(files, OLD)
     assert scripts(text) == [
         'scoutsuite-results/scoutsuite_results_demo.js', 'scoutsuite-results/scoutsuite_exceptions_demo.js',
-        'inc-old/b.js', 'inc-old/c.js', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js']
+        'inc-old/b.js', 'inc-old/c.js', 'inc-piarun/js/resource_types.js', 'inc-piarun/js/one.js', 'inc-piarun/js/two.js']
     assert all('defer' in attributes for attributes in Elements(text).of('script'))
     styles = [link['href'] for link in Elements(text).of('link') if link['rel'] == 'stylesheet']
     assert styles == [page.STATUS_GLYPHS, 'inc-old/a.css', 'inc-piarun/css/one.css']
@@ -129,7 +131,7 @@ def test_every_file_of_the_viewer_is_used():
 
 @pytest.mark.parametrize('earlier', [False, True])
 @pytest.mark.parametrize('failure', [
-    (os, 'fsync', 1), *((shutil, 'copyfile', number) for number in range(1, 5)), *((os, 'replace', number) for number in range(1, 6))],
+    (os, 'fsync', 1), *((shutil, 'copyfile', number) for number in range(1, 5)), *((os, 'replace', number) for number in range(1, 7))],
     ids=lambda failure: f'{failure[1]} {failure[2]}')
 def test_a_failure_leaves_what_was_there(viewer, files, monkeypatch, earlier, failure):
     module, step, number = failure
