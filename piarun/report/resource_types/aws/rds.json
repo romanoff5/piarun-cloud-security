@@ -1,8 +1,104 @@
 {
+  "services.rds.regions.id.vpcs.id.instances": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Engine", "path": "Engine"},
+        {"kind": "date", "label": "Created", "path": "InstanceCreateTime"},
+        {"kind": "capital", "label": "Status", "path": "DBInstanceStatus"},
+        {"kind": "code", "label": "Is Read Replica", "path": "is_read_replica"},
+        {"kind": "choice", "label": "Auto Minor Version Upgrade", "path": "AutoMinorVersionUpgrade", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "choice", "label": "Multi Availability Zones", "path": "MultiAZ", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Instance Class", "path": "DBInstanceClass"},
+        {"kind": "line", "label": "Backup Retention Period", "parts": [{"kind": "text", "path": "BackupRetentionPeriod", "after": " days"}]},
+        {"kind": "present", "label": "Enhanced Monitoring", "path": "EnhancedMonitoringResourceArn", "yes": "Enabled", "no": "Unknown"},
+        {"kind": "code", "label": "P4-A Enhanced Monitoring", "path": "enhanced_monitoring_status"},
+        {"kind": "code", "label": "Database Insights mode", "path": "DatabaseInsightsMode"},
+        {"kind": "code", "label": "P4-A detailed per-query metrics", "path": "detailed_query_metrics_status"},
+        {"kind": "code", "label": "P4-A IAM database authentication", "path": "iam_db_auth_status"},
+        {"kind": "code", "label": "P4-A composite review", "path": "monitoring_auth_baseline_status"},
+        {"kind": "note", "text": "Review-only policies; cluster-managed settings may be N/A. Standard Database Insights can still provide monitoring."},
+        {"kind": "choice", "label": "Encrypted Storage", "path": "StorageEncrypted", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Storage Encryption Type", "path": "StorageEncryptionType", "when": "StorageEncryptionType"},
+        {"kind": "code", "label": "CA Certificate", "path": "CACertificateIdentifier"}
+      ]},
+      {"kind": "fields", "title": "Network", "fields": [
+        {"kind": "line", "label": "Endpoint", "parts": [
+          {"kind": "code", "path": "Endpoint.Address"}, {"kind": "code", "path": "Endpoint.Port", "before": ":", "when": "Endpoint.Port"}]},
+        {"kind": "choice", "label": "Publicly Accessible", "path": "PubliclyAccessible", "yes": "Enabled", "no": "Disabled"}
+      ]},
+      {"kind": "fields", "title": "RDS monitoring (local account and Region only)", "fields": [
+        {"kind": "code", "label": "Actionable AWS/RDS metric alarm", "path": "rds_alarm_status"},
+        {"kind": "code", "label": "Active RDS SNS event subscription", "path": "rds_event_subscription_status"},
+        {"kind": "note", "text": "EventBridge, external SIEM, cross-account alarms and actual notification delivery are not assessed."}
+      ]}
+    ],
+    "unread": [
+      {"fields": ["Tags"]}
+    ]
+  },
+  "services.rds.regions.id.vpcs.id.snapshots": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "RDS Instance", "path": "DBInstanceIdentifier", "unless": "is_cluster"},
+        {"kind": "code", "label": "DB Cluster", "path": "DBClusterIdentifier", "when": "is_cluster"},
+        {"kind": "code", "label": "Cluster Snapshot", "path": "is_cluster", "when": "is_cluster"},
+        {"kind": "date", "label": "Created", "path": "SnapshotCreateTime"},
+        {"kind": "choice", "label": "Encryption", "path": "Encrypted", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Option group", "path": "OptionGroupName", "unless": "is_cluster"}
+      ]},
+      {"kind": "fields", "title": "Attributes", "fields": [
+        {"kind": "each", "path": "attributes", "parts": [
+          {"kind": "code", "path": "AttributeName"}, {"kind": "entries", "path": "AttributeValues", "before": ": "}]}
+      ]}
+    ],
+    "unread": [
+      {"status": "attributes_collection_status", "fields": ["attributes"]}
+    ]
+  },
   "services.rds.regions.id.vpcs.id.subnet_groups": {
     "name": "name",
     "sections": [
       {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.rds.regions.id.parameter_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Group family", "path": "DBParameterGroupFamily"},
+        {"kind": "text", "label": "Description", "path": "Description"},
+        {"kind": "text", "label": "ARN", "path": "arn"}
+      ]},
+      {"kind": "table", "title": "Parameters", "path": "parameters", "columns": [
+        {"kind": "name", "label": "Name"},
+        {"kind": "text", "label": "Value", "path": "ParameterValue"},
+        {"kind": "text", "label": "Description", "path": "Description"}
+      ]}
+    ],
+    "unread": [
+      {"empty": true, "fields": ["parameters"]}
+    ]
+  },
+  "services.rds.regions.id.security_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Description", "path": "DBSecurityGroupDescription"}
+      ]},
+      {"kind": "fields", "title": "Authorizations", "fields": [
+        {"kind": "each", "path": "EC2SecurityGroups", "when": "EC2SecurityGroups", "parts": [
+          {"kind": "text", "path": "EC2SecurityGroupName"},
+          {"kind": "text", "path": "EC2SecurityGroupId", "before": " (", "after": ")"},
+          {"kind": "text", "path": "EC2SecurityGroupOwnerId", "before": " @ "},
+          {"kind": "text", "path": "Status", "before": " (", "after": ")"}]},
+        {"kind": "each", "path": "IPRanges", "when": "IPRanges", "parts": [
+          {"kind": "text", "path": "CIDRIP"}, {"kind": "text", "path": "Status", "before": " (", "after": ")"}]}
+      ]}
     ],
     "unread": []
   }

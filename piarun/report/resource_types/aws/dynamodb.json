@@ -1,0 +1,24 @@
+{
+  "services.dynamodb.regions.id.tables": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "note", "text": "AWS did not return the details. Every value that is missing here is unknown.", "when": "details_collection_status"},
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Status", "path": "table_status"},
+        {"kind": "date", "label": "Creation Date", "path": "creation_date_time"},
+        {"kind": "choice", "label": "Automatic Backups", "path": "automatic_backups_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Item Count", "path": "item_count"}
+      ]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "code", "path": "Key"}, {"kind": "code", "path": "Value", "before": ": "}]}
+      ]}
+    ],
+    "unread": [
+      {"status": "details_collection_status", "fields": [
+        "table_status", "creation_date_time", "item_count", "attribute_definitions", "key_schema", "provisioned_throughput", "table_size_bytes"]},
+      {"fields": ["tags", "automatic_backups_enabled", "backup_summaries", "continuous_backups", "sse_enabled"]}
+    ]
+  }
+}

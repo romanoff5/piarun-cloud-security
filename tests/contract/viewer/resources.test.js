@@ -5,7 +5,7 @@ const path = require('node:path')
 const {test} = require('node:test')
 const {load, plain} = require('./load.js')
 
-const viewer = load(['results', 'dom', 'declarations', 'resource_data', 'resource_values', 'resource_sections'])
+const viewer = load(['results', 'dom', 'declarations', 'resource_data', 'resource_values', 'resource_fields', 'resource_tables', 'resource_sections'])
 const FOLDER = path.join(__dirname, '../../../piarun/report/resource_types')
 const files = fs.readdirSync(FOLDER, {recursive: true}).filter(name => name.endsWith('.json'))
 const declared = files.flatMap(name => Object.entries(JSON.parse(fs.readFileSync(path.join(FOLDER, name), 'utf-8'))))
@@ -22,12 +22,18 @@ test('a broken declaration is named', () => {
     assert.equal(viewer.declarationMistake(good()), null)
     const section = change => ({...good(), sections: [{...good().sections[0], ...change}]})
     const field = change => section({fields: [{kind: 'text', label: 'Key', path: 'key', ...change}]})
+    const line = parts => section({fields: [{kind: 'line', label: 'Key', parts}]})
+    const table = columns => ({...good(), sections: [{kind: 'table', title: 'T', path: 'a', columns}]})
+    assert.equal(viewer.declarationMistake(line([{kind: 'text', path: 'a', before: ' ', when: 'b'}])), null)
+    assert.equal(viewer.declarationMistake(table([{kind: 'name', label: 'x'}])), null)
     for (const [broken, reason] of [
         [null, /not an object/], [{...good(), name: ''}, /"name"/], [{...good(), sections: []}, /sections/], [{...good(), unread: {}}, /unread/],
         [{...good(), script: 'x'}, /unknown property "script"/], [section({kind: 'html'}), /unknown kind "html"/],
         [section({kind: 'constructor'}), /unknown kind/], [section({title: undefined}), /"title"/], [section({fields: []}), /"fields"/],
         [field({kind: 'html'}), /unknown kind "html"/], [field({path: 'a..b'}), /"path" of "Key"/], [field({path: 7}), /"path"/],
         [field({run: 'x'}), /unknown property "run"/], [field({kind: 'choice'}), /"yes"/], [field({kind: 'link', type: 'x'}), /"type"/],
+        [field({when: ''}), /"when"/], [field({kind: 'line', parts: []}), /"path"|"parts"/], [line([{kind: 'html'}]), /"parts" of "Key"/],
+        [line([{kind: 'text', path: 'a', run: 'x'}]), /"parts"/], [table([{kind: 'link', label: 'x', path: 'a'}]), /"columns"/],
         [{...good(), unread: [{status: 'x'}]}, /"fields"/], [{...good(), unread: ['x']}, /not an object/]]) {
         assert.match(viewer.declarationMistake(broken) ?? 'no mistake', reason)
     }
@@ -87,4 +93,48 @@ test('which fields nobody could read', () => {
     assert.equal(unread({details: 'complete', unreadable: [], d: false, e: null}), '')
     assert.equal(unread({details: 'failed', unreadable: ['c'], d: null}), 'acd')
     assert.equal(unread({details: null, unreadable: 'b'}), '')
+})
+
+test('a gap with words of its own, an empty value that is one, and null around a value', () => {
+    const rules = [{status: 'state', read: ['api', 'absent'], fields: ['a']}, {empty: true, fields: ['b']}, {fields: ['c.d']}]
+    const unread = fields => ['a', 'b', 'c.d'].filter(name => viewer.isUnread(fields, name, rules)).join('')
+    assert.equal(unread({state: 'absent', b: {x: 1}, c: {}}), '')
+    assert.equal(unread({state: 'failed', b: {}, c: null}), 'abc.d')
+    assert.equal(unread({b: false, c: {d: 0}}), '')
+    assert.equal(unread({b: [], c: {d: null}}), 'bc.d')
+})
+
+test('what the lines of a resource say completely, and what is left for "All fields"', () => {
+    const left = (fields, value) => plain(viewer.remaining(value, fields.flatMap(field => viewer.shownPaths(field, value))) ?? 'nothing')
+    const text = (path, more) => ({kind: 'text', label: 'x', path, ...more})
+    assert.equal(left([text('a')], {a: 1}), 'nothing')
+    assert.deepEqual(left([text('a', {when: 'b'})], {a: 1, b: false}), {a: 1, b: false})
+    assert.deepEqual(left([text('a', {unless: 'b'})], {a: 1, b: [0]}), {a: 1, b: [0]})
+    assert.deepEqual(left([{kind: 'date', label: 'x', path: 'a'}], {a: '2027-01-01'}), {a: '2027-01-01'})
+    const each = {kind: 'each', path: 'a', parts: [{kind: 'text', path: 'b'}], fields: [text('c')]}
+    assert.deepEqual(left([each], {a: [{b: 1, c: 2}, {b: 3, d: 4}, 'odd']}), {a: {1: {d: 4}}})  // The page has "odd" as it is.
+    assert.equal(left([each], {a: []}), 'nothing')
+    assert.deepEqual(left([{kind: 'each', path: 'a'}], {a: {x: 1}}), {a: {x: 1}})
+    assert.equal(left([{kind: 'list', label: 'x', fields: [{kind: 'each', path: 'a'}]}], {a: ['x', {y: 1}]}), 'nothing')
+    assert.deepEqual(left([{kind: 'line', label: 'x', parts: [text('a.b'), text('a.c', {when: 'a.c'})]}], {a: {b: 1, c: ''}}), {a: {c: ''}})
+})
+
+test('names and values of other services come from the report server only if the page needs them', async () => {
+    const asked = [], answers = {'services¤iam¤roles': {r: {name: 'Role'}}, 'services¤s3¤state': 'complete'}
+    const served = load(['results', 'dom', 'resource_data'], {encodeURIComponent, fetch: async address => {
+        const path = decodeURIComponent(address.split('key=')[1])
+        asked.push(path)
+        const status = path === 'services¤iam¤policies' ? 413 : Object.hasOwn(answers, path) ? 200 : 404
+        return {ok: status === 200, status, json: async () => ({data: answers[path]})}
+    }})
+    const holders = {kind: 'holders', path: 'roles', type: 'services.iam.roles', policies: 'services.iam.policies'}
+    const declaration = {sections: [holders, {kind: 'fields', fields: ['state', 'gone'].map(name => ({kind: 'scan', path: `services.s3.${name}`}))}]}
+    const known = {services: {iam: {roles_count: 1}}}, groups = fields => [{resources: null}, {resources: [{fields}]}]
+    assert.equal(await served.withOtherParts(known, declaration, groups({roles: {r: {}}}), 'js'), known)
+    assert.deepEqual(asked, [])
+    assert.deepEqual(plain(await served.withOtherParts(known, declaration, groups({}), 'db')), {services: {iam: {roles_count: 1}, s3: {state: 'complete'}}})
+    assert.deepEqual(asked.splice(0), ['services¤s3¤state', 'services¤s3¤gone'])
+    const found = plain(await served.withOtherParts(known, declaration, groups({roles: {r: {}}}), 'db'))
+    assert.deepEqual(found.services.iam, {roles_count: 1, roles: {r: {name: 'Role'}}})
+    assert.deepEqual(known, {services: {iam: {roles_count: 1}}})
 })

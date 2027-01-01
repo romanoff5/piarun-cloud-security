@@ -50,6 +50,12 @@
 .resource-section li > ul { padding: 1px 0 0 18px; }
 .resource-section li > ul > li { list-style: circle; }
 
+.resource-note { font-size: 12px; }
+.resource-table { margin: 6px 0 0 18px; overflow-x: auto; }
+.resource-table table { width: 100%; }
+.resource-table :is(th, td) { padding: 1px 8px 1px 1px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.resource-table th { font-weight: 400; }
+
 /* What the viewer says about a value must not look like a value. */
 .value-note { color: var(--muted); font-style: italic; }
 .value-unread { padding: 1px 6px; border: 1px dashed var(--control-border); border-radius: var(--radius-badge); font-size: 11px; font-weight: 400; }

@@ -11,7 +11,7 @@ globalThis.Piarun ??= {}
     const {isObject} = Piarun
 
     const SEPARATOR = '¤'  // Between the names in a question to the report server.
-    const TOO_LARGE = 413
+    const TOO_LARGE = 413, NOT_THERE = 404
     const AT_ONCE = 6  // Questions to the report server.
 
     /** What has names below it. Reading a name that is not there gives undefined, also for names that every object has. */
@@ -22,10 +22,12 @@ globalThis.Piarun ??= {}
         list: async path => path.reduce(below, results),
     })
 
-    async function ask(question, path) {
+    /** optional: whether the results can be without this path. Then there is no data. */
+    async function ask(question, path, optional = false) {
         const fail = problem => { throw new Error(`The report server ${problem} for ${path.join('.')}.`) }
         const answer = await fetch(`${question}?key=${encodeURIComponent(path.join(SEPARATOR))}`).catch(() => fail('did not answer'))
         if (answer.status === TOO_LARGE) return {tooLarge: true}
+        if (optional && answer.status === NOT_THERE) return {}
         if (!answer.ok) fail(`answered with ${answer.status}`)
         const {data} = await answer.json().catch(() => fail('sent a damaged answer')) ?? {}
         return data === undefined ? fail('sent no data') : {data}
@@ -89,7 +91,25 @@ globalThis.Piarun ??= {}
         return groups
     }
 
+    /** The parts of other services that a page needs: names behind the IDs of its holders, and values of the scan. */
+    function partsFor({sections}, groups) {
+        const resources = groups.flatMap(group => group.resources ?? [])
+        const hasHolders = ({path}) => resources.some(({fields}) => path.split('.').reduce(below, fields))
+        return new Set(sections.flatMap(section => section.kind === 'holders' ? (hasHolders(section) ? [section.type, section.policies] : [])
+            : (section.fields ?? []).filter(({kind}) => kind === 'scan').map(({path}) => path)))
+    }
+
+    const withPart = (node, [name, ...rest], value) => ({...node, [name]: rest.length ? withPart(below(node, name), rest, value) : value})
+
+    /** The results with what a page needs of other services. One that is too large stays away, and its IDs have no names. */
+    async function withOtherParts(results, declaration, groups, stored) {
+        if (stored !== 'db') return results
+        const paths = [...partsFor(declaration, groups)].map(path => path.split('.'))
+        const answers = await Promise.all(paths.map(path => ask('full', path, true)))
+        return paths.reduce((all, path, number) => answers[number].data === undefined ? all : withPart(all, path, answers[number].data), results)
+    }
+
     const resourceSource = (results, stored) => stored === 'db' ? fromServer : fromFile(results)
 
-    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource})
+    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource, withOtherParts})
 }

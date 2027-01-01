@@ -17,6 +17,8 @@ from tools.report_frame_checks import check, equal  # noqa: E402
 from tools.report_server import served  # noqa: E402
 from tools.resource_page_checks import (  # noqa: E402
     QUEUES, REGION, SNAPSHOTS, SUBNETS, TOPICS, every_field, hostile_values, not_read, states, text_of)
+from tools.storage_page_checks import (  # noqa: E402
+    both_themes, hostile_storage, malformed_values, names_from_server, rich_bucket, storage_types, words_for_gaps)
 from tools.verify_old_pages import opened, results_of  # noqa: E402
 from tools.verify_report_e2e import _launch  # noqa: E402
 
@@ -68,22 +70,24 @@ def broken_declarations(page):
     check('Region: eu-west-1' in text_of(page, TOPICS), 'no page without the file of the declarations')
 
 
-def from_server(browser, file, stored, problems):
+def from_server(browser, file, stored, problems, results):
     """The same pages from the report server, also if it refuses to send all resources at once."""
     with served(stored) as url:
         for limited in (False, True):
             page = opened(browser, url, problems)
             if limited:
                 page.route('**/full?key=*topics', lambda route: route.fulfill(status=413))
-            for path in (TOPICS, SUBNETS):
+            for path in (TOPICS, *storage_types()):
                 equal(text_of(page, path), text_of(file, path), f'{path} from the server')
+            if not limited:
+                names_from_server(page, results)
             page.close()
 
 
 def main():
     from playwright.sync_api import sync_playwright
     from tests.pages.reports import generated, refused
-    services = ['sqs', 'sns', 'ec2', 'rds', 'vpc']
+    services = ['sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3', 'iam', 'backup']
     with tempfile.TemporaryDirectory(prefix='resource-pages-', ignore_cleanup_errors=True) as directory, \
             contextlib.ExitStack() as stack:
         made = []
@@ -100,8 +104,12 @@ def main():
         states(page, results)
         places(page, results)
         controls(page)
-        from_server(browser, page, made[2], problems)
+        from_server(browser, page, made[2], problems, results)
+        malformed_values(page, results)
+        words_for_gaps(page, results)
+        both_themes(page, '.'.join([*rich_bucket(page), 'view']))
         hostile_values(page)
+        hostile_storage(page, results)
         broken_declarations(page)
         not_read(opened(browser, made[1].as_uri(), problems))
         browser.close()

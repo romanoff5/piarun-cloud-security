@@ -4,6 +4,17 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Storage and database pages of `piarun` (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Not pushed and not in `main`.
+- Before: these pages come from the former templates. After: from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages; their reports have two more script files.
+- No field that a reader sees today is lost; a program compares them. Twelve visible differences are in the ticket and **wait for the owner**.
+- 1,500 resources: RDS and S3 as fast as before, no clear difference for DynamoDB and Redshift, ElastiCache clusters about a fifth slower (5.4 s instead of 4.5 s). No limit was raised.
+- **Above 8 MiB for one list, for example about 2,700 buckets, a page from the report server needs minutes.** Results in a file are not concerned. That is for ticket 46.
+- Inherited lines: 38,103 as before, because the templates stay until step 10.
+- Checks: on Windows with Python 3.14, the targeted tests, the quick gates, `verify_old_pages.py` with 593 addresses, `verify_resource_pages.py` with 17 types, `verify_resource_files.py` with 56 addresses, `verify_report_frame.py`, and the budgets for 300, 1,500 and 6,000 resources, all without a failure. The full suite, Linux and the reference images have not run.
+- Rollback: revert the commit. It has its own `tests/data/default-output.json`, so nothing has to be recorded again unless later commits changed it. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
 ## The appearance gate no longer fails by chance (2027-01-01)
 
 - [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), pushed as `ticket-132` and integrated into local `main` at `b0fb77834`. The

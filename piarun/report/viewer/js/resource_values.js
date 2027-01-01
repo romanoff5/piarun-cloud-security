@@ -30,13 +30,16 @@ globalThis.Piarun ??= {}
         return element(tag, {class: 'value'}, String(value))
     }
 
+    const READ = ['complete']
+
     /** Whether the scan could not read a field. rules: "unread" of a declaration. A value that is there is no gap. */
     function isUnread(fields, path, rules) {
         return rules.some(rule => {
             if (!rule.fields.includes(path)) return false
-            if (rule.status) return !isMissing(valueAt(fields, rule.status)) && valueAt(fields, rule.status) !== 'complete'
+            if (rule.empty) return isEmpty(valueAt(fields, path))
+            if (rule.status) return !isMissing(valueAt(fields, rule.status)) && !(rule.read ?? READ).includes(valueAt(fields, rule.status))
             if (rule.names) return Array.isArray(valueAt(fields, rule.names)) && valueAt(fields, rule.names).includes(path)
-            return valueAt(fields, path) === null
+            return path.split('.').some((_, number, names) => names.slice(0, number + 1).reduce(below, fields) === null)
         })
     }
 
@@ -49,18 +52,24 @@ globalThis.Piarun ??= {}
         return value === null ? note('Unknown') : shownValue(value)
     }
 
-    /** The name of the resource behind an ID. It is unknown with the results in a database, because the page did not load it. */
-    function link({type}, value, {places}, results) {
+    /** A moment in the time of the reader. Collectors write it like 2027-01-01 12:00:00+00:00; anything else stays as it is. */
+    function date(field, value) {
+        const moment = typeof value === 'string' && /^\d{4}-\d\d-\d\d[ T]/.test(value) ? new Date(value.replace(' ', 'T')) : null
+        return shownValue(moment === null || Number.isNaN(moment.getTime()) ? value : moment.toString())
+    }
+
+    /** The name of the resource behind an ID. It is unknown with the results in a database, if the page did not load it. */
+    function link({type, tag = 'samp'}, value, {places}, results) {
         if (isEmpty(value) || typeof value === 'object') return shownValue(value)
         const list = partPath(type, places.values()), target = list.reduce(below, results)
         const found = below(target, String(value))
-        if (target !== undefined && found === undefined) return shownValue(value, 'samp')
+        if (target !== undefined && found === undefined) return shownValue(value, tag)
         const name = found?.name
         return element('a', {class: 'value', href: addressOf([...list, String(value), 'view'])}, element(
-            'samp', {}, isEmpty(name) || isObject(name) ? String(value) : String(name)))
+            tag, {}, isEmpty(name) || isObject(name) ? String(value) : String(name)))
     }
 
-    /** {kind of a field: element for its value}. Only "place" is not about a value. */
+    /** {kind of a field: element for its value}. "place" and "scan" are not about a value of the resource. */
     const KINDS = {
         text: (field, value) => shownValue(value),
         code: (field, value) => shownValue(value, 'samp'),
@@ -68,17 +77,20 @@ globalThis.Piarun ??= {}
         present: ({yes, no}, value) => element('span', {class: 'value'}, isEmpty(value) || value === false ? no : yes),
         place: ({path}, value, {places}) => shownValue(places.get(path)),
         link,
+        date,
+        capital: (field, value) => shownValue(typeof value === 'string' ? value.slice(0, 1).toUpperCase() + value.slice(1) : value, 'samp'),
+        scan: ({path}, value, resource, results) => shownValue(valueAt(results, path)),
     }
 
     /** fields: the object that has the value, which can be a part of the resource. */
     function fieldValue(field, fields, resource, {rules, results}) {
-        const value = field.kind === 'place' ? undefined : valueAt(fields, field.path)
-        if (isEmpty(value) && isUnread(fields, field.path, rules)) return unread()
+        const isOwn = !['place', 'scan'].includes(field.kind), value = isOwn ? valueAt(fields, field.path) : undefined
+        if (isOwn && isEmpty(value) && isUnread(fields, field.path, rules)) return unread()
         return KINDS[field.kind](field, value, resource, results)
     }
 
     /** Whether the page says the whole value of a field, and not only whether there is one. */
-    const saysAll = ({kind}) => !['present', 'place', 'link'].includes(kind)
+    const saysAll = ({kind}) => !['present', 'place', 'link', 'date', 'scan'].includes(kind)
 
-    Object.assign(Piarun, {fieldValue, isEmpty, isMissing, isUnread, note, saysAll, shownValue, unread, valueAt})
+    Object.assign(Piarun, {fieldValue, isEmpty, isMissing, isUnread, link, note, saysAll, shownValue, unread, valueAt})
 }

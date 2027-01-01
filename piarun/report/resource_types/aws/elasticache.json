@@ -1,0 +1,30 @@
+{
+  "services.elasticache.regions.id.vpcs.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.elasticache.regions.id.parameter_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.elasticache.regions.id.security_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.elasticache.regions.id.vpcs.id.subnet_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}
