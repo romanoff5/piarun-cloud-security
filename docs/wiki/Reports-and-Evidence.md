@@ -112,3 +112,25 @@ The separate send-security-report command uses an explicit HTTPS destination and
 | Existing output | Choose a new name; use overwrite only on disposable copies |
 
 These instructions describe the current main interface, not future PCI-07/08 behaviour. No live cloud or installed end-to-end verification is implied.
+
+## Report viewer examples
+
+Approved synthetic Piarun visual regression images illustrate the navigation and review workflow. They are not freshly captured from this revision; labels and layout may differ from the installed build.
+
+### Dashboard
+
+![Dashboard reference](../../tests/appearance/images/dashboard-dark-1440.png)
+
+### Finding details
+
+![Finding details reference](../../tests/appearance/images/finding-details-dark-1440.png)
+
+### Resource view
+
+![Resource reference](../../tests/appearance/images/resource-dark-1440.png)
+
+### Narrow-screen findings
+
+![Mobile findings reference](../../tests/appearance/images/findings-dark-390.png)
+
+For reproducible synthetic screenshots and the approved visual regression procedure, see [reference images](../design/REFERENCE_IMAGES.md). Ticket 46 adds large-report acceptance requirements; these are not a claim that the optimisation has already shipped.
