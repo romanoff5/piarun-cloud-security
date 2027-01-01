@@ -50,3 +50,6 @@ No such path was found.
 Windows, Python 3.14.4. The guarded selection with 1,195 tests before and 1,223 after PCI-10A.31, with SDK 37.0.3 and the other versions of the CI. Names of the
 tests are the same with three hash seeds. Architecture ratchet, import boundaries, ledger, rule texts, inherited lines, advisories. The offline browser check with
 Chromium 153.0.8010.12 and the private wheel with 130 entries. The full suite runs on GitHub only. No cluster, cloud or credential was used.
+
+Offline CI on GitHub, Linux and Windows, full suite and every gate: [`2d0677cce`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154237137) with the SDK pin,
+and [`fcde574a5`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53155760316), which contains PCI-10A.31 and `main` at `10e2a9d1c`. Both passed.
