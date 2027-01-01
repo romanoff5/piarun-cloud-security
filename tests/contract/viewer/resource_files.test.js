@@ -51,14 +51,25 @@ test('the same name in two Regions is two resources', () => {
 })
 
 test('the name of a file has nothing that a system refuses', () => {
-    const named = key => viewer.resourceFile({path: `services.sqs.regions.r.queues.${key}.view`, type: TYPE}, [resource({}, key, REGION)], 'csv').name
-    assert.equal(named('jobs.fifo'), 'jobs.fifo.csv')
-    assert.equal(named('a/b\\c:d*e?f"g<h>i|j\n\0k'), 'a_b_c_d_e_f_g_h_i_j__k.csv')
-    assert.equal(named('\u202efdp.exe'), '_fdp.exe.csv')
-    assert.equal(named('a. . '), 'a.csv')
-    assert.equal(named('..'), 'resources.csv')
-    assert.equal(named('\ud800x'), '\ufffdx.csv')
+    const start = 'sqs-queues-eu-west-1-', named = key => viewer.resourceFile({path: `services.sqs.regions.r.queues.${key}.view`, type: TYPE}, [resource({}, key, REGION)], 'csv').name
+    assert.equal(named('jobs.fifo'), `${start}jobs.fifo.csv`)
+    assert.equal(named('a/b\\c:d*e?f"g<h>i|j\n\0k'), `${start}a_b_c_d_e_f_g_h_i_j__k.csv`)
+    assert.equal(named('\u202efdp.exe'), `${start}_fdp.exe.csv`)
+    assert.equal(named('a. . '), `${start}a.csv`)
+    assert.equal(named('..'), `${start.slice(0, -1)}-.csv`)
+    assert.equal(named('\ud800x'), `${start}\ufffdx.csv`)
     assert.equal([...named('💡'.repeat(500))].length, 154)
+})
+
+test('the name of a file says the type, and the places that the address names', () => {
+    const named = (path, type = TYPE) => viewer.resourceFile({path, type}, [], 'csv').name
+    assert.equal(named(TYPE), 'sqs-queues.csv')
+    assert.equal(named('services.sqs.regions.eu-west-1.queues'), 'sqs-queues-eu-west-1.csv')
+    const nested = 'services.rds.regions.id.vpcs.id.subnet_groups'
+    assert.equal(named(nested, nested), 'rds-subnet_groups.csv')
+    assert.equal(named('services.rds.regions.r.vpcs.id.subnet_groups', nested), 'rds-subnet_groups-r.csv')
+    assert.equal(named('services.rds.regions.r.vpcs.vpc-1.subnet_groups', nested), 'rds-subnet_groups-r-vpc-1.csv')
+    assert.equal(named('services.x.things', 'services.x.things'), 'x-things.csv')
 })
 
 test('no file of a resource that is not there, or that has no fields', () => {

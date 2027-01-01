@@ -75,8 +75,9 @@ def same_as_former(page, paths, where):
 
 
 def right_name(new, former, address):
-    """Whether the name of a file is the expected one."""
-    return new == former
+    """Whether the name of a file has the service, the type and what the former name says: the last place, or "id" for any."""
+    [service, *_], (place, _, ending) = address.split('.')[1:], former.rpartition('.')
+    return new.startswith(service + '-') and new.endswith('.' + ending) and (place == 'id' or place in new)
 
 
 def odd_values(page, results):
@@ -85,7 +86,8 @@ def odd_values(page, results):
     start = 'services.sqs.regions.'
     same_as_former(page, [QUEUES, *(f'{start}{region}.queues' for region in (REGION, 'us-east-1', 'sa-east-1')),
                           f'{start}us-east-1.queues.{name}.view'], 'odd values')
-    equal(saved(page, f'{start}us-east-1.queues.a/b:*?.view')['CSV'][0], 'a_b___.csv', 'a name that no system takes')
+    equal(saved(page, f'{start}us-east-1.queues.a/b:*?.view')['CSV'][0], 'sqs-queues-us-east-1-a_b___.csv', 'a name that no system takes')
+    equal(saved(page, QUEUES)['JSON'][0], 'sqs-queues.json', 'the file of a whole type')
     page.evaluate('delete Piarun.pages; 0')
     check('us-east-1' not in saved(page, f'{start}{REGION}.queues')['CSV'][1], 'the files need the former pages')
 

@@ -13,13 +13,15 @@ globalThis.Piarun ??= {}
     const REFUSED = /[<>:"/\\|?*\p{Cc}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu
     const LONGEST = 150  // Characters. With an ending it fits into the 255 bytes of a name, if most of them are Latin.
 
-    const safeName = text => [...text.toWellFormed().replaceAll(REFUSED, '_')].slice(0, LONGEST).join('').replace(/[. ]+$/, '') || 'resources'
+    const safeName = text => [...text.toWellFormed().replaceAll(REFUSED, '_')].slice(0, LONGEST).join('').replace(/[. ]+$/, '')
 
     const isSingle = path => path.endsWith('.view')
 
-    /** The name of the resource, or of the place, that the address names. "id" stands for any. */
-    function fileName({path}, resources) {
-        return isSingle(path) ? resources[0].key : path.split('.').at(-2)
+    /** The type, and each place and the resource that the address names: sqs-queues-eu-west-1. */
+    function fileName({path, type}, resources) {
+        const [, service, ...parts] = type.split('.'), given = path.split('.')
+        const named = type.split('.').flatMap((part, number) => part === 'id' && given[number] !== 'id' ? [given[number]] : [])
+        return [service, parts.at(-1), ...isSingle(path) ? [...resources[0].places.values(), resources[0].key] : named].join('-')
     }
 
     /** A text is written as in JSON, so a line break stays in its row. */
