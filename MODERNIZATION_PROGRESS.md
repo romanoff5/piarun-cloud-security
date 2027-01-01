@@ -6,12 +6,28 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## All AWS resource pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. The owner has approved the 17 visible differences (E-111). Not in `main` yet: four views of the reference images change.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. The owner has approved the 17 visible differences (E-111).
 - Before: 133 types come from the former templates, and 20 of them show names only. After: all from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages.
 - New gate `tools/verify_page_fields.py` in `report_frame`: fields, words, values of a wrong form and hostile texts for 149 types. Two fields of the S3 page that step 4 had left to "All fields" have their lines again.
 - Inherited lines: 38,103 as before. The former templates stay (step 10), by decision of the owner of the same day.
-- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, `verify_old_pages.py` with 593 addresses, `verify_page_fields.py` with 149 types, `verify_resource_pages.py` with 146 types, `verify_resource_files.py` with 565 addresses, and the budgets for 300, 1,500 and 6,000 resources. The full suite, Linux and the reference images have not run.
+- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, `verify_old_pages.py` with 593 addresses, `verify_page_fields.py` with 149 types, `verify_resource_pages.py` with 146 types, `verify_resource_files.py` with 565 addresses, and the budgets for 300, 1,500 and 6,000 resources. The full CI run 53201112627 at `11b90d7b8` passed on Linux and Windows except for 24 reference images of four views, which the owner has approved since (E-112).
 - Rollback: revert the commit. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
+## Finding and evidence preview (2027-01-01)
+
+- [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md) reached the opt-in checkpoint on `ticket-43`, based on
+  `85fd457a7`. A separate clean-room session wrote the finding pages. The comparison and corrected implementation
+  were independently reviewed. There are no provider, permission or report schema changes.
+- The preview adds lists, detail pages, evidence and status filters while preserving saved identifiers, uncertainty,
+  exception associations and the former view and export route. It reuses the public resource interfaces. The full
+  resource page provides related context missing from the SQLite summary.
+- Targeted Windows validation passed 64 Python and 50 Node checks. Browser checks preserved 54 legacy evidence
+  values in both themes, exercised both schemas and formats, and passed the existing browser budgets at 300, 1,500
+  and 6,000 resources. Architecture, provenance, inherited-lines and import-boundary gates passed. Inherited-line delta: 0.
+- Integrated into `main` at `b1c1cb0af` on 2027-01-01, on request of the owner and with `[skip ci]`. The full CI passed on the
+  branch at `cc1c4b5da`, on Linux and Windows. It has not run on the merge. The owner's approval of the visible differences,
+  the reference images and the default switch remain pending. The ticket records the rollback and proposed
+  shared SQLite context contract.
 
 ## Storage and database pages of `piarun` (2027-01-01)
 

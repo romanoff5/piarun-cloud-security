@@ -138,7 +138,7 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. The owner has approved the differences (E-111). The reference images that change need an approval of their own before the merge. Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
+- **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. The owner has approved the differences (E-111). The owner has approved the 24 reference images that change (E-112). Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
 - **Checkpoint, 2027-01-01:** steps 1 to 4 are published in `main` on GitHub, with the decisions E-106 and E-108 to E-110. The owner asked for it, with `[skip ci]`. Steps 5 to 10 are open, so the ticket stays open. The full suite, Linux and the reference images have not run for step 4. None of the 17 views of the reference images shows a page that steps 2 to 4 changed. [Interfaces for ticket 43](#interfaces-for-ticket-43).
 - **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In `main` at `9f710e366`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
 - **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. In `main`. See [Result of step 3](#result-of-step-3).
@@ -427,7 +427,7 @@ With 200 resources each, 144 types together take 31 s instead of 52 s. Slower by
 
 ### Not checked
 
-- The full suite, Linux and the reference images. The views of Lambda, GuardDuty and the attack surface of load balancers will differ, and their new images need the approval of the owner.
+- Nothing of the CI is open. The full CI run 53201112627 at `11b90d7b8` passed on Linux and Windows except for 24 reference images of four views, which the owner has approved since (E-112).
 - Three widths and both themes were measured for the bucket, security groups, IAM permissions and network ACLs, which have all kinds of parts, and not for each type.
 - A screen reader, and Firefox or Safari. Real accounts; all data is synthetic.
 
