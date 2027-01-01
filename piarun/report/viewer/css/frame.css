@@ -24,6 +24,7 @@ button.dropdown-item { width: 100%; border: 0; background: transparent; font-fam
 .report-dialog::backdrop { background: rgb(24, 36, 48); opacity: .6; }
 .report-dialog .modal-content { display: flex; flex-direction: column; width: min(500px, calc(100% - 16px)); margin: auto; }
 .report-dialog .modal-header { display: flex; flex: 0 0 auto; justify-content: space-between; }
+.report-dialog .modal-title h2 { line-height: 1.5; }
 .report-dialog .modal-body { flex: 1 1 auto; }
 .ruleset-text { padding: 0 24px; text-align: justify; }
 .report-dialog .table thead th { background: light-dark(#212529, #adb5bd); color: light-dark(#ffffff, #222222); }

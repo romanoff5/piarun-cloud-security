@@ -144,7 +144,7 @@ def opened(browser, url, problems):
         ('file:', 'http://127.0.0.1:', 'blob:')) else problems.append(f'request to {route.request.url}') or route.abort())
     page.goto(url)
     page.wait_for_selector(SERVICE_ROWS, timeout=60000)
-    wait_until_loaded(page)
+    wait_until_loaded(page, timeout=60000)  # The former report also draws after the table is there.
     return page
 
 
