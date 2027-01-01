@@ -13,7 +13,8 @@ styles of its running interface.
 
 ## Where things are
 
-All files are in `ScoutSuite/output/data/inc-scoutsuite/`.
+Our own files are in `piarun/report/viewer/` ([ticket 127](../../.scratch/pci-01r/issues/127-own-viewer-files.md)). Those marked with * are still in
+`ScoutSuite/output/data/inc-scoutsuite/`. A report has all of them in its folder `inc-scoutsuite`.
 
 | File | Content |
 |---|---|
@@ -22,8 +23,14 @@ All files are in `ScoutSuite/output/data/inc-scoutsuite/`.
 | `css/icons.css` | Product mark and line icons, as data URIs |
 | `css/components.css`, `css/modal.css` | Buttons, fields, badges, tables, menus, dialogs |
 | `css/shell.css` | Sidebar, page header, footer |
-| `css/scoutsuite.css` | Entry file: imports the files above, then the dashboard, findings, resources, history and print styles |
-| `navigation.js` | Sidebar disclosure, current page, breadcrumb, dialog name and focus |
+| `css/dashboard.css` | Status labels, numbers, table of services |
+| `css/findings.css`, `css/history.css` | Parts of the findings list, details and evidence; local scan history |
+| `css/print.css` | Print |
+| `css/finding-status.css` * | Icons and colours of findings |
+| `css/scoutsuite.css` * | Entry file: imports the files above, then the rest of the findings, resources and print styles |
+| `js/navigation.js` | Sidebar disclosure, current page, breadcrumb |
+| `js/scan_history.js` | Local scan history |
+| `old_frame.js` * | Skip link, settings, dialog name and focus |
 
 Rules for changes:
 

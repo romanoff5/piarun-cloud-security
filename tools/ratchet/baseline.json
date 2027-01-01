@@ -199,11 +199,6 @@
     "file_lines": 229
    }
   },
-  "ScoutSuite/output/data/inc-scoutsuite/css/components.css": {
-   "": {
-    "file_lines": 210
-   }
-  },
   "ScoutSuite/output/data/inc-scoutsuite/helpers.js": {
    "": {
     "file_lines": 579
@@ -214,15 +209,6 @@
    "registerHelper().sort()": {
     "cognitive": 47,
     "cyclomatic": 18
-   }
-  },
-  "ScoutSuite/output/data/inc-scoutsuite/navigation.js": {
-   "anonymous": {
-    "cognitive": 76,
-    "function_lines": 99
-   },
-   "anonymous.syncNavigation": {
-    "cognitive": 20
    }
   },
   "ScoutSuite/output/data/inc-scoutsuite/pagination.js": {
@@ -244,38 +230,6 @@
     "cyclomatic": 17,
     "function_lines": 52,
     "nesting": 5
-   }
-  },
-  "ScoutSuite/output/data/inc-scoutsuite/scan_history.js": {
-   "": {
-    "file_lines": 486
-   },
-   "anonymous": {
-    "cognitive": 299,
-    "function_lines": 480
-   },
-   "anonymous.compare": {
-    "cognitive": 16
-   },
-   "anonymous.findFacts": {
-    "cognitive": 26
-   },
-   "anonymous.findFacts.visit": {
-    "cognitive": 18
-   },
-   "anonymous.inspect": {
-    "cognitive": 24
-   },
-   "anonymous.observations": {
-    "cognitive": 51,
-    "cyclomatic": 12
-   },
-   "anonymous.render": {
-    "cognitive": 47,
-    "function_lines": 66
-   },
-   "anonymous.semantic": {
-    "cognitive": 21
    }
   },
   "ScoutSuite/output/data/inc-scoutsuite/scoutsuite.js": {
@@ -1661,6 +1615,52 @@
    },
    "RunContext": {
     "class_lines": 296
+   }
+  },
+  "piarun/report/viewer/css/components.css": {
+   "": {
+    "file_lines": 210
+   }
+  },
+  "piarun/report/viewer/js/navigation.js": {
+   "anonymous": {
+    "cognitive": 58,
+    "function_lines": 72
+   },
+   "anonymous.syncNavigation": {
+    "cognitive": 20
+   }
+  },
+  "piarun/report/viewer/js/scan_history.js": {
+   "": {
+    "file_lines": 486
+   },
+   "anonymous": {
+    "cognitive": 299,
+    "function_lines": 480
+   },
+   "anonymous.compare": {
+    "cognitive": 16
+   },
+   "anonymous.findFacts": {
+    "cognitive": 26
+   },
+   "anonymous.findFacts.visit": {
+    "cognitive": 18
+   },
+   "anonymous.inspect": {
+    "cognitive": 24
+   },
+   "anonymous.observations": {
+    "cognitive": 51,
+    "cyclomatic": 12
+   },
+   "anonymous.render": {
+    "cognitive": 47,
+    "function_lines": 66
+   },
+   "anonymous.semantic": {
+    "cognitive": 21
    }
   },
   "tests/fixtures.py": {

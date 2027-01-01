@@ -1,62 +1,16 @@
-/* Report stylesheet. Order: tokens, icons, shared components, dialogs, shell, then the report views below. */
+/* Report stylesheet. The imported files are in piarun/report/viewer/css, except finding-status.css; a report has all of them in this folder. */
 @import url("./tokens.css");
 @import url("./icons.css");
 @import url("./components.css");
 @import url("./modal.css");
 @import url("./shell.css");
-
-/* --- Status vocabulary: icon, colour and always a word --------------------------------------- */
-.finding-badge { flex: 0 0 auto; width: 16px; text-align: center; }
-.finding-badge-good:before { content: '\f058'; color: var(--green); }
-.finding-badge-warning:before { content: '\f071'; color: var(--amber); }
-.finding-badge-danger:before { content: '\f06a'; color: var(--red); }
-/* Policy REVIEW is neutral, never mapped to a warning. */
-.finding-badge-review:before { content: '\f059'; color: var(--slate); }
-/* Incomplete evidence and "not in use" are distinct from a pass. */
-.finding-badge-incomplete:before { content: '\f059'; color: var(--muted); }
-.finding-badge-notused:before { content: '\f056'; color: var(--slate); }
-.finding-badge-unknown:before { content: '\f111'; color: var(--muted); }
-
-.finding-good { color: var(--green); }
-.finding-warning { color: var(--amber); }
-.finding-danger { color: var(--red); font-weight: 700; }
-.finding-review, .finding-incomplete { color: var(--muted); }
-span.finding-danger, span.finding-warning, span.finding-incomplete {
-  padding: 1px 4px;
-  border-radius: 3px;
-  box-shadow: inset 2px 0 0 currentColor;
-}
-span.finding-danger { background: var(--severity-critical-bg); }
-span.finding-warning { background: var(--severity-medium-bg); font-weight: 700; }
-span.finding-incomplete { background: var(--status-bg); }
-
-.status-danger { border-color: var(--severity-critical-line); background: var(--severity-critical-bg); color: var(--red); }
-.status-warning { border-color: var(--severity-medium-line); background: var(--severity-medium-bg); color: var(--amber); }
-.status-good { border-color: var(--severity-low-line); background: var(--severity-low-bg); color: var(--green); }
-.status-review { border-color: var(--severity-info-line); background: var(--severity-info-bg); color: var(--slate); }
-.status-incomplete, .status-unknown, .status-notused { border-style: dashed; }
-
-/* --- Dashboard -------------------------------------------------------------------------------- */
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
-.metric { min-height: 76px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-.metric dt { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
-.metric dt .ui-icon { width: 16px; height: 16px; flex-basis: 16px; }
-.metric dd { margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-#last_run .report-table { min-width: 660px; }
-#last_run tbody tr { position: relative; }
-#last_run tbody th { white-space: nowrap; }
-#last_run tbody th .finding-badge { margin-right: 8px; }
-#last_run tbody th a { color: var(--text); font-weight: 700; }
-#last_run tbody th a::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the service */
-#last_run tbody tr:focus-within { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-#last_run tbody tr:not(:focus-within:has(:focus-visible)) { outline: 0; }
+@import url("./finding-status.css");
+@import url("./dashboard.css");
+@import url("./findings.css");
+@import url("./history.css");
+@import url("./print.css");
 
 /* --- Findings list ---------------------------------------------------------------------------- */
-.finding-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
-.list-search { display: grid; flex: 0 1 300px; gap: 5px; margin: 0; }
-.finding-count { margin: 0 0 0 auto; padding: 3px 7px; border: 1px solid var(--line); border-radius: var(--radius-badge); background: var(--panel); color: var(--muted); font-size: 11px; }
-.finding-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
-.finding-empty { margin: 0; padding: 14px; color: var(--muted); }
 .finding-list > .finding_items { border: 0; border-bottom: 1px solid var(--row-line); border-radius: 0; box-shadow: none; background: transparent; }
 .finding_items .card-header.finding-title {
   display: flex;
@@ -68,10 +22,8 @@ span.finding-incomplete { background: var(--status-bg); }
 }
 .finding-list > .finding_items:last-of-type { border-bottom: 0; }
 .finding_items .card-header.finding-title:hover { background: var(--row-hover); }
-.finding-name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .plain-link a, .plain-link a:hover { color: var(--text); }
 .disabled-link a, .disabled-link a:hover { color: var(--muted); pointer-events: none; cursor: default; }
-.finding-ratio { flex: 0 0 auto; min-width: 92px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
 .finding_items .card-header.finding-title-danger { border-left-color: var(--red); }
 .finding_items .card-header.finding-title-warning { border-left-color: var(--amber); }
 /* Keep navigation and severity metadata, without the look of a verified finding. */
@@ -82,27 +34,6 @@ span.finding-incomplete { background: var(--status-bg); }
 .btn.finding:not(:disabled) { color: var(--blue); }
 .finding:before { content: "\f068"; }
 .collapsed.finding:before { content: "\f067"; }
-
-/* --- Finding details and evidence ------------------------------------------------------------- */
-.finding-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 16px; padding: 14px; border-top: 1px solid var(--row-line); font-size: 13px; }
-.finding-details h3 { margin: 14px 0 4px; font-size: 14px; }
-.finding-details h3:first-child { margin-top: 0; }
-.finding-details ul { margin: 0; padding-left: 18px; }
-.finding-details li { overflow-wrap: anywhere; }
-.scout-finding-text { margin: 0; white-space: pre-line; }
-.finding-facts { align-self: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
-.finding-details .finding-facts ul { padding: 0; list-style: none; }
-.finding-facts li { padding: 4px 0; border-bottom: 1px solid var(--row-line); }
-.finding-facts li:last-child { border-bottom: 0; }
-.scout-evidence-cards { grid-column: 1 / -1; display: grid; gap: 10px; min-width: 0; }
-.scout-evidence-card { min-width: 0; background: var(--bg); overflow: hidden; }
-.scout-evidence-card > .card-header { display: grid; gap: 4px; padding: 10px 12px; background: var(--table-head); font-size: 13px; overflow-wrap: anywhere; }
-.scout-evidence-card > .card-body { display: grid; gap: 10px; padding: 12px; font-size: 13px; }
-.scout-evidence-card > .card-body > p { margin: 0; }
-.evidence-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.evidence-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-.evidence-facts strong { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-details > summary { cursor: pointer; }
 
 /* --- Resources: list on the left, details on the right ---------------------------------------- */
 .resource-layout { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; gap: 14px; }
@@ -148,18 +79,6 @@ ul.no-bullet, .list-group-item ul.no-bullet { padding-left: 0; list-style-type: 
 .well { background: var(--table-head); }
 .bucket-name { display: block; width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* --- Local scan history ------------------------------------------------------------------------ */
-.scout-history { width: 100%; }
-#scout-history-panel[hidden] { display: none !important; }
-#scout-history-panel { gap: 10px; margin-bottom: 14px; padding: 14px; }
-#scout-history-panel p, #scout-history-panel .form-group { margin: 0 !important; }
-.history-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
-#scout-history-panel .form-row { row-gap: 10px; }
-.scout-history-table { max-height: 23rem; overflow: auto; }
-.scout-history-table .table { min-width: 560px; }
-.scout-history-cell { font-size: 12px; }
-.scout-history-evidence { font-size: 11px; }
-
 @media (max-width: 900px) {
   .finding-details, .resource-layout { grid-template-columns: minmax(0, 1fr); }
   #double-column-left { position: static; max-height: 40vh; }
@@ -174,12 +93,8 @@ ul.no-bullet, .list-group-item ul.no-bullet { padding-left: 0; list-style-type: 
 }
 
 @media print {
-  :root:root { color-scheme: light; } /* doubled: the theme file is loaded later */
-  body { min-width: 0 !important; } /* Bootstrap prints at 992px and cuts the page */
-  .sidebar.navbar, .skip-link, .session, .finding-toolbar, #section_paging-div, .btn.finding { display: none !important; }
-  .app-shell { display: block; }
-  .workspace { padding: 0; }
+  #section_paging-div, .btn.finding { display: none !important; }
   #double-column-left { position: static; max-height: none; overflow: visible; }
-  #double-column-right .list-group-item, .scout-history-table, .modal-content, .modal-body { max-height: none !important; overflow: visible !important; }
-  .finding_items, .scout-evidence-card, .report-table tr { break-inside: avoid; }
+  #double-column-right .list-group-item { max-height: none !important; overflow: visible !important; }
+  .finding_items { break-inside: avoid; }
 }

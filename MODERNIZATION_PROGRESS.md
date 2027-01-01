@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Our own styles and scripts of the report are in `piarun` (2027-01-01)
+
+- [Ticket 127](.scratch/pci-01r/issues/127-own-viewer-files.md), step 2 of ticket 41 (E-104). Own files moved, not written again. `report_sanitizer.js` stays with the old pages. The ticket has the result for each file.
+- A report looks and behaves as before. It has five more files, because two were split. `ScoutSuite/bridge/viewer_files.py` puts them where the page looks for them.
+- Inherited lines: 38,112, 4 less. Three of them are **no replaced code**, but closing brackets in `modal.css`, which Git does not follow to the new folder. The fourth is an empty tag for the author, which is gone from the page.
+- Checks, Python 3.14 on Windows: see the ticket. The full suite, the 102 reference images and the packages run in the CI.
+- Rollback: revert the commit.
+
 ## Architecture ratchet for JavaScript (2027-01-01)
 
 - Second half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md), E-103. Functions and classes in JavaScript have the limits of AGENTS.md now, measured with `tree-sitter` (MIT, a test tool only). The next step is the new viewer, ticket 41.

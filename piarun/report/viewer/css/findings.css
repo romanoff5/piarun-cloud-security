@@ -1,0 +1,28 @@
+/* Parts of the findings list, and the details and evidence of a finding. */
+.finding-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+.list-search { display: grid; flex: 0 1 300px; gap: 5px; margin: 0; }
+.finding-count { margin: 0 0 0 auto; padding: 3px 7px; border: 1px solid var(--line); border-radius: var(--radius-badge); background: var(--panel); color: var(--muted); font-size: 11px; }
+.finding-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.finding-empty { margin: 0; padding: 14px; color: var(--muted); }
+.finding-name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.finding-ratio { flex: 0 0 auto; min-width: 92px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+
+.finding-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 16px; padding: 14px; border-top: 1px solid var(--row-line); font-size: 13px; }
+.finding-details h3 { margin: 14px 0 4px; font-size: 14px; }
+.finding-details h3:first-child { margin-top: 0; }
+.finding-details ul { margin: 0; padding-left: 18px; }
+.finding-details li { overflow-wrap: anywhere; }
+.scout-finding-text { margin: 0; white-space: pre-line; }
+.finding-facts { align-self: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.finding-details .finding-facts ul { padding: 0; list-style: none; }
+.finding-facts li { padding: 4px 0; border-bottom: 1px solid var(--row-line); }
+.finding-facts li:last-child { border-bottom: 0; }
+.scout-evidence-cards { grid-column: 1 / -1; display: grid; gap: 10px; min-width: 0; }
+.scout-evidence-card { min-width: 0; background: var(--bg); overflow: hidden; }
+.scout-evidence-card > .card-header { display: grid; gap: 4px; padding: 10px 12px; background: var(--table-head); font-size: 13px; overflow-wrap: anywhere; }
+.scout-evidence-card > .card-body { display: grid; gap: 10px; padding: 12px; font-size: 13px; }
+.scout-evidence-card > .card-body > p { margin: 0; }
+.evidence-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.evidence-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.evidence-facts strong { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+details > summary { cursor: pointer; }

@@ -75,10 +75,10 @@
  ],
  "rules": "3121071fe43f12dbef9b10f9f76df13bd17f9100dc1dc4d6620f3aa0afe0d1bc",
  "not_counted": {
-  "ScoutSuite/output/data/inc-scoutsuite/favicon.ico": "An image has no lines"
+  "piarun/report/viewer/favicon.ico": "An image has no lines"
  },
  "lines": {
-  "PCI-07": 5886,
+  "PCI-07": 5882,
   "PCI-08": 957,
   "PCI-09A": 7297,
   "PCI-09B": 7941,

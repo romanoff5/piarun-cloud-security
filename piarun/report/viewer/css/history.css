@@ -1,0 +1,11 @@
+/* Local scan history */
+.scout-history { width: 100%; }
+#scout-history-panel[hidden] { display: none !important; }
+#scout-history-panel { gap: 10px; margin-bottom: 14px; padding: 14px; }
+#scout-history-panel p, #scout-history-panel .form-group { margin: 0 !important; }
+.history-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+#scout-history-panel .form-row { row-gap: 10px; }
+.scout-history-table { max-height: 23rem; overflow: auto; }
+.scout-history-table .table { min-width: 560px; }
+.scout-history-cell { font-size: 12px; }
+.scout-history-evidence { font-size: 11px; }

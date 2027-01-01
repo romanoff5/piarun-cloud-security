@@ -12,6 +12,7 @@ from ScoutSuite import DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY, DEFAULT_REPORT_RESULTS_DIRECTORY, DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import ERRORS_LIST
 from ScoutSuite.bridge.report_files import ReportFiles
+from ScoutSuite.bridge.viewer_files import copy_viewer_files
 from ScoutSuite.core.console import print_info, print_exception
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.output.atomic_file import write_text
@@ -135,6 +136,7 @@ class HTMLReport:
         if os.path.isdir(inc_scout_dir):
             shutil.rmtree(inc_scout_dir)
         shutil.copytree(src_inc_scout_dir, inc_scout_dir)
+        copy_viewer_files(inc_scout_dir)
 
 
 class ScoutReport(HTMLReport):
