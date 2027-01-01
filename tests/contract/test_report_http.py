@@ -1,6 +1,7 @@
 """Defensive checks of the local report server that require no sockets."""
 import contextlib
 from email.message import Message
+import pickle
 from pathlib import Path
 import sqlite3
 from types import SimpleNamespace
@@ -8,7 +9,8 @@ from types import SimpleNamespace
 import pytest
 
 from piarun.contracts.checks import SchemaError
-from piarun.contracts.sqlite import open_results
+from piarun.contracts.json_text import Limits
+from piarun.contracts.sqlite import SqliteResultLimits, open_results
 from piarun.report.http_data import ResponseError, result_response
 from piarun.report.http_files import ReportFiles
 from piarun.report.http_server import _ReportHandler, create_server
@@ -58,6 +60,22 @@ def test_result_table_cannot_be_a_view(tmp_path):
             pytest.fail('A view was accepted as an SQLite result table')
 
 
+@pytest.mark.parametrize('storage', ['json', 'historical'])
+@pytest.mark.parametrize('dimension', ['depth', 'size', 'node'])
+def test_excessive_fields_are_rejected_without_affecting_other_fields(tmp_path, storage, dimension):
+    database = _database(tmp_path / 'fixture.db', 'CREATE TABLE unnamed (key TEXT PRIMARY KEY, value BLOB);')
+    raw = '[[[0, 0, 0]]]' if storage == 'json' else pickle.dumps([[[0, 0, 0]]], protocol=4)
+    with contextlib.closing(sqlite3.connect(database)) as connection, connection:
+        connection.executemany('INSERT INTO unnamed VALUES (?, ?)', [('okay', '0'), ('large', raw)])
+    limits = SqliteResultLimits(Limits(depth=2 if dimension == 'depth' else 96),
+                               field_bytes=5 if dimension == 'size' else 128 * 1024,
+                               field_nodes=4 if dimension == 'node' else 100)
+    with open_results(database, limits) as values:
+        assert values['okay'] == 0
+        with pytest.raises(SchemaError, match='depth|levels' if dimension == 'depth' else dimension):
+            values['large']
+
+
 def test_file_allowlist_serves_named_html_and_rejects_unrelated_bytes(tmp_path):
     files = ReportFiles(tmp_path / 'scoutsuite_results_Example Report.db')
     assert files.page_url == 'Example%20Report.html'
@@ -67,3 +85,18 @@ def test_file_allowlist_serves_named_html_and_rejects_unrelated_bytes(tmp_path):
     with pytest.raises(ResponseError) as unrelated:
         files.response('unrelated.html')
     assert unrelated.value.status == 404
+
+
+def test_archived_wal_report_is_read_without_creating_sidecars(tmp_path):
+    database = _database(tmp_path / 'fixture.db', 'CREATE TABLE unnamed (key TEXT PRIMARY KEY, value BLOB);')
+    with contextlib.closing(sqlite3.connect(database)) as connection, connection:
+        assert connection.execute('PRAGMA journal_mode = WAL').fetchone() == ('wal',)
+        connection.execute("INSERT INTO unnamed VALUES ('account_id', '123')")
+        connection.commit()
+        with pytest.raises(SchemaError, match='uncheckpointed'):
+            with open_results(database):
+                pytest.fail('A report with an outstanding journal was accepted')
+    paths = sorted(path.name for path in tmp_path.iterdir())
+    with open_results(database) as fields:
+        assert fields['account_id'] == 123
+    assert sorted(path.name for path in tmp_path.iterdir()) == paths == ['fixture.db']

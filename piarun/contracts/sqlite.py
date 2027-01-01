@@ -3,13 +3,14 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
 import contextlib
+from dataclasses import dataclass
 from pathlib import Path
 import sqlite3
 from typing import Any
 
 from piarun.contracts.checks import SchemaError, typed
 from piarun.contracts.files import check_size, replace_file
-from piarun.contracts.json_text import COMPACT, Limits, check_depth, dump, parse
+from piarun.contracts.json_text import COMPACT, Limits, dump, parse
 from piarun.contracts.old_values import START, old_value
 from piarun.contracts.schema_1 import Carried, Saved, from_schema_1, to_schema_1
 from piarun.model import Results
@@ -70,20 +71,50 @@ def read_sqlite(path: Path, limits: Limits = Limits()) -> Saved:
     return from_schema_1(_payload(lambda: sqlite3.connect(address, uri=True), path.name, limits), limits)
 
 
+@dataclass(frozen=True, slots=True)
+class SqliteResultLimits:
+    """Bounds for one report and for every field decoded by the viewer."""
+
+    report: Limits = Limits(depth=96)
+    field_bytes: int = 128 * 1024 * 1024
+    field_nodes: int = 2_000_000
+
+
+def _check_field(value: Any, limits: SqliteResultLimits, key: str) -> None:
+    pending = [(value, 0)]
+    remaining = limits.field_nodes - 1
+    while pending:
+        node, depth = pending.pop()
+        if depth > limits.report.depth:
+            raise SchemaError(key, 'exceeds the SQLite field depth limit')
+        if isinstance(node, dict):
+            node = node.values()
+        elif not isinstance(node, list):
+            continue
+        remaining -= len(node)
+        if remaining < 0:
+            raise SchemaError(key, 'exceeds the SQLite field node limit')
+        pending.extend((child, depth + 1) for child in node)
+
+
 class SqliteResults(Mapping[str, Any]):
     """Top-level fields of one read-only SQLite result, decoded on demand."""
 
-    def __init__(self, database: sqlite3.Connection, name: str, limits: Limits):
+    def __init__(self, database: sqlite3.Connection, name: str, limits: SqliteResultLimits):
         self._database, self._name, self._limits = database, name, limits
 
     def __getitem__(self, key: str) -> Any:
-        rows = self._database.execute(f'SELECT value FROM {TABLE} WHERE key = ? LIMIT 2', (key,)).fetchall()
+        select = f'SELECT CASE WHEN length(CAST(value AS BLOB)) <= ? THEN value END FROM {TABLE} WHERE key = ? LIMIT 2'
+        rows = self._database.execute(select, (self._limits.field_bytes, key)).fetchall()
         if not rows:
             raise KeyError(key)
         if len(rows) != 1:
             raise SchemaError(self._name, 'contains a duplicate field')
-        value = _value(rows[0][0], self._limits, key)
-        check_depth(value, self._limits, key)
+        raw = rows[0][0]
+        if raw is None:
+            raise SchemaError(key, 'missing value or exceeds the SQLite field size limit')
+        value = _value(raw, self._limits.report, key)
+        _check_field(value, self._limits, key)
         return value
 
     def __iter__(self) -> Iterator[str]:
@@ -95,10 +126,14 @@ class SqliteResults(Mapping[str, Any]):
 
 
 @contextlib.contextmanager
-def open_results(path: Path, limits: Limits = Limits()) -> Iterator[SqliteResults]:
-    """Open one read transaction without materializing the report."""
-    check_size(path, limits)
-    address = path.resolve().as_uri() + '?mode=ro'
+def open_results(path: Path, limits: SqliteResultLimits = SqliteResultLimits()) -> Iterator[SqliteResults]:
+    """Open a finalized report without creating SQLite journal sidecars."""
+    path = path.resolve()
+    check_size(path, limits.report)
+    wal = path.with_name(path.name + '-wal')
+    if wal.exists() and wal.stat().st_size:
+        raise SchemaError(path.name, 'has an uncheckpointed SQLite journal; close the authoring application first')
+    address = path.as_uri() + '?mode=ro&immutable=1'
     try:
         with contextlib.closing(sqlite3.connect(address, uri=True, timeout=2)) as database:
             database.execute('PRAGMA query_only = ON')

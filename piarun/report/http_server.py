@@ -85,6 +85,7 @@ class _ReportServer(ThreadingHTTPServer):
     daemon_threads = False
     allow_reuse_address = False
     allow_reuse_port = False
+    request_queue_size = 128
 
     def __init__(self, address, port, files):
         self.address_family = socket.AF_INET6 if address.version == 6 else socket.AF_INET
@@ -111,7 +112,7 @@ class _ReportServer(ThreadingHTTPServer):
         return connection, address
 
     def process_request(self, request, client_address):
-        if not self._workers.acquire(blocking=False):
+        if not self._workers.acquire(timeout=REQUEST_TIMEOUT):
             self.shutdown_request(request)
             return
         try:

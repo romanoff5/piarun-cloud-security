@@ -24,19 +24,19 @@
     },
     {
       "type": "standard",
-      "reference": "https://docs.python.org/3.14/library/http.server.html and https://www.sqlite.org/uri.html",
+      "reference": "https://docs.python.org/3.14/library/http.server.html, https://www.sqlite.org/uri.html and https://www.sqlite.org/wal.html#read_only_databases",
       "used_for": "Standard-library request handler and read-only SQLite connection"
     },
     {
       "type": "local-code",
-      "reference": "piarun/contracts/sqlite.py, piarun/contracts/old_values.py, tests/test_m09b_http_wsgi.py",
-      "used_for": "Retained on-disk contract, data-only decoding, and observable viewer routes"
+      "reference": "piarun/contracts/sqlite.py, piarun/contracts/old_values.py, tests/test_m09b_http_wsgi.py, tools/verify_sqlite_http.py (89cb44771)",
+      "used_for": "Retained on-disk contract, data-only decoding, and the project's existing viewer route and TCP assertions"
     }
   ],
   "decisions": [
-    "Use five bounded HTTP workers and a ten-second socket timeout on numeric loopback only.",
+    "Use five HTTP workers, a bounded queue and a ten-second socket timeout on numeric loopback only.",
     "Use the same host authority for Origin validation and derive the port after binding.",
-    "Open one read-only SQLite transaction per data request and decode only fields used by that request.",
+    "Open one read-only archive transaction per data request, refuse uncheckpointed WAL files and retain the prior per-field limits.",
     "Keep the existing TCP assertions with the replacement transport and retain the separate legacy WSGI gate."
   ],
   "author": {

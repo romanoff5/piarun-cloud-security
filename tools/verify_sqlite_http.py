@@ -1,5 +1,6 @@
 """Verify the SQLite report server over TCP on isolated loopback."""
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ import sys
 import tempfile
 from urllib.parse import urlencode
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from piarun.report.http_data import MAX_RESPONSE_BYTES  # noqa: E402
 from tools.report_server import running  # noqa: E402
@@ -121,6 +122,9 @@ def run_http_checks():
             client = Client(server.server_port)
             _paging(client)
             _boundaries(client)
+            with ThreadPoolExecutor(max_workers=12) as browser:
+                bodies = browser.map(client.request, ['inc-piarun/sample.js'] * 24)
+                assert all(body == b'/* offline */' for body in bodies)
         assert database.read_bytes() == original
     print('SQLite HTTP loopback: 2400 resources, 25000 keys, 8 MiB limit, same-origin and read-only checks passed')
 
