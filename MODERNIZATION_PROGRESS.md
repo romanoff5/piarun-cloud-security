@@ -4,6 +4,16 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## CSV and JSON of the first four resource pages (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- Before: the former scripts made the files of every page. After: `piarun` makes those of a type with a declaration. Rows, columns and values are the same; a program compares them.
+- If a part does not arrive from the report server, there is no file, and the message names the part.
+- Two differences wait for the owner, each in its own commit: the file name says the type and the Region, and each resource has its Region and VPC.
+- A list above 8 MiB is slow from the report server. That is for ticket 46.
+- Checks: the targeted tests and the quick gates on Windows with Python 3.14, among them the new `verify_resource_files.py`, which the gate `report_frame` starts. The full suite has not run.
+- Rollback: revert the commits, the last one first.
+
 ## The first four resource pages of `piarun` (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
