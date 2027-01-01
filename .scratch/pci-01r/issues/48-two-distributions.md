@@ -30,3 +30,9 @@ Reinstall the prior validated version; retain migration evidence and mandatory n
 ## Single distribution decision (2027-01-01)
 
 This replaces the former two-distribution requirement; the filename remains stable for existing links.
+
+## Upstream ticket handoff and finalisation alignment (2027-01-01)
+
+- Require accepted [46](46-large-reports.md) report integrity/performance evidence and [47](47-scan-application.md) independent runtime/CLI contract evidence before packaging acceptance. Reuse their synthetic fixtures for installed-wheel and container smoke tests, including historical reports and large reports.
+- Verify the AWS-only registry, unsupported-provider rejection before authentication, and absence of migration-only bridges, inherited runtime and deferred-provider SDKs in installed artifacts. No compatibility distribution. Keep Azure/Kubernetes integration behind ticket 49 and their own gates.
+- Maintain a tracked retirement inventory for PCI-11 with paths, dependencies, owners and acceptance evidence. Repeat artifact checks after retirement and combined-provider integration. For PCI-12 provide provenance, clean-install results, artifact manifests and positive-control reference scans; preserve required notices and archival evidence. No history rewrite, destructive cleanup or licence change without separate owner approval.

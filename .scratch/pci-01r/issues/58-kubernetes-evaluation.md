@@ -36,14 +36,23 @@ Kubernetes is not a cloud provider; cloud configuration checks remain with the c
 
 ## Rollback
 
-Keep the existing adapter and historical reports until the approved switch; retain the documented rollback path under the programme rules. This requirements-only update changes no runtime behavior.
+Retain necessary repository-only migration material until approved retirement; preserve historical reports through independent readers and roll back to the prior validated release. No inherited adapter is shipped in the independent distribution. This requirements-only update changes no runtime behavior.
 
 
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
-The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. This planning record does not establish current implementation status; consult the split-ticket evidence. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
 
 
 ## Single distribution decision (2027-01-01)
 
 Integrate into the single independent distribution only after ticket 49 and provider-specific acceptance. No legacy runtime availability requirement for deferred providers. Preserve accepted work, historical data compatibility and rollback to prior validated versions.
+
+## Shared runtime and finalisation alignment (2027-01-01)
+
+- Preserve the approved PCI-10A split plan and accepted isolated work; reconcile ticket-58 and its evidence against current main before integration. This update neither restarts completed slices nor authorises implementation, merge or default switch. Keep shared changes coordinated and AWS/Azure workstreams isolated.
+- Align with [46](46-large-reports.md): verify large cluster inventories, global counts/search, lossless evidence, historical report compatibility and existing performance/browser budgets. Use synthetic managed/self-managed cluster fixtures and preserve explicit collection gaps.
+- Align with [47](47-scan-application.md): integrate through independent provider/capability boundaries, explicit cluster/context selection, CLI validation, error/exit-code contracts, cancellation and client cleanup. Preserve read-only RBAC, TLS verification, API discovery and no secret values or mutations. Reject unavailable capability before authentication or network access.
+- Align with [48](48-two-distributions.md) and [49](49-aws-gate.md): no Kubernetes SDK, registration, plugins, assets or runtime in AWS-only artifacts. After AWS gate and provider-specific acceptance plus applicable owner switch approval, integrate into the single independent distribution; no inherited bridge or compatibility distribution. Repeat clean-install, artifact manifests, SBOM, dependency, provenance and relevant regression checks after integration and for the combined distribution.
+- Record direct, transitive and dynamic import independence and provenance of all new implementation, rules and fixtures. Preserve existing PCI-10A coverage, permission matrix, split-ticket acceptance and architecture/security gates; no weakened tests or artificial parity targets.
+- Hand off migration-only paths and retirement dependencies to PCI-11, and artifact inventories, provenance and positive-control evidence to PCI-12. Preserve historical report readers and mandatory notices; rollback to prior validated release without shipping a legacy adapter in the independent distribution. No history rewrite or licensing change is authorised.
