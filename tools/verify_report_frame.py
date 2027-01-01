@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from piarun.report.scan_files import Format  # noqa: E402
 from tools.report_frame import DIALOG, FILTERS, SERVICE_ROWS, SETTINGS, entry, switch_theme  # noqa: E402
 from tools.report_frame_checks import (  # noqa: E402
-    appearance, check, dialogs, equal, go, narrow, open_dialog, print_view, saved_files, switches, text, title)
+    appearance, check, dialogs, equal, go, narrow, open_dialog, print_view, reduced_motion, saved_files, switches, text, title)
 from tools.report_frame_sample import HOSTILE, LBS, hostile, sample, serve, write_sample  # noqa: E402
 
 
@@ -130,7 +130,7 @@ def run_browser(context, folder):
     page.on('pageerror', lambda error: errors.append(str(error)))
     results, other = sample(), hostile()
     url = write_sample(folder, "a b's #1", results).as_uri()
-    for step in (addresses, contract, appearance, print_view, dialogs, narrow, switches):
+    for step in (addresses, contract, appearance, reduced_motion, print_view, dialogs, narrow, switches):
         step(page, url)
     saved_files(page, url, results, "a b's #1")
     bad = write_sample(folder, 'hostile', other).as_uri()

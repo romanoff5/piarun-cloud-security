@@ -10,6 +10,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - **What a reader sees differently** is in the ticket, section "Differences for the owner's approval". Results, addresses and names of files are the same, and earlier reports are not changed.
 - Checks, Python 3.14 and Chrome 159 on Windows: all browser gates with the switch on, and the test files that read a report. Three tests fail on this computer with and without the change: two with long names and one that needs the right to make links. The rest ran in the CI.
 - On `main` as `395cf4857`. CI run 53113639121 passes on this commit on Linux and Windows: full suite, package and 102 reference images, six of them new (E-105). A report with 6,000 resources opens in 1.1 seconds on Linux, before in 14.6.
+- The next run of the same commit, 53114313569, failed on Linux: with reduced motion, numbers of the dashboard had the wrong colour for a moment on a slow computer. Repaired in `components.css`, with a check that slows the processor; details are in the ticket.
 - The old frame stays in the repository until the owner agrees to its removal, [ticket 129](.scratch/pci-01r/issues/129-remove-old-frame.md).
 - Rollback: revert the commit, or set `NEW_FRAME` in `ScoutSuite/bridge/report_page.py` to `False`.
 

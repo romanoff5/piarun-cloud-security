@@ -58,6 +58,20 @@ def appearance(page, url):
     check(not found, '\n'.join(sorted(found)))
 
 
+def reduced_motion(page, url):
+    """Without motion, the colours of a theme are there at once, also on a slow computer."""
+    page.emulate_media(reduced_motion='reduce')
+    page.goto(url)
+    page.evaluate("localStorage.setItem('dark_theme_enabled', 'false')")
+    cpu = page.context.new_cdp_session(page)
+    cpu.send('Emulation.setCPUThrottlingRate', {'rate': 6})
+    for _ in range(5):
+        go(page, url)
+        moving, problems = page.evaluate('document.getAnimations().length'), page.evaluate(AUDIT)
+        check(not moving and not problems, f'reduced motion: {moving} transitions run, {problems}')
+    cpu.detach()  # The end of the session is the end of the slow processor.
+
+
 def print_view(page, url):
     page.evaluate("localStorage.setItem('dark_theme_enabled', 'true')")
     go(page, url)

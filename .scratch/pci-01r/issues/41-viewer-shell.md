@@ -188,6 +188,7 @@ Functions without a page are tested with the test runner that Node brings along;
     | 300 | 1.51 | 0.42 | 0.30 | 0.45 |
     | 1,500 | 4.18 | 0.55 | 1.68 | 1.68 |
     | 6,000 | 14.64 | 1.08 | 21.56 | 25.89 |
+- **Repaired after the switch, 2027-01-01.** The same commit failed in the next CI run, 53114313569 on `main`, in `report_frame`: contrast 1.22 on the dashboard. With reduced motion, the styles made every transition very short instead of switching it off, so each element got one, and on a slow computer the numbers kept the colour of the dark theme for a moment. A reader could see this too. Transitions and animations are off now. A new check loads the light dashboard five times with a processor slowed six times; it fails with the former styles. Cause found by the session of PCI-06.
 - **Step 9, not done:** it waits for the owner's word, as [ticket 129](129-remove-old-frame.md).
 
 ### Differences for the owner's approval
