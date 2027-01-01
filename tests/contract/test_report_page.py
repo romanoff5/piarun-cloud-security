@@ -1,11 +1,11 @@
 """The page of a report: which files it names, in which order, and writing it all or not at all."""
 from html.parser import HTMLParser
 import os
+import shutil
 from urllib.parse import unquote
 
 import pytest
 
-from piarun.contracts import files as contract_files
 from piarun.report import page
 from piarun.report.page import OldPages, page_text, write_page
 from piarun.report.scan_files import Format, ScanFiles
@@ -128,12 +128,14 @@ def test_every_file_of_the_viewer_is_used():
 
 
 @pytest.mark.parametrize('earlier', [False, True])
-@pytest.mark.parametrize('failure', [(step, number) for step in ('fsync', 'replace') for number in range(1, 5)])
+@pytest.mark.parametrize('failure', [
+    (os, 'fsync', 1), *((shutil, 'copyfile', number) for number in range(1, 5)), *((os, 'replace', number) for number in range(1, 6))],
+    ids=lambda failure: f'{failure[1]} {failure[2]}')
 def test_a_failure_leaves_what_was_there(viewer, files, monkeypatch, earlier, failure):
-    step, number = failure
+    module, step, number = failure
     if earlier:
         write_page(files)
-    before, original, calls = contents(files.folder), getattr(os, step), []
+    before, original, calls = contents(files.folder), getattr(module, step), []
     (viewer / 'js/one.js').write_bytes(b'new')
 
     def fails_once(*arguments):
@@ -142,10 +144,18 @@ def test_a_failure_leaves_what_was_there(viewer, files, monkeypatch, earlier, fa
             raise OSError(28, 'No space left on device')
         return original(*arguments)
 
-    monkeypatch.setattr(contract_files.os, step, fails_once)
+    monkeypatch.setattr(module, step, fails_once)
     with pytest.raises(OSError, match='No space left'):
         write_page(files, OLD)
     assert len(calls) >= number and contents(files.folder) == before
+
+
+def test_writing_waits_for_the_disk_once(files, monkeypatch):
+    """For the page. One wait for each file of the viewer made a scan seconds slower where the disk is slow."""
+    waits = []
+    monkeypatch.setattr(os, 'fsync', waits.append)
+    write_page(files)
+    assert len(contents(files.folder)) > 20 and len(waits) == 1
 
 
 def test_two_reports_share_the_files_of_the_viewer(viewer, files):

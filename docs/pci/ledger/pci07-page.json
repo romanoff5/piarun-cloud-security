@@ -38,7 +38,8 @@
     "The page has no value of the scan in it, only the names of the data files, so nothing in it needs the escaping of values",
     "Plain deferred scripts: a browser loads no JavaScript module from file://",
     "The bridge hands over what old pages need as names and trusted markup. It is put in unread",
-    "The page is replaced last, after the files that it needs"
+    "The page is replaced last, after the files that it needs",
+    "Writing waits for the disk only for the page. The files beside it are copies from the package, and a wait for each of them costs seconds on a slow disk"
   ],
   "author": {
     "responsible": "Repository owner",

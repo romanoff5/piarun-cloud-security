@@ -1,4 +1,5 @@
 """The former pages in the page of piarun.report. tools/verify_old_pages.py opens them in a browser."""
+import os
 import re
 
 import pytest
@@ -75,6 +76,16 @@ def test_the_switch_decides_which_page_a_scan_writes(tmp_path, monkeypatch):
     new = save(tmp_path / 'new')
     assert 'old_frame.js' in former and 'old_pages.js' not in former
     assert 'old_pages.js' in new and 'old_frame.js' not in new and 'hostile()' not in new
+
+
+@pytest.mark.parametrize('new', [False, True])
+def test_a_scan_waits_for_the_disk_only_for_its_own_files(tmp_path, monkeypatch, new):
+    """Results, exceptions and the page. The number must not grow with the files of the package."""
+    waits = []
+    monkeypatch.setattr(report_page, 'NEW_FRAME', new)
+    monkeypatch.setattr(os, 'fsync', waits.append)
+    save(tmp_path)
+    assert len(waits) == 3
 
 
 def test_an_existing_page_stays_if_the_user_says_so(tmp_path, monkeypatch):

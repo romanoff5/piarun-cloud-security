@@ -74,8 +74,9 @@ def _text(content: bytes) -> Write:
 def write_page(files: ScanFiles, old: OldPages = OldPages()) -> Path:
     """Write the page and the files of the viewer into the folder of the report: all or none of them. Raises OSError."""
     writers: dict[Path, Write] = {files.folder / TARGET / name: _copy(SOURCE / name) for name in (ICON, *STYLES, *SCRIPTS)}
+    packaged = frozenset(writers)
     writers[files.page] = _text(page_text(files, old).encode('utf-8'))  # Last, so a new page never has old files beside it.
     for path in writers:
         path.parent.mkdir(parents=True, exist_ok=True)
-    replace_files(writers)
+    replace_files(writers, packaged)
     return files.page
