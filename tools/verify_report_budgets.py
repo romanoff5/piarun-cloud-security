@@ -18,6 +18,8 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))  # Exercise this checkout, not an older installed wheel.
 
+from tools.report_frame import SERVICE_ROWS, wait_until_loaded  # noqa: E402
+
 LARGEST = 'ec2-running-instance-detailed-monitoring-disabled-review'  # Flags every instance.
 SHOWN = """[...document.querySelectorAll('.list-group[id$=".view"]')]
     .filter(row => row.offsetParent !== null).length"""
@@ -47,8 +49,8 @@ def _seconds(action):
 
 def _open_report(page, url):
     page.goto(url)
-    page.wait_for_selector('#last_run .service-status')
-    page.wait_for_selector('#please-wait-modal', state='hidden')
+    page.wait_for_selector(SERVICE_ROWS)
+    wait_until_loaded(page, timeout=180000)
 
 
 def _filter_findings(page, wanted):

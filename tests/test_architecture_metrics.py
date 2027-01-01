@@ -79,7 +79,7 @@ def test_decorators_do_not_count_as_lines_of_a_function():
 
 @pytest.mark.parametrize('text, lines', [('', 0), ('a', 1), ('a\n', 1), ('a\n\n', 2), ('a\n# b', 2), ('a\x0cb\n', 1)])
 def test_physical_lines(text, lines):
-    assert metrics.measure('a.js', text) == {'': {'file_lines': lines}}
+    assert metrics.measure('a.css', text) == {'': {'file_lines': lines}}
 
 
 def test_unreadable_code_is_an_error_that_names_the_file():

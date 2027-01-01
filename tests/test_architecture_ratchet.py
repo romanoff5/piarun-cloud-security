@@ -30,7 +30,8 @@ class FakeRepository(Repository):
             (root / path).write_text(text, encoding='utf-8')
 
     def source_paths(self):
-        return sorted(path.relative_to(self.root).as_posix() for path in self.root.rglob('*.py'))
+        return sorted(path.relative_to(self.root).as_posix() for path in self.root.rglob('*')
+                      if path.suffix in ('.py', '.js'))
 
     def require_commit(self, commit):
         if commit not in self.commits:

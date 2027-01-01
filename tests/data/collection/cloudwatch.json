@@ -147,7 +147,121 @@
      "security_metric_alerting_status": "review_required"
     }
    },
-   "regions_count": 1
+   "regions_count": 1,
+   "watched_events": {
+    "aws_configuration_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "aws_configuration_changes",
+     "name": "aws configuration changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "cloudtrail_configuration_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "cloudtrail_configuration_changes",
+     "name": "cloudtrail configuration changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "cmk_deletion": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "cmk_deletion",
+     "name": "cmk deletion",
+     "trails_complete": false,
+     "watched": null
+    },
+    "console_authentication_failures": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "console_authentication_failures",
+     "name": "console authentication failures",
+     "trails_complete": false,
+     "watched": null
+    },
+    "console_login_mfa": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "console_login_mfa",
+     "name": "console login mfa",
+     "trails_complete": false,
+     "watched": null
+    },
+    "iam_policy_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "iam_policy_changes",
+     "name": "iam policy changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "nacl_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "nacl_changes",
+     "name": "nacl changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "network_gateways_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "network_gateways_changes",
+     "name": "network gateways changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "root_usage": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "root_usage",
+     "name": "root usage",
+     "trails_complete": false,
+     "watched": null
+    },
+    "route_table_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "route_table_changes",
+     "name": "route table changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "s3_policy_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "s3_policy_changes",
+     "name": "s3 policy changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "security_group_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "security_group_changes",
+     "name": "security group changes",
+     "trails_complete": false,
+     "watched": null
+    },
+    "unauthorized_api_calls": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "unauthorized_api_calls",
+     "name": "unauthorized api calls",
+     "trails_complete": false,
+     "watched": null
+    },
+    "vpc_changes": {
+     "alarm_status": "unknown",
+     "chains": [],
+     "id": "vpc_changes",
+     "name": "vpc changes",
+     "trails_complete": false,
+     "watched": null
+    }
+   }
   }
  },
  "refused": {
@@ -167,7 +281,7 @@
      null
     ]
    ],
-   "resources": "44bc3b05876cd097"
+   "resources": "339c94b83aefbc80"
   },
   "ec2:DescribeRegions": {
    "exit_code": 0,
@@ -179,7 +293,7 @@
      null
     ]
    ],
-   "resources": "2b33f129cb6a2021"
+   "resources": "04369dfe7dd04098"
   },
   "logs:DescribeLogGroups": {
    "exit_code": 200,
@@ -197,7 +311,7 @@
      null
     ]
    ],
-   "resources": "2d1a55937e6f863f"
+   "resources": "2737d30dd3fee121"
   },
   "logs:DescribeMetricFilters": {
    "exit_code": 200,
@@ -215,7 +329,7 @@
      null
     ]
    ],
-   "resources": "8d808647ca4ff894"
+   "resources": "10bb09ff6e381e18"
   }
  },
  "requests": {
@@ -748,7 +862,121 @@
     "security_metric_alerting_status": "unrecognized_filter_patterns"
    }
   },
-  "regions_count": 1
+  "regions_count": 1,
+  "watched_events": {
+   "aws_configuration_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "aws_configuration_changes",
+    "name": "aws configuration changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "cloudtrail_configuration_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "cloudtrail_configuration_changes",
+    "name": "cloudtrail configuration changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "cmk_deletion": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "cmk_deletion",
+    "name": "cmk deletion",
+    "trails_complete": false,
+    "watched": null
+   },
+   "console_authentication_failures": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "console_authentication_failures",
+    "name": "console authentication failures",
+    "trails_complete": false,
+    "watched": null
+   },
+   "console_login_mfa": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "console_login_mfa",
+    "name": "console login mfa",
+    "trails_complete": false,
+    "watched": null
+   },
+   "iam_policy_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "iam_policy_changes",
+    "name": "iam policy changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "nacl_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "nacl_changes",
+    "name": "nacl changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "network_gateways_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "network_gateways_changes",
+    "name": "network gateways changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "root_usage": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "root_usage",
+    "name": "root usage",
+    "trails_complete": false,
+    "watched": null
+   },
+   "route_table_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "route_table_changes",
+    "name": "route table changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "s3_policy_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "s3_policy_changes",
+    "name": "s3 policy changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "security_group_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "security_group_changes",
+    "name": "security group changes",
+    "trails_complete": false,
+    "watched": null
+   },
+   "unauthorized_api_calls": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "unauthorized_api_calls",
+    "name": "unauthorized api calls",
+    "trails_complete": false,
+    "watched": null
+   },
+   "vpc_changes": {
+    "alarm_status": "unknown",
+    "chains": [],
+    "id": "vpc_changes",
+    "name": "vpc changes",
+    "trails_complete": false,
+    "watched": null
+   }
+  }
  },
  "second_page_not_read": [],
  "second_page_throttled": {
@@ -791,6 +1019,6 @@
     null
    ]
   ],
-  "resources": "5ea77ded3aa9e09e"
+  "resources": "3bc76c1a36622fce"
  }
 }

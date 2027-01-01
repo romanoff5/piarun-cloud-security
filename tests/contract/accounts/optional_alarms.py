@@ -1,14 +1,24 @@
 """CloudWatch for the rules that ask for one alarm for each event of the CIS AWS Foundations Benchmark 1.2.0."""
-from tests.contract.accounts.trails import RECENT
+from tests.contract.accounts.trails import good as one_trail, RECENT
+from tests.contract.aws_account import ACCOUNT, REGION
 from tests.contract.test_aws_cloudwatch import PATTERNS, alarm, metric_filter
 
 
-SERVICES = ('cloudwatch',)
+SERVICES = ('cloudtrail', 'cloudwatch')
 GROUPS = {'logs:DescribeLogGroups': {'logGroups': [{'logGroupName': 'trail', 'creationTime': int(RECENT.timestamp() * 1000)}]}}
 
 
+def _trail():
+    """The answers about one trail of all Regions, which sends its events to the log group `trail`."""
+    answers = {name: answer for name, answer in one_trail().items() if name.startswith('cloudtrail')}
+    trails = [{**trail, 'CloudWatchLogsLogGroupArn': f'arn:aws:logs:{REGION}:{ACCOUNT}:log-group:trail:*'}
+              for trail in answers['cloudtrail:DescribeTrails']['trailList']]
+    return {**answers, 'cloudtrail:DescribeTrails': {'trailList': trails}}
+
+
 def _account(filters, alarms=(alarm('about-every-filter'),)):
-    return {'cloudwatch:DescribeAlarms': {'MetricAlarms': list(alarms)}, 'logs:DescribeMetricFilters': {'metricFilters': filters}, **GROUPS}
+    return {**_trail(), 'cloudwatch:DescribeAlarms': {'MetricAlarms': list(alarms)},
+            'logs:DescribeMetricFilters': {'metricFilters': filters}, **GROUPS}
 
 
 def _filters():

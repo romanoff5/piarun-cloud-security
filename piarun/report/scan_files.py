@@ -36,6 +36,10 @@ class ScanFiles:
     stored: Format = Format.JAVASCRIPT
 
     @property
+    def page(self) -> Path:
+        return self.folder / f'{self.name}.html'
+
+    @property
     def results(self) -> Path:
         return self.folder / FOLDER / f'scoutsuite_results_{self.name}.{self.stored.value}'
 

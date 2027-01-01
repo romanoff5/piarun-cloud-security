@@ -35,7 +35,8 @@
     "Statement, Action and Resource are lists in the report for every policy. The inherited collector left them as AWS returned them if the policy is attached to an identity that was not listed",
     "A document that cannot be used leaves a message and no longer ends the joining of all other policies",
     "X-45 repaired with approval of the owner (E-54): refused tags, a refused document or a missing trust policy leave a gap and a status, and the resource stays",
-    "X-04 repaired with approval of the owner (E-50): every policy of the customer is collected. A policy that is only a permissions boundary grants nothing"
+    "X-04 repaired with approval of the owner (E-50): every policy of the customer is collected. A policy that is only a permissions boundary grants nothing",
+    "X-46, X-47 and X-49 repaired with approval of the owner (E-102, ticket 126): alternative statements keep all conditions, a boundary is marked and grants nothing, and FIDO devices are no virtual devices"
   ],
   "author": {
     "responsible": "Repository owner",

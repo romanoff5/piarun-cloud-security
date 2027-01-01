@@ -1,0 +1,24 @@
+/* Status vocabulary of findings: icon, colour and always a word. Before dashboard.css, whose labels win. */
+.finding-badge { flex: 0 0 auto; width: 16px; text-align: center; }
+.finding-badge-good:before { content: '\f058'; color: var(--green); }
+.finding-badge-warning:before { content: '\f071'; color: var(--amber); }
+.finding-badge-danger:before { content: '\f06a'; color: var(--red); }
+/* Policy REVIEW is neutral, never mapped to a warning. */
+.finding-badge-review:before { content: '\f059'; color: var(--slate); }
+/* Incomplete evidence and "not in use" are distinct from a pass. */
+.finding-badge-incomplete:before { content: '\f059'; color: var(--muted); }
+.finding-badge-notused:before { content: '\f056'; color: var(--slate); }
+.finding-badge-unknown:before { content: '\f111'; color: var(--muted); }
+
+.finding-good { color: var(--green); }
+.finding-warning { color: var(--amber); }
+.finding-danger { color: var(--red); font-weight: 700; }
+.finding-review, .finding-incomplete { color: var(--muted); }
+span.finding-danger, span.finding-warning, span.finding-incomplete {
+  padding: 1px 4px;
+  border-radius: 3px;
+  box-shadow: inset 2px 0 0 currentColor;
+}
+span.finding-danger { background: var(--severity-critical-bg); }
+span.finding-warning { background: var(--severity-medium-bg); font-weight: 700; }
+span.finding-incomplete { background: var(--status-bg); }

@@ -6,6 +6,7 @@ import re
 from piarun.providers.azure.collectors.api import CollectionOperation
 from piarun.providers.azure.collectors.entra import ENTRA_OPERATIONS, ENTRA_OPTIONAL
 from piarun.providers.azure.collectors.rbac import RBAC_OPERATIONS, RBAC_OPTIONAL
+from piarun.providers.azure.collectors.routes import arm_path
 from piarun.providers.azure.options import AzureError
 
 
@@ -82,3 +83,22 @@ IDENTITY_CATALOG = CollectorCatalog(
     ),
     optional=ENTRA_OPTIONAL | RBAC_OPTIONAL,
 )
+
+
+@dataclass(frozen=True, slots=True)
+class CollectorOptions:
+    """Inventory catalogue and explicitly enabled operation and management group scopes."""
+
+    catalog: CollectorCatalog = IDENTITY_CATALOG
+    enabled: frozenset[str] = frozenset()
+    management_groups: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.enabled.issubset(self.catalog.optional):
+            raise AzureError('unknown_collector_capability')
+        seen = set()
+        for name in self.management_groups:
+            value = arm_path('/' + name)
+            if len(value) != 1 or name.casefold() in seen:
+                raise AzureError('invalid_management_group')
+            seen.add(name.casefold())

@@ -13,7 +13,8 @@ styles of its running interface.
 
 ## Where things are
 
-All files are in `ScoutSuite/output/data/inc-scoutsuite/`.
+Our own files are in `piarun/report/viewer/` ([ticket 127](../../.scratch/pci-01r/issues/127-own-viewer-files.md)). Those marked with * are still in
+`ScoutSuite/output/data/inc-scoutsuite/`. A report has all of them in its folder `inc-scoutsuite`.
 
 | File | Content |
 |---|---|
@@ -22,11 +23,21 @@ All files are in `ScoutSuite/output/data/inc-scoutsuite/`.
 | `css/icons.css` | Product mark and line icons, as data URIs |
 | `css/components.css`, `css/modal.css` | Buttons, fields, badges, tables, menus, dialogs |
 | `css/shell.css` | Sidebar, page header, footer |
-| `css/scoutsuite.css` | Entry file: imports the files above, then the dashboard, findings, resources, history and print styles |
-| `navigation.js` | Sidebar disclosure, current page, breadcrumb, dialog name and focus |
+| `css/dashboard.css` | Status labels, numbers, table of services |
+| `css/findings.css`, `css/history.css` | Parts of the findings list, details and evidence; local scan history |
+| `css/resources.css` | Resource pages that `piarun` draws: lists, sections, notes such as "Not read" |
+| `css/print.css` | Print |
+| `css/finding-status.css` * | Icons and colours of findings |
+| `css/scoutsuite.css` * | Entry file of today's page: only imports the files above and the next one |
+| `css/old-pages.css` * | The rest of the findings, resources and print styles. Also in the new frame, after all its styles |
+| `js/navigation.js` | Sidebar disclosure, current page, breadcrumb |
+| `js/scan_history.js` | Local scan history |
+| `js/declarations.js`, `js/resource_*.js` | Resource pages from a declaration ([ticket 42](../../.scratch/pci-01r/issues/42-resource-renderer.md)). The declarations are in `piarun/report/resource_types/` |
+| `old_frame.js` * | Skip link, settings, dialog name and focus |
 
 Rules for changes:
 
+- What the viewer says about a value ("Not read", "None", "Not in the results") never looks like a value: italic and muted, and "Not read" has a dashed border.
 - Use a token, not a literal colour. A new colour needs both values of the pair.
 - `location.hash` is the router of the report, so an ordinary `#anchor` link opens a wrong page.
 - Icons stay data URIs. Browsers refuse mask files on `file://`, the sanitizer removes inline `<svg>`, and the package ships no images.
@@ -143,6 +154,13 @@ stayed open behind a dialog, a broken image in the footer, and a cut-off print p
 `tools/verify_report_design.py` runs inside the browser gate `tools/verify_report_e2e.py`. It measures contrast in both themes, control names
 and target sizes, overflow at 1440, 1280, 1024, 768, 720 (1440 at 200% zoom) and 390 pixels, print, and the keyboard paths. It is not a full
 WCAG audit, and nobody has tried the report with a screen reader. `tools/capture_report_screens.py` makes comparable screenshots.
+
+`tools/verify_report_frame.py` checks the frame of `piarun` with small pages in place of those for resources and findings, until ticket 41 switches the report to it.
+`tools/verify_old_pages.py` opens the pages for resources and findings of synthetic AWS, Azure and Google Cloud reports in both frames, from files and from the report server,
+and compares the texts and the saved files. It goes with the former frame.
+`tools/verify_resource_pages.py` checks the resource types with a declaration: every field that the former page showed, missing and unread values, addresses, hostile values, the report server.
+The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
+works the same.
 
 The CI also compares 17 views with approved images. [Reference images](REFERENCE_IMAGES.md) says how, and how to approve a change.
 

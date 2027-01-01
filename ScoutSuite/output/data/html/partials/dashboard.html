@@ -179,7 +179,7 @@ Handlebars.registerPartial("dashboard", $("#services\\.id\\.findings\\.partial")
 
     $(document).ready(function(){
         // Filter by text search
-        $(".dashboard-filter").on("keyup", function() {
+        $(document).on("keyup", ".dashboard-filter", function() {
             var value = $(this).val().toLowerCase()
             $(".finding_items").filter(function() {
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
@@ -188,7 +188,7 @@ Handlebars.registerPartial("dashboard", $("#services\\.id\\.findings\\.partial")
         })
 
         // Filter by button
-        $('.finding-toolbar .tab').click(function() {
+        $(document).on('click', '.finding-toolbar .tab', function() {
             var value = $(this).attr('id')
             $(".finding_items").filter(function() {
                 $(this).toggle($(this).find(">:first-child").attr("class").indexOf(value) > -1)

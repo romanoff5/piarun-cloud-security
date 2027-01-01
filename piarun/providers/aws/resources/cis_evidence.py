@@ -6,6 +6,7 @@ status is "unknown" whenever the stored data cannot settle the question.
 import ipaddress
 
 from piarun.model.address_ranges import ANYWHERE, covers_everything
+from piarun.providers.aws.resources.iam.permissions import named_holders
 
 REMOTE_ADMIN_PORTS = {'TCP': (22, 3389), 'UDP': (3389,)}
 CIFS_PORTS = {'TCP': (445,)}
@@ -235,13 +236,11 @@ def _policies_complete(iam):
 
 
 def support_access(iam):
-    """Whether AWSSupportAccess is attached. Of the policies of AWS, only attached ones are collected."""
+    """Whether AWSSupportAccess is attached, and not only a permissions boundary. Of AWS, only attached policies are collected."""
     record = {'id': 'support', 'name': 'AWS Support access', 'support_access_status': 'unknown', 'attached_to': {}}
     for policy in _values(iam.get('policies')):
-        if str(policy.get('arn')).endswith(':iam::aws:policy/AWSSupportAccess') and policy.get('attached_to'):
-            record.update(support_access_status='attached', attached_to={
-                kind: [entity.get('name') for entity in entities] for kind, entities in policy['attached_to'].items()})
-            return record
+        if str(policy.get('arn')).endswith(':iam::aws:policy/AWSSupportAccess') and (holders := named_holders(policy)) != {}:
+            return record | ({'support_access_status': 'attached', 'attached_to': holders} if holders else {})
     if _policies_complete(iam):
         record['support_access_status'] = 'not_attached'
     return record

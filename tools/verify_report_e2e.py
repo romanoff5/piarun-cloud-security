@@ -29,6 +29,8 @@ from ScoutSuite.output.html import ScoutReport  # noqa: E402
 from ScoutSuite.providers.aws.provider import AWSProvider  # noqa: E402
 from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer  # noqa: E402
 from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic  # noqa: E402
+from tools.report_frame import (  # noqa: E402
+    DARK_BADGES, DIALOG, SERVICE_ROWS, SETTINGS, close_dialog, entry, rows_of, shows_theme, switch_theme)
 
 SERVICES = ('guardduty', 'accessanalyzer', 'securityhub', 'eks', 'secretsmanager', 'awslambda', 'elbv2')
 HOSTILE = '<img src=x onerror="window.__scoutXss=1">synthetic-role'
@@ -202,49 +204,46 @@ def run_browser_checks(report, profile):
                 problems.append(message)
 
         page.goto(url)
-        page.wait_for_selector('#last_run .service-status')
+        page.wait_for_selector(SERVICE_ROWS)
 
         # Dark theme is the default, without any stored preference.
-        check(page.get_attribute('#scout-theme', 'href').endswith('scoutsuite-dark.css'), 'dark theme not default')
-        check(page.is_checked('#theme_checkbox'), 'theme switch does not show dark')
+        check(shows_theme(page, 'dark'), 'dark theme not default')
+        page.click(SETTINGS)
+        check(page.get_by_role('checkbox', name='Dark theme').is_checked(), 'theme switch does not show dark')
+        page.keyboard.press('Escape')
 
         # Every service row carries an explicit status that matches its evidence.
-        rows = page.eval_on_selector_all('#last_run tbody tr', '''els => els.map(e => ({
-            text: e.innerText.replace(/\\s+/g, ' ').trim(),
-            badge: (e.querySelector('.finding-badge') || {className: ''}).className}))''')
+        rows = rows_of(page)
         for title, (label, badge) in EXPECTED_STATUS.items():
             row = next((r for r in rows if r['text'].startswith(title + ' ')), None)
             check(row is not None and label in row['text'], 'status for %s: %r' % (
                 title, row or [r['text'][:24] for r in rows]))
-            check(row is not None and 'finding-badge-' + badge in row['badge'], 'badge for %s: %r' % (title, row))
+            check(row is not None and tuple(row['badge']) == DARK_BADGES[badge], 'badge for %s: %r' % (title, row))
 
         # Settings menu actions survive the sanitizer and work on click.
-        gear = 'a.dropdown-toggle:has(i.fa-cog)'
         for item, title in (('Execution Details', 'Execution Details'), ('Resources Details', 'Resources Details'),
                             ('About Piarun Cloud Security', 'copyright NCC Group')):
-            page.click(gear)
-            page.click('a.dropdown-item:has-text("%s")' % item)
-            dialog = '.modal.show:not(#please-wait-modal)'
-            modal = page.wait_for_selector(dialog, state='visible', timeout=5000)
+            page.click(SETTINGS)
+            page.click(entry(item))
+            modal = page.wait_for_selector(DIALOG, state='visible', timeout=5000)
             check(title in modal.inner_text(), '%s modal content' % item)
-            page.click(dialog + ' .close')
-            page.wait_for_selector(dialog, state='hidden', timeout=5000)
+            close_dialog(page)
         for item in ('Export Summary', 'Export Exceptions'):
-            page.click(gear)
+            page.click(SETTINGS)
             with page.expect_download(timeout=5000) as download:
-                page.click('a.dropdown-item:has-text("%s")' % item)
+                page.click(entry(item))
             check(download.value.suggested_filename, '%s produced no file' % item)
 
         # Theme switch toggles, persists across reload and switches back.
-        page.click(gear)
-        page.click('label.switch')
-        check(page.get_attribute('#scout-theme', 'href').endswith('scoutsuite-light.css'), 'switch to light failed')
+        page.click(SETTINGS)
+        switch_theme(page)
+        check(shows_theme(page, 'light'), 'switch to light failed')
         page.reload()
-        page.wait_for_selector('#last_run .service-status')
-        check(page.get_attribute('#scout-theme', 'href').endswith('scoutsuite-light.css'), 'light not persisted')
-        page.click(gear)
-        page.click('label.switch')
-        check(page.get_attribute('#scout-theme', 'href').endswith('scoutsuite-dark.css'), 'switch back to dark failed')
+        page.wait_for_selector(SERVICE_ROWS)
+        check(shows_theme(page, 'light'), 'light not persisted')
+        page.click(SETTINGS)
+        switch_theme(page)
+        check(shows_theme(page, 'dark'), 'switch back to dark failed')
 
         # Region-level finding renders its evidence card.
         page.goto(url + '#services.guardduty.findings.guardduty-not-enabled.items')

@@ -21,6 +21,7 @@ Independent collectors for Cloud SQL, storage, BigQuery, logging, monitoring, Me
 ## Acceptance
 
 - Same resources and identifiers, or approved differences.
+- **Mandatory (X-01, E-102):** the evidence for the effective Public Access Prevention of each bucket is collected, or its absence is recorded, as [ticket 57](57-gcp-rules.md#mandatory-effective-public-access-prevention-x-01) needs it.
 
 ## Rollback
 

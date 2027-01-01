@@ -368,11 +368,9 @@ Handlebars.registerHelper('hasKeys', function (obj, options) {
 });
 
 Handlebars.registerHelper('has_condition', function (policyInfo) {
-    if (('condition' in policyInfo) && (policyInfo['condition'] != null)) {
-        return true
-    } else {
-        return false
-    }
+    // Statements of one policy are alternatives, so one without a condition is enough.
+    const conditions = policyInfo['conditions'] || [policyInfo['condition']]
+    return conditions.every(function (condition) { return condition != null })
 })
 
 Handlebars.registerHelper('escape_special_chars', function (value) {

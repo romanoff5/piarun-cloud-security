@@ -1,0 +1,21 @@
+/* Status labels: colour, border and always a word. */
+.status-danger { border-color: var(--severity-critical-line); background: var(--severity-critical-bg); color: var(--red); }
+.status-warning { border-color: var(--severity-medium-line); background: var(--severity-medium-bg); color: var(--amber); }
+.status-good { border-color: var(--severity-low-line); background: var(--severity-low-bg); color: var(--green); }
+.status-review { border-color: var(--severity-info-line); background: var(--severity-info-bg); color: var(--slate); }
+.status-incomplete, .status-unknown, .status-notused { border-style: dashed; }
+
+/* Dashboard: numbers at the top, a row for each service. */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.metric { min-height: 76px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.metric dt { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+.metric dt .ui-icon { width: 16px; height: 16px; flex-basis: 16px; }
+.metric dd { margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#last_run .report-table { min-width: 660px; }
+#last_run tbody tr { position: relative; }
+#last_run tbody th { white-space: nowrap; }
+#last_run tbody th .finding-badge { margin-right: 8px; }
+#last_run tbody th a { color: var(--text); font-weight: 700; }
+#last_run tbody th a::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the service */
+#last_run tbody tr:focus-within { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+#last_run tbody tr:not(:focus-within:has(:focus-visible)) { outline: 0; }

@@ -1,16 +1,24 @@
 {
-    "description": "Region Without the Expected Metric Filter for Unauthorized API Calls",
-    "rationale": "Somebody with a stolen access key may try out what it allows, and a program may have lost a permission that it needs; both leave a series of calls that AWS refuses. The rule knows certain patterns for such errors and found none of them in a metric filter here, so the series can go unnoticed. It compares texts only: a filter in your own words, one from elsewhere, or Amazon EventBridge may do the same job, and alarms are not examined.",
-    "remediation": "Look first for something that already counts refused calls, and accept the finding as an exception if it exists. If it does not, find the log group to which your trail sends events in the CloudWatch console, use <b>Create metric filter</b>, and copy the pattern of the control <code>CloudWatch.2</code> exactly. A filter informs nobody, so add an alarm for its metric. Faulty programs cause refused calls as well: set the threshold high enough that people still read the messages.",
+    "description": "No Working Alarm Found for Unauthorized API Calls",
+    "rationale": "Somebody with a stolen access key may try out what it allows, and a program may have lost a permission that it needs; both leave a series of calls that AWS refuses. The series can go unnoticed, because the rule found no complete way from a multi-Region trail through its log group and a metric filter with a known pattern to an alarm whose action is turned on. A filter in your own words, a composite alarm, Amazon EventBridge, Security Hub or a tool outside of AWS may do the same job without being seen here, and whether a message finds a reader is not examined, for example if a topic has no subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.2</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, with a limit that fits your account.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>Faulty programs cause refused calls as well: set the limit high enough that people still read the messages. If something already counts refused calls for you, accept the finding as an exception.",
     "references": [
         "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html",
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
     ],
     "dashboard_name": "Alarms",
-    "path": "cloudwatch.regions.id.metric_filters.id",
+    "path": "cloudwatch.watched_events.unauthorized_api_calls",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.unauthorized_api_calls",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
     "conditions": [
         "and",
-        ["cloudwatch.regions.id.metric_filters_pattern_checks.unauthorized_api_calls", "false", ""]
+        ["cloudwatch.watched_events.unauthorized_api_calls.watched", "false", ""]
     ]
 }

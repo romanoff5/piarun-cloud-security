@@ -29,12 +29,10 @@ def test_a_small_report_is_within_its_budget(tmp_path):
 
 
 def test_a_deliberate_slowdown_is_over_budget(tmp_path):
-    normal = {'evaluate': measure(300, tmp_path / 'normal', runs=1)['evaluate']}
-    with patch.dict(BUDGETS[300], evaluate=normal['evaluate'][0] + 1):
-        assert over_budget({300: normal}) == []
-        with slowed(2):
-            slow = {'evaluate': measure(300, tmp_path / 'slow', runs=1)['evaluate']}
-        problem, = over_budget({300: slow})
+    """The pause alone takes the whole limit, so the result does not depend on how busy the computer is."""
+    with slowed(BUDGETS[300]['evaluate']):
+        slow = {'evaluate': measure(300, tmp_path, runs=1)['evaluate']}
+    problem, = over_budget({300: slow})
     assert problem.startswith('300 resources: evaluate is ')
 
 

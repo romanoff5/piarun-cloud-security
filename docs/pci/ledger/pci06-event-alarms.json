@@ -1,0 +1,40 @@
+{
+  "component": "Whether an alarm follows each security event of the CIS AWS Foundations Benchmark",
+  "ticket": ".scratch/pci-01r/issues/113-alarms-for-metric-filters.md",
+  "date": "2026-12-31",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/resources/cloudtrail/management_events.py",
+    "piarun/providers/aws/resources/cloudwatch/alarm_metrics.py",
+    "piarun/providers/aws/steps/watched_events.py",
+    "tests/contract/test_aws_watched_events.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": "docs/pci/PCI-02/DISAGREEMENTS.md, X-85",
+      "used_for": "What is wrong today and what is expected"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html and https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html",
+      "used_for": "When the control fails and when it has no data; selectors of a trail"
+    }
+  ],
+  "decisions": [
+    "One question for the account and each event, and not for each Region or filter (E-102)",
+    "What the scan cannot see is unknown and not missing: another account, a part of the events, an expression, a refused list",
+    "The 14 rules are in pci06-logging-rules.json; the separate rule writer wrote their texts and conditions"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 113 and the pages of AWS"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session has read inherited files. Upstream has no code for this question"
+  },
+  "reviewer": "pending",
+  "limits": "Synthetic data only. Whether a message arrives is not checked"
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from ScoutSuite.core.semantic_replay import ADAPTERS
 
 ROOT = Path(__file__).resolve().parents[1]
-UI = ROOT / "ScoutSuite/output/data/inc-scoutsuite/scan_history.js"
+UI = ROOT / "piarun/report/viewer/js/scan_history.js"
 HTML = ROOT / "ScoutSuite/output/data/html/report.html"
 RULES = ROOT / "piarun/providers/aws/rules/findings"
 

@@ -59,7 +59,8 @@ never retrieved in the Region; such a secret counts as `unused` only when
 
 Policy exposure rules:
 
-- An Allow to `*`, or with `NotPrincipal`, is `public`, unless a condition
+- An Allow with `NotPrincipal` is `unknown` since 2026-12-31 (X-100). It was `public`.
+- An Allow to `*` is `public`, unless a condition
   binds callers with one of these keys: `aws:PrincipalOrgID`,
   `aws:PrincipalOrgPaths`, `aws:PrincipalAccount`, `aws:PrincipalArn`,
   `aws:SourceAccount`, `aws:SourceArn`, `aws:SourceOrgID`,

@@ -4,19 +4,16 @@ import asyncio
 from collections.abc import AsyncIterator, Iterator
 from dataclasses import dataclass, field
 from itertools import islice
-from typing import TYPE_CHECKING
 
 from piarun.model import GLOBAL, Gap, GapStatus, Place, Resource
 from piarun.providers.azure.collectors.api import CollectionOperation
+from piarun.providers.azure.collectors.catalog import CollectorOptions
 from piarun.providers.azure.collectors.rbac import MG_MEMBERSHIP
 from piarun.providers.azure.collectors.routes import Route
 from piarun.providers.azure.collectors.runtime import CollectorRuntime, ReadTarget
 from piarun.providers.azure.evidence import Subscription
 from piarun.providers.azure.options import PUBLIC, AzureError
 from piarun.providers.contract import Selection
-
-if TYPE_CHECKING:
-    from piarun.providers.azure.collectors.provider import CollectorOptions
 
 
 @dataclass(slots=True)
@@ -31,7 +28,7 @@ class SelectionWalk:
         account = self.account.tenant_id if graph else self.account.subscription_id
         return Place('azure', account, service, region, PUBLIC.name)
 
-    async def collect(self, options: 'CollectorOptions') -> AsyncIterator[Resource | Gap]:
+    async def collect(self, options: CollectorOptions) -> AsyncIterator[Resource | Gap]:
         for service in sorted(self.selection.services):
             place = self._place(service, graph=service == 'aad')
             catalog = options.catalog

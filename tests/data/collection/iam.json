@@ -96,6 +96,9 @@
      "last_used": "2020-01-02T03:04:05+00:00",
      "mfa_active": "true",
      "mfa_active_hardware": true,
+     "mfa_device_types": [
+      "hardware_totp_token"
+     ],
      "name": "UserName-11",
      "partition": "aws",
      "password_enabled": "true",
@@ -3398,7 +3401,7 @@
      null
     ]
    ],
-   "resources": "d8c308a38191ae2f"
+   "resources": "3f951e0fb5260804"
   },
   "iam:GenerateCredentialReport": {
    "exit_code": 200,
@@ -3422,7 +3425,7 @@
      null
     ]
    ],
-   "resources": "a602dfb00f1348f1"
+   "resources": "54992d0b1a029a0d"
   },
   "iam:GetCredentialReport": {
    "exit_code": 200,
@@ -3446,7 +3449,7 @@
      null
     ]
    ],
-   "resources": "778a52448587ed9b"
+   "resources": "160524319973a5fb"
   },
   "iam:GetGroupPolicy": {
    "exit_code": 0,
@@ -3458,7 +3461,7 @@
      null
     ]
    ],
-   "resources": "3eb58f2ef5279fbc"
+   "resources": "09dc914eb82e023c"
   },
   "iam:GetLoginProfile": {
    "exit_code": 200,
@@ -3470,7 +3473,7 @@
      null
     ]
    ],
-   "resources": "8c011f59ea060dc6"
+   "resources": "8196b6dda948c9ca"
   },
   "iam:GetPolicyVersion": {
    "exit_code": 200,
@@ -3482,7 +3485,7 @@
      null
     ]
    ],
-   "resources": "4b5dbbc7ebc66483"
+   "resources": "af773cbbb0efecfb"
   },
   "iam:GetRole": {
    "exit_code": 0,
@@ -3494,7 +3497,7 @@
      null
     ]
    ],
-   "resources": "39bbdd0baecefae7"
+   "resources": "08729ac55c679127"
   },
   "iam:GetRolePolicy": {
    "exit_code": 0,
@@ -3506,7 +3509,7 @@
      null
     ]
    ],
-   "resources": "26ff922ee62330df"
+   "resources": "385f0236b43c48c1"
   },
   "iam:GetUser": {
    "exit_code": 0,
@@ -3518,7 +3521,7 @@
      null
     ]
    ],
-   "resources": "cc45c8a5976520fd"
+   "resources": "9874ed89ea262211"
   },
   "iam:GetUserPolicy": {
    "exit_code": 0,
@@ -3530,7 +3533,7 @@
      null
     ]
    ],
-   "resources": "cc2b67cbefab5fe8"
+   "resources": "593d154f5b72e2b7"
   },
   "iam:ListAccessKeys": {
    "exit_code": 200,
@@ -3542,7 +3545,7 @@
      null
     ]
    ],
-   "resources": "89ba43833982be24"
+   "resources": "e7e191f519b0fe82"
   },
   "iam:ListAttachedGroupPolicies": {
    "exit_code": 0,
@@ -3554,7 +3557,7 @@
      null
     ]
    ],
-   "resources": "cddb35e2288a5f57"
+   "resources": "d1120d5085adde68"
   },
   "iam:ListAttachedRolePolicies": {
    "exit_code": 0,
@@ -3566,7 +3569,7 @@
      null
     ]
    ],
-   "resources": "c588f075a8c741d6"
+   "resources": "1c3e1b38aef5d6dc"
   },
   "iam:ListAttachedUserPolicies": {
    "exit_code": 0,
@@ -3578,7 +3581,7 @@
      null
     ]
    ],
-   "resources": "30edfe26b1bd17b1"
+   "resources": "06938a70b39df836"
   },
   "iam:ListEntitiesForPolicy": {
    "exit_code": 200,
@@ -3590,7 +3593,7 @@
      null
     ]
    ],
-   "resources": "875961e00d925f3e"
+   "resources": "7d434a5892c44042"
   },
   "iam:ListGroupPolicies": {
    "exit_code": 0,
@@ -3602,7 +3605,7 @@
      null
     ]
    ],
-   "resources": "3eb58f2ef5279fbc"
+   "resources": "09dc914eb82e023c"
   },
   "iam:ListGroups": {
    "exit_code": 200,
@@ -3614,7 +3617,7 @@
      null
     ]
    ],
-   "resources": "13d37939efefbba9"
+   "resources": "c9ce5088996a3939"
   },
   "iam:ListGroupsForUser": {
    "exit_code": 0,
@@ -3626,7 +3629,7 @@
      null
     ]
    ],
-   "resources": "21ed7e5f421494c2"
+   "resources": "0e5c0b8154363d1f"
   },
   "iam:ListInstanceProfilesForRole": {
    "exit_code": 200,
@@ -3638,7 +3641,7 @@
      null
     ]
    ],
-   "resources": "ad9a0c6856037082"
+   "resources": "6b15d638ad951d10"
   },
   "iam:ListMFADevices": {
    "exit_code": 200,
@@ -3662,7 +3665,7 @@
      null
     ]
    ],
-   "resources": "7ac4038857957773"
+   "resources": "7279d0cfb5386f50"
   },
   "iam:ListRolePolicies": {
    "exit_code": 0,
@@ -3674,7 +3677,7 @@
      null
     ]
    ],
-   "resources": "26ff922ee62330df"
+   "resources": "385f0236b43c48c1"
   },
   "iam:ListRoleTags": {
    "exit_code": 200,
@@ -3686,7 +3689,7 @@
      null
     ]
    ],
-   "resources": "b731a0aeacbd128b"
+   "resources": "c92ca7ab7b0bd323"
   },
   "iam:ListRoles": {
    "exit_code": 200,
@@ -3698,7 +3701,7 @@
      null
     ]
    ],
-   "resources": "70ec384cb085426e"
+   "resources": "3e33a4d5e59189db"
   },
   "iam:ListUserPolicies": {
    "exit_code": 0,
@@ -3710,7 +3713,7 @@
      null
     ]
    ],
-   "resources": "cc2b67cbefab5fe8"
+   "resources": "593d154f5b72e2b7"
   },
   "iam:ListUserTags": {
    "exit_code": 200,
@@ -3722,7 +3725,7 @@
      null
     ]
    ],
-   "resources": "6468eeeab629bc1f"
+   "resources": "12d8cbfab96c5931"
   },
   "iam:ListUsers": {
    "exit_code": 200,
@@ -3734,7 +3737,7 @@
      null
     ]
    ],
-   "resources": "1953b8c43cc7b872"
+   "resources": "c0853e8431c4a916"
   }
  },
  "requests": {
@@ -3754,7 +3757,7 @@
   "iam:ListAttachedGroupPolicies": 8,
   "iam:ListAttachedRolePolicies": 8,
   "iam:ListAttachedUserPolicies": 8,
-  "iam:ListEntitiesForPolicy": 8,
+  "iam:ListEntitiesForPolicy": 16,
   "iam:ListGroupPolicies": 8,
   "iam:ListGroups": 2,
   "iam:ListGroupsForUser": 8,
@@ -3848,6 +3851,9 @@
     "last_used": "2020-01-02T03:04:05+00:00",
     "mfa_active": "true",
     "mfa_active_hardware": true,
+    "mfa_device_types": [
+     "hardware_totp_token"
+    ],
     "name": "UserName-11",
     "partition": "aws",
     "password_enabled": "true",

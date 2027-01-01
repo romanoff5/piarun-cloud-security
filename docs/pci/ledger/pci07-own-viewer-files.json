@@ -1,0 +1,56 @@
+{
+  "component": "Own styles and scripts of the report",
+  "ticket": ".scratch/pci-01r/issues/127-own-viewer-files.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/report/viewer/css/components.css",
+    "piarun/report/viewer/css/dashboard.css",
+    "piarun/report/viewer/css/findings.css",
+    "piarun/report/viewer/css/history.css",
+    "piarun/report/viewer/css/icons.css",
+    "piarun/report/viewer/css/modal.css",
+    "piarun/report/viewer/css/print.css",
+    "piarun/report/viewer/css/scoutsuite-dark.css",
+    "piarun/report/viewer/css/scoutsuite-light.css",
+    "piarun/report/viewer/css/shell.css",
+    "piarun/report/viewer/css/tokens.css",
+    "piarun/report/viewer/favicon.ico",
+    "piarun/report/viewer/js/navigation.js",
+    "piarun/report/viewer/js/scan_history.js"
+  ],
+  "sources": [
+    {
+      "type": "local-code",
+      "reference": "The same files in ScoutSuite/output/data/inc-scoutsuite/ before this ticket, all own code",
+      "used_for": "Moved without a change, except navigation.js and the files that are parts of scoutsuite.css"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/design/DESIGN_SYSTEM.md",
+      "used_for": "Colours, sizes, icons and components"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/41-viewer-shell.md, decision E (E-104)",
+      "used_for": "Checked and moved, not written again"
+    }
+  ],
+  "decisions": [
+    "Own code is moved and not written again (E-47). Each line was compared with every style, script and template of the audited upstream revision, and its origin with git blame. What is the same is a closing bracket or a single declaration that any style sheet has",
+    "dashboard.css, findings.css, history.css and print.css are parts of the former scoutsuite.css. The rules are the same, and so is the result",
+    "navigation.js gets the link of the dashboard and the function for titles from its caller, so it knows nothing of the page that uses it",
+    "The report takes the files by name and not by folder, because the new viewer adds files of its own there"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 127 and the named sources"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The sessions that wrote these files worked in the inherited report, and the session that moved them has read it. It writes no part of the new viewer"
+  },
+  "reviewer": "pending",
+  "limits": "Some selectors name ids and classes of today's page, because the styles are for that page. They are names and no code. The new viewer has no old ids (ticket 41, decision I)"
+}

@@ -21,8 +21,8 @@ sys.path.insert(0, str(SOURCE))
 from tools.appearance import environment as report_browser  # noqa: E402
 from tools.ci_downloads import fetch, take_binary  # noqa: E402
 
-PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
-          'sqlite_http', 'xss_browser', 'report_e2e', 'report_appearance', 'report_budgets', 'packaging', 'windows_install')
+PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'sqlite_http',
+          'xss_browser', 'report_e2e', 'report_frame', 'report_appearance', 'report_budgets', 'packaging', 'windows_install')
 CLI_CASES = {'test_empty', 'test_aws_provider', 'test_gcp_provider', 'test_azure_provider',
              'test_unauthenticated', 'test_keyboardinterrupted'}
 ACTIONLINT = {
@@ -124,9 +124,8 @@ class Pipeline:
             preserved = ('HOME,USERPROFILE,APPDATA,LOCALAPPDATA,AWS_EC2_METADATA_DISABLED,'
                          'PYTHONDONTWRITEBYTECODE,PIP_DISABLE_PIP_VERSION_CHECK,PIP_CACHE_DIR,'
                          'SOURCE_DATE_EPOCH,PIP_NO_INDEX,UV_OFFLINE')
-            if self.phase == 'sqlite_http':
-                # Enable only loopback inside a fresh, otherwise empty network
-                # namespace. Preserve the offline guard for every other gate.
+            if self.phase in ('sqlite_http', 'report_frame'):
+                # Only loopback, in a fresh, otherwise empty network namespace. Every other gate has no network at all.
                 command = ['sudo', '-n', '--preserve-env=' + preserved,
                            'unshare', '--net', '--', 'bash', '-c',
                            'ip link set lo up && user="$1" && shift && '
@@ -247,7 +246,7 @@ class Pipeline:
         """Every required gate of one operating system."""
         # The longest gates start first, so that the short ones run beside them.
         phases = ['windows_install' if system == 'Windows' else 'report_budgets', 'tests']
-        phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
+        phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'report_frame', 'packaging']
         if system == 'Linux':
             phases += ['sqlite_http', 'report_appearance']
         return tuple(phases)
@@ -362,8 +361,7 @@ class Pipeline:
     def sqlite_http(self):
         """Run true HTTP/TCP integration inside a loopback-only net namespace.
 
-        Pytest stays socket-blocked; this isolated external gate gets no
-        external interface and never receives cloud credentials.
+        Pytest stays socket-blocked; this isolated gate gets no external interface and never receives cloud credentials.
         """
         self._run_tool('tools/verify_sqlite_http.py')
         self._run_tool('tools/verify_security_report_tls.py')
@@ -380,18 +378,19 @@ class Pipeline:
     def xss_browser(self):
         """Run real browser/parser XSS checks with OS network isolation.
 
-        Kept outside pytest because the M01 guard correctly denies all
-        subprocess attempts, including local Node and Chromium.
+        Kept outside pytest because the M01 guard correctly denies all subprocess attempts, including local Node and Chromium.
         """
         self._run_tool('tools/verify_report_xss.py')
 
     def report_e2e(self):
-        """Drive a synthetic report in a real browser (Playwright) with OS network isolation.
-
-        Uses the runner's installed Chrome/Edge; the gate never downloads a
-        browser and fails on any non-file request, page error or console error.
-        """
+        """Drive a synthetic report in an installed Chrome or Edge, without any network. The gate downloads no browser
+        and fails on any non-file request, page error or console error."""
         self._run_tool('tools/verify_report_e2e.py')
+
+    def report_frame(self):
+        """Check the frame, the old pages in it and the new ones, from files and from a server on this computer. Loopback only."""
+        for name in ('verify_report_frame', 'verify_old_pages', 'verify_resource_pages'):
+            self._run_tool(f'tools/{name}.py')
 
     def report_appearance(self):
         """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""

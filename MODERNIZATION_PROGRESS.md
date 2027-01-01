@@ -109,6 +109,145 @@ Older documents may still name the former repository, its branch `master`, or co
 - [PCI-09A](.scratch/pci-09a/spec.md) records the current Azure provenance, shared Piarun reuse, Microsoft coverage, permissions, historical rule mapping and 32 ordered tickets. The plan is on local branch `docs/azure-parallel-planning`, based on `e8628361d`. Integration and push are outside the assignment.
 - Checked the Markdown links and tables, child dependency order, 81 rule IDs and stored profile entries, `git diff --check` and the architecture ratchet with Python 3.14.4 and `mccabe==0.7.0` in an isolated environment. This was documentation validation. Implementation tests, installed wheels and live conditions remain unverified. The [isolation and switch decisions](.scratch/pci-09a/authorization.md) await owner review.
 
+## The first four resource pages of `piarun` (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- Before: every resource page comes from the former templates. After: a type with a declaration is drawn by `piarun`, all others as before. No collector, rule, permission or field of the results changes.
+- No field that a reader sees today is lost; a program compares them. The section "All fields" shows the rest. A value that could not be read says "Not read" and no longer looks empty, "False" or "0".
+- The owner has approved the twelve visible differences (E-108). They are in the ticket.
+- 1,500 resources are drawn as fast as before. A report has seven more files and waits for the disk as often as before.
+- Checks: the targeted tests and the quick gates on Windows with Python 3.14, among them `verify_old_pages.py` with 593 addresses and the new `verify_resource_pages.py`, which the gate `report_frame` starts. The full suite has not run.
+- Rollback: revert the commit. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
+## Synthetic reports for every page of an AWS resource type (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md), step 1, E-106, on the branch `ticket-42-plan`. Tests only; no scan and no report changes.
+- A generated account and two more reports have content for 147 of the 150 types. Before, the synthetic reports of the comparison had 55.
+- A list says for each of the 147 pages which fields of a resource a reader sees. Of 4,731 fields on 127 pages, 2,885 are on no page and only in the results file. 20 more pages have no details at all.
+- The other three are empty in every scan: Direct Connect, ECR images, EFS. The reasons are in the ticket, and the owner decides about them. EventBridge and MSK were empty too, and are repaired (X-128).
+- Checks: the targeted tests and the quick gates on Windows. The full suite has not run.
+- Rollback: revert the commits.
+
+## EventBridge and MSK are read (2027-01-01)
+
+- [Ticket 130](.scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md), X-128, E-107, AWS only. Before, both services stopped in every scan, because the SDK has other names for them. The report said "failed".
+- Scans now use permissions that the documented policy already had. A role with a smaller policy gets gaps for them.
+- Checks on Windows with Python 3.14 and botocore 1.43.123: the targeted tests and the quick gates. The full suite has not run.
+- Rollback: revert the commit.
+
+## Writing a report no longer waits for the disk 34 times (2027-01-01)
+
+- After step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md) the Windows CI took 683 to 800 s for its gates, before 401 to 494 s. Run 53119943672 failed: writing a report of 300 resources took 4.6 s of 2.
+- **Cause:** each new file of a report waited until the disk had it (`os.fsync`). The new frame has 31 files that are copied from the package, so a scan waited 34 times and not 3 times. Affected: the reports of all providers.
+- **Now** only the results, the exceptions and the page wait, 3 times with either frame. Content and look of the report are the same. After a power failure a copied file may be empty until the next report is written; that was already so for the older copied files.
+- **Measured** on one hosted Windows computer, run 53135443697, 300 resources, four processes at once, median of seven scans in each process:
+
+  | | Waits | Write, s | Whole scan, s |
+  |---|---:|---:|---:|
+  | Old frame | 3 | 0.20-0.33 | 1.3-1.5 |
+  | New frame, before | 34 | 1.97-2.01 | 3.0 |
+  | New frame, before, with the waits switched off | 0 | 0.21-0.26 | 1.3-1.4 |
+  | New frame, after | 3 | 0.28-0.34 | 1.4-1.5 |
+
+  `tests/contract/test_failures.py` in four processes on one such computer, in turn: 99 and 104 s before, 81 and 71 s after. On Linux writing takes 0.17-0.18 s before and 0.16-0.17 s after. Real-time virus scanning is off on the hosted Windows computers, so it is not a cause.
+- Full CI run 53134818333 on `a39033ad0` passes on Linux and Windows. The Windows gates took 559 s. Test files without a report need as long as before ticket 41, so the waits had slowed down other work too.
+- **Still slower than before ticket 41** by 65 s or more. A scan itself is not. The probable reason is the gate `report_frame`, which runs for about 200 s beside the tests; this was not measured separately, and the gate stays as it is.
+- Two tests count the waits, so a slow or fast computer does not change their result. Both fail without the repair. No limit, test or gate was weakened.
+- Checks on this computer, Python 3.14: tests of the page, the bridge, the data files, writing and the default output, flake8 on the changed files, ratchet, boundaries and ledger.
+- Rollback: revert the commit.
+
+## Every scan writes the report with the new frame (2027-01-01)
+
+- Step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104, for all providers. Pages of resources and findings are still the former ones, through the bridge of ticket 128.
+- **What a reader sees differently** is in the ticket, section "Differences for the owner's approval". Results, addresses and names of files are the same, and earlier reports are not changed.
+- Checks, Python 3.14 and Chrome 159 on Windows: all browser gates with the switch on, and the test files that read a report. Three tests fail on this computer with and without the change: two with long names and one that needs the right to make links. The rest ran in the CI.
+- On `main` as `395cf4857`. CI run 53113639121 passes on this commit on Linux and Windows: full suite, package and 102 reference images, six of them new (E-105). A report with 6,000 resources opens in 1.1 seconds on Linux, before in 14.6.
+- The next run of the same commit, 53114313569, failed on Linux: with reduced motion, numbers of the dashboard had the wrong colour for a moment on a slow computer. Repaired in `components.css`, with a check that slows the processor; details are in the ticket.
+- The run of `680c68497`, 53115396547, failed on Linux in two other places. The speed test of the collection needed 25.77 s of 25 on a busy computer; it now measures again, at most three times, with the same limit.
+  One reference image (history, dark, 390 px) differed in the header of a table. The cause is not known, no image and no gate was changed, and the next run shows whether it comes back.
+- The run of `35e737177`, 53117390680: Linux passes with all 102 images, so the difference did not come back. Windows failed in the test that the time budget notices a slow scanner.
+  It compared two measurements, and the one without the slowdown had been slow too. Now the deliberate pause takes the whole limit.
+- The old frame stays in the repository until the owner agrees to its removal, [ticket 129](.scratch/pci-01r/issues/129-remove-old-frame.md).
+- Rollback: revert the commit, or set `NEW_FRAME` in `ScoutSuite/bridge/report_page.py` to `False`.
+
+## The old pages of the report work in the new frame (2027-01-01)
+
+- [Ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), step 7 of ticket 41, E-104. Pages of resources and findings keep their code and get the address, title, menus and dialogs from the new frame. **No scan uses it yet:** step 8 sets `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`.
+- **Affected:** the report of all providers. No collector, rule, permission or result changed. In today's report only the filter of findings lists changed: it still works after another page.
+- **Repaired on the way, in the new frame:** addresses of one Region that are opened directly, subnets after VPCs, and files saved from the report server, which could be 69 MB instead of 13 KB.
+- Checks, Python 3.14 and Chrome on Windows: the new gate `tools/verify_old_pages.py` (593 addresses, 80 seconds), the browser gates with either frame, budgets, report server, targeted tests, ledger, boundaries, inherited lines and ratchet. One local test fails as before, because Windows does not let this account make a symbolic link. The full suite, Linux, the reference images and the packages run in the CI after a push.
+- Rollback: revert the commit.
+
+## The frame of the report has an independent implementation (2027-01-01)
+
+- Steps 4 to 6 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104: sidebar, header, dashboard, themes, menus, dialogs, saved files, history. **No scan uses it yet.** The old pages come with [ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), the switch in step 8.
+- No jQuery, Handlebars or Bootstrap. One function makes each element and sets only text, so a value of a scan cannot become markup or run. A test refuses every other way.
+- A service counts as passed only if the scanner says so and nothing is missing. The ticket lists this and the other small differences from today, for the owner's approval before the switch.
+- Checks, Python 3.14, Node and Chrome 159 on Windows: the new gate `tools/verify_report_frame.py` with nine planted faults, design and end-to-end checks of today's report, tests of the page and of the scripts, ledger, boundaries, inherited lines (38,112, unchanged) and ratchet. The full suite, Linux and the packages run in the CI after a push.
+- Rollback: revert the commit.
+
+## The page of a report has an independent writer (2027-01-01)
+
+- Step 3 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. `piarun/report/page.py` writes `NAME.html` and the folder `inc-piarun` with the files of the viewer: all of them or none. **No scan uses it yet**, and the page is still empty; the frame follows in steps 4 to 7, the switch in step 8.
+- The page has no value of the scan in it, only the names of the data files. So a hostile name of a resource cannot become markup there. A name of a report with special characters leads to its own files.
+- Checks, Python 3.14 on Windows: the tests of the page, 8 planted failures with and without an earlier report; the files of a scan; ledger, boundaries, inherited lines (38,116, unchanged) and ratchet. The built package is checked in the CI.
+- Rollback: revert the commit.
+
+## The report checks look for what a reader sees (2027-01-01)
+
+- Step 1 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. The plan for the new frame of the report is approved.
+- **Before:** the browser checks found the frame by ids and classes of today's page. **After:** by role, name and text, from one place, `tools/report_frame.py`. So they can judge a new frame without old names in it. Nothing in the report changed, and no expectation is weaker: the colours of theme and status are now measured on the screen and not read from the name of a file or class.
+- Checks, Python 3.14 and Chrome 159 on Windows: design, end to end, budgets for 300 resources, the P5 pipeline. 68 photographs (17 views, both themes, 1440 and 390 pixels) are the same byte for byte with the former and the new way to open a view. The planted changes are found. The 102 reference images need the fixed browser on Linux, so the CI has to show them.
+- The P5 pipeline check ends with an error on Windows, before this change too: a database is still open when its folder is deleted. With that error ignored it passes.
+
+## Our own styles and scripts of the report are in `piarun` (2027-01-01)
+
+- [Ticket 127](.scratch/pci-01r/issues/127-own-viewer-files.md), step 2 of ticket 41 (E-104). Own files moved, not written again. `report_sanitizer.js` stays with the old pages. The ticket has the result for each file.
+- A report looks and behaves as before. It has five more files, because two were split. `ScoutSuite/bridge/viewer_files.py` puts them where the page looks for them.
+- Inherited lines: 38,112, 4 less. Three of them are **no replaced code**, but closing brackets in `modal.css`, which Git does not follow to the new folder. The fourth is an empty tag for the author, which is gone from the page.
+- Checks, Python 3.14 on Windows: see the ticket. The full suite, the 102 reference images and the packages run in the CI.
+- Rollback: revert the commit.
+
+## Architecture ratchet for JavaScript (2027-01-01)
+
+- Second half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md), E-103. Functions and classes in JavaScript have the limits of AGENTS.md now, measured with `tree-sitter` (MIT, a test tool only). The next step is the new viewer, ticket 41.
+- 45 violations of today's scripts are in the baseline. They can only go down. A new language brings in only what the commit before it had, so no worse code comes in with it.
+- Not measured: TypeScript, and scripts inside HTML files.
+- Checks, Python 3.14 on Windows: the tests of the ratchet; all 273 functions have the same lines, parameters and complexity with the parser of Node. The full suite runs in the CI, which installs the two packages for the first time.
+- Rollback: revert the commit.
+
+## Import gate: no circles and no hidden imports (2026-12-31)
+
+- First half of [ticket 73](.scratch/pci-01r/issues/73-ratchet-javascript.md). `tools/pci_boundaries.py` fails if modules of `piarun` import each other, also inside functions, and for loaders under another name. The metrics for JavaScript are the section above.
+- One circle was there. The functions that `coverage_reconciliation.py` and `coverage_reconciliation_deep.py` share are in `coverage_sources.py` now. Own code, moved without a change; no finding changes.
+- Checks, Python 3.14 on Windows: 27 tests of the gate, 7 of them failed before; the test files of the two modules. The full suite runs in the CI.
+- Rollback: revert the commit.
+
+## An event is watched only if an alarm follows its filter (2026-12-31)
+
+- X-85 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 113](.scratch/pci-01r/issues/113-alarms-for-metric-filters.md), E-102.
+- **Before:** the 14 rules `logs-no-alarm-*` looked at the text of metric filters. A filter without an alarm counted as watched, and a Region without a filter was silent. **After:** each event is judged once for the account: trail, log group, filter, alarm, action. The report names the first missing link, and says unknown for what it cannot see.
+- New field `cloudwatch.watched_events`, new page for it. The items of the 14 rules are new, so **exceptions saved for them have to be made again**. No new permission. Only the ruleset `detailed` uses these rules.
+- X-01 is a mandatory acceptance requirement of PCI-09B now, see [ticket 57](.scratch/pci-01r/issues/57-gcp-rules.md). No Google Cloud code changed.
+- One independent review of all four slices. It found an alarm for one value of a dimension that counted as enough, a read-only trail that was unknown and not missing, and a limit of X-46 that was not named. All are repaired or named; what it found from before is X-127.
+- Checks, Python 3.14 on Windows: 40 cases for the chain, the cases of the 14 rules in four accounts, the page rendered with the bundled Handlebars. The first full run in the CI (`f8f26c334`, run 53057054718) failed on both systems with one test: the 14 rules have a proof now, so their findings claim an observed configuration, and the record of claims still had the former counts. The record is corrected in a commit of its own; everything else passed.
+- Rollback: revert the commit.
+
+## `Allow` with `NotPrincipal` is unknown everywhere (2026-12-31)
+
+- X-100 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 112](.scratch/pci-01r/issues/112-allow-with-notprincipal.md), E-102. AWS does not support this form and names no effect.
+- **Before:** secrets, streams, event buses, MSK clusters, REST APIs and OpenSearch domains with it counted as open to everyone, while the rules of S3, SQS, SNS, SES and IAM said that it cannot be decided. **After:** all say that it is unknown, and the finding is incomplete. An open statement beside it is still public.
+- Checks, Python 3.14 on Windows: 23 new cases, 19 of them failed before; the test files of the six services; no recorded finding differs apart from one rule text. The full suite runs in the CI.
+- Rollback: revert the commit.
+
+## IAM: alternative statements, permissions boundaries and FIDO devices (2026-12-31)
+
+- X-46, X-47 and X-49 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 126](.scratch/pci-01r/issues/126-iam-statements-boundaries-mfa.md), E-102. The first of three slices before the AWS gate.
+- **Before:** the page of permissions could show MFA as required although another statement allows the same without it; an identity with a policy as its permissions boundary could seem to have the permissions of the policy; a FIDO security key counted as a virtual device. **After:** all three say what AWS documents.
+- New fields: `conditions` (only if statements differ), `boundary_only` in `attached_to`, `mfa_device_types`. No new permission; one more request for a policy that is both attached and a boundary.
+- Checks, Python 3.14 on Windows: the test files of IAM, of buckets and of CIS evidence; the changed pages rendered with the bundled Handlebars; no finding differs in 1,386 recorded ones. The full suite runs in the CI.
+- Rollback: revert the commit.
+
 ## The errors file belongs to the results beside it (2026-12-31)
 
 - X-120 in the [disagreements](docs/pci/PCI-02/DISAGREEMENTS.md), [ticket 125](.scratch/pci-01r/issues/125-errors-of-earlier-scans.md), E-101. All providers.
@@ -116,7 +255,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - `--update` keeps the errors of services that it did not read again, also if it has new ones, which replaced them before. `--local` keeps all errors.
 - No finding, gap or exit code changes. Nothing in the product reads this file as data, except the two options above.
 - Inherited lines: 38,132, two fewer.
-- Checks, Python 3.14 on Windows: `tests/test_errors_of_earlier_scans.py` (9 cases); all recorded scans of the three providers give the same files as before; 175 tests of the ten test files about reports and saved results. The full suite has not run; that is for the CI after the push, as AGENTS.md says since today.
+- Checks, Python 3.14 on Windows: `tests/test_errors_of_earlier_scans.py` (9 cases); all recorded scans of the three providers give the same files as before; 175 tests of the ten test files about reports and saved results. The CI has passed on Linux and Windows (`6b03e4413`, run 53044755745).
 - The CI has passed on Linux and Windows for tickets 122 to 124 (`2e5584ef7`, run 53039953935).
 - Limits: an error that names no service stays after `--update`, because nobody knows what it belongs to. Rollback: revert the commit.
 

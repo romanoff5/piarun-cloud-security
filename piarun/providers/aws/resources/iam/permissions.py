@@ -10,14 +10,17 @@ def join_identities(iam):
     for policy_id, policy in iam.get('policies', {}).items():
         for kind, entity in _attached(policy):
             entity['id'] = ids[kind].get(entity['name'])
-            if entity['id'] is not None and _grants(policy):
+            if entity['id'] is not None and grants(policy, entity):
                 identity = iam[kind][entity['id']]
                 identity.setdefault('policies', []).append(policy_id)
                 identity['policies_counts'] = len(identity['policies'])
 
 
 def permissions_of(iam):
-    """Action or NotAction, action, kind, effect, identity, Resource or NotResource, resource, source and policy: condition."""
+    """Action or NotAction, action, kind, effect, identity, Resource or NotResource, resource, source and policy: conditions.
+
+    See add_condition.
+    """
     tree = {}
     for policy, source, holders in policies_of(iam):
         _add_policy(tree, policy, source, holders)
@@ -31,8 +34,22 @@ def policies_of(iam):
             for policy_id, policy in (resource.get('inline_policies') or {}).items():
                 yield policy, ('inline_policies', policy_id), [(kind, identity)]
     for policy_id, policy in iam.get('policies', {}).items():
-        holders = [(kind, entity['id']) for kind, entity in _attached(policy) if entity['id'] is not None and _grants(policy)]
+        holders = [(kind, entity['id']) for kind, entity in _attached(policy)
+                   if entity['id'] is not None and grants(policy, entity)]
         yield policy, ('policies', policy_id), holders
+
+
+def add_condition(policies, policy_id, condition):
+    """Note one statement of a policy. Statements are alternatives: who meets the condition of any of them, has the permission.
+
+    An entry has the `condition` that all statements share, or None. If they differ, it is None too, and `conditions` has each
+    one, with None for a statement without a condition. So nobody takes the condition of one statement for a requirement.
+    """
+    condition = condition or None
+    entry = policies.setdefault(policy_id, {'condition': condition})
+    known = entry.get('conditions', [entry['condition']])
+    if condition not in known:
+        entry.update(condition=None, conditions=[*known, condition])
 
 
 def _attached(policy):
@@ -40,9 +57,22 @@ def _attached(policy):
     return [(kind, entity) for kind, entities in (policy.get('attached_to') or {}).items() for entity in entities]
 
 
-def _grants(policy):
-    """Whether the identities have the policy itself. If AWS counts no attachment, it is only their permissions boundary."""
-    return policy.get('attachment_count') != 0
+def grants(policy, entity):
+    """Whether the identity has the policy itself. As a permissions boundary alone it gives nothing, and unknown is no yes.
+
+    A report from before the mark `boundary_only` says it with the number of attachments.
+    """
+    return policy.get('attachment_count') != 0 and entity.get('boundary_only', False) is False
+
+
+def named_holders(policy):
+    """{kind: names of the identities that have the policy itself}, or None if nobody is known and somebody may have it."""
+    holders = {}
+    for kind, entity in _attached(policy):
+        if grants(policy, entity):
+            holders.setdefault(kind, []).append(entity.get('name'))
+    unknown = any(entity.get('boundary_only', False) is None for _, entity in _attached(policy))
+    return None if unknown and not holders else holders
 
 
 def _add_policy(tree, policy, source, holders):
@@ -65,7 +95,7 @@ def _add_statement(tree, statement, source, holders):
         for kind, identity in holders:
             for resource in resources:
                 place = (does, action, kind, statement['Effect'], identity, to, resource, section)
-                _branch(tree, place).setdefault(policy_id, {'condition': statement.get('Condition')})
+                add_condition(_branch(tree, place), policy_id, statement.get('Condition'))
 
 
 def _as_list(container, key):

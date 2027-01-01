@@ -1,7 +1,7 @@
 # Architecture ratchet: inventory and proposal
 
 2026-12-25, under the [programme charter](../../../.scratch/pci-programme/spec.md) and the section "Code quality and architecture ratchet" of [AGENTS.md](../../../AGENTS.md).
-**Approved and built on 2026-12-25** (tickets 71 and 72); the [description](../../architecture-ratchet.md) is authoritative, this page keeps the proposal. Ticket 73 is open.
+**Approved and built on 2026-12-25** (tickets 71 and 72), and for JavaScript on 2027-01-01 (ticket 73); the [description](../../architecture-ratchet.md) is authoritative, this page keeps the proposal.
 
 ## Inventory
 

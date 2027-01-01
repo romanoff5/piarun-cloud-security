@@ -11,7 +11,9 @@ import dateutil.tz
 from ScoutSuite import DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY, DEFAULT_REPORT_RESULTS_DIRECTORY, DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import ERRORS_LIST
+from ScoutSuite.bridge import report_page
 from ScoutSuite.bridge.report_files import ReportFiles
+from ScoutSuite.bridge.viewer_files import copy_viewer_files
 from ScoutSuite.core.console import print_info, print_exception
 from ScoutSuite.core.run_context import get_current_run_context
 from ScoutSuite.output.atomic_file import write_text
@@ -135,6 +137,7 @@ class HTMLReport:
         if os.path.isdir(inc_scout_dir):
             shutil.rmtree(inc_scout_dir)
         shutil.copytree(src_inc_scout_dir, inc_scout_dir)
+        copy_viewer_files(inc_scout_dir)
 
 
 class ScoutReport(HTMLReport):
@@ -163,6 +166,8 @@ class ScoutReport(HTMLReport):
         return prompt_for_overwrite(path, force_write)
 
     def create_html_report(self, force_write):
+        if report_page.NEW_FRAME:
+            return report_page.create(self.encoder.files, self.provider, lambda page: prompt_for_overwrite(page, force_write))
         contents = ''
         # Use the script corresponding to the result format
         contents += self.get_content_from_file('/%s_format.html' % self.result_format)

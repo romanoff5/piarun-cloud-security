@@ -352,118 +352,6 @@
     "decision": "L1 of E-71, E-91, decision D of E-68"
   },
   {
-    "rule": "logs-no-alarm-aws-configuration-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "f5fda8e84cdc6897",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "bf09663755353514",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-cmk-deletion",
-    "kind": "setting",
-    "number": 2,
-    "digest": "da57cfca3d2cd91b",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-console-authentication-failures",
-    "kind": "setting",
-    "number": 2,
-    "digest": "d3606c2baa2b7b7d",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-iam-policy-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "ea690d7e3d0f3a3c",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-nacl-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "4eeeb6890cdac7ed",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-network-gateways-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "cb55b1f1f42a9c2b",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-root-usage",
-    "kind": "setting",
-    "number": 2,
-    "digest": "d2c0b09057d377da",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-route-table-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "a306626aa7f88541",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-s3-policy-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "a5f142cd4a271a17",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-security-group-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "4041c56cfe1915b4",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-signin-without-mfa",
-    "kind": "setting",
-    "number": 2,
-    "digest": "7fcf87d169f7112a",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-unauthorized-api-calls",
-    "kind": "setting",
-    "number": 2,
-    "digest": "8347fae9950b4b3f",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
-    "rule": "logs-no-alarm-vpc-changes",
-    "kind": "setting",
-    "number": 2,
-    "digest": "eb538dc787074402",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
-    "decision": "L5 of E-71, E-91, decision D of E-68"
-  },
-  {
     "rule": "cis-1.2.0.json",
     "kind": "ruleset",
     "number": 1,
@@ -486,118 +374,6 @@
     "digest": "23c3b51d2c35954a",
     "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
     "decision": "L1 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-aws-configuration-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "d7d8371451bf3264",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "ec048ce8f90c3088",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-cmk-deletion",
-    "kind": "finding",
-    "number": 30,
-    "digest": "0c72f43207c861ce",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-console-authentication-failures",
-    "kind": "finding",
-    "number": 30,
-    "digest": "bcaf7b6fca1bf4fc",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-iam-policy-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "2dfcc3134a56351e",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-nacl-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "8209bf9a1b58f98c",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-network-gateways-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "5a7b51142d3b659c",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-root-usage",
-    "kind": "finding",
-    "number": 30,
-    "digest": "d9596baedc3d4f62",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-route-table-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "d32794e9c1804343",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-s3-policy-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "d6ba722660e5761f",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-security-group-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "1eaae82e796135c6",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-signin-without-mfa",
-    "kind": "finding",
-    "number": 30,
-    "digest": "c780eeefe6b0d95d",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-unauthorized-api-calls",
-    "kind": "finding",
-    "number": 30,
-    "digest": "45ad23dadaeb1a96",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
-  },
-  {
-    "rule": "logs-no-alarm-vpc-changes",
-    "kind": "finding",
-    "number": 30,
-    "digest": "81ce6b0f5121426b",
-    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
-    "decision": "L5 of E-71, E-91"
   },
   {
     "rule": "aws-security-focused-2026-11.json",
@@ -2534,5 +2310,789 @@
     "digest": "9f6946fdbc1fecc9",
     "reason": "X-91: the proof says not applicable for data without the type of the identity, and the item without a value is named",
     "decision": "E-94"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "6a1b25d0f8a20c8e",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "8138e35328426964",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "setting",
+    "number": 6,
+    "digest": "8373598603825d07",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "setting",
+    "number": 6,
+    "digest": "19467d151517bf8b",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "08909826f2599fb9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "bee77d79f349350a",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "873925c40a5badd1",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "setting",
+    "number": 6,
+    "digest": "ada2924218738a88",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "1bfb68f83384e5ec",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "dbbe0e2ece9734a9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "e370a93fa029da10",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "setting",
+    "number": 6,
+    "digest": "03021ccf3923b137",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "setting",
+    "number": 6,
+    "digest": "cdca2fddcf0f8fd9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "77067c668ace03c8",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "fcab8f6fb96f2d44",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "df0bff5c0f2ba96e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "a625220bf274e259",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "16112cd063b007fd",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "575fa0c1b0488364",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "bdbce550eb3c738f",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3a42e1ca44a33353",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "f202da80ffc6384d",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "89f33ba327b559e5",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "7b9e898fb8026f59",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "46d54e150b796a8c",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "ffcbef9c469930bc",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "other item",
+    "number": 5,
+    "digest": "720ba5f46fd1699d",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "56fb4bcb9bd0f890",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "da376cee9c642dff",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "exception",
+    "number": 9,
+    "digest": "dd034f001803ea50",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "645103e8f756cff5",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "c09edc210d1f2ddf",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a1cf5eea09bd222b",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "8dd1417a69d69794",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "acfa3a858a86f94f",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "exception",
+    "number": 9,
+    "digest": "11b87338eccd826a",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "854c02a56b190f86",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "0492fdb57c9796d3",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3e217fc79719e0ea",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "c0d010366ecd2fa1",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "95bc96b314384cda",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "fa8804711e091750",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "10ff2fb1c8423ac3",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "5d6025ee1347d3a3",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a48185fc44f5912a",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "dc58e96d813ff4ee",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "9d794f3bd6176fa5",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "5f851a0c4b87a1cf",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "dab0bc5208d73b04",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "0b8ca65ea9efa512",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a4993e2a67fdebcd",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "e425d8dda3acce6f",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "1d65b9348624006d",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "c8f4bf274bbcc90b",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "0f23e0931f30722b",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "c0d0c91bd5c188f6",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "other item",
+    "number": 5,
+    "digest": "d492e5551ef79afa",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "d1c3eec03e41f86e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "3f8eebae204d4bdd",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "exception",
+    "number": 9,
+    "digest": "f895dfaff32c3ecc",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "d4f9d8216ca241e5",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "b331d424c8a4679d",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "22797e235bf5dff5",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "ade2498d0b32f76e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "ad0883aef655265e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "eefb0c05b3464470",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "ba18a29869e0574f",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "23a6fc98b2aa0775",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "7b1b2675c7ff4c02",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "99732c51fd9d21ec",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "1bbdbafca1e6e322",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "b04cb464e965d3f0",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "c0a4a884a5b86574",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "ab7a312781b54c49",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "5858360f12e97da1",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "8901e21b960c8776",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "836d28b6e90cfaf3",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "9648503f79d001fd",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "ec2e392845875638",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "5a8905d0c33dea00",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "d1687937e881f9d0",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "9d0a8d9850a93497",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "e5975867d1a24868",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "exception",
+    "number": 9,
+    "digest": "4d8a7d6c75302a6c",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "f9dfd3aa62ac681e",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "470641fb1490eff7",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3f2b3cfaafd1832b",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "bc2dd40ce38719c4",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "29aa7777c95721f9",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "exception",
+    "number": 9,
+    "digest": "b1d404ec74c286f4",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "b5c8208f9d1d0bcc",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "eab1edc06c08da96",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "fc421b05ad85af0d",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "cecaeeb034e90879",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "f502d815e7a86e4c",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "c0368ff68503ac10",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "28f99c5277bc3467",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "35e13da78aea0273",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
   }
 ]

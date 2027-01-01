@@ -1,8 +1,9 @@
 """Which users, groups and roles have an IAM policy that can let them use a bucket. This does not say that they can.
 
 A bucket gets {kind: {identity: {'policies' or 'inline_policies': {policy: {'condition': …}}}}} and the number of each kind.
+add_condition says what the entry of a policy with several statements has.
 """
-from piarun.providers.aws.resources.iam.permissions import KINDS, policies_of
+from piarun.providers.aws.resources.iam.permissions import KINDS, add_condition, policies_of
 from piarun.providers.aws.steps.bucket_statements import allows_bucket_actions, as_list, buckets_of, is_about_every_bucket
 from piarun.providers.aws.steps.walk import reported
 
@@ -52,14 +53,11 @@ def _statements(policy):
 
 
 def _by_kind(grants):
-    """The condition of a policy is None if one of its statements has none."""
     kinds = {}
     for statement, (source, policy), holders in grants:
         for kind, identity in holders:
             policies = kinds.setdefault(kind, {}).setdefault(identity, {}).setdefault(source, {})
-            condition = statement.get('Condition') or None
-            if policy not in policies or condition is None:
-                policies[policy] = {'condition': condition}
+            add_condition(policies, policy, statement.get('Condition'))
     return kinds
 
 

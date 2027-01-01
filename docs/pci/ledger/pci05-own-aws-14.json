@@ -5,7 +5,8 @@
   "kind": "component",
   "files": [
     "piarun/providers/aws/resources/coverage_reconciliation.py",
-    "piarun/providers/aws/resources/coverage_reconciliation_deep.py"
+    "piarun/providers/aws/resources/coverage_reconciliation_deep.py",
+    "piarun/providers/aws/resources/coverage_sources.py"
   ],
   "sources": [
     {
