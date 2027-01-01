@@ -27,7 +27,7 @@ Not in scope: new options.
 
 ## Rollback
 
-Switch back to the inherited implementation through the bridge; it stays for one release.
+Revert to the prior validated version during migration. No inherited runtime bridge is shipped in the target independent distribution.
 
 ## Readiness for implementation
 
@@ -39,3 +39,8 @@ Switch back to the inherited implementation through the bridge; it stays for one
 - Start with synthetic failure and cancellation cases at each named stage. Preserve the `scout` bridge and isolate
   provider construction in the scan path. Validate equivalent CLI outcomes and the dependency boundary before any
   default switch. No implementation or packaging switch has started.
+
+
+## Single distribution decision (2027-01-01)
+
+Remove the requirement to execute legacy providers in the target runtime. Preserve supported AWS CLI contracts and historical report reading; unsupported providers must fail explicitly. Do not remove shared code needed by tickets 42/43 before their acceptance.

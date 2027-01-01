@@ -16,3 +16,6 @@ recursive-include scripts *.ps1
 recursive-include docs/releases *.md
 
 include tools/audit_scan_evidence.py
+
+# Local reference material is never distributed
+prune .reference

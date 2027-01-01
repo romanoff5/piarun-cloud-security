@@ -14,10 +14,10 @@ Start with the [product README](../../README.md). This versioned documentation i
 - [Azure authentication and permissions](Azure-Authentication-and-Permissions.md): Entra ID, federation, ARM and Graph access.
 - [Kubernetes authentication and RBAC](Kubernetes-Authentication-and-RBAC.md): kubeconfig, managed clusters and independent read-only permission contract.
 
-## Compatibility providers
+## Roadmap — deferred platforms
 
-- [GCP authentication and permissions](GCP-Authentication-and-Permissions.md): ADC, service accounts, federation and scope.
-- [Legacy providers](Legacy-Providers.md): Alibaba Cloud, Oracle Cloud and DigitalOcean.
+- Google Cloud — planned independent implementation; not supported in the target distribution.
+- Alibaba Cloud, Oracle Cloud and DigitalOcean — planned independent implementations; not supported in the target distribution.
 
 ## Using the scanner
 

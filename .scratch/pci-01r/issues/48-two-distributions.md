@@ -1,33 +1,32 @@
-# 48 — Two distributions
+# 48 — Single Independent Distribution
 
 Status: needs-triage
-Phase: PCI-08. Size: L. Blocked by: [47](47-scan-application.md), [46](46-large-reports.md).
-Approval: with the phase.
-Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
+Phase: PCI-08. Size: L (re-estimate after inventory). Blocked by: [47](47-scan-application.md), [46](46-large-reports.md).
+Approval: owner strategy decision 2027-01-01; implementation acceptance with the phase.
+Charter: [PCI programme charter](../../pci-programme/spec.md).
 
 ## Goal
 
-AWS can be delivered without inherited files, and no provider is lost.
+One independent installable Piarun distribution, initially AWS-only. No compatibility distribution. Azure and Kubernetes follow ticket 49 and their own acceptance gates.
 
 ## Scope
 
-- Two profiles of one codebase, built from one commit with one version, engine, viewer and test suite: `piarun` with AWS; a compatibility distribution with the inherited adapters and pages of the other providers.
-- The source distribution of `piarun` contains only its own tests, tools and documents. Inherited ones stay in the repository until PCI-11.
-- Dependencies for each. Install and selection scripts for both.
-- E-64: parallel [PCI-10A](58-kubernetes-evaluation.md) development stays isolated from these packaging changes. The AWS-only profile excludes the new KSPM code, SDK and dependencies; integrate the replacement separately only after [ticket 49](49-aws-gate.md) passes.
+- Inventory and eliminate inherited runtime imports, provider registration, entry points, assets, SDK dependencies, build inputs and installation paths from the independent artifacts.
+- GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned unsupported platforms; reject their invocation explicitly. Preserve independently authored requirements and historical report data compatibility.
+- Use explicit packaging allowlists; exclude local .reference/ from wheel, sdist, container, tests shipped in artifacts and Git. Verify tracked legacy files are retired after dependency migration; do not rely on ignore rules to untrack them.
+- Keep necessary tracked migration/reference code until dependent gates pass; coordinate retirement with PCI-11. No history rewrite or removal of mandatory notices.
+- Keep Azure/Kubernetes isolated until ticket 49 passes. Do not include their code or dependencies in the AWS gate artifacts.
+- Preserve installation, upgrade and rollback to a prior version; no requirement to build or maintain a compatibility distribution.
 
-Not in scope: removal of a provider.
+## Tests and acceptance
 
-## Tests
-
-- Each alone, both together, upgrade from the present wheel, rollback.
-- Verify the AWS-only installed artefacts do not include or require new KSPM components or dependencies.
-
-## Acceptance
-
-- An AWS scan works with `piarun` alone; Azure and Google Cloud scans work with both.
-- The `scout` commands work as today.
+Build wheel, sdist and image; inspect contents and resolved dependencies; install in a clean environment without ScoutSuite; run synthetic AWS scan and historical report reading. Verify unsupported providers are absent from registration/help and cannot trigger inherited runtime. Plant reference files and verify exclusion. Preserve all existing security, performance, provenance and acceptance gates. Verify rollback and installation. Repeat artifact checks after Azure and Kubernetes integration.
 
 ## Rollback
 
-Reinstall the former version with `scripts/select-scanner.ps1`.
+Reinstall the prior validated version; retain migration evidence and mandatory notices.
+
+
+## Single distribution decision (2027-01-01)
+
+This replaces the former two-distribution requirement; the filename remains stable for existing links.

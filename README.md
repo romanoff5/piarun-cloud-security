@@ -140,16 +140,16 @@ Do not enable them without the account owner's agreement.
 
 ## Other providers
 
-The current main branch retains compatibility commands. Replacement Azure and Kubernetes implementations have separate integration gates.
+The current development checkout temporarily retains legacy commands during migration. The target product is a single independent distribution: AWS first, then Azure and Kubernetes after their acceptance gates. GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned and will not be supported in that distribution.
 Use provider-specific help before selecting credentials and scope:
 
 ```bash
 scout azure --help
 scout kubernetes --help
-scout gcp --help
-scout aliyun --help
-scout oci --help
-scout do --help
+
+
+
+
 ```
 
 ## Read and export results
@@ -193,8 +193,8 @@ AWS, Azure and Kubernetes are the current delivery priorities; modernisation of 
 | Amazon Web Services | Independently developed replacement collectors and rules in the main development line; shared reporting, orchestration and artifact acceptance are still in progress |
 | Microsoft Azure | Independently developed replacement adapter and rules in isolated development; the existing compatibility implementation remains available pending integration and artifact acceptance |
 | Kubernetes | Independently developed KSPM replacement in isolated development; integration and formal acceptance are pending |
-| Google Cloud Platform | Scout Suite-derived compatibility implementation; independent modernisation deferred |
-| Alibaba Cloud, Oracle Cloud, DigitalOcean | Scout Suite-derived alpha compatibility implementations; independent modernisation deferred |
+| Google Cloud Platform | Planned independent implementation; not supported in the target distribution |
+| Alibaba Cloud, Oracle Cloud, DigitalOcean | Planned independent implementations; not supported in the target distribution |
 
 The target architecture has no Scout Suite runtime or upstream update dependency. During the transition, shared legacy components,
 compatibility paths, technical package names and applicable attribution remain. Independently authored components do not establish

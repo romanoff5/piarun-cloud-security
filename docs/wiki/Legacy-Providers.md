@@ -1,3 +1,5 @@
+> **Historical migration reference — not current product guidance.** These instructions describe the inherited development checkout, not the target independent distribution. The provider(s) are deferred and unsupported in the target product. Do not use this page as a supported installation or assessment procedure.
+
 # Compatibility providers: Alibaba Cloud, Oracle Cloud and DigitalOcean
 
 [Home](Home.md) | [CLI reference](CLI-Reference.md)

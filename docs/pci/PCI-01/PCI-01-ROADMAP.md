@@ -214,11 +214,9 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 ### PCI-08 Application and packaging - effort L
 
 - **Objective:** replace C01, C02 and C19.
-- **Scope:** stages, command line, own names for package and commands, containers, install scripts, and **two distribution profiles of one codebase**: `piarun` with
-  AWS, and a multi-provider profile that adds the inherited adapters of the other providers. Both are built from the same commit, version, engine, viewer and tests.
-- **Exclusions:** hosted service; removal of a provider or of the `scout` commands. **Prerequisites:** PCI-05, PCI-06, PCI-07.
-- **Tests:** flags, exit codes, cancellation, installation, rollback, both distributions together and alone.
-- **Acceptance:** an AWS scan runs with only `piarun` installed; Azure and Google Cloud scans still work with the compatibility distribution.
+- **Scope:** stages, command line, independent package and commands, containers and install scripts for one independent distribution. Initially AWS only; Azure and Kubernetes follow ticket 49 and their own gates. No legacy provider runtime or compatibility distribution.
+- **Tests:** flags, exit codes, cancellation, installation, rollback, and exclusion of inherited runtime.
+- **Acceptance:** AWS scans run with only `piarun` installed; unsupported providers are not registered or advertised as available.
 - **Risk:** scripts that use internals.
 
 ### AWS Independence Gate - effort M
@@ -239,7 +237,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Method:** every file has a ledger entry or is named third-party material. Each file is compared with the upstream reference. A reviewer examines all hits
   and a sample of files without hits. Then the installed artefact runs a synthetic scan in an environment without `ScoutSuite`.
 - **Result:** pass or fail for each artefact, with the list of findings. A failure returns to its phase.
-- **Not decided here:** the repository, its history and the compatibility distribution still contain inherited code. Licensing autonomy is decided in PCI-12.
+- **Not decided here:** the repository and its history may still contain inherited code. Licensing autonomy is decided in PCI-12.
 - **Parallel KSPM work (E-64):** the AWS gate neither waits for ticket 58 nor includes the unmerged replacement or its SDK in AWS-only artefacts. A pass is required for subsequent KSPM integration into `main` and the default switch.
 - **Then the owner decides** on the order of PCI-09A, PCI-09B and PCI-10 integration; isolated PCI-10A work may already be underway under E-64.
 
@@ -265,7 +263,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-10B Alibaba Cloud, PCI-10C Oracle Cloud, PCI-10D DigitalOcean
 
-- **Objective:** a decision for each provider, based on evaluation: replace, keep in the compatibility distribution, or retire.
+- **Objective:** a decision for each provider, based on evaluation: independently implement when prioritised; otherwise remain unsupported.
 - **Scope of the evaluation:** use, demand, SDK state, quality of present results, cost. No test covers these adapters today.
 - **Prerequisites:** AWS gate for the work; the evaluation can start earlier.
 - **Acceptance:** written decision of the owner. A replacement follows PCI-05 and PCI-06. Retirement needs explicit approval, a notice and a last supporting release.
@@ -308,3 +306,28 @@ stays in force until the owner ends it.
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
 The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../../.scratch/pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+
+
+## Owner decision — Single Independent Distribution (2027-01-01)
+
+The owner supersedes the former two-distribution and legacy-provider availability requirements. AWS, Azure and Kubernetes are the target supported platforms; GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned, not supported in the target distribution. Preserve current working code until the relevant replacement and retirement gates pass. Do not remove historical report data compatibility, mandatory notices, provenance records or existing acceptance gates. Keep any optional upstream reference checkout outside the tracked source tree or under ignored `/.reference/scoutsuite/`; never package, import or commit it. Existing tracked inherited files require explicit removal after dependency and test migration; ignore rules alone do not untrack them. No history rewrite. See tickets 47–49 and the programme charter.
+
+
+## Owner decision — PCI-11 and PCI-12 finalisation (2027-01-01)
+
+### PCI-11 — Legacy retirement and repository cleanup
+
+After the applicable AWS, Azure and Kubernetes acceptance gates, inventory and remove tracked inherited runtime, unused provider adapters, obsolete assets, bridges, dependencies and optional upstream branding. Retain historical report data compatibility, required notices and provenance evidence. Optional upstream reference checkouts must remain outside Git and all distribution artifacts. Verify clean installation, rollback, artifact inventories, regression gates and absence of inherited runtime imports. Do not rewrite Git history in PCI-11.
+
+### PCI-12 — Repository identity, provenance and history finalisation
+
+After PCI-11 and combined distribution independence verification, prepare a separately reviewable clean-baseline proposal. Preserve a secure archival copy of the existing history, provenance ledger, contribution and licence records, acceptance evidence and commit mappings. Assess mandatory notices and licensing autonomy separately; do not remove legally required attribution. Inventory active branches, worktrees, tags, issues, links and rollback requirements. Validate the proposed clean tree in a disposable repository, including artifact equivalence and all mandatory gates. Obtain explicit owner approval of the exact archive, migration and publication plan before any history rewrite, force push, repository replacement or deletion. Preserve the product identity and repository name where feasible. A clean history is optional and is not evidence of independent authorship. No destructive operation is authorised by this planning decision.
+
+
+### Mandatory PCI-12 acceptance gate — Zero Upstream References (owner decision, 2027-01-01)
+
+The final product must use exclusively independently authored implementation and approved third-party components, with Piarun Cloud Security as its sole product identity. The target is zero non-mandatory Scout Suite references in the active repository, public product documentation, UI, CLI, package/module names, imports, entry points, paths, assets, metadata, dependency declarations and distributed artifacts. No inherited runtime, compatibility distribution or upstream update dependency is permitted. Preserve historical report data compatibility through independently authored readers; do not silently discard or rename historical evidence.
+
+Before acceptance, inventory and scan the tracked clean-baseline tree, rendered UI/help/docs, wheel, sdist, container filesystem and metadata, dependency graph and representative newly generated reports. Check case-insensitive spelling variants, old package and command names, upstream URLs, branding assets and encoded/archive contents. Verify clean installation and synthetic assessments for AWS, Azure and Kubernetes without inherited modules. Use positive controls to demonstrate detection; review every match, including false positives. Do not treat string absence as proof of independent authorship. Require provenance review and existing security, regression, packaging and provider acceptance gates. Preserve mandatory notices and third-party rights; any unavoidable reference requires a documented legal basis and explicit owner disposition, not a blanket allowlist. Do not claim absolute zero if exceptions remain.
+
+Keep historical provenance, prior source/history and legally necessary evidence in a separate secure archive, not the active product or distributed artifacts unless legally required. The proposed public clean Git baseline must contain no optional upstream references, including commit messages and reachable history. Preserve archive integrity and rollback mapping. Publication, history replacement and any licence or attribution change require separate explicit owner approval after verification. No history rewrite or removal of legally required notices is authorised now. Record gate evidence in the archival acceptance record so the final public baseline need not contain the upstream name merely to describe this gate.
