@@ -23,3 +23,7 @@
 **/*.py[cod]
 **/private*/
 **/*private.*
+
+# Exclude local upstream reference from build context
+.reference/
+.reference/**
