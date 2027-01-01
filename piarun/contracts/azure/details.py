@@ -1,4 +1,8 @@
-"""The field azure_details: scopes, references, declared reads and exceptions that schema 1 has no place for."""
+"""The field azure_details: scopes, references, declared reads, exceptions and the rule profile.
+
+Schema 1 has no place for them. Version 2 has a rule profile. An earlier program refuses it, because it would silently leave out
+the findings that the profile asks for. A report of the baseline is version 1, as before.
+"""
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
@@ -10,7 +14,7 @@ from piarun.contracts.json_text import thaw
 from piarun.model import FrozenMap, Gap, GapStatus, Place, freeze
 
 
-FIELD, VERSION = 'azure_details', 1
+FIELD, VERSION, WITH_PROFILE = 'azure_details', 1, 2
 TENANT, SUBSCRIPTION = 'tenant', 'subscription'
 KINDS = {'str': str, 'bool': bool}
 
@@ -68,7 +72,10 @@ class AppliedException:
 
 @dataclasses.dataclass(frozen=True, slots=True)
 class AzureDetails:
-    """replayable: the inventory in the file is exactly what was collected. replayed: rules ran again over a saved file."""
+    """replayable: the inventory in the file is exactly what was collected. replayed: rules ran again over a saved file.
+
+    rule_profile: the file of the user that the rules come from, or empty for the baseline.
+    """
 
     tenant_id: str
     scopes: tuple[ScopeRecord, ...] = ()
@@ -79,6 +86,7 @@ class AzureDetails:
     exceptions: tuple[AppliedException, ...] = ()
     replayable: bool = False
     replayed: bool = False
+    rule_profile: Mapping[str, Any] = FrozenMap()
 
 
 def _gap_out(gap: Gap) -> dict[str, Any]:
@@ -115,7 +123,8 @@ def _scope_out(scope: ScopeRecord) -> dict[str, Any]:
 def to_json(details: AzureDetails) -> dict[str, Any]:
     flat = {name: [dataclasses.asdict(record) for record in getattr(details, name)]
             for name in ('references', 'reads', 'exceptions')}
-    return {'version': VERSION, 'tenant_id': details.tenant_id, 'replayable': details.replayable, 'replayed': details.replayed,
+    profile = {'rule_profile': thaw(details.rule_profile)} if details.rule_profile else {}
+    return {'version': WITH_PROFILE if profile else VERSION, **profile, 'tenant_id': details.tenant_id, 'replayable': details.replayable, 'replayed': details.replayed,
             'scopes': [_scope_out(scope) for scope in details.scopes],
             'selection_gaps': [_gap_out(gap) for gap in details.selection_gaps], **flat,
             'disputed': [{'path': one.path, 'properties': thaw(one.properties)} for one in details.disputed]}
@@ -130,8 +139,9 @@ def _records(data: dict[str, Any], name: str, read: Callable[[dict[str, Any], st
 def from_json(data: Any, partition: str | None) -> AzureDetails:
     """Raises SchemaError for everything that is not what to_json() writes. The file is not trusted."""
     typed(data, dict, FIELD)
-    if typed(data.get('version'), int, f'{FIELD}.version') != VERSION:
-        raise SchemaError(f'{FIELD}.version', f'another version than {VERSION}')
+    version, profile = typed(data.get('version'), int, f'{FIELD}.version'), typed(data.get('rule_profile', {}), dict, FIELD)
+    if version != (WITH_PROFILE if profile else VERSION):
+        raise SchemaError(f'{FIELD}.version', 'another version than this program writes')
 
     def gap(record: dict[str, Any], where: str) -> Gap:
         return _gap_in(record, where, partition)
@@ -153,5 +163,5 @@ def from_json(data: Any, partition: str | None) -> AzureDetails:
     readers = {'scopes': scope, 'selection_gaps': gap, 'references': _flat_in(Reference), 'reads': _flat_in(ReadRecord),
                'disputed': disputed, 'exceptions': _flat_in(AppliedException)}
     flags = {name: typed(data.get(name), bool, f'{FIELD}.{name}') for name in ('replayable', 'replayed')}
-    return AzureDetails(_text_of(data, FIELD)('tenant_id'), **flags,
+    return AzureDetails(_text_of(data, FIELD)('tenant_id'), **flags, rule_profile=freeze(profile),
                         **{name: _records(data, name, read) for name, read in readers.items()})

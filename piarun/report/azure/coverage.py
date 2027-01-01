@@ -15,6 +15,8 @@ def coverage_sections(results: Results, details: AzureDetails | None) -> Iterato
     yield 'gaps', 'Missing evidence', _gaps(results.inventory.gaps if details is None else _all_gaps(results, details))
     if details is not None:
         yield 'scopes', 'Scopes', _scopes(details.scopes)
+        if details.rule_profile:
+            yield 'profile', 'Rule profile', values(details.rule_profile)
         yield 'exceptions', 'Exceptions', _exceptions(details)
     yield 'objects', 'Collected objects', _objects(results)
     if details is not None:

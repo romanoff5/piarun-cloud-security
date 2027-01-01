@@ -1,0 +1,83 @@
+"""The opt-in Azure command with a rule profile: what it finds, keeps, replays and refuses."""
+import json
+
+import pytest
+
+from tests.contract.azure_report_cases import tenant_cloud
+from tests.pci09a_azure_command import NAME, contents, replay, results_of, runner
+
+
+SHARED_KEY, DEFAULT = 'azure.storage.shared-key-allowed', 'azure.storage.non-https-transfer-allowed'
+DISK = '/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/rg/providers/Microsoft.Compute/disks/gone'
+
+
+@pytest.fixture
+def command(tmp_path):
+    return runner(tmp_path / 'report')
+
+
+def profile_file(folder, settings, name='one'):
+    path = folder / f'{name}.json'
+    path.write_text(json.dumps({'format': 'piarun-azure-rule-profile', 'format_version': 1, 'name': name, 'version': '1',
+                                'settings': settings}), encoding='utf-8')
+    return str(path)
+
+
+def strict(folder, name='one'):
+    return profile_file(folder, {'infrastructure': {'blob_storage': {'disallow_shared_key': True}}}, name)
+
+
+def found(folder):
+    return set(results_of(folder / 'report')['services']['storageaccounts']['findings'])
+
+
+def test_a_profile_adds_findings_and_a_replay_keeps_them(tmp_path, command):
+    command('--services', 'storageaccounts', '--rule-profile', strict(tmp_path))
+    assert {SHARED_KEY, DEFAULT} <= found(tmp_path)
+    page = (tmp_path / f'report/{NAME}.html').read_text(encoding='utf-8')
+    assert 'one, version 1' in page and 'disallow_shared_key' in page
+    before = results_of(tmp_path / 'report')
+    assert replay(tmp_path / 'report') == 0
+    after = results_of(tmp_path / 'report')
+    assert after['services']['storageaccounts']['findings'] == before['services']['storageaccounts']['findings']
+    assert after['azure_details']['rule_profile'] == before['azure_details']['rule_profile']
+
+
+def test_a_replay_changes_the_profile_only_with_force(tmp_path, command):
+    command('--services', 'storageaccounts', '--rule-profile', strict(tmp_path))
+    before, baseline = contents(tmp_path / 'report'), profile_file(tmp_path, {}, 'baseline')
+    assert replay(tmp_path / 'report', '--rule-profile', strict(tmp_path)) == 0
+    before = contents(tmp_path / 'report')
+    assert replay(tmp_path / 'report', '--rule-profile', baseline) == 102
+    assert contents(tmp_path / 'report') == before
+    assert replay(tmp_path / 'report', '--rule-profile', baseline, '--force') == 0
+    assert SHARED_KEY not in found(tmp_path) and DEFAULT in found(tmp_path)
+
+
+def test_a_report_of_the_baseline_gets_a_profile_only_with_force(tmp_path, command):
+    command('--services', 'storageaccounts')
+    assert replay(tmp_path / 'report', '--rule-profile', strict(tmp_path)) == 102
+    assert replay(tmp_path / 'report', '--rule-profile', strict(tmp_path), '--force') == 0
+    assert SHARED_KEY in found(tmp_path)
+
+
+def test_an_object_that_is_not_there_is_an_error_until_the_profile_changes(tmp_path, command):
+    wrong = profile_file(tmp_path, {'infrastructure': {'compute': {'cmk_disk_ids': [DISK]}}}, 'wrong')
+    assert command('--services', 'virtualmachines', '--rule-profile', wrong) == 200
+    assert replay(tmp_path / 'report') == 200
+    assert replay(tmp_path / 'report', '--rule-profile', profile_file(tmp_path, {}, 'empty'), '--force') == 0
+
+
+def test_a_file_that_cannot_be_used_ends_the_command_before_a_request(tmp_path, command, capfd):
+    cloud = tenant_cloud()
+    bad = profile_file(tmp_path, {'infrastructure': {'compute': {'cmk_disk_ids': ['SENSITIVE']}}})
+    assert command('--rule-profile', bad, cloud=cloud) == 102
+    assert command('--rule-profile', str(tmp_path / 'none.json'), cloud=cloud) == 102
+    assert cloud.requests == [] and not (tmp_path / 'report').exists()
+    assert 'SENSITIVE' not in ''.join(capfd.readouterr())
+
+
+def test_the_earlier_route_refuses_a_profile(tmp_path, command):
+    with pytest.raises(SystemExit) as stopped:
+        command('--rule-profile', strict(tmp_path), adapter=())
+    assert stopped.value.code == 2

@@ -1,0 +1,88 @@
+{
+  "format": "piarun-azure-rule-profile",
+  "format_version": 1,
+  "name": "example-all-settings",
+  "version": "2027-01",
+  "optional_reads": ["aad.conditional_access", "aad.role_assignments", "aad.role_definitions", "rbac.eligible_assignments"],
+  "settings": {
+    "identity": {
+      "conditional_access_policy_ids": ["dddddddd-0000-4000-8000-000000000001"],
+      "directory_role_template_ids": ["dddddddd-0000-4000-8000-000000000002"],
+      "privileged_arm_role_ids": ["8e3af657-a8ff-443c-a75c-2fe8c4bcb635"],
+      "allowed_arm_assignment_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/providers/Microsoft.Authorization/roleAssignments/dddddddd-0000-4000-8000-000000000004"]
+    },
+    "infrastructure": {
+      "network": {
+        "tcp_admin_ports": [22, 3389, 5985, 5986],
+        "udp_admin_ports": [3389],
+        "required_vnet_flow_log_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/example/providers/Microsoft.Network/virtualNetworks/example-vnet"]
+      },
+      "compute": {
+        "cmk_disk_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/example/providers/Microsoft.Compute/disks/example-disk"],
+        "trusted_launch_vm_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/example/providers/Microsoft.Compute/virtualMachines/example-vm"]
+      },
+      "blob_storage": {
+        "minimum_tls_version": "TLS1_2",
+        "require_cmk": true,
+        "disallow_shared_key": true,
+        "disallow_trusted_services_bypass": true
+      },
+      "blob_recovery": {
+        "blob_soft_delete_days": 14,
+        "container_soft_delete_days": 14,
+        "require_blob_versioning": true,
+        "point_in_time_restore_days": 7
+      }
+    },
+    "databases": {
+      "sql": {
+        "broad_ipv4_minimum": 65536,
+        "require_entra_only": true,
+        "require_server_cmk": true
+      },
+      "postgresql": {
+        "transport": {"minimum_tls_version": "TLSv1.2", "require_logging": true},
+        "posture": {
+          "broad_ipv4_minimum": 65536,
+          "require_delegated_private_mode": true,
+          "require_cmk": true,
+          "minimum_backup_days": 14,
+          "require_geo_redundant_backup": true
+        }
+      },
+      "mysql": {
+        "transport": {"minimum_tls_version": "TLSv1.2", "require_logging": true},
+        "posture": {
+          "broad_ipv4_minimum": 65536,
+          "require_delegated_private_mode": true,
+          "require_cmk": true,
+          "minimum_backup_days": 14,
+          "require_geo_redundant_backup": true
+        }
+      }
+    },
+    "platform": {
+      "defender": {
+        "required_pricing_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/providers/Microsoft.Security/pricings/VirtualMachines"],
+        "assessments": {
+          "ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/providers/Microsoft.Security/assessments/dddddddd-0000-4000-8000-000000000005"],
+          "max_age_days": 30
+        }
+      },
+      "monitor": {
+        "activity_alerts": [
+          {
+            "scope": "/subscriptions/bbbbbbbb-0000-4000-8000-000000000001",
+            "category": "Administrative",
+            "operation": "Microsoft.Authorization/policyAssignments/write"
+          }
+        ],
+        "legacy_minimum_retention_days": 365
+      },
+      "web": {
+        "managed_identity_required_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/example/providers/Microsoft.Web/sites/example-app"],
+        "public_network_disabled_ids": ["/subscriptions/bbbbbbbb-0000-4000-8000-000000000001/resourceGroups/example/providers/Microsoft.Web/sites/example-app/slots/staging"]
+      }
+    }
+  }
+}

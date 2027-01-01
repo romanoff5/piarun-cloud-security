@@ -1,0 +1,45 @@
+{
+  "component": "Azure rule profiles: the file of an organization's requirements",
+  "ticket": ".scratch/pci-09a/issues/27-cli-report-compatibility.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/scan/azure/profile_objects.py",
+    "piarun/scan/azure/rule_profile.py",
+    "tests/contract/test_azure_rule_profile.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/coverage.md, policy-dependent rules, and .scratch/pci-09a/issues/32-follow-up-scope.md, user-facing proposal",
+      "used_for": "The settings that turn on rules, explicit optional reads, and the same requirements in a replay."
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/rules/azure, piarun/contracts and piarun/scan/azure",
+      "used_for": "The typed settings that the file is read into, the checks of untrusted files, and the assessment."
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://learn.microsoft.com/en-us/rest/api/authorization/role-assignments/list-for-subscription?view=rest-authorization-2022-04-01",
+      "used_for": "Both documented forms of the identifier of a role."
+    }
+  ],
+  "decisions": [
+    "An unknown name or value is an error, because a requirement that nobody checks would look like one that is met.",
+    "A named object that was not collected is a gap, so that a wrong identifier cannot make a finding look clean.",
+    "The report keeps the whole file. A replay uses it, and another profile needs --force.",
+    "No rule text or condition was written or changed. The built-in roles of a profile are given to the rule in every form that ARM documents."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Opus 5.6), one sequential session",
+    "input": "The owner's completion task of 2027-01-01, the phase spec, the owned rules, contracts and bridge."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The session had read the Azure part of the inherited command-line parser. It opened no inherited rule file, collector or template."
+  },
+  "reviewer": "pending (ticket 29)",
+  "limits": "Offline only. Management group scopes cannot be selected in a file. One file for each run."
+}

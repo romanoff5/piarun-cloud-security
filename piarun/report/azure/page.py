@@ -48,6 +48,8 @@ class AzurePage:
                 ('Services', ', '.join(results.services))]
         if self.details is not None and self.details.replayed:
             rows.append(('Evaluated', 'again, over the saved evidence of that time'))
+        if self.details is not None and (profile := self.details.rule_profile):
+            rows.append(('Rule profile', f'{profile["name"]}, version {profile["version"]}'))
         return element('dl', *(part for name, value in rows for part in (element('dt', name), element('dd', value))))
 
 

@@ -19,18 +19,23 @@ from piarun.scan.azure.decision import Decider
 from piarun.scan.azure.intake import Intake
 from piarun.scan.azure.object_index import ObjectIndex
 from piarun.scan.azure.relations import Relation, find_relations
+from piarun.scan.azure.rule_profile import RuleProfile
 from piarun.scan.azure.source import AzureSource
 
 
 @dataclass(frozen=True, slots=True)
 class AssessmentRequest:
-    """What to assess, and the rules that decide. Rules of services that are not selected are left out."""
+    """What to assess, and the rules that decide. Rules of services that are not selected are left out.
+
+    profile: where the rules come from, if not from the baseline. See with_profile().
+    """
 
     tenant_id: str = field(repr=False)
     selection: Selection
     run: Run
     rules: tuple[Rule, ...] = azure_rules()
     parallel: int = 4
+    profile: RuleProfile | None = None
 
     def __post_init__(self) -> None:
         identifier(self.tenant_id, 'invalid_tenant_id')
@@ -38,6 +43,12 @@ class AssessmentRequest:
             raise AzureError('azure_services_required')
         if type(self.parallel) is not int or self.parallel < 1:
             raise AzureError('invalid_operation_limits')
+
+    def with_profile(self, profile: RuleProfile | None, subscriptions: SubscriptionSelection) -> 'AssessmentRequest':
+        if profile is None:
+            return self
+        names = (account.subscription_id for account in subscriptions.accounts)
+        return replace(self, rules=profile.rules(self.run.time, names), profile=profile)
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,7 +151,8 @@ class _Assessor:
     def _decide(self, scope: Place, services: frozenset[str], collected: Inventory) -> Results:
         every = frozenset({ENTRA}) if ENTRA in services else self._catalog.services - {ENTRA}
         limited = bool(every - services or self._request.selection.regions and ENTRA not in services)
-        decider = Decider(self._request.run, self._request.rules, self._catalog)
+        objects = self._request.profile.objects if self._request.profile else ()
+        decider = Decider(self._request.run, self._request.rules, self._catalog, objects)
         return decider.decide(scope, services, collected, limited)
 
 

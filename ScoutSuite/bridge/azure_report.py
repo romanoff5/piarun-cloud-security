@@ -5,7 +5,7 @@ from pathlib import Path
 
 from piarun.contracts.azure import read_tenant_report, write_tenant_report
 from piarun.contracts.payload import read_exceptions as read_entries
-from piarun.model import GapStatus, Place, Run
+from piarun.model import GapStatus, Place, Run, freeze
 from piarun.providers.azure import PUBLIC, AzureCredential, AzureHttpTransport, AzureOperations, select_subscriptions
 from piarun.providers.contract import Selection
 from piarun.report.azure import AzurePage
@@ -13,6 +13,7 @@ from piarun.scan.azure import AssessmentRequest, assess_azure
 from piarun.scan.azure.catalogue import ENTRA
 from piarun.scan.azure.exceptions import check_entries, with_exceptions
 from piarun.scan.azure.replay import replay, replayed_report
+from piarun.scan.azure.rule_profile import check_profile
 from piarun.scan.azure.tenant_report import tenant_report
 from piarun.scan.azure.tenant_view import TenantView
 from ScoutSuite.bridge.azure_files import staged
@@ -27,6 +28,10 @@ NO_SIGN_IN = frozenset({'authentication_failed', 'authentication_denied', 'crede
 
 class SignInFailed(Exception):
     """No subscription could be asked for, because Azure gave or accepted no token. Its text is a stable code."""
+
+
+class OtherProfile(Exception):
+    """The saved report has the findings of another rule profile, or of the baseline."""
 
 
 @dataclasses.dataclass(frozen=True)
@@ -61,16 +66,25 @@ class Made:
     scopes: tuple
 
 
-async def assess(source, wanted, request, transport=AzureHttpTransport):
-    """Read the selected subscriptions and their tenant. wanted: a SubscriptionScope. request: an AssessmentRequest."""
+async def assess(source, wanted, request, transport=AzureHttpTransport, profile=None):
+    """Read the selected subscriptions and their tenant. wanted: a SubscriptionScope. request: an AssessmentRequest.
+
+    profile: a RuleProfile whose rules take the place of the baseline.
+    """
     dependencies = source.dependencies
     credential = AzureCredential(source.credential, factory=dependencies.credential_factory)
     async with AzureOperations(credential, transport(), dependencies.limits, sleep=dependencies.sleep) as operations:
         selected = await select_subscriptions(operations, wanted)
     _check_sign_in(selected)
-    assessment = await assess_azure(source, selected, request)
+    assessment = await assess_azure(source, selected, request.with_profile(profile, selected))
     tenant = Place('azure', wanted.tenant_id, partition=PUBLIC.name)
-    return Made(tenant_report(assessment, tenant, request.run), assessment.scopes)
+    return Made(_with_profile(tenant_report(assessment, tenant, request.run), profile), assessment.scopes)
+
+
+def _with_profile(report, profile):
+    """The report keeps the whole file, so that a replay decides by the same requirements."""
+    document = freeze({} if profile is None else profile.document)
+    return dataclasses.replace(report, details=dataclasses.replace(report.details, rule_profile=document))
 
 
 def _check_sign_in(selected):
@@ -91,10 +105,23 @@ def read_nothing(made):
     return failed and all(resource.ref.kind == 'role_definition' for resource in objects)
 
 
-def assess_again(files, version):
-    """The present rules over the saved evidence. Opens no connection and asks for no credential."""
-    replayed = replay(read_tenant_report(files.results), version)
-    return Made(replayed_report(replayed), replayed.scopes)
+def assess_again(files, version, given=None, replace=False):
+    """The present rules over the saved evidence. Opens no connection and asks for no credential.
+
+    given: a rule profile instead of the one in the report. Only with replace may it differ.
+    """
+    payload = read_tenant_report(files.results)
+    saved = payload['azure_details'].get('rule_profile')
+    saved = None if saved is None else check_profile(saved)
+    if given not in (None, saved) and not replace:
+        raise OtherProfile
+    if (profile := given or saved) is None:
+        replayed = replay(payload, version)
+    else:
+        scopes = (scope['id'] for scope in payload['azure_details']['scopes'])
+        rules = profile.rules(payload['last_run']['time'], scopes)
+        replayed = replay(payload, version, rules, objects=profile.objects)
+    return Made(_with_profile(replayed_report(replayed), profile), replayed.scopes)
 
 
 def read_exceptions(path):
