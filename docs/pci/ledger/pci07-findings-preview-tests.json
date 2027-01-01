@@ -1,0 +1,45 @@
+{
+ "component": "Finding preview behavioral and browser tests",
+ "ticket": ".scratch/pci-01r/issues/43-finding-pages.md",
+ "date": "2027-01-01",
+ "kind": "regression-test",
+ "files": [
+  "tests/contract/viewer/findings.test.js",
+  "tests/pages/finding_browser.py",
+  "tests/pages/findings.py",
+  "tools/verify_finding_preview.py"
+ ],
+ "sources": [
+  {
+   "type": "requirement",
+   "reference": ".scratch/pci-01r/issues/43-finding-pages.md and docs/pci/PCI-02/BUDGETS.md",
+   "used_for": "Behavior, security, and existing browser timing limits"
+  },
+  {
+   "type": "observed-output",
+   "reference": "Baseline 85fd457a7 legacy finding pages on tests/appearance/results.json",
+   "used_for": "Compare saved actionable evidence that the baseline actually displayed"
+  },
+  {
+   "type": "local-code",
+   "reference": "tests/appearance/results.json, tests/contract/budgets.py, tools/verify_old_pages.py",
+   "used_for": "Reuse synthetic report, storage formats, and independently recorded behavior"
+  }
+ ],
+ "decisions": [
+  "Test the preview without switching the normal report generator.",
+  "Use the same known synthetic results before and after the renderer change.",
+  "Exercise mixed resource types, historical storage, distinct evidence outcomes and hostile values under browser request isolation."
+ ],
+ "author": {
+  "responsible": "Repository owner",
+  "tool": "OpenAI Codex source-aware specifying and testing session",
+  "input": "Ticket 43 requirements, baseline behavior and synthetic fixtures"
+ },
+ "exposure": {
+  "level": "inherited-source",
+  "detail": "The test author inspected the baseline viewer behavior and its templates to specify the evidence preservation checks. The test author did not write the replacement."
+ },
+ "reviewer": "OpenAI Codex checkpoint reviewer reviewed the preservation and compatibility scope; the specifying session ran the focused gates",
+ "limits": "Synthetic compatibility and existing browser timing limits only. Independent Linux and pinned reference-image verification remain pending."
+}
