@@ -28,3 +28,14 @@ Not in scope: new options.
 ## Rollback
 
 Switch back to the inherited implementation through the bridge; it stays for one release.
+
+## Readiness for implementation
+
+- Tickets 31, 38 and 45 have cleared this ticket's direct dependencies. The [PCI-08 phase](../../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-08-application-and-packaging---effort-l)
+  also requires PCI-07 acceptance. [42](42-resource-renderer.md), [43](43-finding-pages.md) and [46](46-large-reports.md) remain open.
+- Use the committed results reader and writer, the ticket 44 report service and the ticket 45 independent report
+  functions as existing boundaries. Inventory the current command definitions, `run` and `run_async` callers, and
+  exit codes against the [external contracts](../../../docs/pci/PCI-01/PCI-01-TARGET-ARCHITECTURE.md#contracts).
+- Start with synthetic failure and cancellation cases at each named stage. Preserve the `scout` bridge and isolate
+  provider construction in the scan path. Validate equivalent CLI outcomes and the dependency boundary before any
+  default switch. No implementation or packaging switch has started.

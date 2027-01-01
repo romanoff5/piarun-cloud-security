@@ -4,6 +4,42 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Independent report exports and history (2027-01-01)
+
+- [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) integrated into local `main` at `ad0ad8354`, after ticket 44. Export and
+  comparison run from `piarun` using the saved-data contract. SARIF, OCSF, CSV, JSON Lines, and the original CLI
+  entry point preserve fingerprints, exception associations and schema 0/1 behavior. No provider permissions change.
+- `scout-report history RESULTS --output previous.json` opens SQLite history through the existing offline picker.
+  The scan history keeps recorded exceptions out of the resolved count. Native SQLite import and shared viewer
+  work await coordination. The renderer and shell interfaces remain as in ticket 42.
+- Windows validation passed 100 targeted Python tests with Python 3.14.4, pytest 9.0.3 and SQLite 3.50.4, plus
+  three Node history tests. The original implementation matched all four synthetic exports byte for byte and all
+  nine comparisons. Independent review passed.
+- The previous AWS coverage lookup is available with `PIARUN_LEGACY_REPORT_EXPORTS=1`. Reverting the ticket
+  also restores the former report-tool layout. Ticket 47's readiness notes record its remaining prerequisites.
+- [The first full CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154408787) at `7bad5e642`
+  found an integration test in the contract harness and a stale asset digest. The test moved out of the contract
+  directory. The only golden update reflects the two packaged copies of the scan history script on `10e2a9d1c`.
+- The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
+  `c1ec31bff` on main base `10e2a9d1c`, with 9,319 tests per operating system, the browser checks and both SQLite HTTP gates.
+- Ticket 47's direct dependencies are complete. PCI-07 acceptance still depends on tickets 42, 43 and 46.
+
+## Independent SQLite report server (2027-01-01)
+
+- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) integrated into local `main` at `bc1eb1e77` from `origin/main` at `10e2a9d1c`.
+  The SQLite viewer uses the standard-library loopback server and the ticket 40 decoder. Existing reports, routes and permissions stay compatible.
+- Host and Origin checks protect saved assessment data from cross-site requests. Read-only SQLite, a file allowlist and an 8 MiB cap
+  constrain report access. `PIARUN_LEGACY_REPORT_SERVER=1` selects the previous server for rollback.
+- Targeted Windows checks with Python 3.14.4 and pytest 9.0.3 covered the native HTTP gate, legacy WSGI, versioned reports and historical decoding.
+  The broader legacy selection hit the machine's symlink privilege and Windows' 32,767-character environment-variable limit
+  for two pytest case IDs.
+- The standalone server command opens a saved SQLite report without initializing a provider. Independent review confirmed the field bounds,
+  archived WAL and rollback-mode handling, and the request queue.
+- Ticket 42 overlaps in viewer and CI scheduler files. Ticket 44 kept the browser helper's interface, registered the Windows gate in the workflow
+  and left viewer and scheduler files untouched. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154404399)
+  passed on Linux and Windows at `fc3a1e145`, based on `3938b3289`. The [rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157564734)
+  passed at `bc1eb1e77` on main base `10e2a9d1c`, with 9,313 tests per operating system, the browser checks and both SQLite HTTP gates.
+
 ## CSV and JSON of the first four resource pages (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.

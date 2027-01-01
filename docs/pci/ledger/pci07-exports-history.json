@@ -1,0 +1,51 @@
+{
+  "component": "Saved report finding exports, comparison and portable scan history",
+  "ticket": ".scratch/pci-01r/issues/45-exports-history.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/contracts/item_identity.py",
+    "piarun/report/compare.py",
+    "piarun/report/finding_exports.py",
+    "piarun/report/findings.py",
+    "piarun/report/history.py",
+    "piarun/report/run_differences.py",
+    "tests/contract/test_report_history_exports.py",
+    "tests/contract/viewer/history.test.js",
+    "tests/test_report_history_cli.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/45-exports-history.md",
+      "used_for": "Historical formats, exported identities, comparison and exception behavior"
+    },
+    {
+      "type": "local-code",
+      "reference": "fb3a9f7d9 (P6-F), 1a9ebe3fb (item identity), 4103175ce (comparison warnings), piarun/contracts/payload.py",
+      "used_for": "Relocated owner-authored export and identity behavior, and retained safe report parsing"
+    },
+    {
+      "type": "standard",
+      "reference": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html and https://github.com/ocsf/ocsf-schema/tree/v1.3.0",
+      "used_for": "The existing SARIF 2.1 and OCSF 1.3 output structures"
+    }
+  ],
+  "decisions": [
+    "Preserve the serialized item identity algorithm and both SARIF fingerprint keys.",
+    "Represent historical AWS collection scopes with compatibility data instead of importing provider code.",
+    "Use the existing viewer's local JSON import for portable SQLite history and preserve exception sidecars by report name.",
+    "Keep saved finding counts and treat a known exception as distinct from a resolved finding."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "OpenAI Codex",
+    "input": "Ticket 45, owner-authored P6-F exports, stable item identity and synthetic historical cases"
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "Read compatibility callers and relocated demonstrably local implementations from the legacy package."
+  },
+  "reviewer": "Independent OpenAI Codex review of export parity, comparison and browser history exception handling",
+  "limits": "Native SQLite file picking and additional viewer detail await coordination. Full CI and browser equivalence acceptance are pending."
+}

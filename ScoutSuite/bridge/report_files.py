@@ -3,9 +3,8 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from piarun.contracts.checks import SchemaError
-from piarun.contracts.json_text import COMPACT, dump
 from piarun.contracts.payload import read_bare_payload, read_exceptions, read_payload
-from piarun.contracts.plain import plain
+from piarun.contracts.plain import comparable_text
 from piarun.report.scan_files import READABLE, Content, Format, ScanFiles, read_errors, write_scan
 
 
@@ -67,8 +66,3 @@ def load_exceptions(path):
 def load_saved_results(path):
     """The results in a .js, .db or .json file that a user names."""
     return read_bare_payload(Path(path))
-
-
-def comparable_text(value):
-    """The same text for the same value, whether it comes from the scan or from a saved report."""
-    return dump(plain(value, []), COMPACT)

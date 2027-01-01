@@ -150,7 +150,6 @@
     }
   })
   const scans = []
-  let selected = 0
 
   function isObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -267,9 +266,9 @@
         if (!isObject(data) || !isObject(data.findings)) continue
         for (const [rule, record] of Object.entries(data.findings)) {
           if (!isObject(record)) continue
-          const key = service + '/' + rule
-          rules[key] = {
+          rules[service + '/' + rule] = {
             ids: Array.isArray(record.items) ? record.items.filter(x => typeof x === 'string') : [],
+            excepted: record.excepted_items,
             count: Number.isSafeInteger(record.flagged_items) ? record.flagged_items : null,
             status: typeof record.assessment_status === 'string' ? record.assessment_status : 'unknown'
           }
@@ -311,22 +310,23 @@
     const old = observations(a)
     const fresh = observations(b)
     const comparable = sameIdentitySpace(a, b)
+    const complete = comparable && [a, b].every(scan => scan.completeness === 'observed_complete')
+    const unverified = [undefined, 'unknown', 'incomplete', 'partial', 'unavailable']
     const rows = []
     let added = 0, resolved = 0, incomplete = 0
     for (const rule of Array.from(new Set([...Object.keys(old), ...Object.keys(fresh)])).sort()) {
       const previous = old[rule], current = fresh[rule]
-      const before = previous && previous.count !== null ? previous.count : null
-      const after = current && current.count !== null ? current.count : null
-      const valid = comparable && !!previous && !!current &&
-        !['unknown', 'incomplete', 'partial', 'unavailable'].includes(previous.status) &&
-        !['unknown', 'incomplete', 'partial', 'unavailable'].includes(current.status) &&
-        a.completeness === 'observed_complete' && b.completeness === 'observed_complete'
-      const gone = valid ? previous.ids.filter(x => !current.ids.includes(x)) : []
+      const excepted = Array.isArray(current?.excepted) ? current.excepted : []
+      const accountedFor = new Set((current?.ids ?? []).concat(excepted))
+      const missing = (previous?.ids ?? []).filter(path => !accountedFor.has(path))
+      const valid = complete && [previous, current].every(record => !unverified.includes(record?.status)) &&
+        (!excepted.length || !missing.some(path => /(?:^|\.)[0-9]+(?:\.|$)/.test(path)))
+      const gone = valid ? missing : []
       const news = valid ? current.ids.filter(x => !previous.ids.includes(x)) : []
-      if (!valid) incomplete += 1
+      incomplete += Number(!valid)
       added += news.length
       resolved += gone.length
-      rows.push({ rule, before, after, newIds: news, resolvedIds: gone,
+      rows.push({ rule, before: previous?.count ?? null, after: current?.count ?? null, newIds: news, resolvedIds: gone,
         status: valid ? 'Comparable' : 'Not verified', valid })
     }
     return { rows, added, resolved, incomplete, comparable }

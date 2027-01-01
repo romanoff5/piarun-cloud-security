@@ -1,33 +1,29 @@
 """The report server of the product for a browser check, on a port of this computer that is free."""
 import contextlib
-from socketserver import ThreadingMixIn
+from pathlib import Path
 from threading import Thread
-from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
+
+from piarun.report.http_server import create_server
 
 
-class _Quiet(WSGIRequestHandler):
-    def log_message(self, format, *args):
-        pass
-
-
-class _Threads(ThreadingMixIn, WSGIServer):
-    """Like the product, it answers several requests at once. With one thread, a waiting connection of the browser stops the page."""
-
-    daemon_threads = True
-    request_queue_size = 128
+@contextlib.contextmanager
+def running(database):
+    """Run the product's report server on an ephemeral IPv4 loopback port."""
+    with create_server(database, '127.0.0.1', 0) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield server
+        finally:
+            server.shutdown()
+            worker.join(timeout=10)
+            assert not worker.is_alive()
 
 
 @contextlib.contextmanager
 def served(page):
-    """The address of a report whose results are in a database, from the report server of the product."""
-    import cherrypy
-    from ScoutSuite.core.server import Server
-    cherrypy.log.screen = False
-    tree = cherrypy._cptree.Tree()
-    tree.mount(Server(str(next((page.parent / 'scoutsuite-results').glob('*.db')))), '/api')
-    with make_server('127.0.0.1', 0, tree, server_class=_Threads, handler_class=_Quiet) as server:
-        Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            yield f'http://127.0.0.1:{server.server_port}/api/{page.name}'
-        finally:
-            server.shutdown()
+    """The address of the named report, for an offline browser check."""
+    page = Path(page)
+    database = page.parent / 'scoutsuite-results' / f'scoutsuite_results_{page.stem}.db'
+    with running(database) as server:
+        yield server.url
