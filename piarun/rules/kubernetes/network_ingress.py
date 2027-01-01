@@ -8,7 +8,9 @@ import re
 from piarun.model import Resource
 from piarun.rules.kubernetes.network_evidence import declaration, name_of, spec_of, value_or
 from piarun.rules.kubernetes.network_profile import IngressPolicy, NamespacedName
-from piarun.rules.kubernetes.workload_evidence import ABSENT, Decision, Unobserved, document, entries, inapplicable, unknown
+from piarun.rules.kubernetes.workload_evidence import (
+    ABSENT, Decision, Unobserved, document, entries, inapplicable, unknown, valid_object_name,
+)
 
 
 _DNS_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
@@ -89,10 +91,8 @@ def _tls(spec: Mapping) -> tuple[list[dict], list[str]]:
             source = document(data, optional=False)
             hosts = tuple(_host(host) for host in entries(source, 'hosts'))
             secret = value_or(source, 'secretName', str, '')
-            if secret:
-                _host(secret)
-                if '*' in secret:
-                    raise Unobserved('InvalidIngressSecretReference')
+            if secret and not valid_object_name(secret):
+                raise Unobserved('InvalidIngressSecretReference')
             entries_found.append({'hosts': hosts, 'secretName': secret})
         except Unobserved:
             unresolved.append('MalformedTLSDeclaration')

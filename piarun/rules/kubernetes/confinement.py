@@ -18,6 +18,7 @@ _SAFE_SYSCTLS = frozenset({
     'net.ipv4.tcp_keepalive_probes', 'net.ipv4.tcp_rmem', 'net.ipv4.tcp_wmem',
 })
 _SYSCTLS_37 = frozenset({'net.ipv4.tcp_slow_start_after_idle', 'net.ipv4.tcp_notsent_lowat'})
+_SYSCTLS_37_MINOR = 37
 _SELINUX_TYPES = frozenset({'', 'container_t', 'container_init_t', 'container_kvm_t', 'container_engine_t'})
 _HOOKS = frozenset({'livenessProbe', 'readinessProbe', 'startupProbe', 'lifecycle.preStop', 'lifecycle.postStart'})
 _DESTINATIONS = frozenset({'httpGet.host', 'tcpSocket.host'})
@@ -59,8 +60,13 @@ def sysctls(observed: Observation) -> Decision:
     names = tuple(field(document(item, optional=False), 'name', str) for item in entries(observed.pod_security, 'sysctls'))
     if any(not isinstance(name, str) or not name for name in names):
         return unknown('SysctlNameUnavailable', names=names)
-    allowed = _SAFE_SYSCTLS | _SYSCTLS_37 if observed.profile.minor >= 37 else _SAFE_SYSCTLS
-    return decision(all(name in allowed for name in names), names=names)
+    allowed = _SAFE_SYSCTLS | _SYSCTLS_37 if observed.profile.minor >= _SYSCTLS_37_MINOR else _SAFE_SYSCTLS
+    if not allowed.issuperset(names):
+        return decision(False, names=names)
+    server = observed.server_minor
+    if not _SYSCTLS_37.isdisjoint(names) and (server is None or server < _SYSCTLS_37_MINOR):
+        return unknown('SysctlPolicyVersionUnverified', names=names, serverMinor=server)
+    return decision(True, names=names)
 
 
 def proc_mount(observed: Observation) -> Decision:

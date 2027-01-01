@@ -96,8 +96,11 @@ def https_origin(value: object) -> str:
 
 def _authority(host: str) -> str:
     if ':' in host:
-        # urlsplit has already validated a bracketed IPv6 host.
-        return f'[{ipaddress.IPv6Address(host)}]'
+        try:
+            return f'[{ipaddress.IPv6Address(host)}]'
+        except ValueError:
+            pass  # The error quotes the host. urlsplit also accepts brackets around other kinds of address.
+        raise SessionError('invalid_target')
     if len(host) > 253 or not all(_LABEL.fullmatch(label) for label in host.split('.')):
         raise SessionError('invalid_target')
     return host

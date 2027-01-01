@@ -21,6 +21,9 @@ POD_FIELDS = {
 }
 CONTAINER_FIELDS = ('containers', 'initContainers', 'ephemeralContainers')
 _VERSION = re.compile(r'v1\.([0-9]+)\.[0-9]+(?:[-+][0-9A-Za-z.+-]+)?')
+_NAME_PART = r'[a-z0-9](?:[a-z0-9-]*[a-z0-9])?'
+_OBJECT_NAME = re.compile(rf'{_NAME_PART}(?:\.{_NAME_PART})*')
+_MAX_OBJECT_NAME = 253
 
 
 class Unobserved(ValueError):
@@ -51,6 +54,11 @@ def document(value: object, *, optional: bool = True) -> Mapping:
     if not isinstance(value, Mapping):
         raise Unobserved('ExpectedProjectedObject')
     return value
+
+
+def valid_object_name(name: str) -> bool:
+    """The API limits the length of a whole object name, such as the one of a Secret, and not of its parts."""
+    return len(name) <= _MAX_OBJECT_NAME and _OBJECT_NAME.fullmatch(name) is not None
 
 
 def field(parent: Mapping, name: str, *types: type) -> object:

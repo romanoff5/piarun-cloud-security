@@ -18,14 +18,13 @@ from piarun.rules.kubernetes.workload_evidence import (
 
 
 def _directions(spec: Mapping) -> tuple[Direction, ...]:
+    """The declared directions. As in the API, a type may repeat and rules of an undeclared direction have no effect."""
     selected = names(spec, 'policyTypes')
     if not selected:
         return ('Ingress', 'Egress') if entries(spec, 'egress') else ('Ingress',)
-    if not set(selected) <= {'Ingress', 'Egress'} or len(selected) != len(set(selected)):
+    if len(selected) > 2 or not set(selected) <= {'Ingress', 'Egress'}:
         raise Unobserved('InvalidNetworkPolicyTypes')
-    if any(entries(spec, direction.lower()) and direction not in selected for direction in ('Ingress', 'Egress')):
-        raise Unobserved('InconsistentNetworkPolicyTypes')
-    return selected
+    return tuple(dict.fromkeys(selected))
 
 
 def _namespace_policies(resource: Resource, inventory: Inventory, namespace: str) -> Iterator[Resource]:

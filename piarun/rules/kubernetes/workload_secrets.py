@@ -14,9 +14,10 @@ from piarun.rules.kubernetes.storage_evidence import observations, observed_name
 from piarun.rules.kubernetes.storage_profile import AllKeysApproval, KeySelectionPolicy
 from piarun.rules.kubernetes.workload_evidence import (
     ABSENT, CONTAINER_FIELDS, Decision, Unobserved, document, entries, field, inapplicable, minor_version, pod_spec, unknown,
-    workload_namespace,
+    valid_object_name, workload_namespace,
 )
-_DNS_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
+
+
 _KEY = re.compile(r'[A-Za-z0-9_.-]{1,253}')
 _VOLUME_KEY_DEFAULT_MINORS = frozenset({35, 36, 37, 38})
 
@@ -31,7 +32,7 @@ class ReferenceSite:
 
 def _secret_name(value: Mapping) -> str:
     name = observed_name(value, 'name')
-    if len(name) > 253 or not all(_DNS_LABEL.fullmatch(label) for label in name.split('.')):
+    if not valid_object_name(name):
         raise Unobserved('InvalidSecretReferenceName')
     return name
 

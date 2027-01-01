@@ -14,6 +14,7 @@ _REGISTRY = re.compile(rf'(?P<host>{_DNS_LABEL}(?:\.{_DNS_LABEL})*|\[[0-9a-f:.]+
 _COMPONENT = r'[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*'
 _REPOSITORY = re.compile(rf'{_COMPONENT}(?:/{_COMPONENT})*')
 _DIGEST = re.compile(r'sha256:[a-f0-9]{64}')
+_FORMER_NAMES = {'index.docker.io': 'docker.io'}  # Container runtimes read both as the same registry.
 
 
 def validate_origins(profile: WorkloadProfile) -> None:
@@ -22,7 +23,7 @@ def validate_origins(profile: WorkloadProfile) -> None:
     for origin in profile.image_origins or ():
         canonical = _registry(origin.registry)
         valid_repository = origin.repository == '' or _repository(origin.repository)
-        if canonical is None or canonical != origin.registry or not valid_repository:
+        if canonical is None or canonical != origin.registry or canonical in _FORMER_NAMES or not valid_repository:
             raise ValueError('Image origin entries require a canonical registry and repository prefix.')
 
 
@@ -47,6 +48,7 @@ def image_origin(observed: Observation) -> Decision:
         registry = _registry(observed.profile.default_registry)
     if registry is None or observed.profile.image_origins is None:
         return unknown('ImageOriginPolicyUnavailable', repository=repository)
+    registry = _FORMER_NAMES.get(registry, registry)
     if registry == 'docker.io' and '/' not in repository:
         repository = f'library/{repository}'
     allowed = any(origin.registry == registry and _within(repository, origin.repository)

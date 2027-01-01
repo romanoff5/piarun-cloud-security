@@ -1,0 +1,21 @@
+{
+  "component": "Kubernetes declarations that the API accepts, and follow-up review",
+  "ticket": ".scratch/pci-10a/issues/31-valid-declarations.md",
+  "date": "2027-01-01",
+  "kind": "regression-test",
+  "files": ["tests/test_pci_10a_valid_declarations.py", ".scratch/pci-10a/followup-review.md"],
+  "sources": [
+    {"type": "requirement", "reference": ".scratch/pci-10a/coverage-v1.md", "used_for": "Outcomes of WI-13, NET-02 to NET-05, WH-01, WH-02 and SC-01"},
+    {"type": "provider-documentation", "reference": "https://github.com/kubernetes/kubernetes/tree/v1.37.4 (networking validation, object names, Ingress types)", "used_for": "Policy types, length of a Secret name, and rules without http"},
+    {"type": "provider-documentation", "reference": "https://v1-37.docs.kubernetes.io/docs/concepts/security/pod-security-standards/", "used_for": "Sysctls that are safe since 1.37"},
+    {"type": "provider-documentation", "reference": "https://github.com/distribution/reference/blob/v0.6.0/normalize.go", "used_for": "The former name of Docker Hub"}
+  ],
+  "decisions": [
+    "A newer safe sysctl is unknown, not flagged, if the observed server does not show that the policy version applies.",
+    "Evidence keeps the declared registry; only the comparison with the approved origins uses the present name."
+  ],
+  "author": {"responsible": "Repository owner", "tool": "Claude Opus 5.6", "input": "Owner task of 2027-01-01 and audit findings K8S-16 to K8S-27"},
+  "exposure": {"level": "none", "detail": "Independent Piarun code, tests, tickets, the audit report and the official sources. No inherited Kubernetes adapter, rule, template or fixture was opened."},
+  "reviewer": "pending, PCI-10A.15",
+  "limits": "Synthetic offline declarations. No live authorization or runtime enforcement claims."
+}
