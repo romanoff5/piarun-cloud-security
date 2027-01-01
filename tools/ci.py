@@ -390,8 +390,8 @@ class Pipeline:
 
         Uses the installed Chrome/Edge, downloads none, and fails on any non-file request, page error or console error.
         """
-        self._run_tool('tools/verify_report_e2e.py')
-        self._run_tool('tools/verify_report_frame.py')
+        for name in ('verify_report_e2e', 'verify_report_frame', 'verify_old_pages'):
+            self._run_tool(f'tools/{name}.py')
 
     def report_appearance(self):
         """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""

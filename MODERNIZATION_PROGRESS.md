@@ -4,6 +4,14 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The old pages of the report work in the new frame (2027-01-01)
+
+- [Ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), step 7 of ticket 41, E-104. Pages of resources and findings keep their code and get the address, title, menus and dialogs from the new frame. **No scan uses it yet:** step 8 sets `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`.
+- **Affected:** the report of all providers. No collector, rule, permission or result changed. In today's report only the filter of findings lists changed: it still works after another page.
+- **Repaired on the way, in the new frame:** addresses of one Region that are opened directly, subnets after VPCs, and files saved from the report server, which could be 69 MB instead of 13 KB.
+- Checks, Python 3.14 and Chrome on Windows: the new gate `tools/verify_old_pages.py` (593 addresses, 80 seconds), the browser gates with either frame, budgets, report server, targeted tests, ledger, boundaries, inherited lines and ratchet. One local test fails as before, because Windows does not let this account make a symbolic link. The full suite, Linux, the reference images and the packages run in the CI after a push.
+- Rollback: revert the commit.
+
 ## The frame of the report has an independent implementation (2027-01-01)
 
 - Steps 4 to 6 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104: sidebar, header, dashboard, themes, menus, dialogs, saved files, history. **No scan uses it yet.** The old pages come with [ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), the switch in step 8.

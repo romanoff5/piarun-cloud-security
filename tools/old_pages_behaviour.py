@@ -1,0 +1,65 @@
+"""What the former pages do in the new frame besides their text: errors, dialogs, colours, lists in parts."""
+from tools.report_frame import DIALOG, SETTINGS, shows_theme, switch_theme
+
+
+OPEN = """async address => {
+    const changed = new Promise(done => addEventListener('hashchange', done, {once: true}))
+    location.hash = address
+    await changed
+    await new Promise(done => setTimeout(done, 100))
+    const page = document.querySelector('#report-page')
+    return {text: page.innerText, failed: page.querySelector('[role=alert]') !== null}
+}"""
+HOSTILE = '<img src=x onerror="window.__scoutXss = 1">'
+
+
+def error_is_shown(page, where):
+    """A page that cannot be drawn says so, and the next one works."""
+    page.evaluate("window.works = lazyLoadingJson; window.lazyLoadingJson = () => { throw new Error('planted fault') }; 0")
+    broken = page.evaluate(OPEN, where[0])
+    page.evaluate('window.lazyLoadingJson = window.works; 0')
+    if not broken['failed'] or 'planted fault' not in broken['text'] or where[0] not in broken['text']:
+        yield f'a page with an error shows {broken}'
+    if page.evaluate(OPEN, where[1])['failed']:
+        yield 'after a page with an error the next one fails too'
+
+
+def dialog_is_safe(page, where):
+    """A dialog of a former page is the one of the frame, without active content, and closes with its page."""
+    page.evaluate("text => showPopup(`<div class='modal-header'><h4 class='modal-title'>Instance</h4></div>"
+                  "<div class='modal-body'><p>Details ${text}</p></div>`)", HOSTILE)
+    dialog = page.locator(DIALOG)
+    if dialog.count() != 1 or 'Instance' not in dialog.inner_text() or 'Details' not in dialog.inner_text():
+        yield 'a former page does not open the dialog of the frame'
+    page.evaluate(OPEN, where[0])
+    if dialog.is_visible():
+        yield 'a dialog stays open after its page'
+    if page.evaluate('window.__scoutXss') is not None:
+        yield 'a hostile text in a dialog ran'
+
+
+def colours_follow(page, where):
+    """The former pages change their colours together with the frame."""
+    colours = "document.querySelector('link[href^=\"inc-bootstrap/css/bootstrap-\"]').getAttribute('href')"
+    page.click(SETTINGS)
+    for name in ('light', 'dark'):
+        switch_theme(page)
+        if not shows_theme(page, name) or name not in page.evaluate(colours):
+            yield f'the former pages do not have the colours of the {name} theme'
+    page.keyboard.press('Escape')
+
+
+def parts_change(page, where):
+    """ "Next" loads another part of a list from the report server."""
+    address = 'services.redshift.regions.id.parameter_groups'
+    before = page.evaluate(OPEN, address)['text']
+    page.get_by_role('button', name='Next').click()
+    if page.locator('#report-page').inner_text() == before:
+        yield '"Next" does not load another part of the list'
+
+
+def problems_of(name, page, where):
+    """where: at least two addresses of pages with content."""
+    page.evaluate(OPEN, '')  # OPEN waits for a change of the address.
+    checks = [error_is_shown, dialog_is_safe, colours_follow, *([parts_change] if name == 'sqlite' else [])]
+    return [f'{name}: {problem}' for check in checks for problem in check(page, where)]

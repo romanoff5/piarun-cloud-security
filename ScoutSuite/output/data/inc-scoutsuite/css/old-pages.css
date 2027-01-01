@@ -1,0 +1,90 @@
+/* Findings and resources of the former report, also in the new frame. After all styles of the viewer. */
+/* --- Findings list ---------------------------------------------------------------------------- */
+.finding-list > .finding_items { border: 0; border-bottom: 1px solid var(--row-line); border-radius: 0; box-shadow: none; background: transparent; }
+.finding_items .card-header.finding-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-left: 3px solid transparent;
+  font-size: 13px;
+}
+.finding-list > .finding_items:last-of-type { border-bottom: 0; }
+.finding_items .card-header.finding-title:hover { background: var(--row-hover); }
+.plain-link a, .plain-link a:hover { color: var(--text); }
+.disabled-link a, .disabled-link a:hover { color: var(--muted); pointer-events: none; cursor: default; }
+.finding_items .card-header.finding-title-danger { border-left-color: var(--red); }
+.finding_items .card-header.finding-title-warning { border-left-color: var(--amber); }
+/* Keep navigation and severity metadata, without the look of a verified finding. */
+.finding_items .card-header.finding-title-incomplete { border-left: 3px dashed var(--muted); }
+.finding_items .card-header.finding-title-review { border-left-color: var(--slate); }
+
+.btn.finding { position: relative; width: 28px; min-height: 28px; padding: 0; flex: 0 0 28px; font-family: "Font Awesome 5 Free"; font-weight: 900; font-size: 11px; color: var(--blue); }
+.btn.finding:not(:disabled) { color: var(--blue); }
+.finding:before { content: "\f068"; }
+.collapsed.finding:before { content: "\f067"; }
+
+/* --- Resources: list on the left, details on the right ---------------------------------------- */
+.resource-layout { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; gap: 14px; }
+.resource-layout:not(:has(> #double-column-left > :not([style*="display: none"]))) { grid-template-columns: minmax(0, 1fr); }
+.resource-layout > div { min-width: 0; }
+#double-column-left, #double-column-right, #single-column { min-width: 0; overflow-wrap: anywhere; }
+#double-column-left { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; }
+
+.list-group { margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.list-group .list-group { margin: 0; border: 0; }
+.list-group > .list-group-item:last-child { border-bottom: 0; }
+.list-group-item {
+  position: relative;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--row-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  overflow: auto;
+}
+.list-group-item .list-group-item { padding: 6px 0; border: 0; }
+.list-group > .list-group-item:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+.list-group-item.active { z-index: 0; padding: 10px 14px; border-color: var(--row-line); background: var(--table-head); color: var(--text); }
+.list-group-item.active a { color: var(--text); }
+.list-group-item.active > h4, .list-group-item.active > .list-group-item-heading { margin: 0; font-size: 15px; font-weight: 600; }
+.list-group-item > h4, .list-group-item-heading { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.list-group-item > ul, .list-group-item ul { margin: 0; padding-left: 18px; }
+.list-group-item li, .list-group-item-text { padding: 1px 0; }
+.list-group-item.row { display: flex; margin: 0; }
+#double-column-right .list-group-item:not(.active) { max-height: 40rem; }
+#double-column-left .list-group { margin-bottom: 8px; }
+#double-column-left .list-group-item { padding: 8px 10px; }
+#double-column-left .list-group-item.active { font-weight: 600; }
+#double-column-left .list-group-item .list-group-item-text { padding: 3px 0 3px 10px; }
+#double-column-left .list-sub-element { border-bottom: 0; }
+
+.item-margin { margin-left: 18px; }
+.no-margin { margin-left: -18px !important; }
+ul.no-bullet, .list-group-item ul.no-bullet { padding-left: 0; list-style-type: none; }
+.accordion-heading { margin: 8px 0 6px; }
+.table-padding > * { padding: 10px; }
+.well { background: var(--table-head); }
+.bucket-name { display: block; width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .finding-details, .resource-layout { grid-template-columns: minmax(0, 1fr); }
+  #double-column-left { position: static; max-height: 40vh; }
+}
+@media (max-width: 600px) {
+  .finding_items .card-header.finding-title { flex-wrap: wrap; }
+  .finding_items .finding-name { flex: 1 1 calc(100% - 40px); }
+  .finding-ratio { min-width: 0; }
+  .btn.finding { margin-left: auto; }
+  .list-search { flex: 1 1 100%; }
+  .finding-count { margin-left: 0; }
+}
+
+@media print {
+  #section_paging-div, .btn.finding { display: none !important; }
+  #double-column-left { position: static; max-height: none; overflow: visible; }
+  #double-column-right .list-group-item { max-height: none !important; overflow: visible !important; }
+  .finding_items { break-inside: avoid; }
+}

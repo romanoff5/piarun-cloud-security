@@ -27,7 +27,8 @@ Our own files are in `piarun/report/viewer/` ([ticket 127](../../.scratch/pci-01
 | `css/findings.css`, `css/history.css` | Parts of the findings list, details and evidence; local scan history |
 | `css/print.css` | Print |
 | `css/finding-status.css` * | Icons and colours of findings |
-| `css/scoutsuite.css` * | Entry file: imports the files above, then the rest of the findings, resources and print styles |
+| `css/scoutsuite.css` * | Entry file of today's page: only imports the files above and the next one |
+| `css/old-pages.css` * | The rest of the findings, resources and print styles. Also in the new frame, after all its styles |
 | `js/navigation.js` | Sidebar disclosure, current page, breadcrumb |
 | `js/scan_history.js` | Local scan history |
 | `old_frame.js` * | Skip link, settings, dialog name and focus |
@@ -152,6 +153,8 @@ and target sizes, overflow at 1440, 1280, 1024, 768, 720 (1440 at 200% zoom) and
 WCAG audit, and nobody has tried the report with a screen reader. `tools/capture_report_screens.py` makes comparable screenshots.
 
 `tools/verify_report_frame.py` checks the frame of `piarun` with small pages in place of those for resources and findings, until ticket 41 switches the report to it.
+`tools/verify_old_pages.py` opens the pages for resources and findings of synthetic AWS, Azure and Google Cloud reports in both frames, from files and from the report server,
+and compares the texts and the saved files. It goes with the former frame.
 The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
 works the same.
 
