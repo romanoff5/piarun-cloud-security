@@ -173,6 +173,10 @@ See [report tools](docs/report-tools.md) for CSV, JSON Lines, SARIF and OCSF, an
 
 ## Documentation
 
+- [User documentation](docs/wiki/Home.md)
+- [AWS authentication guide](docs/wiki/AWS-Authentication.md)
+- [AWS permissions and cross-account trust guide](docs/wiki/AWS-Permissions.md)
+
 - [AWS permissions and preflight](docs/aws-policy/README.md)
 - [Installation and rollback](docs/releases/TASK14_INSTALL.md)
 - [Report export and comparison](docs/report-tools.md)
