@@ -2301,11 +2301,6 @@
    "inspect": {
     "cognitive": 39
    }
-  },
-  "tools/verify_sqlite_http.py": {
-   "run_http_checks": {
-    "function_lines": 105
-   }
   }
  }
 }

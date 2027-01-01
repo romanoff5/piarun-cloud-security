@@ -27,3 +27,16 @@ An independent local server keeps the present protections.
 ## Rollback
 
 Switch back to the inherited implementation through the bridge; it stays for one release.
+
+Set `PIARUN_LEGACY_REPORT_SERVER=1` when invoking the existing SQLite report command to select the CherryPy server.
+Reverting this ticket also restores the former default. Both serve the same saved files.
+
+## Local implementation
+
+- The standard-library server keeps the `/api` routes, report page and asset URLs. It uses a read-only SQLite transaction
+  and ticket 40's data-only legacy decoder. No cloud permissions or saved schema change.
+- Host and Origin are checked against the bound loopback interface and port. Cross-site requests are refused. Only the
+  report page, recognized assets and viewer sidecars can be downloaded. JSON and static replies have an 8 MiB limit.
+- The [implementation ledger](../../../docs/pci/ledger/pci07-report-http.json) records source exposure and design.
+  The existing HTTP gate runs on the independent server on Linux and Windows. Legacy WSGI tests still exercise rollback.
+- Formal acceptance remains open pending independent review, cross-provider browser evidence, and full CI.

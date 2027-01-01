@@ -25,7 +25,7 @@ from ScoutSuite.core.earlier_run import restore_coverage, restore_report, servic
 from ScoutSuite.core.exceptions import RuleExceptions
 from ScoutSuite.core.logged_errors import record_logged_errors
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.core.server import Server
+from ScoutSuite.bridge.report_server import serve as serve_report
 from ScoutSuite.core.service_coverage import apply_matrix
 from ScoutSuite.output.html import ScoutReport
 from ScoutSuite.output.utils import get_filename
@@ -393,7 +393,7 @@ async def _run_impl(context: RunContext,
 
         if database_name:
             database_file, _ = get_filename('RESULTS', report_name, report_dir, file_extension="db")
-            Server.init(database_file, host_ip, host_port)
+            serve_report(database_file, host_ip, host_port)
             return 0
     except Exception as e:
         print_exception('Report initialization failure: {}'.format(e))
