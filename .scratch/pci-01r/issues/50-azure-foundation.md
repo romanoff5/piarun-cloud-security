@@ -27,3 +27,8 @@ A base for an independent Azure adapter.
 ## Rollback
 
 Switch back to the inherited implementation through the bridge; it stays for one release.
+
+
+## Single distribution decision (2027-01-01)
+
+Integrate into the single independent distribution only after ticket 49 and provider-specific acceptance. No legacy runtime availability requirement for deferred providers. Preserve accepted work, historical data compatibility and rollback to prior validated versions.
