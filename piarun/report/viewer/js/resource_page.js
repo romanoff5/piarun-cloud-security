@@ -77,7 +77,7 @@ globalThis.Piarun ??= {}
         throw new Error('The report has nothing to show here.')
     }
 
-    /** Draw the page with this path into an empty element. type: the path of the resource type. */
+    /** Draw the page with this path into an empty element. type: the path of the resource type. Gives the resources on it. */
     async function drawResources({path, type}, place, results) {
         const declaration = declarationOf(results.provider_code, type)
         place.append(element('p', {role: 'status'}, 'Loading the pages…'))  // The report server needs a moment.
@@ -92,6 +92,7 @@ globalThis.Piarun ??= {}
         place.replaceChildren(element('div', {class: 'resource-page'}, element('nav', {class: 'resource-list', 'aria-label': 'Resources'}, element(
             'div', {class: 'panel resource-all'}, all, element('span', {class: 'badge'}, String(number))), ...lists), element(
             'div', {class: 'resource-details'}, ...(panels.size ? panels.values() : nothingHere(type, results)))))
+        return [...panels.keys()]
     }
 
     Object.assign(Piarun, {drawResources})
