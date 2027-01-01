@@ -1,7 +1,7 @@
 # 29 — Independent Azure review
 
 Status: needs-triage
-Isolated status: independent source and behavior review accepted by the owner at `9b8307c67`. The ticket 28 prototype source review passed. Formal artifact acceptance remains pending tickets 28, 48 and 49.
+Isolated status: source and behavior review accepted by the owner at `9b8307c67`. The completion work was [reviewed](#review-of-the-completion-work-2027-01-01) on 2027-01-01. Artifact acceptance waits for tickets 28, 48 and 49.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [26](26-engine-evidence.md), [27](27-cli-report-compatibility.md), [28](28-package-boundaries.md)
@@ -55,6 +55,27 @@ The owner accepted the independent source and behavior review of `9b8307c67` wit
 The existing foundation, collector, rule, bridge and reporting verdicts stand. The closure checked the exact 64-rule
 catalogue, 81 historical dispositions, 36 policy activations and all 22 declared gaps. See the [policy inventory](../coverage.md#rule-inventory-and-policy-activation)
 and [collector verification](../collector-review.md#closure-verification). Isolated development is closed.
+
+## Review of the completion work (2027-01-01)
+
+A separate agent of the same model, without a part in the code, reviewed the change from `e944ee6da` to `1b79424d0` without what came from `main`. This is no
+human review. Its verdict: accept with fixes. It found no crash, no exposed secret, no HTML injection and no difference between a run and its replay, and
+confirmed that no file of `piarun/rules` changed. Its eight findings are repaired in `c3ca44360`; some rows have two of them:
+
+| Finding | Repair |
+| --- | --- |
+| **Medium:** a named object of a subscription or service that was not assessed disappeared without a word | It is a gap of its rules, with a warning |
+| **Medium:** a custom role was looked for in one subscription only | In every assessed one, by its GUID |
+| **Medium:** with `--force`, a missing object kept an old report as if reads had failed | It does not count as a failed read |
+| **Low:** capital letters in an answer of Graph could hide a policy | The check compares as the rules do, so this is a gap |
+| **Low:** a replay kept the gaps of the earlier profile | They are worked out again for the present one |
+| **Low:** the guide did not say what eligible assignments need, and three sentences were wrong | Corrected |
+| **Low:** lines over 127 characters | Wrapped |
+
+The same agent checked the repairs. It closed them and found one new defect in them, **High**: with a missing object beside a clean rule of the same service, the
+run ended with 104 and wrote nothing. `7b4552962` repairs it, with a test that fails without the repair. The final verdict is **accept**, after a matrix of 56
+combinations of services, tenants and missing objects, each with a replay. The agent did not measure complexity, could not repeat the comparison with the
+documentation of Microsoft offline, and did not review the merges of `main`.
 
 ## Installed artifact verdict
 

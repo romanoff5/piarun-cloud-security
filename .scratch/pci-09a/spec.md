@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: isolated Azure development closed. The owner accepted independent source and behavior review. Artifact acceptance and integration remain pending.
+Status: isolated Azure development complete, with rule profiles and generated permissions. The source and behavior review is accepted. Ticket 49 blocks artifact acceptance and integration.
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).

@@ -1,7 +1,7 @@
 # 27 — Azure CLI, reports and historical exceptions
 
-Status: needs-triage
-Isolated status: implemented and verified offline. A separate session accepted it, with repairs up to `9adaed5d9`. The 2027-01-01 sign-in, serialization, replay, scope and persistence regressions passed. Tag filtering was repaired for collection and replay. The [independent review](29-independent-review.md) passed after the remaining tag filter defect was fixed. Formal acceptance is pending. See the [report review](../report-review.md).
+Status: done
+Isolated status: implemented and verified offline, with rule profiles. A separate session accepted the report with repairs up to `9adaed5d9`, and a separate agent the [completion work](29-independent-review.md#review-of-the-completion-work-2027-01-01). Not in `main`; see [ticket 30](30-integrate-opt-in.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [03](03-legacy-characterization.md), [26](26-engine-evidence.md)

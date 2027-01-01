@@ -90,3 +90,8 @@ writer requirements, and had it sent to the same writer session. The reviewing s
 
 The owner had `main` (`08b9f66e2`) merged into `ticket-50` after the reviewed change of the Key Vault network rule (2026-12-31). This brings the current state of
 `main` to the isolated branch. It is no integration of Azure into `main`, which ticket 49 still gates, and nothing was pushed.
+
+The owner assigned the completion of the Azure work (2027-01-01): finish the approved functions, among them a usable configuration of the policy-dependent
+rules, the permissions and the guide; reconcile with `origin/main`; and integrate once all mandatory prerequisites and acceptance gates pass. The owner
+authorised the push of the validated branch, the CI, the merge and the switch under that condition, and the cleanup after it. Ticket 49 may not be bypassed.
+It is open, so nothing was pushed, merged or switched.

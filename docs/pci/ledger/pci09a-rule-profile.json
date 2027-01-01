@@ -43,6 +43,6 @@
     "level": "inherited-source",
     "detail": "The session had read the Azure part of the inherited command-line parser. It opened no inherited rule file, collector or template."
   },
-  "reviewer": "A separate agent without a part in the code reviewed 1b79424d0 on 2027-01-01: accept with fixes. Its eight findings are repaired; see .scratch/pci-09a/issues/29-independent-review.md.",
+  "reviewer": "A separate agent without a part in the code reviewed 1b79424d0 on 2027-01-01: accept with fixes. It accepted the repairs up to 7b4552962; see .scratch/pci-09a/issues/29-independent-review.md.",
   "limits": "Offline only. Management group scopes cannot be selected in a file. One file for each run."
 }

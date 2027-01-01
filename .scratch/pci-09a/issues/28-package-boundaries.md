@@ -60,6 +60,10 @@ CLI distribution, co-installation, other platform checks and artifact-level lice
 | `piarun_azure_prototype-0.0.0.dev2+g7f0c6d064d4a-py3-none-any.whl` | `c2039da6f286dbf026b03ce07cef550875f1be6dca5dcfba8bb9b3a28082d92a` |
 | `piarun_azure_prototype-0.0.0.dev2+g7f0c6d064d4a.tar.gz` | `9fdf42f390bf4b8b24dab92d4f608467efe65fb1795416ad83cf5ff63b4f48cb` |
 
+The check was repeated on 2027-01-01 with the baseline `7f0c6d064` and the candidate `7b4552962`, which has the rule profiles and `origin/main` at
+`10e2a9d1c`. Both builds, the installation, the upgrade, the rollback and the installed offline smoke passed; the candidate has 142 package files. The smoke
+does not use a rule profile. Two builds of one revision give other checksums, so the checksums identify files of one run and do not prove a repeatable build.
+
 ### Installed dependency and notice inventory
 
 The direct runtime dependencies are aiohttp, asyncio-throttle, azure-core, azure-identity and yarl.

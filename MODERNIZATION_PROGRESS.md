@@ -4,6 +4,22 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-09A: the Azure branch is ready for integration and waits for ticket 49 (2027-01-01)
+
+- Branch `ticket-50` only. Not pushed, not in `main`; no CI has run. [Ticket 49](.scratch/pci-01r/issues/49-aws-gate.md) needs 48, which needs 46 and 47.
+- Before: 36 of the 64 independent rules could be turned on only from Python. After: `--rule-profile FILE` of the opt-in command turns them on. The report keeps
+  the file (`azure_details` version 2), and a replay uses it. An object that the file names and the assessment does not have is a gap.
+- New: a [permission matrix](docs/azure/PERMISSIONS.md) and a [custom role](docs/azure/piarun-azure-reader-role.json), written from the declared reads and compared
+  with them by a test. The [guide](docs/wiki/Azure-Authentication-and-Permissions.md) describes both routes.
+- The command asks for a missing client secret without showing it. Sign-in input that cannot be used ends with 101 and no longer with 104.
+- `main` at `10e2a9d1c` is merged. Its new import gate found a circle between two Azure collector modules; `CollectorOptions` moved to `catalog.py`.
+- No rule, collector read or permission of the baseline changed. AWS, GCP and Kubernetes are untouched. The installed command is unchanged.
+- Checks, Windows, Python 3.14.4, pytest 9.0.3: 499 Azure tests and 777 subtests, 282 tests of packaging, provenance, boundaries, ratchet and M07, all quick gates,
+  and the [installed prototype](.scratch/pci-09a/issues/28-package-boundaries.md#installed-azure-only-prototype-evidence). The full suite has not run. Nothing was
+  tried against a live tenant.
+- Also open for the default switch: 75 of the 81 historical rules have no approved equivalent or retirement ([ticket 02](.scratch/pci-09a/issues/02-coverage-requirements.md)).
+- Rollback: revert the commits. A report with a profile cannot be replayed by an earlier version, which refuses it; reports of the baseline can.
+
 ## PCI-09A.28 installed Azure prototype (2027-01-01)
 
 - On isolated `ticket-50`, built wheel and sdist prototypes from committed snapshots `266cc9af2` and `7f0c6d064`.
