@@ -174,13 +174,15 @@ Functions without a page are tested with the test runner that Node brings along;
   - **The contract for the old pages** is in `piarun/report/viewer/js/pages.js`, for [ticket 128](128-bridge-for-old-pages.md): a script that is read before those of the viewer fills `Piarun.pages`.
   - **Display filters,** found by the session of ticket 128: `#services.SERVICE.filters.NAME.items` is an address too. It has the description as title, and the page comes from the old pages.
 - **Step 7, done 2027-01-01:** [ticket 128](128-bridge-for-old-pages.md), by the other session.
-- **Step 8, ready on the branch `ticket-41`, not on `main`.** It is one line, `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`, and the tests that go with it. It waits for your approval of the differences and for the CI.
+- **Step 8, ready on the branch `ticket-41`, not on `main`.** It is one line, `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`, and the tests that go with it. The differences are approved (E-105). It waits for the CI.
   - **Passed on Windows with the switch on:** end to end, design, the frame, the old pages (593 addresses), the report server, the P5 pipeline, budgets for 300 resources, hostile content without its browser part, which needs Linux, and every test file that reads a report.
   - **Found by the P5 pipeline and repaired:** two analysis pages of IAM are in no list, and the frame said that they do not exist. It now asks the old pages for each path of a service that was read.
   - **Images, 17 views in both themes at 1440 and 390 pixels:** equal, except Resources Details (2 pixels higher), and the smoothing of the letters of one button in the history at 390 pixels.
-  - **In the CI only:** the 102 reference images, Linux, the installed package, the full suite. The images of Resources Details have to be replaced after your approval.
+  - **In the CI only:** the 102 reference images, Linux, the installed package, the full suite. The images of Resources Details have to be replaced.
 
 ### Differences for the owner's approval
+
+Approved by the owner on 2027-01-01 (E-105).
 
 | | Today | New |
 |---|---|---|
