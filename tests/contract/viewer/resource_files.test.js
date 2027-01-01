@@ -122,3 +122,11 @@ test('a part that does not arrive is an error with its name', async () => {
         await assert.rejects(fromServer({...parts, ...wrong}), error => error.message.includes(part) && error.message.includes(problem))
     }
 })
+
+test('a resource whose name is only in the address has it in the file', () => {
+    const page = {type: 'services.rds.external_attack_surface', path: 'services.rds.external_attack_surface'}
+    const file = (format, key, places) => viewer.resourceFile(page, [resource({a: 1}, '192.0.2.1', places)], format, key).text
+    assert.deepEqual(JSON.parse(file('json', 'address')), [{address: '192.0.2.1', a: 1}])
+    assert.deepEqual(JSON.parse(file('json')), [{a: 1}])
+    assert.deepEqual(JSON.parse(file('json', 'regions', [['regions', 'r']])), [{Region: 'r', a: 1}])
+})

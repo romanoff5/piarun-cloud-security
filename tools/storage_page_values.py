@@ -101,7 +101,7 @@ MALFORMED = """async ([type, names]) => {
         for (const odd of ['Zq-odd', ['Zq-odd', null], {'Zq-odd': 1}, {a: 'Zq-odd'}, [[{b: 'Zq-odd'}]], [{c: 'Zq-odd'}, 5]]) {
             node[name] = odd
             place.replaceChildren()
-            await Piarun.drawResources({type, path: [...names, 'view'].join('.')}, place, runResults)
+            await Piarun.drawResources({type, path: names.join('.') === type ? type : [...names, 'view'].join('.')}, place, runResults)
             const parts = [...place.querySelectorAll('details')]
             await Promise.all(parts.map(part => new Promise(done => {
                 part.addEventListener('toggle', done, {once: true})

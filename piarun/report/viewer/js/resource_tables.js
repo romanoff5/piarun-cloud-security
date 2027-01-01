@@ -21,10 +21,10 @@ globalThis.Piarun ??= {}
     }
 
     /** value: {holder: {policies or inline_policies: {policy: {condition}}}}. A row for each policy of each holder. */
-    function holderRows({type, policies}, value, resource, {results}) {
-        const nameOf = (kind, id) => link({type: kind, tag: 'span'}, id, resource, results)
+    function holderRows({type, policies}, value, resource, context) {
+        const nameOf = (kind, id) => link({type: kind, tag: 'span'}, id, resource, context)
         const names = {policies: (_, policy) => nameOf(policies, policy),
-            [INLINE]: (holder, policy) => inlineName(type, holder, policy, results)}
+            [INLINE]: (holder, policy) => inlineName(type, holder, policy, context.results)}
         return Object.entries(value).flatMap(([holder, sources]) => Object.entries(names).flatMap(([source, policyName]) =>
             Object.entries(isObject(sources[source]) ? sources[source] : {}).map(([policy, entry]) => [
                 nameOf(type, holder), policyName(holder, policy), shownValue(!isMissing(below(entry, 'condition')))])))

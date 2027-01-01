@@ -1,0 +1,84 @@
+{
+  "services.sagemaker.regions.id.domains": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "line", "label": "Status", "parts": [
+          {"kind": "text", "path": "status"},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "code", "label": "Authentication", "path": "authentication_mode"},
+        {"kind": "code", "label": "Network access", "path": "network_access_type"},
+        {"kind": "line", "label": "VPC", "parts": [
+          {"kind": "code", "path": "vpc_id"},
+          {"kind": "entries", "path": "subnet_ids", "before": "; subnets: "},
+          {"kind": "entries", "path": "security_group_ids", "before": "; security groups: "}]},
+        {"kind": "code", "label": "Default execution role", "path": "execution_role_arn"},
+        {"kind": "code", "label": "Sharing of notebook output", "path": "notebook_output_sharing"},
+        {"kind": "code", "label": "Key", "path": "kms_key_id"}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["authentication_mode", "network_access_type", "vpc_id", "subnet_ids", "security_group_ids", "execution_role_arn", "notebook_output_sharing", "kms_key_id"]}
+    ]
+  },
+  "services.sagemaker.regions.id.models": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "text", "label": "Created", "path": "created"},
+        {"kind": "code", "label": "Execution role", "path": "execution_role_arn"},
+        {"kind": "line", "label": "Network", "parts": [
+          {"kind": "code", "path": "network_status"},
+          {"kind": "entries", "path": "subnet_ids", "before": "; subnets: "},
+          {"kind": "entries", "path": "security_group_ids", "before": "; security groups: "}]},
+        {"kind": "code", "label": "Potential secrets in environment variables", "path": "environment_secret_status"}]},
+      {"kind": "fields", "title": "Containers", "count": "containers", "fields": [
+        {"kind": "each", "label": "Image", "path": "containers", "parts": [{"kind": "code", "path": "image"}], "fields": [
+          {"kind": "line", "label": "Model data", "parts": [
+            {"kind": "code", "path": "model_data_url"},
+            {"kind": "code", "path": "model_package", "when": "model_package", "before": " "}]},
+          {"kind": "line", "label": "Environment variables (names only)", "parts": [{"kind": "entries", "path": "variable_names"}]},
+          {"kind": "each", "path": "secret_detections", "parts": [
+            {"kind": "text", "path": "type"},
+            {"kind": "code", "path": "location", "before": ": "},
+            {"kind": "code", "path": "preview", "when": "preview", "before": " "}]}]}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["execution_role_arn", "subnet_ids", "security_group_ids", "image", "containers"]}
+    ]
+  },
+  "services.sagemaker.regions.id.notebooks": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "line", "label": "Status", "parts": [
+          {"kind": "text", "path": "status"},
+          {"kind": "text", "path": "created", "before": "; created: "},
+          {"kind": "text", "path": "instance_type", "before": "; type: "},
+          {"kind": "text", "path": "platform", "before": "; platform: "}]},
+        {"kind": "code", "label": "Role", "path": "role_arn"},
+        {"kind": "code", "label": "Direct internet access", "path": "direct_internet_access"},
+        {"kind": "code", "label": "Root access", "path": "root_access"},
+        {"kind": "line", "label": "IMDSv1", "parts": [
+          {"kind": "code", "path": "imds_v1"},
+          {"kind": "text", "path": "minimum_imds_version", "before": " (minimum version ", "after": ")"}]},
+        {"kind": "line", "label": "Subnet", "parts": [
+          {"kind": "code", "path": "subnet_id"},
+          {"kind": "entries", "path": "security_group_ids", "before": "; security groups: "}]},
+        {"kind": "code", "label": "Customer managed key", "path": "kms_key_id"},
+        {"kind": "code", "label": "Lifecycle configuration", "path": "lifecycle_configuration"},
+        {"kind": "line", "label": "Code repositories", "parts": [{"kind": "entries", "path": "code_repositories"}]}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["instance_type", "platform", "role_arn", "direct_internet_access", "root_access", "imds_v1", "minimum_imds_version", "subnet_id", "security_group_ids", "kms_key_id", "lifecycle_configuration", "code_repositories"]}
+    ]
+  }
+}

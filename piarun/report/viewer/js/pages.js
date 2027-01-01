@@ -45,7 +45,8 @@ globalThis.Piarun ??= {}
     /** Save a page that drawPage() has drawn: the whole file, or an error. */
     function savePage(page, format) {
         if (!isOwn(page)) return Piarun.pages.save(page.path, format)
-        const {name, text, media} = Piarun.resourceFile(page, drawn.get(page), format)
+        const {place} = Piarun.declarationOf(runResults.provider_code, page.type)
+        const {name, text, media} = Piarun.resourceFile(page, drawn.get(page), format, place)
         return Piarun.saveFile(name, text, media)
     }
 

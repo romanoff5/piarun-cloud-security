@@ -1,0 +1,9 @@
+{
+  "services.directconnect.connections": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}

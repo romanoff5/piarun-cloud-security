@@ -1,0 +1,121 @@
+{
+  "services.elbv2.regions.id.vpcs.id.lbs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "home", "label": "VPC", "path": "vpcs", "type": "services.vpc.regions.id.vpcs"},
+        {"kind": "text", "label": "DNS", "path": "DNSName"},
+        {"kind": "text", "label": "Scheme", "path": "Scheme"},
+        {"kind": "text", "label": "Type", "path": "Type"},
+        {"kind": "list", "label": "Availability zones", "fields": [
+          {"kind": "each", "path": "AvailabilityZones", "parts": [
+            {"kind": "text", "path": "ZoneName"},
+            {"kind": "text", "path": "SubnetId", "before": " (", "after": ")"}]}]}]},
+      {"kind": "fields", "title": "ALB target health check diagnostics", "fields": [
+        {"kind": "code", "label": "Health status", "path": "p3d_target_health_status"},
+        {"kind": "code", "label": "Response-code mismatch", "path": "p3d_health_mismatch_status"},
+        {"kind": "code", "label": "Other unhealthy targets", "path": "p3d_unhealthy_status"},
+        {"kind": "each", "label": "Target group", "path": "target_groups", "when": "target_groups", "parts": [
+          {"kind": "code", "path": "arn"},
+          {"kind": "code", "path": "protocol", "before": "; protocol: "},
+          {"kind": "code", "path": "port", "before": "; port: "},
+          {"kind": "code", "path": "health_check.HealthCheckPath", "before": "; health path: "},
+          {"kind": "code", "path": "health_check.HealthCheckPort", "before": "; health port: "},
+          {"kind": "code", "path": "health_check.HealthCheckProtocol", "before": "; health protocol: "},
+          {"kind": "code", "path": "health_check.Matcher.HttpCode", "before": "; matcher HTTP codes: "}]},
+        {"kind": "each", "path": "p3d_unhealthy_target_evidence", "when": "p3d_unhealthy_target_evidence", "parts": [
+          {"kind": "code", "path": "target_id", "before": "Target "},
+          {"kind": "code", "path": "target_port", "before": ": port "},
+          {"kind": "code", "path": "reason", "before": ", reason "},
+          {"kind": "code", "path": "description", "before": "; detail "},
+          {"kind": "code", "path": "target_group_arn", "before": "; group "}]},
+        {"kind": "note", "text": "These are AWS target states, not proof of a misconfigured path or actual application impact."}]},
+      {"kind": "fields", "title": "WAF protection", "when": "waf_protection_status", "fields": [
+        {"kind": "code", "label": "Status", "path": "waf_protection_status"},
+        {"kind": "line", "label": "AWS WAF web ACL", "when": "waf_web_acl_status", "parts": [
+          {"kind": "code", "path": "waf_web_acl_status"},
+          {"kind": "code", "path": "waf_web_acl.name", "when": "waf_web_acl.name", "before": " — "},
+          {"kind": "code", "path": "waf_web_acl.arn", "when": "waf_web_acl.arn", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "Origin exposure", "parts": [
+          {"kind": "code", "path": "origin_exposure"},
+          {"kind": "entries", "path": "origin_cdn_providers", "when": "origin_cdn_providers", "before": " (proxies: ", "after": ")"}]},
+        {"kind": "line", "label": "CDN range catalog", "when": "cdn_catalog_version", "parts": [
+          {"kind": "code", "path": "cdn_catalog_version"},
+          {"kind": "entries", "path": "cdn_catalog_sources", "when": "cdn_catalog_sources", "before": " "}]},
+        {"kind": "list", "label": "Domains in public DNS (opt-in check)", "when": "dns_domains", "fields": [
+          {"kind": "each", "path": "dns_domains", "parts": [
+            {"kind": "code", "path": "name"},
+            {"kind": "code", "path": "classification", "before": ": "},
+            {"kind": "text", "path": "front_door_provider", "when": "front_door_provider", "before": " (", "after": ")"}]}]},
+        {"kind": "list", "label": "Listener-port ingress sources", "when": "origin_sources", "fields": [
+          {"kind": "each", "path": "origin_sources", "parts": [
+            {"kind": "code", "path": "source"},
+            {"kind": "code", "path": "ports", "before": " → ports "},
+            {"kind": "code", "path": "group_id", "before": " via "},
+            {"kind": "text", "path": "cdn_provider", "when": "cdn_provider", "before": " (", "after": ")"}]}]}]},
+      {"kind": "fields", "title": "P3-B: backend / TLS hostname correlation", "when": "waf_protection_status", "fields": [
+        {"kind": "code", "label": "Potential WAF backend bypass", "path": "backend_bypass_status"},
+        {"kind": "note", "text": "(configuration only; routes and host firewall not verified)"},
+        {"kind": "each", "path": "backend_bypass_evidence", "when": "backend_bypass_evidence", "parts": [
+          {"kind": "code", "path": "instance_id", "before": "Instance "},
+          {"kind": "code", "path": "target_port", "before": ", target port "},
+          {"kind": "code", "path": "security_group_id", "before": ", SG "},
+          {"kind": "code", "path": "target_group_arn", "before": ", target group "}]},
+        {"kind": "code", "label": "Route53 hostname / HTTPS certificate", "path": "https_hostname_coverage_status"},
+        {"kind": "each", "label": "Known hostname", "path": "https_hostnames_checked", "when": "https_hostnames_checked"},
+        {"kind": "each", "label": "Uncovered hostname", "path": "https_hostname_mismatches", "when": "https_hostname_mismatches"}]},
+      {"kind": "fields", "title": "Listeners", "fields": [
+        {"kind": "each", "path": "listeners", "parts": [
+          {"kind": "name"},
+          {"kind": "text", "path": "Protocol", "before": " ("},
+          {"kind": "text", "path": "SslPolicy", "when": "SslPolicy", "before": ", ", "after": ")"}]}]},
+      {"kind": "fields", "title": "Attributes", "fields": [
+        {"kind": "each", "path": "attributes", "parts": [{"kind": "text", "path": "Key"}, {"kind": "text", "path": "Value", "before": ": "}]}]},
+      {"kind": "fields", "title": "Security Groups", "count": "security_groups", "unless": "isNetwork", "fields": [
+        {"kind": "each", "path": "security_groups", "parts": [
+          {"kind": "link", "path": "GroupId", "type": "services.ec2.regions.id.vpcs.id.security_groups", "id": true}]}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.elbv2.external_attack_surface": {
+    "place": "address",
+    "sections": [
+      {"kind": "fields", "title": "Address", "fields": [
+        {"kind": "note", "text": "This address is inside the VPC and not public.", "when": "vpc_only"},
+        {"kind": "code", "label": "Instance Name", "path": "InstanceName", "when": "InstanceName"},
+        {"kind": "code", "label": "Public DNS Name", "path": "PublicDnsName", "when": "PublicDnsName"}]},
+      {"kind": "fields", "title": "Open ports", "fields": [
+        {"kind": "each", "path": "protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "path": "cidrs", "parts": [
+              {"kind": "code", "path": "CIDR"},
+              {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]}]},
+        {"kind": "line", "label": "Incomplete, more ports can be open. These security groups were not read", "when": "unread_security_groups", "parts": [{"kind": "entries", "path": "unread_security_groups"}]},
+        {"kind": "note", "text": "Shown is what security groups let in to addresses that AWS made public. Routes, network ACLs and the program behind an address are not checked, so this does not prove that a connection works."}]}
+    ],
+    "unread": []
+  },
+  "services.elbv2.dns_domains": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Classification", "path": "classification"},
+        {"kind": "line", "label": "Front door", "parts": [
+          {"kind": "code", "path": "front_door_provider"},
+          {"kind": "code", "path": "match_method", "when": "match_method", "before": " (matched by ", "after": ")"}]},
+        {"kind": "line", "label": "Resolution", "parts": [
+          {"kind": "code", "path": "resolution_status"},
+          {"kind": "code", "path": "error_type", "when": "error_type", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "Load balancer", "when": "alb_dns_name", "parts": [
+          {"kind": "code", "path": "alb_name"},
+          {"kind": "code", "path": "alb_dns_name", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "Sources", "parts": [{"kind": "entries", "path": "sources"}]},
+        {"kind": "line", "label": "CNAME chain", "parts": [{"kind": "entries", "path": "cname_chain"}], "when": "cname_chain"},
+        {"kind": "line", "label": "Addresses", "parts": [{"kind": "entries", "path": "addresses"}], "when": "addresses"}]}
+    ],
+    "unread": []
+  }
+}

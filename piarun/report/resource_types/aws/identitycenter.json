@@ -1,0 +1,162 @@
+{
+  "services.identitycenter.organization_coverage": {
+    "single": "Organization coverage",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Status", "path": "status"},
+        {"kind": "code", "label": "Organization ID", "path": "organization_id"},
+        {"kind": "line", "label": "Management account", "parts": [
+          {"kind": "code", "path": "management_account_id"},
+          {"kind": "text", "path": "management_account_verified", "before": "; verified: "}]},
+        {"kind": "code", "label": "Scanned account", "path": "scanned_account_id"},
+        {"kind": "line", "label": "Account roster", "parts": [
+          {"kind": "code", "path": "account_roster_status"},
+          {"kind": "text", "path": "account_count", "before": "; accounts: "}]},
+        {"kind": "code", "label": "SCP context", "path": "scp_context_collection_status"},
+        {"kind": "text", "label": "Effective permissions verified", "path": "effective_permissions_verified"}]},
+      {"kind": "fields", "title": "Accounts", "count": "accounts", "fields": [
+        {"kind": "each", "path": "accounts", "parts": [
+          {"kind": "text", "path": "name"},
+          {"kind": "code", "path": "id", "when": "id", "before": " (", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Contact e-mail", "path": "email"}]}]}
+    ],
+    "unread": []
+  },
+  "services.identitycenter.regions.id.instances": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "IAM Identity Center instance", "fields": [
+        {"kind": "code", "label": "Instance ARN", "path": "arn"},
+        {"kind": "line", "label": "Identity Store ID", "parts": [
+          {"kind": "code", "path": "identity_store_id"},
+          {"kind": "code", "path": "owner_account_id", "before": "; Owner account: "}]},
+        {"kind": "line", "label": "Region", "parts": [
+          {"kind": "place", "path": "regions"},
+          {"kind": "text", "path": "status", "before": "; Status: "},
+          {"kind": "text", "path": "created_date", "before": "; Created: "}]},
+        {"kind": "line", "label": "Permission sets", "parts": [
+          {"kind": "text", "path": "permission_sets_count"},
+          {"kind": "text", "path": "users_count", "before": "; Users: "},
+          {"kind": "text", "path": "groups_count", "before": "; Groups: "}]},
+        {"kind": "line", "label": "Organization coverage", "parts": [
+          {"kind": "text", "path": "organization_coverage_status"},
+          {"kind": "text", "path": "collection_complete", "before": "; Inventory complete: "}]}]},
+      {"kind": "fields", "title": "Collection status", "fields": [
+        {"kind": "each", "path": "collection", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.identitycenter.regions.id.instances.id.groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Identity Store group", "fields": [
+        {"kind": "line", "label": "Group ID", "parts": [
+          {"kind": "code", "path": "id"},
+          {"kind": "text", "path": "description", "before": "; Description: "}]}]},
+      {"kind": "fields", "title": "Member email addresses", "fields": [{"kind": "each", "path": "member_emails"}]},
+      {"kind": "fields", "title": "Memberships", "fields": [
+        {"kind": "each", "label": "Membership", "path": "members", "parts": [
+          {"kind": "code", "path": "id"},
+          {"kind": "text", "path": "user_name", "before": "; User: "},
+          {"kind": "code", "path": "user_id", "before": " / "}], "fields": [
+          {"kind": "each", "path": "emails"}]}]},
+      {"kind": "fields", "title": "External identity references", "fields": [
+        {"kind": "each", "path": "external_ids", "parts": [{"kind": "text", "path": "Issuer"}, {"kind": "text", "path": "Id", "before": " / "}]}]}
+    ],
+    "unread": []
+  },
+  "services.identitycenter.regions.id.instances.id.permission_sets": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Permission set configuration", "fields": [
+        {"kind": "code", "label": "Permission set ARN", "path": "arn"},
+        {"kind": "line", "label": "Description", "parts": [
+          {"kind": "text", "path": "description"},
+          {"kind": "text", "path": "session_duration", "before": "; Session duration: "},
+          {"kind": "text", "path": "relay_state", "before": "; Relay state: "}]},
+        {"kind": "line", "label": "Created", "parts": [
+          {"kind": "text", "path": "created_date"},
+          {"kind": "text", "path": "assignments_count", "before": "; Assigned principals: "}]},
+        {"kind": "line", "label": "Administrative policy candidate", "parts": [
+          {"kind": "text", "path": "admin_candidate"},
+          {"kind": "text", "path": "broad_permissions_candidate", "before": "; Broad permissions candidate: "}]},
+        {"kind": "line", "label": "Policy analysis complete", "parts": [
+          {"kind": "text", "path": "policy_analysis_complete"},
+          {"kind": "text", "path": "collection_complete", "before": "; Collection complete: "}]}]},
+      {"kind": "fields", "title": "AWS managed policies", "fields": [
+        {"kind": "each", "path": "managed_policies", "parts": [{"kind": "text", "path": "Name"}, {"kind": "code", "path": "Arn", "before": " — "}]}]},
+      {"kind": "fields", "title": "Customer-managed policy references (documents require target-account review)", "fields": [
+        {"kind": "each", "path": "customer_managed_policies", "parts": [{"kind": "text", "path": "Path"}, {"kind": "text", "path": "Name"}]}]},
+      {"kind": "fields", "title": "Inline policy document", "fields": [
+        {"kind": "line", "parts": [{"kind": "code", "path": "inline_policy_raw"}]}]},
+      {"kind": "fields", "title": "Permission boundary", "fields": [
+        {"kind": "code", "label": "Managed policy ARN", "path": "permissions_boundary.ManagedPolicyArn"},
+        {"kind": "line", "label": "Customer policy", "parts": [
+          {"kind": "text", "path": "permissions_boundary.CustomerManagedPolicyReference.Path"},
+          {"kind": "text", "path": "permissions_boundary.CustomerManagedPolicyReference.Name"}]}]},
+      {"kind": "fields", "title": "Provisioned account IDs", "fields": [{"kind": "each", "path": "provisioned_account_ids"}]},
+      {"kind": "fields", "title": "Collection status", "fields": [
+        {"kind": "each", "path": "collection", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.identitycenter.regions.id.instances.id.permission_sets.id.assignments": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Account assignment and principal evidence", "fields": [
+        {"kind": "line", "label": "Account ID", "parts": [
+          {"kind": "code", "path": "account_id"},
+          {"kind": "text", "path": "account_name", "before": "; Account: "}]},
+        {"kind": "code", "label": "Account contact e-mail", "path": "account_email"},
+        {"kind": "line", "label": "Principal", "parts": [
+          {"kind": "text", "path": "principal_type"},
+          {"kind": "text", "path": "principal_name", "before": " / "},
+          {"kind": "code", "path": "principal_id", "before": " / "}]},
+        {"kind": "code", "label": "Permission set", "path": "permission_set_arn"},
+        {"kind": "line", "label": "Identity Center instance", "parts": [
+          {"kind": "code", "path": "instance_arn"},
+          {"kind": "place", "path": "regions", "before": "; Region: "}]},
+        {"kind": "line", "label": "Principal resolved", "parts": [
+          {"kind": "text", "path": "principal_resolved"},
+          {"kind": "text", "path": "policy_analysis_complete", "before": "; Policy analysis complete: "}]},
+        {"kind": "line", "label": "Administrative candidate", "parts": [
+          {"kind": "text", "path": "admin_candidate"},
+          {"kind": "text", "path": "broad_permissions_candidate", "before": "; Broad permissions: "}]},
+        {"kind": "text", "label": "Cross-account administrative candidate", "path": "cross_account_admin_candidate"},
+        {"kind": "line", "label": "Organization coverage", "parts": [
+          {"kind": "text", "path": "organization_coverage_status"},
+          {"kind": "text", "path": "effective_permissions_verified", "before": "; Effective permissions verified: "}]},
+        {"kind": "line", "label": "Effective permission evidence", "parts": [
+          {"kind": "text", "path": "effective_permissions_status"},
+          {"kind": "text", "path": "scp_context_status", "before": "; SCP context: "}]}]},
+      {"kind": "fields", "title": "SCP account / OU / root inheritance", "fields": [
+        {"kind": "each", "path": "scp_context.ancestor_path"},
+        {"kind": "each", "path": "scp_context.attached_policies_by_target", "parts": [{"kind": "name", "before": "Attached at ", "after": ":"}], "fields": [
+          {"kind": "each", "parts": [
+            {"kind": "text", "path": "name"},
+            {"kind": "code", "path": "id", "before": " / "},
+            {"kind": "code", "path": "arn", "before": " / "}]}]},
+        {"kind": "note", "text": "SCPs can constrain assignments; these are candidate permissions, not proven effective access."}]},
+      {"kind": "fields", "title": "User e-mails / group member e-mails", "fields": [{"kind": "each", "path": "emails"}]},
+      {"kind": "fields", "title": "Group member user IDs", "fields": [{"kind": "each", "path": "member_user_ids"}]},
+      {"kind": "fields", "title": "Accounts with administrative candidate", "fields": [
+        {"kind": "each", "path": "admin_account_ids"}]}
+    ],
+    "unread": []
+  },
+  "services.identitycenter.regions.id.instances.id.users": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Identity Store user", "fields": [
+        {"kind": "line", "label": "User ID", "parts": [{"kind": "code", "path": "id"}, {"kind": "text", "path": "user_name", "before": "; Username: "}]},
+        {"kind": "line", "label": "Display name", "parts": [
+          {"kind": "text", "path": "display_name"},
+          {"kind": "text", "path": "active", "before": "; Active: "}]},
+        {"kind": "code", "label": "Primary email", "path": "primary_email"}]},
+      {"kind": "fields", "title": "All available e-mail addresses", "fields": [{"kind": "each", "path": "emails"}]},
+      {"kind": "fields", "title": "External identity references", "fields": [
+        {"kind": "each", "path": "external_ids", "parts": [{"kind": "text", "path": "Issuer"}, {"kind": "text", "path": "Id", "before": " / "}]}]}
+    ],
+    "unread": []
+  }
+}

@@ -15,7 +15,9 @@ globalThis.Piarun ??= {}
     const AT_ONCE = 6  // Questions to the report server.
 
     /** What has names below it. Reading a name that is not there gives undefined, also for names that every object has. */
-    const below = (node, name) => isObject(node) && Object.hasOwn(node, name) ? node[name] : undefined
+    /** What an object has under a name, or a list at a number. */
+    const below = (node, name) => (isObject(node) || (Array.isArray(node) && /^\d+$/.test(name))) && Object.hasOwn(node, name)
+        ? node[name] : undefined
 
     const fromFile = results => ({
         names: async path => Object.keys(path.reduce(below, results) ?? {}),
@@ -33,17 +35,22 @@ globalThis.Piarun ??= {}
         return data === undefined ? fail('sent no data') : {data}
     }
 
+    /** The answers to questions in the order of the questions. Only a few are asked at the same time. */
+    async function inTurn(list, action) {
+        const answers = []
+        for (let start = 0; start < list.length; start += AT_ONCE) {
+            answers.push(...await Promise.all(list.slice(start, start + AT_ONCE).map(action)))
+        }
+        return answers
+    }
+
     /** Every resource alone, if all of them together are too large for one answer. */
     async function oneByOne(path, names) {
-        const found = new Map()
-        for (let start = 0; start < names.length; start += AT_ONCE) {
-            await Promise.all(names.slice(start, start + AT_ONCE).map(async name => {
-                const {data, tooLarge} = await ask('full', [...path, name])
-                if (tooLarge) throw new Error(`The resource ${[...path, name].join('.')} is too large for the report server.`)
-                found.set(name, data)
-            }))
-        }
-        return Object.fromEntries(names.map(name => [name, found.get(name)]))  // In their order, not in that of the answers.
+        return Object.fromEntries(await inTurn(names, async name => {
+            const {data, tooLarge} = await ask('full', [...path, name])
+            if (tooLarge) throw new Error(`The resource ${[...path, name].join('.')} is too large for the report server.`)
+            return [name, data]
+        }))
     }
 
     const fromServer = {
@@ -77,6 +84,13 @@ globalThis.Piarun ??= {}
         })
     }
 
+    /** The page of a type with "single" in its declaration is about one object. */
+    async function singleGroup(type, source) {
+        const fields = await source.list(type.split('.'))
+        const resource = {key: type.split('.').at(-1), fields, places: new Map(), path: type, href: addressOf(type.split('.'))}
+        return [{places: [], resources: isObject(fields) ? [resource] : null}]
+    }
+
     /** Every place of a type, one after the other, in the order of the results. */
     async function groupsOf(type, source, path = [], rest = type.split('.'), places = []) {
         const next = rest.indexOf('id')
@@ -91,25 +105,7 @@ globalThis.Piarun ??= {}
         return groups
     }
 
-    /** The parts of other services that a page needs: names behind the IDs of its holders, and values of the scan. */
-    function partsFor({sections}, groups) {
-        const resources = groups.flatMap(group => group.resources ?? [])
-        const hasHolders = ({path}) => resources.some(({fields}) => path.split('.').reduce(below, fields))
-        return new Set(sections.flatMap(section => section.kind === 'holders' ? (hasHolders(section) ? [section.type, section.policies] : [])
-            : (section.fields ?? []).filter(({kind}) => kind === 'scan').map(({path}) => path)))
-    }
-
-    const withPart = (node, [name, ...rest], value) => ({...node, [name]: rest.length ? withPart(below(node, name), rest, value) : value})
-
-    /** The results with what a page needs of other services. One that is too large stays away, and its IDs have no names. */
-    async function withOtherParts(results, declaration, groups, stored) {
-        if (stored !== 'db') return results
-        const paths = [...partsFor(declaration, groups)].map(path => path.split('.'))
-        const answers = await Promise.all(paths.map(path => ask('full', path, true)))
-        return paths.reduce((all, path, number) => answers[number].data === undefined ? all : withPart(all, path, answers[number].data), results)
-    }
-
     const resourceSource = (results, stored) => stored === 'db' ? fromServer : fromFile(results)
 
-    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource, withOtherParts})
+    Object.assign(Piarun, {addressOf, ask, below, groupsOf, inTurn, partPath, resourceSource, singleGroup})
 }

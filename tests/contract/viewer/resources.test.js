@@ -5,7 +5,7 @@ const path = require('node:path')
 const {test} = require('node:test')
 const {load, plain} = require('./load.js')
 
-const viewer = load(['results', 'dom', 'declarations', 'resource_data', 'resource_values', 'resource_fields', 'resource_tables', 'resource_sections'])
+const viewer = load(['results', 'dom', 'declarations', 'resource_data', 'resource_others', 'resource_values', 'resource_fields', 'resource_tables', 'resource_sections'])
 const FOLDER = path.join(__dirname, '../../../piarun/report/resource_types')
 const files = fs.readdirSync(FOLDER, {recursive: true}).filter(name => name.endsWith('.json'))
 const declared = files.flatMap(name => Object.entries(JSON.parse(fs.readFileSync(path.join(FOLDER, name), 'utf-8'))))
@@ -114,6 +114,9 @@ test('what the lines of a resource say completely, and what is left for "All fie
     const each = {kind: 'each', path: 'a', parts: [{kind: 'text', path: 'b'}], fields: [text('c')]}
     assert.deepEqual(left([each], {a: [{b: 1, c: 2}, {b: 3, d: 4}, 'odd']}), {a: {1: {d: 4}}})  // The page has "odd" as it is.
     assert.equal(left([each], {a: []}), 'nothing')
+    const plainEntry = {kind: 'each', path: 'a', parts: [{kind: 'text'}]}
+    assert.equal(left([plainEntry], {a: ['x']}), 'nothing')
+    assert.deepEqual(left([plainEntry], {a: {x: 1}}), {a: {x: 1}})  // The line has 1, but not that it is x.
     assert.deepEqual(left([{kind: 'each', path: 'a'}], {a: {x: 1}}), {a: {x: 1}})
     assert.equal(left([{kind: 'list', label: 'x', fields: [{kind: 'each', path: 'a'}]}], {a: ['x', {y: 1}]}), 'nothing')
     assert.deepEqual(left([{kind: 'line', label: 'x', parts: [text('a.b'), text('a.c', {when: 'a.c'})]}], {a: {b: 1, c: ''}}), {a: {c: ''}})
@@ -121,7 +124,7 @@ test('what the lines of a resource say completely, and what is left for "All fie
 
 test('names and values of other services come from the report server only if the page needs them', async () => {
     const asked = [], answers = {'services¤iam¤roles': {r: {name: 'Role'}}, 'services¤s3¤state': 'complete'}
-    const served = load(['results', 'dom', 'resource_data'], {encodeURIComponent, fetch: async address => {
+    const served = load(['results', 'dom', 'resource_data', 'resource_values', 'resource_others'], {encodeURIComponent, fetch: async address => {
         const path = decodeURIComponent(address.split('key=')[1])
         asked.push(path)
         const status = path === 'services¤iam¤policies' ? 413 : Object.hasOwn(answers, path) ? 200 : 404
@@ -129,12 +132,31 @@ test('names and values of other services come from the report server only if the
     }})
     const holders = {kind: 'holders', path: 'roles', type: 'services.iam.roles', policies: 'services.iam.policies'}
     const declaration = {sections: [holders, {kind: 'fields', fields: ['state', 'gone'].map(name => ({kind: 'scan', path: `services.s3.${name}`}))}]}
-    const known = {services: {iam: {roles_count: 1}}}, groups = fields => [{resources: null}, {resources: [{fields}]}]
-    assert.equal(await served.withOtherParts(known, declaration, groups({roles: {r: {}}}), 'js'), known)
+    const known = {services: {iam: {roles_count: 1}}}, groups = fields => [{places: [], resources: null}, {places: [], resources: [{fields}]}]
+    const withOthers = async (...all) => (await served.withOthers(known, ...all)).results
+    assert.equal(await withOthers(declaration, groups({roles: {r: {}}}), 'js'), known)
     assert.deepEqual(asked, [])
-    assert.deepEqual(plain(await served.withOtherParts(known, declaration, groups({}), 'db')), {services: {iam: {roles_count: 1}, s3: {state: 'complete'}}})
+    assert.deepEqual(plain(await withOthers(declaration, groups({}), 'db')), {services: {iam: {roles_count: 1}, s3: {state: 'complete'}}})
     assert.deepEqual(asked.splice(0), ['services¤s3¤state', 'services¤s3¤gone'])
-    const found = plain(await served.withOtherParts(known, declaration, groups({roles: {r: {}}}), 'db'))
+    const found = plain(await withOthers(declaration, groups({roles: {r: {}}}), 'db'))
     assert.deepEqual(found.services.iam, {roles_count: 1, roles: {r: {name: 'Role'}}})
     assert.deepEqual(known, {services: {iam: {roles_count: 1}}})
+})
+
+test('names of linked resources and of places come from the report server, each list once', async () => {
+    const asked = [], answers = {'services¤iam¤users': {u: {name: 'anna'}}, 'services¤vpc¤regions¤r¤vpcs¤v¤name': 'main'}
+    const served = load(['results', 'dom', 'resource_data', 'resource_values', 'resource_others'], {encodeURIComponent, fetch: async address => {
+        const path = decodeURIComponent(address.split('key=')[1])
+        asked.push(path)
+        return {ok: Object.hasOwn(answers, path), status: Object.hasOwn(answers, path) ? 200 : 404, json: async () => ({data: answers[path]})}
+    }})
+    const users = {type: 'services.iam.users'}, declaration = {sections: [{kind: 'tree', title: 'T'}, {kind: 'fields', fields: [
+        {kind: 'home', label: 'VPC', path: 'vpcs', type: 'services.vpc.regions.id.vpcs'}, {kind: 'each', path: 'members', link: users.type},
+        {kind: 'each', path: 'a', parts: [{kind: 'named', ...users}]}, {kind: 'link', label: 'N', path: 'b', type: 'services.a.named', name: 'n'},
+        {kind: 'link', label: 'I', path: 'b', type: 'services.a.ids', id: true}, {kind: 'link', label: 'G', path: 'gone', type: 'services.a.gone'},
+        {kind: 'link', label: 'P', path: 'b', type: 'services.a.regions.id.vpcs.id.zones.id.c'}]}]}
+    const groups = [{places: [['regions', 'r'], ['vpcs', 'v']], resources: [{fields: {members: ['u'], b: 1}}]}, {places: [['regions', 'r'], ['vpcs', 'w']], resources: []}]
+    const {results: found, homes} = await served.withOthers({services: {}}, declaration, groups, 'db')
+    assert.deepEqual(asked, ['services¤iam¤users', 'services¤vpc¤regions¤r¤vpcs¤v¤name'])
+    assert.deepEqual(plain([found, [...homes]]), [{services: {iam: {users: {u: {name: 'anna'}}}}}, [['services.vpc.regions.r.vpcs.v', 'main']]])
 })

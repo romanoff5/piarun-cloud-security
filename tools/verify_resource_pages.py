@@ -2,11 +2,11 @@
 
     python -B tools/verify_resource_pages.py
 
-The requirement is the list of fields that the former pages show, tests/data/page-fields.json. Synthetic AWS reports only.
+tools/verify_page_fields.py compares the fields of every type with the former pages. Synthetic AWS reports only.
 """
-import contextlib
-import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import re
 import sys
 import tempfile
 
@@ -16,12 +16,15 @@ sys.path.insert(0, str(ROOT))
 from tools.report_frame_checks import check, equal  # noqa: E402
 from tools.report_server import served  # noqa: E402
 from tools.resource_page_checks import (  # noqa: E402
-    QUEUES, REGION, SNAPSHOTS, SUBNETS, TOPICS, every_field, hostile_values, not_read, states, text_of)
+    QUEUES, REGION, SNAPSHOTS, SUBNETS, TOPICS, hostile_values, not_read, read_scripts, states, text_of)
 from tools.storage_page_checks import (  # noqa: E402
-    both_themes, hostile_storage, malformed_values, names_from_server, rich_bucket, storage_types, words_for_gaps)
+    both_themes, names_from_server, rich_bucket, storage_types, words_for_gaps)
 from tools.verify_old_pages import opened, results_of  # noqa: E402
 from tools.verify_report_e2e import _launch  # noqa: E402
 
+# With the parts that only some pages have: lists in lists, closed documents, links, tables and values of other services.
+ONE_OF_EACH_KIND = ('services.ec2.regions.id.vpcs.id.security_groups', 'services.iam.permissions', 'services.vpc.regions.id.vpcs.id.network_acls')
+SERVICES = ['sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3', 'iam', 'backup']
 NO_RESOURCE = 'The report has no details for this page.'
 
 
@@ -70,51 +73,70 @@ def broken_declarations(page):
     check('Region: eu-west-1' in text_of(page, TOPICS), 'no page without the file of the declarations')
 
 
-def from_server(browser, file, stored, problems, results):
-    """The same pages from the report server, also if it refuses to send all resources at once."""
-    with served(stored) as url:
+# Days since a moment of the scan. The two reports are some seconds apart.
+AGE = re.compile(r'\d+\.\d{3,}')
+
+
+def same_from_server(made, results, types):
+    """The pages from the report server have the same text as from a file, also if it refuses to send all resources at once."""
+    from playwright.sync_api import sync_playwright
+    problems = []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, sync_playwright() as playwright, \
+            served(made['server']) as url:
+        browser = _launch(playwright, profile)
+        file = opened(browser, made['file'].as_uri(), problems)
         for limited in (False, True):
             page = opened(browser, url, problems)
             if limited:
                 page.route('**/full?key=*topics', lambda route: route.fulfill(status=413))
-            for path in (TOPICS, *storage_types()):
-                equal(text_of(page, path), text_of(file, path), f'{path} from the server')
-            if not limited:
+            for path in types if not limited else [path for path in types if path in (TOPICS, *storage_types())]:
+                texts = [AGE.sub('days', text_of(tab, path)) for tab in (page, file)]
+                equal(texts[0], texts[1], f'{path} from the server')
+            if not limited and TOPICS in types:
                 names_from_server(page, results)
             page.close()
+        browser.close()
+    equal(problems, [], 'requests to others')
 
 
-def main():
+def from_file(made, results):
+    """Values of these pages depend on which services were read, so this scan has only SERVICES."""
     from playwright.sync_api import sync_playwright
-    from tests.pages.reports import generated, refused
-    services = ['sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3', 'iam', 'backup']
-    with tempfile.TemporaryDirectory(prefix='resource-pages-', ignore_cleanup_errors=True) as directory, \
-            contextlib.ExitStack() as stack:
-        made = []
-        for name, scan in (('file', lambda target: generated(target, services)), ('refused', refused), (
-                'server', lambda target: generated(target, services, result_format='sqlite'))):
-            target = Path(directory) / name
-            target.mkdir()
-            scan(target)
-            made.append(next(target.glob('*.html')))
-        browser, problems = _launch(stack.enter_context(sync_playwright()), Path(directory) / 'browser'), []
-        page, results = opened(browser, made[0].as_uri(), problems), results_of(made[0])
+    problems = []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, sync_playwright() as playwright:
+        browser = _launch(playwright, profile)
+        page = opened(browser, made['some'].as_uri(), problems)
         page.set_default_timeout(10000)
-        number = every_field(page, results)
+        read_scripts(page)
         states(page, results)
         places(page, results)
         controls(page)
-        from_server(browser, page, made[2], problems, results)
-        malformed_values(page, results)
         words_for_gaps(page, results)
-        both_themes(page, '.'.join([*rich_bucket(page), 'view']))
+        both_themes(page, ['.'.join([*rich_bucket(page), 'view']), *ONE_OF_EACH_KIND])
         hostile_values(page)
-        hostile_storage(page, results)
         broken_declarations(page)
-        not_read(opened(browser, made[1].as_uri(), problems))
+        not_read(opened(browser, made['refused'].as_uri(), problems))
         browser.close()
     equal(problems, [], 'requests to others')
-    print(f'Resource pages: {number} types PASSED')
+
+
+def main():
+    from piarun.report.resource_types import read_declarations
+    from tests.pages.fields import example
+    from tests.pages.reports import refused, written
+    with tempfile.TemporaryDirectory(prefix='resource-pages-', ignore_cleanup_errors=True) as directory:
+        made = written(Path(directory), {'some': (SERVICES, {}), 'file': (None, {}), 'server': (None, {'result_format': 'sqlite'})})
+        (target := Path(directory) / 'refused').mkdir()
+        refused(target)
+        made['refused'] = next(target.glob('*.html'))
+        results = results_of(made['file'])
+        types = [path for path in read_declarations()['aws'] if example(results, path)]
+        with ThreadPoolExecutor(4) as executor:
+            work = [executor.submit(from_file, made, results_of(made['some'])),
+                    *(executor.submit(same_from_server, made, results, types[part::3]) for part in range(3))]
+            for done in work:
+                done.result()
+    print(f'Resource pages: values, addresses, themes, and {len(types)} types from the report server PASSED')
 
 
 if __name__ == '__main__':

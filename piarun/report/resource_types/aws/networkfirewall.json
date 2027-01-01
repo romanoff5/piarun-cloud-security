@@ -1,0 +1,36 @@
+{
+  "services.networkfirewall.regions.id.firewalls": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.networkfirewall.regions.id.policies": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.networkfirewall.regions.id.rule_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.networkfirewall.regions": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "text", "label": "Firewalls", "path": "firewalls_count"},
+        {"kind": "text", "label": "Policies", "path": "policies_count"},
+        {"kind": "text", "label": "Rule groups", "path": "rule_groups_count"}]},
+      {"kind": "fields", "title": "Collection status", "fields": [
+        {"kind": "each", "path": "collection", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  }
+}

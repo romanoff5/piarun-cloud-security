@@ -4,11 +4,13 @@
 
 The same report also has the former pages. Their files are the requirement. Synthetic AWS reports only.
 """
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import csv
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 
@@ -21,7 +23,11 @@ from tools.resource_page_checks import QUEUES, REGION, SUBNETS, TOPICS  # noqa: 
 from tools.verify_old_pages import READ, opened, results_of  # noqa: E402
 from tools.verify_report_e2e import _launch  # noqa: E402
 
-PLACES = ('Region', 'VPC')
+TABLES = ('id', 'advanced', 'organization', 'summaries')
+# The former pages took these for lists, and their files had the letters of the values.
+NO_FORMER_FILE = ('services.iam.password_policy', 'services.identitycenter.organization_coverage')
+EVERY_FORM = ('sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3')
+PLACES = {'regions': 'Region', 'vpcs': 'VPC'}
 FORMER = """async path => {
     const files = {}
     for (const format of ['CSV', 'JSON']) {
@@ -44,24 +50,41 @@ ODD = """() => {
 }"""
 
 
-def addresses(results):
-    """The three forms of an address for each type: all resources, those of a place, and a single one."""
+def addresses(results, where):
+    """Each type: all resources, and a single one. The services of EVERY_FORM also have the resources of each place."""
     from piarun.report.resource_types import read_declarations
     from tests.pages.fields import example
     for path in read_declarations()['aws']:
-        names, parts = example(results, path), path.split('.')
+        if not (names := example(results, path)):
+            continue
+        parts = path.split('.')
         places = [number for number, part in enumerate(parts) if part == 'id']
         yield path
-        yield from ('.'.join([*names[:number + 1], *parts[number + 1:]]) for number in places)
-        yield '.'.join([*names, 'view'])
+        if '.'.join(names) == path:  # A page about one object.
+            continue
+        every_form = parts[1] in EVERY_FORM
+        if every_form:
+            yield from ('.'.join([*names[:number + 1], *parts[number + 1:]]) for number in places)
+        if every_form or where == 'file':  # The report server sends the same resource for all of them.
+            yield '.'.join([*names, 'view'])
 
 
-def content(text, name):
-    """What of a file is compared with the former one: everything except the places of each resource, which only a new one has."""
+def table(text, name):
+    """(names of the columns, rows) of a file. In JSON each resource has its own names."""
     if name == 'JSON':
-        return [{key: value for key, value in resource.items() if key not in PLACES} for resource in json.loads(text)]
-    rows = list(csv.reader(io.StringIO(text)))
-    return [[cell for column, cell in zip(rows[0], row, strict=True) if column not in PLACES] for row in rows]
+        resources = json.loads(text)
+        return list(dict.fromkeys(field for resource in resources for field in resource)), resources
+    columns, *rows = csv.reader(io.StringIO(text))
+    return columns, [dict(zip(columns, row, strict=True)) for row in rows]
+
+
+def without_places(new, former, address):
+    """The rows of a new file without the places of each resource, which the former one does not have."""
+    parts = ['address', *(PLACES.get(part, part) for part in address.split('.'))]
+    added = {name for name in new[0] if name not in former[0]}
+    check({name.removesuffix(' (place)') for name in added} <= set(parts), f'{address}: {added} are no places')
+    return [name for name in new[0] if name not in added], [
+        {name: value for name, value in row.items() if name not in added} for row in new[1]]
 
 
 def saved(page, address):
@@ -75,16 +98,22 @@ def same_as_former(page, paths, where):
     for address in paths:
         new, former = saved(page, address), page.evaluate(FORMER, address)
         equal(sorted(new), ['CSV', 'JSON'], f'{where}: files of {address}')
+        if address in NO_FORMER_FILE:
+            check(len(json.loads(new['JSON'][1])) == 1, f'{where}: {address} is one object')
+            continue
         for name, (file, text, media) in former.items():
             check(right_name(new[name][0], file, address), f'{where}: the name {new[name][0]} instead of {file}')
-            equal(content(new[name][1], name), content(text, name), f'{where}: {name} of {address}')
+            before = table(text, name)
+            equal(without_places(table(new[name][1], name), before, address), before, f'{where}: {name} of {address}')
         equal(new['JSON'][2], former['JSON'][2], f'{where}: kind of {address}')
 
 
 def right_name(new, former, address):
-    """Whether the name of a file has the service, the type and what the former name says: the last place, or "id" for any."""
+    """Whether the name of a file has the service, the type and what the former name says: the last place, or "id" for any.
+    TABLES have more than one type. The new name has the type instead. Some names are too long, or no system takes them."""
     [service, *_], (place, _, ending) = address.split('.')[1:], former.rpartition('.')
-    return new.startswith(service + '-') and new.endswith('.' + ending) and (place == 'id' or place in new)
+    return new.startswith(service + '-') and new.endswith('.' + ending) and (
+        place in TABLES or re.sub(r'[^\w.-]', '_', place)[:20] in new)
 
 
 def odd_values(page, results):
@@ -122,29 +151,36 @@ def without_a_part(page):
     check('This page cannot be shown.' in text and f'topics.{last}' in text and '500' in text, text)
 
 
-def main():
+def checked(made, paths, where, more):
+    """Compares the files of these addresses in a browser of their own. more: other checks in this report."""
     from playwright.sync_api import sync_playwright
-    from tests.pages.reports import generated
-    services, made = ['sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3'], {}
-    with tempfile.TemporaryDirectory(prefix='resource-files-', ignore_cleanup_errors=True) as directory, \
-            contextlib.ExitStack() as stack:
-        for name, options in {'file': {}, 'server': {'result_format': 'sqlite'}}.items():
-            (target := Path(directory) / name).mkdir()
-            generated(target, services, **options)
-            made[name] = next(target.glob('*.html'))
-        browser, problems = _launch(stack.enter_context(sync_playwright()), Path(directory) / 'browser'), []
-        results = results_of(made['file'])
-        page = opened(browser, made['file'].as_uri(), problems)
-        paths = list(addresses(results))
-        same_as_former(page, paths, 'file')
-        places(page, results)
-        odd_values(page, results)
-        other = opened(browser, stack.enter_context(served(made['server'])), problems)
-        same_as_former(other, paths, 'server')
-        without_a_part(other)
+    problems = []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile, contextlib.ExitStack() as stack:
+        browser = _launch(stack.enter_context(sync_playwright()), Path(profile))
+        address = made.as_uri() if where == 'file' else stack.enter_context(served(made))
+        page = opened(browser, address, problems)
+        same_as_former(page, paths, where)
+        for check_more in more:
+            check_more(page)
         browser.close()
     equal(problems, [], 'requests to others')
-    print(f'Resource files: {len(paths)} addresses from a file and from the report server PASSED')
+
+
+def main():
+    from tests.pages.reports import written
+    with tempfile.TemporaryDirectory(prefix='resource-files-', ignore_cleanup_errors=True) as directory:
+        made = written(Path(directory), {'file': (None, {}), 'server': (None, {'result_format': 'sqlite'})})
+        results = results_of(made['file'])
+        paths = {where: list(addresses(results, where)) for where in made}
+        more = {('file', 0): [lambda page: places(page, results), lambda page: odd_values(page, results)],
+                ('server', 0): [without_a_part]}
+        browsers = {'file': 1, 'server': 3}  # The server takes longer.
+        with ThreadPoolExecutor(4) as executor:
+            work = [executor.submit(checked, made[where], paths[where][part::number], where, more.get((where, part), ()))
+                    for where, number in browsers.items() for part in range(number)]
+            for done in work:
+                done.result()
+    print(f'Resource files: {sum(map(len, paths.values()))} addresses from a file and from the report server PASSED')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,29 @@
+{
+  "services.stepfunctions.regions.id.state_machines": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Type", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "status", "before": "; status: "},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "text", "label": "Description", "path": "description"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "code", "label": "Role", "path": "role_arn"},
+        {"kind": "line", "label": "Logging", "parts": [
+          {"kind": "code", "path": "logging_status"},
+          {"kind": "code", "path": "log_level", "before": ", level "},
+          {"kind": "entries", "path": "log_destinations", "when": "log_destinations", "before": " "}]},
+        {"kind": "code", "label": "Input and output of executions in the logs", "path": "execution_data_logging"},
+        {"kind": "choice", "label": "X-Ray tracing", "path": "xray_tracing", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "line", "label": "Encryption", "parts": [
+          {"kind": "code", "path": "encryption_type"},
+          {"kind": "code", "path": "kms_key_id", "when": "kms_key_id", "before": " "}]}]}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["type", "description", "role_arn", "log_level", "log_destinations", "execution_data_logging", "xray_tracing", "encryption_type", "kms_key_id"]}
+    ]
+  }
+}

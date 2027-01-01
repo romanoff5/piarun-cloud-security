@@ -1,0 +1,37 @@
+{
+  "services.cloudtrail.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "present", "label": "Configured", "path": "trails", "yes": "True", "no": "False"}]},
+      {"kind": "fields", "title": "Trails", "count": "trails_count", "fields": [
+        {"kind": "each", "path": "trails", "parts": [{"kind": "named", "type": "services.cloudtrail.regions.id.trails", "name": "name"}]}]}
+    ],
+    "unread": []
+  },
+  "services.cloudtrail.regions.id.trails": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Organization Trail", "path": "is_organization_trail"},
+        {"kind": "choice", "label": "Logging", "path": "IsLogging", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "date", "label": "Start Logging Time", "path": "StartLoggingTime"},
+        {"kind": "date", "label": "Stop Logging Time", "path": "StopLoggingTime"},
+        {"kind": "choice", "label": "Multi Region", "path": "IsMultiRegionTrail", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "choice", "label": "Management Events", "path": "ManagementEventsEnabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "choice", "label": "Data Events", "path": "DataEventsEnabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "choice", "label": "Include Global Services", "path": "IncludeGlobalServiceEvents", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "line", "label": "Destination S3 Bucket Name", "parts": [
+          {"kind": "link", "path": "bucket_id", "type": "services.s3.buckets", "name": "S3BucketName"},
+          {"kind": "code", "path": "S3KeyPrefix", "when": "S3KeyPrefix", "before": "/"}]},
+        {"kind": "choice", "label": "Log File Validation Enabled", "path": "LogFileValidationEnabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "KMS Key", "path": "KmsKeyId"},
+        {"kind": "date", "label": "Latest CloudWatch Logs Delivery Time", "path": "LatestCloudWatchLogsDeliveryTime"}]}
+    ],
+    "unread": [
+      {"fields": ["IsLogging", "ManagementEventsEnabled", "DataEventsEnabled"]}
+    ]
+  }
+}

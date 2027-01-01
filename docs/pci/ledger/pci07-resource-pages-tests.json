@@ -5,7 +5,9 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/test_resource_types.py",
+    "tests/contract/viewer/fake_document.js",
     "tests/contract/viewer/resource_files.test.js",
+    "tests/contract/viewer/resource_kinds.test.js",
     "tests/contract/viewer/resources.test.js"
   ],
   "sources": [
@@ -43,23 +45,39 @@
       "type": "local-code",
       "reference": "piarun/providers/aws, collectors of S3, DynamoDB, ElastiCache, RDS and Redshift, and their tests",
       "used_for": "Which fields are stored only in some accounts, and which status says that a value could not be read (step 4)"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, sections Steps and Result of steps 5 to 9; decisions E-106 (D: own templates may be read, F: a list of fields for pages without details) and E-110",
+      "used_for": "The other 135 types, and the order and words of their fields"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of every type in a browser with synthetic results, each value changed, empty fields filled, from a file and from the report server",
+      "used_for": "Labels, order, form of values, sections, links, conditions (steps 5 to 8)"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, all collectors and steps, and their tests",
+      "used_for": "Names of fields that only some accounts have, and which status says that a value could not be read (steps 5 to 8)"
     }
   ],
   "decisions": [
     "tools/verify_resource_pages.py changes one value at a time and compares the text, as tests/pages/fields.js does for the former pages. It fails for a field that is nowhere",
     "The list of kinds is written again in the Python test, so a new kind is a decision and not an accident",
     "tools/verify_resource_files.py takes the files of the former pages, which are in the same report, as the expected result",
-    "tests/contract/test_resource_types.py names the 14 types of step 4, so a type cannot lose its declaration without a failure",
-    "tools/old_page_differences.py lists every visible difference of the new pages by type. Any other one is a failure of tools/verify_old_pages.py"
+    "tools/old_page_differences.py lists every visible difference of the new pages by type. Any other one is a failure of tools/verify_old_pages.py",
+    "tests/contract/test_resource_types.py compares the declared types with the menu, so no type can be without a page. A declared field has to be in a field list or a word of the collectors",
+    "tools/verify_page_fields.py compares the fields and the words of every page with the former one, puts values of a wrong form and hostile texts into every field, and tools/page_words.py names what a page may leave out"
   ],
   "author": {
     "responsible": "Repository owner",
     "tool": "Claude Code (Claude Opus 5.6)",
-    "input": "Ticket 42, steps 2 to 4, and the named sources"
+    "input": "Ticket 42, steps 2 to 9, and the named sources"
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer"
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer In steps 5 to 9 the same holds as for the component."
   },
   "reviewer": "pending",
   "limits": "What needs a browser is checked by tools/verify_resource_pages.py, which the gate report_frame of the CI starts"

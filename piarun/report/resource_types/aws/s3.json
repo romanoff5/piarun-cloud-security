@@ -22,8 +22,7 @@
           {"kind": "entries", "path": "object_write_logging_trails", "before": " ", "when": "object_write_logging_trails"}]},
         {"kind": "line", "label": "CloudTrail object-level read logging", "parts": [
           {"kind": "code", "path": "object_read_logging_status"},
-          {"kind": "entries", "path": "object_read_logging_trails", "before": " ", "when": "object_read_logging_trails"}]}
-      ]},
+          {"kind": "entries", "path": "object_read_logging_trails", "before": " ", "when": "object_read_logging_trails"}]}]},
       {"kind": "fields", "title": "P3-B: critical bucket Object Lock policy", "fields": [
         {"kind": "code", "label": "Tag inventory", "path": "tag_collection_status"},
         {"kind": "code", "label": "Object Lock required by explicit tag", "path": "object_lock_requirement"},
@@ -32,33 +31,25 @@
           {"kind": "code", "path": "object_lock_default_retention_status"},
           {"kind": "text", "path": "object_lock_default_mode", "before": ", mode: "},
           {"kind": "text", "path": "object_lock_default_days", "before": ", days: "}]},
-        {"kind": "note", "text": "Existing object versions, legal holds and restore testing are not validated by this rule."}
-      ]},
+        {"kind": "note", "text": "Existing object versions, legal holds and restore testing are not validated by this rule."}]},
       {"kind": "fields", "title": "Public Access Block Configuration", "fields": [
         {"kind": "choice", "label": "Ignore Public ACLs", "path": "public_access_block_configuration.IgnorePublicAcls", "yes": "Enabled", "no": "Disabled"},
         {"kind": "choice", "label": "Block Public Policies", "path": "public_access_block_configuration.BlockPublicPolicy", "yes": "Enabled", "no": "Disabled"},
         {"kind": "choice", "label": "Block Public ACLs", "path": "public_access_block_configuration.BlockPublicAcls", "yes": "Enabled", "no": "Disabled"},
-        {"kind": "choice", "label": "Restrict Public Buckets", "path": "public_access_block_configuration.RestrictPublicBuckets", "yes": "Enabled", "no": "Disabled"}
-      ]},
+        {"kind": "choice", "label": "Restrict Public Buckets", "path": "public_access_block_configuration.RestrictPublicBuckets", "yes": "Enabled", "no": "Disabled"}]},
       {"kind": "document", "title": "Bucket Policy", "path": "policy"},
       {"kind": "table", "title": "Bucket ACLs", "path": "grantees", "columns": [
         {"kind": "text", "label": "Grantee", "path": "DisplayName"},
         {"kind": "choice", "label": "List", "path": "permissions.read", "yes": "✓", "no": "✗"},
         {"kind": "choice", "label": "Upload/Delete", "path": "permissions.write", "yes": "✓", "no": "✗"},
         {"kind": "choice", "label": "View Permissions", "path": "permissions.read_acp", "yes": "✓", "no": "✗"},
-        {"kind": "choice", "label": "Edit Permissions", "path": "permissions.write_acp", "yes": "✓", "no": "✗"}
-      ]},
+        {"kind": "choice", "label": "Edit Permissions", "path": "permissions.write_acp", "yes": "✓", "no": "✗"}]},
       {"kind": "fields", "fields": [
         {"kind": "note", "text": "Users, groups and roles below have an IAM policy that can apply to this bucket. This is not proof of access: denials, conditions, the bucket policy, permissions boundaries and the organization are not checked."},
-        {"kind": "line", "label": "Incomplete", "when": "iam_policies_unread", "parts": [
-          {"kind": "text", "path": "iam_policies_unread", "after": " IAM policies could not be read."}]}
-      ]},
-      {"kind": "holders", "title": "Groups with an IAM policy for this bucket", "path": "groups", "label": "Groups",
-        "type": "services.iam.groups", "policies": "services.iam.policies"},
-      {"kind": "holders", "title": "Roles with an IAM policy for this bucket", "path": "roles", "label": "Roles",
-        "type": "services.iam.roles", "policies": "services.iam.policies"},
-      {"kind": "holders", "title": "Users with an IAM policy for this bucket", "path": "users", "label": "Users",
-        "type": "services.iam.users", "policies": "services.iam.policies"},
+        {"kind": "line", "label": "Incomplete", "when": "iam_policies_unread", "parts": [{"kind": "text", "path": "iam_policies_unread", "after": " IAM policies could not be read."}]}]},
+      {"kind": "holders", "title": "Groups with an IAM policy for this bucket", "path": "groups", "label": "Groups", "type": "services.iam.groups", "policies": "services.iam.policies"},
+      {"kind": "holders", "title": "Roles with an IAM policy for this bucket", "path": "roles", "label": "Roles", "type": "services.iam.roles", "policies": "services.iam.policies"},
+      {"kind": "holders", "title": "Users with an IAM policy for this bucket", "path": "users", "label": "Users", "type": "services.iam.users", "policies": "services.iam.policies"},
       {"kind": "fields", "title": "Cross-service coverage (M10-Q)", "fields": [
         {"kind": "text", "label": "AWS Backup evidence", "path": "m10q_backup.state"},
         {"kind": "scan", "label": "Bucket census", "path": "services.s3.bucket_inventory_status"},
@@ -83,40 +74,176 @@
           {"kind": "text", "path": "m10q_backup.operational_rpo.latest_available_point_at", "before": "; latest point: "},
           {"kind": "text", "path": "m10q_backup.operational_rpo.age_minutes", "before": "; age (minutes): "}]},
         {"kind": "text", "label": "Latest completed backup job", "path": "m10q_backup.last_completed_job_at"},
-        {"kind": "each", "label": "Reason", "path": "m10q_backup.reasons", "when": "m10q_backup.reasons"}
-      ]},
+        {"kind": "each", "label": "Completed job", "path": "m10q_backup.completed_job_ids", "when": "m10q_backup.completed_job_ids"},
+        {"kind": "each", "label": "Recovery point resource", "path": "m10q_backup.recovery_point_arns", "when": "m10q_backup.recovery_point_arns"},
+        {"kind": "each", "label": "Reason", "path": "m10q_backup.reasons", "when": "m10q_backup.reasons"}]},
       {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
         {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
         {"kind": "code", "label": "Cross-account policy/grant", "path": "p5d_cross_account_status", "when": "p5d_cross_account_status"},
         {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
           {"kind": "text", "path": "type"},
           {"kind": "text", "path": "verification", "before": " — "},
-          {"kind": "text", "path": "confidence", "before": " (confidence ", "after": ")"}],
-          "fields": [
-            {"kind": "code", "label": "Source", "path": "source"},
-            {"kind": "code", "label": "Target", "path": "target"},
-            {"kind": "code", "label": "Action", "path": "action"},
-            {"kind": "text", "label": "Evidence", "path": "basis"},
-            {"kind": "line", "label": "Edge", "parts": [
-              {"kind": "code", "path": "id"},
-              {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
-              {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+          {"kind": "text", "path": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
         {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
-        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}
-      ]}
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]}
     ],
     "unread": [
-      {"fields": ["region", "versioning_status_enabled", "version_mfa_delete_enabled", "default_encryption_enabled", "secure_transport_enabled",
-        "tags", "policy_is_public", "public_access_block_configuration.IgnorePublicAcls", "public_access_block_configuration.BlockPublicPolicy",
-        "public_access_block_configuration.BlockPublicAcls", "public_access_block_configuration.RestrictPublicBuckets",
-        "bucket_public_access_block_configuration"]},
+      {"fields": ["region", "versioning_status_enabled", "version_mfa_delete_enabled", "default_encryption_enabled", "secure_transport_enabled", "tags", "policy_is_public", "public_access_block_configuration.IgnorePublicAcls", "public_access_block_configuration.BlockPublicPolicy", "public_access_block_configuration.BlockPublicAcls", "public_access_block_configuration.RestrictPublicBuckets", "bucket_public_access_block_configuration"]},
       {"empty": true, "fields": ["web_hosting_enabled"]},
       {"status": "encryption_evidence", "read": ["api", "aws_baseline"], "fields": ["default_encryption_algorithm", "default_encryption_key"]},
       {"status": "policy_collection_status", "read": ["success", "absent"], "fields": ["policy"]},
       {"status": "acl_collection_status", "read": ["success"], "fields": ["grantees"]},
       {"status": "log_delivery_status", "read": ["configured", "none"], "fields": ["log_delivery_destinations"]},
-      {"status": "object_lock_default_retention_status", "read": ["configured", "missing", "not_applicable"],
-        "fields": ["object_lock_default_mode", "object_lock_default_days"]}
+      {"status": "object_lock_default_retention_status", "read": ["configured", "missing", "not_applicable"], "fields": ["object_lock_default_mode", "object_lock_default_days"]}
     ]
+  },
+  "services.s3.advanced.multi_region_access_points": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Multi-Region Access Point", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "text", "label": "Policy status", "path": "policy_status"},
+        {"kind": "text", "label": "Policy is public (review, not proof of access)", "path": "policy_public"},
+        {"kind": "text", "label": "Detail collection complete", "path": "detail_complete"},
+        {"kind": "text", "label": "MRAP status", "path": "Status"},
+        {"kind": "list", "label": "Regions", "fields": [
+          {"kind": "each", "path": "Regions", "parts": [
+            {"kind": "text", "path": "Bucket"},
+            {"kind": "text", "path": "Region", "before": " (", "after": ")"}]}]},
+        {"kind": "text", "label": "Public policy review", "path": "public_policy_review"},
+        {"kind": "text", "label": "M10-Q bucket target status", "path": "m10q_bucket_target_status"},
+        {"kind": "each", "label": "Bucket", "path": "m10q_bucket_targets", "parts": [
+          {"kind": "code", "path": "bucket"},
+          {"kind": "text", "path": "region", "before": "; Region: "},
+          {"kind": "text", "path": "status", "before": "; census match: "}]}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.access_grants": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Access Grant", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "AccessGrantArn"},
+        {"kind": "line", "label": "Grantee", "parts": [
+          {"kind": "text", "path": "Grantee.GranteeType"},
+          {"kind": "text", "path": "Grantee.GranteeIdentifier", "before": " / "}]},
+        {"kind": "text", "label": "Permission", "path": "Permission"},
+        {"kind": "code", "label": "Grant scope", "path": "GrantScope"},
+        {"kind": "text", "label": "Broad write review", "path": "broad_write_review"},
+        {"kind": "text", "label": "M10-Q location link", "path": "m10q_bucket_target.location_linked"},
+        {"kind": "text", "label": "Bucket resolution", "path": "m10q_bucket_target.status"},
+        {"kind": "code", "label": "Bucket target", "path": "m10q_bucket_target.target_bucket"},
+        {"kind": "code", "label": "Location scope", "path": "m10q_bucket_target.location_scope"}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.access_grants_instances": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Access Grants access_grants_instances", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "AccessGrantsInstanceArn"},
+        {"kind": "line", "label": "Identity Center", "parts": [
+          {"kind": "code", "path": "IdentityCenterArn"},
+          {"kind": "code", "path": "IdentityCenterInstanceArn"}]}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.access_grants_locations": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Access Grants access_grants_locations", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "AccessGrantsLocationArn"},
+        {"kind": "code", "label": "Scope", "path": "LocationScope"},
+        {"kind": "code", "label": "IAM role", "path": "IAMRoleArn"},
+        {"kind": "text", "label": "M10-Q bucket resolution", "path": "m10q_bucket_target.status"},
+        {"kind": "code", "label": "Bucket target", "path": "m10q_bucket_target.target_bucket"}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.access_points": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Access Point", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "AccessPointArn"},
+        {"kind": "code", "label": "Bucket", "path": "Bucket"},
+        {"kind": "text", "label": "Account", "path": "BucketAccountId"},
+        {"kind": "text", "label": "Network origin", "path": "NetworkOrigin"},
+        {"kind": "text", "label": "Policy status", "path": "policy_status"},
+        {"kind": "text", "label": "Policy is public (review, not proof of access)", "path": "policy_public"},
+        {"kind": "text", "label": "Detail collection complete", "path": "detail_complete"},
+        {"kind": "text", "label": "VPC", "path": "VpcConfiguration.VpcId"},
+        {"kind": "text", "label": "Public policy review", "path": "public_policy_review"},
+        {"kind": "code", "label": "Correlated bucket", "path": "m10q_bucket_target.target_bucket"},
+        {"kind": "text", "label": "Bucket resolution", "path": "m10q_bucket_target.status"},
+        {"kind": "text", "label": "Bucket listing completeness", "path": "m10q_bucket_target.bucket_listing_status"}]},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "Cross-account policy/grant", "path": "p5d_cross_account_status", "when": "p5d_cross_account_status"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.directory_access_points": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Express directory access point", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "AccessPointArn"},
+        {"kind": "code", "label": "Bucket", "path": "Bucket"},
+        {"kind": "text", "label": "Account", "path": "BucketAccountId"},
+        {"kind": "text", "label": "Network origin", "path": "NetworkOrigin"},
+        {"kind": "text", "label": "Policy status", "path": "policy_status"},
+        {"kind": "text", "label": "Policy is public (review, not proof of access)", "path": "policy_public"},
+        {"kind": "text", "label": "Detail collection complete", "path": "detail_complete"},
+        {"kind": "text", "label": "Scope verified", "path": "scope_verified"},
+        {"kind": "line", "label": "Scope permissions", "parts": [{"kind": "entries", "path": "scope.Permissions"}]},
+        {"kind": "text", "label": "Directory bucket resolution", "path": "m10q_bucket_target.status"},
+        {"kind": "code", "label": "Directory target", "path": "m10q_bucket_target.target_bucket"},
+        {"kind": "text", "label": "Directory census complete", "path": "m10q_bucket_target.directory_bucket_inventory_complete"}]}
+    ],
+    "unread": []
+  },
+  "services.s3.advanced.regions.id.directory_buckets": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "S3 Express directory bucket", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "BucketArn"},
+        {"kind": "text", "label": "Policy status", "path": "policy_status"},
+        {"kind": "text", "label": "Detail collection complete", "path": "detail_complete"},
+        {"kind": "text", "label": "Bucket region", "path": "BucketRegion"},
+        {"kind": "text", "label": "Policy evidence", "path": "policy_status"},
+        {"kind": "text", "label": "Encryption evidence verified", "path": "encryption_verified"},
+        {"kind": "note", "text": "End-to-end security: not evaluated"},
+        {"kind": "text", "label": "M10-Q backup support verified", "path": "m10q_backup_support_verified"},
+        {"kind": "text", "label": "M10-Q backup coverage", "path": "m10q_backup_coverage_status"},
+        {"kind": "each", "label": "Directory Access Point", "path": "m10q_access_points", "when": "m10q_access_points"}]}
+    ],
+    "unread": []
   }
 }

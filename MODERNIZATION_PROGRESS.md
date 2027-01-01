@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## All AWS resource pages of `piarun` (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. Not in `main` yet: the owner has to approve 17 visible differences.
+- Before: 133 types come from the former templates, and 20 of them show names only. After: all from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages.
+- New gate `tools/verify_page_fields.py` in `report_frame`: fields, words, values of a wrong form and hostile texts for 149 types. Two fields of the S3 page that step 4 had left to "All fields" have their lines again.
+- Inherited lines: 38,103 as before. The former templates stay (step 10), by decision of the owner of the same day.
+- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, `verify_old_pages.py` with 593 addresses, `verify_page_fields.py` with 149 types, `verify_resource_pages.py` with 146 types, `verify_resource_files.py` with 565 addresses, and the budgets for 300, 1,500 and 6,000 resources. The full suite, Linux and the reference images have not run.
+- Rollback: revert the commit. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
 ## Storage and database pages of `piarun` (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated at `9f710e366` and published with steps 1 to 3 as a checkpoint, with `[skip ci]` on request of the owner.

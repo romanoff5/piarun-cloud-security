@@ -1,0 +1,94 @@
+{
+  "services.macie.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "text", "label": "Macie status", "path": "session_status"},
+        {"kind": "text", "label": "Macie verified", "path": "session_verified"},
+        {"kind": "code", "label": "Macie status source", "path": "session_status_source"},
+        {"kind": "code", "label": "Service role", "path": "service_role"},
+        {"kind": "line", "label": "Session created / updated", "parts": [
+          {"kind": "text", "path": "session_created_at"},
+          {"kind": "text", "path": "session_updated_at", "before": " / "}]},
+        {"kind": "text", "label": "Automated discovery", "path": "automated_discovery_status"},
+        {"kind": "text", "label": "Automated discovery verified", "path": "automated_discovery_verified"},
+        {"kind": "text", "label": "Automated discovery last config update", "path": "automated_discovery_updated_at"},
+        {"kind": "text", "label": "Classification scope ID", "path": "classification_scope_id"},
+        {"kind": "text", "label": "Auto enable org members", "path": "auto_enable_org_members"},
+        {"kind": "line", "label": "Excluded buckets", "parts": [{"kind": "entries", "path": "excluded_bucket_names"}]},
+        {"kind": "text", "label": "No classification configured (review)", "path": "no_classification_configured"},
+        {"kind": "line", "label": "Classification jobs", "parts": [
+          {"kind": "text", "path": "jobs_count"},
+          {"kind": "text", "path": "jobs_complete", "before": " (complete: ", "after": ")"}]},
+        {"kind": "line", "label": "Discovered S3 buckets", "parts": [
+          {"kind": "text", "path": "buckets_count"},
+          {"kind": "text", "path": "buckets_complete", "before": " (complete: ", "after": ")"}]},
+        {"kind": "text", "label": "Coverage assessment status", "path": "coverage_assessment_status"}]}
+    ],
+    "unread": []
+  },
+  "services.macie.regions.id.buckets": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Bucket ARN", "path": "bucket_arn"},
+        {"kind": "text", "label": "Account", "path": "account_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Coverage", "path": "coverage_status"},
+        {"kind": "text", "label": "Review required", "path": "review_required"},
+        {"kind": "text", "label": "Automated monitoring", "path": "auto_monitoring_status"},
+        {"kind": "text", "label": "Defined in classification job", "path": "job_defined"},
+        {"kind": "text", "label": "Periodically monitored by job", "path": "job_monitored"},
+        {"kind": "text", "label": "Last job ID", "path": "last_job_id"},
+        {"kind": "text", "label": "Linked job evidence", "path": "job_execution_evidence_status"},
+        {"kind": "text", "label": "Classification results verified", "path": "classification_results_verified"},
+        {"kind": "line", "when": "classification_evidence_note", "parts": [{"kind": "text", "path": "classification_evidence_note"}]},
+        {"kind": "line", "label": "Last job run / age days", "parts": [
+          {"kind": "text", "path": "last_job_run_at"},
+          {"kind": "text", "path": "last_job_age_days", "before": " / "}]},
+        {"kind": "line", "label": "Last automated discovery / age days", "parts": [
+          {"kind": "text", "path": "last_automated_discovery_at"},
+          {"kind": "text", "path": "last_automated_age_days", "before": " / "}]},
+        {"kind": "text", "label": "Last Macie inventory refresh", "path": "last_inventory_update"},
+        {"kind": "line", "label": "Classifiable objects", "parts": [
+          {"kind": "text", "path": "classifiable_object_count"},
+          {"kind": "text", "path": "object_count", "before": "; total objects: "}]},
+        {"kind": "text", "label": "Error code", "path": "error_code"},
+        {"kind": "text", "label": "Error message", "path": "error_message"},
+        {"kind": "note", "text": "Recent activity does not prove successful scanning or absence of sensitive data."}]}
+    ],
+    "unread": []
+  },
+  "services.macie.regions.id.jobs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Job ID", "path": "job_id"},
+        {"kind": "code", "label": "Job ARN", "path": "job_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "text", "label": "Type", "path": "type"},
+        {"kind": "text", "label": "Created", "path": "created_at"},
+        {"kind": "text", "label": "Last execution", "path": "last_run_at"},
+        {"kind": "text", "label": "Last run age (days)", "path": "last_run_age_days"},
+        {"kind": "text", "label": "Last run error", "path": "last_run_error"},
+        {"kind": "text", "label": "Number of runs", "path": "number_of_runs"},
+        {"kind": "text", "label": "Approximate objects remaining", "path": "approximate_objects_remaining"},
+        {"kind": "text", "label": "Run execution evidence", "path": "execution_evidence_status"},
+        {"kind": "text", "label": "No reported access errors in completed run", "path": "execution_success_evidence"},
+        {"kind": "text", "label": "Classification result verified", "path": "classification_results_verified"},
+        {"kind": "text", "label": "Execution issue requiring review", "path": "execution_issue"},
+        {"kind": "text", "label": "Stale scheduled job", "path": "stale"},
+        {"kind": "line", "label": "Schedule", "parts": [
+          {"kind": "mark", "path": "schedule.dailySchedule", "text": "Daily"},
+          {"kind": "text", "path": "schedule.weeklySchedule.dayOfWeek", "when": "schedule.weeklySchedule.dayOfWeek", "before": " Weekly "},
+          {"kind": "text", "path": "schedule.monthlySchedule.dayOfMonth", "when": "schedule.monthlySchedule.dayOfMonth", "before": " Monthly "}]},
+        {"kind": "each", "label": "Target account", "path": "bucket_definitions", "parts": [
+          {"kind": "text", "path": "accountId"},
+          {"kind": "entries", "path": "buckets", "before": "; target buckets: "}]},
+        {"kind": "note", "text": "Tag-based or dynamic bucket criteria are retained in structured JSON/SQLite evidence."}]}
+    ],
+    "unread": []
+  }
+}

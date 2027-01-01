@@ -1,0 +1,36 @@
+{
+  "services.guardduty.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "GuardDuty status", "path": "guardduty_status"},
+        {"kind": "code", "label": "Detector inventory", "path": "detector_census_status"},
+        {"kind": "line", "label": "Detectors", "parts": [
+          {"kind": "text", "path": "detectors_count"},
+          {"kind": "text", "path": "enabled_detectors_count", "before": " (enabled: ", "after": ")"}]}]}
+    ],
+    "unread": []
+  },
+  "services.guardduty.regions.id.detectors": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "GuardDuty detector", "fields": [
+        {"kind": "code", "label": "Detector ID", "path": "detector_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "text", "label": "Finding publishing frequency", "path": "finding_publishing_frequency"},
+        {"kind": "text", "label": "Created", "path": "created_at"},
+        {"kind": "text", "label": "Updated", "path": "updated_at"},
+        {"kind": "code", "label": "Service role", "path": "service_role"},
+        {"kind": "list", "label": "Feature configuration", "fields": [
+          {"kind": "each", "path": "features", "parts": [{"kind": "text", "path": "Name"}, {"kind": "text", "path": "Status", "before": ": "}], "fields": [
+            {"kind": "each", "path": "AdditionalConfiguration", "when": "AdditionalConfiguration", "parts": [{"kind": "text", "path": "Name"}, {"kind": "text", "path": "Status", "before": ": "}]}]}]},
+        {"kind": "text", "label": "S3 protection", "path": "data_sources.S3Logs.Status"},
+        {"kind": "text", "label": "Kubernetes audit log protection", "path": "data_sources.Kubernetes.AuditLogs.Status"},
+        {"kind": "list", "label": "Tags", "fields": [
+          {"kind": "each", "path": "tags", "parts": [{"kind": "name"}, {"kind": "text", "before": ": "}]}]}]}
+    ],
+    "unread": []
+  }
+}

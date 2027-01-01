@@ -22,18 +22,16 @@
         {"kind": "note", "text": "Review-only policies; cluster-managed settings may be N/A. Standard Database Insights can still provide monitoring."},
         {"kind": "choice", "label": "Encrypted Storage", "path": "StorageEncrypted", "yes": "Enabled", "no": "Disabled"},
         {"kind": "code", "label": "Storage Encryption Type", "path": "StorageEncryptionType", "when": "StorageEncryptionType"},
-        {"kind": "code", "label": "CA Certificate", "path": "CACertificateIdentifier"}
-      ]},
+        {"kind": "code", "label": "CA Certificate", "path": "CACertificateIdentifier"}]},
       {"kind": "fields", "title": "Network", "fields": [
         {"kind": "line", "label": "Endpoint", "parts": [
-          {"kind": "code", "path": "Endpoint.Address"}, {"kind": "code", "path": "Endpoint.Port", "before": ":", "when": "Endpoint.Port"}]},
-        {"kind": "choice", "label": "Publicly Accessible", "path": "PubliclyAccessible", "yes": "Enabled", "no": "Disabled"}
-      ]},
+          {"kind": "code", "path": "Endpoint.Address"},
+          {"kind": "code", "path": "Endpoint.Port", "before": ":", "when": "Endpoint.Port"}]},
+        {"kind": "choice", "label": "Publicly Accessible", "path": "PubliclyAccessible", "yes": "Enabled", "no": "Disabled"}]},
       {"kind": "fields", "title": "RDS monitoring (local account and Region only)", "fields": [
         {"kind": "code", "label": "Actionable AWS/RDS metric alarm", "path": "rds_alarm_status"},
         {"kind": "code", "label": "Active RDS SNS event subscription", "path": "rds_event_subscription_status"},
-        {"kind": "note", "text": "EventBridge, external SIEM, cross-account alarms and actual notification delivery are not assessed."}
-      ]}
+        {"kind": "note", "text": "EventBridge, external SIEM, cross-account alarms and actual notification delivery are not assessed."}]}
     ],
     "unread": [
       {"fields": ["Tags"]}
@@ -48,12 +46,11 @@
         {"kind": "code", "label": "Cluster Snapshot", "path": "is_cluster", "when": "is_cluster"},
         {"kind": "date", "label": "Created", "path": "SnapshotCreateTime"},
         {"kind": "choice", "label": "Encryption", "path": "Encrypted", "yes": "Enabled", "no": "Disabled"},
-        {"kind": "code", "label": "Option group", "path": "OptionGroupName", "unless": "is_cluster"}
-      ]},
+        {"kind": "code", "label": "Option group", "path": "OptionGroupName", "unless": "is_cluster"}]},
       {"kind": "fields", "title": "Attributes", "fields": [
         {"kind": "each", "path": "attributes", "parts": [
-          {"kind": "code", "path": "AttributeName"}, {"kind": "entries", "path": "AttributeValues", "before": ": "}]}
-      ]}
+          {"kind": "code", "path": "AttributeName"},
+          {"kind": "entries", "path": "AttributeValues", "before": ": "}]}]}
     ],
     "unread": [
       {"status": "attributes_collection_status", "fields": ["attributes"]}
@@ -72,13 +69,11 @@
       {"kind": "fields", "title": "Information", "fields": [
         {"kind": "text", "label": "Group family", "path": "DBParameterGroupFamily"},
         {"kind": "text", "label": "Description", "path": "Description"},
-        {"kind": "text", "label": "ARN", "path": "arn"}
-      ]},
+        {"kind": "text", "label": "ARN", "path": "arn"}]},
       {"kind": "table", "title": "Parameters", "path": "parameters", "columns": [
         {"kind": "name", "label": "Name"},
         {"kind": "text", "label": "Value", "path": "ParameterValue"},
-        {"kind": "text", "label": "Description", "path": "Description"}
-      ]}
+        {"kind": "text", "label": "Description", "path": "Description"}]}
     ],
     "unread": [
       {"empty": true, "fields": ["parameters"]}
@@ -88,8 +83,7 @@
     "name": "name",
     "sections": [
       {"kind": "fields", "title": "Information", "fields": [
-        {"kind": "text", "label": "Description", "path": "DBSecurityGroupDescription"}
-      ]},
+        {"kind": "text", "label": "Description", "path": "DBSecurityGroupDescription"}]},
       {"kind": "fields", "title": "Authorizations", "fields": [
         {"kind": "each", "path": "EC2SecurityGroups", "when": "EC2SecurityGroups", "parts": [
           {"kind": "text", "path": "EC2SecurityGroupName"},
@@ -97,8 +91,51 @@
           {"kind": "text", "path": "EC2SecurityGroupOwnerId", "before": " @ "},
           {"kind": "text", "path": "Status", "before": " (", "after": ")"}]},
         {"kind": "each", "path": "IPRanges", "when": "IPRanges", "parts": [
-          {"kind": "text", "path": "CIDRIP"}, {"kind": "text", "path": "Status", "before": " (", "after": ")"}]}
-      ]}
+          {"kind": "text", "path": "CIDRIP"},
+          {"kind": "text", "path": "Status", "before": " (", "after": ")"}]}]}
+    ],
+    "unread": []
+  },
+  "services.rds.external_attack_surface": {
+    "place": "address",
+    "sections": [
+      {"kind": "fields", "title": "Address", "fields": [
+        {"kind": "note", "text": "This address is inside the VPC and not public.", "when": "vpc_only"},
+        {"kind": "code", "label": "Instance Name", "path": "InstanceName", "when": "InstanceName"},
+        {"kind": "code", "label": "Public DNS Name", "path": "PublicDnsName", "when": "PublicDnsName"}]},
+      {"kind": "fields", "title": "Open ports", "fields": [
+        {"kind": "each", "path": "protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "path": "cidrs", "parts": [
+              {"kind": "code", "path": "CIDR"},
+              {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]}]},
+        {"kind": "line", "label": "Incomplete, more ports can be open. These security groups were not read", "when": "unread_security_groups", "parts": [{"kind": "entries", "path": "unread_security_groups"}]},
+        {"kind": "note", "text": "Shown is what security groups let in to addresses that AWS made public. Routes, network ACLs and the program behind an address are not checked, so this does not prove that a connection works."}]}
+    ],
+    "unread": []
+  },
+  "services.rds.regions.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "RDS cluster", "fields": [
+        {"kind": "code", "label": "ARN", "path": "DBClusterArn"},
+        {"kind": "code", "label": "Identifier", "path": "DBClusterIdentifier"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "line", "label": "Status", "parts": [{"kind": "code", "path": "Status"}, {"kind": "code", "path": "Engine", "before": "; Engine: "}]},
+        {"kind": "code", "label": "Deletion protection", "path": "DeletionProtection"},
+        {"kind": "each", "label": "Member DB", "path": "DBClusterMembers"}]},
+      {"kind": "fields", "title": "RDS cluster monitoring", "fields": [
+        {"kind": "code", "label": "Actionable local AWS/RDS metric alarm", "path": "rds_alarm_status"},
+        {"kind": "code", "label": "Active local RDS event subscription", "path": "rds_event_subscription_status"},
+        {"kind": "each", "label": "Alarm", "path": "rds_alarm_evidence", "parts": [
+          {"kind": "code", "path": "name"},
+          {"kind": "code", "path": "arn", "before": ", ARN "},
+          {"kind": "code", "path": "classification", "before": ", action status "}]},
+        {"kind": "each", "label": "Event subscription", "path": "rds_event_subscription_evidence", "parts": [
+          {"kind": "code", "path": "id"},
+          {"kind": "code", "path": "status", "before": ", status "},
+          {"kind": "code", "path": "sns_topic_arn", "before": ", SNS topic "}]},
+        {"kind": "note", "text": "External monitoring and delivery are not verified."}]}
     ],
     "unread": []
   }

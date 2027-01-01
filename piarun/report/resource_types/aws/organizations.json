@@ -1,0 +1,23 @@
+{
+  "services.organizations.accounts": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.organizations.organizations": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  },
+  "services.organizations.roots": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}

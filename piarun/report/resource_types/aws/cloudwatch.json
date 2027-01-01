@@ -1,0 +1,81 @@
+{
+  "services.cloudwatch.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Security alerting", "path": "security_metric_alerting_status"},
+        {"kind": "line", "label": "List of metric filters", "parts": [
+          {"kind": "code", "path": "metric_filters_collection_status"},
+          {"kind": "text", "path": "metric_filters_count", "before": ", filters: "}]},
+        {"kind": "line", "label": "List of alarms", "parts": [
+          {"kind": "code", "path": "metric_alarms_collection_status"},
+          {"kind": "text", "path": "alarms_count", "before": ", alarms: "}]},
+        {"kind": "text", "label": "Log groups", "path": "log_groups_count"}]}
+    ],
+    "unread": []
+  },
+  "services.cloudwatch.regions.id.alarms": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Name", "path": "name"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Actions enabled", "path": "ActionsEnabled"},
+        {"kind": "text", "label": "State", "path": "StateValue"},
+        {"kind": "line", "label": "Metric", "parts": [{"kind": "text", "path": "Namespace"}, {"kind": "text", "path": "MetricName", "before": "::"}]}]},
+      {"kind": "fields", "title": "Alarm Actions", "count": "AlarmActions", "fields": [
+        {"kind": "each", "path": "AlarmActions", "parts": [{"kind": "text"}]}]},
+      {"kind": "fields", "title": "Insufficient Data Actions", "count": "InsufficientDataActions", "fields": [
+        {"kind": "each", "path": "InsufficientDataActions", "parts": [{"kind": "text"}]}]}
+    ],
+    "unread": []
+  },
+  "services.cloudwatch.regions.id.log_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "CloudWatch Logs group retention / KMS evidence", "fields": [
+        {"kind": "code", "label": "Log group", "path": "name"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Log group ARN", "path": "arn"},
+        {"kind": "code", "label": "Retention (days)", "path": "retention_days"},
+        {"kind": "code", "label": "Retention configuration", "path": "retention_status"},
+        {"kind": "code", "label": "Customer KMS association", "path": "customer_kms_status"},
+        {"kind": "code", "label": "Customer KMS key", "path": "kms_key_arn"},
+        {"kind": "note", "text": "AWS-managed encryption still applies without an attached customer KMS key. An indefinite retention policy may be intentional."}]}
+    ],
+    "unread": []
+  },
+  "services.cloudwatch.regions.id.metric_filters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Name", "path": "name"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "date", "label": "Creation Time", "path": "creation_time"},
+        {"kind": "code", "label": "Log Group Name", "path": "log_group_name"},
+        {"kind": "code", "label": "Pattern", "path": "pattern"}]}
+    ],
+    "unread": []
+  },
+  "services.cloudwatch.watched_events": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Alarm", "path": "alarm_status"},
+        {"kind": "text", "label": "List of trails complete", "path": "trails_complete"},
+        {"kind": "note", "text": "No trail that was read records this event.", "unless": "chains"}]},
+      {"kind": "fields", "title": "Trails that record this event", "count": "chains", "fields": [
+        {"kind": "each", "path": "chains", "parts": [
+          {"kind": "text", "path": "trail", "before": "Trail "},
+          {"kind": "text", "path": "trail_region", "before": " in "},
+          {"kind": "code", "path": "alarm_status", "before": ": "},
+          {"kind": "text", "path": "reason", "when": "reason", "before": " (", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Trail", "path": "trail_arn"},
+          {"kind": "code", "label": "Log group", "path": "log_group_arn"},
+          {"kind": "line", "label": "Metric filters", "parts": [{"kind": "entries", "path": "filters"}]},
+          {"kind": "line", "label": "Alarms", "parts": [{"kind": "entries", "path": "alarms"}]}]}]}
+    ],
+    "unread": []
+  }
+}

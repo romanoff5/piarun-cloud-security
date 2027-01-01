@@ -5,19 +5,65 @@
   "kind": "component",
   "files": [
     "piarun/report/resource_types/__init__.py",
+    "piarun/report/resource_types/aws/accessanalyzer.json",
+    "piarun/report/resource_types/aws/acm.json",
+    "piarun/report/resource_types/aws/apigateway.json",
+    "piarun/report/resource_types/aws/athena.json",
+    "piarun/report/resource_types/aws/awslambda.json",
+    "piarun/report/resource_types/aws/backup.json",
+    "piarun/report/resource_types/aws/bedrock.json",
+    "piarun/report/resource_types/aws/cloudformation.json",
+    "piarun/report/resource_types/aws/cloudfront.json",
+    "piarun/report/resource_types/aws/cloudtrail.json",
+    "piarun/report/resource_types/aws/cloudwatch.json",
+    "piarun/report/resource_types/aws/cognito.json",
+    "piarun/report/resource_types/aws/config.json",
+    "piarun/report/resource_types/aws/directconnect.json",
+    "piarun/report/resource_types/aws/docdb.json",
     "piarun/report/resource_types/aws/dynamodb.json",
     "piarun/report/resource_types/aws/ec2.json",
+    "piarun/report/resource_types/aws/ecr.json",
+    "piarun/report/resource_types/aws/ecs.json",
+    "piarun/report/resource_types/aws/efs.json",
+    "piarun/report/resource_types/aws/eks.json",
     "piarun/report/resource_types/aws/elasticache.json",
+    "piarun/report/resource_types/aws/elb.json",
+    "piarun/report/resource_types/aws/elbv2.json",
+    "piarun/report/resource_types/aws/emr.json",
+    "piarun/report/resource_types/aws/eventbridge.json",
+    "piarun/report/resource_types/aws/glue.json",
+    "piarun/report/resource_types/aws/guardduty.json",
+    "piarun/report/resource_types/aws/iam.json",
+    "piarun/report/resource_types/aws/identitycenter.json",
+    "piarun/report/resource_types/aws/inspector2.json",
+    "piarun/report/resource_types/aws/kinesis.json",
+    "piarun/report/resource_types/aws/kms.json",
+    "piarun/report/resource_types/aws/macie.json",
+    "piarun/report/resource_types/aws/msk.json",
+    "piarun/report/resource_types/aws/networkfirewall.json",
+    "piarun/report/resource_types/aws/opensearch.json",
+    "piarun/report/resource_types/aws/organizations.json",
     "piarun/report/resource_types/aws/rds.json",
     "piarun/report/resource_types/aws/redshift.json",
+    "piarun/report/resource_types/aws/route53.json",
     "piarun/report/resource_types/aws/s3.json",
+    "piarun/report/resource_types/aws/sagemaker.json",
+    "piarun/report/resource_types/aws/secretsmanager.json",
+    "piarun/report/resource_types/aws/securityhub.json",
+    "piarun/report/resource_types/aws/service_groups.json",
+    "piarun/report/resource_types/aws/ses.json",
     "piarun/report/resource_types/aws/sns.json",
     "piarun/report/resource_types/aws/sqs.json",
+    "piarun/report/resource_types/aws/ssm.json",
+    "piarun/report/resource_types/aws/stepfunctions.json",
+    "piarun/report/resource_types/aws/vpc.json",
+    "piarun/report/resource_types/aws/wafv2.json",
     "piarun/report/viewer/css/resources.css",
     "piarun/report/viewer/js/declarations.js",
     "piarun/report/viewer/js/resource_data.js",
     "piarun/report/viewer/js/resource_fields.js",
     "piarun/report/viewer/js/resource_files.js",
+    "piarun/report/viewer/js/resource_others.js",
     "piarun/report/viewer/js/resource_page.js",
     "piarun/report/viewer/js/resource_sections.js",
     "piarun/report/viewer/js/resource_tables.js",
@@ -73,6 +119,26 @@
       "type": "local-code",
       "reference": "piarun/providers/aws, collectors of S3, DynamoDB, ElastiCache, RDS and Redshift, and their tests",
       "used_for": "Which fields are stored only in some accounts, and which status says that a value could not be read (step 4)"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, sections Steps and Result of steps 5 to 9; decisions E-106 (D: own templates may be read, F: a list of fields for pages without details) and E-110",
+      "used_for": "The other 135 types, and the order and words of their fields"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of every type in a browser with synthetic results, each value changed, empty fields filled, from a file and from the report server",
+      "used_for": "Labels, order, form of values, sections, links, conditions (steps 5 to 8)"
+    },
+    {
+      "type": "local-code",
+      "reference": "76 templates of the report that docs/pci/PCI-01/inventory lists as our own (class P4) and that have no entry in tools/ratchet/inherited_lines.json; each was checked before it was opened",
+      "used_for": "Labels, order and notes of their types (step 8)"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, all collectors and steps, and their tests",
+      "used_for": "Names of fields that only some accounts have, and which status says that a value could not be read (steps 5 to 8)"
     }
   ],
   "decisions": [
@@ -84,17 +150,21 @@
     "A file is made from the resources that the page has loaded, so it has what the page has, and a part that did not arrive leaves neither a page nor a file",
     "One predicate says whether a field is shown, for the page and for \"All fields\", so a field that a condition hides is in \"All fields\" (step 4)",
     "Dates and values with a changed form stay in \"All fields\" as they were stored (step 4)",
-    "Names of IAM are asked from the report server only by a page that needs them. If the list is too large for it, the page has the IDs (step 4)"
+    "Names of IAM are asked from the report server only by a page that needs them. If the list is too large for it, the page has the IDs (step 4)",
+    "A list of entries can have lists in it, and its lines name paths inside the entry, so one small set of kinds covers all types (steps 5 to 8)",
+    "Names behind IDs are asked from the report server once for each list, and only for the links of the page that have no name of their own. Without an answer the page has the IDs (step 5)",
+    "An ID of a place that the resource does not name is text and not a link, so that no address is a guess (step 5)",
+    "Advice of inherited pages is not copied. The fields that it is about are on the page (steps 5 to 7)"
   ],
   "author": {
     "responsible": "Repository owner",
     "tool": "Claude Code (Claude Opus 5.6)",
-    "input": "Ticket 42, steps 2 to 4, and the named sources"
+    "input": "Ticket 42, steps 2 to 9, and the named sources"
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer"
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer In steps 5 to 9 the session also saw names of files in html/partials and html/summaries, and read the 76 own templates named in the sources. No inherited template, script or style was opened. One inherited sentence about domains was seen on a page and left out."
   },
   "reviewer": "pending",
-  "limits": "17 types. Not tried with a screen reader"
+  "limits": "152 declarations: 149 types with content in a synthetic account, and 3 whose menu path has no data. Not tried with a screen reader"
 }

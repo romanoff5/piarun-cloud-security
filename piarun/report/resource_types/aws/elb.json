@@ -1,0 +1,59 @@
+{
+  "services.elb.regions.id.elb_policies": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "line", "label": "Load balancers", "parts": [{"kind": "entries", "path": "load_balancers"}]},
+        {"kind": "code", "label": "Predefined policy", "path": "reference_security_policy"}]},
+      {"kind": "fields", "title": "Attributes", "fields": [
+        {"kind": "each", "path": "PolicyAttributeDescriptions", "parts": [
+          {"kind": "text", "path": "AttributeName"},
+          {"kind": "text", "path": "AttributeValue", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.elb.regions.id.vpcs.id.elbs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "home", "label": "VPC", "path": "vpcs", "type": "services.vpc.regions.id.vpcs"},
+        {"kind": "text", "label": "DNS", "path": "DNSName"},
+        {"kind": "text", "label": "Scheme", "path": "Scheme"},
+        {"kind": "list", "label": "Availability zones", "fields": [{"kind": "each", "path": "AvailabilityZones"}]}]},
+      {"kind": "fields", "title": "Listeners", "fields": [
+        {"kind": "each", "path": "listeners", "parts": [{"kind": "name"}, {"kind": "text", "path": "Protocol", "before": " (", "after": ")"}]}]},
+      {"kind": "fields", "title": "Attributes", "fields": [{"kind": "flat", "path": "attributes"}]},
+      {"kind": "fields", "title": "Security Groups", "count": "security_groups", "fields": [
+        {"kind": "each", "path": "security_groups", "parts": [
+          {"kind": "link", "path": "GroupId", "type": "services.ec2.regions.id.vpcs.id.security_groups", "id": true}]}]},
+      {"kind": "fields", "title": "Destination", "fields": [
+        {"kind": "list", "label": "Instances", "fields": [
+          {"kind": "each", "path": "instances", "link": "services.ec2.regions.id.vpcs.id.instances"}]},
+        {"kind": "list", "label": "Subnets", "fields": [
+          {"kind": "each", "path": "Subnets", "link": "services.vpc.regions.id.vpcs.id.subnets"}]}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "name"}, {"kind": "code", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.elb.external_attack_surface": {
+    "place": "address",
+    "sections": [
+      {"kind": "fields", "title": "Address", "fields": [
+        {"kind": "note", "text": "This address is inside the VPC and not public.", "when": "vpc_only"},
+        {"kind": "code", "label": "Instance Name", "path": "InstanceName", "when": "InstanceName"},
+        {"kind": "code", "label": "Public DNS Name", "path": "PublicDnsName", "when": "PublicDnsName"}]},
+      {"kind": "fields", "title": "Open ports", "fields": [
+        {"kind": "each", "path": "protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "path": "cidrs", "parts": [
+              {"kind": "code", "path": "CIDR"},
+              {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]}]},
+        {"kind": "line", "label": "Incomplete, more ports can be open. These security groups were not read", "when": "unread_security_groups", "parts": [{"kind": "entries", "path": "unread_security_groups"}]},
+        {"kind": "note", "text": "Shown is what security groups let in to addresses that AWS made public. Routes, network ACLs and the program behind an address are not checked, so this does not prove that a connection works."}]}
+    ],
+    "unread": []
+  }
+}

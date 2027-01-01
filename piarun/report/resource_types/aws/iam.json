@@ -1,0 +1,307 @@
+{
+  "services.iam.credential_reports": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Credentials Report", "fields": [
+        {"kind": "date", "label": "Creation Date", "path": "user_creation_time"},
+        {"kind": "date", "label": "Last Used Date", "path": "last_used"},
+        {"kind": "code", "label": "Password Enabled", "path": "password_enabled"},
+        {"kind": "date", "label": "Password Last Used", "path": "password_last_used"},
+        {"kind": "date", "label": "Password Last Changed", "path": "password_last_changed"},
+        {"kind": "code", "label": "MFA Active", "path": "mfa_active"},
+        {"kind": "code", "label": "Hardware MFA Active", "path": "mfa_active_hardware"},
+        {"kind": "line", "label": "MFA Device", "when": "mfa_device_types", "parts": [{"kind": "entries", "path": "mfa_device_types"}]},
+        {"kind": "code", "label": "Access Key 1 Active", "path": "access_key_1_active"},
+        {"kind": "date", "label": "Access Key 1 Last Used", "path": "access_key_1_last_used_date"},
+        {"kind": "date", "label": "Access Key 1 Last Rotated", "path": "access_key_1_last_rotated"},
+        {"kind": "code", "label": "Access Key 2 Active", "path": "access_key_2_active"},
+        {"kind": "date", "label": "Access Key 2 Last Used", "path": "access_key_2_last_used_date"},
+        {"kind": "date", "label": "Access Key 2 Last Rotated", "path": "access_key_2_last_rotated"},
+        {"kind": "code", "label": "Signing Cert 1 Active", "path": "cert_1_active"},
+        {"kind": "code", "label": "Signing Cert 2 Active", "path": "cert_2_active"}]}
+    ],
+    "unread": [
+      {"fields": ["mfa_active_hardware"]}
+    ]
+  },
+  "services.iam.groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Arn", "path": "arn"},
+        {"kind": "text", "label": "Creation date", "path": "CreateDate"},
+        {"kind": "code", "label": "P4-B2 managed policy census", "path": "p4b2_managed_status"},
+        {"kind": "code", "label": "P4-B2 group-contributed PassRole candidate", "path": "p4b2_group_passrole_status"}]},
+      {"kind": "fields", "title": "Members", "count": "users", "fields": [
+        {"kind": "each", "path": "users", "link": "services.iam.users"}]},
+      {"kind": "fields", "title": "Inline Policies", "count": "inline_policies_count", "fields": [
+        {"kind": "each", "path": "inline_policies", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "document", "label": "Policy document", "path": "PolicyDocument"}]}]},
+      {"kind": "fields", "title": "Managed Policies", "count": "policies", "fields": [
+        {"kind": "each", "path": "policies", "link": "services.iam.policies"}]}
+    ],
+    "unread": [
+      {"status": "inline_policy_collection_status", "fields": ["inline_policies", "inline_policies_count"]},
+      {"status": "p4b2_managed_status", "fields": ["policies"]}
+    ]
+  },
+  "services.iam.password_policy": {
+    "single": "Password policy",
+    "sections": [
+      {"kind": "fields", "title": "Password policy", "fields": [
+        {"kind": "text", "label": "Minimum password length", "path": "MinimumPasswordLength"},
+        {"kind": "text", "label": "Require at least one uppercase letter", "path": "RequireUppercaseCharacters"},
+        {"kind": "text", "label": "Require at least one lowercase letter", "path": "RequireLowercaseCharacters"},
+        {"kind": "text", "label": "Require at least one number", "path": "RequireNumbers"},
+        {"kind": "text", "label": "Require at least one non-alphanumeric character", "path": "RequireSymbols"},
+        {"kind": "text", "label": "Enable password expiration", "path": "ExpirePasswords"},
+        {"kind": "text", "label": "Password expiration period (in days)", "path": "MaxPasswordAge", "when": "MaxPasswordAge"},
+        {"kind": "text", "label": "Prevent password reuse", "path": "PasswordReusePrevention"},
+        {"kind": "text", "label": "Number of passwords to remember", "path": "PreviousPasswordPrevented"},
+        {"kind": "text", "label": "Allow users to change their own password", "path": "AllowUsersToChangePassword"},
+        {"kind": "text", "label": "Allow users to set a new password after their password has expired", "path": "HardExpiry"}]}
+    ],
+    "unread": [
+      {"status": "collection_status", "read": ["success", "complete", "absent"], "fields": ["MinimumPasswordLength", "RequireUppercaseCharacters", "RequireLowercaseCharacters", "RequireNumbers", "RequireSymbols", "ExpirePasswords", "PasswordReusePrevention", "PreviousPasswordPrevented", "AllowUsersToChangePassword", "HardExpiry"]}
+    ]
+  },
+  "services.iam.permissions": {
+    "place": "permissions",
+    "sections": [
+      {"kind": "fields", "title": "Details", "fields": [
+        {"kind": "note", "text": "A condition belongs to the action and the resource beside it. A statement about more actions or resources has an entry of its own, and can allow the same without this condition."},
+        {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "list", "label": "Groups", "when": "groups", "fields": [
+            {"kind": "each", "path": "groups", "parts": [{"kind": "name"}], "fields": [
+              {"kind": "each", "parts": [{"kind": "named", "type": "services.iam.groups"}], "fields": [
+                {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                  {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                    {"kind": "each", "path": "inline_policies", "when": "inline_policies", "parts": [{"kind": "name", "before": "granted in the inline policy "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]},
+                    {"kind": "each", "path": "policies", "when": "policies", "parts": [{"kind": "named", "type": "services.iam.policies", "before": "granted in "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]}]}]}]}]}]},
+          {"kind": "list", "label": "Roles", "when": "roles", "fields": [
+            {"kind": "each", "path": "roles", "parts": [{"kind": "name"}], "fields": [
+              {"kind": "each", "parts": [{"kind": "named", "type": "services.iam.roles"}], "fields": [
+                {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                  {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                    {"kind": "each", "path": "inline_policies", "when": "inline_policies", "parts": [{"kind": "name", "before": "granted in the inline policy "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]},
+                    {"kind": "each", "path": "policies", "when": "policies", "parts": [{"kind": "named", "type": "services.iam.policies", "before": "granted in "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]}]}]}]}]}]},
+          {"kind": "list", "label": "Users", "when": "users", "fields": [
+            {"kind": "each", "path": "users", "parts": [{"kind": "name"}], "fields": [
+              {"kind": "each", "parts": [{"kind": "named", "type": "services.iam.users"}], "fields": [
+                {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                  {"kind": "each", "parts": [{"kind": "name"}], "fields": [
+                    {"kind": "each", "path": "inline_policies", "when": "inline_policies", "parts": [{"kind": "name", "before": "granted in the inline policy "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]},
+                    {"kind": "each", "path": "policies", "when": "policies", "parts": [{"kind": "named", "type": "services.iam.policies", "before": "granted in "}], "fields": [
+                      {"kind": "document", "label": "Condition", "path": "condition", "when": "condition"}]}]}]}]}]}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.iam.policies": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [{"kind": "code", "label": "Arn", "path": "arn"}]},
+      {"kind": "document", "title": "Policy document", "path": "PolicyDocument"},
+      {"kind": "fields", "title": "Attached Entities", "fields": [
+        {"kind": "line", "parts": [
+          {"kind": "text", "path": "attachment_count", "before": "Attached to "},
+          {"kind": "text", "path": "permissions_boundary_usage_count", "before": " identities, permissions boundary of "}]},
+        {"kind": "list", "label": "Groups", "when": "attached_to.groups", "fields": [
+          {"kind": "each", "path": "attached_to.groups", "parts": [{"kind": "link", "path": "id", "type": "services.iam.groups", "name": "name"}]}]},
+        {"kind": "list", "label": "Roles", "when": "attached_to.roles", "fields": [
+          {"kind": "each", "path": "attached_to.roles", "parts": [{"kind": "link", "path": "id", "type": "services.iam.roles", "name": "name"}]}]},
+        {"kind": "list", "label": "Users", "when": "attached_to.users", "fields": [
+          {"kind": "each", "path": "attached_to.users", "parts": [{"kind": "link", "path": "id", "type": "services.iam.users", "name": "name"}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.iam.roles": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "Arn", "path": "arn"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "date", "label": "Creation Date", "path": "create_date"},
+        {"kind": "code", "label": "Path", "path": "path"},
+        {"kind": "code", "label": "Max Session Duration", "path": "max_session_duration"},
+        {"kind": "code", "label": "GetRole boundary census", "path": "role_boundary_collection_status"},
+        {"kind": "code", "label": "Role permissions boundary", "path": "permissions_boundary.PermissionsBoundaryArn"},
+        {"kind": "code", "label": "Managed policy attachments census", "path": "attached_managed_policy_collection_status"},
+        {"kind": "code", "label": "P4-B admin policy evidence", "path": "p4b_admin_policy_status"},
+        {"kind": "code", "label": "P4-B potential PassRole delegation", "path": "p4b_passrole_path_status"},
+        {"kind": "code", "label": "P4-B OIDC subject scope", "path": "p4b_oidc_scope_status"},
+        {"kind": "code", "label": "P4-B OIDC admin candidate", "path": "p4b_privileged_oidc_status"},
+        {"kind": "code", "label": "P4-B2 role AssumeRole path", "path": "p4b2_role_assumerole_status"},
+        {"kind": "code", "label": "P4-B2 OIDC audience", "path": "p4b2_oidc_audience_status"},
+        {"kind": "code", "label": "P4-B2 OIDC subject", "path": "p4b2_oidc_subject_status"},
+        {"kind": "code", "label": "P4-B2 IAM Access Analyzer policy lint", "path": "p4b2_access_analyzer_status"},
+        {"kind": "list", "label": "P4-B2 validation issue codes", "fields": [
+          {"kind": "each", "path": "p4b2_access_analyzer_issue_codes"}]},
+        {"kind": "note", "text": "Access Analyzer ValidatePolicy reports policy-quality issues, not effective authorization."},
+        {"kind": "note", "text": "P4-B findings represent identity-policy candidates, not effective AWS permissions."}]},
+      {"kind": "document", "title": "Role Trust Policy", "path": "assume_role_policy.PolicyDocument"},
+      {"kind": "fields", "title": "Instances", "count": "instances_count", "fields": [
+        {"kind": "each", "path": "instance_profiles", "when": "instance_profiles", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "each", "path": "instances", "when": "instances"}]}]},
+      {"kind": "fields", "title": "Lambda functions", "count": "awslambdas_count", "fields": [
+        {"kind": "each", "path": "awslambdas", "when": "awslambdas", "parts": [
+          {"kind": "code", "path": "name"},
+          {"kind": "code", "path": "region", "when": "region", "before": " (", "after": ")"}]}]},
+      {"kind": "fields", "title": "Inline Policies", "count": "inline_policies_count", "fields": [
+        {"kind": "each", "path": "inline_policies", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "document", "label": "Policy document", "path": "PolicyDocument"}]}]},
+      {"kind": "fields", "title": "Managed Policies", "count": "policies", "fields": [
+        {"kind": "each", "path": "policies", "link": "services.iam.policies"}]},
+      {"kind": "fields", "title": "Tags", "when": "Tags", "fields": [
+        {"kind": "each", "path": "Tags", "parts": [{"kind": "code", "path": "Key"}, {"kind": "code", "path": "Value", "before": ": "}]}]},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "IAM workload delegation", "path": "p5d_service_delegation_status", "when": "p5d_service_delegation_status"},
+        {"kind": "code", "label": "ECS agent execution-role review (not container credentials)", "path": "p5d_ecs_execution_review_status", "when": "p5d_ecs_execution_review_status"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]},
+      {"kind": "fields", "title": "P6-D — Paths to roles with broad data access", "fields": [
+        {"kind": "line", "label": "Own access to all data of a kind", "parts": [
+          {"kind": "code", "path": "p6d_data_access_status"},
+          {"kind": "entries", "path": "p6d_data_access_classes", "when": "p6d_data_access_classes", "before": " (", "after": ")"}]},
+        {"kind": "code", "label": "Path to a data role", "path": "p6d_data_path_status"},
+        {"kind": "each", "path": "p6d_data_path_details", "when": "p6d_data_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "line", "label": "Data classes", "parts": [{"kind": "entries", "path": "data_classes"}]},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p6d_data_path_details_truncated"}]}
+    ],
+    "unread": [
+      {"status": "role_boundary_collection_status", "fields": ["permissions_boundary.PermissionsBoundaryArn"]},
+      {"status": "inline_policy_collection_status", "fields": ["inline_policies", "inline_policies_count"]},
+      {"status": "attached_managed_policy_collection_status", "fields": ["policies"]},
+      {"status": "instances_inventory_status", "fields": ["instances_count"]},
+      {"status": "instance_profiles_inventory_status", "fields": ["instance_profiles"]}
+    ]
+  },
+  "services.iam.security_contacts": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Security alternate contact", "fields": [
+        {"kind": "code", "label": "Registration state", "path": "security_contact_status"},
+        {"kind": "note", "text": "Only a registration status is collected. Contact name, telephone and email are not saved."}]}
+    ],
+    "unread": []
+  },
+  "services.iam.support_access": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "AWS Support access", "fields": [
+        {"kind": "code", "label": "AWSSupportAccess policy", "path": "support_access_status"},
+        {"kind": "list", "label": "Attached to roles", "when": "attached_to.roles", "fields": [
+          {"kind": "each", "path": "attached_to.roles", "parts": [{"kind": "link", "path": "id", "type": "services.iam.roles", "name": "name"}]}]},
+        {"kind": "list", "label": "Attached to groups", "when": "attached_to.groups", "fields": [
+          {"kind": "each", "path": "attached_to.groups", "parts": [{"kind": "link", "path": "id", "type": "services.iam.groups", "name": "name"}]}]},
+        {"kind": "list", "label": "Attached to users", "when": "attached_to.users", "fields": [
+          {"kind": "each", "path": "attached_to.users", "parts": [{"kind": "link", "path": "id", "type": "services.iam.users", "name": "name"}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.iam.users": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "Arn", "path": "arn"},
+        {"kind": "date", "label": "Creation date", "path": "CreateDate"},
+        {"kind": "code", "label": "P4-B2 verified group membership", "path": "p4b2_membership_status"},
+        {"kind": "code", "label": "P4-B2 user boundary evidence", "path": "p4b2_boundary_status"},
+        {"kind": "code", "label": "P4-B2 managed policy census", "path": "p4b2_managed_status"},
+        {"kind": "code", "label": "P4-B2 user PassRole path", "path": "p4b2_user_passrole_status"},
+        {"kind": "code", "label": "P4-B2 user AssumeRole path", "path": "p4b2_user_assumerole_status"},
+        {"kind": "note", "text": "P4-B2 only identifies potential identity-policy delegation. No effective permission simulation."}]},
+      {"kind": "fields", "title": "Authentication methods", "fields": [
+        {"kind": "present", "label": "Password enabled", "path": "LoginProfile", "yes": "Yes", "no": "No"},
+        {"kind": "present", "label": "Multi-Factor enabled", "path": "MFADevices", "yes": "Yes", "no": "No"},
+        {"kind": "each", "label": "Serial number", "path": "MFADevices", "parts": [{"kind": "code", "path": "SerialNumber"}]},
+        {"kind": "line", "label": "Access Keys", "parts": [{"kind": "count", "path": "AccessKeys"}]},
+        {"kind": "each", "path": "AccessKeys", "parts": [
+          {"kind": "code", "path": "AccessKeyId"},
+          {"kind": "text", "path": "Status", "before": ", "},
+          {"kind": "text", "path": "CreateDate", "before": ", created on "}]},
+        {"kind": "note", "text": "Review the need for password-based and key-based authentication", "when": ["LoginProfile", "AccessKeys"]},
+        {"kind": "note", "text": "Review the need for multiple active access keys", "when": "AccessKeys.1"}]},
+      {"kind": "fields", "title": "Groups", "count": "groups", "fields": [{"kind": "each", "path": "groups"}]},
+      {"kind": "fields", "title": "Inline Policies", "count": "inline_policies_count", "fields": [
+        {"kind": "each", "path": "inline_policies", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "document", "label": "Policy document", "path": "PolicyDocument"}]}]},
+      {"kind": "fields", "title": "Managed Policies", "count": "policies", "fields": [
+        {"kind": "each", "path": "policies", "link": "services.iam.policies"}]},
+      {"kind": "fields", "title": "Tags", "when": "Tags", "fields": [
+        {"kind": "each", "path": "Tags", "parts": [{"kind": "code", "path": "Key"}, {"kind": "code", "path": "Value", "before": ": "}]}]},
+      {"kind": "fields", "title": "P5-D2 — Candidate attack paths", "fields": [
+        {"kind": "note", "text": "Read-only configuration correlation, not verified effective IAM authorization or demonstrated execution. Missing evidence remains UNKNOWN."},
+        {"kind": "code", "label": "IAM workload delegation", "path": "p5d_service_delegation_status", "when": "p5d_service_delegation_status"},
+        {"kind": "code", "label": "ECS agent execution-role review (not container credentials)", "path": "p5d_ecs_execution_review_status", "when": "p5d_ecs_execution_review_status"},
+        {"kind": "each", "path": "p5d_attack_path_details", "when": "p5d_attack_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "No candidate edge established for this resource. This does not prove absence of reachable privilege escalation paths.", "unless": "p5d_attack_path_details"},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p5d_attack_path_details_truncated"}]},
+      {"kind": "fields", "title": "P6-D — Paths to roles with broad data access", "fields": [
+        {"kind": "line", "label": "Own access to all data of a kind", "parts": [
+          {"kind": "code", "path": "p6d_data_access_status"},
+          {"kind": "entries", "path": "p6d_data_access_classes", "when": "p6d_data_access_classes", "before": " (", "after": ")"}]},
+        {"kind": "code", "label": "Path to a data role", "path": "p6d_data_path_status"},
+        {"kind": "each", "path": "p6d_data_path_details", "when": "p6d_data_path_details", "parts": [
+          {"kind": "text", "path": "type"},
+          {"kind": "text", "path": "verification", "when": "verification", "before": " — "},
+          {"kind": "text", "path": "confidence", "when": "confidence", "before": " (confidence ", "after": ")"}], "fields": [
+          {"kind": "code", "label": "Source", "path": "source"},
+          {"kind": "code", "label": "Target", "path": "target"},
+          {"kind": "code", "label": "Action", "path": "action"},
+          {"kind": "line", "label": "Data classes", "parts": [{"kind": "entries", "path": "data_classes"}]},
+          {"kind": "text", "label": "Evidence", "path": "basis"},
+          {"kind": "line", "label": "Edge", "parts": [
+            {"kind": "code", "path": "id"},
+            {"kind": "text", "path": "effective_permission_verified", "before": "; effective authorization verified: "},
+            {"kind": "text", "path": "execution_verified", "before": "; execution verified: "}]}]},
+        {"kind": "note", "text": "Partial detail display: further graph edges exist in JSON results.", "when": "p6d_data_path_details_truncated"}]}
+    ],
+    "unread": [
+      {"status": "login_profile_collection_status", "fields": ["LoginProfile"]},
+      {"status": "p4b2_membership_status", "fields": ["groups"]},
+      {"status": "inline_policy_collection_status", "fields": ["inline_policies", "inline_policies_count"]},
+      {"status": "managed_policy_collection_status", "fields": ["policies"]}
+    ]
+  }
+}

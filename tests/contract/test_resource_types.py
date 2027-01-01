@@ -1,5 +1,6 @@
 """The declarations of resource pages. tools/verify_resource_pages.py shows them in a browser."""
 import json
+from pathlib import Path
 import re
 
 import pytest
@@ -7,33 +8,20 @@ import pytest
 from piarun.providers.aws.catalogue.menu import menu
 from piarun.report import page, resource_types
 from piarun.report.resource_types import read_declarations
-from tests.pages.fields import recorded
+from tests.pages.fields import KINDS, recorded
 
 
 # The viewer knows these kinds and no others. Each one is code with tests of its own.
 SECTIONS = {'fields', 'document', 'groups', 'tree', 'table', 'holders'}
-FIELDS = {'text', 'code', 'choice', 'present', 'place', 'link', 'date', 'capital', 'scan', 'line', 'each', 'list', 'note'}
-PARTS, COLUMNS = {'name', 'text', 'code', 'entries'}, {'name', 'text', 'choice'}
-# Collectors store these only in some accounts: policies of IAM for a bucket (steps/buckets.py), edges to other accounts
-# (iam/attack_paths_p5d.py), recovery points (facade/operational_evidence.py), tables without details (facade/dynamodb.py).
-SOMETIMES = {
-    'services.s3.buckets': {
-        'groups', 'roles', 'users', 'iam_policies_unread', 'p5d_attack_path_details', 'p5d_attack_path_details_truncated',
-        'm10q_backup.operational_rpo.state', 'm10q_backup.operational_rpo.latest_available_point_at',
-        'm10q_backup.operational_rpo.age_minutes'},
-    'services.dynamodb.regions.id.tables': {'details_collection_status'},
-}
-# Inside of lists that are empty in the synthetic account. tools/storage_page_checks.py fills them.
-EMPTY_LISTS = {'services.s3.buckets': [f'm10q_backup.restore_test_jobs_observed.*.{name}' for name in (
-    'restore_job_id', 'status', 'validation_status')]}
-# The types of step 4, from the field lists: storage and databases without a template of our own.
-STORAGE = {f'services.{name}' for name in (
-    's3.buckets', 'dynamodb.regions.id.tables', 'elasticache.regions.id.vpcs.id.clusters',
-    'elasticache.regions.id.vpcs.id.subnet_groups', 'elasticache.regions.id.parameter_groups',
-    'elasticache.regions.id.security_groups', 'rds.regions.id.vpcs.id.instances',
-    'rds.regions.id.vpcs.id.snapshots', 'rds.regions.id.vpcs.id.subnet_groups', 'rds.regions.id.parameter_groups',
-    'rds.regions.id.security_groups', 'redshift.regions.id.vpcs.id.clusters', 'redshift.regions.id.parameter_groups',
-    'redshift.regions.id.security_groups')}
+FIELDS = {'text', 'code', 'choice', 'present', 'place', 'home', 'link', 'date', 'capital', 'scan', 'line', 'each', 'flat', 'list',
+          'document', 'note'}
+PARTS = {'name', 'named', 'text', 'code', 'entries', 'mark', 'count', 'link', 'choice', 'date', 'capital', 'place'}
+COLUMNS = {'name', 'text', 'choice'}
+# These have another path in the menu than in the results, so no page has content (tests/pages/reports.py).
+NEVER_STORED = {'services.directconnect.connections', 'services.ecr.regions.id.images', 'services.efs.regions.id.file_systems'}
+# Names that AWS gives, in parts that are empty in the synthetic account or in types without a field list.
+FROM_AWS = {'AllowedRequests', 'BlockedRequests', 'CountedRequests', 'CaptchaRequests', 'ChallengeRequests', 'Issuer',
+            'CustomerManagedPolicyReference', 'ManagedPolicyArn'}
 DECLARED = [(provider, path, declaration) for provider, types in read_declarations().items()
             for path, declaration in types.items()]
 each_type = pytest.mark.parametrize('provider, path, declaration', DECLARED, ids=[path for _, path, _ in DECLARED])
@@ -48,19 +36,27 @@ def fields_of(declaration):
     return [inner for section in declaration['sections'] for field in section.get('fields', []) for inner in below(field)]
 
 
+def conditions(part):
+    for name in ('when', 'unless'):
+        yield from [part[name]] if isinstance(part.get(name), str) else part.get(name, [])
+
+
 def paths_of_fields(fields, start=''):
     """The paths that these fields name. Those of an entry are behind the path of its list."""
     for field in fields:
-        if field['kind'] in ('place', 'scan'):
+        yield from (start + path for path in conditions(field))
+        if field['kind'] in ('place', 'scan', 'home'):
             continue
-        yield from (start + field[name] for name in ('when', 'unless', 'path') if name in field)
-        inside = f'{start}{field["path"]}.*.' if field['kind'] == 'each' else start
+        if 'path' in field:
+            yield start + field['path']
+        inside = f'{start}{field.get("path", "")}.*.'.replace('..', '.').lstrip('.') if field['kind'] == 'each' else start
         yield from paths_of_fields([*field.get('parts', []), *field.get('fields', [])], inside)
 
 
 def paths_of(declaration):
     """The fields of the resource that a declaration names."""
     for section in declaration['sections']:
+        yield from (*conditions(section), *filter(None, [section.get('count')]))
         if section['kind'] == 'fields':
             yield from paths_of_fields(section['fields'])
         elif 'path' in section:
@@ -76,7 +72,8 @@ def is_stored(path, known):
 
 def types_of_the_menu():
     return {entry['path'] for group in menu().values() for name, service in group.items() if name != 'summaries'
-            for table in service.values() if isinstance(table, dict) for entry in table.values()}
+            for table in service.values() if isinstance(table, dict) for entry in table.values()} | {
+                entry['path'] for group in menu().values() for entry in group.get('summaries', {}).values()}
 
 
 @each_type
@@ -103,23 +100,38 @@ def test_the_viewer_has_the_same_kinds():
 
 @each_type
 def test_a_declaration_belongs_to_a_page_of_the_report(provider, path, declaration):
-    linked = {field['type'] for field in fields_of(declaration) if field['kind'] == 'link'}
+    linked = {part[name] for field in fields_of(declaration) for part in (field, *field.get('parts', []))
+              for name in ('type', 'link') if name in part}
     holders = {section[name] for section in declaration['sections'] if section['kind'] == 'holders'
                for name in ('type', 'policies')}
     assert provider == 'aws' and {path, *linked, *holders} <= types_of_the_menu()
 
 
-def test_every_page_of_storage_and_databases_is_declared():
-    assert STORAGE <= {path for _, path, _ in DECLARED}
+def test_every_page_is_declared():
+    assert {path for _, path, _ in DECLARED} == types_of_the_menu()
+
+
+@pytest.fixture(scope='module')
+def words_of_collectors():
+    """Every name that the code of the AWS provider has. A field that only some accounts have is written there."""
+    folder = Path(__file__).parents[2] / 'piarun/providers/aws'
+    return {word for file in folder.rglob('*.py') for word in re.findall(r'\w+', file.read_text(encoding='utf-8'))}
 
 
 @each_type
-def test_a_declared_field_is_one_that_a_collector_stores(provider, path, declaration):
+def test_a_declared_field_is_one_that_a_collector_stores(provider, path, declaration, words_of_collectors):
     """A path with a mistake would say "Not in the results" for every resource."""
-    known = {field for fields in recorded()[path].values() for field in fields}
-    sometimes = SOMETIMES.get(path, set())
-    assert [name for name in paths_of(declaration) if not is_stored(name, known) and not any(
-        name == field or name.startswith(f'{field}.') for field in sometimes)] == EMPTY_LISTS.get(path, [])
+    fields = recorded().get(path, {})
+    known = {field for kind in KINDS for field in fields.get(kind, [])}
+    names = {name for field in paths_of(declaration) if not is_stored(field, known) for name in field.split('.')
+             if name != '*' and not name.isdigit()}
+    unknown = names - words_of_collectors - FROM_AWS
+    assert sorted(name for name in unknown if name.removesuffix('_count') not in words_of_collectors) == []
+
+
+def test_which_types_have_no_field_list():
+    assert {path for _, path, _ in DECLARED} - set(recorded()) == NEVER_STORED | {
+        f'service_groups.{group}.summaries.external_attack_surface' for group in ('compute', 'database')}
 
 
 def test_all_declarations_are_in_one_file_of_the_report():

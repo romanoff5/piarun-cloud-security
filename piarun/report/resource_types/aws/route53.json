@@ -1,0 +1,26 @@
+{
+  "services.route53.regions.id.domains": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "choice", "label": "Auto Renew", "path": "auto_renew", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "choice", "label": "Transfer Lock", "path": "transfer_lock", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "date", "label": "Expiry", "path": "expiry"}]}
+    ],
+    "unread": [
+      {"fields": ["auto_renew", "transfer_lock", "expiry"]}
+    ]
+  },
+  "services.route53.regions.id.hosted_zones": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Caller Reference", "path": "caller_reference"},
+        {"kind": "text", "label": "Resource Record Set Count", "path": "resource_record_set_count"}]}
+    ],
+    "unread": []
+  }
+}

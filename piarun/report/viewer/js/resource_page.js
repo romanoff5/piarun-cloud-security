@@ -3,8 +3,8 @@
  * of one place, or a single one. */
 globalThis.Piarun ??= {}
 {
-    const {addressOf, declarationOf, element, groupsOf, note, partPath, resourceSections, resourceSource, shownValue,
-        valueAt, withOtherParts} = Piarun
+    const {addressOf, declarationOf, element, groupsOf, note, partPath, resourceSections, resourceSource, shownValue, singleGroup,
+        valueAt, withOthers} = Piarun
 
     const NOTHING = 'The report has no details for this page.'
     const GAPS = 'The scan could not read everything of this service, so resources can be missing here. ' +
@@ -23,7 +23,8 @@ globalThis.Piarun ??= {}
     const nothingHere = (type, results) => [
         element('p', {}, NOTHING), hasGap(type, results) ? element('p', {}, gapNote(), ` ${GAPS}`) : null]
 
-    const nameOf = ({fields}, {name}) => shownValue(valueAt(fields, name))
+    const nameOf = ({fields, places, key}, {name, place, single}) =>
+        shownValue(single ?? (place === undefined ? valueAt(fields, name) : new Map(places).get(place) ?? key))
 
     /** Every address of a place: with the names of all its places, or only with the first ones. */
     const pathsOf = (type, {places}) => places.map((_, number) => partPath(type, places.slice(0, number + 1).map(([, name]) => name)))
@@ -82,8 +83,9 @@ globalThis.Piarun ??= {}
         const declaration = declarationOf(results.provider_code, type)
         place.append(element('p', {role: 'status'}, 'Loading the pages…'))  // The report server needs a moment.
         const {results: stored} = document.documentElement.dataset
-        const groups = await groupsOf(type, resourceSource(results, stored))
-        const context = {rules: declaration.unread, results: await withOtherParts(results, declaration, groups, stored)}
+        const source = resourceSource(results, stored)
+        const groups = await (declaration.single === undefined ? groupsOf : singleGroup)(type, source)
+        const context = {rules: declaration.unread, ...await withOthers(results, declaration, groups, stored)}
         const panels = new Map(chosen(path, type, groups).map(resource => [resource, resourcePanel(resource, declaration, context)]))
         const partsOf = name => [...panels].filter(([{places}]) => [...places.values()][0] === name).map(([, panel]) => panel)
         const lists = listPanels(type, groups, {declaration, results, partsOf})
@@ -96,5 +98,5 @@ globalThis.Piarun ??= {}
         return [...panels.keys()]
     }
 
-    Object.assign(Piarun, {drawResources})
+    Object.assign(Piarun, {drawResources, resourceName: nameOf})
 }

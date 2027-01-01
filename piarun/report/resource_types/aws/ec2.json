@@ -12,11 +12,224 @@
         {"kind": "link", "label": "Volume", "path": "volume_id", "type": "services.ec2.regions.id.volumes"},
         {"kind": "code", "label": "Owner ID", "path": "owner_id"},
         {"kind": "choice", "label": "Encryption", "path": "encrypted", "yes": "Enabled", "no": "Disabled"},
-        {"kind": "code", "label": "KMS Key ID", "path": "kms_key_id"}
-      ]}
+        {"kind": "code", "label": "KMS Key ID", "path": "kms_key_id"}]}
     ],
     "unread": [
       {"fields": ["create_volume_permissions", "public"]}
     ]
+  },
+  "services.ec2.regions.id.images": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "text", "label": "Architecture", "path": "Architecture"},
+        {"kind": "code", "label": "Public", "path": "Public"}]}
+    ],
+    "unread": []
+  },
+  "services.ec2.regions.id.regional_settings": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Regional settings", "fields": [
+        {"kind": "code", "label": "Encryption enabled for EBS Volumes by default", "path": "ebs_encryption_default"},
+        {"kind": "code", "label": "Default encryption key", "path": "ebs_default_encryption_key_id"}]}
+    ],
+    "unread": [
+      {"fields": ["ebs_encryption_default"]}
+    ]
+  },
+  "services.ec2.regions.id.volumes": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Name", "path": "name"},
+        {"kind": "code", "label": "State", "path": "State"},
+        {"kind": "line", "label": "Size", "parts": [{"kind": "code", "path": "Size", "after": " GiB"}]},
+        {"kind": "code", "label": "Volume Type", "path": "VolumeType"},
+        {"kind": "code", "label": "Create Time", "path": "CreateTime"},
+        {"kind": "choice", "label": "Encryption", "path": "Encrypted", "yes": "Enabled", "no": "Disabled"}]}
+    ],
+    "unread": []
+  },
+  "services.ec2.regions.id.vpcs.id.instances": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Availability Zone", "path": "availability_zone"},
+        {"kind": "home", "label": "VPC", "path": "vpcs", "type": "services.vpc.regions.id.vpcs"},
+        {"kind": "code", "label": "Reservation ID", "path": "reservation_id"},
+        {"kind": "code", "label": "IAM role", "path": "iam_role"},
+        {"kind": "choice", "label": "Monitoring", "path": "monitoring_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "P4-A detailed monitoring review", "path": "detailed_monitoring_status"},
+        {"kind": "code", "label": "Access Key Name", "path": "KeyName"},
+        {"kind": "capital", "label": "State", "path": "State.Name"},
+        {"kind": "code", "label": "Instance Type", "path": "InstanceType"},
+        {"kind": "date", "label": "Up Since", "path": "LaunchTime"}]},
+      {"kind": "fields", "title": "Network interfaces", "fields": [
+        {"kind": "each", "path": "network_interfaces", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "code", "label": "Public IP", "path": "Association.PublicIp", "when": "Association.PublicIp"},
+          {"kind": "code", "label": "Public DNS", "path": "Association.PublicDnsName", "when": "Association.PublicDnsName"},
+          {"kind": "list", "label": "IPv6 Addresses", "when": "Ipv6Addresses", "fields": [
+            {"kind": "each", "path": "Ipv6Addresses", "parts": [{"kind": "code", "path": "Ipv6Address"}]}]},
+          {"kind": "each", "path": "PrivateIpAddresses", "parts": [
+            {"kind": "choice", "path": "Primary", "yes": "Primary private IP", "no": "Private IP"},
+            {"kind": "code", "path": "PrivateIpAddress", "before": ": "}]},
+          {"kind": "list", "label": "Security Groups", "fields": [
+            {"kind": "each", "path": "Groups", "parts": [
+              {"kind": "link", "path": "GroupId", "type": "services.ec2.regions.id.vpcs.id.security_groups", "name": "GroupName"}]}]}]}]},
+      {"kind": "fields", "title": "Metadata Options", "fields": [
+        {"kind": "code", "label": "Endpoint", "path": "metadata_options.HttpEndpoint"},
+        {"kind": "code", "label": "HTTP Tokens", "path": "metadata_options.HttpTokens"}]},
+      {"kind": "fields", "title": "User data", "when": "user_data_status", "fields": [
+        {"kind": "line", "label": "Status", "parts": [
+          {"kind": "code", "path": "user_data_status"},
+          {"kind": "code", "path": "user_data_format", "when": "user_data_format", "before": " ("},
+          {"kind": "code", "path": "user_data_size_bytes", "when": "user_data_size_bytes", "before": ", ", "after": " bytes"},
+          {"kind": "code", "path": "user_data_line_count", "when": "user_data_line_count", "before": ", ", "after": " lines)"}]},
+        {"kind": "code", "label": "Secret detection", "path": "user_data_secret_status"},
+        {"kind": "note", "text": "The user data content is not stored in this report; only masked detections are shown."},
+        {"kind": "list", "label": "Potential Secrets", "when": "user_data_secrets", "fields": [
+          {"kind": "each", "path": "user_data_secrets", "parts": [
+            {"kind": "text", "path": "type"},
+            {"kind": "code", "path": "location", "before": " at "},
+            {"kind": "code", "path": "preview", "before": ": "}]}]}]},
+      {"kind": "fields", "title": "EC2 instance profile: broad S3 read grant candidate", "fields": [
+        {"kind": "code", "label": "Finding status", "path": "s3_wildcard_read_status"},
+        {"kind": "each", "label": "Attached role", "path": "s3_wildcard_read_role_arns", "when": "s3_wildcard_read_role_arns"},
+        {"kind": "each", "label": "Policy", "path": "s3_wildcard_read_evidence", "when": "s3_wildcard_read_evidence", "parts": [
+          {"kind": "code", "path": "policy"},
+          {"kind": "text", "path": "policy_origin", "before": " ("},
+          {"kind": "code", "path": "statement_sid", "before": "), statement: "},
+          {"kind": "code", "path": "action", "before": ", allowed action: "},
+          {"kind": "code", "path": "resource", "before": ", resource: "}]},
+        {"kind": "note", "text": "Identity-based Allow evidence only; effective S3 permissions depend on explicit Deny, boundaries, SCP, sessions, S3 bucket policies and KMS policies."}]},
+      {"kind": "fields", "title": "Cross-service coverage (M10-Q)", "when": "m10q_inspector", "fields": [
+        {"kind": "text", "label": "Inspector enrollment", "path": "m10q_inspector.state"},
+        {"kind": "text", "label": "Coverage source", "path": "m10q_inspector.source"},
+        {"kind": "text", "label": "Independent scan success proven", "path": "m10q_inspector.independent_scan_execution_verified"},
+        {"kind": "note", "text": "Note: stopped instance eligibility and disabled Inspector account states are treated as unknown."},
+        {"kind": "each", "label": "Reason", "path": "m10q_inspector.reasons", "when": "m10q_inspector.reasons", "parts": [{"kind": "text"}]},
+        {"kind": "each", "label": "Coverage record", "path": "m10q_inspector.coverage_record_ids", "when": "m10q_inspector.coverage_record_ids"}]}
+    ],
+    "unread": []
+  },
+  "services.ec2.regions.id.vpcs.id.security_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "home", "label": "VPC", "path": "vpcs", "type": "services.vpc.regions.id.vpcs"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "line", "label": "SSH/RDP from all IPv4", "parts": [
+          {"kind": "code", "path": "remote_admin_ipv4_status"},
+          {"kind": "entries", "path": "remote_admin_ipv4_open_ports", "when": "remote_admin_ipv4_open_ports", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "SSH/RDP from all IPv6", "parts": [
+          {"kind": "code", "path": "remote_admin_ipv6_status"},
+          {"kind": "entries", "path": "remote_admin_ipv6_open_ports", "when": "remote_admin_ipv6_open_ports", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "CIFS from all IPv4", "parts": [
+          {"kind": "code", "path": "cifs_ipv4_status"},
+          {"kind": "entries", "path": "cifs_ipv4_open_ports", "when": "cifs_ipv4_open_ports", "before": " (", "after": ")"}]},
+        {"kind": "line", "label": "CIFS from all IPv6", "parts": [
+          {"kind": "code", "path": "cifs_ipv6_status"},
+          {"kind": "entries", "path": "cifs_ipv6_open_ports", "when": "cifs_ipv6_open_ports", "before": " (", "after": ")"}]}]},
+      {"kind": "fields", "title": "Egress Rules", "count": "rules.egress.count", "fields": [
+        {"kind": "each", "path": "rules.egress.protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "list", "label": "Ports or ICMP types", "fields": [
+            {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+              {"kind": "list", "label": "IP addresses", "when": "cidrs", "fields": [
+                {"kind": "each", "path": "cidrs", "parts": [
+                  {"kind": "text", "path": "CIDR"},
+                  {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]},
+              {"kind": "list", "label": "EC2 security groups", "when": "security_groups", "fields": [
+                {"kind": "each", "path": "security_groups", "parts": [
+                  {"kind": "text", "path": "GroupName"},
+                  {"kind": "link", "path": "GroupId", "type": "services.ec2.regions.id.vpcs.id.security_groups", "id": true, "before": " (", "after": ")"}]}]},
+              {"kind": "list", "label": "Prefix lists", "when": "prefix_lists", "fields": [
+                {"kind": "each", "path": "prefix_lists", "parts": [{"kind": "text", "path": "PrefixListId"}]}]}]}]}]}]},
+      {"kind": "fields", "title": "Ingress Rules", "count": "rules.ingress.count", "fields": [
+        {"kind": "each", "path": "rules.ingress.protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "list", "label": "Ports or ICMP types", "fields": [
+            {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+              {"kind": "list", "label": "IP addresses", "when": "cidrs", "fields": [
+                {"kind": "each", "path": "cidrs", "parts": [
+                  {"kind": "text", "path": "CIDR"},
+                  {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]},
+              {"kind": "list", "label": "EC2 security groups", "when": "security_groups", "fields": [
+                {"kind": "each", "path": "security_groups", "parts": [
+                  {"kind": "text", "path": "GroupName"},
+                  {"kind": "link", "path": "GroupId", "type": "services.ec2.regions.id.vpcs.id.security_groups", "id": true, "before": " (", "after": ")"}]}]},
+              {"kind": "list", "label": "Prefix lists", "when": "prefix_lists", "fields": [
+                {"kind": "each", "path": "prefix_lists", "parts": [{"kind": "text", "path": "PrefixListId"}]}]}]}]}]}]},
+      {"kind": "fields", "title": "Usage", "fields": [
+        {"kind": "note", "text": "This security group is not in use.", "unless": "used_by"},
+        {"kind": "list", "label": "Lambda Functions", "when": "used_by.awslambda", "fields": [
+          {"kind": "each", "path": "used_by.awslambda.resource_type.functions", "parts": [
+            {"kind": "link", "path": "id", "type": "services.awslambda.regions.id.functions", "name": "name"}]}]},
+        {"kind": "list", "label": "EC2 Network Interfaces", "when": "used_by.ec2", "fields": [
+          {"kind": "each", "path": "used_by.ec2.resource_type.network_interfaces", "parts": [
+            {"kind": "link", "path": "id", "type": "services.ec2.regions.id.vpcs.id.network_interfaces", "name": "name"}]}]},
+        {"kind": "list", "label": "EFS Filesystems", "when": "used_by.efs", "fields": [
+          {"kind": "each", "path": "used_by.efs.resource_type.filesystems", "parts": [
+            {"kind": "code", "path": "name"},
+            {"kind": "text", "path": "id", "before": " (", "after": ")"}]}]},
+        {"kind": "list", "label": "ElastiCache Clusters", "when": "used_by.elasticache", "fields": [
+          {"kind": "each", "path": "used_by.elasticache.resource_type.clusters", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "parts": [{"kind": "text", "path": "name"}]}]}]},
+        {"kind": "list", "label": "ELB Elbs", "when": "used_by.elb", "fields": [
+          {"kind": "each", "path": "used_by.elb.resource_type.elbs", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "parts": [
+              {"kind": "link", "path": "id", "type": "services.elb.regions.id.vpcs.id.elbs", "name": "name"}]}]}]},
+        {"kind": "list", "label": "ELBV2 Lbs", "when": "used_by.elbv2", "fields": [
+          {"kind": "each", "path": "used_by.elbv2.resource_type.lbs", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "parts": [
+              {"kind": "link", "path": "id", "type": "services.elbv2.regions.id.vpcs.id.lbs", "name": "name"}]}]}]},
+        {"kind": "list", "label": "RDS Instances", "when": "used_by.rds", "fields": [
+          {"kind": "each", "path": "used_by.rds.resource_type.instances", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "parts": [
+              {"kind": "link", "path": "id", "type": "services.rds.regions.id.vpcs.id.instances", "name": "name"}]}]}]},
+        {"kind": "list", "label": "RedShift Clusters", "when": "used_by.redshift", "fields": [
+          {"kind": "each", "path": "used_by.redshift.resource_type.clusters", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "parts": [
+              {"kind": "link", "path": "id", "type": "services.redshift.regions.id.vpcs.id.clusters", "name": "name"}]}]}]},
+        {"kind": "list", "label": "CodeBuild Projects", "when": "used_by.resource_type.codebuild_project", "fields": [
+          {"kind": "each", "path": "used_by.resource_type.codebuild_project", "parts": [{"kind": "text", "path": "name"}]}]}]}
+    ],
+    "unread": [
+      {"status": "usage_inventory_status", "fields": ["used_by"]}
+    ]
+  },
+  "services.ec2.external_attack_surface": {
+    "place": "address",
+    "sections": [
+      {"kind": "fields", "title": "Address", "fields": [
+        {"kind": "note", "text": "This address is inside the VPC and not public.", "when": "vpc_only"},
+        {"kind": "code", "label": "Instance Name", "path": "InstanceName", "when": "InstanceName"},
+        {"kind": "code", "label": "Public DNS Name", "path": "PublicDnsName", "when": "PublicDnsName"}]},
+      {"kind": "fields", "title": "Open ports", "fields": [
+        {"kind": "each", "path": "protocols", "parts": [{"kind": "name"}], "fields": [
+          {"kind": "each", "path": "ports", "parts": [{"kind": "name"}], "fields": [
+            {"kind": "each", "path": "cidrs", "parts": [
+              {"kind": "code", "path": "CIDR"},
+              {"kind": "text", "path": "CIDRName", "when": "CIDRName", "before": " (", "after": ")"}]}]}]},
+        {"kind": "line", "label": "Incomplete, more ports can be open. These security groups were not read", "when": "unread_security_groups", "parts": [{"kind": "entries", "path": "unread_security_groups"}]},
+        {"kind": "note", "text": "Shown is what security groups let in to addresses that AWS made public. Routes, network ACLs and the program behind an address are not checked, so this does not prove that a connection works."}]}
+    ],
+    "unread": []
+  },
+  "services.ec2.regions.id.vpcs.id.network_interfaces": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
   }
 }

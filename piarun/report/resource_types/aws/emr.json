@@ -1,0 +1,22 @@
+{
+  "services.emr.regions.id.vpcs.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "home", "label": "VPC", "path": "vpcs", "type": "services.vpc.regions.id.vpcs"},
+        {"kind": "code", "label": "Id", "path": "id"},
+        {"kind": "code", "label": "Availability zone", "path": "Ec2InstanceAttributes.Ec2AvailabilityZone"},
+        {"kind": "code", "label": "Status", "path": "Status.State"},
+        {"kind": "code", "label": "Instance profile", "path": "Ec2InstanceAttributes.IamInstanceProfile"},
+        {"kind": "text", "label": "Visible to all users", "path": "VisibleToAllUsers"}]},
+      {"kind": "fields", "title": "Master", "fields": [
+        {"kind": "text", "label": "Public DNS", "path": "MasterPublicDnsName"},
+        {"kind": "link", "label": "Security group", "path": "Ec2InstanceAttributes.EmrManagedMasterSecurityGroup", "type": "services.ec2.regions.id.vpcs.id.security_groups"}]},
+      {"kind": "fields", "title": "Slave", "fields": [
+        {"kind": "link", "label": "Security group", "path": "Ec2InstanceAttributes.EmrManagedSlaveSecurityGroup", "type": "services.ec2.regions.id.vpcs.id.security_groups"}]}
+    ],
+    "unread": []
+  }
+}
