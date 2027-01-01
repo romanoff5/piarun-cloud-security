@@ -22,7 +22,7 @@ Not in scope: new options.
 
 ## Acceptance
 
-- `scout` and the new command give the same results.
+- During migration, the existing and independent commands produce equivalent canonical AWS results; no legacy command is required in the target distribution.
 - No module of the `piarun` scan path imports inherited code.
 
 ## Rollback
@@ -36,7 +36,7 @@ Revert to the prior validated version during migration. No inherited runtime bri
 - Use the committed results reader and writer, the ticket 44 report service and the ticket 45 independent report
   functions as existing boundaries. Inventory the current command definitions, `run` and `run_async` callers, and
   exit codes against the [external contracts](../../../docs/pci/PCI-01/PCI-01-TARGET-ARCHITECTURE.md#contracts).
-- Start with synthetic failure and cancellation cases at each named stage. Preserve the `scout` bridge and isolate
+- Start with synthetic failure and cancellation cases at each named stage. Keep the existing bridge only as a temporary migration verification boundary and isolate
   provider construction in the scan path. Validate equivalent CLI outcomes and the dependency boundary before any
   default switch. No implementation or packaging switch has started.
 
@@ -44,3 +44,17 @@ Revert to the prior validated version during migration. No inherited runtime bri
 ## Single distribution decision (2027-01-01)
 
 Remove the requirement to execute legacy providers in the target runtime. Preserve supported AWS CLI contracts and historical report reading; unsupported providers must fail explicitly. Do not remove shared code needed by tickets 42/43 before their acceptance.
+
+## Implementation requirements and acceptance matrix (2027-01-01)
+
+- Inventory existing CLI flags, aliases, defaults, validation, exit codes, output contracts and programmatic callers before changes. Use one authoritative option definition. Preserve supported AWS contracts and run/run_async signatures until an approved migration; no new options in scope.
+- Define explicit typed boundaries for configuration/provider validation, authentication/provider factory, collection, normalisation/assessment, persistence and report generation. Reuse accepted engine, reader/writer and report services; do not rewrite independent code. Keep SDK calls inside provider adapters and avoid global credential state.
+- Register AWS only in the initial independent runtime. Provide extension boundaries for Azure and Kubernetes without importing, registering or packaging them before ticket 49 and their acceptance gates. Reject unsupported providers explicitly before authentication, SDK construction or network access.
+- Centralise error classification and exit-code mapping against the external contract. Preserve partial evidence and collection gaps without reporting false success. Test denied access, throttling, malformed data, unsupported services, persistence and rendering failures, and deterministic stage ordering.
+- Define cancellation and cleanup for each stage, including async cancellation, SIGINT and SIGTERM where supported; verify platform-specific behaviour, bounded tasks, client/session/file cleanup, atomic persistence and no orphan processes. Preserve prior reports on failed writes.
+- Use synthetic fixtures and mocked authentication/SDK transports with offline isolation. Verify every supported flag, default, invalid combination, exit code, repeated invocation, sync/async equivalence, stage failure and cancellation. Verify canonical results and report compatibility, including ticket 46 large-report cases. Diagnostic logs must not disclose credentials or confidential evidence.
+- Check direct, transitive and dynamic imports and runtime entry points for inherited dependencies using static and isolated execution checks. Preserve architecture ratchet, provenance and security gates. Record commands, versions, outcomes and remaining limitations; no default switch until PCI-07 acceptance and all applicable gates pass.
+
+## Migration and downstream handoff
+
+The scout command comparison and bridge are temporary migration verification only, not a target runtime or distribution requirement. Use synthetic canonical equivalence for supported AWS contracts; retain no inherited bridge in the independent artifacts. Historical report compatibility must use independent readers. Deliver the provider registry, CLI contract, runtime dependency inventory and clean-install test inputs to [48](48-two-distributions.md). Record any tracked migration-only code, removal dependencies and provenance for PCI-11; supply entry-point/import/artifact inventory and positive-control evidence to PCI-12. Preserve mandatory notices; no history rewrite or attribution removal is authorised.
