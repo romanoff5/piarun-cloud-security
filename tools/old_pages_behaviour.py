@@ -40,12 +40,16 @@ def dialog_is_safe(page, where):
 
 def colours_follow(page, where):
     """The former pages change their colours together with the frame."""
-    colours = "document.querySelector('link[href^=\"inc-bootstrap/css/bootstrap-\"]').getAttribute('href')"
+    styles = "name => document.querySelector('link[href^=\"inc-bootstrap/css/bootstrap-\"]').href.includes(name)"
     page.click(SETTINGS)
     for name in ('light', 'dark'):
         switch_theme(page)
-        if not shows_theme(page, name) or name not in page.evaluate(colours):
+        try:  # The styles of the other theme have to load first, which takes a while from a server.
+            page.wait_for_function(styles, arg=name, timeout=20000)
+        except Exception:
             yield f'the former pages do not have the colours of the {name} theme'
+        if not shows_theme(page, name):
+            yield f'the frame does not have the colours of the {name} theme'
     page.keyboard.press('Escape')
 
 
