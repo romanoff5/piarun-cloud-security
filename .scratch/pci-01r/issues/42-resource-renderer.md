@@ -106,6 +106,36 @@ Started by the owner on 2027-01-01, as one step: after it the work stops and the
 - **Compared by a program:** the fields that the new page shows are found in the same way as for the old one, by changing one value at a time.
 - **Speed:** measured with 1,500 resources of one type, with "All fields" closed and open.
 
+## Step 3: CSV and JSON
+
+Started by the owner on 2027-01-01. Only for the types that have a declaration. All others keep the files of the old pages.
+
+**Today,** read from the saved files of the four types on 2027-01-01, from a file and from the report server:
+
+- One row, or one JSON object, for each resource that the address names: all, those of one Region, or a single one. Both sources give the same number of them and the same columns.
+- Columns are the names of the first level of fields, each once. A value with parts is JSON in its cell. `false` is `false`, `null` is `null`, and a field that is not in the results is an empty cell.
+- A text that begins like a formula has a quote in front.
+- The file of a whole type is called `id.csv`, whatever the type is. That of a Region is called after the Region.
+- No column says in which Region or VPC a resource is, unless the resource has a field for it.
+
+**What step 3 must do** (decision G):
+
+- **The same resources, fields and values as today,** compared by a program with the old files, for every address form and from both sources. Rows are in the order of the page.
+- **All or nothing.** If one part cannot be loaded, no file is saved, and a message names the part. An answer that is too large is asked for in parts, as on the page.
+- **Each resource once,** also if two Regions have a resource with the same name.
+- **Names and values are untrusted:** formulas stay text in names of columns too, and the name of a file has no characters that a system refuses.
+- **Nothing of the old scripts** is needed for these files. So the button works without the old pages.
+- **Speed:** 1,500 resources of one type, from a file and from the report server. The page itself is measured from the report server too, because step 2 did not.
+
+**Two differences to build and to put before the owner,** each in a commit of its own, so that one can be left out:
+
+| | Today | New |
+|---|---|---|
+| Name of the file | `id.csv` | Says which type it is, and which Region if the address names one |
+| Place of a resource | Not in the file | Region, and VPC where there is one. It never replaces a field of the resource that has the same name |
+
+**Not to be built, only described for the owner:** a file says nothing if the scan could not read everything of a service.
+
 ## Progress
 
 - **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
