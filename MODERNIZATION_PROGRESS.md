@@ -8,7 +8,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 - [Ticket 131](.scratch/pci-01r/issues/131-base-of-a-run-by-hand.md), correction of PCI-03, CI only. Before, the ratchets of a run by hand compared with the parent commit. After, with the commit
   where the branch left `main`. A run of `main` by hand still compares with the parent, and now says so. No change of the product, of a provider or of a permission.
-- Implemented in `3d8757700`, pushed as `ticket-131`. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53172467015) passed there on Linux and Windows, 9,321 tests each. Not integrated into `main` yet.
+- Implemented in `3d8757700`, pushed as `ticket-131`. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53172467015) passed there on Linux and Windows, 9,321 tests each. Integrated into local `main` at `552edc3a9`.
 
 ## Independent report exports and history (2027-01-01)
 
