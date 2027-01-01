@@ -58,3 +58,9 @@ PCI-10A.14 acceptance stay blocked. [PCI-10A.15](15-review.md) depends on both P
 - The isolated CLI fails before client construction on missing or invalid configurations or a different context, using sanitized
   diagnostics. The candidate browser and offline installed wheel validate the prepared paths. Production CLI registration and
   reconciliation, old report fidelity, AWS-only exclusion and post-gate provider checks remain open. See [readiness](../pre-gate-readiness.md).
+
+## State on 2027-01-01
+
+Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. The isolated report, command line, browser and wheel checks pass again after the merge with
+`main`, with the versions of the CI. Before the production work can start, it also needs a projector that the owner has approved. See the
+[follow-up review](../followup-review.md#what-still-blocks-the-integration).

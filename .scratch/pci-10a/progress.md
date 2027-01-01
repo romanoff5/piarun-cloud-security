@@ -1,5 +1,15 @@
 # PCI-10A branch progress
 
+## 2027-01-01 · Reconciliation with `main`, follow-up review, PCI-10A.31
+
+- `ticket-58` contains `origin/main` at `3938b3289` (merge `52b0b3a74`). `2d0677cce` pins SDK 37.0.3 for Python 3.14, without which 24 tests fail in the CI.
+- The [follow-up review](followup-review.md) of tickets 20 to 30 found no path to a false secure result. It names what still blocks the integration:
+  ticket 49, a production projector, the licence question, and tickets 14 to 16.
+- [PCI-10A.31](issues/31-valid-declarations.md) corrects five audit findings that had no ticket, one of them a false secure result, and gives the others a
+  disposition. 1,223 guarded tests pass.
+- The [user guide](../../docs/wiki/Kubernetes-Authentication-and-RBAC.md) says what the adapter supports and what it cannot do yet. Its check for `pods/exec`
+  asked about a Pod with the name `exec` and is corrected.
+
 ## 2026-12-30 · PCI-10A.20–30 audit remediation
 
 - Handover `4502d9ac70c75eaa91496f1920f1521f3df017ba`; ticket specifications and [review](remediation-review.md) committed

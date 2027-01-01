@@ -34,3 +34,9 @@ records checked domains, permission rows, evidence and trust boundaries, depende
 Discovery, explicit token classification, raw list and projector-origin safeguards, and ClusterRole label minimization have focused
 regressions. Review has not signed off the reconciled provider/projector, canonical provenance, historical interoperability or release
 artifacts. Formal acceptance requires [PCI-10A.14](14-reporting.md), [Ticket 49](../../pci-01r/issues/49-aws-gate.md), and the post-gate checks.
+
+## State on 2027-01-01
+
+Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. Ready as input: the first canonical comparison of inherited lines (59 production files, 0 problems) and the
+[follow-up review](../followup-review.md) of tickets 20 to 30. Still to review here: [PCI-10A.31](31-valid-declarations.md), the report candidates of
+tickets 25 and 29, and everything that the integration changes.

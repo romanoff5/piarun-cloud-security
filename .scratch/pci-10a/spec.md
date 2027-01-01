@@ -1,6 +1,6 @@
 # PCI-10A — Independent Kubernetes Security Posture Management (KSPM)
 
-Date: 2026-12-29. Status: **requirements and parallel development approved by the owner; implementation not started** (E-62, E-64).
+Date: 2026-12-29. Status: **implemented on the isolated branch `ticket-58`; integration blocked**, see the [follow-up review](followup-review.md#what-still-blocks-the-integration) (E-62, E-64).
 Charter: [PCI programme charter](../pci-programme/spec.md). Roadmap: [PCI-10A](../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-10a-independent-kubernetes-security-posture-management---effort-xl).
 Tracker: [ticket 58](../pci-01r/issues/58-kubernetes-evaluation.md). Before implementation, decompose this phase into independently reviewable tickets with dependencies and acceptance evidence.
 

@@ -32,3 +32,9 @@ Record changed files, source/version references, provenance, test commands and r
 The [integration checklist](../pre-gate-readiness.md#integration-checklist-after-ticket-49) records release dependencies, compatibility
 and AWS-only distribution checks, immutable historical archives, reviewed exception migration and rollback rehearsal. Formal PCI-10A.15,
 Ticket 49, reconciled CI and independent evidence remain required. Activation and legacy retirement need separate recorded owner decisions.
+
+## State on 2027-01-01
+
+Still blocked: [ticket 49](../../pci-01r/issues/49-aws-gate.md) is open. In the task of 2027-01-01 the owner authorises the push, the merge and the switch for the time when all
+prerequisites and gates have passed. A switch without a projector would replace a working scan by one without objects, so the projector is a
+prerequisite too. See the [follow-up review](../followup-review.md#what-still-blocks-the-integration).

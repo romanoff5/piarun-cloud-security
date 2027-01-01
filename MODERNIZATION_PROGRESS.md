@@ -485,6 +485,9 @@ Older documents may still name the former repository, its branch `master`, or co
 - Checks: documentation links, Markdown, decision and tracker consistency, documentation-only diff. No scanner implementation, tests, live scan, CI or deployment for this documentation change. Rollback: revert the documentation commit.
 - The 2026-12-30 [PCI-10A audit remediation](.scratch/pci-10a/remediation-acceptance.md) completed on local `ticket-58` with 1,195 passing
   guarded tests. The record lists local commits, the verified remote tip, and the remaining Ticket 49 integration dependency.
+- 2027-01-01, on `ticket-58` only: merged with `main`, SDK 37.0.3 pinned for Python 3.14, the remediation reviewed, five more audit findings corrected
+  ([PCI-10A.31](.scratch/pci-10a/issues/31-valid-declarations.md)) and the user guide corrected. Not in `main`: ticket 49 is open, and the adapter still needs a
+  production source of filtered evidence. See the [follow-up review](.scratch/pci-10a/followup-review.md). Rollback: revert the commits on the branch.
 
 ## Kubernetes independence requirements (2026-12-29)
 

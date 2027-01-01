@@ -3,7 +3,8 @@
 Status: independent preparation. This record supplements [PCI-10A.14](issues/14-reporting.md), [PCI-10A.15](issues/15-review.md)
 and [PCI-10A.16](issues/16-switch.md) under the [programme charter](../pci-programme/spec.md). Formal acceptance remains open.
 
-See the later [PCI-10A.20–30 acceptance record](remediation-acceptance.md) for updated isolated regression and report measurements.
+See the later [PCI-10A.20–30 acceptance record](remediation-acceptance.md) for updated isolated regression and report measurements, and the
+[follow-up review](followup-review.md) of 2027-01-01 for the reconciliation with `main`, the SDK pin and what still blocks the integration.
 
 ## Independent review and disposition
 

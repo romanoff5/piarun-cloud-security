@@ -4,7 +4,7 @@
 
 ## Choose the implementation
 
-Current main uses the compatibility adapter. The independent PCI-10A replacement is developed on ticket-58 and is not the default installed scanner until its integration gate and owner approval. Its read-only manifest is not a permission contract for the legacy adapter.
+The command `scout kubernetes` uses the compatibility adapter. The independent replacement (PCI-10A) is a library without a command: nothing starts it from the command line, and it is not the default until its [integration gate](../../.scratch/pci-01r/issues/49-aws-gate.md) passes and the owner approves the switch. Its read-only manifest is not a permission contract for the compatibility adapter.
 
 ## Current CLI: kubeconfig and managed clusters
 
@@ -43,13 +43,41 @@ scout kubernetes --config-file audit-aks --context CONTEXT --do-not-persist-conf
 
 These SDK/plugin workflows are not live-tested here. Never use cluster-admin or admin credentials for routine assessment.
 
-## Independent replacement: verified isolated contract
+## Independent replacement: what it supports
 
-[Authentication acceptance](https://github.com/romanoff5/piarun-cloud-security/blob/ticket-58/.scratch/pci-10a/issues/03-auth.md) specifies explicit target account, context and expected HTTPS origin, inline CA and explicit bearer token or client certificate/key. Declared expiry is checked. Exec plugins, ambient discovery, automatic refresh and TLS bypass are excluded from that accepted slice. [Managed compatibility evidence](https://github.com/romanoff5/piarun-cloud-security/blob/ticket-58/.scratch/pci-10a/issues/12-managed.md) covers synthetic managed/self-managed variants, not live federated login. Do not pass an exec-based cloud kubeconfig to the replacement expecting it to work. Use only its approved credential input once integrated; never extract long-lived credentials as a workaround. Direct federation/refresh needs separate verified support.
+Verified offline with synthetic data only. No live cluster was tested.
+
+**It cannot assess a cluster on its own yet.** It reads the server version and the list of served APIs itself. It does not read lists of objects, because they can contain literal environment values. These must come from a separate, approved component that removes such values first, and no such component exists yet. Without it each service reports the gap `ProjectionUnavailable`, never a passed check.
+
+| Topic | Supported |
+|---|---|
+| Cluster | One cluster per scan: a stable cluster ID, an explicit context name and the expected HTTPS origin. The origin in the kubeconfig must be the same. |
+| Kubeconfig | One self-contained v1 file of at most 1 MiB with `certificate-authority-data`. No file references, proxy, TLS server name, YAML anchors or duplicate names. The current context is ignored. |
+| Credentials | One bearer token, or one client certificate with an unencrypted key, both inline. |
+| Expiry | Checked before each request if the caller declares it. A kubeconfig has no field for it; then the API server decides. |
+| Never used | Exec plugins, auth providers, in-cluster or environment credentials, `.netrc`, proxies, redirects, impersonation, automatic refresh, disabled TLS checks. |
+| Versions | Kubernetes 1.36 and 1.37, SDK 37.0.3 exactly, Python 3.14. On other versions a check that depends on the version reports "unknown"; an explicit violation is still reported. |
+| Namespaces | All, or an explicit selection. A selection is reported as partial. |
+| Temporary errors | Up to three attempts for a read, and at most ten seconds of waiting in a scan. What stays unread is a gap. |
+
+### Managed clusters
+
+| Cluster | Kubeconfig of the cloud tool | What works |
+|---|---|---|
+| EKS | Rejected: `aws eks get-token` runs as an exec plugin | An explicit token or client certificate that the API server accepts |
+| AKS | Rejected: `kubelogin` runs as an exec plugin | The same |
+| GKE | Rejected: `gke-gcloud-auth-plugin` runs as an exec plugin | The same |
+| Self-managed | Accepted if it is self-contained and has an inline token or client certificate | The same |
+
+There is no built-in federation with AWS, Entra ID or Google. Use a short-lived token of a dedicated read-only identity, issued in a way that the cluster administrator approves. It is not renewed: if it expires during a scan, the rest of the scan is reported as gaps. Do not create a long-lived token to avoid this.
+
+The replacement assesses what the Kubernetes API shows. It says nothing about the cloud settings of the control plane, IAM, Entra ID, Azure RBAC or Google IAM. Some managed modes hide nodes or restrict lists; that appears as a gap.
+
+Details: [sign-in](../../.scratch/pci-10a/issues/03-auth.md), [managed clusters](../../.scratch/pci-10a/issues/12-managed.md), [versions](../../.scratch/pci-10a/compatibility-v1.md), [checks](../../.scratch/pci-10a/coverage-v1.md).
 
 ## Least-privilege RBAC for PCI-10A
 
-Use the [accepted manifest](https://github.com/romanoff5/piarun-cloud-security/blob/ticket-58/.scratch/pci-10a/rbac/kspm-read-only.yaml) and [operation matrix](https://github.com/romanoff5/piarun-cloud-security/blob/ticket-58/.scratch/pci-10a/permissions-v1.md). Pin the reviewed branch commit before provisioning; use the integrated version when available.
+Use the [manifest](../../.scratch/pci-10a/rbac/kspm-read-only.yaml) and the [list of operations](../../.scratch/pci-10a/permissions-v1.md) of the commit that you reviewed. A test compares the manifest with the requests that the adapter allows.
 
 | Scope | Grants |
 |---|---|
@@ -58,6 +86,8 @@ Use the [accepted manifest](https://github.com/romanoff5/piarun-cloud-security/b
 | Discovery | get on ten exact non-resource paths |
 
 No wildcard verbs/resources, Secret reads, writes, watch, exec, logs, attach, port forwarding, impersonation or token creation. The manifest defines roles only; it grants no access until bound.
+
+RBAC limits which lists an identity can read, not which fields. An identity with these list grants can read literal environment values and annotations of every workload in scope, also outside the scanner. Protect its credential as you would protect those values, and keep it short-lived.
 
 ### Example bindings
 
@@ -103,10 +133,10 @@ kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list pods -n au
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list clusterroles
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i get /apis
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list secrets -n audit-scope
-kubectl --kubeconfig audit-kubeconfig --context audit auth can-i create pods/exec -n audit-scope
+kubectl --kubeconfig audit-kubeconfig --context audit auth can-i create pods --subresource=exec -n audit-scope
 ```
 
-Expected yes for approved reads and no for prohibited access. These are sample checks, not the entire matrix. Do not perform the forbidden operations themselves. The kubectl authorization check is separate from the scanner's allowed read-only transport.
+Expected yes for approved reads and no for prohibited access. Write a subresource with `--subresource`: `pods/exec` would ask about a Pod with the name `exec`. These are sample checks, not the entire matrix. Do not perform the forbidden operations themselves. The kubectl authorization check is separate from the scanner's allowed read-only transport.
 
 ## Important legacy limitation
 
