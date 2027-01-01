@@ -5,16 +5,22 @@
   "kind": "component",
   "files": [
     "piarun/report/resource_types/__init__.py",
+    "piarun/report/resource_types/aws/dynamodb.json",
     "piarun/report/resource_types/aws/ec2.json",
+    "piarun/report/resource_types/aws/elasticache.json",
     "piarun/report/resource_types/aws/rds.json",
+    "piarun/report/resource_types/aws/redshift.json",
+    "piarun/report/resource_types/aws/s3.json",
     "piarun/report/resource_types/aws/sns.json",
     "piarun/report/resource_types/aws/sqs.json",
     "piarun/report/viewer/css/resources.css",
     "piarun/report/viewer/js/declarations.js",
     "piarun/report/viewer/js/resource_data.js",
+    "piarun/report/viewer/js/resource_fields.js",
     "piarun/report/viewer/js/resource_files.js",
     "piarun/report/viewer/js/resource_page.js",
     "piarun/report/viewer/js/resource_sections.js",
+    "piarun/report/viewer/js/resource_tables.js",
     "piarun/report/viewer/js/resource_values.js"
   ],
   "sources": [
@@ -52,6 +58,21 @@
       "type": "standard",
       "reference": "HTML Living Standard (details element, toggle event), https://html.spec.whatwg.org/multipage/interactive-elements.html; WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/",
       "used_for": "Parts that a reader opens, names of controls"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, section Step 4; decisions E-106, E-108, E-109 and E-110",
+      "used_for": "The 14 types of storage and databases, and which differences are approved"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of these types in a browser with synthetic results, in both themes, with each value changed, from a file and from the report server",
+      "used_for": "Labels, order, form of values, sections, links (step 4)"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, collectors of S3, DynamoDB, ElastiCache, RDS and Redshift, and their tests",
+      "used_for": "Which fields are stored only in some accounts, and which status says that a value could not be read (step 4)"
     }
   ],
   "decisions": [
@@ -60,17 +81,20 @@
     "All declarations are in one file of the report, so more types mean neither more files nor more waits for the disk",
     "A value that could not be read, one that is not in the results, null, empty, false and 0 have different words. An empty list with a gap of its service says so",
     "A broken declaration gives a message. Without the file of the declarations every type uses its former page",
-    "A file is made from the resources that the page has loaded, so it has what the page has, and a part that did not arrive leaves neither a page nor a file"
+    "A file is made from the resources that the page has loaded, so it has what the page has, and a part that did not arrive leaves neither a page nor a file",
+    "One predicate says whether a field is shown, for the page and for \"All fields\", so a field that a condition hides is in \"All fields\" (step 4)",
+    "Dates and values with a changed form stay in \"All fields\" as they were stored (step 4)",
+    "Names of IAM are asked from the report server only by a page that needs them. If the list is too large for it, the page has the IDs (step 4)"
   ],
   "author": {
     "responsible": "Repository owner",
     "tool": "Claude Code (Claude Opus 5.6)",
-    "input": "Ticket 42, step 2, and the named sources"
+    "input": "Ticket 42, steps 2 to 4, and the named sources"
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened"
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer"
   },
   "reviewer": "pending",
-  "limits": "Four types. Not tried with a screen reader"
+  "limits": "17 types. Not tried with a screen reader"
 }

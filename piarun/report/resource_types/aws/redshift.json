@@ -1,0 +1,66 @@
+{
+  "services.redshift.regions.id.vpcs.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "text", "label": "Node Type", "path": "NodeType"},
+        {"kind": "text", "label": "Allow Version Upgrade", "path": "AllowVersionUpgrade"},
+        {"kind": "text", "label": "Automated Snapshot Retention Period", "path": "AutomatedSnapshotRetentionPeriod"},
+        {"kind": "text", "label": "Created at", "path": "ClusterCreateTime"},
+        {"kind": "text", "label": "Availability Zone", "path": "AvailabilityZone"},
+        {"kind": "text", "label": "Encrypted", "path": "Encrypted"},
+        {"kind": "list", "label": "Cluster Parameter Groups", "fields": [
+          {"kind": "each", "path": "ClusterParameterGroups", "parts": [{"kind": "text", "path": "ParameterGroupName"}]}]}
+      ]},
+      {"kind": "fields", "title": "Network", "fields": [
+        {"kind": "line", "label": "Endpoint", "parts": [
+          {"kind": "text", "path": "Endpoint.Address"}, {"kind": "text", "path": "Endpoint.Port", "before": ":", "when": "Endpoint.Port"}]},
+        {"kind": "text", "label": "Publicly accessible", "path": "PubliclyAccessible"},
+        {"kind": "text", "label": "VPC", "path": "VpcId"},
+        {"kind": "text", "label": "Subnet", "path": "ClusterSubnetGroupName"},
+        {"kind": "list", "label": "Security groups", "fields": [
+          {"kind": "each", "path": "VpcSecurityGroups", "parts": [
+            {"kind": "text", "path": "VpcSecurityGroupId"}, {"kind": "text", "path": "Status", "before": ": "}]},
+          {"kind": "each", "path": "ClusterSecurityGroups", "when": "ClusterSecurityGroups", "parts": [
+            {"kind": "text", "path": "ClusterSecurityGroupName"}, {"kind": "text", "path": "Status", "before": ": "}]}]}
+      ]}
+    ],
+    "unread": []
+  },
+  "services.redshift.regions.id.parameter_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "code", "label": "Group Family", "path": "family"},
+        {"kind": "code", "label": "Default Parameter Group", "path": "is_default"}
+      ]},
+      {"kind": "fields", "title": "Parameters", "fields": [
+        {"kind": "each", "path": "parameters", "parts": [{"kind": "name"}, {"kind": "code", "path": "value", "before": ": "}]}
+      ]}
+    ],
+    "unread": [
+      {"empty": true, "fields": ["parameters"]}
+    ]
+  },
+  "services.redshift.regions.id.security_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Description", "path": "Description"}
+      ]},
+      {"kind": "fields", "title": "Rules", "fields": [
+        {"kind": "list", "label": "IP addresses", "when": "IPRanges", "fields": [
+          {"kind": "each", "path": "IPRanges", "parts": [{"kind": "text", "path": "CIDRIP"}, {"kind": "text", "path": "Status", "before": ": "}]}]},
+        {"kind": "list", "label": "EC2 security groups", "when": "EC2SecurityGroups", "fields": [
+          {"kind": "each", "path": "EC2SecurityGroups", "parts": [
+            {"kind": "text", "path": "EC2SecurityGroupName"},
+            {"kind": "text", "path": "EC2SecurityGroupOwnerId", "before": " (AWS account ID ", "after": ")"},
+            {"kind": "text", "path": "Status", "before": ": "}]}]}
+      ]}
+    ],
+    "unread": []
+  }
+}

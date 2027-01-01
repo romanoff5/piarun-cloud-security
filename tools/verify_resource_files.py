@@ -125,7 +125,7 @@ def without_a_part(page):
 def main():
     from playwright.sync_api import sync_playwright
     from tests.pages.reports import generated
-    services, made = ['sqs', 'sns', 'ec2', 'rds', 'vpc'], {}
+    services, made = ['sqs', 'sns', 'ec2', 'rds', 'vpc', 'dynamodb', 'elasticache', 'redshift', 's3'], {}
     with tempfile.TemporaryDirectory(prefix='resource-files-', ignore_cleanup_errors=True) as directory, \
             contextlib.ExitStack() as stack:
         for name, options in {'file': {}, 'server': {'result_format': 'sqlite'}}.items():

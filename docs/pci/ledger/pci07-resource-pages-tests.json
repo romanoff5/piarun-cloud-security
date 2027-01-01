@@ -28,21 +28,38 @@
       "type": "local-code",
       "reference": "piarun/providers/aws, collectors of SQS, SNS, snapshots and subnet groups, and their tests; tools/report_server.py and the answers of the report server",
       "used_for": "Which status says that a value could not be read; questions to the report server"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, section Step 4; decisions E-106, E-108, E-109 and E-110",
+      "used_for": "The 14 types of storage and databases, and which differences are approved"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of these types in a browser with synthetic results, in both themes, with each value changed, from a file and from the report server",
+      "used_for": "Labels, order, form of values, sections, links (step 4)"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, collectors of S3, DynamoDB, ElastiCache, RDS and Redshift, and their tests",
+      "used_for": "Which fields are stored only in some accounts, and which status says that a value could not be read (step 4)"
     }
   ],
   "decisions": [
     "tools/verify_resource_pages.py changes one value at a time and compares the text, as tests/pages/fields.js does for the former pages. It fails for a field that is nowhere",
     "The list of kinds is written again in the Python test, so a new kind is a decision and not an accident",
-    "tools/verify_resource_files.py takes the files of the former pages, which are in the same report, as the expected result"
+    "tools/verify_resource_files.py takes the files of the former pages, which are in the same report, as the expected result",
+    "tests/contract/test_resource_types.py names the 14 types of step 4, so a type cannot lose its declaration without a failure",
+    "tools/old_page_differences.py lists every visible difference of the new pages by type. Any other one is a failure of tools/verify_old_pages.py"
   ],
   "author": {
     "responsible": "Repository owner",
     "tool": "Claude Code (Claude Opus 5.6)",
-    "input": "Ticket 42, step 2, and the named sources"
+    "input": "Ticket 42, steps 2 to 4, and the named sources"
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only"
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer"
   },
   "reviewer": "pending",
   "limits": "What needs a browser is checked by tools/verify_resource_pages.py, which the gate report_frame of the CI starts"

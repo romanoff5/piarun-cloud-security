@@ -138,6 +138,7 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
+- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. Not pushed, not in `main`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
 - **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
 - **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
@@ -257,6 +258,91 @@ JSON takes 4 to 6 ms. No limit was raised.
 
 - The full suite, Linux, and a spreadsheet program. The CSV files were read with Python.
 - Firefox and Safari. Real accounts; all data is synthetic.
+
+## Result of step 4
+
+13 more types have pages of `piarun`, so all 14 types of storage and databases with an inherited page have one. 17 types have a declaration, 133 keep their former page.
+
+| Service | Types |
+|---|---|
+| S3 | buckets |
+| DynamoDB | tables |
+| ElastiCache | clusters, subnet groups, parameter groups, security groups |
+| RDS | instances, snapshots, parameter groups, security groups; subnet groups since step 2 |
+| Redshift | clusters, parameter groups, security groups |
+
+**Not in this step:**
+
+| Type | Why |
+|---|---|
+| DocumentDB clusters and snapshots, OpenSearch domains, RDS clusters, seven types of S3 (advanced), six types of Backup | Their templates are our own; step 8 converts them |
+| `backup.regions` | No page with details and no field list. It needs a list that the owner approves (decision F), and belongs to Backup |
+| `efs.regions.id.file_systems` | The menu looks for a name that the results do not have. Found in step 1, the owner decides |
+| External attack surface of RDS and Redshift | One page for several services; step 7 |
+| EBS volumes | A page of EC2; step 5 |
+
+- **No field is lost.** The same program as in step 2 changes one value at a time. Everything that a page showed or had in a closed part is on the new page, and every other field is in "All fields". Fields that the new page had to have, and has:
+
+| Type | Fields | Type | Fields |
+|---|---:|---|---:|
+| S3 buckets | 46 | RDS security groups | 8 |
+| DynamoDB tables | 9 | RDS snapshots | 7 |
+| ElastiCache clusters | 67 | RDS parameter groups | 6 |
+| ElastiCache parameter groups | 6 | Redshift clusters | 18 |
+| ElastiCache security groups | 7 | Redshift parameter groups | 6 |
+| ElastiCache subnet groups | 9 | Redshift security groups | 6 |
+| RDS instances | 23 | | |
+
+- **New kinds,** each with tests: a date, a word with a capital letter, a value of the scan, several values in one line, a list, a note, a table, and the users, groups and roles that have a policy for a bucket. A field can depend on another one. One function decides what a page shows, and "All fields" has the rest.
+- **Every difference is named in a program.** `tools/old_page_differences.py` lists them by type, and `tools/verify_old_pages.py` fails for any other one.
+- **What the synthetic account does not have** is put into the results by `tools/storage_page_checks.py`: a bucket with everything a collector can store, questions that AWS refused, values of another kind in every field, and hostile texts in every value and name.
+- **Files of a report:** two more scripts. CSV and JSON work for all 17 types, from a file and from the report server.
+- **Inherited lines:** the same number as before. The former templates stay until step 10.
+
+### Differences of step 4
+
+Approved by the owner on 2027-01-01, all twelve (E-110). None of them hides something that today's page shows.
+
+| # | Page | Today | New |
+|---|---|---|---|
+| 1 | All | A place without a value is blank | "None", "(empty)", "(empty list)", "Not in the results" or "Not read", as approved for the first four types (E-108, 3 to 5) |
+| 2 | Redshift parameter groups | An empty "ARN:" before each parameter | It is gone |
+| 3 | Redshift security groups | "AWS account ID" of an EC2 group is always blank | The ID |
+| 4 | S3, bucket ACLs | The first column has no heading, rights are icons, the heading has a background | "Grantee", ✓ and ✗ as text, no background |
+| 5 | S3, policies of IAM | Names open dialogs. Without users, groups or roles there is a heading only. If a policy or its holder is not in the report, the name is blank | Names are links to their pages, and policies inside a holder are text. "Not in the results" if there is nobody. The ID if there is no name |
+| 6 | S3 | "Show all" | "Show all" and the number of buckets |
+| 7 | S3, Object Lock, backup, and edges to other accounts | Paragraphs | Lines of a list, closer together and indented; notes are a little smaller |
+| 8 | S3, RDS snapshots | Several values in one line have a space or a comma between them | A comma and a space |
+| 9 | RDS, status | | Only the first letter is made large; the rest is as AWS wrote it |
+| 10 | RDS, DynamoDB | A date that cannot be read is "Invalid date format" | The original text. The original time of every date is in "All fields" |
+| 11 | All, from the report server | Two resources at a time. "Bucket census" is blank | All resources at once (E-108, 9). "Bucket census" has its value |
+| 12 | RDS, DynamoDB, S3 | | The Region, the date of creation and the reasons of the backup section have a slightly different font |
+
+**For the owner to know, a possible password in the results:** a pending change of the master password of a Redshift cluster is the field `PendingModifiedValues.MasterUserPassword`, and the SDK marks it as sensitive. The collector stores what AWS sends, so the field was in the results file, in CSV and in JSON before, and "All fields" shows it now too. AWS should send asterisks there; that was not checked. A repair belongs to the collector, which should store only that a change is pending. It is not part of this step.
+
+### Speed of step 4
+
+1,500 resources of one type, drawn on the computer of the owner, in milliseconds. Median of three, with the range:
+
+| Type | Today, file | New, file | New, report server |
+|---|---:|---:|---:|
+| S3 buckets | 2,830 (2,745-3,360) | 2,744 (2,661-3,083) | 3,382 (3,163-3,492) |
+| DynamoDB tables | 771 (754-1,013) | 1,246 (899-1,658) | 1,248 (1,161-1,252) |
+| ElastiCache clusters | 4,493 (4,413-4,614) | 5,363 (5,095-5,700) | 7,188 (6,698-8,483) |
+| RDS instances | 1,549 (1,385-1,688) | 1,349 (1,246-1,654) | 2,019 (2,004-2,091) |
+| Redshift clusters | 1,019 (947-1,084) | 1,243 (1,088-1,650) | See below. 1,200 clusters, with another run beside it: 3,960 (3,948-4,052) |
+
+ElastiCache clusters are about a fifth slower, because their page lists all 67 fields and each value is an element of its own now. DynamoDB and Redshift were slower in this run with overlapping ranges; with 300 resources each, one run per type, both were faster than before. The gate for speed and size passed with 300, 1,500 and 6,000 resources, one run each. No limit was raised.
+
+**Above 8 MiB the report server is very slow, for [ticket 46](46-large-reports.md).** This is the limit that step 3 describes, and step 4 brings more types to it. It concerns only results in a database. The list of one place is too large from about 1,370 Redshift clusters, 2,700 buckets, 2,800 ElastiCache clusters, 3,200 tables or 4,900 RDS instances, calculated from the synthetic resources. The page then asks for each resource alone. With 1,500 Redshift clusters 100 answers took 32 s, so the page would need about 8 minutes, and it says only "Loading the pages…". The run was stopped there. The former page shows two resources at a time and does not need the whole list. A scan with the results in a file is not concerned.
+
+
+### Not checked
+
+- The full suite, Linux, and the reference images; they run in the CI after a push.
+- The speed of today's pages from the report server, which show two resources at a time. 6,000 resources of one of these types (ticket 46).
+- Markup from values in the page is checked in a browser by `verify_resource_pages.py`. The browser part of `verify_report_xss.py` does not run on Windows.
+- A screen reader, and Firefox or Safari. Real accounts; all data is synthetic.
 
 ## Tests
 

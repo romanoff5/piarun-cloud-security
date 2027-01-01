@@ -2,11 +2,11 @@
 /* The sections of a resource: lists of fields, documents, groups, and "All fields" with everything that the others leave out. */
 globalThis.Piarun ??= {}
 {
-    const {element, fieldValue, isEmpty, isMissing, isObject, isUnread, note, saysAll, shownValue, unread, valueAt} = Piarun
+    const {element, fieldLines, fieldValue, holderRows, isEmpty, isMissing, isObject, isTable, isUnread, labelled, note, shownPaths,
+        shownValue, table, unread, valueAt} = Piarun
 
     const title = (text, ...more) => element('h4', {class: 'resource-heading'}, text, ...more)
     const badge = text => element('span', {class: 'badge'}, text)
-    const labelled = (label, ...value) => [`${label}: `, ...value]
     const section = (...content) => element('section', {class: 'resource-section'}, ...content)
 
     /** A part that a reader opens. Its content is made then, because there can be thousands of them on a page. */
@@ -16,9 +16,22 @@ globalThis.Piarun ??= {}
         return part
     }
 
-    const fieldList = ({title: text, fields}, resource, context) => section(title(text), element(
-        'ul', {class: 'resource-fields'}, ...fields.map(field => element(
-            'li', {}, ...labelled(field.label, fieldValue(field, resource.fields, resource, context))))))
+    const fieldList = ({title: text, fields}, resource, context) => section(text === undefined ? null : title(text), element(
+        'ul', {class: 'resource-fields'}, ...fieldLines(fields, resource.fields, resource, context)))
+
+    /** A table, or the value itself if it has no rows or another form than the declaration expects. */
+    function tablePart({title: text, path, columns}, resource, context) {
+        const value = valueAt(resource.fields, path)
+        return section(title(text), isTable(value) ? table(columns.map(({label}) => label), Object.entries(value).map(([name, entry]) =>
+            columns.map(column => column.kind === 'name' ? shownValue(name) : fieldValue(column, entry, resource, {...context, rules: []}))))
+            : element('p', {class: 'resource-empty'}, fieldValue({kind: 'text', path}, resource.fields, resource, context)))
+    }
+
+    function holders(part, resource, context) {
+        const value = valueAt(resource.fields, part.path)
+        return section(title(part.title), isTable(value) ? table([`${part.label} name`, 'Policy name', 'Condition?'], holderRows(part, value, resource, context))
+            : element('p', {class: 'resource-empty'}, fieldValue({kind: 'text', path: part.path}, resource.fields, resource, context)))
+    }
 
     function documentPart({title: text, path, optional}, {fields}, {rules}) {
         const value = valueAt(fields, path)
@@ -56,17 +69,20 @@ globalThis.Piarun ??= {}
         isUnread(fields, path, rules) ? unread() : shownValue(content))
 
     const SECTIONS = {
-        fields: fieldList, document: documentPart, groups,
+        fields: fieldList, document: documentPart, groups, table: tablePart, holders,
         tree: ({title: text}, {fields}, {rules}) => section(title(text), treeOf(fields, fields, rules)),
     }
 
     /** The paths that a section shows completely, as lists of names. "*" is any name. */
     const SHOWN = {
-        fields: ({fields}) => fields.filter(saysAll).map(({path}) => path.split('.')),
+        fields: ({fields}, resource) => fields.flatMap(field => shownPaths(field, resource)),
         document: ({path, optional}, resource) => optional && isMissing(valueAt(resource, path)) ? [] : [path.split('.')],
         groups: ({path, count, fields}, resource) => [count.split('.'), ...isGrouped(valueAt(resource, path))
             ? fields.map(field => [...path.split('.'), '*', '*', ...field.path.split('.')]) : [path.split('.')]],
         tree: () => [[]],
+        table: ({path, columns}, resource) => isTable(valueAt(resource, path))
+            ? columns.flatMap(column => column.path ? [[...path.split('.'), '*', ...column.path.split('.')]] : []) : [path.split('.')],
+        holders: () => [],  // The table says only whether there is a condition, and not which one.
     }
 
     /** A value without the parts behind these paths, or undefined if nothing is left. Entries of a list keep their number. */

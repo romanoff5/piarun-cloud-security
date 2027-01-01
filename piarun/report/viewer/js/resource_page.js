@@ -4,7 +4,7 @@
 globalThis.Piarun ??= {}
 {
     const {addressOf, declarationOf, element, groupsOf, note, partPath, resourceSections, resourceSource, shownValue,
-        valueAt} = Piarun
+        valueAt, withOtherParts} = Piarun
 
     const NOTHING = 'The report has no details for this page.'
     const GAPS = 'The scan could not read everything of this service, so resources can be missing here. ' +
@@ -81,8 +81,9 @@ globalThis.Piarun ??= {}
     async function drawResources({path, type}, place, results) {
         const declaration = declarationOf(results.provider_code, type)
         place.append(element('p', {role: 'status'}, 'Loading the pages…'))  // The report server needs a moment.
-        const groups = await groupsOf(type, resourceSource(results, document.documentElement.dataset.results))
-        const context = {rules: declaration.unread, results}
+        const {results: stored} = document.documentElement.dataset
+        const groups = await groupsOf(type, resourceSource(results, stored))
+        const context = {rules: declaration.unread, results: await withOtherParts(results, declaration, groups, stored)}
         const panels = new Map(chosen(path, type, groups).map(resource => [resource, resourcePanel(resource, declaration, context)]))
         const partsOf = name => [...panels].filter(([{places}]) => [...places.values()][0] === name).map(([, panel]) => panel)
         const lists = listPanels(type, groups, {declaration, results, partsOf})

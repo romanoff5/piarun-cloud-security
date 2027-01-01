@@ -54,12 +54,14 @@ def colours_follow(page, where):
 
 
 def parts_change(page, where):
-    """ "Next" loads another part of a list from the report server."""
+    """Without its declaration a type has the former page again. There, "Next" loads another part from the report server."""
     address = 'services.redshift.regions.id.parameter_groups'
+    page.evaluate("type => { window.kept = Piarun.resourceTypes.aws[type]; delete Piarun.resourceTypes.aws[type] }", address)
     before = page.evaluate(OPEN, address)['text']
     page.get_by_role('button', name='Next').click()
     if page.locator('#report-page').inner_text() == before:
         yield '"Next" does not load another part of the list'
+    page.evaluate("type => { Piarun.resourceTypes.aws[type] = window.kept }", address)
 
 
 def problems_of(name, page, where):
