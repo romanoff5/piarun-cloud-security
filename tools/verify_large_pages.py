@@ -107,7 +107,7 @@ def _file(page, url):
 
 def _finding(page, url):
     _open(page, url, findings.ITEMS[1:], '.finding-checked-item')
-    pager, items = '.finding-details .pager', '.finding-checked-item'
+    pager, items = '.finding-detail-page .pager', '.finding-checked-item'
     equal(_status(page, pager), f'1–100 of {data.TOTAL:,}', 'the first items')
     _few_elements(page)
     equal(_all_pages(page, pager, '.finding-item-header h4'), [key for _, key in data.names()], 'all items')
@@ -135,7 +135,7 @@ def main():
         home, results = Path(directory), data.results()
         with contextlib.closing(browser_for(playwright, home / 'browser', 'light')) as context:
             for stored in Format:
-                report = findings.written(home / stored.value, results, stored=stored, preview=True)
+                report = findings.written(home / stored.value, results, stored=stored)
                 with served(report) if stored == Format.SQLITE else contextlib.nullcontext(report.as_uri()) as url:
                     _checked(context, url)
                 print(f'Long lists, results as {stored.value}: {data.TOTAL:,} resources and items PASSED', flush=True)

@@ -1,0 +1,51 @@
+{
+ "component": "Independent viewer finding pages",
+ "ticket": ".scratch/pci-01r/issues/43-finding-pages.md",
+ "date": "2027-01-01",
+ "kind": "component",
+ "files": [
+  "piarun/report/viewer/css/finding_pages.css",
+  "piarun/report/viewer/js/finding_driver.js",
+  "piarun/report/viewer/js/finding_evidence.js",
+  "piarun/report/viewer/js/finding_files.js",
+  "piarun/report/viewer/js/finding_items.js",
+  "piarun/report/viewer/js/finding_model.js",
+  "piarun/report/viewer/js/finding_pages.js",
+  "piarun/report/viewer/js/finding_resources.js"
+ ],
+ "sources": [
+  {
+   "type": "requirement",
+   "reference": ".scratch/pci-01r/issues/43-finding-pages.md and docs/design/DESIGN_SYSTEM.md",
+   "used_for": "Finding behavior, visible evidence, design tokens, offline and theme requirements"
+  },
+  {
+   "type": "local-code",
+   "reference": ".scratch/pci-01r/issues/42-resource-renderer.md#interfaces-for-ticket-43, piarun/contracts/findings.py, piarun/report/page.py",
+   "used_for": "Saved results, preview registration, and the published rendering and resource source contracts"
+  },
+  {
+   "type": "observed-output",
+   "reference": "CSV and JSON files that the former finding pages save for synthetic reports, compared in a browser",
+   "used_for": "Names of the files, and which fields of the flagged resources they must keep"
+  }
+ ],
+ "decisions": [
+  "An affected item retains its path and evidence while its resource details are unavailable.",
+  "The additional resources of a finding use the public resource source and section renderer.",
+  "Since 2027-01-01 these pages are the only ones for findings (E-115). Other pages without a declaration go to the existing driver.",
+  "The files of a finding have a row for each flagged item, also one without a resource, and use the writer of the resource files.",
+  "The details of a resource are drawn when the reader opens them, with the public functions of the resource page."
+ ],
+ "author": {
+  "responsible": "Repository owner",
+  "tool": "OpenAI Codex separate clean-room authoring session; Claude Code session of tickets 42 and 46 for the files, the order of the list, the resource details and the switch",
+  "input": "Ticket requirements, data shape and behavior handoff, published Piarun APIs and design system; for the switch the saved files and the visible pages of the former report"
+ },
+ "exposure": {
+  "level": "none",
+  "detail": "The authoring session started without conversation history and was restricted to the ticket requirements and independent files. The source-aware session specified and tested behavior separately. Prior model training exposure is unknown. The second session opened no template, script or style of the original. While it searched for callers, it saw the few strings of a former template that tests/test_pwnedlabs_incomplete_finding_ui.py quotes. None of them is used."
+ },
+ "reviewer": "Separate OpenAI Codex checkpoint reviewer, corrective review passed for the opt-in preview. The switch has no separate review yet",
+ "limits": "The former pages for findings remain in the package until ticket 42, step 10, but no address of a report opens them. Linux and the new reference images are open."
+}

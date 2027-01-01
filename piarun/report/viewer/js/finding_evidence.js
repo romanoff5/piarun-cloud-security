@@ -147,35 +147,6 @@ globalThis.Piarun ??= {}
         return section('Collection', part)
     }
 
-    function projectedField(field, results) {
-        if (field.kind === 'scan' && Piarun.valueAt(results, field.path) === undefined) return null
-        if (!Array.isArray(field.fields)) return field
-        const fields = projectedFields(field.fields, results)
-        if (fields === field.fields) return field
-        return fields.length || field.parts ? {...field, fields} : null
-    }
-
-    function projectedFields(fields, results) {
-        const view = fields.map(field => projectedField(field, results))
-        return view.every((field, index) => field === fields[index]) ? fields : view.filter(Boolean)
-    }
-
-    function summarySection(part, resource, results) {
-        if (part.kind === 'holders' && !Piarun.isEmpty(Piarun.valueAt(resource.fields, part.path)) &&
-            [part.type, part.policies].some(path => Piarun.valueAt(results, path) === undefined)) return null
-        if (!Array.isArray(part.fields)) return part
-        const fields = projectedFields(part.fields, results)
-        if (fields === part.fields) return part
-        return part.kind === 'fields' && !fields.length ? null : {...part, fields}
-    }
-
-    function resourceContext(declaration, resource, {stored, results}) {
-        if (stored !== 'db') return {declaration, partial: false}
-        const sections = declaration.sections.map(part => summarySection(part, resource, results))
-        const partial = sections.some((part, index) => part !== declaration.sections[index])
-        return {declaration: {...declaration, sections: sections.filter(Boolean)}, partial}
-    }
-
     Object.assign(Piarun.findingData, {badge, collectionFacts, evaluationFacts, evidenceCard, fieldList, itemEvidence,
-        label, make, resourceContext, ruleFacts, section, statusName, valueOf})
+        label, make, ruleFacts, section, statusName, valueOf})
 }

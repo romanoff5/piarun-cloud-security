@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## New finding pages in every report (2027-01-01)
+
+- [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01), on request of the owner (E-115). All providers. No collector, rule, permission or format of results changes.
+- Before: reports have the former finding pages, and the new ones are a preview without files. After: the new pages are the only ones for findings, with CSV and JSON for each finding. The former view has no button and no address any more.
+- Display filters and the resource pages of Azure, Google Cloud and the other providers are as before. The former templates stay in the package (ticket 42, step 10).
+- The gates that used the former finding pages make the same statements about the new ones. `verify_finding_pages.py` is new in the CI gate `report_frame`.
+- Checks: on Windows with Python 3.14.4, the browser gates, the budgets, the quick gates and the targeted tests. The full suite and Linux have not run. The reference images of six views (36 images) change and need the approval of the owner.
+- Rollback: revert the commit. Reports that were already written stay as they are.
+
 ## Large reports (2027-01-01)
 
 - [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#result-of-steps-1-and-2-2027-01-01), steps 1 and 2, integrated into `main` on request of the owner (E-114). Two decisions are open: the limits for SQLite reports and repeated evidence.

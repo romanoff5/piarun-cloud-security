@@ -69,9 +69,14 @@ globalThis.Piarun ??= {}
         if (isSingle(page.path) && !resources.length) throw new Error('This resource is not in the report.')
         const wrong = resources.find(({fields}) => !isObject(fields))
         if (wrong) throw new Error(`${wrong.path} is no resource with fields.`)
-        const {write, media} = FORMATS[format]
-        return {name: `${safeName(fileName(page, resources))}.${format}`, text: write(withPlaces(withName(resources, key))), media}
+        return tableFile(fileName(page, resources), withName(resources, key), format)
     }
 
-    Object.assign(Piarun, {resourceFile})
+    /** The same for any rows with {places, fields}. name: without its ending. */
+    function tableFile(name, rows, format) {
+        const {write, media} = FORMATS[format]
+        return {name: `${safeName(name)}.${format}`, text: write(withPlaces(rows)), media}
+    }
+
+    Object.assign(Piarun, {resourceFile, tableFile})
 }

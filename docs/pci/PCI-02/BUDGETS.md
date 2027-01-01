@@ -73,3 +73,6 @@ A measurement of 0 fails now. On 2026-12-26 the stopwatch of the evaluation was 
 ## Limits of the measurement
 
 Collection from AWS itself is not measured, since it depends on the APIs. SQLite reports and the report server are not part of the gate; ticket 46 has measurements. Windows jobs do not run the gate.
+
+**With the finding pages of [ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01), 2027-01-01**, same computer, three runs: for 6,000 resources the report opens in 0.54 s, the
+filter takes 0.05 s and the finding with 1,000 items 0.22 s. The last value is for the first page of 100 items, and the check also reads that the list names all 1,000. The limits are unchanged.

@@ -99,5 +99,22 @@ Generate the report with the former renderer from the same results.
 
 ### Acceptance (2027-01-01)
 
-The owner has accepted this ticket with the visible differences above (E-113). Reports still use the former finding pages by default.
-Open is the switch of the default, with new reference images of the finding views, which need their own approval.
+The owner has accepted this ticket with the visible differences above (E-113).
+### The pages are the default (2027-01-01)
+
+The owner wants no former finding pages in a report any more (E-115). So:
+
+- Every report has the new pages for `services.X.findings` and `services.X.findings.RULE.items`, for all providers. The preview with its own
+  writer, the address `?finding_view=former` and the button for the former view are gone. This replaces the integration checkpoint above.
+- **Files:** a finding has CSV and JSON, with the names of the former files. Each flagged item has a row with its path, its places and all fields of
+  its resource. The former files left out items without a resource. A resource that could not be read says so in the column `Not read`.
+- **List:** what needs attention comes first, with the number of findings shown.
+- **Resource details** open in the item for every type, also with the context from the report server and for types without a declaration.
+- The pages of the display filters (`services.X.filters.NAME.items`) and the types of Azure, Google Cloud and the others stay with the former driver.
+- A former script still runs once after loading and wrote "0 of 0 shown" into the new list. The count has a class of its own now, with a check.
+
+Checks: `tools/verify_old_pages.py` compares the counts of every list and every row of the files with the former pages, for synthetic AWS, Azure
+and Google Cloud reports: 593 addresses without a problem. With a row, a field or a finding taken away on purpose, it reports 40, 40 and 7 problems.
+`tools/verify_finding_pages.py` is part of the CI gate `report_frame` now.
+
+Open: new reference images of the finding views, which the owner has to approve, and the full CI.

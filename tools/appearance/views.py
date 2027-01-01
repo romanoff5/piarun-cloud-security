@@ -6,6 +6,7 @@ fields are checked by other tests.
 from pathlib import Path
 from typing import NamedTuple
 
+from tools.finding_page import ITEM, SEVERITY, finding_row, link
 from tools.report_frame import (
     CURRENT, FILTERS, MENU, SERVICE_ROWS, SETTINGS, entry as settings_entry, group, wait_until_loaded)
 
@@ -13,7 +14,7 @@ DATA = Path(__file__).resolve().parents[2] / 'tests/appearance'
 THEMES = ('dark', 'light')
 WIDTHS = (1440, 768, 390)
 HEIGHT = 900
-FINDING = '#list-secretsmanager-secret-policy-public'
+FINDING = link('secretsmanager-secret-policy-public')
 HISTORY = '#scout-history-'
 # The browser can draw each header cell with "position: sticky" as a layer of its own. A layer that does not start at a whole
 # pixel is rounded up in some runs and down in others, and stays there, so two equal pictures do not show it. No view scrolls
@@ -41,10 +42,10 @@ VIEWS = {
     'navigation': View('#services.elbv2.findings', CURRENT, (('click if shown', MENU, None), *_click(group('Security'))),
                        whole=False),
     'findings': View('#services.secretsmanager.findings', FINDING),
-    'finding-details': View('#services.secretsmanager.findings', FINDING, _click(FINDING + ' button.finding')),
-    'findings-incomplete': View('#services.accessanalyzer.findings', '#list-accessanalyzer-not-configured'),
-    'findings-empty': View('#services.secretsmanager.findings', FINDING, _click('#finding-title-review >> visible=true')),
-    'resource': View('#services.elbv2.findings.elbv2-internet-facing-alb-without-waf.items', 'text=Origin exposure:'),
+    'finding-details': View('#services.secretsmanager.findings.secretsmanager-secret-policy-public.items', ITEM),
+    'findings-incomplete': View('#services.accessanalyzer.findings', finding_row('accessanalyzer-not-configured')),
+    'findings-empty': View('#services.secretsmanager.findings', FINDING, (('select', SEVERITY, 'review'),)),
+    'resource': View('#services.elbv2.regions.id.vpcs.id.lbs', 'text=Origin exposure:'),
     'resource-list': View('#services.awslambda.regions.id.functions', 'text=synthetic-fn'),
     'regions': View('#services.guardduty.regions', 'text=GuardDuty status:'),
     'attack-surface': View('#services.elbv2.external_attack_surface', 'text=Open ports'),

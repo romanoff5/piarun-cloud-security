@@ -1,13 +1,16 @@
 {
- "component": "Finding preview behavioral and browser tests",
+ "component": "Behavioral and browser tests of the finding pages",
  "ticket": ".scratch/pci-01r/issues/43-finding-pages.md",
  "date": "2027-01-01",
  "kind": "regression-test",
  "files": [
+  "tests/contract/viewer/finding_files.test.js",
   "tests/contract/viewer/findings.test.js",
   "tests/pages/finding_browser.py",
   "tests/pages/findings.py",
-  "tools/verify_finding_preview.py"
+  "tools/finding_page.py",
+  "tools/finding_page_differences.py",
+  "tools/verify_finding_pages.py"
  ],
  "sources": [
   {
@@ -27,13 +30,14 @@
   }
  ],
  "decisions": [
-  "Test the preview without switching the normal report generator.",
+  "Write the former pages only into a report that a comparison needs.",
   "Use the same known synthetic results before and after the renderer change.",
-  "Exercise mixed resource types, historical storage, distinct evidence outcomes and hostile values under browser request isolation."
+  "Exercise mixed resource types, historical storage, distinct evidence outcomes and hostile values under browser request isolation.",
+  "Compare the counts of each list and every row of the saved files with the former pages, for AWS, Azure and Google Cloud."
  ],
  "author": {
   "responsible": "Repository owner",
-  "tool": "OpenAI Codex source-aware specifying and testing session",
+  "tool": "OpenAI Codex source-aware specifying and testing session; Claude Code session of tickets 42 and 46 for the comparison of lists and files",
   "input": "Ticket 43 requirements, baseline behavior and synthetic fixtures"
  },
  "exposure": {

@@ -29,6 +29,7 @@ from ScoutSuite.output.html import ScoutReport  # noqa: E402
 from ScoutSuite.providers.aws.provider import AWSProvider  # noqa: E402
 from piarun.providers.aws.resources.accessanalyzer.base import AccessAnalyzer  # noqa: E402
 from piarun.providers.aws.resources.guardduty.base import GuardDutyPublic  # noqa: E402
+from tools.finding_page import STATUS, finding_row, open_finding  # noqa: E402
 from tools.report_frame import (  # noqa: E402
     DARK_BADGES, DIALOG, SERVICE_ROWS, SETTINGS, close_dialog, entry, rows_of, shows_theme, switch_theme)
 
@@ -246,20 +247,19 @@ def run_browser_checks(report, profile):
         check(shows_theme(page, 'dark'), 'switch back to dark failed')
 
         # Region-level finding renders its evidence card.
-        page.goto(url + '#services.guardduty.findings.guardduty-not-enabled.items')
-        card = page.wait_for_selector('text=GuardDuty status:', timeout=5000)
-        check('not_enabled' in card.evaluate('e => e.closest("ul").innerText'), 'GuardDuty region card evidence')
+        shown = open_finding(page, url, 'guardduty', 'guardduty-not-enabled').inner_text()
+        check('GuardDuty status: not_enabled' in ' '.join(shown.split()), 'GuardDuty region card evidence')
 
-        # Incomplete evidence never renders as a pass and is hidden by the Good filter.
+        # Incomplete evidence never renders as a pass and is not among the secure findings.
         page.goto(url + '#services.accessanalyzer.findings')
-        page.wait_for_selector('#list-accessanalyzer-not-configured .finding-badge', timeout=5000)
-        badge = page.get_attribute('#list-accessanalyzer-not-configured .finding-badge', 'class') or ''
-        check('finding-badge-incomplete' in badge, 'incomplete finding badge: %r' % badge)
-        page.click('#finding-title-good')
-        check(not page.is_visible('#list-accessanalyzer-not-configured'), 'Good filter shows incomplete finding')
+        incomplete = page.locator(finding_row('accessanalyzer-not-configured'))
+        badge = incomplete.locator('.finding-status').first.inner_text(timeout=5000)
+        check(badge == 'Incomplete', 'incomplete finding badge: %r' % badge)
+        page.select_option(STATUS, 'secure')
+        check(not incomplete.is_visible(), 'the filter for secure findings shows an incomplete one')
 
         # Untrusted resource strings are rendered as text, never as markup.
-        page.goto(url + '#services.guardduty.findings.guardduty-detector-disabled.items')
+        open_finding(page, url, 'guardduty', 'guardduty-detector-disabled')
         page.locator('text=synthetic-role >> visible=true').first.wait_for(timeout=5000)
         check(page.evaluate('window.__scoutXss') is None, 'hostile detector field executed')
         check(page.locator('img[src="x"]').count() == 0, 'hostile detector field injected markup')
@@ -388,28 +388,20 @@ def run_browser_checks(report, profile):
         check(page.evaluate('jQuery.fn.jquery') == '3.8.0', 'unexpected jQuery version')
 
         # RC9 evidence views: masked secrets, Secrets Manager status, ALB WAF and DNS domains.
-        page.goto(url + '#services.awslambda.findings.awslambda-function-env-secrets.items')
+        open_finding(page, url, 'awslambda', 'awslambda-function-env-secrets')
         page.wait_for_selector('text=Sensitive variable name with literal value', timeout=5000)
         check(PLANTED_SECRET not in page.content(), 'Lambda environment value rendered')
-        page.goto(url + '#services.secretsmanager.findings.secretsmanager-secret-policy-public.items')
-        card = page.wait_for_selector('text=Exposure:', timeout=5000)
-        check('public' in card.evaluate('e => e.closest("div").innerText'), 'secret policy exposure evidence')
+        card = open_finding(page, url, 'secretsmanager', 'secretsmanager-secret-policy-public')
+        check('Exposure: public' in ' '.join(card.inner_text().split()), 'secret policy exposure evidence')
 
-        # P5-B2: real escaped per-resource cards are visible after expansion,
-        # and a hostile resource name remains literal text (not HTML).
-        page.goto(url + '#services.secretsmanager.findings')
-        page.wait_for_selector('#list-secretsmanager-secret-policy-public .finding-badge')
-        page.click('#list-secretsmanager-secret-policy-public button.finding')
-        card = page.locator('#list-secretsmanager-secret-policy-public .scout-evidence-card').first
-        card.wait_for(state='visible', timeout=5000)
-        check('Confidence:' in card.inner_text(), 'P5-B2 confidence not rendered')
+        # P5-B2: the evidence of an item is visible, and a hostile resource name remains literal text (not HTML).
+        check('Confidence' in card.inner_text(), 'P5-B2 confidence not rendered')
         check('synthetic-role' in card.inner_text(), 'P5-B2 original resource name lost')
         check('Supporting evidence' in card.inner_text(), 'P5-B2 evidence not rendered')
         check(page.locator('img[src="x"]').count() == 0, 'P5-B2 injected hostile markup')
-        page.goto(url + '#services.elbv2.findings.elbv2-internet-facing-alb-without-waf.items')
-        card = page.wait_for_selector('text=Origin exposure:', timeout=5000)
-        check('open_to_internet' in card.evaluate('e => e.closest("ul").innerText'), 'ALB origin exposure evidence')
-        check('www.example.com' in card.evaluate('e => e.closest("ul").innerText'), 'ALB DNS domain link')
+        card = open_finding(page, url, 'elbv2', 'elbv2-internet-facing-alb-without-waf').inner_text()
+        check('Origin exposure: open_to_internet' in ' '.join(card.split()), 'ALB origin exposure evidence')
+        check('www.example.com' in card, 'ALB DNS domain link')
         page.goto(url + '#services.elbv2.dns_domains')
         page.locator('samp:text-is("direct_to_alb") >> visible=true').first.wait_for(timeout=5000)
         check(page.evaluate('window.__scoutXss') is None, 'hostile RC9 field executed')

@@ -5,9 +5,9 @@ import json
 import pickle
 import sqlite3
 
-from ScoutSuite.bridge.report_page import old_pages
 from ScoutSuite.output.html import ScoutReport
 from piarun.providers.aws.catalogue.menu import menu
+from piarun.report.page import TARGET
 from piarun.report.scan_files import Format, ScanFiles
 from tools.appearance.data import RESULTS
 
@@ -117,8 +117,8 @@ def _historical(files, results):
                          [(key, pickle.dumps(value, protocol=4)) for key, value in earlier.items()])
 
 
-def written(folder, results, *, stored=Format.JAVASCRIPT, preview=False, historical=False):
-    """Write the same synthetic snapshot with either driver. Only test data is read or generated."""
+def written(folder, results, *, stored=Format.JAVASCRIPT, former=False, historical=False):
+    """Write a synthetic report. former: with the former pages for findings. Only test data is read or generated."""
     folder.mkdir(parents=True, exist_ok=True)
     files = ScanFiles(folder, 'findings', stored)
     result_format = 'sqlite' if stored == Format.SQLITE else 'json'
@@ -126,7 +126,11 @@ def written(folder, results, *, stored=Format.JAVASCRIPT, preview=False, histori
         results, EXCEPTIONS, force_write=True)
     if historical:
         _historical(files, results)
-    if preview:
-        from piarun.report.finding_preview import write_finding_preview
-        write_finding_preview(files, old_pages('aws', stored))
+    if former:
+        without_finding_pages(files.page)
     return files.page
+
+
+def without_finding_pages(page):
+    """The report has the former pages for findings again. Only a comparison needs them; no reader can choose them."""
+    (page.parent / TARGET / 'js/finding_driver.js').write_text("'use strict'\n", encoding='utf-8')

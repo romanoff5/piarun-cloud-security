@@ -1,5 +1,5 @@
 'use strict'
-/* Finding lists and checked items. Search and filters use the data of the open page. */
+/* Finding lists and checked items, with what needs attention first. Search and filters use the data of the open page. */
 globalThis.Piarun ??= {}
 {
     const data = Piarun.findingData
@@ -22,7 +22,7 @@ globalThis.Piarun ??= {}
 
     function filterControl(box, filters, {key, title, choices}, redraw) {
         const search = choices === null
-        const control = search ? make('input', {type: 'search'}) : make('select')
+        const control = search ? make('input', {type: 'search', class: 'form-control'}) : make('select', {class: 'form-control'})
         for (const [value, name] of choices ?? []) {
             const option = make('option', {}, name)
             option.value = value
@@ -37,6 +37,15 @@ globalThis.Piarun ??= {}
     }
 
     const choices = (all, values) => [['', all], ...values.map(value => [value, statusName(value)])]
+
+    const ORDER = ['flagged', 'incomplete', 'review', 'unverified', 'excepted', 'secure', 'not_applicable'], LEVELS = ['danger', 'warning']
+    const rankOf = ({status, flagged, level}) => [flagged ? 0 : ORDER.indexOf(status), (LEVELS.indexOf(level) + LEVELS.length + 1) % (LEVELS.length + 1)]
+
+    /** What needs attention comes first. Findings of the same rank keep the order of the results. */
+    function byUrgency(one, other) {
+        const [status, level] = rankOf(one), [otherStatus, otherLevel] = rankOf(other)
+        return status - otherStatus || level - otherLevel
+    }
 
     function findingsTable(list, base) {
         const table = make('table', {}, make('thead', {}, make('tr', {}, ['Finding', 'Status', 'Severity', 'Flagged items',
@@ -61,9 +70,12 @@ globalThis.Piarun ??= {}
     function drawList(root, models, {base, results, service, filters}) {
         const saved = own(own(own(results, 'services'), service), 'findings')
         const toolbar = make('div', {class: 'finding-toolbar'}), list = make('div', {class: 'finding-list'})
+        // Not "finding-count": after loading, a former script writes its own number into every element of that class.
+        const count = make('p', {class: 'findings-shown', role: 'status'}), sorted = models.toSorted(byUrgency)
         const levels = [...new Set(['good', 'warning', 'review', 'danger', ...models.map(model => word(model.severity))])].filter(Boolean)
         function redraw() {
-            const matches = Piarun.filterFindings(models, filters)
+            const matches = Piarun.filterFindings(sorted, filters)
+            count.textContent = `${matches.length} of ${models.length} shown`
             const message = record(saved) ? 'No findings match these filters.' : 'Findings are unavailable in the results.'
             list.replaceChildren(matches.length ? findingsTable(matches, base) : make('p', {class: 'finding-empty'},
                 models.length || !record(saved) ? message : 'No findings were saved for this service.', !record(saved) ? valueOf(saved) : null))
@@ -71,6 +83,7 @@ globalThis.Piarun ??= {}
         filterControl(toolbar, filters, {key: 'query', title: 'Search findings', choices: null}, redraw)
         filterControl(toolbar, filters, {key: 'status', title: 'Finding status', choices: choices('All statuses', statuses)}, redraw)
         filterControl(toolbar, filters, {key: 'severity', title: 'Severity', choices: choices('All severities', levels)}, redraw)
+        toolbar.append(count)
         root.append(make('h2', {}, 'Findings'), graphLinks(service) ?? '', toolbar, list)
         redraw()
     }
@@ -106,6 +119,7 @@ globalThis.Piarun ??= {}
         return result
     }
 
+    /** Gives the function that makes the files of the finding, or undefined. */
     async function drawItems(root, model, {results, stored, filters}) {
         const toolbar = make('div', {class: 'finding-toolbar'}), list = make('div')
         root.append(make('section', {class: 'finding-section'}, make('h2', {}, 'Checked items'), toolbar, list))
@@ -138,10 +152,11 @@ globalThis.Piarun ??= {}
             list.after(pagers[1].box)
         }
         redraw()
+        return data.findingFile(model.rule, model.rows, groups)
     }
 
     async function drawDetails(root, model, page) {
-        root.append(make('p', {class: 'finding-related'}, findingLink(page.base, 'Back to findings'), data.formerViewButton?.() ?? null))
+        root.append(make('p', {class: 'finding-related'}, findingLink(page.base, 'Back to findings')))
         if (!model) {
             root.append(make('h2', {}, 'Finding is unavailable'))
             return
@@ -161,7 +176,7 @@ globalThis.Piarun ??= {}
             for (const card of model.cards) cards.append(data.evidenceCard(card))
             root.append(data.section('Additional evidence cards', cards))
         }
-        await drawItems(root, model, page)
+        return drawItems(root, model, page)
     }
 
     async function drawFindingPage(path, element, results, stored, filters = {}) {
@@ -169,11 +184,14 @@ globalThis.Piarun ??= {}
         if (!address) throw new Error('This address is not a finding page.')
         const {service, rule} = address, models = Piarun.findingModels(results, service), base = `services.${service}.findings`
         const page = {base, service, results, stored, filters}
-        const root = make('div', {class: rule === null ? 'finding-preview' : 'finding-preview finding-details'})
+        const root = make('div', {class: rule === null ? 'finding-page' : 'finding-page finding-detail-page'})
         element.append(root)
-        if (rule === null) drawList(root, models, page)
-        else await drawDetails(root, models.find(model => model.rule === rule), page)
-        return {filters: [], savable: false}
+        if (rule === null) {
+            drawList(root, models, page)
+            return {filters: [], savable: false}
+        }
+        const file = await drawDetails(root, models.find(model => model.rule === rule), page)
+        return {filters: [], savable: file !== undefined, file}
     }
 
     Object.assign(data, {findingLink})

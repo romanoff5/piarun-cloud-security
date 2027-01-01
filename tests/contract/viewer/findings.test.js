@@ -3,8 +3,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {load, plain} = require('./load.js')
 
-const preview = name => '../../finding_viewer/js/' + name
-const view = load(['results', preview('finding_items'), preview('finding_model')])
+const view = load(['results', 'finding_items', 'finding_model'])
 const scope = 'sqs.regions.eu-central-1.queues.queue-a'
 const other = 'sns.regions.eu-central-1.topics.topic-a'
 const bucket = 'ec2.regions.eu-central-1.instances.i-example'
@@ -86,7 +85,7 @@ test('resource lookups join raw and fully qualified item paths across types', as
             return [{resources: [{path: 'services.' + resources[type] + '.view', fields: {}}]}]
         },
     }
-    const data = load(['finding_items', 'finding_resources'].map(preview), {Piarun: renderer}).findingData
+    const data = load(['finding_items', 'finding_resources'], {Piarun: renderer}).findingData
     const rows = [scope + '.retention', 'services.' + other, ''].map(path => ({path, cards: [], observations: []}))
     const groups = await data.findingResourceGroups(rows, document({}), 'db')
     assert.deepEqual(calls, [[queueType, 'db'], [topicType, 'db']])
@@ -122,7 +121,7 @@ test('a saved resource root wins over a distinct resource whose dotted name look
         isDeclared: () => true,
         groupsOf: async () => [{resources: [root, path].map(name => ({path: 'services.' + name + '.view', fields: {}}))}],
     }
-    const api = load(['finding_items', 'finding_resources'].map(preview), {Piarun: renderer}).findingData
+    const api = load(['finding_items', 'finding_resources'], {Piarun: renderer}).findingData
     const found = (await api.findingResourceGroups([fixture], document({}), 'db')).get(type)[0].match
     assert.equal(found.resource.path, 'services.' + root + '.view')
     assert.equal(found.setting, 'logging')
@@ -145,7 +144,7 @@ test('an UNKNOWN observation at the checked item path cannot silently choose a c
             {path: 'services.' + path + '.view', fields: {id: 'finance.logging'}},
         ]}],
     }
-    const api = load(['finding_items', 'finding_resources'].map(preview), {Piarun: renderer}).findingData
+    const api = load(['finding_items', 'finding_resources'], {Piarun: renderer}).findingData
     const candidates = await api.findingResourceGroups([row], document({}), 'db')
     const entry = [...candidates.values()][0][0]
     assert.equal(entry.row.path, path)

@@ -113,28 +113,30 @@ globalThis.Piarun ??= {}
         }
     }
 
-    function nestedResource(resource, type, context) {
-        const {element, declarationOf, resourceSections, note} = Piarun
+    const ALL_FIELDS = {place: '', sections: []}  // For a type without a declaration: its key, and everything in "All fields".
+
+    async function resourceParts(resource, {type, declared}, {results, stored}) {
+        const declaration = declared ? Piarun.declarationOf(results.provider_code, type) : ALL_FIELDS
+        const others = await Piarun.withOthers(results, declaration, [{places: [...resource.places], resources: [resource]}], stored)
+        return [Piarun.element('p', {}, 'Resource name ', Piarun.resourceName(resource, declaration)),
+            ...Piarun.resourceSections(resource, declaration, {rules: declaration.unread ?? [], ...others})]
+    }
+
+    /** The sections of the resource, when the reader opens them. The report server can take a moment. */
+    function nestedResource(match, context) {
+        const {element, note} = Piarun, {resource} = match
         const panel = element('details', {class: 'resource-section'}, element('summary', {}, 'Resource details'))
-        panel.addEventListener('toggle', () => {
+        panel.addEventListener('toggle', async () => {
             if (!panel.open || panel.childElementCount > 1) return
+            const place = element('div', {}, element('p', {role: 'status'}, 'Loading the details…'))
+            panel.append(place)
             try {
-                const {results} = context, original = declarationOf(results.provider_code, type)
-                const {declaration, partial} = Piarun.findingData.resourceContext(original, resource, context)
-                if (partial) panel.append(partialContext(resource.href))
-                panel.append(element('p', {}, 'Resource name ', Piarun.shownValue(Piarun.valueAt(resource.fields, declaration.name))))
-                for (const section of resourceSections(resource, declaration, {rules: declaration.unread, results})) if (section) panel.append(section)
+                place.replaceChildren(...(await resourceParts(resource, match, context)).filter(Boolean))
             } catch (error) {
-                panel.append(note('Resource details could not be displayed.', 'unread'))
+                place.replaceChildren(element('p', {}, note('Resource details could not be displayed.', 'unread'), ' ', String(error.message)))
             }
         })
         return panel
-    }
-
-    function partialContext(href) {
-        const {element, note} = Piarun
-        return element('p', {}, note('The scan summary provides partial resource context.', 'unread'), ' ',
-            element('a', {href}, 'Open resource page for its collection context and related resources'))
     }
 
     function unavailable({type, error, ambiguous}, box) {
@@ -148,15 +150,15 @@ globalThis.Piarun ??= {}
     }
 
     function itemResource(match, context) {
-        const {type, resource, root, setting, declared} = match
+        const {resource, root, setting} = match
         const {element, shownValue} = Piarun
         const box = element('div', {class: 'finding-item-resource'})
         const href = resource?.href ?? (root ? hrefOf(viewPath(root)) : null)
         if (href) box.append(element('p', {}, element('a', {href}, 'Open resource')))
         if (setting) box.append(element('p', {}, 'Checked setting ', element('samp', {}, setting)))
         if (!resource) return unavailable(match, box)
-        if (declared && record(resource.fields)) box.append(nestedResource(resource, type, context))
-        if (!record(resource.fields)) box.append(element('p', {}, 'Saved resource data ', shownValue(resource.fields)))
+        if (record(resource.fields)) box.append(nestedResource(match, context))
+        else box.append(element('p', {}, 'Saved resource data ', shownValue(resource.fields)))
         return box
     }
 

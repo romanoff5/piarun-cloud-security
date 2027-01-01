@@ -103,7 +103,7 @@ goes through all pages with the keyboard and compares them with the results, and
 
 ### Open
 
-- Decisions 2 and 3 above. [43](43-finding-pages.md) is accepted (E-113), but its pages are not the default yet.
+- Decisions 2 and 3 above. [43](43-finding-pages.md) is accepted (E-113), and its pages are the default (E-115).
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.

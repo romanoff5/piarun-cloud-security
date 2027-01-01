@@ -1,6 +1,6 @@
 'use strict'
-/* The pages of resources and findings. A resource type with a declaration is drawn by resource_page.js. All others come from
- * scripts that the browser reads before those of the viewer, which put them into Piarun.pages. This is the contract:
+/* The pages of resources and findings. A resource type with a declaration is drawn by resource_page.js, a finding by finding_driver.js.
+ * All others come from scripts that the browser reads before those of the viewer, which put them into Piarun.pages. This is the contract:
  *
  *   show(path, element)    draws the page with this path into the empty element, which is in the document. The promise is done
  *                          when the page can be read: {savable: whether it can be saved as a file,
