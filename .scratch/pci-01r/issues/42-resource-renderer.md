@@ -88,6 +88,24 @@ Each is a commit, or a short series, that can be reverted alone.
 
 Steps 1 and 2 can run at the same time. They touch different files: step 1 `tests/`, step 2 `piarun/report/viewer/`.
 
+## Step 2: the four simple types
+
+Started by the owner on 2027-01-01, as one step: after it the work stops and the owner sees the result. Every other type keeps its old page.
+
+| Type | Why this one |
+|---|---|
+| `services.sqs.regions.id.queues` | Text, a date, a policy in a closed part, a value that can be absent |
+| `services.sns.regions.id.topics` | A list inside a resource, more than one closed part |
+| `services.ec2.regions.id.snapshots` | `true` and `false`, a number, an encryption key that can be absent |
+| `services.rds.regions.id.vpcs.id.subnet_groups` | A type below a VPC, lists, and nothing is missing on the page of today |
+
+- **What a page must show:** every field under `shown` and `closed` of `tests/data/page-fields.json`. Labels, order and the form of values are taken from the page in a browser (decision F), not from its template.
+- **What goes to "All fields":** every field that the page does not show above it, also one that no list names. It is built when a reader opens it.
+- **Three different things look different:** the value is not in the results, the value is `false`, `0` or empty, and AWS did not let the scan read it. None of them looks like a good result.
+- **Choice of page:** a type with a declaration uses the new renderer; without one it uses the bridge. A declaration that is broken fails its test, and in a report it gives a message and never an empty page.
+- **Compared by a program:** the fields that the new page shows are found in the same way as for the old one, by changing one value at a time.
+- **Speed:** measured with 1,500 resources of one type, with "All fields" closed and open.
+
 ## Progress
 
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
