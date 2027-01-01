@@ -31,8 +31,13 @@ A decision, with evidence, whether the delivered AWS artefacts contain inherited
 ## Acceptance
 
 - Pass or fail for each artefact, signed by a reviewer.
-- The report says what the gate does not decide: repository, history, compatibility distribution, licensing autonomy.
+- The report says what the gate does not decide: repository, history, prior distributions, licensing autonomy.
 
 ## Rollback
 
 Not applicable; the gate changes nothing.
+
+
+## Single distribution decision (2027-01-01)
+
+The AWS-only gate remains mandatory and unchanged in rigour. No compatibility distribution is required. After independent Azure and Kubernetes integration, repeat artifact inventory, dependency and provenance checks for the combined distribution; do not infer licensing autonomy from the AWS gate.
