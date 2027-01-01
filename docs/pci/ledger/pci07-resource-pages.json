@@ -1,5 +1,5 @@
 {
-  "component": "Resource pages of the HTML report: declarations, values, sections and lists",
+  "component": "Resource pages of the HTML report: declarations, values, sections, lists, and their CSV and JSON files",
   "ticket": ".scratch/pci-01r/issues/42-resource-renderer.md",
   "date": "2027-01-01",
   "kind": "component",
@@ -12,6 +12,7 @@
     "piarun/report/viewer/css/resources.css",
     "piarun/report/viewer/js/declarations.js",
     "piarun/report/viewer/js/resource_data.js",
+    "piarun/report/viewer/js/resource_files.js",
     "piarun/report/viewer/js/resource_page.js",
     "piarun/report/viewer/js/resource_sections.js",
     "piarun/report/viewer/js/resource_values.js"
@@ -33,6 +34,16 @@
       "used_for": "Labels, order, form of values, addresses, sizes, positions and colours"
     },
     {
+      "type": "observed-output",
+      "reference": "CSV and JSON files that today's pages save in a browser, from a file and from the report server, with values of each kind",
+      "used_for": "Rows, columns, order, form of values, media types (step 3)"
+    },
+    {
+      "type": "standard",
+      "reference": "RFC 4180, https://www.rfc-editor.org/rfc/rfc4180; OWASP, CSV Injection, https://owasp.org/www-community/attacks/CSV_Injection",
+      "used_for": "Quotes in a CSV file, texts that a spreadsheet takes for a formula"
+    },
+    {
       "type": "local-code",
       "reference": "piarun/providers/aws, collectors of SQS, SNS, snapshots and subnet groups, and their tests; tools/report_server.py and the answers of the report server",
       "used_for": "Which status says that a value could not be read; questions to the report server"
@@ -48,7 +59,8 @@
     "\"All fields\" is computed from the same declaration that draws the page, so a field cannot be missing in both",
     "All declarations are in one file of the report, so more types mean neither more files nor more waits for the disk",
     "A value that could not be read, one that is not in the results, null, empty, false and 0 have different words. An empty list with a gap of its service says so",
-    "A broken declaration gives a message. Without the file of the declarations every type uses its former page"
+    "A broken declaration gives a message. Without the file of the declarations every type uses its former page",
+    "A file is made from the resources that the page has loaded, so it has what the page has, and a part that did not arrive leaves neither a page nor a file"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -57,8 +69,8 @@
   },
   "exposure": {
     "level": "observed-output",
-    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only"
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened"
   },
   "reviewer": "pending",
-  "limits": "Four types. CSV and JSON still come from the former pages until step 3. Not tried with a screen reader"
+  "limits": "Four types. Not tried with a screen reader"
 }

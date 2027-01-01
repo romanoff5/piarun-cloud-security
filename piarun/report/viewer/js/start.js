@@ -64,7 +64,7 @@ globalThis.Piarun ??= {}
 
     async function save(format) {
         try {
-            await savePage(open.path, format)
+            await savePage(open, format)
         } catch (error) {
             openDialog('File not saved', paragraphs([reason(error)]))
         }

@@ -1,0 +1,120 @@
+"""Checks of the CSV and JSON files of the resource pages that piarun.report draws (ticket 42), in an installed browser.
+
+    python -B tools/verify_resource_files.py
+
+The same report also has the former pages. Their files are the requirement. Synthetic AWS reports only.
+"""
+import contextlib
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.report_frame_checks import check, equal  # noqa: E402
+from tools.report_server import served  # noqa: E402
+from tools.resource_page_checks import QUEUES, REGION, TOPICS  # noqa: E402
+from tools.verify_old_pages import READ, opened, results_of  # noqa: E402
+from tools.verify_report_e2e import _launch  # noqa: E402
+
+FORMER = """async path => {
+    const files = {}
+    for (const format of ['CSV', 'JSON']) {
+        window.file = null
+        await Piarun.pages.save(path, format.toLowerCase())
+        for (let tries = 0; tries < 200 && !window.file; tries += 1) await new Promise(done => setTimeout(done, 10))
+        files[format] = [window.file.name, await window.file.content.text(), window.file.content.type]
+    }
+    return files
+}"""
+# Each kind of value, names that are formulas, and a queue with the same name in another Region.
+ODD = """() => {
+    const {regions} = runResults.services.sqs, [name] = Object.keys(regions['eu-west-1'].queues)
+    const odd = {...regions['eu-west-1'].queues[name], f: false, n: null, zero: 0, less: -5, large: 1e21, empty: '', spaces: '  ', formula: '=1+1',
+        '=cmd': 'x', '-"a",b': '+a', at: '@a', tab: '\\t=1', lines: 'a\\r\\nb', quote: 'a"b,c', back: 'a\\\\b', list: ['=x', 1], none: [], object: {},
+        deep: {a: [null, true]}, other: 'é💡', lead: ' =1', constructor: 'c', 2: 'two', ['__proto__']: {a: 1}}
+    regions['eu-west-1'].queues = {[name]: odd, second: {name: 'second', only: 'here', f: true, Policy: 'text'}}
+    regions['us-east-1'] = {id: 'us-east-1', queues: {[name]: {...odd, arn: 'other'}, 'a/b:*?': {1: 'one'}}}
+    regions['sa-east-1'] = {id: 'sa-east-1', queues: {}}
+}"""
+
+
+def addresses(results):
+    """The three forms of an address for each type: all resources, those of a place, and a single one."""
+    from piarun.report.resource_types import read_declarations
+    from tests.pages.fields import example
+    for path in read_declarations()['aws']:
+        names, parts = example(results, path), path.split('.')
+        places = [number for number, part in enumerate(parts) if part == 'id']
+        yield path
+        yield from ('.'.join([*names[:number + 1], *parts[number + 1:]]) for number in places)
+        yield '.'.join([*names, 'view'])
+
+
+def saved(page, address):
+    """{format: (name, text, media type)} of the files that the buttons of a page save."""
+    page.evaluate("address => { location.hash = location.hash.slice(1) === address ? '' : location.hash }", address)
+    files = page.evaluate(READ, [address, True])['files']
+    return {name: (*file, page.evaluate('window.file.content.type') if name == 'JSON' else None) for name, file in files.items()}
+
+
+def same_as_former(page, paths, where):
+    for address in paths:
+        new, former = saved(page, address), page.evaluate(FORMER, address)
+        equal(sorted(new), ['CSV', 'JSON'], f'{where}: files of {address}')
+        for name, (file, text, media) in former.items():
+            equal(new[name][:2], (file, text), f'{where}: {name} of {address}')
+        equal(new['JSON'][2], former['JSON'][2], f'{where}: kind of {address}')
+
+
+def odd_values(page, results):
+    page.evaluate(ODD)
+    name = next(iter(results['services']['sqs']['regions'][REGION]['queues']))
+    start = 'services.sqs.regions.'
+    same_as_former(page, [QUEUES, *(f'{start}{region}.queues' for region in (REGION, 'us-east-1', 'sa-east-1')),
+                          f'{start}us-east-1.queues.{name}.view'], 'odd values')
+    equal(saved(page, f'{start}us-east-1.queues.a/b:*?.view')['CSV'][0], 'a_b___.csv', 'a name that no system takes')
+    page.evaluate('delete Piarun.pages; 0')
+    check('us-east-1' not in saved(page, f'{start}{REGION}.queues')['CSV'][1], 'the files need the former pages')
+
+
+def without_a_part(page):
+    """An answer that is too large is asked for in parts. If one of them fails, there is no file, and the message names it."""
+    whole = saved(page, TOPICS)
+    last = page.evaluate("async () => (await (await fetch('data?key=services¤sns¤regions¤eu-west-1¤topics')).json()).data.keys.at(-1)")
+    page.route('**/full?key=*topics', lambda route: route.fulfill(status=413))  # The former pages give up here.
+    equal(saved(page, TOPICS), whole, 'the files of an answer that is too large')
+    page.route(f'**/full?key=*{last}', lambda route: route.fulfill(status=500))
+    files = saved(page, TOPICS)
+    text = page.locator('#report-page').inner_text()
+    equal(files, {}, 'a file without one of its resources')
+    check('This page cannot be shown.' in text and f'topics.{last}' in text and '500' in text, text)
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    from tests.pages.reports import generated
+    services, made = ['sqs', 'sns', 'ec2', 'rds', 'vpc'], {}
+    with tempfile.TemporaryDirectory(prefix='resource-files-', ignore_cleanup_errors=True) as directory, \
+            contextlib.ExitStack() as stack:
+        for name, options in {'file': {}, 'server': {'result_format': 'sqlite'}}.items():
+            (target := Path(directory) / name).mkdir()
+            generated(target, services, **options)
+            made[name] = next(target.glob('*.html'))
+        browser, problems = _launch(stack.enter_context(sync_playwright()), Path(directory) / 'browser'), []
+        results = results_of(made['file'])
+        page = opened(browser, made['file'].as_uri(), problems)
+        paths = list(addresses(results))
+        same_as_former(page, paths, 'file')
+        odd_values(page, results)
+        other = opened(browser, stack.enter_context(served(made['server'])), problems)
+        same_as_former(other, paths, 'server')
+        without_a_part(other)
+        browser.close()
+    equal(problems, [], 'requests to others')
+    print(f'Resource files: {len(paths)} addresses from a file and from the report server PASSED')
+
+
+if __name__ == '__main__':
+    main()
