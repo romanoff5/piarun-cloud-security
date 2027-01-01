@@ -1,7 +1,7 @@
 # 29 — Independent Azure review
 
 Status: needs-triage
-Isolated status: independent source and behavior review complete. Artifact acceptance is blocked by tickets 28 and 48.
+Isolated status: independent source and behavior review accepted by the owner at `9b8307c67`. Artifact acceptance remains pending tickets 28 and 48.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [26](26-engine-evidence.md), [27](27-cli-report-compatibility.md), [28](28-package-boundaries.md)
@@ -48,6 +48,13 @@ The baseline review passed 77 tests and the independent repair check passed five
   `git diff --check` passed. The added links, exact historical ID set and declared-gap inventory were validated.
 
 The existing dateutil deprecation and Windows pytest teardown message remain. Full and cross-provider CI checks are pending.
+
+## Owner acceptance and closure (2027-01-01)
+
+The owner accepted the independent source and behavior review of `9b8307c67` within the documented isolated scope.
+The existing foundation, collector, rule, bridge and reporting verdicts stand. The closure checked the exact 64-rule
+catalogue, 81 historical dispositions, 36 policy activations and all 22 declared gaps. See the [policy inventory](../coverage.md#rule-inventory-and-policy-activation)
+and [collector verification](../collector-review.md#closure-verification). Isolated development is closed.
 
 ## Installed artifact verdict
 

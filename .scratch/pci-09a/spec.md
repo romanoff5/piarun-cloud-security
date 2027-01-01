@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: isolated implementation and targeted independent source review complete. Package proof, coverage decisions, integration and formal acceptance remain gated.
+Status: isolated Azure development closed. The owner accepted independent source and behavior review. Artifact acceptance and integration remain pending.
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).
@@ -21,6 +21,7 @@ and default switch. The other decisions in that record remain open.
 [Foundation review](foundation-review.md) records isolated implementation, verification and the boundary before service collectors.
 The [coverage matrix](coverage.md#isolated-catalogue-at-the-2027-01-01-checkpoint) and [historical dispositions](legacy-rules.md#current-dispositions)
 record the current rule set and open decisions. The [report review](report-review.md) records the accepted report slice and targeted follow-up.
+The [integration checklist](issues/30-integrate-opt-in.md#integration-checklist) records the remaining artifact and authorization gates.
 
 ## Boundaries and reuse
 

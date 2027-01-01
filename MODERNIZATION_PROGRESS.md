@@ -4,6 +4,22 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-09A isolated development closure (2027-01-01)
+
+- The owner accepted the [PCI-09A.29 independent review](.scratch/pci-09a/issues/29-independent-review.md) of
+  `ticket-50` at `9b8307c67`. The previous source and behavior verdicts stand. Closure changed the evidence records only.
+- An Azure-only offline probe used Windows Python 3.14.4, the repository network/credential guard, and the synthetic
+  two-subscription tenant. It verified 64 independent IDs, all 81 historical dispositions, the 28-rule baseline and each
+  of the 36 [policy registrations](.scratch/pci-09a/coverage.md#rule-inventory-and-policy-activation). Each of the 22 declared
+  unsupported gaps survived assessment, reporting and replay and prevented a clean finding in the affected service.
+  A separate guarded command check confirmed 28 baseline rules and rejected a custom ruleset before opening a transport.
+- The [integration checklist](.scratch/pci-09a/issues/30-integrate-opt-in.md#integration-checklist) records tickets 28, 48
+  and 49 plus the remaining artifact, coverage and CI evidence. The opt-in baseline and legacy default remain available.
+  The user-facing policy profile is a proposal. No integration SHA exists and the full suite has not been run locally.
+- The existing [PCI-07 viewer work](.scratch/pci-01r/issues/41-viewer-shell.md) is the next shared track toward tickets
+  46–49, subject to its own validation and authorization. The next provider phase, [PCI-09B ticket 54](.scratch/pci-01r/issues/54-gcp-foundation.md),
+  depends on ticket 49.
+
 ## PCI-09A Azure stabilization review (2027-01-01)
 
 - Resumed isolated `ticket-50` at `266cc9af2`. A separate reviewer reproduced a remaining credential-tag filter defect in the

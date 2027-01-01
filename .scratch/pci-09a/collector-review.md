@@ -84,6 +84,13 @@ implementation. The approved stable-only baseline retains the declared gaps, and
 evidence does not become a secure result. Key creation times are already collected when available; the outstanding historical
 rotation mapping needs an approved threshold and applicability. Those decisions do not change the default 28-rule selection.
 
+### Closure verification
+
+The guarded two-subscription Azure fixture, with the full rule profile and declared optional reads, exercised the 22
+dispositions through collection, findings, the tenant report and replay. Each declared gap remained scoped and visible as
+unsupported. Affected findings were incomplete or flagged with incomplete evidence. Observed secure Key Vault items still
+had incomplete findings because diagnostic settings were unread. The resulting tenant report was incomplete.
+
 ## Changed files
 
 - Azure production changes are under `piarun/providers/azure/`: the `collectors/` modules and the Azure-only credential

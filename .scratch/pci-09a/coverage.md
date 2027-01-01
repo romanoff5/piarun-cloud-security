@@ -49,6 +49,83 @@ The latest comparisons confirmed distinct SQL Entra administrator and Storage Bl
 historical exception associations. The [collector gap dispositions](collector-review.md#declared-gap-dispositions-2027-01-01)
 separate provider limitations, safe-evidence requirements and supported operations outside the approved profile.
 
+## Rule inventory and policy activation
+
+The opt-in baseline uses `AzureProfile()`. For programmatic activation, build a typed
+[`AzureProfile`](../../piarun/rules/azure/__init__.py) with the fields below and call `rules(profile)`.
+Pass the returned tuple to [`AssessmentRequest.rules`](../../piarun/scan/azure/assessment.py) for collection/assessment and
+to [`replay(..., rules=...)`](../../piarun/scan/azure/replay.py) to evaluate saved evidence with the same policy.
+An activation field controls rule registration. Assessment still requires evidence for the selected resource and service.
+
+### Baseline rules
+
+| Service | Rule IDs |
+| --- | --- |
+| `rbac` | `azure.rbac.custom-role-global-grant` |
+| `network` | `azure.network.public-broad-nsg-rule`, `azure.network.public-nsg-admin-tcp` |
+| `storageaccounts` | `azure.storage.non-https-transfer-allowed`, `azure.storage.anonymous-blob-container` |
+| `keyvault` | `azure.key-vault.purge-protection-disabled`, `azure.key-vault.broad-public-network-access`, `azure.key-vault.legacy-authorization-mode` |
+| `sqldatabase` | `azure.sql.broad-public-firewall-range`, `azure.sql.azure-services-firewall-exception`, `azure.sql.entra-administrator-missing`, `azure.sql.database-tde-disabled`, `azure.sql.server-audit-disabled`, `azure.sql.server-threat-protection-disabled`, `azure.sql.server-express-assessment-disabled`, `azure.sql.database-audit-disabled`, `azure.sql.database-threat-protection-disabled`, `azure.sql.database-express-assessment-disabled` |
+| `postgresqldatabase` | `azure.postgresql.secure-transport-not-required`, `azure.postgresql.broad-public-firewall-range`, `azure.postgresql.azure-services-firewall-exception` |
+| `mysqldatabase` | `azure.mysql.secure-transport-not-required`, `azure.mysql.broad-public-firewall-range`, `azure.mysql.azure-services-firewall-exception` |
+| `loggingmonitoring` | `azure.monitor.activity-log-alert-target-missing` |
+| `appservice` | `azure.app-service.https-only-disabled`, `azure.app-service.basic-ftp-publishing-allowed`, `azure.app-service.basic-scm-publishing-allowed` |
+
+### Policy-dependent rules
+
+The field paths are relative to `AzureProfile`. The named ID sets, selectors and alert requirements must be nonempty when
+required, durations and TLS thresholds must pass their typed validation, and feature switches must be enabled.
+
+| Rule ID | Activation field |
+| --- | --- |
+| `azure.entra.conditional-access-exclusion` | `identity.conditional_access_policy_ids` |
+| `azure.entra.privileged-principal-context` | `identity.directory_role_template_ids` |
+| `azure.rbac.privileged-active-assignment` | `identity.privileged_arm_role_ids` |
+| `azure.rbac.privileged-eligible-assignment` | `identity.privileged_arm_role_ids` |
+| `azure.network.public-nsg-admin-udp` | `infrastructure.network.udp_admin_ports` |
+| `azure.network.required-vnet-flow-log` | `infrastructure.network.required_vnet_flow_log_ids` |
+| `azure.compute.managed-disk-cmk-required` | `infrastructure.compute.cmk_disk_ids` |
+| `azure.compute.trusted-launch-required` | `infrastructure.compute.trusted_launch_vm_ids` |
+| `azure.storage.minimum-tls-below-profile` | `infrastructure.blob_storage.minimum_tls_version` |
+| `azure.storage.customer-managed-key-required` | `infrastructure.blob_storage.require_cmk` |
+| `azure.storage.shared-key-allowed` | `infrastructure.blob_storage.disallow_shared_key` |
+| `azure.storage.trusted-services-network-bypass` | `infrastructure.blob_storage.disallow_trusted_services_bypass` |
+| `azure.storage.blob-soft-delete-required` | `infrastructure.blob_recovery.blob_soft_delete_days` |
+| `azure.storage.container-soft-delete-required` | `infrastructure.blob_recovery.container_soft_delete_days` |
+| `azure.storage.blob-versioning-required` | `infrastructure.blob_recovery.require_blob_versioning` |
+| `azure.storage.blob-restore-required` | `infrastructure.blob_recovery.point_in_time_restore_days` |
+| `azure.sql.entra-only-authentication-required` | `databases.sql.require_entra_only` |
+| `azure.sql.customer-managed-protector-required` | `databases.sql.require_server_cmk` |
+| `azure.postgresql.tls-below-profile` | `databases.postgresql.transport.minimum_tls_version` |
+| `azure.postgresql.logging-setting-disabled` | `databases.postgresql.transport.require_logging` |
+| `azure.postgresql.delegated-private-mode-required` | `databases.postgresql.posture.require_delegated_private_mode` |
+| `azure.postgresql.customer-managed-key-required` | `databases.postgresql.posture.require_cmk` |
+| `azure.postgresql.backup-retention-below-profile` | `databases.postgresql.posture.minimum_backup_days` |
+| `azure.postgresql.geo-redundant-backup-required` | `databases.postgresql.posture.require_geo_redundant_backup` |
+| `azure.mysql.tls-below-profile` | `databases.mysql.transport.minimum_tls_version` |
+| `azure.mysql.logging-setting-disabled` | `databases.mysql.transport.require_logging` |
+| `azure.mysql.delegated-private-mode-required` | `databases.mysql.posture.require_delegated_private_mode` |
+| `azure.mysql.customer-managed-key-required` | `databases.mysql.posture.require_cmk` |
+| `azure.mysql.backup-retention-below-profile` | `databases.mysql.posture.minimum_backup_days` |
+| `azure.mysql.geo-redundant-backup-required` | `databases.mysql.posture.require_geo_redundant_backup` |
+| `azure.defender.pricing-plan-required` | `platform.defender.required_pricing_ids` |
+| `azure.defender.scoped-assessment-unhealthy` | `platform.defender.assessments` |
+| `azure.monitor.required-activity-log-alert` | `platform.monitor.activity_alerts` |
+| `azure.monitor.legacy-log-profile-retention-below-profile` | `platform.monitor.legacy_minimum_retention_days` |
+| `azure.app-service.managed-identity-required` | `platform.web.managed_identity_required_ids` |
+| `azure.app-service.public-network-required-disabled` | `platform.web.public_network_disabled_ids` |
+
+Additional required evidence uses [`CollectorOptions.enabled`](../../piarun/providers/azure/collectors/provider.py).
+Conditional Access needs `aad.conditional_access`, directory privilege context needs `aad.role_assignments` and
+`aad.role_definitions`, and eligible ARM assignments need `rbac.eligible_assignments`. An opt-in grant and rule
+activation are separate inputs. Evidence that was not collected remains a gap during replay.
+
+The [opt-in command](../../ScoutSuite/bridge/azure_cli.py) uses the baseline for both collection and replay.
+It rejects a non-default `--ruleset` and has no end-user profile file, policy flag or optional-read selector.
+Reports record declared reads and results but do not capture a reusable policy configuration. A versioned,
+validated user profile for consistent assessment and replay is a [follow-up proposal](issues/32-follow-up-scope.md#user-facing-azure-policy-proposal).
+The accepted isolated criteria cover the callable catalogue and opt-in baseline. Artifact acceptance remains pending.
+
 ## Changed and historical coverage
 
 - Single Server service lifecycle moves the modern database rules to Flexible Server. Same objectives, such as TLS or logging, often

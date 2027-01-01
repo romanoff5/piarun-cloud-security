@@ -21,3 +21,23 @@ Verify AWS and KSPM workstreams have independent artifacts and preserve their br
 Owner-approved integration demonstrates stable legacy default, opt-in adapter seam, cross-provider preservation and AWS-only artifact isolation from a clean recorded commit.
 
 Apply [shared phase acceptance](../compatibility.md), scope limits and provenance rules. Before integration retain the compatibility route; record rollback for this slice and any limits in progress evidence.
+
+## Integration checklist
+
+- [ ] [48 — Distribution profiles](../../pci-01r/issues/48-two-distributions.md) after tickets 46 and 47. Identify a clean source
+  SHA and one version for the AWS-only and compatibility builds. Record wheel, sdist and image manifests and checksums, and
+  the package and dependency boundaries for the Azure candidate.
+- [ ] [49 — AWS independence gate](../../pci-01r/issues/49-aws-gate.md). Use a clean recorded `main` SHA before Azure integration.
+  Demonstrate Azure package/SDK/Graph, plugin, entry-point and data absence for the AWS-only wheel, sdist, image and reports.
+  Detect renamed/reformatted planted inherited files in each artifact and run the synthetic scan without ScoutSuite installed.
+  Record signed per-artifact verdicts.
+- [ ] [28 — Installed Azure artifact](28-package-boundaries.md). Verify supported clean Python 3.14 installs of the approved
+  profiles, together where supported, upgrade and rollback. Record `pip check`, resolved dependencies, license and notice
+  inventory, entry points, credential-free imports, offline synthetic scan/replay, and report and exception compatibility.
+- [ ] [29 — Artifact review](29-independent-review.md) and [53 — Parent acceptance](../../pci-01r/issues/53-azure-rules.md).
+  Review the actual installed artifacts, verify planted inherited-asset detection and finalize outstanding historical
+  dispositions and profile limits. Preserve the accepted source verdict. Run the required cross-provider and full CI after
+  authorization. Record findings, approvals, commands, SHAs, limitations and the rollback drill.
+- [ ] Obtain explicit authorization for opt-in integration after ticket 49 and the artifact gates pass. Verify the legacy default
+  and compatibility route, the opt-in Azure entry point and cross-provider preservation. The separate default-switch decision remains
+  in [ticket 31](31-controlled-switch.md).

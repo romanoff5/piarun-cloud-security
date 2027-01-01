@@ -1,7 +1,7 @@
 # 53 — Azure: rules
 
 Status: needs-triage
-Isolated status: 64 independent rules, 28 enabled by the opt-in command, and targeted independent source review passed. Historical decisions, installed artifacts and formal acceptance remain open.
+Isolated status: development closed at 64 independent rules, with 28 enabled by the opt-in command. The owner accepted the independent source and behavior review. Historical decisions, installed artifacts and formal acceptance remain open.
 Phase: PCI-09A. Size: L. Blocked by: [51](51-azure-collectors-1.md), [52](52-azure-collectors-2.md).
 Approval: As for the foundation ticket.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
