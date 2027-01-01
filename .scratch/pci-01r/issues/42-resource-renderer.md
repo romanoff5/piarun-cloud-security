@@ -1,27 +1,114 @@
 # 42 — Viewer: resource pages
 
 Status: needs-triage
-Phase: PCI-07. Size: L. Blocked by: [41](41-viewer-shell.md).
-Approval: with the phase.
+Phase: PCI-07. Size: L. Blocked by: the owner's answer to the [decisions](#decisions-for-the-owner). [41](41-viewer-shell.md) is done.
+Approval: with the phase. The plan below waits for the owner.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
 
-One renderer with a short declaration for each type replaces most of the 168 shared and AWS partial templates.
+One renderer with a short declaration for each type replaces the shared and AWS partial templates of resource pages.
 
 ## Scope
 
 - AWS and shared pages. Pages of the other providers belong to PCI-09A to PCI-10D; until then their reports open with the present pages.
 - A field list for each resource type, taken from observed reports.
+- "CSV" and "JSON" of a resource page.
+
+Not in scope: pages of findings, attack paths as findings, and search ([43](43-finding-pages.md)); paging and large reports ([46](46-large-reports.md)); new fields in the results.
+
+## What is there today
+
+Measured on 2027-01-01 at `d0dddf026`, with the synthetic AWS reports of `tests/default_output.py` and `tests/appearance/results.json`. Every page was opened in a browser and its visible text was read.
+
+| | Number |
+|---|---:|
+| Types of AWS resources with a page, in 52 services | 150 |
+| Types with content in at least one synthetic report | 55 |
+| **Types that no synthetic report shows** | **95** |
+| Templates below `html/partials/aws` | 148 |
+| of them inherited, to be replaced (P1, P2 in the [inventory](../../../docs/pci/PCI-01/PCI-01-PROVENANCE-INVENTORY.csv)) | 68 |
+| of them our own (78 with P4 in the inventory, 2 newer ones) | 80 |
+| Shared templates (28) and AWS summaries (7 of 10) that are inherited | 35 |
+
+By the name of the template, the 150 types are:
+
+| Template | With content | Without content |
+|---|---:|---:|
+| Inherited | 36 | 11 |
+| Our own | 8 | 67 |
+| None with the same name | 11 | 17 |
+
+- **The comparison of today covers a third of the types.** A page without synthetic content could lose every field, and no check would notice. So the reports come first.
+- **Today's pages do not show everything.** On 47 of 52 pages that could be compared, at least one text of the results is not in the visible text. Examples: `arn` of a network ACL, `SubnetId` and `LaunchTime` of an
+  instance, `LatestDeliveryTime` of a trail. Some of them are only closed or written in another form, such as a date or a policy. The measurement does not tell these cases apart; step 1 does.
+- Most pages have the same form: a list of names, and for each name a block "Information" with labels and values. Few are special: security groups, IAM policies and their users, S3 buckets, load balancers.
+
+## Decisions for the owner
+
+| | Question | Recommendation | Why |
+|---|---|---|---|
+| A | One switch for all 150 types, or one for each group of services? | **One for each group.** A type with a declaration uses the new renderer, every other type keeps its old page through the bridge of [128](128-bridge-for-old-pages.md) | Each step can be reviewed and reverted alone. Nothing waits for the last type |
+| B | What is a declaration? | **Data, without code:** title, sections, and for each field its path, label and one of a few kinds, such as text, date, list, policy, link to a resource. One JSON file for each service, checked by a test against a closed list of kinds | Data cannot run anything, and a field list can be compared by a program. A kind is code once and is tested once |
+| C | How do the declarations get into the report? | **The writer puts them into one file** | `file://` cannot load JSON. The Windows CI has been slower since the new frame, which writes 31 more files for each scan; the cause is being looked for, and the result decides about details |
+| D | What happens with our own 80 templates? | **Their field lists are converted, not invented again.** A session that may read them does it, after a check that no inherited line is in them | E-47: own work is not written twice. They cannot stay as they are, because Handlebars leaves with the old pages (E-104, A) |
+| E | May a page show what is only in the results file today? | **Yes, in a closed section "All fields" at the end of each resource,** with every field that the page does not show above it | [AGENTS.md](../../../AGENTS.md) asks for complete evidence. A field that a collector adds later can then never be lost without a word. The results file has these values today, so the report contains nothing new |
+| F | May a page look different? | **Only by the section of E, and by what you approve for each group.** Labels, order and values stay | 102 reference images hold the appearance. New images need your approval, as with ticket 41 |
+| G | What do CSV and JSON contain? | **Every resource of the page, with every field,** also from the report server. If a part cannot be loaded, nothing is saved and a message says why | A file that misses resources without a word looks complete |
+| H | When do the old templates go? | **After the last group, with your word,** together with [129](129-remove-old-frame.md) or ticket 43 | Until then, reverting one commit brings a page back |
+
+## Who
+
+| Role | Session | May read |
+|---|---|---|
+| Describes: synthetic reports, field lists, conversion of our own templates | One that may read the inherited report, such as that of ticket 128 | Everything. It writes no part of the renderer, and no text of an inherited template goes into a requirement |
+| Writes: renderer, declarations for inherited types | The session of ticket 41 | The field lists, the observed pages, `piarun/`, the design system. No inherited template or script |
+| Checks: compares old and new pages | The first one | Everything; changes no declaration |
+
+This plan is from a session that has worked on inherited report code. For it, the session used the visible text of pages, names and sizes of files, and the inventory. It writes no code for this ticket.
+
+## Steps
+
+Each is a commit, or a short series, that can be reverted alone.
+
+| | Step | Role | Proof |
+|---|---|---|---|
+| 1 | **Synthetic content for the 95 types, and a field list for all 150:** which value is visible, closed, written in another form, or missing | Describes | Every type has at least one resource in a report, or a written reason why not. A test fails for a new type without one |
+| 2 | Renderer, kinds of fields, section "All fields", choice between new and old page; four simple types | Writes | Hostile names, tags and policies stay text; a missing value, `false`, `0` and "not read" look different; a broken declaration is an error and never an empty page |
+| 3 | CSV and JSON of a page, from files and from the report server | Writes | Each resource once; formulas are text; a part that fails |
+| 4 | Storage and databases | Writes | The field lists are equal or the difference is approved |
+| 5 | Network: VPC, EC2, load balancers, with security groups | Writes | The same |
+| 6 | IAM, KMS, with policies and who uses them | Writes | The same |
+| 7 | Logging, messaging, compute and the rest of the inherited types; summaries | Writes | The same |
+| 8 | The types with our own templates | Describes converts, writes puts in | The same |
+| 9 | Full comparison and images in the CI | Checks | All 150 types, both themes, three widths for the special pages |
+| 10 | Removal, after your word (H) | Describes | Inherited lines fall, the package has no unused file |
+
+Steps 1 and 2 can run at the same time. They touch different files: step 1 `tests/`, step 2 `piarun/report/viewer/`.
 
 ## Tests
 
-- Every field that is visible today is visible; hostile values are escaped.
+- Every field that is visible today is visible. The list of fields is compared by a program for each type, not by eye.
+- Hostile values are escaped; the gate of ticket 41 against markup from values covers the new files.
+- Azure, Google Cloud and the other providers keep their pages: the gates for old pages stay and pass.
+- Speed: the limits of [BUDGETS.md](../../../docs/pci/PCI-02/BUDGETS.md) hold and are not raised.
+
+On the computer of the owner only targeted tests; the full suite, Linux and the reference images run in the CI after a push that the owner asks for.
 
 ## Acceptance
 
 - The field lists of old and new report are equal, or the difference is approved.
+- No type of the 150 is without synthetic content, unless the ticket says why.
+
+## Risks
+
+| Risk | Answer |
+|---|---|
+| The Windows CI gets slower again | One file for all declarations (C), and the check that comes with the repair of the slowdown |
+| "All fields" makes large reports slower | It is built when a reader opens it. Measured with 1,500 resources in step 2 |
+| A special page does not fit into a declaration | It gets a kind of its own with tests, and not code inside a declaration |
+| Ticket 43 needs the same parts at the same time | Ticket 43 starts after step 2, because finding pages show resources with the same renderer |
 
 ## Rollback
 
-Generate the report with the former renderer from the same results.
+Revert the commit of a group, and its types use the old pages again.
