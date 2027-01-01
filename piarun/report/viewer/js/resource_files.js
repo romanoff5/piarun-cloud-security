@@ -4,6 +4,8 @@
  *   csv     a row for each resource and a column for each name of a field, in the order of the results. An empty cell: the
  *           resource has no such field. Everything else is in the cell as JSON, a text without the quotes around it.
  *   json    a list of the resources as they are in the results.
+ *
+ * Both begin with the places of the resource, such as its Region, which the results have only in the address of the resource.
  */
 globalThis.Piarun ??= {}
 {
@@ -38,6 +40,21 @@ globalThis.Piarun ??= {}
         return csv([names, ...objects.map(fields => names.map(name => cell(fields, name)))])
     }
 
+    const PLACES = {regions: 'Region', vpcs: 'VPC'}  // {part of the path: name in the file}. Other parts keep their own.
+
+    /** The fields of each resource with its places in front. A field of the resource is never replaced, in none of them. */
+    function withPlaces(resources) {
+        const taken = new Set(resources.flatMap(({fields}) => Object.keys(fields))), names = new Map()
+        for (const part of new Set(resources.flatMap(({places}) => [...places.keys()]))) {
+            let name = PLACES[part] ?? part
+            while (taken.has(name)) name += ' (place)'
+            taken.add(name)
+            names.set(part, name)
+        }
+        return resources.map(({fields, places}) => ({
+            ...Object.fromEntries([...places].map(([part, place]) => [names.get(part), place])), ...fields}))
+    }
+
     const FORMATS = {
         csv: {write: table, media: 'text/csv;charset=utf-8'},
         json: {write: objects => JSON.stringify(objects), media: 'application/json'},
@@ -49,7 +66,7 @@ globalThis.Piarun ??= {}
         const wrong = resources.find(({fields}) => !isObject(fields))
         if (wrong) throw new Error(`${wrong.path} is no resource with fields.`)
         const {write, media} = FORMATS[format]
-        return {name: `${safeName(fileName(page, resources))}.${format}`, text: write(resources.map(({fields}) => fields)), media}
+        return {name: `${safeName(fileName(page, resources))}.${format}`, text: write(withPlaces(resources)), media}
     }
 
     Object.assign(Piarun, {resourceFile})

@@ -5,6 +5,9 @@
 The same report also has the former pages. Their files are the requirement. Synthetic AWS reports only.
 """
 import contextlib
+import csv
+import io
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -14,10 +17,11 @@ sys.path.insert(0, str(ROOT))
 
 from tools.report_frame_checks import check, equal  # noqa: E402
 from tools.report_server import served  # noqa: E402
-from tools.resource_page_checks import QUEUES, REGION, TOPICS  # noqa: E402
+from tools.resource_page_checks import QUEUES, REGION, SUBNETS, TOPICS  # noqa: E402
 from tools.verify_old_pages import READ, opened, results_of  # noqa: E402
 from tools.verify_report_e2e import _launch  # noqa: E402
 
+PLACES = ('Region', 'VPC')
 FORMER = """async path => {
     const files = {}
     for (const format of ['CSV', 'JSON']) {
@@ -53,8 +57,11 @@ def addresses(results):
 
 
 def content(text, name):
-    """What of a file is compared with the former one."""
-    return text
+    """What of a file is compared with the former one: everything except the places of each resource, which only a new one has."""
+    if name == 'JSON':
+        return [{key: value for key, value in resource.items() if key not in PLACES} for resource in json.loads(text)]
+    rows = list(csv.reader(io.StringIO(text)))
+    return [[cell for column, cell in zip(rows[0], row, strict=True) if column not in PLACES] for row in rows]
 
 
 def saved(page, address):
@@ -92,6 +99,16 @@ def odd_values(page, results):
     check('us-east-1' not in saved(page, f'{start}{REGION}.queues')['CSV'][1], 'the files need the former pages')
 
 
+def places(page, results):
+    """Region and VPC of each resource, as the results have them."""
+    vpcs = results['services']['rds']['regions'][REGION]['vpcs']
+    expected = [(REGION, vpc, group['ARN']) for vpc, content in vpcs.items() for group in content['subnet_groups'].values()]
+    files = saved(page, SUBNETS)
+    rows = list(csv.DictReader(io.StringIO(files['CSV'][1])))
+    for found in (rows, json.loads(files['JSON'][1])):
+        equal([(row['Region'], row['VPC'], row['ARN']) for row in found], expected, 'the places of the resources')
+
+
 def without_a_part(page):
     """An answer that is too large is asked for in parts. If one of them fails, there is no file, and the message names it."""
     whole = saved(page, TOPICS)
@@ -120,6 +137,7 @@ def main():
         page = opened(browser, made['file'].as_uri(), problems)
         paths = list(addresses(results))
         same_as_former(page, paths, 'file')
+        places(page, results)
         odd_values(page, results)
         other = opened(browser, stack.enter_context(served(made['server'])), problems)
         same_as_former(other, paths, 'server')

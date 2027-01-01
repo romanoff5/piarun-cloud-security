@@ -37,6 +37,15 @@ test('the name of a column is the name of the field, without the form of JSON', 
     assert.equal(file([{'a"b': 1, 'c\nd': 2, 'e\\f': 3}]).text, '"a""b","c\nd",e\\f\n1,2,3\n')
 })
 
+test('a place never replaces a field with its name', () => {
+    const save = (format, ...objects) => viewer.resourceFile({path: TYPE, type: TYPE}, objects.map(fields =>
+        resource(fields, 'k', [['regions', '=r'], ['vpcs', 'v'], ['zones', 'z']])), format).text
+    assert.equal(save('csv', {a: 1}), "Region,VPC,zones,a\n'=r,v,z,1\n")
+    assert.equal(save('csv', {a: 1}, {Region: 'mine', region: 'x'}), "Region (place),VPC,zones,a,Region,region\n'=r,v,z,1,,\n'=r,v,z,,mine,x\n")
+    assert.deepEqual(JSON.parse(save('json', {Region: 1, 'Region (place)': 2})), [
+        {'Region (place) (place)': '=r', VPC: 'v', zones: 'z', Region: 1, 'Region (place)': 2}])
+})
+
 test('a JSON file has the resources as they are', () => {
     const objects = [{a: '=1', b: {c: [null, false]}}, {a: '<b>'}]
     const {text, media} = file(objects, 'json')
@@ -47,7 +56,7 @@ test('a JSON file has the resources as they are', () => {
 
 test('the same name in two Regions is two resources', () => {
     const two = [resource({arn: 'one'}, 'k', REGION), resource({arn: 'two'}, 'k', [['regions', 'us-east-1']])]
-    assert.equal(viewer.resourceFile({path: TYPE, type: TYPE}, two, 'csv').text, 'arn\none\ntwo\n')
+    assert.equal(viewer.resourceFile({path: TYPE, type: TYPE}, two, 'csv').text, 'Region,arn\neu-west-1,one\nus-east-1,two\n')
 })
 
 test('the name of a file has nothing that a system refuses', () => {
