@@ -10,7 +10,6 @@ from piarun.report.compare import compare_results
 from piarun.report.finding_exports import FORMATS
 from piarun.report.findings import finding_rows, load_results
 from piarun.report.history import history_json
-from ScoutSuite.report_tools import main
 
 
 RULE = 'fixture-rule'
@@ -82,13 +81,3 @@ def test_legacy_absence_is_unverified_and_saved_exceptions_are_not_resolved():
     after_finding['excepted_items'].append(FLAGGED)
     row, = compare_results(before, after)['items']
     assert row['change'] == 'now_excepted'
-
-
-def test_history_command_writes_importable_json_and_respects_existing_files(tmp_path):
-    path = tmp_path / 'previous.db'
-    _write(path, _saved(0), 0)
-    output = tmp_path / 'history.json'
-    arguments = ['history', str(path), '--output', str(output)]
-    assert main(arguments) == 0
-    assert json.loads(output.read_text(encoding='utf-8')) == _saved(0)
-    assert main(arguments) == 2

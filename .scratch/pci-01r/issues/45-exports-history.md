@@ -54,6 +54,11 @@ ticket to remove the independent entry points and history export.
   adds a route that can read other SQLite reports.
 - The final file comparison against Claude Code's `ticket-42-files` branch at `183617267` found only
   `MODERNIZATION_PROGRESS.md` in common with this ticket's edits.
+- [The first full CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154408787) found a
+  contract test importing the compatibility command and a stale asset digest. The command test now lives in
+  the integration tests. After taking main at `10e2a9d1c`, a guarded synthetic scan reproduced main's output
+  and asset digest. Replacing the two packaged copies of `scan_history.js` in that output produced
+  `28672c290c0e1f54`. Only the asset digest changed in the golden file.
 - Coordinate any native SQLite picker support and exception detail display with the viewer owners. Shell changes
   would touch the asset registration and initialization in `piarun/report/page.py` and
   `piarun/report/viewer/js/start.js`, both changed by ticket 42. A native picker needs an offline, data-only SQLite

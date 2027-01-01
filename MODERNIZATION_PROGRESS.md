@@ -17,6 +17,9 @@ Older documents may still name the former repository, its branch `master`, or co
   nine comparisons. Independent review passed. Full CI, browser equivalence and default-branch integration remain pending.
 - The previous AWS coverage lookup is available with `PIARUN_LEGACY_REPORT_EXPORTS=1`. Reverting the ticket
   also restores the former report-tool layout. Ticket 47's readiness notes record its remaining prerequisites.
+- [The first full CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154408787) at `7bad5e642`
+  found an integration test in the contract harness and a stale asset digest. The test moved out of the contract
+  directory. The only golden update reflects the two packaged copies of the scan history script on `10e2a9d1c`.
 
 ## Independent SQLite report server (2027-01-01)
 

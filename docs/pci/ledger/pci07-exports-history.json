@@ -11,7 +11,8 @@
     "piarun/report/history.py",
     "piarun/report/run_differences.py",
     "tests/contract/test_report_history_exports.py",
-    "tests/contract/viewer/history.test.js"
+    "tests/contract/viewer/history.test.js",
+    "tests/test_report_history_cli.py"
   ],
   "sources": [
     {
