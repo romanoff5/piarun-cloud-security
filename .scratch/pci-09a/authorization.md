@@ -94,4 +94,5 @@ The owner had `main` (`08b9f66e2`) merged into `ticket-50` after the reviewed ch
 The owner assigned the completion of the Azure work (2027-01-01): finish the approved functions, among them a usable configuration of the policy-dependent
 rules, the permissions and the guide; reconcile with `origin/main`; and integrate once all mandatory prerequisites and acceptance gates pass. The owner
 authorised the push of the validated branch, the CI, the merge and the switch under that condition, and the cleanup after it. Ticket 49 may not be bypassed.
-It is open, so nothing was pushed, merged or switched.
+It is open, so nothing was merged or switched.
+Asked separately, the owner had the branch pushed for the full CI before ticket 49 ("Push now", 2027-01-01).
