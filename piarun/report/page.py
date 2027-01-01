@@ -45,7 +45,8 @@ def _address(path: str) -> str:
 
 
 def _scripts(files: ScanFiles, old: OldPages) -> list[str]:
-    data = [files.exceptions] if files.stored is Format.SQLITE else [files.results, files.exceptions]
+    # The report server hands out no data as a script: every website could read it from there.
+    data = [] if files.stored is Format.SQLITE else [files.results, files.exceptions]
     return [*(f'{FOLDER}/{path.name}' for path in data), *old.scripts, *(f'{TARGET}/{name}' for name in SCRIPTS)]
 
 

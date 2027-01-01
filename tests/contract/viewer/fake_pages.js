@@ -10,6 +10,7 @@ globalThis.calls = []
     async function show(path, element) {
         calls.push(['show', path, element.isConnected && element.childNodes.length === 0, typeof runResults])
         if (path.endsWith('.regions')) throw new Error('No regions <b>today</b>')
+        if (path.endsWith('.nosuch')) throw new Error('Nothing here')
         if (path.endsWith('.dns_domains')) return undefined
         if (path.endsWith('.listeners')) await wait(400)
         element.append(`Page of ${path}`)

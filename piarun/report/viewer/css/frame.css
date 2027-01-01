@@ -5,7 +5,7 @@
 .dropdown-menu.show { display: block; }
 button.dropdown-item { width: 100%; border: 0; background: transparent; font-family: inherit; text-align: left; }
 .menu-empty { padding: 6px 8px; color: var(--muted); }
-.menu-line { height: 0; margin: 8px 0; border-top: 1px solid var(--row-line); }
+.menu-line { height: 0; margin: 8px 0; border-top: 1px solid light-dark(#ecf0f1, #444444); }
 .menu-setting label { flex: 1 1 auto; margin: 0; color: inherit; font-size: inherit; }
 
 /* The dialog fills the window, so that a click beside its content reaches it. */
@@ -26,7 +26,7 @@ button.dropdown-item { width: 100%; border: 0; background: transparent; font-fam
 .report-dialog .modal-header { display: flex; flex: 0 0 auto; justify-content: space-between; }
 .report-dialog .modal-body { flex: 1 1 auto; }
 .ruleset-text { padding: 0 24px; text-align: justify; }
-.report-dialog .table thead th { background: light-dark(#212529, #adb5bd); color: light-dark(#ffffff, #212529); }
+.report-dialog .table thead th { background: light-dark(#212529, #adb5bd); color: light-dark(#ffffff, #222222); }
 .resources-table td { font-weight: 600; }
 .resources-table tbody tr:last-child > td { border-bottom: 1px solid var(--row-line); }
 @media (min-width: 992px) { .report-dialog .modal-content { width: 800px; } }
@@ -42,13 +42,14 @@ button.dropdown-item { width: 100%; border: 0; background: transparent; font-fam
 
 #scout-history-panel { display: grid; margin-bottom: 16px; padding: 16px; }
 #scout-history-panel h2 { font-size: 15px; }
+#scout-history-message { margin-bottom: 8px; }
 #scout-history-panel h3 { margin-top: 8px; font-size: 14px; }
 #scout-history-panel .form-group > :not(label) { display: block; width: 100%; }
 #scout-history-panel .form-group > small { margin-top: 4px; }
-.form-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 10px; margin: 8px 0; }
+.form-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 10px; margin: 0 0 8px; }
 .history-version { grid-column: span 5; }
 .history-clear { grid-column: span 2; }
-.form-row .btn { width: 100%; }
+.form-row .btn { display: flex; width: 100%; }
 @media (max-width: 767.98px) { .history-version, .history-clear { grid-column: 1 / -1; } }
 .form-row .form-control { display: block; width: 100%; }
 

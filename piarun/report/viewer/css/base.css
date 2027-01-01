@@ -3,6 +3,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :root[data-theme="light"] { color-scheme: light; } /* tokens.css is dark without it */
 [hidden] { display: none !important; }
+[data-menu]:focus:not(:focus-visible) { outline: none; } /* a mouse click shows no ring, also above the styles of the old pages */
 p, dl { margin-top: 0; }
 a { text-decoration: none; }
 button, input, select { margin: 0; font: inherit; }

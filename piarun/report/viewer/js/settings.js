@@ -6,7 +6,7 @@ globalThis.Piarun ??= {}
         setDark} = Piarun
 
     const strong = text => element('strong', {}, text)
-    const fact = (name, ...value) => element('p', {}, strong(`${name}:`), ' ', ...value)
+    const fact = (name, value, ...more) => element('p', {}, strong(`${name}:`), ` ${value}`, ...more)
 
     function scanTime(text) {
         const time = new Date(String(text ?? '').replace(/^(\S+) (\d\d:\d\d:\d\d)([+-]\d\d)(\d\d)$/, '$1T$2$3:$4'))
@@ -18,8 +18,8 @@ globalThis.Piarun ??= {}
         const matrix = results.collection_status?.coverage_matrix
         openDialog('Execution Details', [
             fact('Provider', results.provider_name ?? results.provider_code ?? 'unknown'), fact('Time', scanTime(run.time)),
-            fact('Services', services.join(',')), fact('Scanner version', element('code', {}, String(run.version ?? 'unknown'))),
-            element('p', {}, strong('Using ruleset '), element('code', {}, String(run.ruleset_name ?? 'unknown')), ':'),
+            fact('Services', services.join(',')), fact('Scanner version', '', element('code', {}, String(run.version ?? 'unknown'))),
+            element('p', {}, strong('Using ruleset'), ' ', element('code', {}, String(run.ruleset_name ?? 'unknown')), ':'),
             element('p', {class: 'ruleset-text'}, element('em', {}, String(run.ruleset_about ?? ''))),
             ...(isObject(matrix) ? [element('hr'), ...coverageTable(matrix)] : []),
         ], {wide: true})
@@ -45,10 +45,15 @@ globalThis.Piarun ??= {}
         saveFile('summary.csv', csv([['Service', 'Description', 'Affected resources', 'Risk level'], ...rows]), 'text/csv')
     }
 
-    /** In the form that the option --exceptions reads. */
+    /** In the form that the option --exceptions reads. An empty file would say that there are no exceptions. */
     function saveExceptions() {
         const name = decodeURIComponent(location.pathname.split('/').at(-1)).replace(/\.html$/, '')
-        saveFile(`exceptions-${name}.json`, `exceptions = \n${JSON.stringify(globalThis.exceptions ?? {}, null, 4)}`, 'application/json')
+        if (!globalThis.exceptions) {
+            openDialog('File not saved', element('p', {}, 'This page does not have the exceptions. They are in the folder of the report: ',
+                element('code', {}, `scoutsuite-results/scoutsuite_exceptions_${name}.js`)))
+            return
+        }
+        saveFile(`exceptions-${name}.json`, `exceptions = \n${JSON.stringify(globalThis.exceptions, null, 4)}`, 'application/json')
     }
 
     function fillSettings(results, about, showAccount) {

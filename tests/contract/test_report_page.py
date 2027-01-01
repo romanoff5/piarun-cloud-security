@@ -92,7 +92,8 @@ def test_the_markup_of_old_pages_is_not_changed(viewer, files):
 def test_a_database_is_not_a_script(files, stored, results):
     text = page_text(ScanFiles(files.folder, 'demo', stored))
     assert ('scoutsuite-results/scoutsuite_results_demo.js' in scripts(text)) is results
-    assert 'scoutsuite-results/scoutsuite_exceptions_demo.js' in scripts(text) and '.db' not in ''.join(scripts(text))
+    assert ('scoutsuite-results/scoutsuite_exceptions_demo.js' in scripts(text)) is results
+    assert '.db' not in ''.join(scripts(text))
     assert Elements(text).of('html') == [{'lang': 'en', 'data-results': stored.value, 'data-theme': 'dark'}]
 
 

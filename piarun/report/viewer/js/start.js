@@ -26,11 +26,13 @@ globalThis.Piarun ??= {}
         showAccount()
     }
 
+    const noSuchPage = (page, ...more) => notice('This report has no such page.', `Address: ${page.path}`, ...more)
+
     function ownContent(page) {
         if (page.kind === 'dashboard') return dashboard(results)
         return [page.kind === 'unread'
             ? notice(`${serviceName(page.service)} was not read in this scan.`, 'So the report cannot say whether it has resources or findings.')
-            : notice('This report has no such page.', `Address: ${page.path}`)]
+            : noSuchPage(page)]
     }
 
     async function showOtherPage(page) {
@@ -42,7 +44,10 @@ globalThis.Piarun ??= {}
             byId('page-files').hidden = !savable
             showFilters(filters)
         } catch (error) {
-            if (mine === turn) setContent(notice('This page cannot be shown.', `Address: ${page.path}`, reason(error)))
+            if (mine !== turn) return
+            if (page.kind === 'unlisted') showHeader({title: 'Page not found', path: page.path})
+            setContent(page.kind === 'unlisted' ? noSuchPage(page, reason(error))
+                : notice('This page cannot be shown.', `Address: ${page.path}`, reason(error)))
         }
     }
 

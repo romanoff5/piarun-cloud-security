@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from piarun.report.scan_files import Format  # noqa: E402
-from tools.report_frame import DIALOG, FILTERS, SERVICE_ROWS, SETTINGS, switch_theme  # noqa: E402
+from tools.report_frame import DIALOG, FILTERS, SERVICE_ROWS, SETTINGS, entry, switch_theme  # noqa: E402
 from tools.report_frame_checks import (  # noqa: E402
     appearance, check, dialogs, equal, go, narrow, open_dialog, print_view, saved_files, switches, text, title)
 from tools.report_frame_sample import HOSTILE, LBS, hostile, sample, serve, write_sample  # noqa: E402
@@ -46,6 +46,10 @@ def addresses(page, url):
     go(page, url, '#services.elbv2.filters.internal.items')
     title(page, 'Internal load balancers')
     page.wait_for_selector('role=button[name="CSV"]')
+    for address, name in (('graph', 'ELBV2 Graph'), ('nosuch', 'Page not found')):  # Pages that no list names.
+        go(page, url, '#services.elbv2.' + address)
+        title(page, name)
+    check('no such page' in text(page) and 'Nothing here' in text(page), text(page))
     go(page, url, '#services.iam.findings')
     check('IAM was not read in this scan' in text(page), 'an unread service looks empty')
     go(page, url, '#services.nosuch.findings')
@@ -103,6 +107,11 @@ def sources(page, folder, results):
         try:
             go(page, url + '/database.html')
             check(expected.casefold() in text(page).casefold(), text(page))
+            if answer:
+                page.click(SETTINGS)
+                page.click(entry('Export Exceptions'))
+                shown = page.locator(DIALOG).inner_text()
+                check('scoutsuite_exceptions_database.js' in shown, 'missing exceptions are not named')
         finally:
             server.shutdown()
             server.server_close()

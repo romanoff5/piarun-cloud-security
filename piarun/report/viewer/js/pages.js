@@ -5,7 +5,7 @@
  *   show(path, element)    draws the page with this path into the empty element, which is in the document. The promise is done
  *                          when the page can be read: {savable: whether it can be saved as a file,
  *                          filters: elements for the menu "Filters"}. Both can be left out. If there is no such page, or it
- *                          cannot be drawn, the promise fails. An element that stays empty is a failure as well.
+ *                          cannot be drawn, the promise fails. The frame also asks for pages that are in no list. An element that stays empty is a failure as well.
  *   leave()                the page goes, also one that failed or is not done. Its element is emptied afterwards.
  *   save(path, format)     saves the open page. format: csv or json.
  *   theme(dark)            the reader has changed the theme.

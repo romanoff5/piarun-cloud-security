@@ -30,10 +30,19 @@ globalThis.Piarun ??= {}
         return {kind: 'items', path, service, title: String(entries[name]?.description ?? name)}
     }
 
+    const isService = (results, service) => wasRead(results, service) || pagesOf(results).some(page => page.service === service)
+
+    /** Some pages are in no list, for example an analysis of IAM. Whether there is such a page shows when it is drawn. */
+    function unlistedPage(results, path) {
+        const [, service, name] = path.match(/^services\.([^.]+)\.(?!(?:findings|filters)(?:\.|$))(?:.+\.)?([^.]+)$/s) ?? []
+        if (!service || !isService(results, service)) return null
+        return {kind: 'unlisted', path, service, title: `${serviceName(service)} ${words(name)}`}
+    }
+
     function resourcesPage(results, path) {
         const found = pagesOf(results).filter(page => pattern(page.path).test(path))
             .sort((a, b) => b.path.length - a.path.length)[0]
-        if (!found) return null
+        if (!found) return unlistedPage(results, path)
         const title = `${found.service ? serviceName(found.owner) : words(found.owner)} ${words(found.path.split('.').at(-1))}`
         return {kind: 'resources', path, service: found.service, title}
     }
@@ -42,12 +51,12 @@ globalThis.Piarun ??= {}
         const {service, list, name} = path.match(
             /^services\.(?<service>[^.]+)\.(?:(?<list>findings|filters)\.(?<name>.+)\.items|findings)$/s)?.groups ?? {}
         if (!service) return resourcesPage(results, path)
-        const exists = wasRead(results, service) || pagesOf(results).some(page => page.service === service)
-        if (!exists) return null
+        if (!isService(results, service)) return null
         return name ? itemsPage(results, path, {service, list, name}) : findingsPage(results, path, service)
     }
 
-    /** kind: dashboard, findings, items, resources, unread (the scan did not read this service) or unknown (no such page). */
+    /** kind: dashboard, findings, items, resources, unlisted (perhaps a page), unread (the scan did not read this service) or
+     * unknown (no such page). */
     function readAddress(hash, results) {
         const path = decoded(hash.replace(/^#/, ''))
         if (path === '') return {kind: 'dashboard', path, service: null, title: 'Dashboard'}
