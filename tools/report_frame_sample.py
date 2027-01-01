@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 from threading import Thread
 
-from piarun.report.page import OldPages, write_page
+from piarun.report.page import RESOURCE_TYPES, TARGET, OldPages, write_page
 from piarun.report.scan_files import FOLDER, Format, ScanFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +47,10 @@ def write_sample(folder, name, results, stored=Format.JAVASCRIPT):
     files.results.write_text(text, encoding='utf-8')
     files.exceptions.write_text('exceptions =\n{"ec2": {"rule": ["a"]}}', encoding='utf-8')
     shutil.copy(ROOT / 'tests/contract/viewer' / PAGES, files.folder / PAGES)
-    return write_page(files, OldPages(scripts=(PAGES,)))
+    page = write_page(files, OldPages(scripts=(PAGES,)))
+    # Every AWS type has a page of its own. Without declarations the small pages are asked, as for Azure and Google Cloud.
+    (files.folder / TARGET / RESOURCE_TYPES).write_text('globalThis.Piarun ??= {}\nPiarun.resourceTypes = {}\n', encoding='utf-8')
+    return page
 
 
 class _Reports(SimpleHTTPRequestHandler):

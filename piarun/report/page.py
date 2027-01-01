@@ -21,11 +21,14 @@ STATUS_GLYPHS = 'inc-fontawesome/css/all.min.css'  # A bundled library with the 
 ICON = 'favicon.ico'
 # In the order in which the browser reads them.
 STYLES = tuple(f'css/{name}.css' for name in (
-    'base', 'tokens', 'icons', 'components', 'modal', 'shell', 'dashboard', 'findings', 'resources', 'history', 'frame', 'print'))
+    'base', 'tokens', 'icons', 'components', 'modal', 'shell', 'dashboard', 'findings', 'finding_pages', 'resources', 'history', 'frame',
+    'print'))
 SCRIPTS = tuple(f'js/{name}.js' for name in (
-    'theme', 'names', 'dom', 'results', 'navigation_model', 'address', 'status', 'csv', 'declarations', 'resource_data',
-    'resource_values', 'resource_sections', 'resource_page', 'resource_files', 'pages', 'navigation', 'sidebar', 'dashboard',
-    'menus', 'dialogs', 'coverage', 'settings', 'about', 'scan_history', 'start'))
+    'theme', 'names', 'dom', 'results', 'stored_results', 'navigation_model', 'address', 'status', 'csv', 'declarations',
+    'resource_data', 'resource_values', 'resource_others', 'resource_fields', 'resource_tables', 'resource_sections', 'pager', 'resource_list',
+    'resource_view', 'resource_page', 'resource_files', 'finding_items', 'finding_model', 'finding_evidence', 'finding_resources',
+    'finding_files', 'finding_pages', 'finding_driver', 'pages', 'navigation', 'sidebar', 'dashboard', 'menus', 'dialogs', 'coverage',
+    'settings', 'about', 'scan_history', 'start'))
 RESOURCE_TYPES = 'js/resource_types.js'  # Made from the declarations. One file, whatever their number.
 
 

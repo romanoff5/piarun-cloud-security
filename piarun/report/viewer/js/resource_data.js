@@ -8,41 +8,17 @@
  */
 globalThis.Piarun ??= {}
 {
-    const {isObject} = Piarun
-
-    const SEPARATOR = '¤'  // Between the names in a question to the report server.
-    const TOO_LARGE = 413
-    const AT_ONCE = 6  // Questions to the report server.
+    const {ask, askAll, isObject} = Piarun
 
     /** What has names below it. Reading a name that is not there gives undefined, also for names that every object has. */
-    const below = (node, name) => isObject(node) && Object.hasOwn(node, name) ? node[name] : undefined
+    /** What an object has under a name, or a list at a number. */
+    const below = (node, name) => (isObject(node) || (Array.isArray(node) && /^\d+$/.test(name))) && Object.hasOwn(node, name)
+        ? node[name] : undefined
 
     const fromFile = results => ({
         names: async path => Object.keys(path.reduce(below, results) ?? {}),
         list: async path => path.reduce(below, results),
     })
-
-    async function ask(question, path) {
-        const fail = problem => { throw new Error(`The report server ${problem} for ${path.join('.')}.`) }
-        const answer = await fetch(`${question}?key=${encodeURIComponent(path.join(SEPARATOR))}`).catch(() => fail('did not answer'))
-        if (answer.status === TOO_LARGE) return {tooLarge: true}
-        if (!answer.ok) fail(`answered with ${answer.status}`)
-        const {data} = await answer.json().catch(() => fail('sent a damaged answer')) ?? {}
-        return data === undefined ? fail('sent no data') : {data}
-    }
-
-    /** Every resource alone, if all of them together are too large for one answer. */
-    async function oneByOne(path, names) {
-        const found = new Map()
-        for (let start = 0; start < names.length; start += AT_ONCE) {
-            await Promise.all(names.slice(start, start + AT_ONCE).map(async name => {
-                const {data, tooLarge} = await ask('full', [...path, name])
-                if (tooLarge) throw new Error(`The resource ${[...path, name].join('.')} is too large for the report server.`)
-                found.set(name, data)
-            }))
-        }
-        return Object.fromEntries(names.map(name => [name, found.get(name)]))  // In their order, not in that of the answers.
-    }
 
     const fromServer = {
         async names(path) {
@@ -53,8 +29,7 @@ globalThis.Piarun ??= {}
         async list(path) {
             const names = await fromServer.names(path.slice(0, -1))
             if (!names.includes(path.at(-1))) return undefined
-            const {data, tooLarge} = await ask('full', path)
-            return tooLarge ? oneByOne(path, await fromServer.names(path)) : data
+            return askAll(path)
         },
     }
 
@@ -75,6 +50,13 @@ globalThis.Piarun ??= {}
         })
     }
 
+    /** The page of a type with "single" in its declaration is about one object. */
+    async function singleGroup(type, source) {
+        const fields = await source.list(type.split('.'))
+        const resource = {key: type.split('.').at(-1), fields, places: new Map(), path: type, href: addressOf(type.split('.'))}
+        return [{places: [], resources: isObject(fields) ? [resource] : null}]
+    }
+
     /** Every place of a type, one after the other, in the order of the results. */
     async function groupsOf(type, source, path = [], rest = type.split('.'), places = []) {
         const next = rest.indexOf('id')
@@ -91,5 +73,5 @@ globalThis.Piarun ??= {}
 
     const resourceSource = (results, stored) => stored === 'db' ? fromServer : fromFile(results)
 
-    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource})
+    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource, singleGroup})
 }

@@ -1,0 +1,167 @@
+{
+  "services.bedrock.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "region", "path": "region"},
+        {"kind": "code", "label": "logging_verified", "path": "logging_verified"},
+        {"kind": "code", "label": "coverage_status", "path": "coverage_status"},
+        {"kind": "code", "label": "invocation_logging_review", "path": "invocation_logging_review"},
+        {"kind": "code", "label": "logging_config.text_enabled", "path": "logging_config.text_enabled"},
+        {"kind": "code", "label": "logging_config.image_enabled", "path": "logging_config.image_enabled"},
+        {"kind": "code", "label": "logging_config.embedding_enabled", "path": "logging_config.embedding_enabled"},
+        {"kind": "code", "label": "logging_config.cloudwatch_log_group", "path": "logging_config.cloudwatch_log_group"},
+        {"kind": "code", "label": "logging_config.s3_bucket", "path": "logging_config.s3_bucket"},
+        {"kind": "code", "label": "agents_count", "path": "agents_count"},
+        {"kind": "code", "label": "knowledge_bases_count", "path": "knowledge_bases_count"},
+        {"kind": "code", "label": "guardrails_count", "path": "guardrails_count"},
+        {"kind": "code", "label": "enforced_guardrails_count", "path": "enforced_guardrails_count"},
+        {"kind": "code", "label": "enforced_guardrails_evidence_status", "path": "enforced_guardrails_evidence_status"},
+        {"kind": "code", "label": "inference_profiles_count", "path": "inference_profiles_count"},
+        {"kind": "code", "label": "model_jobs_regional_availability", "path": "regional_availability.model_jobs"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.agents": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "agent_id", "path": "agent_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "agent_role_arn", "path": "agent_role_arn"},
+        {"kind": "code", "label": "kms_key_arn", "path": "kms_key_arn"},
+        {"kind": "code", "label": "guardrail_identifier", "path": "guardrail_identifier"},
+        {"kind": "code", "label": "guardrail_version", "path": "guardrail_version"},
+        {"kind": "code", "label": "detail_verified", "path": "detail_verified"},
+        {"kind": "code", "label": "no_explicit_guardrail_review", "path": "no_explicit_guardrail_review"},
+        {"kind": "code", "label": "aliases_complete", "path": "aliases_complete"},
+        {"kind": "code", "label": "action_groups_complete", "path": "action_groups_complete"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.enforced_guardrails": {
+    "name": "config_id",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "config_id", "path": "config_id"},
+        {"kind": "code", "label": "guardrail_id", "path": "guardrail_id"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "version", "path": "version"},
+        {"kind": "code", "label": "created_at", "path": "created_at"},
+        {"kind": "code", "label": "updated_at", "path": "updated_at"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.flows": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "flow_id", "path": "flow_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "version", "path": "version"},
+        {"kind": "code", "label": "updated_at", "path": "updated_at"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.guardrails": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "guardrail_id", "path": "guardrail_id"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "version", "path": "version"},
+        {"kind": "code", "label": "kms_key_arn", "path": "kms_key_arn"},
+        {"kind": "code", "label": "detail_verified", "path": "detail_verified"},
+        {"kind": "code", "label": "topic_policy_configured", "path": "topic_policy_configured"},
+        {"kind": "code", "label": "content_policy_configured", "path": "content_policy_configured"},
+        {"kind": "code", "label": "pii_policy_configured", "path": "pii_policy_configured"},
+        {"kind": "code", "label": "grounding_policy_configured", "path": "grounding_policy_configured"},
+        {"kind": "code", "label": "automated_reasoning_configured", "path": "automated_reasoning_configured"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.inference_profiles": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "profile_id", "path": "profile_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "type", "path": "type"},
+        {"kind": "code", "label": "status", "path": "status"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.knowledge_bases": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "knowledge_base_id", "path": "knowledge_base_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "knowledge_base_arn", "path": "knowledge_base_arn"},
+        {"kind": "code", "label": "role_arn", "path": "role_arn"},
+        {"kind": "code", "label": "knowledge_base_type", "path": "knowledge_base_type"},
+        {"kind": "code", "label": "storage_type", "path": "storage_type"},
+        {"kind": "code", "label": "detail_verified", "path": "detail_verified"},
+        {"kind": "code", "label": "data_sources_count", "path": "data_sources_count"},
+        {"kind": "code", "label": "data_sources_complete", "path": "data_sources_complete"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.knowledge_bases.id.data_sources": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "data_source_id", "path": "data_source_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "source_type", "path": "source_type"},
+        {"kind": "code", "label": "s3_bucket_arn", "path": "s3_bucket_arn"},
+        {"kind": "code", "label": "data_deletion_policy", "path": "data_deletion_policy"},
+        {"kind": "code", "label": "detail_verified", "path": "detail_verified"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.model_jobs": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "status", "path": "status"},
+        {"kind": "code", "label": "base_model_arn", "path": "base_model_arn"},
+        {"kind": "code", "label": "custom_model_arn", "path": "custom_model_arn"},
+        {"kind": "code", "label": "created_at", "path": "created_at"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.prompts": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "prompt_id", "path": "prompt_id"},
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "version", "path": "version"},
+        {"kind": "code", "label": "updated_at", "path": "updated_at"}]}
+    ],
+    "unread": []
+  },
+  "services.bedrock.regions.id.provisioned_models": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "name", "path": "name"},
+        {"kind": "code", "label": "arn", "path": "arn"},
+        {"kind": "code", "label": "model_arn", "path": "model_arn"},
+        {"kind": "code", "label": "status", "path": "status"}]}
+    ],
+    "unread": []
+  }
+}

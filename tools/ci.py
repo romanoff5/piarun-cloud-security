@@ -389,8 +389,8 @@ class Pipeline:
 
     def report_frame(self):
         """Check the frame, the old pages in it and the new ones, from files and from a server on this computer. Loopback only."""
-        for name in ('verify_report_frame', 'verify_old_pages', 'verify_resource_pages', 'verify_resource_files'):
-            self._run_tool(f'tools/{name}.py')
+        for name in ('report_frame', 'old_pages', 'page_fields', 'resource_pages', 'resource_files', 'large_pages', 'finding_pages'):
+            self._run_tool(f'tools/verify_{name}.py')
 
     def report_appearance(self):
         """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""

@@ -96,3 +96,14 @@ rules, the permissions and the guide; reconcile with `origin/main`; and integrat
 authorised the push of the validated branch, the CI, the merge and the switch under that condition, and the cleanup after it. Ticket 49 may not be bypassed.
 It is open, so nothing was merged or switched.
 Asked separately, the owner had the branch pushed for the full CI before ticket 49 ("Push now", 2027-01-01).
+
+## Source integration versus activation update (2027-01-02)
+
+Historical entries above accurately record what was authorised at each date and are preserved unchanged. On 2027-01-02 the owner approved
+commit `10fe17c068f86aa734cd6cb42aa3940967eb1c23` (`AGENTS.md`, `MODERNIZATION_PROGRESS.md`, `.scratch/pci-01r/issues/49-aws-gate.md`
+and `50-azure-foundation.md`), superseding earlier blanket prohibitions on merging independent inactive Azure source into `main` before
+ticket 49. This decision does not waive any technical, security, provenance, dependency, licence or AWS-only artifact-exclusion gate.
+Ticket 49 remains mandatory for AWS-only artifact acceptance, supported-distribution inclusion, production activation and any default
+switch. Synchronisation on 2027-01-02 merges `origin/main` (`6fa6506cf357ffa204bfb4a7b94f0f4eccd877df`) into `ticket-50`
+(original local HEAD `b5cdd90666edeedcd3330685e462b319066ced29`, containing remote `eaf8d0bf4fb7f04b4eb6bca009dfc9d867362891`) without
+activating Azure or merging into `main`.

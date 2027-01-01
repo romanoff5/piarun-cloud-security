@@ -4,6 +4,15 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Synchronise ticket-50 with origin/main (2027-01-02)
+
+- Merged `origin/main` (`6fa6506cf357ffa204bfb4a7b94f0f4eccd877df`, containing owner strategy commit `10fe17c068f86aa734cd6cb42aa3940967eb1c23`) into `ticket-50` (original local HEAD `b5cdd90666edeedcd3330685e462b319066ced29`, containing remote `eaf8d0bf4fb7f04b4eb6bca009dfc9d867362891`). Branch-only sync; not merged into `main`, no provider activated, no deployment.
+- Conflicts resolved: `.scratch/pci-01r/issues/50-azure-foundation.md` (kept isolated status and reconciled `Blocked by` with the 2027-01-02 decision) and `MODERNIZATION_PROGRESS.md` (preserved all entries from both `ticket-50` and `origin/main`).
+- Reconciled active PCI-09A, parent (48-53, 58), programme, roadmap, decision-log and `AGENTS.md` wording to separate inactive source integration from production activation while keeping ticket 49 mandatory for AWS-only acceptance, supported-distribution inclusion and default switch. Preserved historical decisions and CI run `53157543554` on `eaf8d0bf4` as historical evidence.
+- Source-integration blockers remaining: pre-merge AWS-only wheel/sdist/image exclusion proof for inactive Azure source/SDKs/assets/entry points, licence/dependency review, full offline/cross-provider CI on the integration candidate SHA, and explicit integration review (`ticket 30` part A).
+- Production-activation blockers remaining: tickets 46-48, ticket 49 AWS independence gate, installed artifact acceptance (`ticket 28`/`29`/`30` part B), 75 open historical rule dispositions (`ticket 02`), and separate owner switch approval (`ticket 31`).
+- Full CI was not executed for this synchronisation assignment (targeted local checks only; commits carry `[skip ci]`).
+
 ## PCI-09A: the Azure branch is ready for integration and waits for ticket 49 (2027-01-01)
 
 - Branch `ticket-50` only, pushed at `eaf8d0bf4` on the owner's word, not in `main`. [Ticket 49](.scratch/pci-01r/issues/49-aws-gate.md) needs 48, which needs 46 and 47.
@@ -125,10 +134,116 @@ Older documents may still name the former repository, its branch `master`, or co
 
 - [PCI-09A](.scratch/pci-09a/spec.md) records the current Azure provenance, shared Piarun reuse, Microsoft coverage, permissions, historical rule mapping and 32 ordered tickets. The plan is on local branch `docs/azure-parallel-planning`, based on `e8628361d`. Integration and push are outside the assignment.
 - Checked the Markdown links and tables, child dependency order, 81 rule IDs and stored profile entries, `git diff --check` and the architecture ratchet with Python 3.14.4 and `mccabe==0.7.0` in an isolated environment. This was documentation validation. Implementation tests, installed wheels and live conditions remain unverified. The [isolation and switch decisions](.scratch/pci-09a/authorization.md) await owner review.
+## New finding pages in every report (2027-01-01)
+
+- [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01), on request of the owner (E-115). All providers. No collector, rule, permission or format of results changes.
+- Before: reports have the former finding pages, and the new ones are a preview without files. After: the new pages are the only ones for findings, with CSV and JSON for each finding. The former view has no button and no address any more.
+- Display filters and the resource pages of Azure, Google Cloud and the other providers are as before. The former templates stay in the package (ticket 42, step 10).
+- The gates that used the former finding pages make the same statements about the new ones. `verify_finding_pages.py` is new in the CI gate `report_frame`.
+- Checks: on Windows with Python 3.14.4, the browser gates, the budgets, the quick gates and the targeted tests. Full CI on `d63311a6a` ([run 53212647954](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53212647954)): all gates passed on Linux and Windows except `report_appearance`, because of the 36 images of six views. They are replaced with those of this run; the owner approved them in advance (E-116).
+- Rollback: revert the commit. Reports that were already written stay as they are.
+
+## Large reports (2027-01-01)
+
+- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#result-of-steps-1-and-2-2027-01-01), steps 1 and 2, integrated into `main` on request of the owner (E-114). Two decisions are open: the limits for SQLite reports and repeated evidence.
+- Before: an SQLite report with 6,000 resources did not open from the report server, and a page had all resources of a type at once. After: answers come in parts, the report is decoded once, and lists with more than 100 entries have pages and a search. No collector, rule, permission or format of results changes.
+- SQLite reports with more than about 12,600 resources are still refused, by a limit against damaged files.
+- New gate `tools/verify_large_pages.py` in `report_frame`. The preview of ticket 43 uses the whole width now.
+- Inherited lines: 38,103 as before.
+- Checks: on Windows with Python 3.14.4, all browser gates of `report_frame`, `verify_finding_preview.py`, the budgets with three runs, the quick gates and the targeted tests. The full suite and Linux have not run.
+- Rollback: revert the commits. Reports that were already written stay as they are.
+
+## All AWS resource pages of `piarun` (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-steps-5-to-9), steps 5 to 9, E-106, on the branch `ticket-42-network`. AWS only. All 150 types and two summaries have a declaration. The owner has approved the 17 visible differences (E-111).
+- Before: 133 types come from the former templates, and 20 of them show names only. After: all from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages.
+- New gate `tools/verify_page_fields.py` in `report_frame`: fields, words, values of a wrong form and hostile texts for 149 types. Two fields of the S3 page that step 4 had left to "All fields" have their lines again.
+- Inherited lines: 38,103 as before. The former templates stay (step 10), by decision of the owner of the same day.
+- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, `verify_old_pages.py` with 593 addresses, `verify_page_fields.py` with 149 types, `verify_resource_pages.py` with 146 types, `verify_resource_files.py` with 565 addresses, and the budgets for 300, 1,500 and 6,000 resources. The full CI run 53203454004 at `593de83c4` passed on Linux and Windows, with the 24 new reference images that the owner approved (E-112) and with the preview of ticket 43. `main` was fast-forwarded to this commit on 2027-01-01.
+- Rollback: revert the commit. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
+## Finding and evidence preview (2027-01-01)
+
+- [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md) reached the opt-in checkpoint on `ticket-43`, based on
+  `85fd457a7`. A separate clean-room session wrote the finding pages. The comparison and corrected implementation
+  were independently reviewed. There are no provider, permission or report schema changes.
+- The preview adds lists, detail pages, evidence and status filters while preserving saved identifiers, uncertainty,
+  exception associations and the former view and export route. It reuses the public resource interfaces. The full
+  resource page provides related context missing from the SQLite summary.
+- Targeted Windows validation passed 64 Python and 50 Node checks. Browser checks preserved 54 legacy evidence
+  values in both themes, exercised both schemas and formats, and passed the existing browser budgets at 300, 1,500
+  and 6,000 resources. Architecture, provenance, inherited-lines and import-boundary gates passed. Inherited-line delta: 0.
+- Integrated into `main` at `b1c1cb0af` on 2027-01-01, on request of the owner and with `[skip ci]`. The full CI passed on the
+  branch at `cc1c4b5da`, on Linux and Windows. It has not run on the merge. The owner has accepted
+  the ticket (E-113). The default switch and its reference images remain pending. The ticket records the rollback and proposed
+  shared SQLite context contract.
+
+## Storage and database pages of `piarun` (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated at `9f710e366` and published with steps 1 to 3 as a checkpoint, with `[skip ci]` on request of the owner.
+- Before: these pages come from the former templates. After: from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages; their reports have two more script files.
+- No field that a reader sees today is lost; a program compares them. The owner has approved the twelve visible differences (E-110). They are in the ticket.
+- 1,500 resources: RDS and S3 as fast as before, no clear difference for DynamoDB and Redshift, ElastiCache clusters about a fifth slower (5.4 s instead of 4.5 s). No limit was raised.
+- **Above 8 MiB for one list, for example about 2,700 buckets, a page from the report server needs minutes.** Results in a file are not concerned. That is for ticket 46.
+- Inherited lines: 38,103 as before, because the templates stay until step 10.
+- Checks: on Windows with Python 3.14, the targeted tests, the quick gates, `verify_old_pages.py` with 593 addresses, `verify_resource_pages.py` with 17 types, `verify_resource_files.py` with 56 addresses, `verify_report_frame.py`, and the budgets for 300, 1,500 and 6,000 resources, all without a failure. The full suite, Linux and the reference images have not run.
+- Rollback: revert the commit. It has its own `tests/data/default-output.json`, so nothing has to be recorded again unless later commits changed it. Deleting one declaration gives its type the former page again. Reports that were already written stay as they are.
+
+## The appearance gate no longer fails by chance (2027-01-01)
+
+- [Ticket 132](.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md), pushed as `ticket-132` and integrated into local `main` at `b0fb77834`. The
+  browser sometimes draws the sticky header of the second table of the scan history one pixel too high. The pictures of the gate now have headers
+  without `position: sticky`. Tolerance and views are unchanged, and so is the report.
+- A first attempt, `97fdcf9a3`, passed on Windows and failed in 16 of 16 runs on GitHub. The second one, `f7653ad86`, changes 3 to 8 pixels
+  at round corners in six reference images. The owner approved them on 2027-01-01 (`2eef53547`).
+- At `2eef53547` the gate passed in [16 of 16 runs](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175300672), and the
+  [full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53175296533) passed on both systems.
+
+## A run of the CI by hand checks every commit of a branch (2027-01-01)
+
+- [Ticket 131](.scratch/pci-01r/issues/131-base-of-a-run-by-hand.md), correction of PCI-03, CI only. Before, the ratchets of a run by hand compared with the parent commit. After, with the commit
+  where the branch left `main`. A run of `main` by hand still compares with the parent, and now says so. No change of the product, of a provider or of a permission.
+- Implemented in `3d8757700`, pushed as `ticket-131`. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53172467015) passed there on Linux and Windows, 9,321 tests each. Integrated into local `main` at `552edc3a9`.
+
+## Independent report exports and history (2027-01-01)
+
+- [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) integrated into local `main` at `ad0ad8354`, after ticket 44. Export and
+  comparison run from `piarun` using the saved-data contract. SARIF, OCSF, CSV, JSON Lines, and the original CLI
+  entry point preserve fingerprints, exception associations and schema 0/1 behavior. No provider permissions change.
+- `scout-report history RESULTS --output previous.json` opens SQLite history through the existing offline picker.
+  The scan history keeps recorded exceptions out of the resolved count. Native SQLite import and shared viewer
+  work await coordination. The renderer and shell interfaces remain as in ticket 42.
+- Windows validation passed 100 targeted Python tests with Python 3.14.4, pytest 9.0.3 and SQLite 3.50.4, plus
+  three Node history tests. The original implementation matched all four synthetic exports byte for byte and all
+  nine comparisons. Independent review passed.
+- The previous AWS coverage lookup is available with `PIARUN_LEGACY_REPORT_EXPORTS=1`. Reverting the ticket
+  also restores the former report-tool layout. Ticket 47's readiness notes record its remaining prerequisites.
+- [The first full CI run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154408787) at `7bad5e642`
+  found an integration test in the contract harness and a stale asset digest. The test moved out of the contract
+  directory. The only golden update reflects the two packaged copies of the scan history script on `10e2a9d1c`.
+- The [full CI rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53158115606) passed at
+  `c1ec31bff` on main base `10e2a9d1c`, with 9,319 tests per operating system, the browser checks and both SQLite HTTP gates.
+- Ticket 47's direct dependencies are complete. PCI-07 acceptance still depends on tickets 42, 43 and 46.
+
+## Independent SQLite report server (2027-01-01)
+
+- [Ticket 44](.scratch/pci-01r/issues/44-report-server.md) integrated into local `main` at `bc1eb1e77` from `origin/main` at `10e2a9d1c`.
+  The SQLite viewer uses the standard-library loopback server and the ticket 40 decoder. Existing reports, routes and permissions stay compatible.
+- Host and Origin checks protect saved assessment data from cross-site requests. Read-only SQLite, a file allowlist and an 8 MiB cap
+  constrain report access. `PIARUN_LEGACY_REPORT_SERVER=1` selects the previous server for rollback.
+- Targeted Windows checks with Python 3.14.4 and pytest 9.0.3 covered the native HTTP gate, legacy WSGI, versioned reports and historical decoding.
+  The broader legacy selection hit the machine's symlink privilege and Windows' 32,767-character environment-variable limit
+  for two pytest case IDs.
+- The standalone server command opens a saved SQLite report without initializing a provider. Independent review confirmed the field bounds,
+  archived WAL and rollback-mode handling, and the request queue.
+- Ticket 42 overlaps in viewer and CI scheduler files. Ticket 44 kept the browser helper's interface, registered the Windows gate in the workflow
+  and left viewer and scheduler files untouched. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154404399)
+  passed on Linux and Windows at `fc3a1e145`, based on `3938b3289`. The [rerun](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157564734)
+  passed at `bc1eb1e77` on main base `10e2a9d1c`, with 9,313 tests per operating system, the browser checks and both SQLite HTTP gates.
 
 ## CSV and JSON of the first four resource pages (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. In `main`.
 - Before: the former scripts made the files of every page. After: `piarun` makes those of a type with a declaration. Rows, columns and values are the same; a program compares them.
 - If a part does not arrive from the report server, there is no file, and the message names the part.
 - The owner approved two differences (E-109), each in its own commit: the file name says the type and the Region, and each resource has its Region and VPC.
@@ -138,7 +253,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## The first four resource pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. In `main`.
 - Before: every resource page comes from the former templates. After: a type with a declaration is drawn by `piarun`, all others as before. No collector, rule, permission or field of the results changes.
 - No field that a reader sees today is lost; a program compares them. The section "All fields" shows the rest. A value that could not be read says "Not read" and no longer looks empty, "False" or "0".
 - The owner has approved the twelve visible differences (E-108). They are in the ticket.
@@ -954,3 +1069,14 @@ project's terms. Existing code, screens and documents were not renamed to match 
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
 The owner-approved planning decomposition is recorded in the [16-ticket execution plan](.scratch/pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+
+
+## Owner decision — source integration versus activation (2027-01-02)
+
+This decision supersedes earlier wording that prohibits merging independent Azure or Kubernetes source into main before ticket 49. It does not waive any quality, security, provenance, dependency or licence gate.
+
+- Source integration: reconcile existing ticket-50 and ticket-58 work with current origin/main, preserving completed work and review evidence. Integrate separately in reversible commits only after applicable targeted and full offline/cross-provider gates, shared-contract review, provenance and licence compatibility checks pass. Resolve actual conflicts and reconcile central records; do not restart completed work. No force push, live testing or deployment.
+- Before each merge, prove that inactive provider source, SDKs (including transitive dependencies), assets, plugins, entry points and registration are excluded from AWS-only wheel, sdist and image. Use explicit package boundaries and negative tests; unsupported provider requests must fail before authentication, SDK construction or network access. No default change, advertised support or production activation. If isolation or licensing cannot be demonstrated, keep that provider on its branch.
+- Ticket 49 remains mandatory for AWS-only artifact acceptance and before either new provider is activated or included in the supported distribution. It may run on a clean main commit containing inactive source, provided the same strict artifact exclusion, independent installation and provenance evidence is demonstrated. Tickets 46–48 remain prerequisites. Source integration is not provider acceptance; preserve provider-specific acceptance and separate owner switch approval. Repeat artifact, dependency, SBOM, provenance and regression checks after each activation and for the combined distribution.
+- PCI-11 retirement and PCI-12 combined independence, Zero Upstream References, mandatory notices, archival evidence and separately approved history publication requirements remain unchanged. Do not remove required attribution or rewrite history. Record source integration and activation as distinct statuses with exact SHAs and evidence. Delete redundant branches/worktrees only after verified integration and preservation of evidence; never discard unmerged work.
+- This owner decision authorises preparation and source integration of the existing two workstreams under these conditions, not an unconditional merge or activation. Reconcile branch-local PCI-09A and PCI-10A plans and child tickets with this decision before implementation integration.

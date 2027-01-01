@@ -1,0 +1,15 @@
+{
+  "services.athena.regions.id.work_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Athena workgroup configuration", "fields": [
+        {"kind": "code", "label": "Workgroup", "path": "name"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Lifecycle state", "path": "state"},
+        {"kind": "code", "label": "Workgroup enforcement", "path": "enforcement_status"},
+        {"kind": "code", "label": "Query result KMS requirement", "path": "query_result_kms_status"},
+        {"kind": "note", "text": "SSE-S3 may still encrypt query results. This check does not prove that query output is plaintext."}]}
+    ],
+    "unread": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "services.glue.regions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Glue Data Catalog security evidence", "fields": [
+        {"kind": "code", "label": "Region", "path": "region"},
+        {"kind": "code", "label": "Inventory collection", "path": "collection_status"},
+        {"kind": "code", "label": "Database usage", "path": "database_usage"},
+        {"kind": "code", "label": "Connection usage", "path": "connection_usage"},
+        {"kind": "code", "label": "Catalog KMS configuration", "path": "catalog_encryption_status"},
+        {"kind": "code", "label": "Connection password API response", "path": "connection_password_status"},
+        {"kind": "note", "text": "KMS configuration is a governance requirement, not proof of unencrypted Glue metadata. UNKNOWN denotes incomplete evidence."}]}
+    ],
+    "unread": []
+  }
+}

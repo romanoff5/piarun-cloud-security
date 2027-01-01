@@ -1,13 +1,13 @@
 # 51 — Azure: collectors, part 1
 
 Status: needs-triage
-Isolated status: children 08 to 13 are done for the approved reads. Formal acceptance awaits tickets 49 and 50.
+Isolated status: children 08 to 13 are done for the approved reads. Inactive source integration awaits source-integration gates (2027-01-02 owner decision); production activation and formal acceptance await tickets 49 and 50.
 Phase: PCI-09A. Size: L. Blocked by: [50](50-azure-foundation.md).
 Approval: As for the foundation ticket.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 Under PCI-09A-01 and explicit assignment, isolated collector work may start after the required [foundation children](../../pci-09a/execution.md)
-pass in `ticket-50`. Ticket 50 remains the parent dependency for integration and acceptance. Keep AWS and Kubernetes paths and artefacts separate.
+pass in `ticket-50`. Ticket 50 remains the parent dependency for formal acceptance and activation; inactive source integration follows the 2027-01-02 owner decision. Keep AWS and Kubernetes paths and artefacts separate.
 
 ## Goal
 

@@ -1,0 +1,40 @@
+{
+  "services.eventbridge.regions.id.buses": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Description", "path": "description"},
+        {"kind": "line", "label": "Created", "parts": [
+          {"kind": "text", "path": "created"},
+          {"kind": "text", "path": "managed_by", "before": "; managed by: "}]},
+        {"kind": "line", "label": "Policy", "parts": [
+          {"kind": "code", "path": "policy_status"},
+          {"kind": "code", "path": "policy_exposure", "before": "; access: "}]},
+        {"kind": "line", "label": "Principals of other accounts", "parts": [{"kind": "entries", "path": "policy_external_principals"}]},
+        {"kind": "line", "label": "Rules", "parts": [
+          {"kind": "text", "path": "rules_count"},
+          {"kind": "code", "path": "rules_status", "before": "; rule list: "}]}]},
+      {"kind": "fields", "title": "Rules", "count": "rules_count", "fields": [
+        {"kind": "each", "path": "rules", "parts": [{"kind": "text", "path": "name", "before": "Rule "}], "fields": [
+          {"kind": "code", "label": "ARN", "path": "arn"},
+          {"kind": "line", "label": "State", "parts": [
+            {"kind": "text", "path": "state"},
+            {"kind": "text", "path": "managed_by", "before": "; managed by: "}]},
+          {"kind": "text", "label": "Description", "path": "description"},
+          {"kind": "code", "label": "Schedule", "path": "schedule"},
+          {"kind": "code", "label": "Event pattern", "path": "event_pattern"},
+          {"kind": "code", "label": "Target list", "path": "targets_status"},
+          {"kind": "each", "path": "targets", "parts": [
+            {"kind": "code", "path": "arn", "before": "Target "},
+            {"kind": "mark", "path": "external_account", "text": " (another account)"},
+            {"kind": "code", "path": "role_arn", "before": "; role: "},
+            {"kind": "code", "path": "dead_letter_queue_arn", "before": "; dead-letter queue: "}]}]}]},
+      {"kind": "document", "title": "Event bus policy", "path": "policy", "optional": true}
+    ],
+    "unread": [
+      {"status": "policy_status", "read": ["present", "absent", "none", "complete"], "fields": ["policy"]}
+    ]
+  }
+}

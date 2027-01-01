@@ -17,7 +17,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import ProxyHandler, Request, build_opener
-from wsgiref.simple_server import make_server, WSGIRequestHandler
+from wsgiref.simple_server import make_server, WSGIRequestHandler, WSGIServer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -37,6 +37,7 @@ from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_att
 from tests.test_p5_phase1_synthetic_aws import (
     CASES, CATALOG, _p5_fixture, assert_p5_graph_goldens,
 )
+from tools.finding_page import ITEM, SAVED_STATUS, link
 from tools.report_frame import SERVICE_ROWS
 from tools.p5_finding_goldens import (
     load as load_finding_goldens, validate_manifest, assert_rule_finding, status_of_nothing,
@@ -73,6 +74,10 @@ ROLE_RULE = 'iam-p5d-eks-role-identity.json'
 # ECS execution-role access is intentionally REVIEW-only graph evidence, not
 # a container privilege-escalation finding.
 GRAPH_ONLY_REVIEW = 'iam_ecs_execution_role_review'
+
+
+class PatientServer(WSGIServer):
+    request_queue_size = 128  # As in piarun/report/http_server.py. With 5, a browser that reads many files is refused.
 
 
 class QuietHandler(WSGIRequestHandler):
@@ -364,13 +369,9 @@ def _browser_check(url, expected_arn, profile):
                                          "document.readyState") +
                                      '; dashboard summary=' + str(page.locator(SERVICE_ROWS).count())) from exc
             page.goto(url + '#services.iam.findings')
-            selector = '#list-iam-p5d-role-workload-delegation'
-            page.locator(selector + ' .finding-badge').wait_for(timeout=10000)
-            page.locator(selector + ' button.finding').click()
-            card = page.locator(selector + ' .scout-evidence-card').first
-            card.wait_for(state='visible', timeout=10000)
-            body = card.inner_text()
-            if ('Confidence:' not in body or 'Supporting evidence' not in body
+            page.locator(link('iam-p5d-role-workload-delegation')).click(timeout=10000)
+            body = page.locator(ITEM).first.inner_text(timeout=10000)
+            if ('Confidence' not in body or 'Supporting evidence' not in body
                     or expected_arn not in body):
                 problems.append('P5-B2 evidence missing or ARN lost: ' + body[:500])
             if page.locator('img[src="x"]').count():
@@ -378,12 +379,12 @@ def _browser_check(url, expected_arn, profile):
             if page.evaluate('window.__scoutXss') is not None:
                 problems.append('Synthetic evidence executed script')
             page.goto(url + '#services.iam.relationship_graph')
-            graph_status = page.locator('#iam-relationship-graph-status')
+            graph_status = page.locator(SAVED_STATUS.format('Saved relationships'))
             graph_status.wait_for(state='visible', timeout=10000)
             if graph_status.inner_text() not in ('complete', 'partial', 'unknown'):
                 problems.append('IAM relationship graph status missing from HTML')
             page.goto(url + '#services.iam.attack_paths_p5d')
-            paths_status = page.locator('#iam-attack-paths-status')
+            paths_status = page.locator(SAVED_STATUS.format('Saved attack path candidates'))
             paths_status.wait_for(state='visible', timeout=10000)
             if paths_status.inner_text() not in ('complete', 'partial', 'unknown'):
                 problems.append('IAM attack-path status missing from HTML')
@@ -425,8 +426,7 @@ def run():
         tree.mount(browser_api, '/api')
         mounted.append(browser_api)
         opener = build_opener(ProxyHandler({}))
-        with make_server('127.0.0.1', 0, tree,
-                         handler_class=QuietHandler) as server:
+        with make_server('127.0.0.1', 0, tree, server_class=PatientServer, handler_class=QuietHandler) as server:
             port = server.server_port
             cherrypy.server.socket_port = port
             base = 'http://127.0.0.1:%d/api/' % port

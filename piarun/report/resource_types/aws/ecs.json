@@ -1,0 +1,62 @@
+{
+  "services.ecs.regions": {
+    "place": "regions",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "text", "label": "Region", "path": "region"},
+        {"kind": "text", "label": "Clusters", "path": "clusters_count"},
+        {"kind": "text", "label": "Task definitions", "path": "task_definitions_count"}]}
+    ],
+    "unread": []
+  },
+  "services.ecs.regions.id.clusters": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "ECS cluster", "fields": [
+        {"kind": "code", "label": "Cluster ARN", "path": "cluster_arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Status", "path": "status"},
+        {"kind": "text", "label": "Container Insights", "path": "container_insights"},
+        {"kind": "text", "label": "Running tasks", "path": "running_tasks_count"},
+        {"kind": "text", "label": "Pending tasks", "path": "pending_tasks_count"},
+        {"kind": "text", "label": "Active services", "path": "active_services_count"},
+        {"kind": "text", "label": "Container instances", "path": "registered_container_instances_count"},
+        {"kind": "text", "label": "Exec logging", "path": "configuration.executeCommandConfiguration.logging"},
+        {"kind": "code", "label": "Exec KMS key", "path": "configuration.executeCommandConfiguration.kmsKeyId"}]},
+      {"kind": "fields", "title": "Tags", "fields": [
+        {"kind": "each", "path": "tags", "parts": [{"kind": "text", "path": "key"}, {"kind": "text", "path": "value", "before": ": "}]}]}
+    ],
+    "unread": []
+  },
+  "services.ecs.regions.id.task_definitions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Task definition ARN", "path": "task_definition_arn"},
+        {"kind": "line", "label": "Family", "parts": [
+          {"kind": "text", "path": "family"},
+          {"kind": "text", "path": "revision", "before": "; Revision: "},
+          {"kind": "text", "path": "status", "before": "; Status: "}]},
+        {"kind": "code", "label": "Task role", "path": "task_role_arn"},
+        {"kind": "code", "label": "Execution role", "path": "execution_role_arn"},
+        {"kind": "line", "label": "Registered by", "parts": [
+          {"kind": "code", "path": "registered_by"},
+          {"kind": "text", "path": "registered_at", "before": "; Registered at: "}]},
+        {"kind": "text", "label": "Privileged container present", "path": "has_privileged_container"},
+        {"kind": "text", "label": "Privilege evidence complete", "path": "privilege_observation_complete"}]},
+      {"kind": "fields", "title": "Containers", "count": "containers", "fields": [
+        {"kind": "each", "label": "Container", "path": "containers", "parts": [{"kind": "code", "path": "name"}], "fields": [
+          {"kind": "line", "label": "Image", "parts": [
+            {"kind": "code", "path": "image"},
+            {"kind": "text", "path": "privileged", "before": "; Privileged: "}]},
+          {"kind": "line", "label": "Read-only root filesystem", "parts": [
+            {"kind": "text", "path": "readonly_root_filesystem"},
+            {"kind": "text", "path": "user", "before": "; User: "}]},
+          {"kind": "list", "label": "Environment variable names only", "fields": [
+            {"kind": "each", "path": "environment_variable_names"}]},
+          {"kind": "list", "label": "Secret references (never resolved)", "fields": [
+            {"kind": "each", "path": "secret_references", "parts": [{"kind": "text", "path": "name"}, {"kind": "code", "path": "value_from", "before": ": "}]}]}]}]}
+    ],
+    "unread": []
+  }
+}

@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Programme charter](../pci-programme/spec.md) · [Owner authorization proposal](authorization.md)
 
-Parent integration dependencies remain 49 → 50 → 51 and 52 → 53 (both collector parents required for 53). The owner has approved
+Parent acceptance and activation dependencies remain 49 → 50 → 51 and 52 → 53 (both collector parents required for 53). Under the 2027-01-02 owner decision, inactive source integration into `main` is separated from production activation and may proceed before ticket 49 once all applicable source-integration, security, architecture, provenance, dependency, licence and AWS-only exclusion gates pass. Ticket 49 remains mandatory for AWS-only artifact acceptance, production activation and supported-distribution inclusion. The owner has approved
 isolated foundation work (01–07 as prerequisites allow) on `ticket-50` under PCI-09A-01. The worktree starts from the reviewed
 `origin/main` commit `e8628361d` and the planning commit `4ab6f8e46`. Keep reversible Azure-only commits and consult child
 ticket statuses for actual progress. Collector and rules work has its own assignment.
@@ -11,8 +11,7 @@ ticket statuses for actual progress. Collector and rules work has its own assign
 
 **P** can be prepared independently of the AWS or Kubernetes workstreams. It still needs its listed Azure inputs, and any actual
 implementation prior to 49 needs the approved exception. **T** needs Azure contracts or an implementation output, and can proceed
-in the isolated worktree with the exception after its prerequisites pass. **G** is formally gated by ticket 49 and the named
-integration or switch approval. An isolated preview may prepare for 30/31 without integrating or changing the default.
+in the isolated worktree with the exception after its prerequisites pass. **G** is formally gated by ticket 49 for production activation, supported-distribution inclusion and default switch (inactive source integration follows the 2027-01-02 owner decision gates). An isolated preview may prepare for 30/31 without integrating or changing the default.
 
 | Ticket | Parent | Class | Child prerequisites |
 | --- | --- | --- | --- |
@@ -60,12 +59,10 @@ integration or switch approval. An isolated preview may prepare for 30/31 withou
 3. **Rules and reports.** Once required collectors are accepted in isolation, independent writers take 20–25 in service groups.
    Then wire engine/evidence (26), CLI/report/replay (27), and packaging (28). Package prototype work can inform 04. Final integration
    has the production package and support matrix constraints of [ticket 48](../pci-01r/issues/48-two-distributions.md).
-4. **Acceptance.** Ticket 29 assembles independent review, provenance and offline coverage. Ticket 30 is where shared production
-   changes, registration, compatibility packaging and opt-in acceptance can land, once [49](../pci-01r/issues/49-aws-gate.md) passes
-   and parent deliverables are ready. Ticket 31 requires a separate owner switch decision. Ticket 32 is a non-blocking scope evaluation.
+4. **Acceptance.** Ticket 29 assembles independent review, provenance and offline coverage. Ticket 30 separates (A) inactive source integration into `main` once source-integration, provenance, licence, full-CI and AWS-only artifact-exclusion gates pass, and (B) production registration, supported-distribution inclusion and opt-in activation once [49](../pci-01r/issues/49-aws-gate.md) passes and parent deliverables are ready. Ticket 31 requires a separate owner switch decision. Ticket 32 is a non-blocking scope evaluation.
 
 Shared contracts or reports that appear inadequate get a documented dependency and synthetic Azure-owned prototype. Coordinate any
-shared production patch with the owner after 49, use the cross-provider suite, and avoid moving the AWS or Kubernetes work. If an
+shared production patch with the owner before inactive source integration (or after 49 for activation), use the cross-provider suite, and avoid moving the AWS or Kubernetes work. If an
 operation cannot return safe sufficient evidence or sovereign/API support cannot be verified, keep the collection gap/capability limit
 and record the issue. Approval gaps, ticket 48 package availability and ticket 49 acceptance are tracked separately from technical
 failures. A ticket without verified SDK/permission or compatibility behavior remains open.

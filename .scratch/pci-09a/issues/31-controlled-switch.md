@@ -1,12 +1,12 @@
 # 31 — Controlled default switch and retirement decision
 
 Status: needs-triage
-Isolated status: blocked by ticket 30, ticket 49, the open dispositions of [ticket 02](02-coverage-requirements.md) and a separate owner decision.
+Isolated status: blocked by ticket 30 (activation and supported-distribution inclusion), ticket 49, the open dispositions of [ticket 02](02-coverage-requirements.md) and a separate owner decision. Inactive source integration (2027-01-02 owner decision) does not authorise a default switch.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [30](30-integrate-opt-in.md), [AWS independence gate](../../pci-01r/issues/49-aws-gate.md)
 Charter: [PCI programme charter](../../pci-programme/spec.md) and [phase spec](../spec.md).
-Classification: Formally gated by ticket 49. Requires normal shared integration and applicable owner acceptance.
+Classification: Formally gated by ticket 49 for production activation, default switch and retirement. Requires normal shared integration and applicable owner acceptance.
 
 ## Scope
 

@@ -1,0 +1,31 @@
+{
+  "services.kinesis.regions.id.streams": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "code", "label": "Configuration read", "path": "configuration_status"},
+        {"kind": "line", "label": "Status", "parts": [
+          {"kind": "text", "path": "status"},
+          {"kind": "text", "path": "created", "before": "; created: "}]},
+        {"kind": "line", "label": "Capacity", "parts": [
+          {"kind": "text", "path": "capacity_mode"},
+          {"kind": "text", "path": "open_shards", "before": ", open shards: "},
+          {"kind": "text", "path": "consumers", "before": ", consumers: "},
+          {"kind": "text", "path": "retention_hours", "before": ", retention: ", "after": " hours"}]},
+        {"kind": "line", "label": "Encryption", "parts": [
+          {"kind": "code", "path": "encryption_status"},
+          {"kind": "code", "path": "kms_key_id", "when": "kms_key_id", "before": " "}]},
+        {"kind": "line", "label": "Policy", "parts": [
+          {"kind": "code", "path": "policy_status"},
+          {"kind": "code", "path": "policy_exposure", "before": "; access: "}]},
+        {"kind": "line", "label": "Principals of other accounts", "parts": [{"kind": "entries", "path": "policy_external_principals"}]}]},
+      {"kind": "document", "title": "Stream policy", "path": "policy", "optional": true}
+    ],
+    "unread": [
+      {"status": "configuration_status", "fields": ["capacity_mode", "open_shards", "consumers", "retention_hours", "kms_key_id", "policy_exposure", "policy_external_principals"]},
+      {"status": "policy_status", "read": ["present", "absent", "none", "complete"], "fields": ["policy"]}
+    ]
+  }
+}

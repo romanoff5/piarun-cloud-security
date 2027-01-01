@@ -5,7 +5,7 @@ Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [02](02-coverage-requirements.md)
 Charter: [PCI programme charter](../../pci-programme/spec.md) and [phase spec](../spec.md).
-Classification: Independently preparable. Implementation or new tests before ticket 49 require the proposed exception and explicit assignment.
+Classification: Independently preparable. Non-blocking follow-up scope evaluation; implementation or new tests require explicit assignment.
 
 ## Scope
 

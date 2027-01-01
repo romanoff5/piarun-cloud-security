@@ -7,6 +7,7 @@ the text that a reader sees and the files that are saved. It goes with the forme
 """
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
+import itertools
 import json
 from pathlib import Path
 import re
@@ -18,19 +19,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ScoutSuite.bridge import report_page  # noqa: E402
-from piarun.report.resource_types import read_declarations  # noqa: E402
+from tools.finding_page_differences import FINDING_PAGE, finding_problems  # noqa: E402
+from tools.old_page_differences import DRAWN_BY_PIARUN, comparable  # noqa: E402
 from tools.old_pages_behaviour import problems_of  # noqa: E402
 from tools.report_frame import SERVICE_ROWS, wait_until_loaded  # noqa: E402
 from tools.report_server import served  # noqa: E402
 from tools.verify_report_e2e import _launch  # noqa: E402
 
 NOTE = re.compile(r' *(The report has no details for this page\.|This part of the list has nothing for this page\. .* other parts\.)')
-# The new pages of ticket 42 have one section more, and a button with a name instead of a hidden text.
-ONLY_NEW, ONLY_FORMER = re.compile(r' All fields Details(?= |$)'), re.compile(r' Hide group(?= )')
 # This item is a setting that the account does not have. The former file had "null" for it, the new page says that it cannot.
 NO_RESOURCE = ('services.iam.findings.iam-password-policy-expiration-threshold.items',)
-DRAWN_BY_PIARUN = re.compile('|'.join(  # The addresses of the types that have a declaration.
-    path.replace('.', r'\.').replace(r'\.id\.', r'\..+\.') for path in read_declarations()['aws']))
 # Runs in the browser. Opens an address and returns the text that can be seen, and the files of the page without saving them.
 READ = """async ([address, save]) => {
     const changed = new Promise(done => addEventListener('hashchange', done, {once: true}))
@@ -121,12 +119,16 @@ def reports(build, folder):
 def differences(name, former, new, where):
     """Problems of each address, one after the other as a reader would open them."""
     stored = former.url.startswith('http')
-    for address in where:
+    yield from (f'{name} {problem}' for problem in finding_problems(former, new, filter(FINDING_PAGE.fullmatch, where), READ))
+    for address in itertools.filterfalse(FINDING_PAGE.fullmatch, where):
         # With a database, the former frame saved the resources of every page many times, up to a crash of the browser.
         before, now = former.evaluate(READ, [address, not stored]), new.evaluate(READ, [address, True])
         now['text'] = NOTE.sub('', now['text']).strip()  # The former frame left such a place empty without a word.
         if DRAWN_BY_PIARUN.search(address):
-            now['text'], before['text'] = ONLY_NEW.sub('', now['text']), ONLY_FORMER.sub('', before['text'])
+            # The former page has two resources at a time (E-108, 9). tools/verify_resource_pages.py compares with a file.
+            if stored:
+                continue
+            before['text'], now['text'] = comparable(address, before['text'], now['text'])
             before['files'] = now['files'] = None  # tools/verify_resource_files.py compares them, also with odd values.
         for part in ('text',) if stored else ('text', 'files'):
             if before[part] != now[part] and before['text'] and address not in NO_RESOURCE:

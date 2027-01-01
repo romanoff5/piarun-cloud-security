@@ -1,4 +1,5 @@
 """What the former pages do in the new frame besides their text: errors, dialogs, colours, lists in parts."""
+from tools.finding_page_differences import FINDING_PAGE
 from tools.report_frame import DIALOG, SETTINGS, shows_theme, switch_theme
 
 
@@ -54,16 +55,25 @@ def colours_follow(page, where):
 
 
 def parts_change(page, where):
-    """ "Next" loads another part of a list from the report server."""
+    """Without its declaration a type has the former page again. There, "Next" loads another part from the report server."""
     address = 'services.redshift.regions.id.parameter_groups'
+    page.evaluate("type => { window.kept = Piarun.resourceTypes.aws[type]; delete Piarun.resourceTypes.aws[type] }", address)
     before = page.evaluate(OPEN, address)['text']
     page.get_by_role('button', name='Next').click()
     if page.locator('#report-page').inner_text() == before:
         yield '"Next" does not load another part of the list'
+    page.evaluate("type => { Piarun.resourceTypes.aws[type] = window.kept }", address)
 
 
 def problems_of(name, page, where):
-    """where: at least two addresses of pages with content."""
+    """where: addresses of pages with content. Without declarations the former pages draw the types of AWS again, so these checks
+    are about them in every report. An account with fewer than two types has nothing to check."""
+    former = [address for address in where if not FINDING_PAGE.fullmatch(address)]
+    if len(former) < 2:
+        return []
     page.evaluate(OPEN, '')  # OPEN waits for a change of the address.
-    checks = [error_is_shown, dialog_is_safe, colours_follow, *([parts_change] if name == 'sqlite' else [])]
-    return [f'{name}: {problem}' for check in checks for problem in check(page, where)]
+    found = [f'{name}: {problem}' for check in ([parts_change] if name == 'sqlite' else []) for problem in check(page, former)]
+    page.evaluate('window.declared = Piarun.resourceTypes; Piarun.resourceTypes = {}; 0')
+    found += [f'{name}: {problem}' for check in (error_is_shown, dialog_is_safe, colours_follow) for problem in check(page, former)]
+    page.evaluate('Piarun.resourceTypes = window.declared; 0')
+    return found

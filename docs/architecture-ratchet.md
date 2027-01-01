@@ -8,8 +8,22 @@ python tools/architecture_ratchet.py update   # after an improvement: write the 
 python tools/architecture_ratchet.py list     # violations, exceptions, files that are not measured
 ```
 
-It needs Git, `mccabe`, which comes with flake8, and `tree-sitter` with `tree-sitter-javascript`; the versions are in `tests/requirements-offline.txt`. The lint gate of the offline CI runs the check in every job, together with a comparison of the baseline with the one of the
-previous commit on `main` (for a pull request: of its target).
+It needs Git, `mccabe`, which comes with flake8, and `tree-sitter` with `tree-sitter-javascript`; the versions are in `tests/requirements-offline.txt`. The lint gate of the offline CI runs the check in every job, together with a comparison of the baseline with the one of an
+earlier commit.
+
+### The commit that the CI compares with
+
+`offline.yml` sets `RATCHET_BASE` for this check and for the [inherited lines](#inherited-lines):
+
+| Run | Compared with |
+|---|---|
+| Push to `main` | The commit that `main` had before the push |
+| Pull request | The newest commit of its target |
+| Started by hand for a branch | The commit where the branch left `main` (merge base), so every commit of the branch counts. Since [ticket 131](../.scratch/pci-01r/issues/131-base-of-a-run-by-hand.md); before, the parent commit only |
+| Started by hand for `main`, or for a branch without a commit of its own | The parent commit, and the run says so in a notice |
+
+**A run of `main` by hand does not replace the run of the push.** It does not find a violation that is older than the last commit. To check a push again, use "Re-run" on its run: it keeps the
+commit from before the push. A comparison with the merge base is not possible there, because that is the commit itself and the check would always pass.
 
 ## What is measured
 
@@ -102,7 +116,7 @@ Earlier entries of the two lists cannot be changed. A new folder at the top must
 | `adjustments name` | The counting rules change a number. Name it in `adjustments`, with the approval of the owner |
 | `not named in the record` | A production file got a name or ending that is not counted |
 
-Run `update` before each commit that removes inherited lines, and `check --base origin/main` before a push: the CI compares with the last push, and a check against `HEAD` cannot see that an earlier commit missed its update.
+Run `update` before each commit that removes inherited lines, and `check --base origin/main` before a push: the CI compares with [an earlier commit](#the-commit-that-the-ci-compares-with) of `main`, and a check against `HEAD` cannot see that an earlier commit missed its update.
 
 A clone needs the audited revision; every full clone has it. In a shallow one, fetch it as `offline.yml` does.
 

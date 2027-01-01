@@ -2,6 +2,7 @@
 
     python -m ScoutSuite.report_tools export RESULTS --format csv --output findings.csv
     python -m ScoutSuite.report_tools compare BEFORE AFTER --output comparison.json
+    python -m ScoutSuite.report_tools history RESULTS --output previous.json
     python -m ScoutSuite.report_tools export-security-report RESULTS --output findings.json
 
 No provider and no cloud credentials are used. Only send-security-report uses the network, for the address that it is given.
@@ -13,8 +14,8 @@ import os
 import sys
 
 from ScoutSuite.bridge import security_report
-from ScoutSuite.core.findings_report import (
-    CHANGES, FORMATS, NOT_ASSESSABLE, UNCHANGED, compare_results, finding_rows, load_results)
+from ScoutSuite.bridge.finding_exports import (
+    CHANGES, FORMATS, NOT_ASSESSABLE, UNCHANGED, compare_results, finding_rows, history_json, load_results)
 
 
 def _parser():
@@ -33,6 +34,10 @@ def _parser():
     compare.add_argument('--output', help='Also write the full comparison to this JSON file')
     compare.add_argument('--fail-on-new', action='store_true', help='Exit with 1 if a finding is new or first assessed')
     compare.add_argument('--force', action='store_true', help='Overwrite the output file')
+    history = commands.add_parser('history', help='Write a saved report for import into the offline scan history')
+    history.add_argument('results', help='scoutsuite_results_*.js or .db file of a report')
+    history.add_argument('--output', help='File to write; default: standard output')
+    history.add_argument('--force', action='store_true', help='Overwrite the output file')
     security_report.add_commands(commands)
     return parser
 
@@ -77,6 +82,9 @@ def main(arguments=None):
     try:
         if args.command in (security_report.EXPORT, security_report.SEND):
             return security_report.run(args)
+        if args.command == 'history':
+            _write(args.output, history_json(args.results), args.force)
+            return 0
         if args.command == 'export':
             results = load_results(args.results)
             rows = finding_rows(results)

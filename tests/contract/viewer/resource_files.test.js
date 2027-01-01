@@ -100,25 +100,53 @@ const START = {'data?key=services.sqs.regions': names(['r']), 'data?key=services
 const LIST = 'services.sqs.regions.r.queues'
 
 function fromServer(table) {
-    const {groupsOf, resourceSource} = load(['results', 'resource_data'], {fetch: answers({...START, ...table})})
+    const {groupsOf, resourceSource} = load(['results', 'stored_results', 'resource_data'], {fetch: answers({...START, ...table})})
     return groupsOf(TYPE, resourceSource({}, 'db'))
 }
 
+const part = (entries, next = null, more = {}) => ({data: {entries, next, kind: 'object', ...more}})
+
 test('everything from the report server, also if the answer is too large', async () => {
-    const whole = await fromServer({[`full?key=${LIST}`]: {data: {a: {n: 1}, b: {n: 2}}}})
-    const parts = await fromServer({[`full?key=${LIST}`]: {status: 413}, [`data?key=${LIST}`]: names(['a', 'b']),
-        [`full?key=${LIST}.a`]: {data: {n: 1}}, [`full?key=${LIST}.b`]: {data: {n: 2}}})
+    const whole = await fromServer({[`full?key=${LIST}`]: {data: {a: {n: 1}, b: {n: 2, l: [3, [4]]}, c: {}}}})
+    const parts = await fromServer({
+        [`full?key=${LIST}`]: {status: 413}, [`part?key=${LIST}&start=0`]: part([['a', {n: 1}]], 2, {large: 'b'}),
+        [`part?key=${LIST}&start=2`]: part([['c', {}]]), [`part?key=${LIST}.b&start=0`]: part([['n', 2]], 2, {large: 'l'}),
+        [`part?key=${LIST}.b&start=2`]: part([]), [`part?key=${LIST}.b.l&start=0`]: part([[0, 3]], 1, {kind: 'list'}),
+        [`part?key=${LIST}.b.l&start=1`]: part([[1, [4]]], null, {kind: 'list'})})
     assert.deepEqual(plain(parts), plain(whole))
-    assert.deepEqual(plain(whole[0].resources.map(({key, fields}) => [key, fields.n])), [['a', 1], ['b', 2]])
+    assert.deepEqual(plain(whole[0].resources.map(({key, fields}) => [key, fields.n ?? null])), [['a', 1], ['b', 2], ['c', null]])
 })
 
 test('a part that does not arrive is an error with its name', async () => {
-    const parts = {[`full?key=${LIST}`]: {status: 413}, [`data?key=${LIST}`]: names(['a', 'b']), [`full?key=${LIST}.a`]: {data: {n: 1}}}
-    for (const [wrong, part, problem] of [
-        [{}, `${LIST}.b`, 'did not answer'], [{[`full?key=${LIST}.b`]: {status: 500}}, `${LIST}.b`, 'answered with 500'],
-        [{[`full?key=${LIST}.b`]: {status: 413}}, `${LIST}.b`, 'too large'], [{[`full?key=${LIST}.b`]: 'damaged'}, `${LIST}.b`, 'damaged answer'],
-        [{[`full?key=${LIST}.b`]: {}}, `${LIST}.b`, 'no data'], [{[`data?key=${LIST}`]: {status: 413}}, LIST, 'no names'],
+    const first = `part?key=${LIST}&start=0`, inside = `part?key=${LIST}.b&start=0`
+    const parts = {[`full?key=${LIST}`]: {status: 413}, [first]: part([['a', {n: 1}]], null, {large: 'b'})}
+    for (const [wrong, name, problem] of [
+        [{}, `${LIST}.b`, 'did not answer'], [{[inside]: {status: 500}}, `${LIST}.b`, 'answered with 500'],
+        [{[inside]: {status: 413}}, `${LIST}.b`, 'too large'], [{[inside]: 'damaged'}, `${LIST}.b`, 'damaged answer'],
+        [{[inside]: {}}, `${LIST}.b`, 'no data'], [{[first]: part([['a', 1]], 0)}, LIST, 'damaged answer'],
+        [{[first]: part([], 'x')}, LIST, 'damaged answer'], [{[first]: part(null)}, LIST, 'damaged answer'],
+        [{[first]: part([], null, {kind: 'x'})}, LIST, 'damaged answer'], [{[first]: {data: null}}, LIST, 'damaged answer'],
         [{'data?key=services.sqs.regions': {data: 'x'}}, 'services.sqs.regions', 'no names']]) {
-        await assert.rejects(fromServer({...parts, ...wrong}), error => error.message.includes(part) && error.message.includes(problem))
+        await assert.rejects(fromServer({...parts, ...wrong}), error => error.message.includes(name) && error.message.includes(problem))
     }
+})
+
+test('the summary of a large report arrives in parts', async () => {
+    const results = {last_run: {}, metadata: {}, services: {ec2: {findings: {}}}}
+    const read = table => load(['results', 'stored_results'], {
+        fetch: answers(table), document: {documentElement: {dataset: {results: 'db'}}}}).loadResults()
+    assert.deepEqual(plain(await read({summary: {data: results}})), results)
+    assert.deepEqual(plain(await read({summary: {status: 413},
+        'part?start=0&of=summary': part([['last_run', {}], ['metadata', {}]], 3, {large: 'services'}),
+        'part?start=3&of=summary': part([]), 'part?key=services&start=0&of=summary': part([['ec2', {findings: {}}]])})), results)
+    await assert.rejects(read({summary: {status: 403}}), /^Error: The report server answered with 403\.$/)
+    await assert.rejects(read({summary: {status: 413}, 'part?start=0&of=summary': part([['last_run', {}]])}), /no part "metadata"|no part "services"/)
+})
+
+test('a resource whose name is only in the address has it in the file', () => {
+    const page = {type: 'services.rds.external_attack_surface', path: 'services.rds.external_attack_surface'}
+    const file = (format, key, places) => viewer.resourceFile(page, [resource({a: 1}, '192.0.2.1', places)], format, key).text
+    assert.deepEqual(JSON.parse(file('json', 'address')), [{address: '192.0.2.1', a: 1}])
+    assert.deepEqual(JSON.parse(file('json')), [{a: 1}])
+    assert.deepEqual(JSON.parse(file('json', 'regions', [['regions', 'r']])), [{Region: 'r', a: 1}])
 })

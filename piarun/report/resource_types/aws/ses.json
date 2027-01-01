@@ -1,0 +1,19 @@
+{
+  "services.ses.regions.id.identities": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Type", "path": "IdentityType"}]},
+      {"kind": "fields", "title": "DKIM Configuration", "fields": [
+        {"kind": "text", "label": "Enabled", "path": "DkimEnabled"},
+        {"kind": "text", "label": "Verification Status", "path": "DkimVerificationStatus"}]},
+      {"kind": "fields", "title": "Policies", "count": "policies_count", "fields": [
+        {"kind": "each", "path": "policies", "parts": [{"kind": "name"}, {"kind": "code", "path": "arn", "before": " (", "after": ")"}], "fields": [
+          {"kind": "document", "label": "Policy document"}]}]}
+    ],
+    "unread": [
+      {"fields": ["DkimEnabled", "DkimVerificationStatus"]}
+    ]
+  }
+}

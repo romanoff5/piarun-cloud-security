@@ -9,15 +9,15 @@ Start with the [product README](../../README.md). This versioned documentation i
 
 - [AWS assessment examples](AWS-Assessment-Examples.md): scoped, cross-account, multi-account and remediation workflows.
 
-## Azure and Kubernetes
+## Azure and Kubernetes — pending independent acceptance
 
 - [Azure authentication and permissions](Azure-Authentication-and-Permissions.md): Entra ID, federation, ARM and Graph access.
 - [Kubernetes authentication and RBAC](Kubernetes-Authentication-and-RBAC.md): kubeconfig, managed clusters and independent read-only permission contract.
 
-## Compatibility providers
+## Roadmap — deferred platforms
 
-- [GCP authentication and permissions](GCP-Authentication-and-Permissions.md): ADC, service accounts, federation and scope.
-- [Legacy providers](Legacy-Providers.md): Alibaba Cloud, Oracle Cloud and DigitalOcean.
+- Google Cloud — planned independent implementation; not supported in the target distribution.
+- Alibaba Cloud, Oracle Cloud and DigitalOcean — planned independent implementations; not supported in the target distribution.
 
 ## Using the scanner
 
@@ -33,3 +33,7 @@ Start with the [product README](../../README.md). This versioned documentation i
 - [Documentation roadmap](../wiki-plan.md)
 
 Examples are source-verified unless otherwise stated; no live assessment is implied.
+
+## Delivery and support status (2027-01-01)
+
+AWS is the first delivery target. The current checkout is transitional; tickets 46–49 govern large reports, independent orchestration, packaging and AWS artifact acceptance. Azure and Kubernetes may develop independently but require ticket 49 and their own acceptance before integration. No compatibility distribution is planned. See the [programme charter](../../.scratch/pci-programme/spec.md). Existing design screenshots are linked in [Reports and evidence](Reports-and-Evidence.md); they are illustrative, not current-build acceptance evidence.

@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: isolated Azure development complete, with rule profiles and generated permissions. The source and behavior review is accepted. Ticket 49 blocks artifact acceptance and integration.
+Status: isolated Azure development complete, with rule profiles and generated permissions. The source and behavior review is accepted. Under the 2027-01-02 owner decision, inactive source integration is separated from production activation: source-integration gates remain open before merging into `main`, and ticket 49 blocks AWS-only artifact acceptance, supported-distribution inclusion and production activation.
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).
@@ -10,13 +10,13 @@ Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket condi
 An independent Azure adapter collects security posture evidence from Microsoft Entra ID and Azure Resource Manager. It feeds the existing
 Piarun inventory, Assessment Engine and report contracts. The first target is Azure Public Cloud on Python 3.14, with explicit tenant and
 subscription selection. A compatibility route keeps historical reports, CLI and exceptions usable while the replacement is opt-in. E-56
-ended the provider freeze and kept ticket 50's dependency on the [AWS independence gate](../pci-01r/issues/49-aws-gate.md).
+ended the provider freeze and kept ticket 50's dependency on the [AWS independence gate](../pci-01r/issues/49-aws-gate.md) (superseded for inactive source integration by the 2027-01-02 owner decision; ticket 49 remains mandatory for AWS-only acceptance, supported-distribution inclusion and production activation).
 
 Parent tickets remain [50 — foundation](../pci-01r/issues/50-azure-foundation.md),
 [51 — collectors 1](../pci-01r/issues/51-azure-collectors-1.md), [52 — collectors 2](../pci-01r/issues/52-azure-collectors-2.md) and
 [53 — rules and acceptance](../pci-01r/issues/53-azure-rules.md). [Execution plan](execution.md) maps their child tickets and gates.
 [Authorization PCI-09A-01](authorization.md) approves isolated foundation work on `ticket-50` and retains ticket 49 for integration
-and default switch. The other decisions in that record remain open.
+and default switch (superseded for inactive source integration by the 2027-01-02 owner decision; ticket 49 remains mandatory for activation and supported-distribution inclusion). The other decisions in that record remain open.
 [Foundation start](foundation-start.md) records the first guarded checks, compatibility evidence and SDK blockers.
 [Foundation review](foundation-review.md) records isolated implementation, verification and the boundary before service collectors.
 The [coverage matrix](coverage.md#isolated-catalogue-at-the-2027-01-01-checkpoint) and [historical dispositions](legacy-rules.md#current-dispositions)

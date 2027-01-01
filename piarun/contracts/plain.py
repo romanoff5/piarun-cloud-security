@@ -17,7 +17,7 @@ from typing import Any
 import uuid
 
 from piarun.contracts.checks import SchemaError
-from piarun.contracts.json_text import Limits, dump
+from piarun.contracts.json_text import COMPACT, Limits, dump
 
 
 SCALARS = frozenset({str, int, bool, type(None)})  # Nearly every value. They are looked at first, because reports are large.
@@ -34,6 +34,11 @@ def plain(value: Any, unreadable: list[str] | None = None, limits: Limits = Limi
     to be told. Without this list it is an error.
     """
     return _Conversion(unreadable, limits).convert(value, ())
+
+
+def comparable_text(value: Any) -> str:
+    """The same text for the same value in a scan or in saved results."""
+    return dump(plain(value, []), COMPACT)
 
 
 _first = operator.itemgetter(0)

@@ -125,26 +125,6 @@
     "function_lines": 104
    }
   },
-  "ScoutSuite/core/findings_report.py": {
-   "": {
-    "file_lines": 354
-   },
-   "_finding_rows": {
-    "cognitive": 34
-   },
-   "_identity": {
-    "cognitive": 18
-   },
-   "compare_results": {
-    "cognitive": 29
-   },
-   "to_ocsf": {
-    "cognitive": 26
-   },
-   "to_sarif": {
-    "cognitive": 20
-   }
-  },
   "ScoutSuite/core/fs.py": {
    "read_ip_ranges": {
     "cognitive": 21
@@ -1636,7 +1616,7 @@
     "file_lines": 486
    },
    "anonymous": {
-    "cognitive": 299,
+    "cognitive": 297,
     "function_lines": 480
    },
    "anonymous.compare": {
@@ -2260,7 +2240,7 @@
    },
    "_browser_check": {
     "cyclomatic": 11,
-    "function_lines": 55
+    "function_lines": 51
    },
    "_path_for_arn": {
     "cognitive": 58,
@@ -2270,7 +2250,7 @@
     "parameters": 6
    },
    "run": {
-    "function_lines": 91,
+    "function_lines": 90,
     "nesting": 6
    }
   },
@@ -2281,30 +2261,25 @@
    "design_problems": {
     "cognitive": 24,
     "cyclomatic": 12,
-    "function_lines": 105,
+    "function_lines": 103,
     "nesting": 5
    }
   },
   "tools/verify_report_e2e.py": {
    "": {
-    "file_lines": 516
+    "file_lines": 508
    },
    "_synthetic_services": {
     "function_lines": 73
    },
    "run_browser_checks": {
-    "cognitive": 17,
-    "function_lines": 311
+    "cognitive": 16,
+    "function_lines": 302
    }
   },
   "tools/verify_report_templates.js": {
    "inspect": {
     "cognitive": 39
-   }
-  },
-  "tools/verify_sqlite_http.py": {
-   "run_http_checks": {
-    "function_lines": 105
    }
   }
  }

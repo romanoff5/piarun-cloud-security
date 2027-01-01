@@ -6,7 +6,7 @@ Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [03](03-legacy-characterization.md), [26](26-engine-evidence.md)
 Charter: [PCI programme charter](../../pci-programme/spec.md) and [phase spec](../spec.md).
-Classification: Technically dependent on the listed child contracts. Isolated implementation before ticket 49 requires the proposed exception and explicit assignment.
+Classification: Technically dependent on the listed child contracts. Isolated implementation was completed under PCI-09A-01; inactive source integration follows the 2027-01-02 owner decision gates, and production activation remains gated by ticket 49.
 
 ## Scope
 

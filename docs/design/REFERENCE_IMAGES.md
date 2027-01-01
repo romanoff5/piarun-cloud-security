@@ -26,6 +26,12 @@ gate also plants a slightly changed colour, a title that moved by one pixel and 
 It fails as well if an image is missing, if an image belongs to no view, if a view cannot be opened, and if the browser or a font is
 missing or has another checksum.
 
+**Table headers.** In the report they have `position: sticky`. The browser can draw such a header as a layer of its own and place it one
+pixel too high in some runs. For the pictures the header has `position: relative`, which looks the same as long as no table is scrolled.
+A view that scrolls a table would need another way. See [ticket 132](../../.scratch/pci-01r/issues/132-sticky-header-in-reference-images.md).
+
+To repeat the gate 16 times on GitHub, start `.github/workflows/targeted.yml` by hand with the check `appearance`.
+
 ## When the gate fails
 
 The log names each place, for example `view dashboard, light theme, 768 px: 312 pixels differ, all in the area 24x13 at 40,96`. The run

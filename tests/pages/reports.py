@@ -1,4 +1,5 @@
 """Synthetic AWS reports that together have content on each page of a resource type."""
+from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 
@@ -25,6 +26,19 @@ def generated(folder, services, **options):
     ruleset = folder / 'one-rule.json'  # Pages of resources do not depend on rules, and all of them take long.
     ruleset.write_text(ONE_RULE, encoding='utf-8')
     return scanner.scan_aws(PagesAccount(), services, folder, ruleset=str(ruleset), **options)
+
+
+def _written(folder, services, options):
+    folder.mkdir()
+    generated(folder, services or list(known_services()), **options)
+    return next(folder.glob('*.html'))
+
+
+def written(folder, scans):
+    """{name: file of a report}, made at the same time. scans: {name: (services or None for all, options)}."""
+    with ProcessPoolExecutor(len(scans)) as executor:
+        work = {name: executor.submit(_written, folder / name, *scan) for name, scan in scans.items()}
+        return {name: report.result() for name, report in work.items()}
 
 
 def refused(folder):

@@ -1,7 +1,7 @@
 # 28 — Installed Azure artifact and package boundaries
 
 Status: needs-triage
-Isolated status: Azure-only prototype wheel and sdist verified. Clean installation, upgrade and rollback passed with installed offline smoke. Final distribution proof is blocked by tickets 48 and 49.
+Isolated status: Azure-only prototype wheel and sdist verified. Clean installation, upgrade and rollback passed with installed offline smoke. Inactive source integration requires AWS-only artifact exclusion proof (2027-01-02 owner decision); final supported-distribution proof is blocked by tickets 48 and 49.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [04](04-sdk-api-foundation.md), [27](27-cli-report-compatibility.md)
@@ -104,5 +104,9 @@ Ticket [48](../../pci-01r/issues/48-two-distributions.md) still needs viewer tic
 ticket 45 feeding 47. Ticket 41's frame switch is on main. From the approved ticket 48 distributions, verify installed
 compatibility and co-installation, supported platform upgrade and rollback, licences and notices, and the final entry points.
 Ticket [49](../../pci-01r/issues/49-aws-gate.md) must independently establish AWS-only wheel, sdist, image and report absence
-evidence and planted inherited-asset detection. Formal artifact acceptance also needs cross-provider CI, remaining historical
-and profile dispositions, and the staged integration approvals in the [checklist](30-integrate-opt-in.md#integration-checklist).
+evidence and planted inherited-asset detection; it remains mandatory for AWS-only acceptance, production activation and
+supported-distribution inclusion (and may run on a clean `main` commit containing inactive source once exclusion is proven).
+Under the 2027-01-02 owner decision, inactive source integration into `main` separately requires pre-merge proof that Azure
+source, SDKs (including transitive dependencies), assets, plugins, entry points and registration are excluded from AWS-only
+artifacts. Formal artifact acceptance also needs cross-provider CI, remaining historical and profile dispositions, and the
+staged integration and activation approvals in the [checklist](30-integrate-opt-in.md#integration-checklist).

@@ -57,11 +57,13 @@ that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KS
 | 127-128 | PCI-07, parts of ticket 41 | [Our own styles and scripts move](issues/127-own-viewer-files.md); [The old pages work in the new frame](issues/128-bridge-for-old-pages.md) |
 | 129 | PCI-07, step 9 of ticket 41 | [Remove the old frame of the report](issues/129-remove-old-frame.md), after the owner's word |
 | 130 | PCI-05, correction | [EventBridge and MSK are read](issues/130-eventbridge-and-msk-are-read.md) (X-128) |
+| 131 | PCI-03, correction | [The commit that a run by hand compares with](issues/131-base-of-a-run-by-hand.md) |
+| 132 | PCI-07, correction of ticket 39 | [The appearance gate fails by chance](issues/132-sticky-header-in-reference-images.md) |
 | 47-48 | PCI-08 | [Scan stages and command line](issues/47-scan-application.md); [Two distributions](issues/48-two-distributions.md) |
-| 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md); independent of parallel PCI-10A work, required before its integration |
-| 50-53 | PCI-09A | [Azure: SDK choice, authentication, fixtures](issues/50-azure-foundation.md); [Azure: collectors, part 1](issues/51-azure-collectors-1.md); [Azure: collectors, part 2](issues/52-azure-collectors-2.md); [Azure: rules](issues/53-azure-rules.md). [PCI-09A-01](../pci-09a/authorization.md) approves isolated development on explicit assignment. Integration and default switch remain gated by 49. |
+| 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md); independent of parallel PCI-09A/PCI-10A work, required for AWS-only artifact acceptance, activation and supported-distribution inclusion (inactive source integration per 2027-01-02 decision below) |
+| 50-53 | PCI-09A | [Azure: SDK choice, authentication, fixtures](issues/50-azure-foundation.md); [Azure: collectors, part 1](issues/51-azure-collectors-1.md); [Azure: collectors, part 2](issues/52-azure-collectors-2.md); [Azure: rules](issues/53-azure-rules.md). [PCI-09A-01](../pci-09a/authorization.md) approves isolated development on explicit assignment. Inactive source integration follows the 2027-01-02 owner decision below; activation, supported-distribution inclusion and default switch remain gated by 49. |
 | 54-57 | PCI-09B | [Google Cloud: SDK choice, authentication, fixtures](issues/54-gcp-foundation.md); [Google Cloud: collectors, part 1](issues/55-gcp-collectors-1.md); [Google Cloud: collectors, part 2](issues/56-gcp-collectors-2.md); [Google Cloud: rules](issues/57-gcp-rules.md) |
-| 58 | PCI-10A | [Kubernetes: independent KSPM implementation](issues/58-kubernetes-evaluation.md); [specification](../pci-10a/spec.md); isolated work eligible before ticket 49, integration and switch after it (E-64) |
+| 58 | PCI-10A | [Kubernetes: independent KSPM implementation](issues/58-kubernetes-evaluation.md); [specification](../pci-10a/spec.md); isolated work eligible before ticket 49 (E-64); inactive source integration follows the 2027-01-02 owner decision below; activation, supported-distribution inclusion and switch remain gated by 49 |
 | 59 | PCI-10B | [Alibaba Cloud: evaluation](issues/59-aliyun-evaluation.md) |
 | 60 | PCI-10C | [Oracle Cloud: evaluation](issues/60-oci-evaluation.md) |
 | 61 | PCI-10D | [DigitalOcean: evaluation](issues/61-do-evaluation.md) |
@@ -83,3 +85,14 @@ that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KS
 ## Review
 
 Two passes were made with different methods; the results are in the [acceptance report](../../docs/pci/PCI-01/PCI-01-ACCEPTANCE-REPORT.md#review-passes-of-pci-01r).
+
+
+## Owner decision — source integration versus activation (2027-01-02)
+
+This decision supersedes earlier wording that prohibits merging independent Azure or Kubernetes source into main before ticket 49. It does not waive any quality, security, provenance, dependency or licence gate.
+
+- Source integration: reconcile existing ticket-50 and ticket-58 work with current origin/main, preserving completed work and review evidence. Integrate separately in reversible commits only after applicable targeted and full offline/cross-provider gates, shared-contract review, provenance and licence compatibility checks pass. Resolve actual conflicts and reconcile central records; do not restart completed work. No force push, live testing or deployment.
+- Before each merge, prove that inactive provider source, SDKs (including transitive dependencies), assets, plugins, entry points and registration are excluded from AWS-only wheel, sdist and image. Use explicit package boundaries and negative tests; unsupported provider requests must fail before authentication, SDK construction or network access. No default change, advertised support or production activation. If isolation or licensing cannot be demonstrated, keep that provider on its branch.
+- Ticket 49 remains mandatory for AWS-only artifact acceptance and before either new provider is activated or included in the supported distribution. It may run on a clean main commit containing inactive source, provided the same strict artifact exclusion, independent installation and provenance evidence is demonstrated. Tickets 46–48 remain prerequisites. Source integration is not provider acceptance; preserve provider-specific acceptance and separate owner switch approval. Repeat artifact, dependency, SBOM, provenance and regression checks after each activation and for the combined distribution.
+- PCI-11 retirement and PCI-12 combined independence, Zero Upstream References, mandatory notices, archival evidence and separately approved history publication requirements remain unchanged. Do not remove required attribution or rewrite history. Record source integration and activation as distinct statuses with exact SHAs and evidence. Delete redundant branches/worktrees only after verified integration and preservation of evidence; never discard unmerged work.
+- This owner decision authorises preparation and source integration of the existing two workstreams under these conditions, not an unconditional merge or activation. Reconcile branch-local PCI-09A and PCI-10A plans and child tickets with this decision before implementation integration.

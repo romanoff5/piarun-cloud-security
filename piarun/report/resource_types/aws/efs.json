@@ -1,0 +1,9 @@
+{
+  "services.efs.regions.id.file_systems": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}

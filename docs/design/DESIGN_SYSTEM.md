@@ -24,7 +24,7 @@ Our own files are in `piarun/report/viewer/` ([ticket 127](../../.scratch/pci-01
 | `css/components.css`, `css/modal.css` | Buttons, fields, badges, tables, menus, dialogs |
 | `css/shell.css` | Sidebar, page header, footer |
 | `css/dashboard.css` | Status labels, numbers, table of services |
-| `css/findings.css`, `css/history.css` | Parts of the findings list, details and evidence; local scan history |
+| `css/findings.css`, `css/finding_pages.css`, `css/history.css` | Findings list, details and evidence; local scan history |
 | `css/resources.css` | Resource pages that `piarun` draws: lists, sections, notes such as "Not read" |
 | `css/print.css` | Print |
 | `css/finding-status.css` * | Icons and colours of findings |
@@ -128,8 +128,8 @@ report on the left, the new one on the right, from the same synthetic scan.
 | `.metric-grid`, `.metric` | Dashboard cards | Cards are not links. They add up the columns of the table | dashboard | PASS |
 | `.table-panel`, `th`, `td` | Results by service, history, dialogs | Row padding 8px 10px, the reference's base density | dashboard | PASS |
 | `.badge`, `.Critical`, `.Medium`, `.Low`, `.Informational`, `.status` | Danger, Warning, Good, Review, other states | The words of the scanner are kept. Dashed border: no verified result | finding-details | PASS |
-| `.list-controls`, `.tab.active-filter`, `.list-summary` | Finding filters | Same controls, scanner's filter set | finding-details | PASS |
-| `.finding-quick-modal` | Finding details | Opens in the list, not in a dialog, to keep links and page state | finding-details | PASS |
+| `.list-controls`, `.tab.active-filter`, `.list-summary` | Finding filters | Lists for status and severity in place of tabs, with a search and the number shown (E-115) | findings | PASS |
+| `.finding-quick-modal` | Finding details | A page of its own, not a dialog, to keep links and page state (E-115) | finding-details | PASS |
 | `.panel` | Resource list and resource details | None | resource | PASS |
 | `button`, `input`, `select`, `:focus-visible` | The same | None | finding-details | PASS |
 | `.row-action-popover` | Filters and Settings menus | Opens beside the sidebar | design gate | PASS |
@@ -157,9 +157,12 @@ WCAG audit, and nobody has tried the report with a screen reader. `tools/capture
 
 `tools/verify_report_frame.py` checks the frame of `piarun` with small pages in place of those for resources and findings, until ticket 41 switches the report to it.
 `tools/verify_old_pages.py` opens the pages for resources and findings of synthetic AWS, Azure and Google Cloud reports in both frames, from files and from the report server,
-and compares the texts and the saved files. It goes with the former frame.
-`tools/verify_resource_pages.py` checks the resource types with a declaration: every field that the former page showed, missing and unread values, addresses, hostile values, the report server.
-`tools/verify_resource_files.py` compares their CSV and JSON files with those of the former pages.
+and compares the texts and the saved files. `tools/old_page_differences.py` lists the visible differences that a resource page with a declaration may have. Both go with the former frame.
+For findings, `tools/finding_page_differences.py` compares the counts of the lists and the rows of the files instead of the text. `tools/verify_finding_pages.py` checks the pages for findings themselves.
+`tools/verify_page_fields.py` compares every AWS page with the former one: each field, and the words in their order. It also puts values of a wrong form and hostile texts into each field. `tools/page_words.py` names what a page may leave out.
+`tools/verify_resource_pages.py` checks missing and unread values, addresses, both themes at six widths, and that every page is the same from the report server.
+`tools/verify_resource_files.py` compares their CSV and JSON files with those of the former pages. `tools/verify_large_pages.py` goes
+through lists with 2,500 entries, which have pages of 100 (`pager.js`).
 The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
 works the same.
 

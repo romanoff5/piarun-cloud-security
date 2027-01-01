@@ -1,7 +1,7 @@
 /* Parts of the findings list, and the details and evidence of a finding. */
 .finding-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
 .list-search { display: grid; flex: 0 1 300px; gap: 5px; margin: 0; }
-.finding-count { margin: 0 0 0 auto; padding: 3px 7px; border: 1px solid var(--line); border-radius: var(--radius-badge); background: var(--panel); color: var(--muted); font-size: 11px; }
+:is(.finding-count, .findings-shown) { margin: 0 0 0 auto; padding: 3px 7px; border: 1px solid var(--line); border-radius: var(--radius-badge); background: var(--panel); color: var(--muted); font-size: 11px; }
 .finding-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
 .finding-empty { margin: 0; padding: 14px; color: var(--muted); }
 .finding-name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }

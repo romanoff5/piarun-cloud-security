@@ -1,0 +1,30 @@
+{
+  "services.cloudfront.distributions": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "choice", "label": "Status", "path": "enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "Enabled", "path": "status"},
+        {"kind": "code", "label": "Last Modified Time", "path": "last_modified_time"},
+        {"kind": "code", "label": "Comment", "path": "comment"},
+        {"kind": "code", "label": "Price Class", "path": "price_class"},
+        {"kind": "code", "label": "Domain Name", "path": "domain_name"},
+        {"kind": "code", "label": "Web ACL ID", "path": "web_acl_id"},
+        {"kind": "text", "label": "IPv6 Enabled", "path": "is_ipv6_enabled"},
+        {"kind": "code", "label": "HTTP Version", "path": "http_version"},
+        {"kind": "code", "label": "Certificate", "path": "viewer_certificate.Certificate"},
+        {"kind": "code", "label": "Minimum TLS Version", "path": "viewer_certificate.MinimumProtocolVersion"}]},
+      {"kind": "fields", "title": "Origins", "count": "origins.Items", "fields": [
+        {"kind": "each", "path": "origins.Items", "parts": [{"kind": "code", "path": "Id"}], "fields": [
+          {"kind": "code", "label": "Domain", "path": "DomainName"},
+          {"kind": "code", "label": "Origin Path", "path": "OriginPath", "when": "OriginPath"},
+          {"kind": "code", "label": "S3 Origin Access Identity", "path": "S3OriginConfig.OriginAccessIdentity", "when": "S3OriginConfig"},
+          {"kind": "list", "label": "Custom Origin Config", "when": "CustomOriginConfig", "fields": [
+            {"kind": "code", "label": "Protocol Policy", "path": "CustomOriginConfig.OriginProtocolPolicy"},
+            {"kind": "line", "label": "SSL/TLS Protocols", "parts": [{"kind": "entries", "path": "CustomOriginConfig.OriginSslProtocols.Items"}]}]}]}]}
+    ],
+    "unread": []
+  }
+}

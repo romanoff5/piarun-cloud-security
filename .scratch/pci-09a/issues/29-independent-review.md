@@ -1,12 +1,12 @@
 # 29 — Independent Azure review
 
 Status: needs-triage
-Isolated status: source and behavior review accepted by the owner at `9b8307c67`. The completion work was [reviewed](#review-of-the-completion-work-2027-01-01) on 2027-01-01. Artifact acceptance waits for tickets 28, 48 and 49.
+Isolated status: source and behavior review accepted by the owner at `9b8307c67`. The completion work was [reviewed](#review-of-the-completion-work-2027-01-01) on 2027-01-01. Source-integration gates remain open before merging inactive source into `main` (2027-01-02 owner decision); artifact acceptance and production activation wait for tickets 28, 48 and 49.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [26](26-engine-evidence.md), [27](27-cli-report-compatibility.md), [28](28-package-boundaries.md)
 Charter: [PCI programme charter](../../pci-programme/spec.md) and [phase spec](../spec.md).
-Classification: Technically dependent on the listed child contracts. Isolated implementation before ticket 49 requires the proposed exception and explicit assignment.
+Classification: Technically dependent on the listed child contracts. Isolated source review was completed under PCI-09A-01; inactive source integration follows the 2027-01-02 owner decision gates, and production activation remains gated by ticket 49.
 
 ## Scope
 
@@ -82,5 +82,7 @@ documentation of Microsoft offline, and did not review the merges of `main`.
 Artifact acceptance remains blocked. [Ticket 28](28-package-boundaries.md#installed-azure-only-prototype-evidence) records the verified isolated prototype, independent source verdict, current combined package contract and
 the dependency on [ticket 48](../../pci-01r/issues/48-two-distributions.md). Installed dependency/notice inventories, clean
 install/upgrade/rollback, installed offline smoke, planted inherited-asset detection, AWS-only artifact absence proof and
-cross-provider CI remain unverified. Source review does not satisfy those artifact checks. Ticket 49 still gates formal
-acceptance, integration and any default switch.
+cross-provider CI remain unverified. Source review does not satisfy those artifact checks. Under the 2027-01-02 owner decision,
+inactive source integration into `main` requires its applicable source-integration, provenance, licence, full-CI and AWS-only
+artifact-exclusion gates; ticket 49 still gates AWS-only artifact acceptance, supported-distribution inclusion, production
+activation and any default switch.

@@ -1,0 +1,71 @@
+{
+  "services.ecr.regions.id.registry_scanning": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "fields": [
+        {"kind": "code", "label": "Registry", "path": "registry_id"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Scan type", "path": "scan_type"}]},
+      {"kind": "fields", "title": "Registry scan rules", "fields": [
+        {"kind": "each", "label": "Frequency", "path": "rules", "parts": [{"kind": "text", "path": "scanFrequency"}], "fields": [
+          {"kind": "each", "label": "Filter type", "path": "repositoryFilters", "parts": [
+            {"kind": "text", "path": "filterType"},
+            {"kind": "code", "path": "filter", "before": "; Repository pattern: "}]}]}]}
+    ],
+    "unread": []
+  },
+  "services.ecr.regions.id.repositories": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "ECR private repository", "fields": [
+        {"kind": "code", "label": "Name", "path": "repository_name"},
+        {"kind": "code", "label": "Repository ARN", "path": "repository_arn"},
+        {"kind": "code", "label": "Registry ID", "path": "registry_id"},
+        {"kind": "code", "label": "Repository URI", "path": "repository_uri"},
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "Created at", "path": "created_at"},
+        {"kind": "text", "label": "Tag mutability", "path": "image_tag_mutability"},
+        {"kind": "text", "label": "Scan on push (basic-scanning metadata only)", "path": "image_scanning_configuration.scanOnPush"},
+        {"kind": "text", "label": "Encryption type", "path": "encryption_configuration.encryptionType"},
+        {"kind": "code", "label": "KMS key", "path": "encryption_configuration.kmsKey"}]},
+      {"kind": "fields", "title": "Tag mutability exclusion filters", "fields": [
+        {"kind": "each", "label": "Filter type", "path": "tag_mutability_exclusion_filters", "parts": [
+          {"kind": "text", "path": "filterType"},
+          {"kind": "code", "path": "filter", "before": " | Pattern: "}]}]},
+      {"kind": "fields", "title": "Cross-service coverage (M10-Q)", "fields": [
+        {"kind": "text", "label": "Inspector enrollment", "path": "m10q_inspector.state"},
+        {"kind": "line", "label": "Registry scan configuration", "parts": [
+          {"kind": "text", "path": "m10q_image_scanning.mode"},
+          {"kind": "text", "path": "m10q_image_scanning.status", "before": " / "}]},
+        {"kind": "text", "label": "Inspector evidence", "path": "m10q_image_scanning.inspector_enrollment"},
+        {"kind": "text", "label": "Image scan execution verified", "path": "m10q_image_scanning.image_level_scan_execution_verified"},
+        {"kind": "text", "label": "Image scan reason", "path": "m10q_image_scanning.reason"},
+        {"kind": "line", "label": "Operational scan status", "parts": [
+          {"kind": "text", "path": "operational_image_scans.status"},
+          {"kind": "text", "path": "operational_image_scans.census_complete", "before": ", digest census complete: "}]},
+        {"kind": "line", "label": "Total / verified / unverified", "parts": [
+          {"kind": "text", "path": "operational_image_scans.total_images"},
+          {"kind": "text", "path": "operational_image_scans.verified_images", "before": " / "},
+          {"kind": "text", "path": "operational_image_scans.unverified_images", "before": " / "}]},
+        {"kind": "each", "label": "Digest", "path": "operational_image_scans.images", "parts": [
+          {"kind": "code", "path": "digest"},
+          {"kind": "entries", "path": "tags", "before": "; tags: "},
+          {"kind": "text", "path": "state", "before": "; scan state: "},
+          {"kind": "text", "path": "scan_status", "before": "; API status: "},
+          {"kind": "text", "path": "last_scan_completed_at", "before": "; last success: "},
+          {"kind": "text", "path": "reason", "before": "; reason: "}]},
+        {"kind": "text", "label": "Configuration only", "path": "m10q_image_scanning.configuration_only"},
+        {"kind": "text", "label": "Effective per-image scan freshness", "path": "m10q_image_scanning.effective_scan_freshness"},
+        {"kind": "each", "label": "Coverage record", "path": "m10q_inspector.coverage_record_ids"},
+        {"kind": "each", "label": "Reason", "path": "m10q_inspector.reasons", "parts": [{"kind": "text"}]}]}
+    ],
+    "unread": []
+  },
+  "services.ecr.regions.id.images": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}
