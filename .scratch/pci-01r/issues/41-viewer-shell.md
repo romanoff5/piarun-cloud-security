@@ -1,8 +1,8 @@
 # 41 — Viewer: frame, navigation, dashboard
 
-Status: needs-info
-Phase: PCI-07. Size: L. Blocked by: the owner's answers to the [decisions](#decisions-for-the-owner). Tickets [39](39-visual-regression-gate.md), [40](40-results-writer.md) and [73](73-ratchet-javascript.md) are done.
-Approval: owner, for the plan only. No viewer code before the decisions are answered.
+Status: ready-for-agent
+Phase: PCI-07. Size: L. Blocked by: nothing for steps 1 and 3 to 6. Tickets [39](39-visual-regression-gate.md), [40](40-results-writer.md) and [73](73-ratchet-javascript.md) are done.
+Approval: owner, 2027-01-01: all recommendations A to I are accepted (E-104). The switch (step 8) and the removal (step 9) follow decision F.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -115,6 +115,8 @@ None of W1 to W4 is in an image.
 
 ## Decisions for the owner
 
+All accepted on 2027-01-01 (E-104).
+
 | | Question | Recommendation | Why |
 |---|---|---|---|
 | A | Are jQuery, Handlebars and Bootstrap still needed? | **Not for the frame.** They stay for the old pages only, and leave with them | The report already needs browsers of 2024. Those have dialogs and templates of their own, and a menu needs few lines. No new dependency takes their place. Font Awesome stays for the five status icons, because other drawings would be a visible change |
@@ -146,16 +148,16 @@ Each is one commit that can be reverted alone. Nobody sees a difference before s
 | | Step | Session | Proof |
 |---|---|---|---|
 | 1 | Checks look for what a user sees (decision I) | This one | The gates pass on today's report; the 102 images are equal |
-| 2 | Own styles and scripts are checked and moved (E) | The other one, new ticket | Images are equal; inherited lines do not rise; ledger |
+| 2 | Own styles and scripts are checked and moved (E) | The other one, [ticket 127](127-own-viewer-files.md) | Images are equal; inherited lines do not rise; ledger |
 | 3 | `piarun.report` writes `NAME.html` and its folder, all or nothing; packaging | This one | Hostile names, a failure at each step, the installed wheel |
 | 4 | Data and address; sidebar, header, footer, narrow screens | This one | Keyboard, W1, W2, W4, a server and `file://` |
 | 5 | Dashboard, themes, menus, print | This one | Each status, an unknown one, sums, contrast |
 | 6 | Dialogs and saved files | This one | Focus, W3, formulas in CSV |
-| 7 | The bridge (C, D); history in the new frame | The other one; history this one | The old pages in the new frame, hostile values, SQLite |
+| 7 | The bridge (C, D); history in the new frame | The other one, [ticket 128](128-bridge-for-old-pages.md); history this one | The old pages in the new frame, hostile values, SQLite |
 | 8 | **The switch**, for all providers | This one | All gates below, in the CI before the merge, on the branch `ticket-41` |
 | 9 | Removal of the old frame, after your word | The other one | Inherited lines fall |
 
-Steps 2 and 7 get tickets of their own after the decisions. Functions without a page are tested with the test runner that Node brings along; Node is already needed by the gate for templates.
+Functions without a page are tested with the test runner that Node brings along; Node is already needed by the gate for templates.
 
 **Not known yet:** how today's report shows results from SQLite, and whether earlier reports have other values of a status. Both are observed before steps 4 and 5. The new frame asks the server only for what
 `tools/verify_sqlite_http.py` proves: `summary`, `data`, `page`, `full`.
