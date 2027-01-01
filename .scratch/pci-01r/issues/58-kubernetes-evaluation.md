@@ -42,3 +42,8 @@ Keep the existing adapter and historical reports until the approved switch; reta
 ## PCI-10A split-ticket execution plan (2026-12-29)
 
 The owner-approved planning decomposition is recorded in the [16-ticket execution plan](../../pci-10a/execution-plan.md). Ticket 58 is the parent; the split fulfils the pre-implementation decomposition requirement. Implementation has not started. E-64 isolation, ticket 49 integration gate and separate owner switch approval remain unchanged.
+
+
+## Single distribution decision (2027-01-01)
+
+Integrate into the single independent distribution only after ticket 49 and provider-specific acceptance. No legacy runtime availability requirement for deferred providers. Preserve accepted work, historical data compatibility and rollback to prior validated versions.
