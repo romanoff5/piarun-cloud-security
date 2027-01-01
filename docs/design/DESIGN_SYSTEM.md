@@ -159,6 +159,7 @@ WCAG audit, and nobody has tried the report with a screen reader. `tools/capture
 `tools/verify_old_pages.py` opens the pages for resources and findings of synthetic AWS, Azure and Google Cloud reports in both frames, from files and from the report server,
 and compares the texts and the saved files. It goes with the former frame.
 `tools/verify_resource_pages.py` checks the resource types with a declaration: every field that the former page showed, missing and unread values, addresses, hostile values, the report server.
+`tools/verify_resource_files.py` compares their CSV and JSON files with those of the former pages.
 The checks find the frame by role, name and text ([`tools/report_frame.py`](../../tools/report_frame.py)), not by ids or classes, so they judge any frame that looks and
 works the same.
 

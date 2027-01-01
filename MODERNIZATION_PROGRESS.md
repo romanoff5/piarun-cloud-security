@@ -26,11 +26,22 @@ Older documents may still name the former repository, its branch `master`, or co
   constrain report access. `PIARUN_LEGACY_REPORT_SERVER=1` selects the previous server for rollback.
 - Targeted Windows checks with Python 3.14.4 and pytest 9.0.3 covered the native HTTP gate, legacy WSGI, versioned reports and historical decoding.
   The broader legacy selection hit the machine's symlink privilege and Windows' 32,767-character environment-variable limit
-  for two pytest case IDs. Full CI and cross-provider browser gates remain pending.
+  for two pytest case IDs.
 - The standalone server command opens a saved SQLite report without initializing a provider. Independent review confirmed the field bounds,
   archived WAL and rollback-mode handling, and the request queue.
 - Ticket 42 overlaps in viewer and CI scheduler files. Ticket 44 kept the browser helper's interface, registered the Windows gate in the workflow
-  and left viewer and scheduler files untouched. Local branch only, with no default-branch integration under the owner's instructions.
+  and left viewer and scheduler files untouched. [Full CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154404399)
+  passed on Linux and Windows at `fc3a1e145`, based on `3938b3289`. The branch now includes `10e2a9d1c` for another full run.
+
+## CSV and JSON of the first four resource pages (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- Before: the former scripts made the files of every page. After: `piarun` makes those of a type with a declaration. Rows, columns and values are the same; a program compares them.
+- If a part does not arrive from the report server, there is no file, and the message names the part.
+- The owner approved two differences (E-109), each in its own commit: the file name says the type and the Region, and each resource has its Region and VPC.
+- A list above 8 MiB is slow from the report server. That is for ticket 46.
+- Checks: the targeted tests and the quick gates on Windows with Python 3.14, among them the new `verify_resource_files.py`, which the gate `report_frame` starts. The full suite has not run.
+- Rollback: revert the commits, the last one first.
 
 ## The first four resource pages of `piarun` (2027-01-01)
 

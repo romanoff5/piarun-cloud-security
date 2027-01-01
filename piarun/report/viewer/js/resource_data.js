@@ -3,6 +3,8 @@
  *
  *   type     path of a page in the list of contents. "id" in it stands for any name: services.rds.regions.id.vpcs.id.subnet_groups
  *   group    {places: [[part of the path, name]], resources: [...] or null if the results have no such list}
+ *
+ * All of them or an error that names the part: a list must not look complete if something of it did not arrive.
  */
 globalThis.Piarun ??= {}
 {
@@ -21,10 +23,12 @@ globalThis.Piarun ??= {}
     })
 
     async function ask(question, path) {
-        const answer = await fetch(`${question}?key=${encodeURIComponent(path.join(SEPARATOR))}`)
+        const fail = problem => { throw new Error(`The report server ${problem} for ${path.join('.')}.`) }
+        const answer = await fetch(`${question}?key=${encodeURIComponent(path.join(SEPARATOR))}`).catch(() => fail('did not answer'))
         if (answer.status === TOO_LARGE) return {tooLarge: true}
-        if (!answer.ok) throw new Error(`The report server answered with ${answer.status} for ${path.join('.')}.`)
-        return {data: (await answer.json()).data}
+        if (!answer.ok) fail(`answered with ${answer.status}`)
+        const {data} = await answer.json().catch(() => fail('sent a damaged answer')) ?? {}
+        return data === undefined ? fail('sent no data') : {data}
     }
 
     /** Every resource alone, if all of them together are too large for one answer. */
@@ -33,7 +37,7 @@ globalThis.Piarun ??= {}
         for (let start = 0; start < names.length; start += AT_ONCE) {
             await Promise.all(names.slice(start, start + AT_ONCE).map(async name => {
                 const {data, tooLarge} = await ask('full', [...path, name])
-                if (tooLarge) throw new Error(`The resource ${name} is too large for the report server.`)
+                if (tooLarge) throw new Error(`The resource ${[...path, name].join('.')} is too large for the report server.`)
                 found.set(name, data)
             }))
         }
@@ -41,7 +45,11 @@ globalThis.Piarun ??= {}
     }
 
     const fromServer = {
-        names: async path => (await ask('data', path)).data?.keys ?? [],
+        async names(path) {
+            const {data} = await ask('data', path)
+            if (!Array.isArray(data?.keys)) throw new Error(`The report server sent no names for ${path.join('.')}.`)
+            return data.keys
+        },
         async list(path) {
             const names = await fromServer.names(path.slice(0, -1))
             if (!names.includes(path.at(-1))) return undefined
@@ -63,7 +71,7 @@ globalThis.Piarun ??= {}
         if (!isObject(list)) throw new Error(`The results have no list of resources at ${path.join('.')}.`)
         return Object.entries(list).map(([key, fields]) => {
             const address = [...path, key, 'view']
-            return {fields, places: new Map(places), path: address.join('.'), href: addressOf(address)}
+            return {key, fields, places: new Map(places), path: address.join('.'), href: addressOf(address)}
         })
     }
 
