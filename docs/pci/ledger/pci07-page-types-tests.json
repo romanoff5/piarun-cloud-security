@@ -6,6 +6,8 @@
   "files": [
     "tests/pages/__init__.py",
     "tests/pages/account.py",
+    "tests/pages/fields.js",
+    "tests/pages/fields.py",
     "tests/pages/reports.py",
     "tests/test_report_page_types.py"
   ],
@@ -24,11 +26,17 @@
       "type": "requirement",
       "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, step 1 (E-106)",
       "used_for": "Every type in the menu has content, or a written reason"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Pages of today's report in a browser, tests/data/page-fields.json",
+      "used_for": "Which fields a reader sees. Names of fields only, no text of a template"
     }
   ],
   "decisions": [
     "The account generates its answers, as the record of the collection does, so that no field is forgotten",
-    "A type without content needs a reason in EMPTY. A reason that is no longer true fails the test"
+    "A type without content needs a reason in EMPTY. A reason that is no longer true fails the test",
+    "A field is shown if the text of the page changes with its value, so no label and no template has to be read"
   ],
   "author": {
     "responsible": "Repository owner",
@@ -40,5 +48,5 @@
     "detail": "The session has worked on the inherited report before. It writes no part of the new renderer"
   },
   "reviewer": "pending",
-  "limits": "One account; one Region, and a second one for Route 53. Nothing here says what a page shows"
+  "limits": "One account; one Region, and a second one for Route 53. One resource of each type, so a field that only another resource has is not in its list"
 }

@@ -6,11 +6,13 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Synthetic reports for every page of an AWS resource type (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md), first half of step 1, E-106, on the branch `ticket-42-plan`. Tests only; no scan and no report changes.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md), step 1, E-106, on the branch `ticket-42-plan`. Tests only; no scan and no report changes.
 - A generated account and two more reports have content for 147 of the 150 types. Before, the synthetic reports of the comparison had 55.
+- A list says for each of the 147 pages which fields of a resource a reader sees. Of 4,731 fields on 127 pages, 2,885 are on no page and only in the results file. 20 more pages have no details at all.
 - The other three are empty in every scan: Direct Connect, ECR images, EFS. The reasons are in the ticket, and the owner decides about them. EventBridge and MSK were empty too, and are repaired (X-128).
 - Checks: the targeted tests and the quick gates on Windows. The full suite has not run.
 - Rollback: revert the commits.
+
 ## EventBridge and MSK are read (2027-01-01)
 
 - [Ticket 130](.scratch/pci-01r/issues/130-eventbridge-and-msk-are-read.md), X-128, E-107, AWS only. Before, both services stopped in every scan, because the SDK has other names for them. The report said "failed".

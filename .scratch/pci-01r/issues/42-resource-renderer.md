@@ -90,7 +90,23 @@ Steps 1 and 2 can run at the same time. They touch different files: step 1 `test
 
 ## Progress
 
-- **Step 1, first half, done 2027-01-01:** `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content or without a reason. The field lists are the second half and are not done.
+- **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
+  - `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content, without a reason or without a field list.
+  - `tests/data/page-fields.json` has the field list of each of the 147 pages. `python -B -m tests.pages.fields` compares today's pages with it in about a minute; `--record` writes it again.
+  - **How a field is judged:** one value of one resource is changed, the page is drawn again, and its text is compared. So a label or another form of a date does not matter.
+
+| Fields of one resource on each of 127 pages | Number |
+|---|---:|
+| Can be read | 1,689 |
+| In a part that a reader opens | 120 |
+| Change only the look, such as a colour | 37 |
+| **Are on no page, only in the results file** | **2,885** |
+
+  10 pages miss nothing. Most is missing for the Regions of SSM (325), managed nodes (219) and load balancers of `elbv2` (165). `id`, `region` and `name` of inner parts are among the missing ones, so the number overstates what a reader lacks.
+
+  **Limit of the method:** only one value is changed at a time, on one resource. A field that a page shows only together with another value, or only for other resources, counts as missing. So "missing" is a question for the group of pages, and not a proof.
+
+- **20 pages have no details at all:** 18 are only a list of names, among them network interfaces, firewalls, accounts of the organization, and users, groups and permission sets of Identity Center. Two cannot be shown: `organizations.organizations` and `identitycenter.organization_coverage`. The new pages of these types need a field list of their own, which the owner approves with their group (decision F).
 - **Found by it.** Five types stayed empty in every scan, which is a fault of the scanner or of the menu. The first two are repaired:
 
 | Type | What happens | Effect |
