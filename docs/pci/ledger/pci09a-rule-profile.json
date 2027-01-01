@@ -30,7 +30,7 @@
   ],
   "decisions": [
     "An unknown name or value is an error, because a requirement that nobody checks would look like one that is met.",
-    "Named objects are compared once with all assessed scopes. One that is missing is a gap of the rules that its setting turns on, so that a wrong identifier cannot make a finding look clean.",
+    "Named objects are compared once with all assessed scopes. One that is missing is a gap of its service, so that a wrong identifier cannot make a finding look clean.",
     "The report keeps the whole file. A replay uses it, and another profile needs --force.",
     "No rule text or condition was written or changed. The built-in roles of a profile are given to the rule in every form that ARM documents."
   ],

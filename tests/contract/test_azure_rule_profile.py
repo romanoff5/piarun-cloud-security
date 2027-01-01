@@ -90,18 +90,6 @@ def test_a_name_that_occurs_twice_is_refused(tmp_path):
         load_profile(path)
 
 
-@pytest.mark.parametrize('setting', [name for name, setting in SETTINGS.items() if setting.service])
-def test_each_setting_names_exactly_the_rules_that_it_turns_on(setting):
-    def only(data):
-        kept = {name: value if name == setting else only(value) for name, value in data.items()
-                if name == setting or isinstance(value, dict)}
-        return {name: value for name, value in kept.items() if value}
-
-    example = json.loads(EXAMPLE.read_text(encoding='utf-8'))
-    profile = check_profile({**example, 'settings': only(example['settings'])})
-    assert {rule.id for rule in profile.rules(RUN.time)} - {rule.id for rule in rules()} == set(SETTINGS[setting].rules)
-
-
 def test_only_a_report_with_a_profile_has_the_new_version():
     report = report_of(assessed())
     assert to_payload(report)['azure_details']['version'] == 1 and 'rule_profile' not in to_payload(report)['azure_details']

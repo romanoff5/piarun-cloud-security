@@ -18,9 +18,10 @@ def with_profile(report: TenantReport, scopes: Iterable[Results], profile: RuleP
     missing = tuple(missing_objects(report.results.account, scopes, profile.objects)) if profile else ()
 
     def limited(finding: Finding) -> Finding:
-        gaps = [gap for one, gap in missing if finding.rule_id in one.rules]
+        """The model allows no clean finding of a service that has a gap, so this is not only about the rule of the setting."""
+        gaps = [gap for gap in missing if gap.place.service == finding.service]
         return replace(finding, gaps=(*finding.gaps, *gaps)) if gaps else finding
 
-    inventory = replace(report.results.inventory, gaps=(*report.results.inventory.gaps, *(gap for _, gap in missing)))
+    inventory = replace(report.results.inventory, gaps=(*report.results.inventory.gaps, *missing))
     results = replace(report.results, inventory=inventory, findings=tuple(map(limited, report.results.findings)))
     return replace(report, results=results, details=replace(report.details, rule_profile=document))

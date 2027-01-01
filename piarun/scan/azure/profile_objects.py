@@ -33,39 +33,33 @@ class _Setting:
     pattern: str
     service: str = ''
     kinds: tuple[str, ...] = ()
-    rules: tuple[str, ...] = ()
 
 
 SETTINGS = {
     'conditional_access_policy_ids': _Setting(
-        _GUID, 'aad', ('conditional_access_policy',), ('azure.entra.conditional-access-exclusion',)),
+        _GUID, 'aad', ('conditional_access_policy',)),
     'directory_role_template_ids': _Setting(
-        _GUID, 'aad', ('directory_role_definition',), ('azure.entra.privileged-principal-context',)),
+        _GUID, 'aad', ('directory_role_definition',)),
     'privileged_arm_role_ids': _Setting(
-        _ROLE, 'rbac', ('role_definition',),
-        ('azure.rbac.privileged-active-assignment', 'azure.rbac.privileged-eligible-assignment')),
+        _ROLE, 'rbac', ('role_definition',)),
     'allowed_arm_assignment_ids': _Setting(_ASSIGNMENT),
     'required_vnet_flow_log_ids': _Setting(
-        f'{_GROUP}/microsoft[.]network/virtualnetworks/{_PART}', 'network', ('virtual_network',),
-        ('azure.network.required-vnet-flow-log',)),
+        f'{_GROUP}/microsoft[.]network/virtualnetworks/{_PART}', 'network', ('virtual_network',)),
     'cmk_disk_ids': _Setting(
-        f'{_GROUP}/microsoft[.]compute/disks/{_PART}', 'virtualmachines', ('managed_disk',),
-        ('azure.compute.managed-disk-cmk-required',)),
+        f'{_GROUP}/microsoft[.]compute/disks/{_PART}', 'virtualmachines', ('managed_disk',)),
     'trusted_launch_vm_ids': _Setting(
-        f'{_GROUP}/microsoft[.]compute/virtualmachines/{_PART}', 'virtualmachines', ('virtual_machine',),
-        ('azure.compute.trusted-launch-required',)),
+        f'{_GROUP}/microsoft[.]compute/virtualmachines/{_PART}', 'virtualmachines', ('virtual_machine',)),
     'required_pricing_ids': _Setting(
-        f'{_SUBSCRIPTION}/providers/microsoft[.]security/pricings/{_PART}', 'securitycenter', ('defender_pricing',),
-        ('azure.defender.pricing-plan-required',)),
+        f'{_SUBSCRIPTION}/providers/microsoft[.]security/pricings/{_PART}', 'securitycenter', ('defender_pricing',)),
     'assessments': _Setting(
         f'{_SUBSCRIPTION}/(?:{_PART}/)*providers/microsoft[.]security/assessments/{_PART}', 'securitycenter',
-        ('defender_assessment',), ('azure.defender.scoped-assessment-unhealthy',)),
+        ('defender_assessment',)),
     'activity_alerts': _Setting(
-        f'{_SUBSCRIPTION}(?:/{_PART})*', 'loggingmonitoring', (), ('azure.monitor.required-activity-log-alert',)),
+        f'{_SUBSCRIPTION}(?:/{_PART})*', 'loggingmonitoring', ()),
     'managed_identity_required_ids': _Setting(
-        _WEB, 'appservice', ('app_service_site', 'app_service_slot'), ('azure.app-service.managed-identity-required',)),
+        _WEB, 'appservice', ('app_service_site', 'app_service_slot')),
     'public_network_disabled_ids': _Setting(
-        _WEB, 'appservice', ('app_service_site', 'app_service_slot'), ('azure.app-service.public-network-required-disabled',)),
+        _WEB, 'appservice', ('app_service_site', 'app_service_slot')),
 }
 
 
@@ -75,10 +69,6 @@ class NamedObject:
 
     setting: str
     identity: str
-
-    @property
-    def rules(self) -> tuple[str, ...]:
-        return SETTINGS[self.setting].rules
 
 
 def every_form(roles: Iterable[str], subscriptions: Iterable[str]) -> frozenset[str]:
@@ -113,8 +103,7 @@ def named_objects(settings: Mapping[str, Any]) -> Iterator[NamedObject]:
             yield from (NamedObject(name, identity.casefold() if small else identity) for identity in value)
 
 
-def missing_objects(tenant: Place, scopes: Iterable[Results],
-                    objects: Iterable[NamedObject]) -> Iterator[tuple[NamedObject, Gap]]:
+def missing_objects(tenant: Place, scopes: Iterable[Results], objects: Iterable[NamedObject]) -> Iterator[Gap]:
     """Each object that no assessed scope has. What nobody asked to assess is no failure, and still not a met requirement."""
     scopes, known = tuple(scopes), {}
     for one in objects:
@@ -126,9 +115,9 @@ def missing_objects(tenant: Place, scopes: Iterable[Results],
         place = Place(tenant.provider, tenant.account, setting.service, partition=tenant.partition)
         label = f'rule_profile.{one.setting}:{one.identity}'
         if not found or account and account not in found:
-            yield one, Gap(place, GapStatus.UNSUPPORTED, NOT_ASSESSED, label)
+            yield Gap(place, GapStatus.UNSUPPORTED, NOT_ASSESSED, label)
         elif setting.kinds and not any(_key(one.setting, one.identity) in keys for keys in found.values()):
-            yield one, Gap(place, GapStatus.FAILED, NOT_COLLECTED, label)
+            yield Gap(place, GapStatus.FAILED, NOT_COLLECTED, label)
 
 
 def _account(one: NamedObject) -> str | None:
