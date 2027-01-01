@@ -24,9 +24,9 @@ class AzureSource:
 
 
 def _reusable(credential: CredentialOptions) -> CredentialOptions:
-    """An input stream can be read once, and every subscription needs the identity in it."""
+    """Refuses what cannot be used before anything is read. A stream can be read once, and every subscription needs its identity."""
+    identity = validate_credential(credential)
     if credential.mode is not CredentialMode.AUTH_INPUT:
         return credential
-    identity = validate_credential(credential)
     return CredentialOptions(CredentialMode.SERVICE_PRINCIPAL, identity.tenant_id, identity.client_id,
                              identity.client_secret, cloud=credential.cloud)

@@ -2,13 +2,99 @@
 
 [Home](Home.md) | [CLI reference](CLI-Reference.md)
 
-## Implementation status
+## Two routes
 
-The current main CLI uses the compatibility adapter. The independent PCI-09A adapter is subject to integration and artifact acceptance. Its isolated branch was not available for this documentation review; do not assume its credential or permission contract is identical.
+The installed `scout azure` command uses the earlier route. The independent route is opt-in, is started as a module and has other permissions.
+Both were tested offline with synthetic answers only, and not against a live tenant.
+
+| | Earlier route | Independent route |
+|---|---|---|
+| Start | `scout azure` | `python -m ScoutSuite.bridge.azure_cli --adapter piarun` |
+| Permissions | [Below](#permission-model), not verified as a minimum | [Generated matrix](../azure/PERMISSIONS.md) and [custom role](../azure/piarun-azure-reader-role.json) |
+| Rules | The historical ruleset | 28 rules, and 36 more with a [rule profile](#rule-profile) |
+| Missing evidence | Not always recorded | A gap in the report for each read that failed or is not supported |
+
+To go back, leave `--adapter piarun` out. The reports have different names, so neither route replaces files of the other.
+
+# Independent route
+
+## Sign-in
+
+Always name the tenant, and the subscriptions with `--subscriptions` or all visible ones with `--all-subscriptions`. Nothing is inferred, and there is
+no fallback to another identity. Azure Public is the only supported cloud.
+
+| Method | Flags | Notes |
+|---|---|---|
+| Azure CLI session | `--cli --tenant ID` | Microsoft Graph accepts only what the Azure CLI application has consent for. |
+| Service principal | `--service-principal --tenant ID --client-id ID` | Asks for the secret at a terminal. Do not put it in the arguments. |
+| Credential file | `--file-auth FILE` | JSON with exactly `tenantId`, `clientId` and `clientSecret`. Protect and delete it. |
+| Managed identity of a virtual machine | `--msi --tenant ID` | `--client-id ID` selects a user-assigned identity. App Service, Functions, Arc and workload identity environments are refused. |
+| Device code, user and password | Not supported | They work with the earlier route. |
+
+```bash
+az login --tenant TENANT_ID
+python -m ScoutSuite.bridge.azure_cli --adapter piarun --cli --tenant TENANT_ID --subscriptions SUBSCRIPTION_ID --report-dir reports/azure
+```
+
+## Permissions
+
+1. Put the subscription IDs in `AssignableScopes` of the [custom role](../azure/piarun-azure-reader-role.json), create it and assign it at each subscription.
+   Its actions were compared with the lists of Microsoft on 2027-01-01. The built-in role Reader works too and grants more.
+2. For the service `aad`, an administrator of the tenant grants `User.Read.All`, `GroupMember.Read.All` and `Application.Read.All` of Microsoft Graph.
+   Without them, add `--skip aad`.
+3. Only for a rule profile with `optional_reads`, grant what the [matrix](../azure/PERMISSIONS.md) lists for these reads.
+
+```bash
+az role definition create --role-definition piarun-azure-reader-role.json
+az role assignment create --assignee-object-id PRINCIPAL_OBJECT_ID --assignee-principal-type ServicePrincipal --role "Piarun Azure Reader" --scope /subscriptions/SUBSCRIPTION_ID
+```
+
+An administrator runs these commands; the scanner changes nothing. Remove the assignment after the assessment. Do not grant `Directory.Read.All`, data
+access to storage or vaults, or a role that can write.
+
+## Rule profile
+
+36 rules check what only your organization can require, such as customer-managed keys or a retention time. A JSON file turns them on:
+
+```json
+{
+  "format": "piarun-azure-rule-profile",
+  "format_version": 1,
+  "name": "our-baseline",
+  "version": "2027-01",
+  "optional_reads": [],
+  "settings": {
+    "infrastructure": {
+      "blob_storage": {"minimum_tls_version": "TLS1_2", "disallow_shared_key": true},
+      "blob_recovery": {"blob_soft_delete_days": 14}
+    },
+    "databases": {"sql": {"require_entra_only": true}}
+  }
+}
+```
+
+Use it with `--rule-profile FILE`. The [example](../azure/rule-profile-example.json) has every setting, and the
+[list of rules](../../.scratch/pci-09a/coverage.md#policy-dependent-rules) says which setting turns on which rule.
+
+- An unknown name or value ends the command with 102 before anything is read.
+- Name objects by their full identifier. A built-in Azure role is named by its GUID. An object that is named and was not collected is a gap, and the
+  command ends with 200, so that a typing error does not look like a met requirement.
+- Conditional Access and directory roles need their `optional_reads`, because each one needs a further permission.
+- `tcp_admin_ports` replaces the ports 22 and 3389 of the baseline. Repeat them if you add others.
+- The report keeps the whole file. `--local` evaluates the saved evidence again by the same profile, and takes another one only with `--force`.
+
+## Limits
+
+- The [matrix](../azure/PERMISSIONS.md#what-the-route-does-not-read) lists 22 kinds of evidence that the route does not read, such as diagnostic settings and
+  the configuration of web apps. Reports name them, and `--strict-completeness` gives 201 because of them.
+- `--update`, `--ruleset`, `--serve`, `--host`, `--port`, `--max-rate` and `--timestamp` are refused.
+- Assignments above the subscription are recorded as not verified. Management groups cannot be selected on the command line.
+
+# Earlier route
 
 ## Authentication
 
-| Method | Current main |
+| Method | Earlier route |
 |---|---|
 | Azure CLI interactive/federated login | --cli; AzureCliCredential |
 | Device code | --user-account-browser --tenant ID; DeviceCodeCredential |
@@ -83,8 +169,6 @@ This is an administrative change, not a scanner command. Repeat only for approve
 ## Data boundary and validation
 
 Do not grant storage data-plane access, Key Vault secret/key retrieval, SQL data access, credential listing or write permissions as a default. Compatibility collectors have not been comprehensively audited for all operation requirements here. Some Graph calls use beta endpoints; paging and completeness limitations must be considered. Review denied calls and evidence, not just exit status. AWS --preflight is not an Azure feature.
-
-Before publishing an exact custom role for PCI-09A, reconcile its actual ARM operations, Graph endpoints and declared gaps against official action references, validate permission types and negative tests, and pin the manifest to the integrated version. No deployable custom role is claimed by this guide.
 
 ## References
 

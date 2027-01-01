@@ -1,8 +1,11 @@
-"""The opt-in Azure command with a rule profile: what it finds, keeps, replays and refuses."""
+"""The opt-in Azure command with a rule profile, and how it asks for a secret."""
 import json
+from types import SimpleNamespace
 
 import pytest
 
+from ScoutSuite.bridge import azure_cli
+from tests.contract.azure_bridge_harness import CLIENT, FIRST, TENANT, source_of
 from tests.contract.azure_report_cases import tenant_cloud
 from tests.pci09a_azure_command import NAME, contents, replay, results_of, runner
 
@@ -81,3 +84,14 @@ def test_the_earlier_route_refuses_a_profile(tmp_path, command):
     with pytest.raises(SystemExit) as stopped:
         command('--rule-profile', strict(tmp_path), adapter=())
     assert stopped.value.code == 2
+
+
+@pytest.mark.parametrize(('terminal', 'code'), [(True, 0), (False, 101)])
+def test_a_secret_that_is_not_in_the_arguments_is_asked_for_only_at_a_terminal(tmp_path, monkeypatch, terminal, code):
+    cloud, asked = tenant_cloud(), []
+    monkeypatch.setattr(azure_cli.sys, 'stdin', SimpleNamespace(isatty=lambda: terminal))
+    monkeypatch.setattr(azure_cli.getpass, 'getpass', lambda text: asked.append(text) or 'synthetic-client-secret')
+    assert azure_cli.main(['--adapter', 'piarun', '--service-principal', '--tenant', TENANT, '--client-id', CLIENT,
+                           '--subscriptions', FIRST, '--services', 'storageaccounts', '--report-dir', str(tmp_path)],
+                          source_of(cloud).dependencies, lambda: cloud) == code
+    assert len(asked) == terminal and bool(cloud.requests) == terminal

@@ -10,6 +10,7 @@ it would assess something else than was asked for. To go back, leave --adapter o
 import argparse
 import asyncio
 import datetime
+import getpass
 from pathlib import Path
 import sys
 
@@ -158,7 +159,10 @@ def _identity(args, options, dependencies):
     modes = {CredentialMode.CLI: args.cli, CredentialMode.SERVICE_PRINCIPAL: args.service_principal,
              CredentialMode.AUTH_INPUT: args.file_auth is not None, CredentialMode.MANAGED_IDENTITY: args.msi}
     mode, = (mode for mode, chosen in modes.items() if chosen)
-    credential = CredentialOptions(mode, args.tenant_id, args.client_id, args.client_secret, args.file_auth)
+    secret = args.client_secret
+    if mode is CredentialMode.SERVICE_PRINCIPAL and secret is None and sys.stdin.isatty():
+        secret = getpass.getpass('Client secret (not shown): ')  # In an argument, other users of the computer could read it.
+    credential = CredentialOptions(mode, args.tenant_id, args.client_id, secret, args.file_auth)
     source = AzureSource(credential, options, dependencies)
     return source, SubscriptionScope(source.credential.tenant_id, tuple(args.subscription_ids), args.all_subscriptions)
 
