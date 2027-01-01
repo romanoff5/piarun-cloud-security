@@ -4,6 +4,12 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## A run of the CI by hand checks every commit of a branch (2027-01-01)
+
+- [Ticket 131](.scratch/pci-01r/issues/131-base-of-a-run-by-hand.md), correction of PCI-03, CI only. Before, the ratchets of a run by hand compared with the parent commit. After, with the commit
+  where the branch left `main`. A run of `main` by hand still compares with the parent, and now says so. No change of the product, of a provider or of a permission.
+- On branch `ticket-131`. Not pushed and not integrated yet: the changed step has run in disposable clones on Windows only, and the full suite has not run.
+
 ## Independent report exports and history (2027-01-01)
 
 - [Ticket 45](.scratch/pci-01r/issues/45-exports-history.md) integrated into local `main` at `ad0ad8354`, after ticket 44. Export and

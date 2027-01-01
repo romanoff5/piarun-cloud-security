@@ -57,6 +57,7 @@ that follows the evaluations of PCI-10B to PCI-10D. PCI-10A is an independent KS
 | 127-128 | PCI-07, parts of ticket 41 | [Our own styles and scripts move](issues/127-own-viewer-files.md); [The old pages work in the new frame](issues/128-bridge-for-old-pages.md) |
 | 129 | PCI-07, step 9 of ticket 41 | [Remove the old frame of the report](issues/129-remove-old-frame.md), after the owner's word |
 | 130 | PCI-05, correction | [EventBridge and MSK are read](issues/130-eventbridge-and-msk-are-read.md) (X-128) |
+| 131 | PCI-03, correction | [The commit that a run by hand compares with](issues/131-base-of-a-run-by-hand.md) |
 | 47-48 | PCI-08 | [Scan stages and command line](issues/47-scan-application.md); [Two distributions](issues/48-two-distributions.md) |
 | 49 | AWS gate | [AWS Independence Gate](issues/49-aws-gate.md); independent of parallel PCI-10A work, required before its integration |
 | 50-53 | PCI-09A | [Azure: SDK choice, authentication, fixtures](issues/50-azure-foundation.md); [Azure: collectors, part 1](issues/51-azure-collectors-1.md); [Azure: collectors, part 2](issues/52-azure-collectors-2.md); [Azure: rules](issues/53-azure-rules.md) |
