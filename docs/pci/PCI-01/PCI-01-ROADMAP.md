@@ -311,3 +311,14 @@ The owner-approved planning decomposition is recorded in the [16-ticket executio
 ## Owner decision — Single Independent Distribution (2027-01-01)
 
 The owner supersedes the former two-distribution and legacy-provider availability requirements. AWS, Azure and Kubernetes are the target supported platforms; GCP, Alibaba Cloud, Oracle Cloud and DigitalOcean are planned, not supported in the target distribution. Preserve current working code until the relevant replacement and retirement gates pass. Do not remove historical report data compatibility, mandatory notices, provenance records or existing acceptance gates. Keep any optional upstream reference checkout outside the tracked source tree or under ignored `/.reference/scoutsuite/`; never package, import or commit it. Existing tracked inherited files require explicit removal after dependency and test migration; ignore rules alone do not untrack them. No history rewrite. See tickets 47–49 and the programme charter.
+
+
+## Owner decision — PCI-11 and PCI-12 finalisation (2027-01-01)
+
+### PCI-11 — Legacy retirement and repository cleanup
+
+After the applicable AWS, Azure and Kubernetes acceptance gates, inventory and remove tracked inherited runtime, unused provider adapters, obsolete assets, bridges, dependencies and optional upstream branding. Retain historical report data compatibility, required notices and provenance evidence. Optional upstream reference checkouts must remain outside Git and all distribution artifacts. Verify clean installation, rollback, artifact inventories, regression gates and absence of inherited runtime imports. Do not rewrite Git history in PCI-11.
+
+### PCI-12 — Repository identity, provenance and history finalisation
+
+After PCI-11 and combined distribution independence verification, prepare a separately reviewable clean-baseline proposal. Preserve a secure archival copy of the existing history, provenance ledger, contribution and licence records, acceptance evidence and commit mappings. Assess mandatory notices and licensing autonomy separately; do not remove legally required attribution. Inventory active branches, worktrees, tags, issues, links and rollback requirements. Validate the proposed clean tree in a disposable repository, including artifact equivalence and all mandatory gates. Obtain explicit owner approval of the exact archive, migration and publication plan before any history rewrite, force push, repository replacement or deletion. Preserve the product identity and repository name where feasible. A clean history is optional and is not evidence of independent authorship. No destructive operation is authorised by this planning decision.
