@@ -10,7 +10,7 @@ from piarun.report.scan_files import Format, ScanFiles
 
 
 # The switch of ticket 41, step 8: whether a scan writes the page of piarun.report or that of the former report.
-NEW_FRAME = False
+NEW_FRAME = True
 
 HTML = Path(__file__).resolve().parents[1] / 'output/data/html'
 OWN = 'inc-scoutsuite'

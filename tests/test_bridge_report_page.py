@@ -69,6 +69,7 @@ def save(folder):
 
 
 def test_the_switch_decides_which_page_a_scan_writes(tmp_path, monkeypatch):
+    monkeypatch.setattr(report_page, 'NEW_FRAME', False)
     former = save(tmp_path / 'former')
     monkeypatch.setattr(report_page, 'NEW_FRAME', True)
     new = save(tmp_path / 'new')

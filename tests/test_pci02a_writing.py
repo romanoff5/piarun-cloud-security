@@ -8,7 +8,7 @@ import pytest
 
 from piarun.contracts import files as contract_files
 from ScoutSuite.bridge.report_files import ReportFiles, load_exceptions
-from ScoutSuite.output import atomic_file, html
+from ScoutSuite.output import atomic_file
 from ScoutSuite.output.utils import prompt_for_overwrite
 from tests.contract import adapter_current as scanner
 from tests.contract.aws_account import SyntheticAccount
@@ -84,12 +84,9 @@ def test_a_failed_write_ends_the_scan_with_109(tmp_path, monkeypatch, result_for
     account = SyntheticAccount({})
     assert scanner.scan_aws(account, ['sqs'], tmp_path, result_format=result_format).exit_code == 0
     before = contents(tmp_path)
-    if broken == 'page':
-        monkeypatch.setattr(html, 'write_text', fail)
-    else:
-        original = contract_files.os.replace
-        monkeypatch.setattr(contract_files.os, 'replace', lambda source, target: (
-            fail() if f'scoutsuite_{broken.lower()}_' in Path(target).name else original(source, target)))
+    original, name = contract_files.os.replace, 'synthetic.html' if broken == 'page' else f'scoutsuite_{broken.lower()}_'
+    monkeypatch.setattr(contract_files.os, 'replace', lambda source, target: (
+        fail() if name in Path(target).name else original(source, target)))
     run = scanner.scan_aws(account, ['sqs'], tmp_path, result_format=result_format, strict_completeness=True)
     assert run.exit_code == 109
     assert set(contents(tmp_path)) == set(before) and (tmp_path / 'synthetic.html').stat().st_size > 1000

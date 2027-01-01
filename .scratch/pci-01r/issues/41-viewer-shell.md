@@ -173,6 +173,26 @@ Functions without a page are tested with the test runner that Node brings along;
   - **Different from today, for your approval before step 8:** today's report shows a service with an unknown status, or with none, in green and without a word, and "Passed" also if there are gaps. The new frame writes "Not verified", or the unknown word with "(not verified)", and "Incomplete". A resource type that was not read has "not read" in the sidebar and not "0". A value in a CSV file that starts like a formula gets a leading `'`, as in `report-tools`.
   - **The contract for the old pages** is in `piarun/report/viewer/js/pages.js`, for [ticket 128](128-bridge-for-old-pages.md): a script that is read before those of the viewer fills `Piarun.pages`.
   - **Display filters,** found by the session of ticket 128: `#services.SERVICE.filters.NAME.items` is an address too. It has the description as title, and the page comes from the old pages.
+- **Step 7, done 2027-01-01:** [ticket 128](128-bridge-for-old-pages.md), by the other session.
+- **Step 8, ready on the branch `ticket-41`, not on `main`.** It is one line, `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`, and the tests that go with it. It waits for your approval of the differences and for the CI.
+  - **Passed on Windows with the switch on:** end to end, design, the frame, the old pages (593 addresses), the report server, the P5 pipeline, budgets for 300 resources, hostile content without its browser part, which needs Linux, and every test file that reads a report.
+  - **Found by the P5 pipeline and repaired:** two analysis pages of IAM are in no list, and the frame said that they do not exist. It now asks the old pages for each path of a service that was read.
+  - **Images, 17 views in both themes at 1440 and 390 pixels:** equal, except Resources Details (2 pixels higher), and the smoothing of the letters of one button in the history at 390 pixels.
+  - **In the CI only:** the 102 reference images, Linux, the installed package, the full suite. The images of Resources Details have to be replaced after your approval.
+
+### Differences for the owner's approval
+
+| | Today | New |
+|---|---|---|
+| Service with an unknown status or none | Green, without a word | "Not verified", or the word with "(not verified)". With findings but no status: "Issues found" |
+| "Passed" with gaps | "Passed" | "Incomplete" |
+| Type of resource that was not read | 0 | "not read" |
+| Service that was not read; address that does not exist (W2) | Empty page | Says so |
+| Forward after Back to the dashboard (W1), title of the tab (W4), rows of the Resources Details file (W3) | Broken, always the same, 5 of 8 rows | Repaired |
+| Value in a CSV file that starts like a formula | As it is | A `'` in front |
+| Export Exceptions in a report from the report server | Not compared | Names the file instead of saving an empty one |
+| Resources Details | | 2 pixels higher |
+| Old pages | | The list "Better than today" in [ticket 128](128-bridge-for-old-pages.md) |
 
 ## Tests
 

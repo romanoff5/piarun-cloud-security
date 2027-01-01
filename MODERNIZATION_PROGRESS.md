@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## Every scan writes the report with the new frame (2027-01-01)
+
+- Step 8 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104, for all providers. Pages of resources and findings are still the former ones, through the bridge of ticket 128.
+- **What a reader sees differently** is in the ticket, section "Differences for the owner's approval". Results, addresses and names of files are the same, and earlier reports are not changed.
+- Checks, Python 3.14 and Chrome 159 on Windows: all browser gates with the switch on, and the test files that read a report. Three tests fail on this computer with and without the change: two with long names and one that needs the right to make links. Linux, reference images, the package and the full suite run in the CI.
+- Rollback: revert the commit, or set `NEW_FRAME` in `ScoutSuite/bridge/report_page.py` to `False`.
+
 ## The old pages of the report work in the new frame (2027-01-01)
 
 - [Ticket 128](.scratch/pci-01r/issues/128-bridge-for-old-pages.md), step 7 of ticket 41, E-104. Pages of resources and findings keep their code and get the address, title, menus and dialogs from the new frame. **No scan uses it yet:** step 8 sets `NEW_FRAME` in `ScoutSuite/bridge/report_page.py`.
