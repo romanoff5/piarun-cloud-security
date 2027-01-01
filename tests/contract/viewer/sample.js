@@ -25,8 +25,9 @@ const results = () => ({
         },
     },
     services: {
-        awslambda: {findings: {}},
-        elbv2: {findings: {'no-logs': {description: 'Load balancer without logs', flagged_items: 1, level: 'warning'}, 'a.b': {}}},
+        awslambda: {findings: {}},  // An earlier report has no filters.
+        elbv2: {findings: {'no-logs': {description: 'Load balancer without logs', flagged_items: 1, level: 'warning'}, 'a.b': {}},
+            filters: {internal: {description: 'Internal load balancers'}}},
     },
 })
 

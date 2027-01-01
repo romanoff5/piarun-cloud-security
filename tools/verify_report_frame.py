@@ -43,6 +43,9 @@ def addresses(page, url):
                        (page.go_forward, 'ELBV2 Lbs')):
         step()
         title(page, name)
+    go(page, url, '#services.elbv2.filters.internal.items')
+    title(page, 'Internal load balancers')
+    page.wait_for_selector('role=button[name="CSV"]')
     go(page, url, '#services.iam.findings')
     check('IAM was not read in this scan' in text(page), 'an unread service looks empty')
     go(page, url, '#services.nosuch.findings')

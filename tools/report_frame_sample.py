@@ -21,6 +21,7 @@ def sample():
     types = results['metadata']['compute']['elbv2']['resources']
     types['listeners'] = {'path': 'services.elbv2.listeners', 'count': 3}
     types['regions'] = {'path': 'services.elbv2.regions', 'count': 1}
+    results['services']['elbv2']['filters'] = {'internal': {'description': 'Internal load balancers', 'items': []}}
     return results
 
 

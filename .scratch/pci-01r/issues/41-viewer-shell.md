@@ -172,6 +172,7 @@ Functions without a page are tested with the test runner that Node brings along;
   - **The results of a report server:** it answers `summary` with the same data but without the lists of resources. The frame needs no more than that.
   - **Different from today, for your approval before step 8:** today's report shows a service with an unknown status, or with none, in green and without a word, and "Passed" also if there are gaps. The new frame writes "Not verified", or the unknown word with "(not verified)", and "Incomplete". A resource type that was not read has "not read" in the sidebar and not "0". A value in a CSV file that starts like a formula gets a leading `'`, as in `report-tools`.
   - **The contract for the old pages** is in `piarun/report/viewer/js/pages.js`, for [ticket 128](128-bridge-for-old-pages.md): a script that is read before those of the viewer fills `Piarun.pages`.
+  - **Display filters,** found by the session of ticket 128: `#services.SERVICE.filters.NAME.items` is an address too. It has the description as title, and the page comes from the old pages.
 
 ## Tests
 

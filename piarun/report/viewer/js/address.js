@@ -23,10 +23,11 @@ globalThis.Piarun ??= {}
         return {kind: 'findings', path, service, title: `${serviceName(service)} Dashboard`}
     }
 
-    function itemsPage(results, path, service, rule) {
-        const findings = results.services[service]?.findings ?? {}
-        if (wasRead(results, service) && !Object.hasOwn(findings, rule)) return null
-        return {kind: 'items', path, service, title: String(findings[rule]?.description ?? rule)}
+    /** The resources of a finding, or of a display filter. list: findings or filters; earlier reports can lack the filters. */
+    function itemsPage(results, path, {service, list, name}) {
+        const entries = results.services[service]?.[list] ?? {}
+        if (wasRead(results, service) && !Object.hasOwn(entries, name)) return null
+        return {kind: 'items', path, service, title: String(entries[name]?.description ?? name)}
     }
 
     function resourcesPage(results, path) {
@@ -38,11 +39,12 @@ globalThis.Piarun ??= {}
     }
 
     function known(results, path) {
-        const [, service, rule] = path.match(/^services\.([^.]+)\.findings(?:\.(.+)\.items)?$/s) ?? []
+        const {service, list, name} = path.match(
+            /^services\.(?<service>[^.]+)\.(?:(?<list>findings|filters)\.(?<name>.+)\.items|findings)$/s)?.groups ?? {}
         if (!service) return resourcesPage(results, path)
         const exists = wasRead(results, service) || pagesOf(results).some(page => page.service === service)
         if (!exists) return null
-        return rule ? itemsPage(results, path, service, rule) : findingsPage(results, path, service)
+        return name ? itemsPage(results, path, {service, list, name}) : findingsPage(results, path, service)
     }
 
     /** kind: dashboard, findings, items, resources, unread (the scan did not read this service) or unknown (no such page). */

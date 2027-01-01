@@ -1,6 +1,6 @@
 'use strict'
 /* Small pages that keep to the contract in piarun/report/viewer/js/pages.js, in place of the old ones.
- * The types of ELBV2: Lbs and Listeners can be read and saved, Listeners is slow, Regions fails, DNS domains is empty.
+ * The types of ELBV2: Lbs, Listeners and lists of items can be read and saved, Listeners is slow, Regions fails, DNS domains is empty.
  */
 globalThis.Piarun ??= {}
 globalThis.calls = []
@@ -15,7 +15,7 @@ globalThis.calls = []
         element.append(`Page of ${path}`)
         const filter = document.createElement('input')
         filter.setAttribute('aria-label', 'Name')
-        return path.endsWith('.lbs') || path.endsWith('.listeners') ? {savable: true, filters: [filter]} : {}
+        return /\.(lbs|listeners|items)$/.test(path) ? {savable: true, filters: [filter]} : {}
     }
 
     Piarun.pages = {
