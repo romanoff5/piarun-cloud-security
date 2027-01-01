@@ -1,7 +1,7 @@
 # 29 — Independent Azure review
 
 Status: needs-triage
-Isolated status: independent source and behavior review accepted by the owner at `9b8307c67`. Artifact acceptance remains pending tickets 28 and 48.
+Isolated status: independent source and behavior review accepted by the owner at `9b8307c67`. The ticket 28 prototype source review passed. Formal artifact acceptance remains pending tickets 28, 48 and 49.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [26](26-engine-evidence.md), [27](27-cli-report-compatibility.md), [28](28-package-boundaries.md)
@@ -58,7 +58,7 @@ and [collector verification](../collector-review.md#closure-verification). Isola
 
 ## Installed artifact verdict
 
-Artifact acceptance remains blocked. [Ticket 28](28-package-boundaries.md) records the current combined package contract and
+Artifact acceptance remains blocked. [Ticket 28](28-package-boundaries.md#installed-azure-only-prototype-evidence) records the verified isolated prototype, independent source verdict, current combined package contract and
 the dependency on [ticket 48](../../pci-01r/issues/48-two-distributions.md). Installed dependency/notice inventories, clean
 install/upgrade/rollback, installed offline smoke, planted inherited-asset detection, AWS-only artifact absence proof and
 cross-provider CI remain unverified. Source review does not satisfy those artifact checks. Ticket 49 still gates formal

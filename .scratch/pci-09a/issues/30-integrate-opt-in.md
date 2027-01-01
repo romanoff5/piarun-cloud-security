@@ -24,6 +24,9 @@ Apply [shared phase acceptance](../compatibility.md), scope limits and provenanc
 
 ## Integration checklist
 
+- [x] [28 — Isolated prototype](28-package-boundaries.md#installed-azure-only-prototype-evidence). Verify wheel/sdist payloads,
+  clean offline installation and package upgrade/rollback, cross-version report replay and installed dependency/notice inventory.
+
 - [ ] [48 — Distribution profiles](../../pci-01r/issues/48-two-distributions.md) after tickets 46 and 47. Identify a clean source
   SHA and one version for the AWS-only and compatibility builds. Record wheel, sdist and image manifests and checksums, and
   the package and dependency boundaries for the Azure candidate.

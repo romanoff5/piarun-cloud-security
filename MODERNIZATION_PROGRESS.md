@@ -4,6 +4,20 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-09A.28 installed Azure prototype (2027-01-01)
+
+- On isolated `ticket-50`, built wheel and sdist prototypes from committed snapshots `266cc9af2` and `7f0c6d064`.
+  Verified 138 files in both source/wheel payloads and preserved notices. The pinned Windows Python 3.14.4 clean install,
+  upgrade and rollback passed `pip check` and guarded installed smoke. The newer and rolled-back installs each replayed
+  both previously written report formats. Targeted independent review passed for the prototype source.
+  [Commands, artifact checksums and dependency inventory](.scratch/pci-09a/issues/28-package-boundaries.md#installed-azure-only-prototype-evidence)
+- The accepted Azure baseline remains 64 rules, including 36 programmatic activations, with all 81 historical IDs and 22
+  declared gaps recorded. No production code, provider dependencies, CLI, default adapter or integration branch changed.
+  Historical dispositions and approved profile decisions remain formal acceptance items.
+- Final artifact acceptance still needs 48 after 46/47, 49's independent AWS-only proof, the installed compatibility
+  matrix and authorized cross-provider CI. The full suite was not run locally. Revert this local tooling/record commit
+  to remove the prototype runner. No production installation or integration occurred.
+
 ## PCI-09A isolated development closure (2027-01-01)
 
 - The owner accepted the [PCI-09A.29 independent review](.scratch/pci-09a/issues/29-independent-review.md) of

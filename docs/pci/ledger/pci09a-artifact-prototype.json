@@ -1,0 +1,37 @@
+{
+  "component": "PCI-09A.28 Azure-only installed artifact prototype and smoke",
+  "ticket": ".scratch/pci-09a/issues/28-package-boundaries.md",
+  "date": "2027-01-01",
+  "kind": "tool",
+  "files": [
+    "tools/pci09a_azure_artifact.py",
+    "tools/pci09a_azure_artifact_smoke.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-09a/issues/28-package-boundaries.md and .scratch/pci-09a/compatibility.md",
+      "used_for": "Prototype boundaries, isolated installed checks and remaining production acceptance."
+    },
+    {
+      "type": "local-code",
+      "reference": "tools/pci_exclusions.py, tests/offline.py, tests/contract/azure_bridge_harness.py and tests/contract/azure_report_cases.py",
+      "used_for": "Existing read exclusions, offline guard and owned synthetic harness."
+    }
+  ],
+  "decisions": [
+    "Build from exact selected Git snapshots and verify both archive payloads before installed smoke.",
+    "Install and replace the unpublished prototype only in a clean temporary Python environment. Keep previously generated synthetic reports across both version changes."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Codex primary session",
+    "input": "Approved ticket 28 scope, committed Azure sources, pinned packaging and SDK dependencies, and owned Azure fixtures."
+  },
+  "exposure": {
+    "level": "inherited-source",
+    "detail": "The primary session previously read inherited Azure rule predicates for compatibility comparisons. This tool uses no inherited implementation in either prototype."
+  },
+  "reviewer": "Separate Codex session passed the prototype source review and the targeted source-distribution and cross-version replay follow-up.",
+  "limits": "Windows Azure-only prototype and dependency/notice inventory. Final distribution profiles, compatibility packaging, signed artifact proof, and cross-provider CI remain gated."
+}
