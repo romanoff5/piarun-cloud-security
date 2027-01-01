@@ -10,7 +10,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - Before: reports have the former finding pages, and the new ones are a preview without files. After: the new pages are the only ones for findings, with CSV and JSON for each finding. The former view has no button and no address any more.
 - Display filters and the resource pages of Azure, Google Cloud and the other providers are as before. The former templates stay in the package (ticket 42, step 10).
 - The gates that used the former finding pages make the same statements about the new ones. `verify_finding_pages.py` is new in the CI gate `report_frame`.
-- Checks: on Windows with Python 3.14.4, the browser gates, the budgets, the quick gates and the targeted tests. The full suite and Linux have not run. The reference images of six views (36 images) change and need the approval of the owner.
+- Checks: on Windows with Python 3.14.4, the browser gates, the budgets, the quick gates and the targeted tests. The full suite and Linux have not run: the owner has asked for the push to `main` without CI (`3dafbebd0`). The last full CI passed on `2491281ca`, before this change. Until the images are approved, the gate `report_appearance` fails. The reference images of six views (36 images) change and need the approval of the owner.
 - Rollback: revert the commit. Reports that were already written stay as they are.
 
 ## Large reports (2027-01-01)
