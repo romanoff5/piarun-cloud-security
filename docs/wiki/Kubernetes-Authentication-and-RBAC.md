@@ -103,7 +103,7 @@ kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list pods -n au
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list clusterroles
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i get /apis
 kubectl --kubeconfig audit-kubeconfig --context audit auth can-i list secrets -n audit-scope
-kubectl --kubeconfig audit-kubeconfig --context audit auth can-i create pods/exec -n audit-scope
+kubectl --kubeconfig audit-kubeconfig --context audit auth can-i create pods --subresource=exec -n audit-scope
 ```
 
 Expected yes for approved reads and no for prohibited access. These are sample checks, not the entire matrix. Do not perform the forbidden operations themselves. The kubectl authorization check is separate from the scanner's allowed read-only transport.
