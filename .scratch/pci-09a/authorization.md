@@ -105,5 +105,5 @@ and `50-azure-foundation.md`), superseding earlier blanket prohibitions on mergi
 ticket 49. This decision does not waive any technical, security, provenance, dependency, licence or AWS-only artifact-exclusion gate.
 Ticket 49 remains mandatory for AWS-only artifact acceptance, supported-distribution inclusion, production activation and any default
 switch. Synchronisation on 2027-01-02 merges `origin/main` (`6fa6506cf357ffa204bfb4a7b94f0f4eccd877df`) into `ticket-50`
-(original local HEAD `b5cdd90666edeedcd3330685e462b319066ced29`, containing remote `eaf8d0bf4fb7f04b4eb6bca009dfc9d867362891`) without
+(original local HEAD `b5cdd90666edeedcd3330685e462b319066ced29`, containing remote `eaf8d0bf4fb7f04b4eb6bca009dfc9d867362891`) in merge commit `9a123beeee9ea155b08e91ebe6adfb1feb135025` without
 activating Azure or merging into `main`.

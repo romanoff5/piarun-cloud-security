@@ -1,7 +1,7 @@
 # 30 — Integrate the Azure opt-in adapter
 
 Status: needs-triage
-Isolated status: separated into (A) inactive source integration and (B) production activation / opt-in inclusion under the 2027-01-02 owner decision. Reconciled with `origin/main` at `6fa6506cf` (previous reconciliation was `10e2a9d1c`). Historical full [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157543554) passed on `eaf8d0bf4`; full CI must run again on the synchronised integration candidate before merging into `main` (not run for the 2027-01-02 sync).
+Isolated status: separated into (A) inactive source integration and (B) production activation / opt-in inclusion under the 2027-01-02 owner decision. Reconciled with `origin/main` at `6fa6506cf` in merge commit `9a123beeee9ea155b08e91ebe6adfb1feb135025` (previous reconciliation was `10e2a9d1c`). Historical full [Offline CI](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53157543554) passed on `eaf8d0bf4`; full CI must run again on the synchronised integration candidate before merging into `main` (not run for the 2027-01-02 sync).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [29](29-independent-review.md) and source-integration gates for (A) inactive source integration; [AWS independence gate](../../pci-01r/issues/49-aws-gate.md), [48](../../pci-01r/issues/48-two-distributions.md) and artifact acceptance for (B) production activation and supported-distribution inclusion.
