@@ -47,3 +47,11 @@ Reverting this ticket also restores the former default. Both serve the same save
   passed at `bc1eb1e77` on main base `10e2a9d1c`. Both Linux and Windows passed 9,313 tests with Python 3.14.10.
   The SQLite HTTP and report browser gates passed on both systems.
 - Integrated into local `main` at `bc1eb1e77`, before ticket 45.
+
+## Correction of the record of inherited lines (2027-01-01)
+
+- `806cb55be` removed two inherited lines of PCI-08, and the record still said 957. So the
+  [run of `main`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53160741565) at `2cdcf4d86` failed in the lint gate on Linux. A run that is started by
+  hand compares with the parent commit only, so the runs of the branches had not found it.
+- `51401d383` corrects the record to 955, and a count of every file confirms it. Its title names ticket 45 by mistake. The run of that commit fails too, because its
+  parent has the wrong number. The gate is right again from the next commit on.

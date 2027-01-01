@@ -50,10 +50,6 @@ ticket to remove the independent entry points and history export.
   `c1ec31bff` on main base `10e2a9d1c`. Both Linux and Windows passed 9,319 tests with Python 3.14.10.
   On each system the browser checked 593 legacy addresses and 13 resource exports, including SQLite reports.
 - Integrated into local `main` at `ad0ad8354`, after ticket 44. The commits after the CI-tested revision record acceptance evidence.
-- The ticket removed two inherited lines of PCI-08, and the record still said 957. So the
-  [run of `main`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53160741565) at `2cdcf4d86` failed in the lint gate on Linux. A run that is started by hand
-  compares with the parent commit only, so the run of the branch had not found it. `51401d383` corrects the record to 955, and a count of every file confirms it.
-  The run of that commit fails too, because its parent has the wrong number. The gate is right again from the next commit on.
 
 ## Viewer coordination
 
