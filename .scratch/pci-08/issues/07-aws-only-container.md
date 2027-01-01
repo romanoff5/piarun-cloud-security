@@ -1,0 +1,14 @@
+# T48-07 — Implement AWS-only Python 3.14 Dockerfile & `.dockerignore`
+
+- **Unique ID:** `T48-07` · **Model tier:** Stronger model · **Ready now:** No
+- **Objective:** Implement a standalone, hardened Python 3.14 AWS-only container image recipe installing only the independent AWS-only wheel and locked dependencies (no image publication until `L-04` is resolved).
+- **Dependencies:** [T48-05](05-container-installer-spec.md), [T48-06](06-packaging-cutover.md); local Docker daemon active for build verification (`OD-48-4`); legal `L-04` for **publishing** any image.
+- **Files to inspect:** `.scratch/pci-08/container-installer-spec.md`, `.dockerignore`, `docker/Dockerfile-base`, `docker/Dockerfile-aws`, `docker/build.sh`, `docker/LICENSE`. (Never read `docker/.env` or `docker/config/*.env`.)
+- **Expected changes:** Add `docker/Dockerfile-aws-only`, tighten `.dockerignore` to allowlist only required build inputs (excluding `ScoutSuite/`, inactive providers, `.reference/`, `docker/.env`, tests), and add an optional `aws-only` target in `docker/build.sh`. Keep legacy Dockerfiles intact until PCI-11.
+- **Prohibited changes:** Do not publish or push any container image (`L-04`). Do not read `.env*` files. Do not remove `docker/LICENSE` or mandatory notices. Do not run as root or install Azure/GCP/K8s SDKs or unpinned packages.
+- **Implementation guidance:** Use multi-stage build: builder builds AWS-only wheel with pinned `constraints/build-py314.txt`; runtime copies wheel + hash-locked AWS constraints + notices into a clean Python 3.14 slim image, installs with `--no-index` or `--require-hashes`, drops privileges to non-root user, and verifies `import piarun` without `ScoutSuite`.
+- **Targeted test commands:** `docker build -f docker/Dockerfile-aws-only -t piarun-aws-only:local .`; export filesystem list via `docker create`/`docker export` and run `tools/verify_aws_artifact.py`; run offline synthetic smoke inside `--network none` container; `git diff --check`.
+- **Positive & negative acceptance tests:** Positive: image runs synthetic AWS scan + historical report read with `--network none` as non-root; notices present. Negative: zero `ScoutSuite`, `piarun/*/azure`, `piarun/*/kubernetes`, `.reference/`, `.env`, or non-AWS SDKs in image filesystem or `pip list`.
+- **Rollback procedure:** Revert the commit adding `docker/Dockerfile-aws-only` and `.dockerignore`/`build.sh` edits.
+- **Definition of done:** Image builds cleanly locally or in CI, passes `--network none` smoke and `verify_aws_artifact.py` filesystem check, preserves `docker/LICENSE` and product notices, and records exact image digest.
+- **Expected output & evidence:** Commit SHA, image digest, exported filesystem verification summary, `--network none` smoke output, and explicit note that image is unpublished (`L-04`).

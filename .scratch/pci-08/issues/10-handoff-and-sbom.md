@@ -1,0 +1,14 @@
+# T48-10 — Assemble SBOM, notice audit & ticket 49 / PCI-11 / PCI-12 handoffs
+
+- **Unique ID:** `T48-10` · **Model tier:** Stronger model · **Ready now:** No
+- **Objective:** Produce the complete release-candidate artifact evidence bundle from one clean commit SHA to feed ticket 49, PCI-11 retirement, and PCI-12 verification.
+- **Dependencies:** [T48-07](07-aws-only-container.md), [T48-08](08-ci-packaging-verification.md), [T48-09](09-installer-scripts.md).
+- **Files to inspect:** Outputs of `T48-06`–`T48-09`, `tools/verify_aws_artifact.py`, `tools/check_advisories.py`, `tools/advisory_exceptions.json`, `docs/pci/PCI-01/PCI-01-LICENCE-ASSESSMENT.md`, `NOTICE.md`, `CHANGES.md`, `.scratch/pci-01r/issues/48-two-distributions.md`, `.scratch/pci-01r/issues/49-aws-gate.md`.
+- **Expected changes:** Record under `.scratch/pci-08/handoff-manifest.md`: (1) clean source SHA, toolchain versions, wheel/sdist/image SHA-256 hashes and manifests, (2) resolved AWS-only SBOM + advisory scan + licence/notice audit (explicitly flagging open `L-03`/`L-04`/`L-06`–`L-08`/`L-11`), (3) planted-file positive-control results per artifact, (4) upgrade/rollback results, (5) tracked migration-only retirement inventory for **PCI-11** (`ScoutSuite/**`, `constraints/combined-*.txt`, legacy Dockerfiles, bridges, owners & removal dependencies), (6) clean-install/positive-control inputs for **PCI-12**, and (7) AWS-only exclusion confirmation unblocking the artifact-exclusion requirement of **PCI-09A** / **PCI-10A**. Update ticket 48 status and `MODERNIZATION_PROGRESS.md`.
+- **Prohibited changes:** Do not mark ticket 49 as passed. Do not claim licensing autonomy or Zero Upstream References complete. Do not delete inherited code or rewrite history. Do not publish artifacts.
+- **Implementation guidance:** Verify every checksum, CI run ID, and advisory DB timestamp directly from actual build/CI outputs; never copy stale values from earlier tasks. Explicitly list anything still unverified (e.g., legal `L-04`, live AWS tests).
+- **Targeted test commands:** `git diff --check`; markdown link verification across `.scratch/pci-08/` and ticket 48; confirm full Offline CI passed on the exact candidate SHA.
+- **Positive & negative acceptance tests:** Positive: wheel, sdist, and image all trace to the same clean commit SHA with complete manifests, notices, and SBOM. Negative: any missing notice, unexplained file, failed advisory check, or unverified artifact blocks closing ticket 48.
+- **Rollback procedure:** Revert the documentation/handoff commit; artifacts remain un-published.
+- **Definition of done:** Ticket 48 acceptance criteria are met with reproducible commands, hashes, SBOM, PCI-11 inventory, and PCI-12/ticket-49 handoffs recorded; ticket 49 ready to start.
+- **Expected output & evidence:** Commit SHA, `.scratch/pci-08/handoff-manifest.md`, updated ticket 48 & `MODERNIZATION_PROGRESS.md`, and exact GitHub Actions run ID.

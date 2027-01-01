@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-08 / Ticket 48 distribution architecture and task plan (2027-01-02)
+
+- Documentation only; no packaging redesign, runtime edits, inherited-code deletion, or CI run. Branches `ticket-50` and `ticket-58` untouched.
+- Added [.scratch/pci-08/spec.md](.scratch/pci-08/spec.md) and [.scratch/pci-08/execution-plan.md](.scratch/pci-08/execution-plan.md) decomposing [ticket 48](.scratch/pci-01r/issues/48-two-distributions.md) into 10 small tasks (`T48-01`–`T48-10`): 5 immediately executable (`T48-01`–`T48-05`), 5 blocked by tickets 46/47 and owner decisions `OD-48-1`–`OD-48-3` (`T48-06`–`T48-10`); 6 suited to local Qwen 35B (`T48-01`, `02`, `04`, `05`, `08`, `09`) and 4 requiring stronger architectural reasoning (`T48-03`, `06`, `07`, `10`).
+- Verified baseline on `main` (`6fa6506cf`): `piarun/` has zero imports from `ScoutSuite/`; outside `piarun/providers/aws/`, `piarun/` imports only `asyncio_throttle`; `piarun/providers/aws/` adds only `boto3` and `botocore`.
+- Open licensing/architecture items preserved unchanged: `L-04` (`GPL-2.0-only` vs `Apache-2.0` / `MPL-2.0`), `L-03`, `L-06`–`L-08`, `L-11`, `OD-48-1`–`OD-48-4`.
+
 ## New finding pages in every report (2027-01-01)
 
 - [Ticket 43](.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01), on request of the owner (E-115). All providers. No collector, rule, permission or format of results changes.

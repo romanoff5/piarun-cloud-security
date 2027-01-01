@@ -4,6 +4,7 @@ Status: needs-triage
 Phase: PCI-08. Size: L (re-estimate after inventory). Blocked by: [47](47-scan-application.md), [46](46-large-reports.md).
 Approval: owner strategy decision 2027-01-01; implementation acceptance with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md).
+Specification: [PCI-08 distribution architecture](../../pci-08/spec.md) · [10-task execution plan](../../pci-08/execution-plan.md).
 
 ## Goal
 
@@ -47,3 +48,7 @@ This decision supersedes earlier wording that prohibits merging independent Azur
 - Ticket 49 remains mandatory for AWS-only artifact acceptance and before either new provider is activated or included in the supported distribution. It may run on a clean main commit containing inactive source, provided the same strict artifact exclusion, independent installation and provenance evidence is demonstrated. Tickets 46–48 remain prerequisites. Source integration is not provider acceptance; preserve provider-specific acceptance and separate owner switch approval. Repeat artifact, dependency, SBOM, provenance and regression checks after each activation and for the combined distribution.
 - PCI-11 retirement and PCI-12 combined independence, Zero Upstream References, mandatory notices, archival evidence and separately approved history publication requirements remain unchanged. Do not remove required attribution or rewrite history. Record source integration and activation as distinct statuses with exact SHAs and evidence. Delete redundant branches/worktrees only after verified integration and preservation of evidence; never discard unmerged work.
 - This owner decision authorises preparation and source integration of the existing two workstreams under these conditions, not an unconditional merge or activation. Reconcile branch-local PCI-09A and PCI-10A plans and child tickets with this decision before implementation integration.
+
+## Implementation preparation (2027-01-02)
+
+Decomposed into 10 narrow child tasks in [execution-plan.md](../../pci-08/execution-plan.md) with target architecture in [spec.md](../../pci-08/spec.md). Documentation only; implementation has not started. `T48-01` to `T48-05` are immediately executable before tickets 46 and 47; `T48-06` to `T48-10` remain blocked by tickets 46, 47 and owner decisions `OD-48-1` to `OD-48-3` (plus `L-04` for image publishing and Docker daemon availability for `T48-07`).

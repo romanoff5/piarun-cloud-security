@@ -1,0 +1,14 @@
+# T48-08 — Update `verify_distribution.py`, `test_packaging.py` & CI phases
+
+- **Unique ID:** `T48-08` · **Model tier:** Qwen 35B · **Ready now:** No
+- **Objective:** Align packaging tests, distribution smoke verification, and `.github/workflows/offline.yml` / `tools/ci.py` with the AWS-only artifact built in `T48-06` (and any legacy lane required by `OD-48-3`).
+- **Dependencies:** [T48-02](02-artifact-exclusion-verifier.md), [T48-06](06-packaging-cutover.md), [ticket 46](../../pci-01r/issues/46-large-reports.md), [ticket 47](../../pci-01r/issues/47-scan-application.md), owner decision `OD-48-3`.
+- **Files to inspect:** `tests/test_packaging.py`, `tools/verify_distribution.py`, `tools/verify_aws_artifact.py`, `tools/ci.py`, `tools/ci_gates.py`, `.github/workflows/offline.yml`.
+- **Expected changes:** Update `tests/test_packaging.py` to test the explicit AWS-only allowlist, inactive-provider exclusion, and AWS-only `Requires-Dist` (retaining legacy-combined checks separately only if `OD-48-3` keeps them until PCI-11). Wire `tools/verify_aws_artifact.py` into `tools/ci.py` `packaging` phase and extend `verify_distribution.py` with an AWS-only clean-install profile running synthetic AWS scan, ticket 46 large-report check, historical report read, and unsupported-provider rejection before auth/SDK/network.
+- **Prohibited changes:** Do not weaken assertions, raise CI timeouts/resource limits, skip failing tests, or remove existing security/XSS/browser/ratchet gates. Do not trigger live cloud access or deployments.
+- **Implementation guidance:** Keep new/modified helper functions <=50 lines and files within ratchet limits. Use `tests/offline.py` `OfflineGuard` inside clean-install smoke. Validate `.github/workflows/offline.yml` with `actionlint` in CI.
+- **Targeted test commands:** `python -B -m pytest -q -p no:cacheprovider --tb=short tests/test_packaging.py tests/test_aws_artifact_verifier.py tests/test_ci.py`; `python -B tools/architecture_ratchet.py check --base origin/main`; `git diff --check`; then full Offline CI on GitHub (both Ubuntu & Windows) for the combined `T48-06` + `T48-08` candidate.
+- **Positive & negative acceptance tests:** Positive: clean AWS-only install passes synthetic AWS scan, historical report read, ticket 46 fixture check, `pip check`, and notice SHA-256 verification. Negative: planted excluded file fails CI `packaging` gate; requesting `azure`/`kubernetes`/`gcp` fails before auth/SDK/network; `import ScoutSuite` fails in AWS-only venv.
+- **Rollback procedure:** Revert the `T48-08` (+ paired `T48-06`) commit(s).
+- **Definition of done:** Targeted local checks and full dual-OS GitHub Offline CI pass on the exact commit SHA with zero warnings and zero unapproved skips.
+- **Expected output & evidence:** Commit SHA, targeted pytest output, GitHub Actions run ID, per-gate pass summary, and `verify_distribution.py` JSON output.
