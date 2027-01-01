@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Storage and database pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Not pushed and not in `main`.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated into local `main` at `9f710e366`, not pushed.
 - Before: these pages come from the former templates. After: from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages; their reports have two more script files.
 - No field that a reader sees today is lost; a program compares them. The owner has approved the twelve visible differences (E-110). They are in the ticket.
 - 1,500 resources: RDS and S3 as fast as before, no clear difference for DynamoDB and Redshift, ElastiCache clusters about a fifth slower (5.4 s instead of 4.5 s). No limit was raised.

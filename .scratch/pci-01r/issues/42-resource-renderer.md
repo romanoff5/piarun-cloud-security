@@ -138,7 +138,7 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. Not pushed, not in `main`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
+- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In local `main` at `9f710e366`, not pushed. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
 - **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
 - **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
