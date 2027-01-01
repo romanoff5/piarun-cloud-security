@@ -1,7 +1,7 @@
 # 02 — Coverage requirements and rule crosswalk
 
 Status: needs-triage
-Isolated status: control requirements and historical profile mapping verified
+Isolated status: 81 historical IDs classified and 64 modern rules inventoried. Historical dispositions and formal profile acceptance remain open.
 Phase: PCI-09A
 Parent: [50](../../pci-01r/issues/50-azure-foundation.md)
 Blocked by: [01](01-provenance-architecture.md)

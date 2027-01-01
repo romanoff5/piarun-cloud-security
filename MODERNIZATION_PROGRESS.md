@@ -4,6 +4,19 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## PCI-09A Azure rules checkpoint (2027-01-01)
+
+- Resumed local `ticket-50` at `e89beee70`. That branch incorporates main through `08b9f66e2`. Local `main` was
+  `79a942f9b`, and the verified remote main was `dbf90f2c9`. The Azure planning worktree's untracked archive was preserved.
+- The [coverage matrix](.scratch/pci-09a/coverage.md) records 64 independently authored rules, 28 enabled by the opt-in command.
+  All [81 historical IDs](.scratch/pci-09a/legacy-rules.md#current-dispositions) have dispositions. One has a verified alias, five have
+  approved replacement behavior, 32 are incomplete, 43 are blocked and no historical rule retirement is approved.
+- Repaired the remaining recognized credential-tag leak during collection and replay. The [report evidence](.scratch/pci-09a/report-review.md#targeted-follow-up-2027-01-01)
+  records 195 targeted offline tests and 449 subtests, compatibility and residual risks. The fix adds no API, permission, report schema or provider changes.
+  The architecture ratchet, provenance ledger, inherited-line and import-boundary gates passed. The full suite and CI have not run.
+- Ticket 49, installed package proof, independent review, profile and historical dispositions, and cross-provider CI remain open.
+  Production integration and push SHAs are absent.
+
 ## Main merged into the isolated Azure branch (2026-12-31)
 
 - `main` (`08b9f66e2`) is merged into local `ticket-50`, at the owner's request. Azure is not integrated into `main`: ticket 49 still gates that. Nothing was pushed.

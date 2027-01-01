@@ -44,3 +44,15 @@ similarity against the pinned reference. The checker records dispositions and re
 does not write replacement conditions/text. Use the existing [PCI-06 role pattern](../pci-06/spec.md#who-reads-and-who-writes) as evidence
 of separation. Record sources, exposure, author, reviewer, limits and path ownership in the ledger. Unresolved local authorship remains
 mixed pending owner or reviewer evidence. Keep notices and report attribution through retirement as applicable.
+
+## 2027-01-01 checkpoint
+
+The primary session read the historical crosswalk, reviewed receipts, and inspected the owned Azure catalogue and report code.
+It classified coverage without editing Azure rule conditions, rule text, fixtures for inherited rules, or legacy adapter sources.
+The tag-filter repair used the existing Azure projection and replay contracts and Microsoft's tag guidance. The existing
+[subscription](../../docs/pci/ledger/pci09a-subscription.json), [report](../../docs/pci/ledger/pci09a-report.json) and
+[report test](../../docs/pci/ledger/pci09a-report-tests.json) entries record the follow-up and pending independent review.
+
+The compatibility route still carries 81 finding definitions, three shared conditions, its default profile and filters, inherited
+provider/SDK paths and Azure report templates. Three historical CIS profiles were retired under E-91. The isolated Azure route
+still uses a ScoutSuite CLI/report bridge for opt-in wiring. Installed artifact and licensing independence remain acceptance items.

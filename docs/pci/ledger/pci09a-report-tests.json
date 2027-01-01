@@ -28,7 +28,8 @@
     }
   ],
   "decisions": [
-    "Run the real collectors, rules, engine and command over synthetic answers with planted secret values and hostile names."
+    "Run the real collectors, rules, engine and command over synthetic answers with planted secret values and hostile names.",
+    "On 2027-01-01 Codex added synthetic collection and replay regressions for recognized credential tag names and suffixes. The tests verify retained ordinary tags and exercise JSON/SQLite and rendered HTML."
   ],
   "author": {
     "responsible": "Repository owner",

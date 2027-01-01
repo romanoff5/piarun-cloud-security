@@ -1,6 +1,7 @@
 # 52 — Azure: collectors, part 2
 
 Status: needs-triage
+Isolated status: children 14–19 implemented for the approved reads. Formal acceptance awaits parents 49 and 50.
 Phase: PCI-09A. Size: L. Blocked by: [50](50-azure-foundation.md).
 Approval: As for the foundation ticket.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

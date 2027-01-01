@@ -1,6 +1,7 @@
 # 28 — Installed Azure artifact and package boundaries
 
 Status: needs-triage
+Isolated status: installed Azure artifact proof pending. The production boundary still depends on ticket 48 artifacts.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [04](04-sdk-api-foundation.md), [27](27-cli-report-compatibility.md)

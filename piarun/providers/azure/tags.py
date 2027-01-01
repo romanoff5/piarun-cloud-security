@@ -7,7 +7,13 @@ _SENSITIVE = frozenset({
     'storageaccountkey', 'token',
 })
 
+_CREDENTIAL_SUFFIXES = (
+    'accesskey', 'accesstoken', 'accountkey', 'apikey', 'clientsecret', 'connectionstring', 'password',
+    'privatekey', 'refreshtoken', 'sessiontoken', 'sharedaccesssignature',
+)
+
 
 def is_sensitive(name: str) -> bool:
     """True for a tag that is named like a secret, whatever its case and punctuation."""
-    return ''.join(char for char in name.lower() if char.isalnum()) in _SENSITIVE
+    normalized = ''.join(char for char in name.casefold() if char.isalnum())
+    return normalized == 'sas' or normalized in _SENSITIVE or normalized.endswith(_CREDENTIAL_SUFFIXES)

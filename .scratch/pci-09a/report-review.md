@@ -106,6 +106,27 @@ another full review. Commit `9adaed5d9` has this repair and the small ones:
 On `9adaed5d9`, 390 Azure tests and 328 subtests passed, and the 76 shared tests and all gates again. Four more removed safeguards made a test fail. The
 session has not seen this last commit.
 
+## Targeted follow-up (2027-01-01)
+
+Branch baseline `e89beee70` includes the accepted report repairs. The focused run rechecked sign-in, JSON/SQLite serialization,
+missing-read replay, subscription scope, report page gaps, exception identity and rollback on write or replacement failure.
+It identified one documented residual defect in replacement code. Credential-named tags could expose values in new reports
+or in reports written by replay. The collection filter now recognizes credential suffixes and the missing credential names.
+Replay reapplies the filter to saved resource, subscription and disputed observations before writing output. The original input
+can still contain the values. [Microsoft tag handling guidance](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources)
+
+The guarded Python 3.14.4 / pytest 9.0.3 selection passed 195 tests and 449 subtests. It used
+`python -B -m pytest -q -p no:cacheprovider --tb=short` with these eight files:
+
+- `tests/contract/test_azure_tags.py`, `tests/contract/test_azure_report_integrity.py`, `tests/contract/test_azure_replay_reads.py`
+  and `tests/contract/test_azure_report_page.py`.
+- `tests/test_pci09a_azure_cli_review.py`, `tests/test_pci09a_azure_bridge_parity.py`,
+  `tests/contract/test_azure_rule_vault_settings.py` and `tests/contract/test_azure_rule_vault_network.py`.
+
+The existing dateutil deprecation and Windows pytest teardown message remain. No prior accepted review was reopened.
+The new tag repair remains in the targeted independent review scope of [ticket 29](issues/29-independent-review.md).
+Revert this follow-up commit to roll back the tag repair. Accepted report fixes have their existing rollback below.
+
 ## Limits
 
 - The digest shows damage. It is no signature: somebody who changes a report on purpose can calculate a new one.
@@ -114,7 +135,8 @@ session has not seen this last commit.
 - After a change of an API version, rules treat objects of the old version differently: some items stay flagged, others become unknown. Their findings are
   incomplete, so a new collection is needed.
 - If the earlier report was empty too, the same failed run gives 200 the first time and 104 with `--force`.
-- Only exact tag names are filtered. `db-password`, `sas` and `accountkey` stay in the report.
+- The 2027-01-01 repair filters known credential names and suffixes during collection and replay. Unlabelled secrets under ordinary tag names
+  require source hygiene. Existing input reports may contain older values and must be treated as confidential.
 
 - Tags of storage, network, compute and Key Vault were missing in `d16096d97`. Commit `f30982f1a` adds them for the 17 of 21 objects that have tags, with 24
   new tests. On that code, 266 Azure tests and 328 subtests passed, and all gates again. A tag that is named like a secret is left out, and nothing in the

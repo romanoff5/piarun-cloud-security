@@ -1,6 +1,7 @@
 # 29 — Independent Azure review
 
 Status: needs-triage
+Isolated status: earlier bridge and report review recorded. Package proof, changed tag-filter review and coverage dispositions remain open.
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [26](26-engine-evidence.md), [27](27-cli-report-compatibility.md), [28](28-package-boundaries.md)

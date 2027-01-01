@@ -1,6 +1,6 @@
 # PCI-09A — Independent Azure provider
 
-Status: isolated foundation assigned, integration gated
+Status: isolated foundation, collectors and baseline rules implemented and verified offline. Integration and formal acceptance gated.
 Base: `origin/main` at `e8628361d18d695f79fffd79279198f7bb246c51` (2026-12-30).
 Assignment: [Azure parallel planning](../pci-01r/azure-parallel-planning.md). Roadmap item: M07 / PCI-09A.
 Charter: [PCI programme charter](../pci-programme/spec.md) and [PCI ticket conditions](../pci-01r/spec.md#conditions-for-every-ticket).
@@ -19,6 +19,8 @@ Parent tickets remain [50 — foundation](../pci-01r/issues/50-azure-foundation.
 and default switch. The other decisions in that record remain open.
 [Foundation start](foundation-start.md) records the first guarded checks, compatibility evidence and SDK blockers.
 [Foundation review](foundation-review.md) records isolated implementation, verification and the boundary before service collectors.
+The [coverage matrix](coverage.md#isolated-catalogue-at-the-2027-01-01-checkpoint) and [historical dispositions](legacy-rules.md#current-dispositions)
+record the current rule set and open decisions. The [report review](report-review.md) records the accepted report slice and targeted follow-up.
 
 ## Boundaries and reuse
 

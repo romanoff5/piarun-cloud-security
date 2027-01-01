@@ -6,9 +6,10 @@ from typing import Any
 
 from piarun.contracts import SchemaError
 from piarun.contracts.azure import AzureDetails, ReadRecord, TenantReport, check_seal, from_payload, read_scopes
-from piarun.model import Gap, GapStatus, Inventory, Place, Resource, Results
+from piarun.model import Gap, GapStatus, Inventory, Place, Resource, Results, freeze
 from piarun.providers.azure.collectors.api import CollectionOperation
 from piarun.providers.azure.collectors.catalog import CollectorCatalog
+from piarun.providers.azure.tags import is_sensitive
 from piarun.rules import Rule
 from piarun.rules.azure import rules as azure_rules
 from piarun.scan.azure.catalogue import AZURE_CATALOG
@@ -42,6 +43,9 @@ def replay(payload: Mapping[str, Any], version: str, rules: tuple[Rule, ...] = a
     missing = _missing(earlier.details.reads, catalog)
     by_account: dict[str, list[Resource]] = {}
     for resource in read_scopes(payload, kinds_of(catalog)):
+        properties = _clean_tag_fields(resource.properties)
+        if properties is not resource.properties:
+            resource = replace(resource, properties=properties, tags=properties['tags'])
         by_account.setdefault(resource.ref.place.account.casefold(), []).append(resource)
     decider = Decider(replace(earlier.results.run, version=version), rules, catalog)
     partition = earlier.results.account.partition
@@ -54,6 +58,15 @@ def replay(payload: Mapping[str, Any], version: str, rules: tuple[Rule, ...] = a
     if by_account:
         raise SchemaError('azure_details.scopes', 'a resource belongs to none of them')
     return ReplayedScopes(tuple(scopes), earlier)
+
+
+def _clean_tag_fields(fields: Mapping[str, Any]) -> Mapping[str, Any]:
+    """Apply the current tag filter before saved observations can enter a new report."""
+    tags = fields.get('tags')
+    if not isinstance(tags, Mapping):
+        return fields
+    retained = {name: value for name, value in tags.items() if not is_sensitive(name)}
+    return freeze({**fields, 'tags': retained}) if len(retained) != len(tags) else fields
 
 
 def _missing(reads: tuple[ReadRecord, ...], catalog: CollectorCatalog) -> tuple[CollectionOperation, ...]:
@@ -74,5 +87,7 @@ def replayed_report(replayed: ReplayedScopes) -> TenantReport:
     earlier = replayed.earlier
     view = TenantView(earlier.results.account)
     run = replayed.scopes[0].run if replayed.scopes else earlier.results.run
-    details: AzureDetails = replace(earlier.details, exceptions=(), replayed=True)
+    scopes = tuple(replace(scope, observed=_clean_tag_fields(scope.observed)) for scope in earlier.details.scopes)
+    disputed = tuple(replace(item, properties=_clean_tag_fields(item.properties)) for item in earlier.details.disputed)
+    details: AzureDetails = replace(earlier.details, scopes=scopes, disputed=disputed, exceptions=(), replayed=True)
     return TenantReport(view.results(replayed.scopes, details.selection_gaps, run), details)

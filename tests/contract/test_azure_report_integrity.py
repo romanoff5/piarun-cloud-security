@@ -28,7 +28,11 @@ def report():
 
 
 @pytest.mark.parametrize('suffix', ['.js', '.db'])
-def test_what_arm_says_about_a_subscription_is_in_the_files(tmp_path, report, suffix):
+def test_what_arm_says_about_a_subscription_is_in_the_files(tmp_path, suffix):
+    cloud = Cloud().put(FIRST, STORAGE, storage(FIRST))
+    observed = cloud.replies[f'/subscriptions/{FIRST}']['tags']
+    observed.update(dict.fromkeys(('storage-accountKey', 'db-password', 'sas'), 'PLANTED-SUBSCRIPTION-SECRET'))
+    report = report_of(assessed(cloud, {'storageaccounts'}, (FIRST,)))
     path = tmp_path / f'results{suffix}'
     write_tenant_report(path, report)
     observed = {scope['id']: scope['observed'] for scope in read_tenant_report(path)['azure_details']['scopes']}
@@ -39,6 +43,32 @@ def test_what_arm_says_about_a_subscription_is_in_the_files(tmp_path, report, su
     page = AzurePage('synthetic', report.details).render(report.results)
     assert 'Synthetic_2026' in page and OTHER_TENANT in page
     assert 'PLANTED-SUBSCRIPTION-SECRET' not in page and b'PLANTED-SUBSCRIPTION-SECRET' not in path.read_bytes()
+
+
+@pytest.mark.parametrize('suffix', ['.js', '.db'])
+def test_replay_does_not_republish_credential_named_tags(tmp_path, report, suffix):
+    payload = to_payload(report)
+    redacted = 'PLANTED-OLDER-TAG-CREDENTIAL'
+    tags = {'owner': 'owner@example.com', 'db-password': redacted}
+    resources = payload['services']['storageaccounts']['regions']['westeurope']['subscriptions'][FIRST]['storage_account']
+    identity, record = next(iter(resources.items()))
+    record['tags'] = tags.copy()
+    details = payload['azure_details']
+    next(scope for scope in details['scopes'] if scope['id'] == FIRST)['observed']['tags'] = tags.copy()
+    details['disputed'].append({'path': identity, 'properties': {'tags': tags.copy()}})
+    older = sealed(payload)
+    again = replayed_report(replay(older, 'later'))
+    path = tmp_path / f'results{suffix}'
+    write_tenant_report(path, again)
+
+    saved = read_tenant_report(path)
+    page = AzurePage('synthetic', again.details).render(again.results)
+    assert redacted in repr(older)
+    assert redacted not in repr(saved) and redacted not in page
+    assert again.details.disputed[-1].properties['tags'] == {'owner': 'owner@example.com'}
+    assert next(scope for scope in again.details.scopes if scope.id == FIRST).observed['tags'] == {'owner': 'owner@example.com'}
+    account, = (one for one in again.results.inventory.resources if one.ref.id == identity)
+    assert account.tags == {'owner': 'owner@example.com'}
 
 
 def saved_without(key):

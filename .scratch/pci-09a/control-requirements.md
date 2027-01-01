@@ -26,6 +26,39 @@ Manual evidence is required for organizational incident response, authorization 
 process validation. Policy/Defender assessments, PIM, sovereign endpoints and additional services are governed by the capability
 boundaries in [coverage](coverage.md). No new profile, service or permission is enabled by this record.
 
+## Implemented and blocked coverage (2027-01-01)
+
+The [runtime catalogue and counts](coverage.md#isolated-catalogue-at-the-2027-01-01-checkpoint) reflect the approved isolated releases.
+Planned targets below may require an evidence or policy decision. Missing, denied or incomplete evidence remains an unknown outcome
+or a collection gap. Owner-approved Key Vault defaults apply only to the documented settings of a vault that was read.
+
+| Requirement | Isolated coverage and remaining evidence |
+| --- | --- |
+| Conditional Access exclusions within required scope | Policy rule for named policies. No per-sign-in enforcement. |
+| Application credential lifetime policy | Blocked on an approved safe credential-expiry response projection and profile. |
+| Guest or service-principal privilege review | Policy rule for named directory role templates. Unresolved principals limit attribution. |
+| Observed administrator assignment outside allowance | Policy rule for named ARM roles and allowed assignments. |
+| Standing or broad custom role access review | Default broad custom-role review; optional assignment eligibility rule. PIM and effective permissions remain gaps. |
+| Applicable broad inbound and remote administration | Default broad and TCP checks; optional UDP selector. Findings describe configured admission. |
+| Required VNet flow logging | Policy rule for named VNet IDs. The target and enabled state are checked; delivery is outside its evidence. |
+| Unencrypted managed disk or profile CMK | Policy CMK check for named disks. General unencrypted disk, ADE and host-encryption coverage remains separate. |
+| Eligible VM missing Trusted Launch settings | Policy rule for named eligible VMs. |
+| Effective anonymous blobs | Default rule joins account and container read evidence. |
+| Storage HTTPS/TLS or encryption profile | Default HTTPS rule; TLS floor and CMK require profile policy. |
+| Shared-key and account bypass review | Policy rules for shared keys and trusted-service bypass. Safe key age and rotation policy are open. |
+| Required storage recovery | Policy rules for Blob/container soft delete, versioning and restore. |
+| Vault recovery and public access configuration | Default purge-protection and broad network access rules with approved documented defaults. |
+| Vault authorization and logging review | Default authorization-mode review. Diagnostic settings and delivery remain blocked. |
+| SQL effective exposure and modern identity | Default public firewall, Azure-services exception and Entra admin rules. Entra-only requires policy. |
+| SQL database TDE and protector profile | Default database TDE. Named CMK protector requirements are policy-specific. |
+| SQL audit and VA posture | Default server/database audit, threat protection and express VA. Safe classic settings, destination and retention evidence are open. |
+| Flexible Server TLS and network | Default secure transport and firewall checks for both engines. Specific TLS floors and delegated private mode require policy. |
+| Flexible Server logging and recovery | Policy configuration and backup checks. Diagnostic export and delivery remain explicit gaps. |
+| Required Defender plan and assessment freshness | Policy selection and freshness checks. Plan defaults and safe contact evidence remain out of scope. |
+| Diagnostic categories, alerts and retention | Default alert target reference. Scoped required alerts and legacy retention require policy. Diagnostic destination evidence is open. |
+| Web/slot transport and publishing state | Default HTTPS and basic FTP/SCM publishing checks. Safe TLS, slot parity for publishing and broader publishing configuration remain open. |
+| Web workload identity, auth and runtime review | Named workload identity and public network policies. Safe site auth, certificates and runtime version catalogue remain blocked. |
+
 ## Rule-level targets and read operations
 
 The following are acceptance targets for the named collector and rule tickets. The operation families are allowlist candidates from

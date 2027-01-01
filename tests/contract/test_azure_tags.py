@@ -52,9 +52,11 @@ def test_every_tagged_object_keeps_its_tags(key):
 
 
 def test_a_tag_that_is_named_like_a_secret_is_left_out():
-    secret = dict.fromkeys(('Client-Secret', 'connectionString', 'Password'), 'planted')
-    account, _ = storage_account(tags={**TAGS, **secret})
-    assert dict(account.tags) == TAGS and 'planted' not in repr(account)
+    secret = dict.fromkeys(('Client-Secret', 'connectionString', 'Password', 'db-password',
+                            'sas', 'accountkey', 'app_clientSecret', 'infrastructure.api-key'), 'planted')
+    ordinary = {**TAGS, 'password-rotation-date': '2026-12-31', 'public-key-owner': 'Synthetic', 'key': 'synthetic'}
+    account, _ = storage_account(tags={**ordinary, **secret})
+    assert dict(account.tags) == ordinary and 'planted' not in repr(account)
 
 
 @pytest.mark.parametrize(('fields', 'tags'), [({}, None), ({'tags': None}, None), ({'tags': {}}, {})])

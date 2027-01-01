@@ -23,6 +23,27 @@ The [isolated collector review](collector-review.md) records the verified read s
 | Defender for Cloud and Monitor (`securitycenter`, `loggingmonitoring`): classic plan/contact/integration and alert/log profile inventory | Scoped plan, subplan, enabled protections, assessed/not assessed and contact notification metadata; Azure Monitor subscription/activity diagnostic categories, selected resource diagnostics with destination IDs, applicable alert conditions and action group references. Track plan availability, source provenance and stale recommendations. Distinguish legacy MMA from current per-plan agent/agentless/data collection capability. | LT, PV, IR; [Defender baseline](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/microsoft-defender-for-cloud-security-baseline), [Azure Monitor baseline](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-monitor-security-baseline), [Defender pricing API](https://learn.microsoft.com/en-us/rest/api/defenderforcloud/pricings/list), [MMA deprecation](https://learn.microsoft.com/en-us/azure/defender-for-cloud/faq-data-collection-agents), [Azure Monitor diagnostics](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings) |
 | App Service (`appservice`): web app HTTPS/TLS, FTP, managed identity, client certificates, auth and runtime | Main site and reviewed slot surfaces; explicit scoping for SCM endpoint, access restrictions, public/private metadata, TLS/HTTPS, FTPS/basic publishing authentication state, identity and dated runtime support. App authentication and client certificates depend on workload requirements and safe evidence. Separate Functions and other hosting types. | NS, IM, DP, PV; [App Service baseline](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/app-service-security-baseline), [App Service TLS](https://learn.microsoft.com/en-us/azure/app-service/overview-tls), [App Service configuration REST](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/get-configuration) |
 
+## Isolated catalogue at the 2027-01-01 checkpoint
+
+The runtime registers 64 distinct independently authored rules with all policy inputs supplied. It registers 28 with the baseline
+profile (2 review, 23 warning, 3 danger). The remaining 36 require explicit programmatic policy inputs. The opt-in Azure command uses the baseline
+profile and applies service selection. The compatibility command still uses the historical Azure ruleset.
+
+| Child ticket | Baseline | Explicit policy | Total |
+| --- | ---: | ---: | ---: |
+| 20 | 3 | 6 | 9 |
+| 21 | 5 | 10 | 15 |
+| 22 | 10 | 2 | 12 |
+| 23 | 6 | 12 | 18 |
+| 24 | 1 | 4 | 5 |
+| 25 | 3 | 2 | 5 |
+| Total | 28 | 36 | 64 |
+
+The [runtime catalogue](../../piarun/rules/azure/__init__.py) defines the enabled set and profile switches. The
+[rule requirements](control-requirements.md#rule-level-targets-and-read-operations) record evidence limits. The
+[historical crosswalk](legacy-rules.md#current-dispositions) classifies all 81 historical IDs separately. The modern list includes
+different subjects and checks, so these two inventories have different totals.
+
 ## Changed and historical coverage
 
 - Single Server service lifecycle moves the modern database rules to Flexible Server. Same objectives, such as TLS or logging, often

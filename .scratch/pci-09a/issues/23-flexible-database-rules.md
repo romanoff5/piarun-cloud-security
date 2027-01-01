@@ -1,7 +1,7 @@
 # 23 — Flexible Server database rules
 
 Status: needs-triage
-Isolated status: implemented and verified offline (18 rules). See the [rule review](../rule-review.md).
+Isolated status: implemented and verified offline (18 rules, 6 enabled by the opt-in baseline and 12 policy-dependent). Historical dispositions are in the [crosswalk](../legacy-rules.md#current-dispositions). See the [rule review](../rule-review.md).
 Phase: PCI-09A
 Parent: [53](../../pci-01r/issues/53-azure-rules.md)
 Blocked by: [02](02-coverage-requirements.md), [15](15-postgresql-collector.md), [16](16-mysql-collector.md)

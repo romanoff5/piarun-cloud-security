@@ -29,7 +29,8 @@
     "What schema 1 has no place for is one additive field with its own version. The schema and its shared mapping are unchanged.",
     "An exception accepts exactly one item. Every entry that accepts nothing is kept with its reason.",
     "The writer checks that a file restores the collected inventory. Otherwise a replay of it is refused.",
-    "The page has no script and a policy that allows nothing but its own style. The inherited Azure templates are not used."
+    "The page has no script and a policy that allows nothing but its own style. The inherited Azure templates are not used.",
+    "On 2027-01-01 Codex applied the current tag filter to older saved resource, subscription and disputed observations during replay using only the owned report and Azure projection contracts."
   ],
   "author": {
     "responsible": "Repository owner",

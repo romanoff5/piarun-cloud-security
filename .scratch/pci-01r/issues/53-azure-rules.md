@@ -1,6 +1,7 @@
 # 53 — Azure: rules
 
 Status: needs-triage
+Isolated status: 64 independent rules, 28 enabled by the opt-in command. Historical dispositions, package proof and formal acceptance remain open.
 Phase: PCI-09A. Size: L. Blocked by: [51](51-azure-collectors-1.md), [52](52-azure-collectors-2.md).
 Approval: As for the foundation ticket.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -12,11 +13,13 @@ switch approval remain necessary for any default change. See the [child plan](..
 
 ## Goal
 
-81 inherited rule files get independent conditions, texts and evidence policies.
+Account for 81 inherited rule IDs. Keep historical IDs and exceptions available on the compatibility route. Use independent conditions,
+texts and evidence policies for the approved replacement profile, with explicit dispositions for each historical ID and behavior.
 
 ## Scope
 
-- Reasoned list as for AWS. IDs stay. Batches of about ten rules.
+- The [historical crosswalk](../../pci-09a/legacy-rules.md#current-dispositions) and [coverage matrix](../../pci-09a/coverage.md) record the
+  isolated catalogue, approved changes and remaining mappings. The Storage HTTPS alias is the only verified historical exception mapping.
 
 ## Tests
 
@@ -24,7 +27,7 @@ switch approval remain necessary for any default change. See the [child plan](..
 
 ## Acceptance
 
-- No inherited condition or text is left.
+- No inherited condition or text in the independent artifact. Retirement of the compatibility artifact is a separate switch decision.
 - The artefact checks of the AWS gate pass for the distribution of this provider.
 
 ## Rollback

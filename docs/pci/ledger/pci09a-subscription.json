@@ -22,7 +22,8 @@
   ],
   "decisions": [
     "Bind requested IDs and observed tenant; preserve original resource evidence, stable identity and scoped gaps.",
-    "Subscription policies and tags are frozen values, so that a report can be written. Tags that are named like a secret are left out (review, 2026-12-31)."
+    "Subscription policies and tags are frozen values, so that a report can be written. Tags that are named like a secret are left out (review, 2026-12-31).",
+    "On 2027-01-01 Codex extended the tag filter for recognized credential names and suffixes using the owned filter and Microsoft tag guidance. No inherited rule or adapter source was used for the change."
   ],
   "author": {
     "responsible": "Repository owner",
@@ -34,5 +35,5 @@
     "detail": "Writer had no inherited source, history, compatibility tests or reviewer crosswalk. Reviewer verified separate work. Later, a session that had read inherited Azure collectors wrote tags.py and the changes for it in evidence.py."
   },
   "reviewer": "Separate Codex foundation reviewer. The later change is pending (ticket 29)",
-  "limits": "Only Azure Public ARM subscription selection. No directory, management group or service collection."
+  "limits": "Only Azure Public ARM subscription selection. Tag-name filtering cannot identify every credential placed under an ordinary label."
 }

@@ -17,6 +17,12 @@ The isolated catalogue registers 28 rules without optional policies and 64 with 
 
 All 81 historical rule IDs remain available through the unchanged compatibility route. The [crosswalk](legacy-rules.md) records 11 equivalence candidates, 57 changed semantics and 13 retirement candidates. The new IDs are distinct. Parity, equivalence aliases, retirement and historical exception handling remain pending.
 
+On 2027-01-01 the [coverage reconciliation](coverage.md#isolated-catalogue-at-the-2027-01-01-checkpoint) reproduced the
+catalogue counts and verified complete titles, rationales, remediation and Microsoft references on all 64 entries. The
+[historical crosswalk](legacy-rules.md#current-dispositions) now separates a verified alias, approved replacement behavior,
+and remaining decisions. The prior GCP import failure and its local workaround are recorded in
+[foundation environment evidence](foundation-environment.md#pkg_resources-restored-2026-12-31).
+
 ## Verification
 
 - The independent writer used the [requirements handoff](rule-writer-requirements.md), approved operation receipts, and the typed Azure and Piarun contracts. The writer received no inherited rule or test sources. After delivery, the review compared the 64 new IDs and their rule text against the historical Azure set and found zero ID overlaps, exact normalized text matches or matching eight-word sequences. The service and test receipts are under [the provenance ledger](../../docs/pci/ledger/).
