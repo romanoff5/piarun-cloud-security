@@ -6,13 +6,24 @@ Piarun Cloud Security is an open source multi-cloud security assessment tool. It
 provider's APIs and writes an offline HTML report of risk areas for manual review. It gives a point-in-time view and does
 not change the account.
 
-## What is supported
+## Architecture transition and provider support
 
-| Provider | State in this project |
+Piarun Cloud Security is undergoing a staged transition from its Scout Suite heritage to a fully independent implementation.
+The project develops its own assessment engine, provider adapters, security rules, reporting and scan orchestration.
+AWS, Azure and Kubernetes are the current delivery priorities; modernisation of the remaining providers is deferred, not discontinued.
+
+| Provider | Current implementation and delivery status |
 |---|---|
-| Amazon Web Services | Actively developed |
-| Microsoft Azure, Google Cloud Platform | Kept working; security updates of SDKs are made, larger updates of SDKs and rules are planned |
-| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha |
+| Amazon Web Services | Independently developed replacement collectors and rules in the main development line; shared reporting, orchestration and artifact acceptance are still in progress |
+| Microsoft Azure | Independently developed replacement adapter and rules in isolated development; the existing compatibility implementation remains available pending integration and artifact acceptance |
+| Kubernetes | Independently developed KSPM replacement in isolated development; integration and formal acceptance are pending |
+| Google Cloud Platform | Scout Suite-derived compatibility implementation; independent modernisation deferred |
+| Alibaba Cloud, Oracle Cloud, DigitalOcean | Scout Suite-derived alpha compatibility implementations; independent modernisation deferred |
+
+The target architecture has no Scout Suite runtime or upstream update dependency. During the transition, shared legacy components,
+compatibility paths, technical package names and applicable attribution remain. Independently authored components do not establish
+independence of an entire installed distribution. Artifact-specific acceptance and provenance checks are required before making that claim.
+See the [PCI Programme Charter](.scratch/pci-programme/spec.md) and [development progress](MODERNIZATION_PROGRESS.md).
 
 Python 3.14 is tested on Windows and Linux. Python 3.11 to 3.13 are accepted, but not tested any more.
 
@@ -60,8 +71,8 @@ the offline tests. Current work is in [MODERNIZATION_PROGRESS.md](MODERNIZATION_
 
 ## Attribution and license
 
-Piarun Cloud Security is an independent, modified version of [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by
-security consultants at NCC Group. Copyright of the original work remains with NCC Group and the Scout Suite contributors. NCC Group does
+Piarun Cloud Security is an independently maintained project originating from [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by
+security consultants at NCC Group. It is progressively replacing inherited implementation with independently authored components. Copyright of the original work remains with NCC Group and the Scout Suite contributors. NCC Group does
 not maintain or endorse this project.
 
 Both are licensed under GPL-2.0, see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) describes the changes, the bundled third-party files and
