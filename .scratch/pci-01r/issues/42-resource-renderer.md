@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Phase: PCI-07. Size: L. Blocked by: nothing. [41](41-viewer-shell.md) is done.
-Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), and the twelve visible differences of step 2 (E-108). The removal (step 10) follows decision H.
+Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), the twelve visible differences of step 2 (E-108), and differences 1 and 2 of step 3 (E-109). The removal (step 10) follows decision H.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
@@ -106,8 +106,39 @@ Started by the owner on 2027-01-01, as one step: after it the work stops and the
 - **Compared by a program:** the fields that the new page shows are found in the same way as for the old one, by changing one value at a time.
 - **Speed:** measured with 1,500 resources of one type, with "All fields" closed and open.
 
+## Step 3: CSV and JSON
+
+Started by the owner on 2027-01-01. Only for the types that have a declaration. All others keep the files of the old pages.
+
+**Today,** read from the saved files of the four types on 2027-01-01, from a file and from the report server:
+
+- One row, or one JSON object, for each resource that the address names: all, those of one Region, or a single one. Both sources give the same number of them and the same columns.
+- Columns are the names of the first level of fields, each once. A value with parts is JSON in its cell. `false` is `false`, `null` is `null`, and a field that is not in the results is an empty cell.
+- A text that begins like a formula has a quote in front.
+- The file of a whole type is called `id.csv`, whatever the type is. That of a Region is called after the Region.
+- No column says in which Region or VPC a resource is, unless the resource has a field for it.
+
+**What step 3 must do** (decision G):
+
+- **The same resources, fields and values as today,** compared by a program with the old files, for every address form and from both sources. Rows are in the order of the page.
+- **All or nothing.** If one part cannot be loaded, no file is saved, and a message names the part. An answer that is too large is asked for in parts, as on the page.
+- **Each resource once,** also if two Regions have a resource with the same name.
+- **Names and values are untrusted:** formulas stay text in names of columns too, and the name of a file has no characters that a system refuses.
+- **Nothing of the old scripts** is needed for these files. So the button works without the old pages.
+- **Speed:** 1,500 resources of one type, from a file and from the report server. The page itself is measured from the report server too, because step 2 did not.
+
+**Two differences to build and to put before the owner,** each in a commit of its own, so that one can be left out:
+
+| | Today | New |
+|---|---|---|
+| Name of the file | `id.csv` | Says which type it is, and which Region if the address names one |
+| Place of a resource | Not in the file | Region, and VPC where there is one. It never replaces a field of the resource that has the same name |
+
+**Not to be built, only described for the owner:** a file says nothing if the scan could not read everything of a service.
+
 ## Progress
 
+- **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
 - **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
   - `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content, without a reason or without a field list.
@@ -184,6 +215,48 @@ The ranges of today and new overlap for every type, so there is no measurable di
 - A screen reader, and Firefox or Safari.
 - Real accounts. All data is synthetic.
 - Two cases of `tests/test_m09b_sqlite_hardening.py` end with an error on this Windows computer, with and without this change: pytest puts the name of the test into an environment variable, which is too long.
+
+## Result of step 3
+
+`resource_files.js` makes the CSV and JSON files of every type with a declaration. The other types keep theirs.
+
+- **The same content as before.** `tools/verify_resource_files.py` compares the files with those of the former pages, which are in the same report: 13 addresses (type, Region, VPC, single resource) from a file and from the report server, and more than 20 odd values, among them formulas in values and in names of columns, and a queue with the same name in two Regions.
+- **All or nothing.** A file is made from the resources that the page has loaded, so it has what the page has. If a part does not arrive, or arrives damaged, the page says which one, and there is no button to save. An answer that is too large is asked for resource by resource.
+- **Without the former scripts.** The buttons work when `Piarun.pages` is not there.
+
+### Differences of step 3
+
+The owner approved 1 and 2 on 2027-01-01 (E-109). Number 3 follows from the requirement and was not part of the question, so it is still open. Each of the first two is a commit of its own and can be reverted alone; both were tried. After it, record `tests/data/default-output.json` again with `python -m tests.default_output --record`.
+
+| # | Today | New |
+|---|---|---|
+| 1 | The file of a whole type is `id.csv` for every type, that of a Region `eu-west-1.csv` | `sqs-queues.csv`, `sqs-queues-eu-west-1.csv`, `rds-subnet_groups-eu-west-1-vpc-1.csv`. A single resource has its ID at the end, as today. Characters that a system refuses become `_` |
+| 2 | No column says where a resource is | "Region", and "VPC" for subnet groups, before all other columns, and in front of each JSON object. If a resource has a field with that name, the place is called "Region (place)" and the field stays |
+| 3 | From the report server, no file if the list is larger than 8 MiB | A file, but slowly, see below |
+
+**Kept as today, although it is odd:** a text in a CSV cell is written as in JSON, so a line break is the two characters `\n`, and a quote has a backslash. A program that reads these files may rely on it.
+
+**Not built, for the owner to know:** a file does not say if the scan could not read everything of a service. The page does ("Not read", "Not read completely"). In the file such a field is `null`, like one that AWS left empty, and a Region whose list AWS refused has no rows. A reader who has only the file can take a gap for an answer. Fields such as `details_collection_status` are in the file, where the collector has them.
+
+### Speed
+
+1,500 resources of one type, on the computer of the owner, Chrome or Edge, in milliseconds. Opening: median of 5. Saving: median of 3.
+
+| Type | Open from a file | Open from the server | Save CSV, file | Save CSV, server | Save CSV today, file | Save CSV today, server |
+|---|---:|---:|---:|---:|---:|---:|
+| SQS queues | 412 | 757 | 10 | 8 | 9 | 238 |
+| SNS topics | 715 | 1,052 | 17 | 13 | 13 | 290 |
+| EBS snapshots | 517 | 807 | 10 | 8 | 9 | 277 |
+| RDS subnet groups | 780 | 1,844 | 7 | 7 | 8 | 604 |
+
+JSON takes 4 to 6 ms. No limit was raised.
+
+**Slow above 8 MiB, for [ticket 46](46-large-reports.md):** the report server refuses an answer of more than 8 MiB, which is about 10,000 SNS topics, and then the page asks for each resource alone. The server needs about 85 ms for any question, so 1,500 single questions took about 160 s. The former page shows two resources at a time, so it should not need the whole list; that was not measured. This is so since step 2. A solution needs a change of the server or pages of a list, and not of the files.
+
+### Not checked
+
+- The full suite, Linux, and a spreadsheet program. The CSV files were read with Python.
+- Firefox and Safari. Real accounts; all data is synthetic.
 
 ## Tests
 

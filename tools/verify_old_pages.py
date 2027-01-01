@@ -127,6 +127,7 @@ def differences(name, former, new, where):
         now['text'] = NOTE.sub('', now['text']).strip()  # The former frame left such a place empty without a word.
         if DRAWN_BY_PIARUN.search(address):
             now['text'], before['text'] = ONLY_NEW.sub('', now['text']), ONLY_FORMER.sub('', before['text'])
+            before['files'] = now['files'] = None  # tools/verify_resource_files.py compares them, also with odd values.
         for part in ('text',) if stored else ('text', 'files'):
             if before[part] != now[part] and before['text'] and address not in NO_RESOURCE:
                 yield f'{name} {address}, {part}:\n  former {str(before[part])[:600]}\n  new    {str(now[part])[:600]}'

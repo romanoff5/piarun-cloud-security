@@ -109,6 +109,16 @@ Older documents may still name the former repository, its branch `master`, or co
 - [PCI-09A](.scratch/pci-09a/spec.md) records the current Azure provenance, shared Piarun reuse, Microsoft coverage, permissions, historical rule mapping and 32 ordered tickets. The plan is on local branch `docs/azure-parallel-planning`, based on `e8628361d`. Integration and push are outside the assignment.
 - Checked the Markdown links and tables, child dependency order, 81 rule IDs and stored profile entries, `git diff --check` and the architecture ratchet with Python 3.14.4 and `mccabe==0.7.0` in an isolated environment. This was documentation validation. Implementation tests, installed wheels and live conditions remain unverified. The [isolation and switch decisions](.scratch/pci-09a/authorization.md) await owner review.
 
+## CSV and JSON of the first four resource pages (2027-01-01)
+
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- Before: the former scripts made the files of every page. After: `piarun` makes those of a type with a declaration. Rows, columns and values are the same; a program compares them.
+- If a part does not arrive from the report server, there is no file, and the message names the part.
+- The owner approved two differences (E-109), each in its own commit: the file name says the type and the Region, and each resource has its Region and VPC.
+- A list above 8 MiB is slow from the report server. That is for ticket 46.
+- Checks: the targeted tests and the quick gates on Windows with Python 3.14, among them the new `verify_resource_files.py`, which the gate `report_frame` starts. The full suite has not run.
+- Rollback: revert the commits, the last one first.
+
 ## The first four resource pages of `piarun` (2027-01-01)
 
 - [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
