@@ -14,7 +14,6 @@ from piarun.rules import Rule
 from piarun.rules.azure import rules as azure_rules
 from piarun.scan.azure.catalogue import AZURE_CATALOG
 from piarun.scan.azure.decision import Decider
-from piarun.scan.azure.profile_objects import NOT_COLLECTED, NamedObject
 from piarun.scan.azure.tenant_report import kinds_of
 from piarun.scan.azure.tenant_view import TenantView
 
@@ -31,8 +30,8 @@ class ReplayedScopes:
 
 
 def replay(payload: Mapping[str, Any], version: str, rules: tuple[Rule, ...] = azure_rules(),
-           catalog: CollectorCatalog = AZURE_CATALOG, objects: tuple[NamedObject, ...] = ()) -> ReplayedScopes:
-    """version: of the program that decides now. The time stays that of the collection. objects: those of the rule profile.
+           catalog: CollectorCatalog = AZURE_CATALOG) -> ReplayedScopes:
+    """version: of the program that decides now. The time stays that of the collection.
 
     A rule about something that the file has no read for, or another API version, is incomplete.
     Raises SchemaError for a file that this route did not write, that was changed, or whose inventory is not exact.
@@ -48,13 +47,12 @@ def replay(payload: Mapping[str, Any], version: str, rules: tuple[Rule, ...] = a
         if properties is not resource.properties:
             resource = replace(resource, properties=properties, tags=properties['tags'])
         by_account.setdefault(resource.ref.place.account.casefold(), []).append(resource)
-    decider = Decider(replace(earlier.results.run, version=version), rules, catalog, objects)
+    decider = Decider(replace(earlier.results.run, version=version), rules, catalog)
     partition = earlier.results.account.partition
     scopes = []
     for scope in earlier.details.scopes:
         place = Place('azure', scope.id, partition=partition)
-        collected = (gap for gap in scope.gaps if gap.reason != NOT_COLLECTED)  # Those of the earlier profile.
-        gaps = (*collected, *_gaps(place, scope.services, missing))
+        gaps = (*scope.gaps, *_gaps(place, scope.services, missing))
         found = tuple(by_account.pop(scope.id.casefold(), ()))
         scopes.append(decider.decide(place, scope.services, Inventory(found, gaps), scope.limited))
     if by_account:

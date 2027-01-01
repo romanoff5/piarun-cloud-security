@@ -20,7 +20,7 @@ from piarun.rules.azure import AzureProfile, rules as azure_rules
 from piarun.rules.azure.defender import AssessmentPolicy
 from piarun.rules.azure.monitor import AlertRequirement
 from piarun.scan.azure.catalogue import AZURE_CATALOG
-from piarun.scan.azure.profile_objects import NamedObject, check_identifiers, every_form, is_identifier, named_objects
+from piarun.scan.azure.profile_objects import NamedObject, check_identifiers, every_form, named_objects
 
 
 FORMAT, FORMAT_VERSION = 'piarun-azure-rule-profile', 1
@@ -28,7 +28,7 @@ FIELDS = {'format': str, 'format_version': int, 'name': str, 'version': str, 'se
 LIMITS = Limits(size=2 ** 20, depth=10)
 LONGEST_AGE = 3650  # Days.
 _NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9 ._-]{0,99}')
-# A rule that could never decide without an optional read. Each one needs a permission, so the file has to ask for it.
+# A setting whose every rule needs an optional read to decide. Each read needs a permission, so the file has to ask for it.
 _NEEDED = {'conditional_access_policy_ids': {'aad.conditional_access'},
            'directory_role_template_ids': {'aad.role_assignments', 'aad.role_definitions'}}
 
@@ -45,7 +45,7 @@ class RuleProfile:
 
     @property
     def objects(self) -> tuple[NamedObject, ...]:
-        """Azure objects that a requirement names. One that was not collected is a gap."""
+        """Azure objects that a requirement names. See missing_objects()."""
         return tuple(named_objects(self.document['settings']))
 
     def rules(self, time: str, subscriptions: Iterable[str] = ()) -> tuple[Rule, ...]:
@@ -128,7 +128,7 @@ class _Settings:
     def _value(self, name: str, baseline: Any, value: Any, where: str) -> Any:
         if dataclasses.is_dataclass(baseline):
             return self.read(baseline, value, where)
-        if is_identifier(name):
+        if name.endswith('_ids'):
             found = check_identifiers(name, value, where)
             return every_form(found, self.subscriptions) if name == 'privileged_arm_role_ids' else found
         if name.endswith('_ports'):
@@ -177,6 +177,6 @@ def _alerts(value: Any, where: str) -> tuple[AlertRequirement, ...]:
         place = f'{where}[{number}]'
         _exactly(one, names, place)
         fields = {name: typed(one[name], str, f'{place}.{name}') for name in names}
-        check_identifiers('alert_scope', [fields['scope']], f'{place}.scope')
+        check_identifiers('activity_alerts', [fields['scope']], f'{place}.scope')
         found.append(_made(AlertRequirement, place, **fields))
     return tuple(found)

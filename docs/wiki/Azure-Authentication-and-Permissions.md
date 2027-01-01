@@ -14,7 +14,8 @@ Both were tested offline with synthetic answers only, and not against a live ten
 | Rules | The historical ruleset | 28 rules, and 36 more with a [rule profile](#rule-profile) |
 | Missing evidence | Not always recorded | A gap in the report for each read that failed or is not supported |
 
-To go back, leave `--adapter piarun` out. The reports have different names, so neither route replaces files of the other.
+To go back, leave `--adapter piarun` out. The default names of the reports differ, so neither route replaces files of the other. With `--report-name`,
+use different names yourself.
 
 # Independent route
 
@@ -77,11 +78,14 @@ Use it with `--rule-profile FILE`. The [example](../azure/rule-profile-example.j
 [list of rules](../../.scratch/pci-09a/coverage.md#policy-dependent-rules) says which setting turns on which rule.
 
 - An unknown name or value ends the command with 102 before anything is read.
-- Name objects by their full identifier. A built-in Azure role is named by its GUID. An object that is named and was not collected is a gap, and the
-  command ends with 200, so that a typing error does not look like a met requirement.
-- Conditional Access and directory roles need their `optional_reads`, because each one needs a further permission.
+- Name objects by their full identifier, and Azure roles by their GUID. An object that is named and not found is a gap, and the command ends with 200.
+  If its subscription or service was not assessed, it is a gap too, the command only warns, and the exit code stays. So look at the missing evidence:
+  a typing error in a subscription ID looks the same. With `--strict-completeness`, both give 201.
+- Conditional Access and directory roles need their `optional_reads`, because each one needs a further permission. `privileged_arm_role_ids` works
+  without one for active assignments; eligible ones are incomplete without `rbac.eligible_assignments`.
 - `tcp_admin_ports` replaces the ports 22 and 3389 of the baseline. Repeat them if you add others.
-- The report keeps the whole file. `--local` evaluates the saved evidence again by the same profile, and takes another one only with `--force`.
+- The report keeps the whole file. `--local` evaluates the saved evidence again by the same profile, and takes another one only with
+  `--force`. To return to the baseline, give a profile with empty `settings`.
 
 ## Limits
 

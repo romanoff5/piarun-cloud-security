@@ -22,10 +22,13 @@ MATRIX, ROLE = FOLDER / 'PERMISSIONS.md', FOLDER / 'piarun-azure-reader-role.jso
 SCOPE = '/subscriptions/SUBSCRIPTION_ID'
 HEAD = """# Permissions of the independent Azure route
 
-Written by `tools/azure_permissions.py` from the declared reads of the collectors. Do not edit it by hand. How to grant the permissions is in
-the [guide](../wiki/Azure-Authentication-and-Permissions.md). The installed `scout azure` command uses the earlier route, which needs others.
+Written by `tools/azure_permissions.py` from the declared reads of the collectors. Do not edit it by hand.
+How to grant the permissions is in the [guide](../wiki/Azure-Authentication-and-Permissions.md). The installed `scout azure`
+command uses the earlier route, which needs others. The names of the actions and Graph permissions were compared with the
+documentation of Microsoft on 2027-01-01. No request was made to a live tenant.
 
-Every request is a `GET`. The route reads no secret, key, connection string or application setting, and no content of a storage account or database.
+Every request is a `GET`. The route reads no secret, key, connection string or application setting, and no content of a
+storage account or database.
 """
 
 
@@ -59,12 +62,12 @@ def matrix():
     parts = [HEAD,
              '## Azure Resource Manager\n\nThe [custom role](piarun-azure-reader-role.json) has exactly these actions.\n',
              _table(names, foundation + _reads(False, False)),
-             '## Azure Resource Manager, only with a rule profile\n\nNot in the role. Add an action if the profile lists its read in '
-             '`optional_reads`.\n', _table(names, _reads(False, True)),
+             '## Azure Resource Manager, only with a rule profile\n\nNot in the role. Add an action if the profile lists its '
+             'read in `optional_reads`.\n', _table(names, _reads(False, True)),
              '## Microsoft Graph\n\nFor the service `aad`. These are granted to an application and not by an Azure role.\n',
              _table(names, _reads(True, False)),
              '## Microsoft Graph, only with a rule profile\n', _table(names, _reads(True, True)),
-             '## What the route does not read\n\nNo permission closes these gaps. Every report lists them.\n',
+             '## What the route does not read\n\nNo permission closes these gaps. A report lists those of its services.\n',
              _table(['Evidence', 'Reason'], gaps)]
     return '\n'.join(parts)
 

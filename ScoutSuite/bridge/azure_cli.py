@@ -19,6 +19,7 @@ from piarun.model import GapStatus
 from piarun.providers.azure import AzureError, AzureHttpTransport, CredentialMode, CredentialOptions, SubscriptionScope
 from piarun.providers.azure.collectors.provider import CollectorDependencies, CollectorOptions
 from piarun.scan.azure import AZURE_CATALOG, AzureSource
+from piarun.scan.azure.profile_objects import NOT_ASSESSED, NOT_COLLECTED
 from piarun.scan.azure.rule_profile import load_profile
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY, __version__
 from ScoutSuite.bridge import azure_report
@@ -120,7 +121,8 @@ def _again(args, profile):
 
 def _now(args, profile, dependencies, transport):
     options = CollectorOptions(AZURE_CATALOG, profile.optional_reads if profile else frozenset())
-    source, wanted = _guarded(AUTHENTICATION, 'Authentication or selection is not usable', _identity, args, options, dependencies)
+    source, wanted = _guarded(AUTHENTICATION, 'Authentication or selection is not usable', _identity, args, options,
+                              dependencies)
     files = _files(args, args.report_name or f'azure-tenant-{wanted.tenant_id}-piarun')
     if not args.force_write and (existing := files.existing()):
         raise Refused(PREPARATION, f'{existing[0]} exists; use --force or another --report-name')
@@ -161,7 +163,7 @@ def _identity(args, options, dependencies):
     mode, = (mode for mode, chosen in modes.items() if chosen)
     secret = args.client_secret
     if mode is CredentialMode.SERVICE_PRINCIPAL and secret is None and sys.stdin.isatty():
-        secret = getpass.getpass('Client secret (not shown): ')  # In an argument, other users of the computer could read it.
+        secret = getpass.getpass('Client secret (not shown): ')  # Others on the computer could read an argument.
     credential = CredentialOptions(mode, args.tenant_id, args.client_id, secret, args.file_auth)
     source = AzureSource(credential, options, dependencies)
     return source, SubscriptionScope(source.credential.tenant_id, tuple(args.subscription_ids), args.all_subscriptions)
@@ -177,6 +179,8 @@ def _outcome(report, strict):
     """Declared limits of the collectors are always there. Other gaps are errors of this run, as in the earlier route."""
     if unapplied := sum(not one.item for one in report.details.exceptions):
         console.print_warning(f'{unapplied} exceptions were not applied; the report says why')
+    if missing := sum(gap.reason in (NOT_ASSESSED, NOT_COLLECTED) for gap in report.results.inventory.gaps):
+        console.print_warning(f'{missing} objects of the rule profile were not assessed or not found; the report names them')
     if not report.results.is_complete:
         console.print_warning('The assessment is incomplete; the report lists the missing evidence')
         if strict:

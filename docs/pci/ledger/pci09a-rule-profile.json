@@ -5,7 +5,10 @@
   "kind": "component",
   "files": [
     "piarun/scan/azure/profile_objects.py",
+    "piarun/scan/azure/profile_report.py",
     "piarun/scan/azure/rule_profile.py",
+    "tests/contract/azure_profile_cases.py",
+    "tests/contract/test_azure_profile_objects.py",
     "tests/contract/test_azure_rule_profile.py"
   ],
   "sources": [
@@ -27,7 +30,7 @@
   ],
   "decisions": [
     "An unknown name or value is an error, because a requirement that nobody checks would look like one that is met.",
-    "A named object that was not collected is a gap, so that a wrong identifier cannot make a finding look clean.",
+    "Named objects are compared once with all assessed scopes. One that is missing is a gap of the rules that its setting turns on, so that a wrong identifier cannot make a finding look clean.",
     "The report keeps the whole file. A replay uses it, and another profile needs --force.",
     "No rule text or condition was written or changed. The built-in roles of a profile are given to the rule in every form that ARM documents."
   ],
@@ -40,6 +43,6 @@
     "level": "inherited-source",
     "detail": "The session had read the Azure part of the inherited command-line parser. It opened no inherited rule file, collector or template."
   },
-  "reviewer": "pending (ticket 29)",
+  "reviewer": "A separate agent without a part in the code reviewed 1b79424d0 on 2027-01-01: accept with fixes. Its eight findings are repaired; see .scratch/pci-09a/issues/29-independent-review.md.",
   "limits": "Offline only. Management group scopes cannot be selected in a file. One file for each run."
 }

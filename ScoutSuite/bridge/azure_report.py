@@ -5,13 +5,15 @@ from pathlib import Path
 
 from piarun.contracts.azure import read_tenant_report, write_tenant_report
 from piarun.contracts.payload import read_exceptions as read_entries
-from piarun.model import GapStatus, Place, Run, freeze
+from piarun.model import GapStatus, Place, Run
 from piarun.providers.azure import PUBLIC, AzureCredential, AzureHttpTransport, AzureOperations, select_subscriptions
 from piarun.providers.contract import Selection
 from piarun.report.azure import AzurePage
 from piarun.scan.azure import AssessmentRequest, assess_azure
 from piarun.scan.azure.catalogue import ENTRA
 from piarun.scan.azure.exceptions import check_entries, with_exceptions
+from piarun.scan.azure.profile_objects import NOT_COLLECTED
+from piarun.scan.azure.profile_report import with_profile
 from piarun.scan.azure.replay import replay, replayed_report
 from piarun.scan.azure.rule_profile import check_profile
 from piarun.scan.azure.tenant_report import tenant_report
@@ -76,15 +78,13 @@ async def assess(source, wanted, request, transport=AzureHttpTransport, profile=
     async with AzureOperations(credential, transport(), dependencies.limits, sleep=dependencies.sleep) as operations:
         selected = await select_subscriptions(operations, wanted)
     _check_sign_in(selected)
-    assessment = await assess_azure(source, selected, request.with_profile(profile, selected))
+    if profile is not None:
+        names = [account.subscription_id for account in selected.accounts]
+        request = dataclasses.replace(request, rules=profile.rules(request.run.time, names))
+    assessment = await assess_azure(source, selected, request)
     tenant = Place('azure', wanted.tenant_id, partition=PUBLIC.name)
-    return Made(_with_profile(tenant_report(assessment, tenant, request.run), profile), assessment.scopes)
-
-
-def _with_profile(report, profile):
-    """The report keeps the whole file, so that a replay decides by the same requirements."""
-    document = freeze({} if profile is None else profile.document)
-    return dataclasses.replace(report, details=dataclasses.replace(report.details, rule_profile=document))
+    report = tenant_report(assessment, tenant, request.run)
+    return Made(with_profile(report, assessment.scopes, profile), assessment.scopes)
 
 
 def _check_sign_in(selected):
@@ -100,7 +100,8 @@ def read_nothing(made):
     Role definitions do not count, because Azure has the same built-in ones in every subscription.
     """
     scopes = [scope for scope in made.scopes if ENTRA not in scope.services] or made.scopes
-    failed = any(gap.status is not GapStatus.UNSUPPORTED for gap in made.report.results.inventory.gaps)
+    failed = any(gap.status is not GapStatus.UNSUPPORTED and gap.reason != NOT_COLLECTED
+                 for gap in made.report.results.inventory.gaps)
     objects = (resource for scope in scopes for resource in scope.inventory.resources)
     return failed and all(resource.ref.kind == 'role_definition' for resource in objects)
 
@@ -120,8 +121,8 @@ def assess_again(files, version, given=None, replace=False):
     else:
         scopes = (scope['id'] for scope in payload['azure_details']['scopes'])
         rules = profile.rules(payload['last_run']['time'], scopes)
-        replayed = replay(payload, version, rules, objects=profile.objects)
-    return Made(_with_profile(replayed_report(replayed), profile), replayed.scopes)
+        replayed = replay(payload, version, rules)
+    return Made(with_profile(replayed_report(replayed), replayed.scopes, profile), replayed.scopes)
 
 
 def read_exceptions(path):

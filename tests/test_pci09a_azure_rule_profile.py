@@ -64,11 +64,33 @@ def test_a_report_of_the_baseline_gets_a_profile_only_with_force(tmp_path, comma
     assert SHARED_KEY in found(tmp_path)
 
 
-def test_an_object_that_is_not_there_is_an_error_until_the_profile_changes(tmp_path, command):
-    wrong = profile_file(tmp_path, {'infrastructure': {'compute': {'cmk_disk_ids': [DISK]}}}, 'wrong')
-    assert command('--services', 'virtualmachines', '--rule-profile', wrong) == 200
-    assert replay(tmp_path / 'report') == 200
-    assert replay(tmp_path / 'report', '--rule-profile', profile_file(tmp_path, {}, 'empty'), '--force') == 0
+def disk_profile(folder, identity, name):
+    return profile_file(folder, {'infrastructure': {'compute': {'cmk_disk_ids': [identity]}}}, name)
+
+
+def test_a_replay_names_the_missing_objects_of_the_present_profile_only(tmp_path, command):
+    report = tmp_path / 'report'
+    assert command('--services', 'virtualmachines', '--rule-profile', disk_profile(tmp_path, DISK, 'one')) == 200
+    assert replay(report) == 200
+    assert replay(report, '--rule-profile', disk_profile(tmp_path, DISK + '-two', 'two'), '--force') == 200
+    for content in contents(report).values():
+        assert b'rule_profile.cmk_disk_ids:' + DISK.encode() + b'"' not in content
+    page = (report / f'{NAME}.html').read_text(encoding='utf-8')
+    assert f'rule_profile.cmk_disk_ids:{DISK}-two' in page
+    assert replay(report, '--rule-profile', profile_file(tmp_path, {}, 'empty'), '--force') == 0
+    assert all(b'azure_profile_object' not in content for content in contents(report).values())
+
+
+def test_a_missing_object_is_no_failed_read_that_keeps_an_earlier_report(tmp_path, command):
+    """The last disk was deleted. Every read was answered, so the command does not end with 104."""
+    arguments = ('--services', 'virtualmachines', '--rule-profile', disk_profile(tmp_path, DISK, 'one'))
+    assert command(*arguments) == 200
+    assert command(*arguments, '--force') == 200
+
+
+def test_the_command_says_that_an_object_was_not_assessed(tmp_path, command, capfd):
+    assert command('--services', 'storageaccounts', '--rule-profile', disk_profile(tmp_path, DISK, 'one')) == 0
+    assert '1 objects of the rule profile were not assessed or not found' in ''.join(capfd.readouterr())
 
 
 def test_a_file_that_cannot_be_used_ends_the_command_before_a_request(tmp_path, command, capfd):

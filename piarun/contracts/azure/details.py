@@ -1,7 +1,7 @@
 """The field azure_details: scopes, references, declared reads, exceptions and the rule profile.
 
-Schema 1 has no place for them. Version 2 has a rule profile. An earlier program refuses it, because it would silently leave out
-the findings that the profile asks for. A report of the baseline is version 1, as before.
+Schema 1 has no place for them. Version 2 has a rule profile. An earlier program refuses it, because it would silently leave
+out the findings that the profile asks for. A report of the baseline is version 1, as before.
 """
 from __future__ import annotations
 
@@ -124,7 +124,8 @@ def to_json(details: AzureDetails) -> dict[str, Any]:
     flat = {name: [dataclasses.asdict(record) for record in getattr(details, name)]
             for name in ('references', 'reads', 'exceptions')}
     profile = {'rule_profile': thaw(details.rule_profile)} if details.rule_profile else {}
-    return {'version': WITH_PROFILE if profile else VERSION, **profile, 'tenant_id': details.tenant_id, 'replayable': details.replayable, 'replayed': details.replayed,
+    return {'version': WITH_PROFILE if profile else VERSION, **profile,
+            'tenant_id': details.tenant_id, 'replayable': details.replayable, 'replayed': details.replayed,
             'scopes': [_scope_out(scope) for scope in details.scopes],
             'selection_gaps': [_gap_out(gap) for gap in details.selection_gaps], **flat,
             'disputed': [{'path': one.path, 'properties': thaw(one.properties)} for one in details.disputed]}
