@@ -73,8 +73,12 @@ def broken_declarations(page):
     check('Region: eu-west-1' in text_of(page, TOPICS), 'no page without the file of the declarations')
 
 
-# Days since a moment of the scan. The two reports are some seconds apart.
-AGE = re.compile(r'\d+\.\d{3,}')
+# The time since a moment of the scan: days, or a rounded age with its name in front. The two reports are some seconds apart.
+AGE = re.compile(r'\d+\.\d{3,}|(?P<name>; age (?:hours|\(min(?:utes)?\)): )\d+(?:\.\d+)?')
+
+
+def without_ages(text):
+    return AGE.sub(lambda age: (age['name'] or '') + 'some time', text)
 
 
 def same_from_server(made, results, types):
@@ -90,7 +94,7 @@ def same_from_server(made, results, types):
             if limited:
                 page.route('**/full?key=*topics', lambda route: route.fulfill(status=413))
             for path in types if not limited else [path for path in types if path in (TOPICS, *storage_types())]:
-                texts = [AGE.sub('days', text_of(tab, path)) for tab in (page, file)]
+                texts = [without_ages(text_of(tab, path)) for tab in (page, file)]
                 equal(texts[0], texts[1], f'{path} from the server')
             if not limited and TOPICS in types:
                 names_from_server(page, results)
