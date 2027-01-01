@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Storage and database pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated into local `main` at `9f710e366`, not pushed.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-4), step 4, E-106, on the branch `ticket-42-storage`. AWS only: S3 buckets, DynamoDB tables, and the types of ElastiCache, RDS and Redshift, 13 in all. Integrated at `9f710e366` and published with steps 1 to 3 as a checkpoint, with `[skip ci]` on request of the owner.
 - Before: these pages come from the former templates. After: from declarations, with "All fields" and CSV and JSON of `piarun`. No collector, rule, permission or field of the results changes. Azure, Google Cloud and the other providers keep their pages; their reports have two more script files.
 - No field that a reader sees today is lost; a program compares them. The owner has approved the twelve visible differences (E-110). They are in the ticket.
 - 1,500 resources: RDS and S3 as fast as before, no clear difference for DynamoDB and Redshift, ElastiCache clusters about a fifth slower (5.4 s instead of 4.5 s). No limit was raised.
@@ -69,7 +69,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## CSV and JSON of the first four resource pages (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-3), step 3, decision G of E-106, on the branch `ticket-42-files`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. In `main`.
 - Before: the former scripts made the files of every page. After: `piarun` makes those of a type with a declaration. Rows, columns and values are the same; a program compares them.
 - If a part does not arrive from the report server, there is no file, and the message names the part.
 - The owner approved two differences (E-109), each in its own commit: the file name says the type and the Region, and each resource has its Region and VPC.
@@ -79,7 +79,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## The first four resource pages of `piarun` (2027-01-01)
 
-- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. Not pushed and not in `main`.
+- [Ticket 42](.scratch/pci-01r/issues/42-resource-renderer.md#result-of-step-2), step 2, E-106, on the branch `ticket-42-renderer`. AWS only: SQS queues, SNS topics, EBS snapshots, RDS subnet groups. In `main`.
 - Before: every resource page comes from the former templates. After: a type with a declaration is drawn by `piarun`, all others as before. No collector, rule, permission or field of the results changes.
 - No field that a reader sees today is lost; a program compares them. The section "All fields" shows the rest. A value that could not be read says "Not read" and no longer looks empty, "False" or "0".
 - The owner has approved the twelve visible differences (E-108). They are in the ticket.

@@ -138,9 +138,10 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
-- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In local `main` at `9f710e366`, not pushed. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
-- **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. Not pushed, not in `main`. See [Result of step 3](#result-of-step-3).
-- **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. Not pushed, not in `main`. See [Result of step 2](#result-of-step-2).
+- **Checkpoint, 2027-01-01:** steps 1 to 4 are published in `main` on GitHub, with the decisions E-106 and E-108 to E-110. The owner asked for it, with `[skip ci]`. Steps 5 to 10 are open, so the ticket stays open. The full suite, Linux and the reference images have not run for step 4. None of the 17 views of the reference images shows a page that steps 2 to 4 changed. [Interfaces for ticket 43](#interfaces-for-ticket-43).
+- **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In `main` at `9f710e366`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).
+- **Step 3, done 2027-01-01,** on the branch `ticket-42-files`. In `main`. See [Result of step 3](#result-of-step-3).
+- **Step 2, done 2027-01-01,** on the branch `ticket-42-renderer`. In `main`. See [Result of step 2](#result-of-step-2).
 - **Step 1, done 2027-01-01,** on the branch `ticket-42-plan`.
   - `tests/pages` writes reports with content for 147 of the 150 types, and `tests/test_report_page_types.py` fails for a type without content, without a reason or without a field list.
   - `tests/data/page-fields.json` has the field list of each of the 147 pages. `python -B -m tests.pages.fields` compares today's pages with it in about a minute; `--record` writes it again.
@@ -168,6 +169,24 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 | EFS file systems | They are stored as `filesystems`, and the menu has `file_systems`. The entry is hidden | The file systems are in the results file and on no page |
 
   The other three are not repaired. The owner decides about them.
+
+## Interfaces for ticket 43
+
+What `piarun/report/viewer/js` offers to draw a resource, as of the checkpoint. All are on `Piarun`. They need `dom.js`, `results.js` and `declarations.js`, and no former script.
+
+| Function | What it does |
+|---|---|
+| `isDeclared(provider, type)`, `declarationOf(provider, type)` | Whether a type has a declaration, and the checked declaration. The second one throws if it is damaged |
+| `groupsOf(type, resourceSource(results, stored))` | The resources of a type by place, from the file or from the report server (`stored` is `"db"`). Each one is `{key, fields, places, path, href}` |
+| `resourceSections(resource, declaration, {rules, results})` | The elements of one resource: its sections, and "All fields" at the end. `rules` is `declaration.unread` |
+| `drawResources({path, type}, element, results)` | The whole page of a type, a place or a single resource. Gives the resources that it shows |
+| `resourceFile(page, resources, format)` | `{name, text, media}` of a CSV or JSON file with these resources |
+| `shownValue`, `note`, `unread`, `isUnread`, `valueAt`, `isEmpty`, `isMissing` | One value, and the words for a value that is missing, empty or not read |
+
+- **Use it for the resources of a finding:** `resourceSections` takes any resource with `fields` and `places`, so a finding page does not need `drawResources`.
+- **Not there yet:** nothing marks the field that a finding is about. A list of items that spans several types has no function either.
+- **Will change in step 5:** `withOtherParts` and `link` are internal. Their arguments change, and `context` gets one more entry. Call them only through `resourceSections` and `drawResources`.
+- **133 of 150 types have no declaration yet.** A finding page needs the former pages for them until step 8.
 
 ## Result of step 2
 
