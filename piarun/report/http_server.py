@@ -11,6 +11,7 @@ from piarun.contracts.checks import SchemaError
 from piarun.contracts.sqlite import open_results
 from piarun.report.http_data import DATA_ROUTES, ResponseError, result_response
 from piarun.report.http_files import ReportFiles
+from piarun.report.kept_results import KeptResults
 
 
 WORKERS = 5
@@ -40,7 +41,7 @@ class _ReportHandler(BaseHTTPRequestHandler):
         route = path[len(PREFIX):]
         files = self.server.files
         if route in DATA_ROUTES:
-            return 'application/json; charset=utf-8', result_response(files.database, route, query)
+            return 'application/json; charset=utf-8', result_response(files.database, route, query, self.server.results)
         return files.response(route)
 
     def _respond(self, status, media_type, body):
@@ -90,7 +91,7 @@ class _ReportServer(ThreadingHTTPServer):
 
     def __init__(self, address, port, files):
         self.address_family = socket.AF_INET6 if address.version == 6 else socket.AF_INET
-        self.files = files
+        self.files, self.results = files, KeptResults()
         self._workers = BoundedSemaphore(WORKERS)
         super().__init__((str(address), port), _ReportHandler)
         literal = f'[{address}]' if address.version == 6 else str(address)

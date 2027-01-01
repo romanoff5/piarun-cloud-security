@@ -94,6 +94,17 @@ def _paging(client):
     assert len(json.dumps(metadata)) < 4000
 
 
+def _parts(client):
+    """A value above the limit arrives in parts. One text above the limit is refused and not cut."""
+    part = client.data('part', key='services¤ec2', start=0)
+    assert part['kind'] == 'object' and part['large'] == 'oversized' and part['next'] == 6
+    names = [name for name, _ in part['entries']]
+    assert names == ['instances_count', 'findings', 'instances', 'scalars', 'large'] and len(part['entries'][2][1]) == 2400
+    assert client.data('part', key='services¤ec2', start=6) == {'entries': [], 'next': None, 'kind': 'object'}
+    client.request('part', {'key': 'services¤ec2¤oversized¤payload', 'start': 0}, expected=413)
+    client.request('part', {'key': 'services¤ec2', 'start': 0}, expected=403, headers={'Sec-Fetch-Site': 'cross-site'})
+
+
 def _boundaries(client):
     oversized = 'services¤ec2¤oversized'
     client.request('full', {'key': oversized}, expected=413)
@@ -121,6 +132,7 @@ def run_http_checks():
         with running(database) as server:
             client = Client(server.server_port)
             _paging(client)
+            _parts(client)
             _boundaries(client)
             with ThreadPoolExecutor(max_workers=12) as browser:
                 bodies = browser.map(client.request, ['inc-piarun/sample.js'] * 24)

@@ -3,7 +3,7 @@
  * is asked for them, and only if the page needs them. */
 globalThis.Piarun ??= {}
 {
-    const {ask, below, inTurn, isMissing, partPath, valueAt} = Piarun
+    const {askAll, below, inTurn, isMissing, partPath, valueAt} = Piarun
 
     const everyField = fields => (fields ?? []).flatMap(field => [field, ...everyField(field.fields)])
     const fieldsOf = ({sections}) => sections.flatMap(({fields}) => everyField(fields))
@@ -40,17 +40,16 @@ globalThis.Piarun ??= {}
 
     const withPart = (node, [name, ...rest], value) => ({...node, [name]: rest.length ? withPart(below(node, name), rest, value) : value})
 
-    /** {results: with the parts that the page needs, homes: {path of a place: its name}}. A part that is too large for the server
-     *  stays away, and its IDs have no names. */
+    /** {results: with the parts that the page needs, homes: {path of a place: its name}}. */
     async function withOthers(results, declaration, groups, stored) {
         const homes = homePaths(declaration, groups), nameOf = home => [...home, 'name']
         if (stored !== 'db') return {results, homes: new Map(homes.map(home => [home.join('.'), nameOf(home).reduce(below, results)]))}
         const paths = partsFor(declaration, groups)
-        const parts = await inTurn(paths, path => ask('full', path, true))
-        const names = await inTurn(homes, home => ask('full', nameOf(home), true))
+        const parts = await inTurn(paths, path => askAll(path, true))
+        const names = await inTurn(homes, home => askAll(nameOf(home), true))
         return {
-            results: paths.reduce((all, path, number) => parts[number].data === undefined ? all : withPart(all, path, parts[number].data), results),
-            homes: new Map(homes.map((home, number) => [home.join('.'), names[number].data]))}
+            results: paths.reduce((all, path, number) => parts[number] === undefined ? all : withPart(all, path, parts[number]), results),
+            homes: new Map(homes.map((home, number) => [home.join('.'), names[number]]))}
     }
 
     Object.assign(Piarun, {withOthers})

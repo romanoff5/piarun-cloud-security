@@ -1,0 +1,43 @@
+{
+  "component": "Large reports: answers of the report server in parts",
+  "ticket": ".scratch/pci-01r/issues/46-large-reports.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/report/kept_results.py",
+    "piarun/report/viewer/js/stored_results.js"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/46-large-reports.md",
+      "used_for": "Loading in parts, nothing cut, unchanged limits, search and counts over everything"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/report/http_data.py, piarun/contracts/sqlite.py, piarun/report/viewer/js/resource_data.js and results.js (befb0dda7)",
+      "used_for": "Routes, limits and questions of the report server"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Reports with 300, 1,500 and 6,000 synthetic resources in a browser, from a file and from the report server",
+      "used_for": "Which answers are refused, and what takes long"
+    }
+  ],
+  "decisions": [
+    "A new question, \"part\", answers with as many entries as fit. The limit of 8 MiB and the limits for a field of the database stay.",
+    "An entry that is too large alone is only named, and the viewer asks for its parts. A single value above the limit is an error that names it.",
+    "The report server keeps the decoded fields of its one report and reads the file again if it has changed."
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 46, the named files of piarun and measurements with synthetic reports"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only. In step 3 an error of the browser driver showed the name of one function and a line number of the former script for files; the script was not opened In step 4 the same holds for the pages of storage and databases. One search printed the names of two former scripts and the single lines in them that name external_attack_surface; the lines were only used to see that this page is not one of the types of the step. Of ScoutSuite/core/server.py the session read the handlers for data, full and single items, to know what they answer In steps 5 to 9 the session also saw names of files in html/partials and html/summaries, and read the 76 own templates named in the sources. No inherited template, script or style was opened. One inherited sentence about domains was seen on a page and left out."
+  },
+  "reviewer": "pending",
+  "limits": "The owner has not accepted ticket 46 yet."
+}

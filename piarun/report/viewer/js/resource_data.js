@@ -8,11 +8,7 @@
  */
 globalThis.Piarun ??= {}
 {
-    const {isObject} = Piarun
-
-    const SEPARATOR = '¤'  // Between the names in a question to the report server.
-    const TOO_LARGE = 413, NOT_THERE = 404
-    const AT_ONCE = 6  // Questions to the report server.
+    const {ask, askAll, isObject} = Piarun
 
     /** What has names below it. Reading a name that is not there gives undefined, also for names that every object has. */
     /** What an object has under a name, or a list at a number. */
@@ -24,35 +20,6 @@ globalThis.Piarun ??= {}
         list: async path => path.reduce(below, results),
     })
 
-    /** optional: whether the results can be without this path. Then there is no data. */
-    async function ask(question, path, optional = false) {
-        const fail = problem => { throw new Error(`The report server ${problem} for ${path.join('.')}.`) }
-        const answer = await fetch(`${question}?key=${encodeURIComponent(path.join(SEPARATOR))}`).catch(() => fail('did not answer'))
-        if (answer.status === TOO_LARGE) return {tooLarge: true}
-        if (optional && answer.status === NOT_THERE) return {}
-        if (!answer.ok) fail(`answered with ${answer.status}`)
-        const {data} = await answer.json().catch(() => fail('sent a damaged answer')) ?? {}
-        return data === undefined ? fail('sent no data') : {data}
-    }
-
-    /** The answers to questions in the order of the questions. Only a few are asked at the same time. */
-    async function inTurn(list, action) {
-        const answers = []
-        for (let start = 0; start < list.length; start += AT_ONCE) {
-            answers.push(...await Promise.all(list.slice(start, start + AT_ONCE).map(action)))
-        }
-        return answers
-    }
-
-    /** Every resource alone, if all of them together are too large for one answer. */
-    async function oneByOne(path, names) {
-        return Object.fromEntries(await inTurn(names, async name => {
-            const {data, tooLarge} = await ask('full', [...path, name])
-            if (tooLarge) throw new Error(`The resource ${[...path, name].join('.')} is too large for the report server.`)
-            return [name, data]
-        }))
-    }
-
     const fromServer = {
         async names(path) {
             const {data} = await ask('data', path)
@@ -62,8 +29,7 @@ globalThis.Piarun ??= {}
         async list(path) {
             const names = await fromServer.names(path.slice(0, -1))
             if (!names.includes(path.at(-1))) return undefined
-            const {data, tooLarge} = await ask('full', path)
-            return tooLarge ? oneByOne(path, await fromServer.names(path)) : data
+            return askAll(path)
         },
     }
 
@@ -107,5 +73,5 @@ globalThis.Piarun ??= {}
 
     const resourceSource = (results, stored) => stored === 'db' ? fromServer : fromFile(results)
 
-    Object.assign(Piarun, {addressOf, ask, below, groupsOf, inTurn, partPath, resourceSource, singleGroup})
+    Object.assign(Piarun, {addressOf, below, groupsOf, partPath, resourceSource, singleGroup})
 }

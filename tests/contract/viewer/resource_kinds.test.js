@@ -4,7 +4,7 @@ const {test} = require('node:test')
 const {document, linksOf, textOf} = require('./fake_document.js')
 const {load, plain} = require('./load.js')
 
-const SCRIPTS = ['results', 'dom', 'declarations', 'resource_data', 'resource_others', 'resource_values', 'resource_fields',
+const SCRIPTS = ['results', 'stored_results', 'dom', 'declarations', 'resource_data', 'resource_others', 'resource_values', 'resource_fields',
     'resource_tables', 'resource_sections']
 const viewer = load(SCRIPTS, {document, encodeURI})
 const USERS = 'services.iam.users', SUBNETS = 'services.vpc.regions.id.vpcs.id.subnets'

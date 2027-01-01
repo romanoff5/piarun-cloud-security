@@ -138,13 +138,23 @@ def places(page, results):
         equal([(row['Region'], row['VPC'], row['ARN']) for row in found], expected, 'the places of the resources')
 
 
+def _last_alone(route):
+    """The answer of the server, as if its last entry were too large for it."""
+    answer = route.fetch()
+    part = answer.json()['data']
+    *entries, (last, _) = part['entries']
+    route.fulfill(response=answer, json={'data': {**part, 'entries': entries, 'large': last}})
+
+
 def without_a_part(page):
     """An answer that is too large is asked for in parts. If one of them fails, there is no file, and the message names it."""
     whole = saved(page, TOPICS)
     last = page.evaluate("async () => (await (await fetch('data?key=services¤sns¤regions¤eu-west-1¤topics')).json()).data.keys.at(-1)")
     page.route('**/full?key=*topics', lambda route: route.fulfill(status=413))  # The former pages give up here.
     equal(saved(page, TOPICS), whole, 'the files of an answer that is too large')
-    page.route(f'**/full?key=*{last}', lambda route: route.fulfill(status=500))
+    page.route('**/part?key=*topics&start=0', _last_alone)
+    equal(saved(page, TOPICS), whole, 'the files of a resource that is too large')
+    page.route(f'**/part?key=*{last}&start=0', lambda route: route.fulfill(status=500))
     files = saved(page, TOPICS)
     text = page.locator('#report-page').inner_text()
     equal(files, {}, 'a file without one of its resources')
