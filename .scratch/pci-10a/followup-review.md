@@ -39,7 +39,7 @@ No such path was found.
 
 ## What still blocks the integration
 
-1. [Ticket 49](../pci-01r/issues/49-aws-gate.md), the AWS gate, is open. Before it come 42, 43, 44, 45, 46, 47 and [48](../pci-01r/issues/48-two-distributions.md).
+1. [Ticket 49](../pci-01r/issues/49-aws-gate.md), the AWS gate, is open. Before it come 42, 43, 46, 47 and [48](../pci-01r/issues/48-two-distributions.md).
 2. The licence question of the [compatibility matrix](compatibility-v1.md#dependency-licensing-and-advisories): GPL-2.0-only code together with the Apache-2.0 SDK.
 3. Registration, CLI, report format, restoration of old reports, and formal review: [PCI-10A.14](issues/14-reporting.md), [.15](issues/15-review.md), [.16](issues/16-switch.md).
 
@@ -51,3 +51,8 @@ Chromium 153.0.8010.12 and the private wheel with 130 entries. The full suite ru
 
 Offline CI on GitHub, Linux and Windows, full suite and every gate: [`2d0677cce`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53154237137) with the SDK pin,
 and [`fcde574a5`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53155760316), which contains PCI-10A.31 and `main` at `10e2a9d1c`. Both passed.
+
+[`0794b5a2a`](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53161105806), with PCI-10A.32 and `main` at `2cdcf4d86`: Windows passed. On Linux all
+10,405 tests and every other gate passed, but the lint gate failed on the record of inherited lines: PCI-08 has 955, and the record says 957. That comes from
+`main`, whose [own run](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53160741565) fails with the same line. This branch changes no inherited line.
+The gate stops there, so the checks of rule texts and of compared rules ran on the owner's computer only, and passed. The branch needs a green run after the repair.
