@@ -1,0 +1,46 @@
+{
+  "component": "Tests of the page of a report",
+  "ticket": ".scratch/pci-01r/issues/41-viewer-shell.md",
+  "date": "2027-01-01",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_report_page.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/41-viewer-shell.md, sections Requirement and Decisions (E-104)",
+      "used_for": "Names of files, order, notice in the footer, parts of the old pages, no value of a scan in the page"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "NAME.html with its folders beside it; names of the data files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/string.html#template-strings, https://docs.python.org/3/library/urllib.parse.html#urllib.parse.quote",
+      "used_for": "Filling the template; names of files in addresses"
+    },
+    {
+      "type": "standard",
+      "reference": "HTML Living Standard, https://html.spec.whatwg.org/multipage/scripting.html",
+      "used_for": "Order of deferred scripts"
+    }
+  ],
+  "decisions": [
+    "A failure is planted at each step that touches the disk, with and without an earlier report",
+    "The page is read with the HTML parser of Python, not compared with a text"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 41 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. One search for file names ran over the whole folder and so through html.py and copies of it; it printed names of files only. Error messages of the browser showed two names of functions of today's scripts. Names of files, ids and classes are known from the design system, the inventory and own test tools. Ticket 41 has the details"
+  },
+  "reviewer": "pending",
+  "limits": "No browser. The browser gates look at the page after the frame exists"
+}

@@ -1,7 +1,6 @@
 {
  "rules": {
-  "UNCLASSIFIED_LEGACY_RULE": 467,
-  "OBSERVED_CONFIGURATION": 277,
+  "OBSERVED_CONFIGURATION": 293,
   "RESOURCE_POLICY_REVIEW": [
    "aws awslambda-p5d-external-privileged-invoke-review"
   ],
@@ -17,6 +16,7 @@
   "LOCAL_MONITORING_CONFIGURATION": [
    "aws cloudwatch-security-metric-alerting-missing"
   ],
+  "UNCLASSIFIED_LEGACY_RULE": 446,
   "POTENTIAL_NETWORK_EXPOSURE": [
    "aws ec2-public-instance-https-open-to-world",
    "aws elbv2-waf-backend-public-bypass-candidate"

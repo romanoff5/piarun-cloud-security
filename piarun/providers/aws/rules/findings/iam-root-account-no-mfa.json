@@ -1,0 +1,44 @@
+{
+    "description": "Root User Without MFA",
+    "rationale": "No second factor protects the root user: whoever learns its password can open the account, in which no IAM policy limits this user. A root user that has only an access key or a signing certificate is reported too. One without any credential is not, which is common for member accounts of AWS Organizations; the report may be four hours behind.",
+    "remediation": "Check first that you can use the email address and the phone number of the account, because AWS needs them if a device is lost. Then sign in as root and use <b>Assign MFA device</b> on the page <b>Security credentials</b>; a passkey or security key is the best choice, since a fake web page cannot use it. Register at least two devices and keep them in different places. In a member account of an organization, the credentials of the root user can be removed instead.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for-root.html"
+    ],
+    "dashboard_name": "Accounts",
+    "path": "iam.credential_reports.id",
+    "conditions": [
+        "and",
+        ["name", "equal", "<root_account>"],
+        ["partition", "notEqual", "aws-us-gov"],
+        ["or", ["password_enabled", "notMatch", "(?i)false$"], ["access_key_1_active", "true", ""], ["access_key_2_active", "true", ""], ["cert_1_active", "true", ""], ["cert_2_active", "true", ""]],
+        ["mfa_active", "false", ""]
+    ],
+    "keys": [
+        "this"
+    ],
+    "id_suffix": "mfa_active",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.credential_reports.id",
+        "fields": {
+            "mfa_active": [
+                "true",
+                "false"
+            ],
+            "password_enabled": "recorded",
+            "access_key_1_active": "recorded",
+            "access_key_2_active": "recorded",
+            "cert_1_active": "recorded",
+            "cert_2_active": "recorded"
+        },
+        "applies": {
+            "name": [
+                "<root_account>"
+            ]
+        }
+    }
+}

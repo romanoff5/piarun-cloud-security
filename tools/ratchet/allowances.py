@@ -2,7 +2,7 @@
 import datetime
 import json
 
-from tools.ratchet.metrics import LIMITS
+from tools.ratchet.metrics import LANGUAGES, LIMITS
 
 
 FIELDS = {'path': str, 'symbol': str, 'metric': str, 'value': int, 'reason': str, 'alternatives': str, 'approval': str,
@@ -13,7 +13,7 @@ def to_json(allowed):
     tree = {}
     for (path, symbol, metric), value in allowed.items():
         tree.setdefault(path, {}).setdefault(symbol, {})[metric] = value
-    return json.dumps({'limits': LIMITS, 'violations': tree}, indent=1, sort_keys=True) + '\n'
+    return json.dumps({'limits': LIMITS, 'measured': sorted(LANGUAGES), 'violations': tree}, indent=1, sort_keys=True) + '\n'
 
 
 def from_json(text):
@@ -22,6 +22,11 @@ def from_json(text):
         raise ValueError(f'The baseline was made for other limits: {data["limits"]}')
     return {(path, symbol, metric): value for path, symbols in data['violations'].items()
             for symbol, metrics in symbols.items() for metric, value in metrics.items()}
+
+
+def not_covered(text):
+    """Languages that have metrics now, and had none when this baseline was written. The first ones knew Python only."""
+    return sorted(set(LANGUAGES) - set(json.loads(text).get('measured', ['python'])))
 
 
 def describe(key):

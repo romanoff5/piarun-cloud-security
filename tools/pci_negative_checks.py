@@ -1,7 +1,7 @@
 """Break each PCI rule on purpose and see that its gate notices. Writes the results as a table.
 
 Works in a clone in a temporary folder, which it deletes. The repository itself is only read.
-Needs the interpreter with the lint tools (flake8, mccabe, cognitive_complexity).
+Needs the interpreter with the lint tools (flake8, mccabe, cognitive_complexity, tree-sitter with its JavaScript grammar).
 """
 import argparse
 import collections

@@ -1,0 +1,64 @@
+{
+  "component": "Resource pages of the HTML report: declarations, values, sections and lists",
+  "ticket": ".scratch/pci-01r/issues/42-resource-renderer.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/report/resource_types/__init__.py",
+    "piarun/report/resource_types/aws/ec2.json",
+    "piarun/report/resource_types/aws/rds.json",
+    "piarun/report/resource_types/aws/sns.json",
+    "piarun/report/resource_types/aws/sqs.json",
+    "piarun/report/viewer/css/resources.css",
+    "piarun/report/viewer/js/declarations.js",
+    "piarun/report/viewer/js/resource_data.js",
+    "piarun/report/viewer/js/resource_page.js",
+    "piarun/report/viewer/js/resource_sections.js",
+    "piarun/report/viewer/js/resource_values.js"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, sections Decisions for the owner (E-106) and Step 2",
+      "used_for": "The four types, kinds of fields, \"All fields\", choice of page, what must look different"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/data/page-fields.json",
+      "used_for": "Which fields a page must show"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of the four types in a browser with synthetic results, at 1440, 768 and 390 pixels, in both themes, with each value changed",
+      "used_for": "Labels, order, form of values, addresses, sizes, positions and colours"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, collectors of SQS, SNS, snapshots and subnet groups, and their tests; tools/report_server.py and the answers of the report server",
+      "used_for": "Which status says that a value could not be read; questions to the report server"
+    },
+    {
+      "type": "standard",
+      "reference": "HTML Living Standard (details element, toggle event), https://html.spec.whatwg.org/multipage/interactive-elements.html; WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/",
+      "used_for": "Parts that a reader opens, names of controls"
+    }
+  ],
+  "decisions": [
+    "A declaration is data with a closed list of kinds. A new kind is code with tests, and an unknown one or an unknown property is an error",
+    "\"All fields\" is computed from the same declaration that draws the page, so a field cannot be missing in both",
+    "All declarations are in one file of the report, so more types mean neither more files nor more waits for the disk",
+    "A value that could not be read, one that is not in the results, null, empty, false and 0 have different words. An empty list with a gap of its service says so",
+    "A broken declaration gives a message. Without the file of the declarations every type uses its former page"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 42, step 2, and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only"
+  },
+  "reviewer": "pending",
+  "limits": "Four types. CSV and JSON still come from the former pages until step 3. Not tried with a screen reader"
+}

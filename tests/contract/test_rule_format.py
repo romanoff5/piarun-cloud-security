@@ -9,20 +9,20 @@ from tests.contract.rule_file_cases import RULE, RULE_FILE_CASES
 from tests.contract.rule_format import (
     ENTRY_FIELDS, MACROS, OPERATORS, RULE_OPTIONAL, RULE_REQUIRED, RULESET_FIELDS, condition_problems, rule_problems,
     ruleset_problems)
-from tests.fixtures import ROOT
+from tests.fixtures import ROOT, RULE_PROVIDERS, rules_folder
 
-PROVIDERS = sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir() if (path / 'rules').is_dir())
+PROVIDERS = RULE_PROVIDERS
 DOCUMENT = (ROOT / 'docs/pci/RULE-FORMAT.md').read_text(encoding='utf-8')
 
 
 def files(provider, folder):
-    for path in sorted((ROOT / 'ScoutSuite/providers' / provider / 'rules' / folder).glob('*.json')):
+    for path in sorted((rules_folder(provider) / folder).glob('*.json')):
         yield path.name, json.loads(path.read_text(encoding='utf-8'))
 
 
 def test_there_are_as_many_rule_files_as_the_plan_says():
-    """The plan names 769. Ticket 95 added two for open SSH, in use and not used."""
-    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769 + 2
+    """The plan names 769. Tickets 95 and 114 and X-98 added four, tickets 33, 34 and 35 retired seven."""
+    assert sum(1 for provider in PROVIDERS for _ in files(provider, 'findings')) == 769 + 2 - 1 + 2 - 2 - 4
 
 
 @pytest.mark.parametrize('provider', PROVIDERS)

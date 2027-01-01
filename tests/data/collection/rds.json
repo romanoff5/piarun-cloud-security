@@ -291,7 +291,7 @@
      null
     ]
    ],
-   "resources": "c957088253152bec"
+   "resources": "1002cb567632afd7"
   },
   "ec2:DescribeVpcs": {
    "exit_code": 200,
@@ -309,7 +309,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "30499a0e7dad49d3"
+   "resources": "b59f444d2d3735db"
   },
   "rds:DescribeDBClusterSnapshotAttributes": {
    "exit_code": 200,
@@ -321,7 +321,7 @@
      null
     ]
    ],
-   "resources": "db0330a4f84e5907"
+   "resources": "8582eb23ccd9d6ec"
   },
   "rds:DescribeDBClusterSnapshots": {
    "exit_code": 200,
@@ -333,7 +333,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "5fc57ea1c2d026ad"
+   "resources": "ec475f2ff29f172e"
   },
   "rds:DescribeDBClusters": {
    "exit_code": 200,
@@ -351,7 +351,7 @@
      null
     ]
    ],
-   "resources": "a9a5965716c9aaa1"
+   "resources": "31b945e244214c69"
   },
   "rds:DescribeDBInstances": {
    "exit_code": 200,
@@ -375,7 +375,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "ab622e8e905a76c3"
+   "resources": "f405308616aac781"
   },
   "rds:DescribeDBParameters": {
    "exit_code": 200,
@@ -387,7 +387,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "dbf90797f50095e3"
+   "resources": "99c0b2f3fa4ef2ec"
   },
   "rds:DescribeDBProxies": {
    "exit_code": 0,
@@ -399,7 +399,7 @@
      null
     ]
    ],
-   "resources": "6fbddef3e4e797f4"
+   "resources": "87251b3204f5c0ad"
   },
   "rds:DescribeDBProxyTargets": {
    "exit_code": 0,
@@ -423,7 +423,7 @@
      null
     ]
    ],
-   "resources": "78d4ec6473bed61e"
+   "resources": "b3ac2289fd3624c7"
   },
   "rds:DescribeDBSecurityGroups": {
    "exit_code": 200,
@@ -435,7 +435,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "b11a47f4e8c044e7"
+   "resources": "7f77d30bd876f9e7"
   },
   "rds:DescribeDBSnapshotAttributes": {
    "exit_code": 200,
@@ -447,7 +447,7 @@
      null
     ]
    ],
-   "resources": "67125f61ca0370bc"
+   "resources": "c6b4298a7f7eeace"
   },
   "rds:DescribeDBSnapshots": {
    "exit_code": 200,
@@ -459,7 +459,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "28e9d5c8cbff173a"
+   "resources": "3daabc5bc8b904a4"
   },
   "rds:DescribeDBSubnetGroups": {
    "exit_code": 200,
@@ -471,7 +471,7 @@
      "eu-west-1"
     ]
    ],
-   "resources": "51b16353b9230de1"
+   "resources": "e99257d067f70d01"
   },
   "rds:DescribeEventSubscriptions": {
    "exit_code": 0,
@@ -489,7 +489,7 @@
      null
     ]
    ],
-   "resources": "ab9a2c5823a1dc49"
+   "resources": "6498c4c51a3217c5"
   },
   "rds:ListTagsForResource": {
    "exit_code": 200,
@@ -501,7 +501,7 @@
      null
     ]
    ],
-   "resources": "21104a9ef78e3d25"
+   "resources": "faa432570937b940"
   }
  },
  "requests": {
@@ -1197,6 +1197,7 @@
         "PerformanceInsightsEnabled": true,
         "PubliclyAccessible": true,
         "StorageEncrypted": false,
+        "StorageEncryptionType": "none",
         "Tags": {
          "Key-11-282": "Value-11-16",
          "Key-12-282": "Value-12-16"
@@ -1344,6 +1345,7 @@
         "PerformanceInsightsEnabled": true,
         "PubliclyAccessible": true,
         "StorageEncrypted": false,
+        "StorageEncryptionType": "none",
         "Tags": {
          "Key-11-460": "Value-11-291",
          "Key-12-460": "Value-12-291"
@@ -1491,6 +1493,7 @@
         "PerformanceInsightsEnabled": false,
         "PubliclyAccessible": false,
         "StorageEncrypted": true,
+        "StorageEncryptionType": "none",
         "Tags": {
          "Key-11-191": "Value-11-645",
          "Key-12-191": "Value-12-645"
@@ -1638,6 +1641,7 @@
         "PerformanceInsightsEnabled": false,
         "PubliclyAccessible": false,
         "StorageEncrypted": true,
+        "StorageEncryptionType": "sse-rds",
         "Tags": {
          "Key-11-473": "Value-11-806",
          "Key-12-473": "Value-12-806"
@@ -1859,6 +1863,6 @@
     "eu-west-1"
    ]
   ],
-  "resources": "1e0b194d9690d0ab"
+  "resources": "e1d5a33be028ca60"
  }
 }

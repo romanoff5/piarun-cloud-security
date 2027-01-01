@@ -1,0 +1,29 @@
+{
+    "description": "Deny Statement That Names an IAM Group for Actions on Users",
+    "rationale": "AWS compares an action on a user, such as <code>iam:DeleteUser</code>, with the ARN of this user, not with that of a group. So naming the group protects none of its members, although the author probably relies on it, and somebody with the right to change them can still do so. For actions on the group itself, a refusal like this one does work; the rule does not look whether the same statement names the users as well, which can protect them.",
+    "remediation": "Add the ARNs of the users to <code>Resource</code>, or put these users under a common path and end the ARN with that path and a wildcard. Keep the ARN of the group for actions on the group itself, for example <code>iam:RemoveUserFromGroup</code>. New members are not covered by themselves, so change the policy together with the membership. Try the new text in the IAM policy simulator first, because a refusal that is too wide can keep administrators from their work.",
+    "references": [
+        "https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html"
+    ],
+    "dashboard_name": "Policies",
+    "display_path": "iam.policies.id",
+    "path": "iam.policies.id.PolicyDocument.Statement.id",
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Deny"],
+        ["this", "withKey", "Resource"],
+        ["Resource", "containAtLeastOneMatching", "arn:[^:]*:iam::[^:]*:group/"],
+        ["this", "withKey", "Action"],
+        ["or", ["this", "containAtLeastOneAction", ["iam:AttachUserPolicy", "iam:ChangePassword", "iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:CreateServiceSpecificCredential", "iam:CreateUser", "iam:DeactivateMFADevice", "iam:DeleteAccessKey", "iam:DeleteLoginProfile", "iam:DeleteSSHPublicKey", "iam:DeleteServiceSpecificCredential", "iam:DeleteSigningCertificate", "iam:DeleteUser", "iam:DeleteUserPermissionsBoundary", "iam:DeleteUserPolicy", "iam:DetachUserPolicy", "iam:EnableMFADevice", "iam:GetAccessKeyLastUsed", "iam:GetContextKeysForPrincipalPolicy", "iam:GetLoginProfile", "iam:GetMFADevice", "iam:GetSSHPublicKey", "iam:GetUser", "iam:GetUserPolicy", "iam:ListAccessKeys", "iam:ListAttachedUserPolicies", "iam:ListMFADevices", "iam:ListSSHPublicKeys", "iam:ListServiceSpecificCredentials", "iam:ListSigningCertificates", "iam:ListUserPolicies", "iam:ListUserTags", "iam:PutUserPermissionsBoundary", "iam:PutUserPolicy", "iam:ResetServiceSpecificCredential", "iam:ResyncMFADevice", "iam:SimulatePrincipalPolicy", "iam:TagUser", "iam:UntagUser", "iam:UpdateAccessKey", "iam:UpdateLoginProfile", "iam:UpdateSSHPublicKey", "iam:UpdateServiceSpecificCredential", "iam:UpdateSigningCertificate", "iam:UpdateUser", "iam:UploadSSHPublicKey", "iam:UploadSigningCertificate"]], ["Action", "containAtLeastOneOf", ["iam:ListGroupsForUser"]]]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.policies.id",
+        "fields": {
+            "PolicyDocument": "object"
+        }
+    }
+}

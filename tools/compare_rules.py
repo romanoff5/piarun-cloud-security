@@ -17,20 +17,21 @@ sys.path.insert(0, str(ROOT))
 from tools import pci_git  # noqa: E402
 
 REFERENCE = 'c1112d05db200b3b2cd8f92e3795a7f89f138754'
-RULES = 'ScoutSuite/providers/aws/rules/'
+RULES = 'piarun/providers/aws/rules/'
+FORMER = 'ScoutSuite/providers/aws/rules/'  # Until ticket 38.
 
 
 def export(commit, folder):
     """Writes the rule files of a commit into a folder."""
     try:
-        files = {path: blob for path, blob in pci_git.tree(commit).items() if path.startswith(RULES)}
+        files = {path: blob for path, blob in pci_git.tree(commit).items() if path.startswith((RULES, FORMER))}
     except subprocess.CalledProcessError as error:
         raise SystemExit(f'{commit} is not in this clone. Fetch it first.') from error
     if not files:
         raise RuntimeError(f'{commit} has no AWS rules')
     content = pci_git.read_blobs(files.values())
     for path, blob in files.items():
-        target = folder / path.removeprefix(RULES)
+        target = folder / path.removeprefix(RULES).removeprefix(FORMER)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content[blob])
     return folder

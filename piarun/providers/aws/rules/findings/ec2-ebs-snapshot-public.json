@@ -1,0 +1,23 @@
+{
+    "description": "EBS Snapshot With a Permission for Every AWS Account",
+    "rationale": "With this permission, a stranger who has an AWS account can turn the snapshot into a volume and copy the whole disk; no key stands in the way, since an encrypted snapshot cannot be public. Nobody can tell from this finding what the disk held or whether somebody has already taken it. The rule also reports a snapshot that is closed for now because block public access is set to <b>Block all sharing</b> in the Region: the permission stays, and it counts again when that setting is relaxed.",
+    "remediation": "Remove the \"all\" group from the snapshot permissions and share only with named accounts. Turn on \"Block public access for EBS snapshots\" in every Region. Assume the data was copied while it was public: rotate any credentials it held and assess the exposure.",
+    "references": [
+        "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html",
+        "https://docs.aws.amazon.com/ebs/latest/userguide/block-public-access-snapshots.html"
+    ],
+    "dashboard_name": "Snapshots",
+    "path": "ec2.regions.id.snapshots.id",
+    "id_suffix": "public",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.snapshots.id",
+        "fields": {
+            "public": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["public", "true", ""]
+    ]
+}

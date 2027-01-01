@@ -1,0 +1,43 @@
+{
+    "description": "Subnet Without a VPC Flow Log",
+    "rationale": "Neither the subnet nor its VPC has a flow log, so there is no record of the addresses with which its resources exchanged traffic, or of what was rejected. Logs of single network interfaces, load balancers or applications can still show a part of it. For subnets that have a flow log, the rule checks neither whether records arrive nor which traffic they cover.",
+    "remediation": "Create a flow log in the Amazon VPC console, for this subnet or for the whole VPC if all its subnets should be covered. Decide before whether you need accepted traffic, rejected traffic or both, where the records go, and how long you keep them, because ingestion and storage cost money. The network does not become slower. A flow log cannot be edited later: to change it, create a new one and delete the old one.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-basics.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html"
+    ],
+    "dashboard_name": "Subnets",
+    "path": "vpc.regions.id.vpcs.id.subnets.id",
+    "id_suffix": "no_flowlog",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.subnets.id",
+        "fields": {
+            "flow_logs_inventory_status": [
+                "complete"
+            ]
+        }
+    },
+    "conditions": [
+        "and",
+        [
+            "flow_logs_inventory_status",
+            "notEqual",
+            "failed"
+        ],
+        [
+            "or",
+            [
+                "this",
+                "withoutKey",
+                "flow_logs"
+            ],
+            [
+                "flow_logs",
+                "empty",
+                ""
+            ]
+        ]
+    ]
+}

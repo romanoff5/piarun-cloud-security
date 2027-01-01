@@ -1,0 +1,31 @@
+{
+    "description": "One of Several Active Trails Set to Include Global Service Events",
+    "rationale": "This trail and at least one other are logging with <code>IncludeGlobalServiceEvents</code> turned on, so one change in IAM can be recorded more than once, and whoever counts or searches events has to sort out the copies. For management events, AWS delivers one copy per Region free and charges for all others. Several trails can be intended, for example one for each of two teams, and the rule reports all of them, even the one you plan to keep.",
+    "remediation": "Keep one multi-Region trail for management events and turn off IncludeGlobalServiceEvents on the other trails, which only single-Region trails allow. Check first that no team or tool reads the duplicates.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-update-trail.html"
+    ],
+    "dashboard_name": "Configurations",
+    "path": "cloudtrail.regions.id.trails.id",
+    "id_suffix": "IncludeGlobalServiceEvents",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IncludeGlobalServiceEvents": "boolean",
+            "IsLogging": "boolean"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudtrail.DuplicatedGlobalServiceEvents", "true", ""],
+        ["this", "withoutKey", "scout_link"],
+        ["IncludeGlobalServiceEvents", "true", ""],
+        ["IsLogging", "true", ""]
+    ]
+}

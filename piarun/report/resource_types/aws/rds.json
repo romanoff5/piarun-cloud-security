@@ -1,0 +1,9 @@
+{
+  "services.rds.regions.id.vpcs.id.subnet_groups": {
+    "name": "name",
+    "sections": [
+      {"kind": "tree", "title": "Attributes"}
+    ],
+    "unread": []
+  }
+}

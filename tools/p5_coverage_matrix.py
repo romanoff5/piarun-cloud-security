@@ -14,7 +14,7 @@ CORRELATOR = ROOT / "piarun/providers/aws/resources/iam/attack_paths_p5d.py"
 CATALOG = ROOT / "tests/data/p5_phase1_synthetic_aws.json"
 MATRIX = ROOT / "tests/data/p5_detector_coverage.json"
 METAMORPHIC = ROOT / "tests/data/p5_metamorphic_transitions.json"
-RULESET = ROOT / "ScoutSuite/providers/aws/rules/rulesets/default.json"
+RULESET = ROOT / "piarun/providers/aws/rules/rulesets/default.json"
 STATUSES = ("positive", "negative", "unknown")
 
 

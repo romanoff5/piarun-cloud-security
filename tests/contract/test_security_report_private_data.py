@@ -12,9 +12,9 @@ from piarun.report.security_report import ContractError, export, private_file
 from piarun.report.security_report.private_file import write_private
 from piarun.report.security_report.sensitive import REDACTED, has_secret, is_plain_address, redact, redact_values
 from tests.contract.security_report_data import bucket, evidence, finding, observed, results, write_results
+from tests.fixtures import shipped_rules
 
 
-RULES = Path(__file__).parents[2] / 'ScoutSuite/providers'
 B1 = 's3.buckets.b-1'
 KEY_ID = 'AKIA' + 'SYNTHETIC0000000'
 SECRETS = {
@@ -54,7 +54,7 @@ def test_names_decide_about_values_without_a_form():
 
 
 def test_no_text_or_reference_of_a_shipped_rule_is_changed():
-    files = sorted(RULES.glob('*/rules/findings/*.json'))
+    files = shipped_rules('findings')
     assert len(files) > 700
     for file in files:
         rule = json.loads(file.read_text(encoding='utf-8'))

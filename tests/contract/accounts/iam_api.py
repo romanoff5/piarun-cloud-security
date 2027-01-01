@@ -44,6 +44,13 @@ def trust(principal, **more):
     return document({'Effect': 'Allow', 'Principal': principal, 'Action': 'sts:AssumeRole', **more})
 
 
+def _dates_of(values):
+    """AWS names a day for every password and active key: when it was set, or made or changed."""
+    made = {'password_enabled': 'password_last_changed', **{
+        f'access_key_{number}_active': f'access_key_{number}_last_rotated' for number in (1, 2)}}
+    return {date: days_ago(10).isoformat() for status, date in made.items() if values.get(status) == 'true'}
+
+
 def credential_report(rows):
     """The CSV file of the credential report. A row names what differs from an account without credentials."""
     output = io.StringIO()
@@ -53,7 +60,7 @@ def credential_report(rows):
         kind = f'arn:aws:iam::{ACCOUNT}:root' if name == '<root_account>' else arn('user', name)
         inactive = {column: 'false' for column in REPORT_COLUMNS if column.endswith('_active')}
         writer.writerow({'user': name, 'arn': kind, 'user_creation_time': days_ago(400).isoformat(),
-                         'password_enabled': 'false', **inactive, **values})
+                         'password_enabled': 'false', **inactive, **_dates_of(values), **values})
     return {'Content': output.getvalue().encode(), 'ReportFormat': 'text/csv', 'GeneratedTime': NOW}
 
 
@@ -123,7 +130,7 @@ def _policy_answers(policies, support_role):
     def listing(request):
         return {'Policies': [{
             'PolicyName': name, 'PolicyId': unique_id('ANPA', name), 'Arn': key, 'Path': '/', 'DefaultVersionId': 'v1',
-            'AttachmentCount': int(policy.get('attached', True)), 'IsAttachable': True}
+            'AttachmentCount': int(policy.get('attached', True)), 'PermissionsBoundaryUsageCount': 0, 'IsAttachable': True}
             for key, (name, policy) in by_arn.items()
             if (policy.get('attached', True) or not request.get('OnlyAttached'))
             and request.get('Scope', 'All') in ('All', 'AWS' if key == SUPPORT_POLICY else 'Local')]}

@@ -1,0 +1,6 @@
+{"provider_code": "aws", "account_id": "000000000000", "report_schema_version": 1, "collection_status": {"complete": true},
+ "services": {"ec2": {
+  "regions": {"eu-central-1": {"vpcs": {"vpc-1": {"instances": {"i-0synthetic": {"imds_v2_status": "optional"}}}}}},
+  "findings": {"ec2-instance-imdsv1-enabled": {
+   "items": ["ec2.regions.eu-central-1.vpcs.vpc-1.instances.i-0synthetic.imds_v2_status"], "flagged_items": 1,
+   "assessment_status": "evaluated"}}}}}

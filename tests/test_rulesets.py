@@ -8,11 +8,11 @@ import pytest
 from piarun.rules import DeclaredRule
 from ScoutSuite.bridge.rulesets import Ruleset, rules_folder, ruleset_file
 from ScoutSuite.core.policy_profiles import PolicyProfileError
-from tests.fixtures import ROOT
+from tests.fixtures import ROOT, RULE_PROVIDERS
 from tests.rule_runs import ON
 
 
-AWS = ROOT / 'ScoutSuite/providers/aws/rules'
+AWS = ROOT / 'piarun/providers/aws/rules'
 EXPIRY = 'iam-password-policy-no-expiration.json'
 
 
@@ -31,8 +31,7 @@ def test_a_ruleset_of_the_product_has_several_names(name, file):
     assert ruleset.rules and ruleset.problems == ()
 
 
-@pytest.mark.parametrize('provider', sorted(path.name for path in (ROOT / 'ScoutSuite/providers').iterdir()
-                                            if (path / 'rules/rulesets/default.json').is_file()))
+@pytest.mark.parametrize('provider', RULE_PROVIDERS)
 def test_every_provider_has_rules_and_filters_of_its_own(provider):
     ruleset = Ruleset(provider)
     assert ruleset.file.is_relative_to(rules_folder(provider)) and ruleset.provider == provider
@@ -88,3 +87,15 @@ def test_a_profile_is_checked_and_kept(tmp_path):
     assert (ruleset.profile_id, ruleset.profile_version) == (content['profile_id'], content['profile_version'])
     with pytest.raises(PolicyProfileError):
         Ruleset('aws', _written(tmp_path, **{**content, 'policy_thresholds': {'max_cloudwatch_retention_days': 0}}))
+
+
+def test_detailed_has_every_rule_that_is_on_by_default():
+    """X-118: whoever asks for more findings must not lose some. detailed asks about the SSH port in two rules of its own."""
+    def enabled(name):
+        entries = json.loads((AWS / f'rulesets/{name}.json').read_text(encoding='utf-8'))['rules']
+        return {(file, str(entry.get('args'))) for file, found in entries.items() for entry in found if entry['enabled']}
+
+    default, detailed = enabled('default'), enabled('detailed')
+    ssh = ('ec2-security-group-opens-known-port-to-all', "['SSH', 'TCP', '22']")
+    assert default - detailed == {(f'{ssh[0]}.json', ssh[1])}
+    assert {(f'{ssh[0]}-in-use.json', ssh[1]), (f'{ssh[0]}-not-used.json', ssh[1])} <= detailed

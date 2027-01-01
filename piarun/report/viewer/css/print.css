@@ -1,0 +1,10 @@
+/* Print: light, without the controls, and nothing cut. */
+@media print {
+  :root:root { color-scheme: light; } /* doubled: the theme file is loaded later */
+  body { min-width: 0 !important; } /* Bootstrap prints at 992px and cuts the page */
+  .sidebar.navbar, .skip-link, .session, .finding-toolbar { display: none !important; }
+  .app-shell { display: block; }
+  .workspace { padding: 0; }
+  .scout-history-table, .modal-content, .modal-body { max-height: none !important; overflow: visible !important; }
+  .scout-evidence-card, .report-table tr { break-inside: avoid; }
+}

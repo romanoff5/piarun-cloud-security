@@ -34,7 +34,8 @@ TLS 1.0/1.1 policies acceptable, including
 `ELBSecurityPolicy-2016-08`. It also treated any unknown future
 policy as insecure by comparing against a short allowlist.
 
-The versioned `alb-tls-2026-11.json` contains known ALB policy names
+The versioned `alb-tls-2026-11.json` (since 2026-12-31 `alb-tls-2026-12.json`, also
+with the policies of Network Load Balancers) contains known ALB policy names
 from AWS's current `Protocols by policy` matrix, separated into
 minimum TLS 1.2+ and permits-earlier-protocol categories. Unknown or
 missing HTTPS/TLS policy names remain incomplete, HTTP listeners are

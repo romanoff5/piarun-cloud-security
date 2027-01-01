@@ -30,7 +30,7 @@ from tests import test_p6e_api_gateway as api_gateway, test_p6e_cis_evidence as 
 from tests import test_p6e_eventbridge as eventbridge, test_p6e_stepfunctions as stepfunctions, test_p6e_streaming as streaming
 from tests import test_p6e_cognito_docdb as cognito_docdb, test_p6e_sagemaker as sagemaker
 
-FINDINGS = ROOT / 'ScoutSuite/providers/aws/rules/findings'
+FINDINGS = ROOT / 'piarun/providers/aws/rules/findings'
 ENABLED = sorted(name[:-5] for name, entries in DEFAULT.items() if any(entry['enabled'] for entry in entries))
 DEFINITIONS = {name: json.loads((FINDINGS / (name + '.json')).read_text(encoding='utf-8')) for name in ENABLED}
 DECLARED = [name for name in ENABLED if DEFINITIONS[name].get('evidence_policy') == OBSERVED_FIELDS_POLICY]

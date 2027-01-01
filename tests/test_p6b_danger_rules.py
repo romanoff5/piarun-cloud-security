@@ -48,7 +48,7 @@ from piarun.providers.aws.steps.scan_data import ScanData
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
+DEFAULT = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json').read_text(encoding='utf-8'))['rules']
 REGION, ACCOUNT, OTHER = 'eu-west-1', '111111111111', '222222222222'
 FACADE = SimpleNamespace(partition='aws', owner_id=ACCOUNT)
 
@@ -310,6 +310,10 @@ def private(action):
     return dict(public(action), Principal={'AWS': 'arn:aws:iam::%s:root' % ACCOUNT})
 
 
+def open_and_limited(build, action, expected):
+    return build([public(action)]), [build([private(action)]), build([public(action, **FROM_ORGANIZATION)])], expected
+
+
 REDIRECT = {'Type': 'redirect', 'RedirectConfig': {'Protocol': 'HTTPS', 'Port': '443', 'StatusCode': 'HTTP_301'}}
 FORWARD = {'Type': 'forward', 'TargetGroupArn': 'arn:tg'}
 FROM_ORGANIZATION = {'StringEquals': {'aws:PrincipalOrgID': 'o-1'}}
@@ -326,8 +330,7 @@ CASES = {
     'ec2-security-group-opens-plaintext-port': (security_group(23), [security_group(22), security_group(443)], 1),
     'elb-listener-allowing-cleartext': (classic_listener('HTTP', 80), [classic_listener('HTTPS', 443)], 1),
     'elbv2-http-request-smuggling': (drop_headers('false'), [drop_headers('true')], 1),
-    'elbv2-listener-allowing-cleartext': (
-        http_listener(FORWARD),
+    'elbv2-listener-allowing-cleartext': (http_listener(FORWARD),
         [http_listener(REDIRECT), load_balancer(listeners=[{'Port': 443, 'Protocol': 'HTTPS', 'DefaultActions': [FORWARD]}])], 1),
     'iam-assume-role-lacks-external-id-and-mfa': (
         role(assume({'AWS': 'arn:aws:iam::%s:root' % OTHER})),
@@ -340,6 +343,7 @@ CASES = {
     'iam-inline-policy-allows-NotActions': (
         inline({'Effect': 'Allow', 'NotAction': 'iam:*', 'Resource': '*'}),
         [inline(allow('s3:GetObject')), inline({'Effect': 'Deny', 'NotAction': 'iam:*', 'Resource': '*'})], 3),
+    'iam-inline-policy-allows-full-privileges': (inline(allow('*')), [inline(allow('s3:*')), inline(allow('*', 'arn:a'))], 3),
     'iam-inline-policy-for-role': (
         inline(allow(['iam:PassRole', 'sts:AssumeRole'])),
         [inline(allow('s3:GetObject')), inline(allow('iam:PassRole', 'arn:aws:iam::%s:role/demo' % ACCOUNT)),
@@ -373,20 +377,16 @@ CASES = {
         redshift_security_group('0.0.0.0/0'), [redshift_security_group('192.0.2.0/24')], 1),
     'route53-domain-no-autorenew': (domain(AutoRenew=False), [domain()], 1),
     'route53-domain-no-transferlock': (domain(TransferLock=False), [domain()], 1),
-    'route53-domain-transferlock-not-authorized': (domain('example.fr'), [domain()], 1),
+    'route53-domain-transferlock-not-authorized': (domain('example.de'), [domain(), domain('example.fr')], 1),
     's3-bucket-world-acl': (bucket_acl('AllUsers', 'FULL_CONTROL'), [bucket_acl(None, 'FULL_CONTROL')], 4),
     's3-bucket-world-policy-arg': (
         bucket_policy([public(['s3:GetObject', 's3:PutObject', 's3:DeleteObject', 's3:ListBucket'])]),
         [bucket_policy([private('s3:GetObject')]), bucket_policy([dict(public('s3:GetObject'), Effect='Deny')])], 4),
-    's3-bucket-world-policy-star': (
-        bucket_policy([public('s3:*')]), [bucket_policy([private('s3:*')]), bucket_policy([public('s3:*', **FROM_ORGANIZATION)])], 1),
-    'ses-identity-world-policy': (
-        identity_policy([public('ses:*')]),
-        [identity_policy([private('ses:*')]), identity_policy([public('ses:*', **FROM_ORGANIZATION)])], 2),
-    'sns-topic-world-policy': (
-        topic([public('SNS:*')]), [topic([private('SNS:*')]), topic([public('SNS:*', **FROM_ORGANIZATION)])], 8),
-    'sqs-queue-world-policy': (
-        queue([public('sqs:*')]), [queue([private('sqs:*')]), queue([public('sqs:*', **FROM_ORGANIZATION)])], 7),
+    's3-bucket-world-policy-other': open_and_limited(bucket_policy, 's3:RestoreObject', 1),
+    's3-bucket-world-policy-star': open_and_limited(bucket_policy, 's3:*', 1),
+    'ses-identity-world-policy': open_and_limited(identity_policy, 'ses:*', 2),
+    'sns-topic-world-policy': open_and_limited(topic, 'SNS:*', 8),
+    'sqs-queue-world-policy': open_and_limited(queue, 'sqs:*', 7),
 }
 
 

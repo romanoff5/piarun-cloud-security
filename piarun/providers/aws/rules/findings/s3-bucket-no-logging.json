@@ -1,0 +1,27 @@
+{
+    "description": "S3 Bucket With No Known Destination for Server Access Logs",
+    "rationale": "The scan found neither a log bucket for this bucket nor a delivery of its server access logs through Amazon CloudWatch Logs. If somebody reads, changes or deletes objects without permission, it is harder to find out who sent the requests and when, unless AWS CloudTrail logs access to objects, which the rule does not see. A delivery through CloudWatch Logs can exist all the same if the role of the scan lacked <code>logs:DescribeDeliverySources</code> or <code>logs:DescribeDeliveries</code>, or if these are older results.",
+    "remediation": "<ul><li><b>Log bucket</b>, if a plain text format is enough and you want to pay for storage only: open <b>Properties</b> of the reported bucket, turn on <b>Server access logging</b> and choose a separate bucket of the same account and Region, because logs that go to the reported bucket itself cause new log entries without end. The log bucket needs SSE-S3 as its default encryption, no S3 Object Lock, an S3 Lifecycle rule that deletes older logs, and <code>s3:PutObject</code> for the service principal <code>logging.s3.amazonaws.com</code> alone, limited with <code>aws:SourceArn</code> and <code>aws:SourceAccount</code> to the reported bucket and your account.</li><li><b>Amazon CloudWatch Logs</b>, if you want to search the logs with queries, encrypt them with your own KMS key or bring several accounts together: on the same tab, edit <b>Server access log delivery to CloudWatch Logs</b> and choose a log group in the Region of the bucket. Set how long the log group keeps the logs, and look at the price first, because you pay for the amount of logs that comes in, which can be a lot for a busy bucket.</li></ul>",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/logging-with-S3.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/deleting-log-files-lifecycle.html"
+    ],
+    "dashboard_name": "Buckets",
+    "path": "s3.buckets.id",
+    "id_suffix": "logging",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "logging": "string"
+        }
+    },
+    "conditions": [
+        "and",
+        ["logging", "equal", "Disabled"],
+        ["log_delivery_status", "notEqual", "configured"]
+    ]
+}

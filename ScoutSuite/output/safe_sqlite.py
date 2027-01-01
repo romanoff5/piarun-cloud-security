@@ -1,7 +1,8 @@
-"""Write SQLite report values as JSON text and read them without resolving code.
+"""Read the values of a SQLite report for the report server without resolving code.
 
-Report databases written before 2026-12-24 contain pickle-encoded JSON-compatible
-objects (SQLite BLOB). They stay readable through the restricted unpickler below.
+piarun.contracts writes the values as JSON text. Report databases written before
+2026-12-24 contain pickle-encoded JSON-compatible objects (SQLite BLOB). They stay
+readable through the restricted unpickler below.
 This is not a general-purpose deserializer of arbitrary Python objects.
 """
 import io
@@ -20,11 +21,6 @@ class _DataOnlyUnpickler(pickle.Unpickler):
 
     def persistent_load(self, identifier):
         raise pickle.UnpicklingError('Persistent pickle references are forbidden')
-
-
-def encode_sqlite_value(value):
-    """Store a value as JSON text, which SQLite keeps distinct from a legacy pickle BLOB."""
-    return json.dumps(value, separators=(',', ':'), allow_nan=False)
 
 
 def decode_sqlite_value(blob):

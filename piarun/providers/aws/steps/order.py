@@ -1,7 +1,8 @@
 """All steps that join the services of AWS, in their order. Later steps read what earlier ones wrote."""
 from piarun.providers.aws.steps import (
     buckets, emr_clusters, exposed_balancers, exposed_databases, exposed_instances, flow_logs, group_usage, group_users,
-    instances, load_balancers, network_acls, peering, places, regional_users, roles, rule_names, snapshots, surface)
+    instances, load_balancers, network_acls, peering, places, regional_users, roles, rule_names, snapshots, surface,
+    watched_events)
 from piarun.providers.aws.steps.correlations import AFTER_BUCKETS, BEFORE_BUCKETS, RECONCILIATIONS
 from piarun.providers.aws.steps.scan_data import ScanData
 from piarun.providers.aws.steps.step import Step, run_steps
@@ -35,6 +36,7 @@ STEPS = (
     Step('network-acls', ('vpc',), network_acls.join_network_acls),
     Step('flow-logs', ('vpc',), flow_logs.join_flow_logs),
     Step('flow-log-roles', ('vpc', 'iam'), roles.name_roles_of_flow_logs),
+    Step('watched-events', ('cloudwatch',), watched_events.name_watched_events),
     Step('peering-connections', ('vpc',), peering.join_peering_connections),
     Step('instance-surface', ('ec2',), exposed_instances.show_instances),
     Step('classic-load-balancer-surface', ('elb',), exposed_balancers.show_classic_balancers),

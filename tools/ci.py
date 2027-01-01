@@ -10,17 +10,19 @@ import platform
 import shutil
 import subprocess
 import sys
-import tarfile
 import time
-import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
 
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE))
-PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage',
-          'sqlite_http', 'xss_browser', 'report_e2e', 'report_budgets', 'packaging', 'windows_install')
+
+from tools.appearance import environment as report_browser  # noqa: E402
+from tools.ci_downloads import fetch, take_binary  # noqa: E402
+
+PHASES = ('acquire', 'workflows', 'build', 'dependencies', 'lint', 'tests', 'p3c', 'p5_coverage', 'sqlite_http',
+          'xss_browser', 'report_e2e', 'report_frame', 'report_appearance', 'report_budgets', 'packaging', 'windows_install')
 CLI_CASES = {'test_empty', 'test_aws_provider', 'test_gcp_provider', 'test_azure_provider',
              'test_unauthenticated', 'test_keyboardinterrupted'}
 ACTIONLINT = {
@@ -122,9 +124,8 @@ class Pipeline:
             preserved = ('HOME,USERPROFILE,APPDATA,LOCALAPPDATA,AWS_EC2_METADATA_DISABLED,'
                          'PYTHONDONTWRITEBYTECODE,PIP_DISABLE_PIP_VERSION_CHECK,PIP_CACHE_DIR,'
                          'SOURCE_DATE_EPOCH,PIP_NO_INDEX,UV_OFFLINE')
-            if self.phase == 'sqlite_http':
-                # Enable only loopback inside a fresh, otherwise empty network
-                # namespace. Preserve the offline guard for every other gate.
+            if self.phase in ('sqlite_http', 'report_frame'):
+                # Only loopback, in a fresh, otherwise empty network namespace. Every other gate has no network at all.
                 command = ['sudo', '-n', '--preserve-env=' + preserved,
                            'unshare', '--net', '--', 'bash', '-c',
                            'ip link set lo up && user="$1" && shift && '
@@ -234,28 +235,20 @@ class Pipeline:
         self.parallel([(name, lambda profile=name: prepare_profile(profile))
                        for name in ('core', 'aws')], max_workers=2)
         suffix, digest = ACTIONLINT[platform.system()]
-        archive = self.root / ('actionlint_' + suffix)
         url = 'https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_' + suffix
-        with urllib.request.urlopen(url, timeout=60) as response:
-            archive.write_bytes(response.read())
-        assert hashlib.sha256(archive.read_bytes()).hexdigest() == digest, 'actionlint digest mismatch'
         binary = 'actionlint.exe' if os.name == 'nt' else 'actionlint'
-        if archive.suffix == '.zip':
-            with zipfile.ZipFile(archive) as release:
-                (self.root / binary).write_bytes(release.read(binary))
-        else:
-            with tarfile.open(archive) as release:
-                (self.root / binary).write_bytes(release.extractfile(binary).read())
-            (self.root / binary).chmod(0o755)
+        take_binary(fetch(url, digest, self.root / ('actionlint_' + suffix)), binary, self.root / binary)
+        if platform.system() == 'Linux':
+            report_browser.acquire(self.root / 'report-browser')
 
     @staticmethod
     def independent_gates(system):
         """Every required gate of one operating system."""
         # The longest gates start first, so that the short ones run beside them.
         phases = ['windows_install' if system == 'Windows' else 'report_budgets', 'tests']
-        phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'packaging']
+        phases += ['dependencies', 'lint', 'p3c', 'p5_coverage', 'xss_browser', 'report_e2e', 'report_frame', 'packaging']
         if system == 'Linux':
-            phases += ['sqlite_http']
+            phases += ['sqlite_http', 'report_appearance']
         return tuple(phases)
 
     def _verify_one(self, phase):
@@ -368,8 +361,7 @@ class Pipeline:
     def sqlite_http(self):
         """Run true HTTP/TCP integration inside a loopback-only net namespace.
 
-        Pytest stays socket-blocked; this isolated external gate gets no
-        external interface and never receives cloud credentials.
+        Pytest stays socket-blocked; this isolated gate gets no external interface and never receives cloud credentials.
         """
         self._run_tool('tools/verify_sqlite_http.py')
         self._run_tool('tools/verify_security_report_tls.py')
@@ -386,18 +378,24 @@ class Pipeline:
     def xss_browser(self):
         """Run real browser/parser XSS checks with OS network isolation.
 
-        Kept outside pytest because the M01 guard correctly denies all
-        subprocess attempts, including local Node and Chromium.
+        Kept outside pytest because the M01 guard correctly denies all subprocess attempts, including local Node and Chromium.
         """
         self._run_tool('tools/verify_report_xss.py')
 
     def report_e2e(self):
-        """Drive a synthetic report in a real browser (Playwright) with OS network isolation.
-
-        Uses the runner's installed Chrome/Edge; the gate never downloads a
-        browser and fails on any non-file request, page error or console error.
-        """
+        """Drive a synthetic report in an installed Chrome or Edge, without any network. The gate downloads no browser
+        and fails on any non-file request, page error or console error."""
         self._run_tool('tools/verify_report_e2e.py')
+
+    def report_frame(self):
+        """Check the frame, the old pages in it and the new ones, from files and from a server on this computer. Loopback only."""
+        for name in ('verify_report_frame', 'verify_old_pages', 'verify_resource_pages'):
+            self._run_tool(f'tools/{name}.py')
+
+    def report_appearance(self):
+        """Compare the report with its reference images, in the fixed browser and with the fixed fonts. Linux only."""
+        self._run_tool('tools/verify_report_appearance.py', '--browser', self.root / 'report-browser',
+                       '--output', self.root / 'report-appearance')
 
     def packaging(self):
         def smoke(name):
@@ -424,7 +422,8 @@ class Pipeline:
             if path.exists():
                 text += '\n```json\n' + path.read_text() + '```\n'
         text += ('\nExact interpreter/package versions are in the dependency-check step logs. '
-                 'Warnings remain visible. No reports or coverage were uploaded.\n')
+                 'Warnings remain visible. No reports or coverage were uploaded, only images of the '
+                 'synthetic report if its appearance gate failed.\n')
         print(text)
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:

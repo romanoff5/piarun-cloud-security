@@ -2,28 +2,6 @@
     "description": "(WIP) Web App Not Using Latest Programming Language Version",
     "rationale": "",
     "remediation": "",
-    "compliance": [
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.1.0",
-            "reference": "9.6"
-        },
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.1.0",
-            "reference": "9.7"
-        },
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.1.0",
-            "reference": "9.8"
-        },
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.1.0",
-            "reference": "9.9"
-        }
-    ],
     "references": [
         "https://learn.microsoft.com/en-us/azure/app-service/web-sites-configure#general-settings"
     ],

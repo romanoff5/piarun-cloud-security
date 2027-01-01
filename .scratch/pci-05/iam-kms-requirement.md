@@ -82,7 +82,7 @@ A failure leaves the gap `IAMInlinePolicyInventory` and **no** message. If there
 - `get_credential_reports()`: asks for a report with `GenerateCredentialReport` until its state is `COMPLETE`, at most three times with 0.1 seconds between (`asyncio.sleep`), then reads `GetCredentialReport`. The content is CSV in UTF-8 with
   names in the first line. Returns one mapping for each further line.
   - Never complete: a message, no gap, `[]`. A failure of either operation: the gap `GetCredentialReport`, a message and an empty `IncompleteList`.
-  - The code `ReportNotPresent`: no gap and no message, only a warning in the log `scout`; an empty `IncompleteList`.
+  - The code `ReportNotPresent`: no gap and no message, only a warning in the log `scout`; an empty `IncompleteList`. Since 2026-12-31 it is a gap like every other failure ([X-48](../../docs/pci/PCI-02/DISAGREEMENTS.md), ticket 33).
 - `get_user_mfa_devices(username)`: every page of `ListMFADevices`, or `None` after a failure.
 - `get_virtual_mfa_devices()`: every page of `ListVirtualMFADevices`, or `None` if it is not complete. Pages come from `get_all_pages` of the base, which records some failures itself.
 

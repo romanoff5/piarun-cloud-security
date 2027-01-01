@@ -1,0 +1,35 @@
+{
+    "description": "CloudTrail Trail Without a Delivery to CloudWatch Logs in the Past Day",
+    "rationale": "AWS reports no delivery from this trail to CloudWatch Logs within the past day, so metric filters and alarms there cannot react to what the trail records, such as a sign-in to the console. Misuse can go unnoticed for longer, unless another tool reads the log files in the bucket of the trail, or rules in Amazon EventBridge react to the events. The rule cannot tell a missing or broken connection from a stopped trail or from an account in which nothing happened that day.",
+    "remediation": "First check that the trail is logging, and look at <code>LatestCloudWatchLogsDeliveryError</code> in the answer of <code>GetTrailStatus</code> if a log group is already set. Otherwise choose the trail in the CloudTrail console, edit its section <b>CloudWatch Logs</b>, turn the delivery on, and select a log group and an IAM role that allows <code>logs:CreateLogStream</code> and <code>logs:PutLogEvents</code> for it. CloudWatch Logs costs extra, and a delivery alone informs nobody: add metric filters and alarms for the events that matter to you.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/monitor-cloudtrail-log-files-with-cloudwatch-logs.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_GetTrailStatus.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event-cloudtrail.html"
+    ],
+    "dashboard_name": "Configurations",
+    "display_path": "cloudtrail.regions.id.trails.id",
+    "path": "cloudtrail.regions.id.trails.id",
+    "id_suffix": "TrailCloudwatchNoIntegration",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IsLogging": "boolean",
+            "LatestCloudWatchLogsDeliveryTime": "recorded"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    },
+    "conditions": [
+        "and",
+        ["this", "withKey", "LatestCloudWatchLogsDeliveryTime"],
+        [
+            "or",
+            ["LatestCloudWatchLogsDeliveryTime", "null", ""],
+            ["LatestCloudWatchLogsDeliveryTime", "olderThan", ["1", "days"]]
+        ]
+    ]
+}

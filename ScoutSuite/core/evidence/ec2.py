@@ -80,4 +80,4 @@ CLAIMS = {
     'ec2-direct-public-https-v1': 'POTENTIAL_NETWORK_EXPOSURE',
 }
 # Simple, non-secret attributes that a report may show. No other field gets into it.
-FACTS = ('public_https_status', 'backend_bypass_status')
+FACTS = ('public_https_status', 'backend_bypass_status', 'usage_unread_services')

@@ -1,0 +1,20 @@
+<div id="old-pages-hidden" hidden>
+<ul id="filters.list"></ul>
+<div id="old-pages">
+<div id="single-column"></div>
+<div class="resource-layout">
+<div id="double-column-left"></div>
+<div>
+<div id="double-column-right"></div>
+<p class="panel page-notice" id="old-pages-note" role="status" hidden></p>
+</div>
+</div>
+<div id="section_paging-div">
+<div id="paging_buttons">
+<button type="button" class="btn" id="page_backward" disabled><span class="ui-icon ui-icon-back" aria-hidden="true"></span>Back</button>
+<button type="button" class="btn" id="page_forward">Next<span class="ui-icon ui-icon-forward" aria-hidden="true"></span></button>
+</div>
+</div>
+</div>
+</div>
+<script id="services.id.findings.details.template" type="text/x-handlebars-template">{{#each items}}{{> dashboard service_name=@key}}{{/each}}</script>

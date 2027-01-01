@@ -273,12 +273,12 @@ def test_offline_default_rules_evidence_policy_and_html_escaping():
         'm10q-ec2-not-reported-by-inspector2.json',
         'm10q-ecr-image-scanning-gap.json',
         'm10q-s3-backup-evidence-gap.json')
-    rules = json.loads((ROOT / 'ScoutSuite/providers/aws/rules/rulesets/default.json')
+    rules = json.loads((ROOT / 'piarun/providers/aws/rules/rulesets/default.json')
                        .read_text(encoding='utf-8'))['rules']
     for name in names:
         assert rules[name][0]['enabled'] is True
         definition = json.loads((
-            ROOT / 'ScoutSuite/providers/aws/rules/findings' / name)
+            ROOT / 'piarun/providers/aws/rules/findings' / name)
             .read_text(encoding='utf-8'))
         assert definition['evidence_policy'] in CLASSIFIERS
     for template in (

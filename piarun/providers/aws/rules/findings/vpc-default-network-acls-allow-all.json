@@ -1,0 +1,29 @@
+{
+    "description": "Network ACL With the Initial Rules of AWS (_ARG_0_, any _ARG_1_)",
+    "rationale": "In this direction, <code>_ARG_0_</code>, the ACL has the rules that AWS writes into a new default ACL, and rule 100 allows everything, for any _ARG_1_. The subnets behind it depend on their security groups alone, so a mistake there is not caught here. This is the usual state and often a decision; ACLs that somebody created can have the same rules as the default one of the VPC.",
+    "remediation": "Replace the allow-all entry with entries for the traffic the subnets need, and remember that network ACLs are stateless: return traffic on ephemeral ports needs its own entry. Test before applying to production. If security groups are the intended control, record that decision as an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html"
+    ],
+    "dashboard_name": "Network ACLs",
+    "path": "vpc.regions.id.vpcs.id.network_acls.id",
+    "key": "vpc-default-network-acls-allow-all-_ARG_0_",
+    "arg_names": [
+        "Traffic direction: ingress or egress",
+        "Remote end: source (ingress), destination (egress)"
+    ],
+    "id_suffix": "_ARG_0_._GET_VALUE_AT_(vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic)",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "vpc.regions.id.vpcs.id.network_acls.id",
+        "fields": {
+            "allow_all__ARG_0__traffic": "number"
+        }
+    },
+    "conditions": [
+        "and",
+        ["vpc.regions.id.vpcs.id.network_acls.id.allow_all__ARG_0__traffic", "notEqual", "0"],
+        ["vpc.regions.id.vpcs.id.network_acls.id.use_default__ARG_0__rules", "true", ""]
+    ]
+}

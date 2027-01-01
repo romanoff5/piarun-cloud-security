@@ -1,0 +1,25 @@
+{
+    "description": "RDS DB Instance With No Automated Backups",
+    "rationale": "After a mistaken <code>DELETE</code> or damage to the database, nobody can take this DB instance back to a moment shortly before, because Amazon RDS makes no automated backups of it. Everything written since the last copy from elsewhere is lost for good. Such copies can exist without the rule knowing: it looks neither for manual DB snapshots nor for backups by AWS Backup.",
+    "remediation": "Set the backup retention period to at least 7 days, or to the period your recovery objectives require. Changing it from 0 can cause a brief outage, so apply it in a maintenance window. Test a point-in-time restore afterwards.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/AutomatedBackups.AWSBackup.html"
+    ],
+    "dashboard_name": "Instances",
+    "path": "rds.regions.id.vpcs.id.instances.id",
+    "id_suffix": "BackupRetentionPeriod",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "BackupRetentionPeriod": "number"
+        }
+    },
+    "conditions": [
+        "and",
+        ["is_read_replica", "false", ""],
+        ["BackupRetentionPeriod", "lessThan", "1"]
+    ]
+}

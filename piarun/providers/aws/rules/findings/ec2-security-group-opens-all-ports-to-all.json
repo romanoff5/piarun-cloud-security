@@ -1,0 +1,25 @@
+{
+    "description": "Security Group With All Ports Allowed From Any Address",
+    "rationale": "Strangers may contact every port of the resources in this group, and so try each service that runs there, also a database or a tool for administration that nobody wanted to publish. The permission lets in the whole IPv4 or IPv6 address space, with this network alone or with several that complete each other. Whether a resource really has a public address, or a network ACL stops the traffic, is not part of the check.",
+    "remediation": "Replace every flagged range (0.0.0.0/0, ::/0, or parts that together cover the whole internet, such as 0.0.0.0/1 and 128.0.0.0/1) with the source ranges or security groups that need access. Open only the ports the workload serves. Check VPC flow logs for traffic in use before removing the rule, and use Session Manager instead of open administration ports.",
+    "references": [
+        "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html"
+    ],
+    "dashboard_name": "Rules",
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.cidrs.id.CIDR",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.vpcs.id.security_groups.id",
+        "fields": {
+            "rules.ingress.protocols": "object",
+            "rules.egress.protocols": "object"
+        }
+    },
+    "conditions": [
+        "and",
+        ["_INCLUDE_(conditions/security-group-opens-all-ports.json)", "", ""],
+        ["_INCLUDE_(conditions/cidr-is-all.json)", "", ""]
+    ]
+}

@@ -5,7 +5,7 @@ from tests.contract.accounts.ec2_api import (
 from tests.contract.aws_account import ACCOUNT, days_ago
 
 
-SERVICES = ('ec2', 'vpc')
+SERVICES = ('ec2', 'vpc', 'emr', 'codebuild', 'awslambda')  # A group is unused only if all of them were read.
 AWS_RANGE = '3.5.140.0/22'  # An address range of AWS, https://ip-ranges.amazonaws.com/ip-ranges.json
 CLOSED_ACL = ((100, 'allow', 443),)
 OPEN_ACL = ((100, 'allow'),)
@@ -62,6 +62,8 @@ def _account(groups, acls, subnets, connections, disks):
             for name in ('vpc-1', 'vpc-2')]
     used = [group for group in groups if group['GroupId'] != 'sg-unused']
     return {
+        'codebuild:ListProjects': {'projects': ['plain']},
+        'codebuild:BatchGetProjects': {'projects': [{'name': 'plain', 'arn': 'plain'}]},
         'ec2:DescribeVpcs': {'Vpcs': vpcs},
         'ec2:DescribeSecurityGroups': in_vpc('SecurityGroups', groups),
         'ec2:DescribeNetworkInterfaces': in_vpc('NetworkInterfaces', [interface(group) for group in used]),

@@ -1,0 +1,57 @@
+/* Pages of resource types: the list of names on the left, the resources with their sections on the right. */
+.resource-page { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 14px; font-size: 13px; }
+.resource-page ul { margin: 0; padding: 0; list-style: none; }
+.resource-page :is(.value, .resource-list a, .resource-name) { overflow-wrap: anywhere; unicode-bidi: isolate; }
+.resource-list { display: grid; gap: 8px; }
+.resource-all { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 8px 10px; }
+.resource-group { overflow: hidden; }
+.resource-group-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--table-head);
+  font-weight: 600;
+}
+.resource-group-name a { color: inherit; }
+.hide-group {
+  flex: 0 0 24px;
+  height: 24px;
+  margin: -5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 900 13px/1 "Font Awesome 5 Free";
+}
+.hide-group::before { content: "\f057"; content: "\f057" / ""; } /* the button has a name of its own */
+.resource-links { padding: 7px 10px; }
+.resource-links li { padding: 2.9px 0 2.9px 10px; }
+.resource-place { display: block; }
+
+.resource-details { display: grid; gap: 12px; min-width: 0; }
+.resource { overflow: hidden; }
+.resource-name { padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--table-head); }
+.resource-section { padding: 11px 14px 12px; border-bottom: 1px solid var(--line); }
+.resource-section + .resource-section { padding: 18px 14px 16px; }
+.resource-section:last-child { border-bottom: 0; }
+.resource-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.resource-section > summary { list-style: none; }
+.resource-section > summary::-webkit-details-marker { display: none; }
+.resource-section > pre { margin: 4px 0 12px 18px; }
+.resource-section > :is(ul, .resource-empty) { margin: 5px 0 0 18px; }
+.resource-section > .resource-fields { margin-top: 6px; }
+.resource-section li { padding: 1px 0; }
+.resource-section a > samp { color: inherit; }
+.resource-section ul:not(.resource-fields) > li { list-style: disc; }
+.resource-section li > ul { padding: 1px 0 0 18px; }
+.resource-section li > ul > li { list-style: circle; }
+
+/* What the viewer says about a value must not look like a value. */
+.value-note { color: var(--muted); font-style: italic; }
+.value-unread { padding: 1px 6px; border: 1px dashed var(--control-border); border-radius: var(--radius-badge); font-size: 11px; font-weight: 400; }
+
+@media (max-width: 900px) { .resource-page { grid-template-columns: minmax(0, 1fr); gap: 23px; } }

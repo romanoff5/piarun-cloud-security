@@ -2,12 +2,10 @@
 import asyncio
 import csv
 import io
-import logging
 
 from piarun.providers.aws import AWSFacadeUtils, IncompleteList, report_failure, run_concurrently
 from piarun.providers.aws.facade.iam_principals import IAMPrincipalsFacade
 from piarun.providers.aws.facade.listings import every_page
-from piarun.providers.aws.gaps import error_code
 
 ATTEMPTS, SECONDS_BETWEEN = 3, 0.1
 
@@ -55,7 +53,7 @@ class IAMReportFacade(IAMPrincipalsFacade):
             return None
 
     async def get_credential_reports(self) -> list[dict]:
-        """The rows of the credential report. Without a report there are none, and a message or a gap says so."""
+        """The rows of the credential report. Without a report there are none, and a gap says so."""
         client = self._client()
         if client is None:
             return IncompleteList()
@@ -63,10 +61,7 @@ class IAMReportFacade(IAMPrincipalsFacade):
             if await _is_ready(client):
                 return await _rows(client)
         except Exception as error:
-            if error_code(error) == 'ReportNotPresent':
-                logging.getLogger('scout').warning('IAM has no credential report')
-            else:
-                self._failed('GetCredentialReport', error)
+            self._failed('GetCredentialReport', error)
             return IncompleteList()
         report_failure(f'The credential report of IAM was not ready after {ATTEMPTS} requests')
         return []

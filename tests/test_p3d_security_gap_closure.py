@@ -17,7 +17,7 @@ from piarun.providers.aws.resources.iam.p3d_s3_grants import (
 from piarun.providers.aws.resources.rds.p3d_monitoring import correlate_rds_monitoring
 
 REGION = 'eu-central-1'
-RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
+RULES = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules/findings'
 
 
 def actual(name, services):

@@ -46,6 +46,14 @@ def take_over_services(provider, context, report):
     return [row for row in matrix.get('rows') or [] if row.get('service') in services]
 
 
+def services_read_now(provider, fetch_local):
+    """The services that this run collected itself, or None if nothing in the results is from an earlier report."""
+    if fetch_local:
+        return frozenset()
+    earlier = getattr(provider, 'services_from_earlier_run', None)
+    return frozenset(provider.service_list).difference(earlier) if earlier else None
+
+
 def restore_report(provider, context, report):
     """Continue with a saved report instead of collected data. Returns its coverage matrix, if it has one."""
     for key, value in report.items():

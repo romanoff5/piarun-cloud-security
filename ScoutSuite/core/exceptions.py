@@ -1,8 +1,8 @@
 from itertools import zip_longest
 
+from ScoutSuite.bridge.report_files import load_exceptions
 from ScoutSuite.core.console import print_debug, print_warning
 from ScoutSuite.core.item_identity import KEY_VERSION
-from ScoutSuite.output.result_encoder import JavaScriptEncoder
 
 
 class RuleExceptions:
@@ -14,10 +14,7 @@ class RuleExceptions:
     """
 
     def __init__(self, file_path=None):
-        self.jsrw = JavaScriptEncoder()
-        self.exceptions = self.jsrw.load_from_file(file_type='EXCEPTIONS',
-                                                   file_path=file_path,
-                                                   first_line=True)
+        self.exceptions = load_exceptions(file_path)
 
     def process(self, cloud_provider):
         for service in self.exceptions:

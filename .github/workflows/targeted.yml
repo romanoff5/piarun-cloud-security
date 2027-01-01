@@ -52,7 +52,7 @@ jobs:
           python-version: '3.14.10'
       - name: Run the check in a disposable clone and show its table
         run: |
-          python -m pip install --quiet --no-deps -c constraints/ci-py314.txt mccabe
+          python -m pip install --quiet --no-deps -c constraints/ci-py314.txt mccabe tree-sitter tree-sitter-javascript
           status=0
           if [[ "$CHECK" == violations ]]; then
             python -B -W ignore tools/pci_negative_checks.py --output "$RUNNER_TEMP/table.csv" || status=$?

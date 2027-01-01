@@ -137,7 +137,7 @@ class TestCloudTrailSelectors(TestCase):
 
 def test_trail_absence_rationale_does_not_claim_all_api_logs_are_absent():
     path = Path(__file__).resolve().parents[1] / (
-        'ScoutSuite/providers/aws/rules/findings/cloudtrail-not-configured.json')
+        'piarun/providers/aws/rules/findings/cloudtrail-not-configured.json')
     definition = json.loads(path.read_text(encoding='utf-8'))
     assert definition['path'] == 'cloudtrail.regions.id'
     # A denied, failed or unknown inventory is not evidence that no trail exists.

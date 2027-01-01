@@ -1,0 +1,23 @@
+{
+    "description": "Domain Registration Without Automatic Renewal",
+    "rationale": "If nobody renews this domain by hand in time, the registration runs out: the website and the mail addresses that use the name stop working, and somebody else can register it later. The new owner would then receive visitors and messages that were meant for you. Some names are given up on purpose, and the rule knows neither such a decision nor how close the end of the registration is.",
+    "remediation": "Turn on automatic renewal for the domain and check that the payment method and registrant contact are valid. If the domain is no longer needed, record that decision and remove DNS records that depend on it before it expires.",
+    "references": [
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-renew.html",
+        "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-enable-disable-auto-renewal.html"
+    ],
+    "dashboard_name": "Domains",
+    "path": "route53.regions.id.domains.id",
+    "id_suffix": "auto_renew",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "route53.regions.id.domains.id",
+        "fields": {
+            "auto_renew": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["auto_renew", "false", ""]
+    ]
+}

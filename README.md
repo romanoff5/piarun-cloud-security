@@ -6,50 +6,200 @@ Piarun Cloud Security is an open source multi-cloud security assessment tool. It
 provider's APIs and writes an offline HTML report of risk areas for manual review. It gives a point-in-time view and does
 not change the account.
 
-## What is supported
+## Quick start
 
-| Provider | State in this project |
-|---|---|
-| Amazon Web Services | Actively developed |
-| Microsoft Azure, Google Cloud Platform | Kept working; security updates of SDKs are made, larger updates of SDKs and rules are planned |
-| Alibaba Cloud, Oracle Cloud, Kubernetes, DigitalOcean | Alpha |
+Requirements: Git and Python 3.14 (tested on Windows and Linux). Python 3.11–3.13 are accepted by the package but are not currently tested.
+Install AWS CLI v2 separately if you use AWS IAM Identity Center or want to verify the caller identity.
+There are currently no published releases; install from this repository, not the upstream Scout Suite package on PyPI.
 
-Python 3.14 is tested on Windows and Linux. Python 3.11 to 3.13 are accepted, but not tested any more.
+**Linux / macOS (macOS is not part of the tested matrix):**
 
-## Install
-
-There are no releases. Install from a checkout into its own virtual environment:
-
-```
-git clone https://github.com/romanoff5/piarun-cloud-security
+```bash
+git clone https://github.com/romanoff5/piarun-cloud-security.git
 cd piarun-cloud-security
-python -m venv venv
-venv/bin/python -m pip install .
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+scout --help
 ```
 
-On Windows the interpreter is `venv\Scripts\python`. `scripts/install-fork.ps1` installs the committed `main` next to
-an existing scanner, with rollback; see [TASK14_INSTALL.md](docs/releases/TASK14_INSTALL.md).
+**Windows (PowerShell):**
 
-## Scan an AWS account
+```powershell
+git clone https://github.com/romanoff5/piarun-cloud-security.git
+cd piarun-cloud-security
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\scout.exe --help
+```
 
-1. Attach the [read-only policy](docs/aws-policy/README.md) to the role that the scan uses.
-2. Check the role first: `scout aws --profile NAME --preflight`.
-3. Scan: `scout aws --profile NAME`. Add `--regions` or `--services` to narrow it.
+On Windows, use the full executable path shown above in subsequent examples if the environment is not activated.
+For side-by-side installation and rollback on Windows, see [installation guide](docs/releases/TASK14_INSTALL.md).
 
-Only scan accounts that you are authorized to assess. `scout --help` and `scout aws --help` list every option.
+## First AWS assessment
 
-**The report is confidential.** It contains account IDs, resource names, ARNs, policies and contact details.
+1. Obtain authorisation for the target account and scope.
+2. Ask the account administrator to attach both policies from the [AWS least-privilege policy guide](docs/aws-policy/README.md) to the scanning role.
+3. Configure an AWS profile using one of the authentication methods below.
+4. Verify the account and role, check permissions, then scan.
 
-## Read the result
+```bash
+aws sts get-caller-identity --profile audit
+scout aws --profile audit --preflight --regions eu-central-1
+scout aws --profile audit --regions eu-central-1 --report-dir reports --report-name aws-audit
+```
 
-- A finding marked *incomplete* or *unknown* means that the data could not be read. It is not a pass. **Execution Details**
-  in the report lists denied actions and failed collectors. `--strict-completeness` turns such gaps into exit code 201.
-- Mapped benchmark controls are evidence for a review, not proof of compliance.
-- Since 2026-12-26 a new engine evaluates the rules. Compared with older reports, some findings differ although the account is the same;
-  see [rule-engine.md](docs/rule-engine.md).
-- `scout-report` exports findings to CSV, JSON Lines, SARIF or OCSF, and compares two reports; see
-  [report-tools.md](docs/report-tools.md). It also writes and, only when asked, sends findings for Piarun Security Report; see
-  [security-report-integration.md](docs/security-report-integration.md).
+Open the generated HTML report. By default the scanner opens it in your browser.
+Preflight makes live AWS API calls and checks only operations that can be tested without existing resource identifiers.
+A successful preflight is not proof of complete coverage. Inspect **Execution Details** after the scan.
+
+## AWS authentication
+
+The scanner accepts a named AWS profile, explicit access keys or the default boto3 credential chain, in that order.
+Prefer temporary credentials and dedicated assessment roles over long-lived IAM user keys.
+
+### IAM Identity Center (SSO)
+
+Configure a profile with AWS CLI v2, selecting the authorised account and permission set:
+
+```bash
+aws configure sso --profile audit
+aws sso login --profile audit
+aws sts get-caller-identity --profile audit
+scout aws --profile audit
+```
+
+### Cross-account assessment with STS AssumeRole
+
+The target account administrator creates a dedicated assessment role with the scanner's read permissions and a trust policy
+allowing the authorised source principal to assume it. The source principal needs the applicable permission to call
+`sts:AssumeRole` on that role. Trust and permissions are separate; neither should grant unrestricted access.
+
+Example AWS shared configuration (`~/.aws/config` on Linux/macOS, `%USERPROFILE%\.aws\config` on Windows):
+
+```ini
+[profile client-audit]
+role_arn = arn:aws:iam::111122223333:role/PiarunAuditRole
+source_profile = audit
+region = eu-central-1
+```
+
+```bash
+aws sts get-caller-identity --profile client-audit
+scout aws --profile client-audit --preflight --regions eu-central-1
+scout aws --profile client-audit --regions eu-central-1
+```
+
+For third-party access, use a customer-specific external ID where appropriate (`external_id` in the role profile),
+restrict the trusted principal, and account for SCPs, permission boundaries and session policies.
+The account ID above is illustrative. Never use a real customer identifier in public examples.
+
+### Other credential sources
+
+| Method | Scanner invocation |
+|---|---|
+| Temporary STS credentials supplied securely to the process | `scout aws` with `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` set |
+| IAM user credentials in a named shared profile (legacy) | `scout aws --profile audit` |
+| External credential broker | `scout aws --profile audit` with an SDK-compatible `credential_process` profile |
+| EC2 instance role, ECS task role or web identity | `scout aws` in the appropriately configured workload environment |
+| Explicit access keys (not recommended) | `--access-keys --access-key-id ID --secret-access-key SECRET`, plus `--session-token TOKEN` for temporary credentials |
+
+The SSO, role-profile, broker and workload routes are resolved by boto3/botocore rather than a separate scanner login implementation.
+Their availability depends on the installed SDK, environment and AWS configuration; not every route has been independently live-tested.
+Do not paste credentials into shell history, command arguments, reports or issue trackers. Prefer a named profile or secure process-scoped injection.
+Verify the effective account before scanning and renew expired sessions through the original identity provider.
+
+## Common commands and options
+
+```bash
+scout --version
+scout aws --help
+scout aws --profile audit --list-services
+scout aws --profile audit --services iam s3 --regions eu-central-1 --no-browser
+scout aws --profile audit --strict-completeness --report-dir reports --report-name audit-strict
+```
+
+| Option | Purpose |
+|---|---|
+| `--profile NAME` | Select an AWS named profile |
+| `--regions REGION ...` / `--exclude-regions REGION ...` | Restrict AWS regional scope; default is all regions |
+| `--services SERVICE ...` / `--skip SERVICE ...` | Include or exclude services |
+| `--preflight` | AWS permission checks without a full scan |
+| `--report-dir PATH` / `--report-name NAME` | Choose output location and name |
+| `--no-browser` | Do not automatically open the report |
+| `--strict-completeness` | Return exit code 201 for incomplete or unevaluated evidence |
+| `--ruleset FILE` / `--exceptions FILE` | Select analysis rules and documented exceptions |
+| `--max-workers N` / `--max-rate N` | Control concurrency and API request rate |
+| `--no-cdn-range-update` | Use bundled AWS CDN/WAF ranges rather than downloading current ranges |
+| `--local` | Reanalyse saved data; may overwrite existing results, so work on a copy |
+| `--force` | Overwrite existing output; use deliberately |
+
+The default AWS scan may download public CDN/WAF range data. External WAF DNS lookups are opt-in
+(`--external-waf-dns` or `--waf-domains`) and send domain names to the system resolver.
+Do not enable them without the account owner's agreement.
+
+## Other providers
+
+The current main branch retains compatibility commands. Replacement Azure and Kubernetes implementations have separate integration gates.
+Use provider-specific help before selecting credentials and scope:
+
+```bash
+scout azure --help
+scout kubernetes --help
+scout gcp --help
+scout aliyun --help
+scout oci --help
+scout do --help
+```
+
+## Read and export results
+
+- A finding marked *incomplete* or *unknown* is not a pass. **Execution Details** lists denied actions and failed collectors.
+- Exit code 0 alone does not establish completeness. Mapped benchmark controls support review, not compliance certification.
+- Reports contain confidential account IDs, resource names, ARNs, policies and contact details. Keep them private.
+- JSON is the default report format. SQLite and local serving options are described by provider help; keep the server on loopback.
+- Since 2026-12-26 the new rule engine can produce different findings from older versions; see [rule engine](docs/rule-engine.md).
+
+Export or compare saved results without cloud credentials:
+
+```bash
+scout-report export RESULTS --format csv --output findings.csv
+scout-report compare BEFORE AFTER --output comparison.json
+```
+
+Replace the uppercase placeholders with paths to the saved results files (.js or .db).
+See [report tools](docs/report-tools.md) for CSV, JSON Lines, SARIF and OCSF, and
+[Piarun Security Report integration](docs/security-report-integration.md) for optional finding transfer.
+
+## Documentation
+
+- [User documentation](docs/wiki/Home.md)
+- [AWS authentication guide](docs/wiki/AWS-Authentication.md)
+- [AWS permissions and cross-account trust guide](docs/wiki/AWS-Permissions.md)
+
+- [AWS permissions and preflight](docs/aws-policy/README.md)
+- [Installation and rollback](docs/releases/TASK14_INSTALL.md)
+- [Report export and comparison](docs/report-tools.md)
+- [User documentation and Wiki plan](docs/wiki-plan.md)
+
+## Architecture transition and provider support
+
+Piarun Cloud Security is undergoing a staged transition from its Scout Suite heritage to a fully independent implementation.
+The project develops its own assessment engine, provider adapters, security rules, reporting and scan orchestration.
+AWS, Azure and Kubernetes are the current delivery priorities; modernisation of the remaining providers is deferred, not discontinued.
+
+| Provider | Current implementation and delivery status |
+|---|---|
+| Amazon Web Services | Independently developed replacement collectors and rules in the main development line; shared reporting, orchestration and artifact acceptance are still in progress |
+| Microsoft Azure | Independently developed replacement adapter and rules in isolated development; the existing compatibility implementation remains available pending integration and artifact acceptance |
+| Kubernetes | Independently developed KSPM replacement in isolated development; integration and formal acceptance are pending |
+| Google Cloud Platform | Scout Suite-derived compatibility implementation; independent modernisation deferred |
+| Alibaba Cloud, Oracle Cloud, DigitalOcean | Scout Suite-derived alpha compatibility implementations; independent modernisation deferred |
+
+The target architecture has no Scout Suite runtime or upstream update dependency. During the transition, shared legacy components,
+compatibility paths, technical package names and applicable attribution remain. Independently authored components do not establish
+independence of an entire installed distribution. Artifact-specific acceptance and provenance checks are required before making that claim.
+See the [PCI Programme Charter](.scratch/pci-programme/spec.md) and [development progress](MODERNIZATION_PROGRESS.md).
 
 ## Develop
 
@@ -60,8 +210,8 @@ the offline tests. Current work is in [MODERNIZATION_PROGRESS.md](MODERNIZATION_
 
 ## Attribution and license
 
-Piarun Cloud Security is an independent, modified version of [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by
-security consultants at NCC Group. Copyright of the original work remains with NCC Group and the Scout Suite contributors. NCC Group does
+Piarun Cloud Security is an independently maintained project originating from [Scout Suite](https://github.com/nccgroup/ScoutSuite), which was designed by
+security consultants at NCC Group. It is progressively replacing inherited implementation with independently authored components. Copyright of the original work remains with NCC Group and the Scout Suite contributors. NCC Group does
 not maintain or endorse this project.
 
 Both are licensed under GPL-2.0, see [LICENSE](LICENSE). [NOTICE.md](NOTICE.md) describes the changes, the bundled third-party files and

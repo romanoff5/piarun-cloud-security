@@ -1,0 +1,24 @@
+{
+    "description": "MFA Delete Not Turned On for an S3 Bucket",
+    "rationale": "In this bucket, permissions alone are enough to remove versions of objects for good or to suspend versioning; Amazon S3 asks for no code from an MFA device. With a stolen access key that has these permissions, somebody can destroy the copies that a recovery needs. Other protection, such as S3 Object Lock or a strict bucket policy, is not part of this check, and a rule of its own asks whether versioning is on.",
+    "remediation": "MFA Delete can be enabled only by the root user through the CLI or API, and lifecycle rules cannot be used on such a bucket. Consider S3 Object Lock or a restrictive bucket policy instead, and record an exception if you choose one of them.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMFADelete.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+    ],
+    "dashboard_name": "Buckets",
+    "path": "s3.buckets.id",
+    "id_suffix": "mfa_delete",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "version_mfa_delete_enabled": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["version_mfa_delete_enabled", "false", ""]
+    ]
+}

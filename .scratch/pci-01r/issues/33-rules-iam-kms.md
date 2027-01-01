@@ -1,13 +1,15 @@
 # 33 — AWS rules: IAM and KMS
 
-Status: needs-triage
-Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Waits for the owner's word.
+Status: done
+Phase: PCI-06. Size: L. Blocked by: nothing; [37](37-rules-messaging-compute.md) is done. Started by the owner and done on 2026-12-31, with X-48, X-109 to X-112 and X-114 to X-116 (E-86).
 Approval: owner, 2026-12-29 (E-68), with the [plan](../../pci-06/spec.md).
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 **Since the [plan of 2026-12-29](../../pci-06/spec.md) (E-47, E-68):** 38 files are written and 4 retired (decision A). `iam-assume-role-policy-allows-all` gets the operator `allowsEveryone`, and the three rules about policies without a principal get a requirement of their own; the owner sees their changed findings first (decision C). X-48 is repaired here (decision F). Where this ticket says otherwise, the plan applies.
 
 **Decided on 2026-12-29 (E-71):** of the [ten accepted samples](../../pci-06/samples.md), `iam-user-without-mfa` and `iam-inline-policy-allows-NotActions` go in here unchanged. The levels of [L2, L3 and the four IAM rules of L4](../../../docs/pci/PCI-06/RULE-LIST.md#questions-for-the-owner-approved) change here, in an own commit.
+
+**Found on 2026-12-31:** [X-109 to X-117](../../../docs/pci/PCI-02/DISAGREEMENTS.md). X-117 is repaired by [ticket 117](117-three-display-repairs.md), X-113 is repaired by [ticket 114](114-inline-policy-allows-everything.md), the others are repaired here (E-86). The [requirements](../../pci-06/iam-requirement.md) came in four batches, with [notes](../../pci-06/iam-notes.md) of the writer.
 
 ## Goal
 

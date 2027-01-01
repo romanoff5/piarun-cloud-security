@@ -1,0 +1,27 @@
+{
+    "description": "IAM Role With Inline Policies",
+    "rationale": "At least one policy exists only inside this role. Whoever checks the managed policies of the account does not see it there, and more can be allowed than the role needs without anybody noticing. Many AWS services and tools create their roles in this way, and for a policy that fits one single role it can be a good choice.",
+    "remediation": "Move the permissions to a customer managed policy, attach it, confirm that access still works, then delete the inline policy. Keep an inline policy only when it must never be reused by another identity.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-versioning.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-convert-inline-to-managed.html"
+    ],
+    "dashboard_name": "Roles",
+    "path": "iam.roles.id",
+    "conditions": [
+        "and",
+        ["this", "withKey", "inline_policies"],
+        ["inline_policies", "notEmpty", ""]
+    ],
+    "id_suffix": "inline_policies",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "inline_policy_collection_status": [
+                "complete"
+            ]
+        }
+    }
+}

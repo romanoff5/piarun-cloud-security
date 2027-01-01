@@ -4,12 +4,15 @@
     "regions": "",
     "alarms": "regions.id",
     "metric_filters": "regions.id",
-    "log_groups": "regions.id"
+    "log_groups": "regions.id",
+    "watched_events": ""
   },
   "also_known_as": ["logs"],
   "operations": {
     "cloudwatch:DescribeAlarms": {"cloudwatch:DescribeAlarms": "Read"},
     "cloudwatch:GetMetricData": {"cloudwatch:GetMetricData": "Read"},
+    "logs:DescribeDeliveries": {"logs:DescribeDeliveries": "List"},
+    "logs:DescribeDeliverySources": {"logs:DescribeDeliverySources": "List"},
     "logs:DescribeLogGroups": {"logs:DescribeLogGroups": "List"},
     "logs:DescribeMetricFilters": {"logs:DescribeMetricFilters": "List"}
   }

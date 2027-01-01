@@ -1,0 +1,27 @@
+{
+    "description": "CloudTrail Trail That Excludes Global Service Events",
+    "rationale": "The setting <code>IncludeGlobalServiceEvents</code> is off, so this trail skips the events of Amazon CloudFront, IAM and every other global service, and calls to the global endpoint of AWS STS. Nobody can learn from this trail who created a user or attached a more powerful policy in IAM. The rule does not look for another trail that has these events; a single-Region trail outside US East (N. Virginia) receives none of them, even with the setting on.",
+    "remediation": "Use a multi-Region trail, which always records global service events, or enable IncludeGlobalServiceEvents on one single-Region trail in US East (N. Virginia) with \"aws cloudtrail update-trail --name TRAIL --include-global-service-events\". Confirm that IAM and STS events arrive in the log bucket.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-update-trail.html"
+    ],
+    "dashboard_name": "Configurations",
+    "path": "cloudtrail.regions.id.trails.id",
+    "id_suffix": "IncludeGlobalServiceEvents",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudtrail.regions.id.trails.id",
+        "fields": {
+            "IncludeGlobalServiceEvents": "boolean"
+        },
+        "applies": {
+            "scout_link": "absent"
+        }
+    },
+    "conditions": [
+        "and",
+        ["this", "withKey", "IncludeGlobalServiceEvents"],
+        ["IncludeGlobalServiceEvents", "false", ""]
+    ]
+}

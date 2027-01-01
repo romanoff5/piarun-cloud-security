@@ -9,7 +9,7 @@ from ScoutSuite.core.run_context import RunContext
 from tests.fixtures import ROOT
 
 
-CATALOG = (ROOT / 'ScoutSuite/providers/aws/rules/catalogs'
+CATALOG = (ROOT / 'piarun/providers/aws/rules/catalogs'
            / 'rds-ca-2026-11.json')
 
 

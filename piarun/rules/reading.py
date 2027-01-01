@@ -56,3 +56,8 @@ def plain_text(value: Any, problem: str) -> str:
     if not isinstance(value, str):
         raise Undecided(problem)
     return value
+
+
+def elements_of(value: Any) -> list[Any]:
+    """The elements of a list. A single value is a list with one element."""
+    return list(value) if isinstance(value, (tuple, list)) else [value]

@@ -1,0 +1,26 @@
+{
+  "services.sns.regions.id.topics": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "ARN", "path": "arn"},
+        {"kind": "text", "label": "Display name", "path": "DisplayName"},
+        {"kind": "present", "label": "Encrypted", "path": "KmsMasterKeyId", "yes": "True", "no": "False"}
+      ]},
+      {"kind": "document", "title": "Access Control Policy", "path": "Policy", "optional": true},
+      {"kind": "document", "title": "Delivery Policy", "path": "DeliveryPolicy", "optional": true},
+      {"kind": "document", "title": "Effective Delivery Policy", "path": "EffectiveDeliveryPolicy"},
+      {"kind": "groups", "title": "Subscriptions", "path": "subscriptions.protocol", "count": "subscriptions_count", "fields": [
+        {"kind": "code", "label": "Endpoint", "path": "Endpoint"},
+        {"kind": "code", "label": "ARN", "path": "arn"}
+      ]}
+    ],
+    "unread": [
+      {"status": "details_collection_status", "fields": [
+        "Owner", "DisplayName", "KmsMasterKeyId", "Policy", "DeliveryPolicy", "EffectiveDeliveryPolicy"]},
+      {"names": "unreadable_documents", "fields": ["Policy", "DeliveryPolicy", "EffectiveDeliveryPolicy"]},
+      {"status": "subscriptions_inventory_status", "fields": ["subscriptions.protocol", "subscriptions_count"]}
+    ]
+  }
+}

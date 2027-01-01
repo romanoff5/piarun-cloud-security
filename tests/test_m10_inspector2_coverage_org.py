@@ -12,9 +12,9 @@ import boto3
 from botocore.stub import Stubber
 
 from tests.rule_runs import run_rules
+from piarun.contracts.plain import plain
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from piarun.providers.aws.facade.inspector2 import Inspector2Facade, PAGE_SIZE
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 from piarun.providers.aws.resources.inspector2.base import Inspector2
@@ -161,7 +161,7 @@ def test_independent_report_discloses_mismatch_and_empty_statistics():
             assert report['inspector_reported_records'] == 2
             assert report['aws_resource_inventory_compared'] is False
             assert any(x['reason_code'] == 'CoverageCountMismatch' for x in ctx.collection_issues)
-            assert ScoutResultEncoder.to_dict(data)['regions'][REGION]['coverage_summary'] == report
+            assert plain(data)['regions'][REGION]['coverage_summary'] == report
         finally:
             await ctx.aclose()
     run(scenario)
@@ -299,7 +299,7 @@ def test_org_template_uses_escaped_identifiers_and_no_duplicate_facade():
     assert 'Inspector2OrganizationMixin' in facade
     assert 'class Inspector2Facade(' in facade
     definitions = {path.name for path in (
-        ROOT / 'ScoutSuite/providers/aws/rules/findings').glob('inspector2-*.json')}
+        ROOT / 'piarun/providers/aws/rules/findings').glob('inspector2-*.json')}
     assert definitions == {
         'inspector2-account-disabled.json',
         'inspector2-scan-type-inactive.json',

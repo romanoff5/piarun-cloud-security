@@ -8,7 +8,7 @@ from piarun.providers.aws.resources.wafv2.web_acls import WebACLs
 from ScoutSuite.bridge.aws_secrets import SECRET_DETECTOR
 from tests.rule_runs import evidence_of, flagged
 
-ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+ROOT = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
 
 def run(name, services):
     spec = json.loads((ROOT/'findings'/name).read_text())

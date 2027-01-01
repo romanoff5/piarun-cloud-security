@@ -1,0 +1,47 @@
+{
+  "component": "Tests of the resource pages",
+  "ticket": ".scratch/pci-01r/issues/42-resource-renderer.md",
+  "date": "2027-01-01",
+  "kind": "contract-test",
+  "files": [
+    "tests/contract/test_resource_types.py",
+    "tests/contract/viewer/resources.test.js"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/42-resource-renderer.md, sections Decisions for the owner (E-106) and Step 2",
+      "used_for": "The four types, kinds of fields, \"All fields\", choice of page, what must look different"
+    },
+    {
+      "type": "requirement",
+      "reference": "tests/data/page-fields.json",
+      "used_for": "Which fields a page must show"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's pages of the four types in a browser with synthetic results, at 1440, 768 and 390 pixels, in both themes, with each value changed",
+      "used_for": "Labels, order, form of values, addresses, sizes, positions and colours"
+    },
+    {
+      "type": "local-code",
+      "reference": "piarun/providers/aws, collectors of SQS, SNS, snapshots and subnet groups, and their tests; tools/report_server.py and the answers of the report server",
+      "used_for": "Which status says that a value could not be read; questions to the report server"
+    }
+  ],
+  "decisions": [
+    "tools/verify_resource_pages.py changes one value at a time and compares the text, as tests/pages/fields.js does for the former pages. It fails for a field that is nowhere",
+    "The list of kinds is written again in the Python test, so a new kind is a decision and not an accident"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 42, step 2, and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. It saw today's pages in a browser: text, positions, colours, photographs, and how the text changes with a value. One error message of the browser driver printed a link of an old page with its attributes, among them class names; nothing was taken from it, and later messages were filtered. Files of reports were written and read through own tools only"
+  },
+  "reviewer": "pending",
+  "limits": "What needs a browser is checked by tools/verify_resource_pages.py, which the gate report_frame of the CI starts"
+}

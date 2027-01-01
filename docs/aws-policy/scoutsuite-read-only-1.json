@@ -187,6 +187,8 @@
         "kms:ListKeys",
         "lambda:GetPolicy",
         "lambda:ListFunctions",
+        "logs:DescribeDeliveries",
+        "logs:DescribeDeliverySources",
         "logs:DescribeLogGroups",
         "logs:DescribeMetricFilters",
         "macie2:DescribeBuckets",
@@ -197,8 +199,7 @@
         "macie2:ListClassificationJobs",
         "macie2:ListFindings",
         "network-firewall:DescribeFirewall",
-        "network-firewall:DescribeFirewallPolicy",
-        "network-firewall:DescribeLoggingConfiguration"
+        "network-firewall:DescribeFirewallPolicy"
       ],
       "Resource": "*"
     },

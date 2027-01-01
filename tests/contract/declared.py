@@ -12,7 +12,7 @@ from piarun.rules import RangeFiles, RuleFolder, RulesetReader
 from tests.contract.mapping import report
 from tests.contract.model_samples import ACCOUNT
 from tests.contract.rule_file_cases import ON, RULE
-from tests.fixtures import ROOT
+from tests.fixtures import ROOT, rules_folder
 
 
 NOW = datetime.datetime(2026, 12, 26, 12, tzinfo=datetime.timezone.utc)
@@ -65,7 +65,7 @@ def in_short(finding):
 
 def product_reader(provider, kind='findings', now=NOW, folder=None):
     """Reads the rule files of the product, or those of a folder. now: the moment at which the rules judge."""
-    files, data = RuleFolder([folder or PRODUCT / 'providers' / provider / 'rules']), RuleFolder([PRODUCT / 'data'])
+    files, data = RuleFolder([folder or rules_folder(provider)]), RuleFolder([PRODUCT / 'data'])
     ranges = RangeFiles(data, {'ip-ranges-from-args': {'prefixes': []}}, now)
     return files, RulesetReader(files, ranges, now, kind)
 

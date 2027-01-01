@@ -1,0 +1,67 @@
+{
+  "component": "Frame of the HTML report: data, address, sidebar, header, dashboard, menus, themes, dialogs and saved files",
+  "ticket": ".scratch/pci-01r/issues/41-viewer-shell.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/report/viewer/css/base.css",
+    "piarun/report/viewer/css/frame.css",
+    "piarun/report/viewer/js/about.js",
+    "piarun/report/viewer/js/address.js",
+    "piarun/report/viewer/js/coverage.js",
+    "piarun/report/viewer/js/csv.js",
+    "piarun/report/viewer/js/dashboard.js",
+    "piarun/report/viewer/js/dialogs.js",
+    "piarun/report/viewer/js/dom.js",
+    "piarun/report/viewer/js/menus.js",
+    "piarun/report/viewer/js/names.js",
+    "piarun/report/viewer/js/navigation_model.js",
+    "piarun/report/viewer/js/pages.js",
+    "piarun/report/viewer/js/results.js",
+    "piarun/report/viewer/js/settings.js",
+    "piarun/report/viewer/js/sidebar.js",
+    "piarun/report/viewer/js/start.js",
+    "piarun/report/viewer/js/status.js",
+    "piarun/report/viewer/js/theme.js"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/41-viewer-shell.md, sections Requirement, Decisions (E-104) and Contract for the old pages",
+      "used_for": "Pages, addresses, menus, dialogs, files, the repairs W1 to W4, the contract"
+    },
+    {
+      "type": "observed-output",
+      "reference": "Today's report in a browser with synthetic results: accessibility tree, addresses, positions, colours and photographs; the navigation data of each provider and every status of a service",
+      "used_for": "Names of services and types, words and looks of a status, sizes and positions"
+    },
+    {
+      "type": "standard",
+      "reference": "HTML Living Standard (dialog element, hashchange, deferred scripts), https://html.spec.whatwg.org/; WAI-ARIA 1.2, https://www.w3.org/TR/wai-aria-1.2/; RFC 4180",
+      "used_for": "Dialogs, history of the browser, names and states for screen readers, CSV"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/design/DESIGN_SYSTEM.md, with the own styles and scripts of ticket 127 (pci07-own-viewer-files.json)",
+      "used_for": "Styles of the design system, marking of the open page, comparison of scans"
+    }
+  ],
+  "decisions": [
+    "One place makes elements, and it sets texts and a short list of attributes. A test refuses each way to make markup or code from a text",
+    "The dialog element of the browser keeps the focus inside, closes with Escape and blocks the page behind",
+    "The pages that are not drawn here keep to one contract in pages.js. A page that fails, or that stays empty, is shown as an error",
+    "A status counts as passed only if the scanner says so and there is no gap. Today's report shows an unknown status in green",
+    "A type of resource without a number was not read, and the sidebar says so"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 41 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. One search for file names ran over the whole folder and so through html.py and copies of it; it printed names of files only. Error messages of the browser showed two names of functions of today's scripts. Names of files, ids and classes are known from the design system, the inventory and own test tools. Ticket 41 has the details. The own styles and scripts of ticket 127 were read after they were moved"
+  },
+  "reviewer": "pending",
+  "limits": "No scan uses the frame before the switch of ticket 41. The dialog Resources Details is 2 pixels higher than today. The icons of a status need the font of Font Awesome, which the bridge puts beside the page"
+}

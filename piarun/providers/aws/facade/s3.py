@@ -3,13 +3,15 @@ from piarun.providers.aws import AWSFacadeUtils, IncompleteList, get_and_set_con
 from piarun.providers.aws.facade.pagination import PaginationError
 from piarun.providers.aws.facade.s3_bucket_policy import S3BucketPolicyFacade
 from piarun.providers.aws.facade.s3_grants import S3GrantsFacade
+from piarun.providers.aws.facade.s3_log_delivery import S3LogDeliveryFacade
 from piarun.providers.aws.facade.s3_object_lock import S3ObjectLockFacade
 from piarun.providers.aws.facade.s3_protection import S3ProtectionFacade
 from piarun.providers.aws.facade.s3_settings import S3SettingsFacade
 from piarun.providers.run_context import get_current_run_context
 
 
-class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3ProtectionFacade, S3ObjectLockFacade):
+class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3ProtectionFacade, S3ObjectLockFacade,
+               S3LogDeliveryFacade):
     """`regions` are those that the user has chosen. `bucket_inventory_status` says whether `get_buckets` read the list."""
 
     def __init__(self, session=None):
@@ -67,4 +69,5 @@ class S3Facade(S3SettingsFacade, S3GrantsFacade, S3BucketPolicyFacade, S3Protect
         await get_and_set_concurrently([self._get_and_set_s3_bucket_object_lock], buckets)  # Needs the tags.
         for bucket in buckets:
             self._set_s3_bucket_secure_transport(bucket)  # Needs the policy.
+        await self._set_log_deliveries(buckets)  # Needs the Region.
         await self._get_and_set_s3_bucket_creationdate(buckets)

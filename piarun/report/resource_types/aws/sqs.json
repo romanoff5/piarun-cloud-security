@@ -1,0 +1,18 @@
+{
+  "services.sqs.regions.id.queues": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "place", "label": "Region", "path": "regions"},
+        {"kind": "text", "label": "ARN", "path": "arn"},
+        {"kind": "text", "label": "KMS master key id", "path": "kms_master_key_id"},
+        {"kind": "choice", "label": "SQS-managed encryption keys", "path": "sqs_managed_sse_enabled", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "text", "label": "Created on", "path": "CreatedTimestamp"}
+      ]},
+      {"kind": "document", "title": "Access Control Policy", "path": "Policy"}
+    ],
+    "unread": [
+      {"status": "details_collection_status", "fields": ["kms_master_key_id", "sqs_managed_sse_enabled", "CreatedTimestamp", "Policy"]}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "description": "Role Trust Statement for Another Account Without MFA or an External ID",
+    "rationale": "Whoever takes over the trusted identity in the other account, for example with a stolen access key, has this role too, because no second factor is demanded; an MFA condition with <code>BoolIfExists</code> lets such a key pass. If the other account belongs to a company that works for many customers, one of them could make it use your role, which an external ID prevents. If both accounts are yours, perhaps you need neither; the rule does not examine other conditions, for example one that asks for your organization.",
+    "remediation": "For a third party, require a unique sts:ExternalId in the trust policy condition. For people in another account, require aws:MultiFactorAuthPresent. In both cases trust the specific role or user ARN, not the whole account, and remove the trust if it is no longer needed.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+    ],
+    "dashboard_name": "Roles",
+    "display_path": "iam.roles.id",
+    "path": "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id",
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "sts:AssumeRole"],
+        ["Principal", "withKeyCaseInsensitive", "AWS"],
+        ["Principal.AWS", "isCrossAccount", "_ACCOUNT_ID_"],
+        ["or", ["Condition", "null", ""], ["and", ["or", ["Condition", "withoutKey", "Bool"], ["Condition.Bool", "withoutKey", "aws:MultiFactorAuthPresent"], ["Condition.Bool.aws:MultiFactorAuthPresent", "false", ""]], ["or", ["Condition.StringEquals.sts:ExternalId", "null", ""], ["not", ["Condition.StringEquals.sts:ExternalId", "containAtLeastOneDifferentFrom", [""]]]], ["or", ["Condition.StringLike.sts:ExternalId", "null", ""], ["not", ["Condition.StringLike.sts:ExternalId", "containAtLeastOneDifferentFrom", [""]]]]]]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "assume_role_policy.PolicyDocument": "object"
+        }
+    }
+}

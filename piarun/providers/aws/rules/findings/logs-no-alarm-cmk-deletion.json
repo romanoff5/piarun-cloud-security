@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for KMS Key Disabling or Deletion",
+    "rationale": "A disabled KMS key is of no use until somebody enables it, and data that was encrypted with a deleted one can normally not be read again; AWS waits 7 to 30 days before it deletes a key, but this helps only if somebody hears of it and cancels the deletion. The rule looked for an alarm with an action in force, for the metric of a known filter in the log group of a multi-Region trail, and at least one part of this is not there. It does not see a filter with other wording, a composite alarm, Amazon EventBridge, Security Hub or a tool outside of AWS, and it cannot say whether anybody gets the message, since a topic may lack a subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.7</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>Send the message to people who are allowed to cancel a deletion, and test that it arrives, since the waiting period can be as short as 7 days. Where another filter or service already reports both actions, record an exception instead.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.cmk_deletion",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.cmk_deletion",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.cmk_deletion.watched", "false", ""]
+    ]
+}

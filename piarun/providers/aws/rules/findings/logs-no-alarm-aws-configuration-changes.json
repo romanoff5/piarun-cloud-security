@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for AWS Config Recording Changes",
+    "rationale": "When somebody stops the recorder of AWS Config, later changes to your resources are missing from its history, and its rules can go on showing results for resources that no longer exist. You may not hear of this, nor of a changed or deleted delivery channel: a multi-Region trail, its log group, a metric filter with a known pattern and an alarm that acts belong together here, and the rule found at least one of them missing. It knows no filter of your own wording, no composite alarm and no watching by Amazon EventBridge, Security Hub or a tool outside of AWS, and it leaves open whether a person reads the message, for example if nobody has subscribed to the topic.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.9</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The pattern has no term for <code>DeleteConfigurationRecorder</code>; cover this call with a separate filter and alarm, because the rule does not accept the pattern with an addition. If you already get a message about such changes in another way, record an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/config/latest/developerguide/stop-start-recorder.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/config/latest/APIReference/API_DeleteConfigurationRecorder.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.aws_configuration_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.aws_configuration_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.aws_configuration_changes.watched", "false", ""]
+    ]
+}

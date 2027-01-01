@@ -15,7 +15,7 @@ from piarun.providers.aws.resources.acm.certificates import Certificates
 from piarun.providers.aws.resources.cloudwatch.base import CloudWatch
 
 
-FINDINGS = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
+FINDINGS = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules/findings'
 REGION = 'eu-central-1'
 
 

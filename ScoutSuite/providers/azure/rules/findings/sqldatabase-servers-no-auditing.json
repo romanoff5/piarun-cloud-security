@@ -1,13 +1,6 @@
 {
     "description": "Auditing Disabled for SQL Servers",
     "rationale": "Enable auditing for all SQL servers.",
-    "compliance": [
-        {
-            "name": "CIS Microsoft Azure Foundations",
-            "version": "1.0.0",
-            "reference": "4.1"
-        }
-    ],
     "dashboard_name": "SQL Servers",
     "display_path": "sqldatabase.subscriptions.id.servers.id",
     "path": "sqldatabase.subscriptions.id.servers.id",

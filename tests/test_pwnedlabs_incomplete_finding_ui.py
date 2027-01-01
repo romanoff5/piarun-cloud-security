@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HELPERS = ROOT / "ScoutSuite/output/data/inc-scoutsuite/helpers.js"
 JS = ROOT / "ScoutSuite/output/data/inc-scoutsuite/scoutsuite.js"
 DASHBOARD = ROOT / "ScoutSuite/output/data/html/partials/dashboard.html"
-CSS = ROOT / "ScoutSuite/output/data/inc-scoutsuite/css/scoutsuite.css"
+CSS = ROOT / "ScoutSuite/output/data/inc-scoutsuite/css/old-pages.css"
 
 
 def test_finding_header_exposes_unverified_state_without_hiding_details():

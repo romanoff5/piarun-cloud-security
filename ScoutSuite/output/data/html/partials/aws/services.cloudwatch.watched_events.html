@@ -1,0 +1,23 @@
+<!-- A security event of the CIS AWS Foundations Benchmark: whether an alarm follows it, and which link of the chain is missing. -->
+<script id="services.cloudwatch.watched_events.partial" type="text/x-handlebars-template">
+<div class="list-group-item active"><h4>{{name}}</h4></div>
+<div class="list-group-item"><ul>
+<li>Alarm: <samp id="cloudwatch.watched_events.{{@key}}.alarm_status">{{alarm_status}}</samp></li>
+{{#unless trails_complete}}<li>The list of trails is not complete</li>{{/unless}}
+</ul>
+{{#each chains}}
+<p>Trail <samp>{{trail}}</samp> in {{trail_region}}: <samp>{{alarm_status}}</samp>{{#if reason}} (<samp>{{reason}}</samp>){{/if}}</p>
+<ul>
+<li>Trail: <code>{{value_or_none trail_arn}}</code></li>
+<li>Log group: <code>{{value_or_none log_group_arn}}</code></li>
+<li>Metric filters: {{#each filters}}<samp>{{this}}</samp> {{else}}none for this event{{/each}}</li>
+<li>Alarms: {{#each alarms}}<samp>{{this}}</samp> {{else}}none{{/each}}</li>
+</ul>
+{{else}}<p>No trail that was read records this event.</p>{{/each}}
+</div>
+</script>
+<script>Handlebars.registerPartial("services.cloudwatch.watched_events", $("#services\\.cloudwatch\\.watched_events\\.partial").html());</script>
+<script id="single_cloudwatch_watched_events-template" type="text/x-handlebars-template">
+ {{> modal-template template='services.cloudwatch.watched_events' }}
+</script>
+<script>var single_cloudwatch_watched_events_template = Handlebars.compile($("#single_cloudwatch_watched_events-template").html());</script>

@@ -29,7 +29,8 @@ GOOD_QUEUES = {'queue-new': None, 'queue-partner': _statement('sqs:SendMessage',
                'queue-topic': _statement('sqs:SendMessage', Condition={'ArnEquals': {'aws:SourceArn': 'arn:aws:sns:::t'}})}
 BAD_QUEUES = {**{f'queue-{action}': _statement(f'sqs:{action}', EVERYONE) for action in QUEUE_ACTIONS},
               'queue-star': _statement('sqs:*'), 'queue-plain': None}
-GOOD_MAIL = {'good.example.com': ((True, 'Success'), _statement('ses:SendEmail', PARTNER))}
+GOOD_MAIL = {'good.example.com': ((True, 'Success'), _statement('ses:SendEmail', PARTNER)),
+             'alerts@example.com': ((True, 'Pending'), None)}  # The status is only for domains.
 BAD_MAIL = {'nodkim.example.com': ((False, 'NotStarted'), None), 'pending.example.com': ((True, 'Pending'), None),
             **{f'{action.lower()}.example.com': ((True, 'Success'), _statement(f'ses:{action}')) for action in MAIL_ACTIONS}}
 

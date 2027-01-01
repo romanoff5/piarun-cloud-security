@@ -20,7 +20,8 @@ def emr_with(region=REGION, **region_fields):
 
 def groups_with(tmp_path, **others):
     """(the group without a user, the finding) of an account in which the network interfaces were read."""
-    services = {'ec2': ec2([group('sg-1'), {**group('sg-0'), 'name': 'default'}]), 'vpc': network(), **others}
+    services = {'ec2': ec2([group('sg-1'), {**group('sg-0'), 'name': 'default'}]), 'vpc': network(), 'emr': emr_with(),
+                'codebuild': regional(build_projects={}), 'awslambda': regional(functions={}), **others}
     for one in place(services, 'ec2', 'security_groups').values():
         one['usage_inventory_status'] = 'complete'
     services = join(services)

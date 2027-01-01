@@ -1,5 +1,21 @@
 [
   {
+    "rule": "acm-certificate-with-transparency-logging-disabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a3184aaf86179996",
+    "reason": "X-89: the level changes, and nothing else",
+    "decision": "E-94"
+  },
+  {
+    "rule": "acm-certificate-with-transparency-logging-disabled",
+    "kind": "finding",
+    "number": 25,
+    "digest": "b9505d52aa13aa3a",
+    "reason": "X-89: the level changes, and with it the status (X-103) if a certificate was there, and nothing else",
+    "decision": "E-94, E-96"
+  },
+  {
     "rule": "filter ec2-instance-with-open-nacls",
     "kind": "newly insecure",
     "number": 1,
@@ -78,5 +94,3005 @@
     "digest": "a519fef636b31b01",
     "reason": "A statement without a principal and with an empty condition was clean; nobody can tell who it lets in",
     "decision": "E-68, decision C"
+  },
+  {
+    "rule": "rds-postgres-instance-with-invalid-certificate",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "282e99100b04ea2c",
+    "reason": "The rule for PostgreSQL instances from before August 2014 is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "msk-cluster-publicly-accessible",
+    "kind": "setting",
+    "number": 1,
+    "digest": "626ae82ce41b5936",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-no-version-upgrade",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0ae0c88594d5fe93",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-publicly-accessible",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f63bed4bfc98d169",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "msk-cluster-publicly-accessible",
+    "kind": "finding",
+    "number": 4,
+    "digest": "ccf26973142287a3",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-no-version-upgrade",
+    "kind": "finding",
+    "number": 23,
+    "digest": "b231ea4180803e22",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "redshift-cluster-publicly-accessible",
+    "kind": "finding",
+    "number": 23,
+    "digest": "91854f65809bd4af",
+    "reason": "The level changes, and nothing else",
+    "decision": "L8 of E-71"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "151d85e0b10c7040",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "other item",
+    "number": 1,
+    "digest": "6195f5a11f094ed8",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-storage-not-encrypted",
+    "kind": "exception",
+    "number": 1,
+    "digest": "89077da6662c2643",
+    "reason": "An instance that a key owned by AWS encrypts has no finding any more",
+    "decision": "E-74, X-94"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "other item",
+    "number": 1,
+    "digest": "bfa5822d012f8455",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "d2db086866acc5c4",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
+  },
+  {
+    "rule": "rds-instance-no-minor-upgrade",
+    "kind": "exception",
+    "number": 1,
+    "digest": "68bd6a3f4d2e3123",
+    "reason": "SQL Server Standard is judged like every other engine",
+    "decision": "E-74, X-93"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "daee2983d41c620a",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "other item",
+    "number": 1,
+    "digest": "bcf535af919777a7",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "exception",
+    "number": 1,
+    "digest": "9457226969804815",
+    "reason": "A bucket whose access logs go through CloudWatch Logs has no finding any more",
+    "decision": "E-76, X-97"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "60931635701622c9",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "fe17535139741e7b",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-full-privileges",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "6ad93c747f9d16e7",
+    "reason": "A new rule for statements of inline policies that allow every action on every resource",
+    "decision": "E-87, X-113"
+  },
+  {
+    "rule": "s3-bucket-world-policy-other",
+    "kind": "rule is new",
+    "number": 1,
+    "digest": "5cebd506613e0b6b",
+    "reason": "A new rule for open bucket policy statements with other actions than Get, List, Put and Delete",
+    "decision": "E-77, X-98"
+  },
+  {
+    "rule": "default.json",
+    "kind": "ruleset",
+    "number": 68,
+    "digest": "2a46f04feae68a1e",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 49 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. X-89: the level of the ACM rule is review",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-94"
+  },
+  {
+    "rule": "detailed.json",
+    "kind": "ruleset",
+    "number": 75,
+    "digest": "f251df186170da51",
+    "reason": "The rules for PostgreSQL instances from before August 2014, for instances in named groups, for networks of AWS outside of the US and the four for users in listed groups are retired, 50 levels change, the list of instance types is a list, and the rules about other actions of S3 and about inline policies that allow everything are new. The titles of s3-bucket-world-acl are written anew. Rules that are on by default were missing here (X-118). X-89: the level of the ACM rule is review",
+    "decision": "E-68, decisions A and F; L1 to L5, L7 and L8 of E-71; E-77; E-85; E-87, E-68, decision E, E-90, E-94"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "newly unknown",
+    "number": 18,
+    "digest": "014baa1bd1d2ce02",
+    "reason": "A trail that is no link and lacks a field that AWS always sends is unknown, and no longer secure",
+    "decision": "X-101, E-81, ticket 36: correction of the requirement"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "2a9339404ce18b4c",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "other item",
+    "number": 1,
+    "digest": "ce5bffc01e29b9d3",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-duplicated-global-services-logging",
+    "kind": "exception",
+    "number": 1,
+    "digest": "b43730568bc71e99",
+    "reason": "Only for a made-up entry that is a link and a whole trail at once. The collector makes no such entry",
+    "decision": "Not confirmed by the owner yet; shown with ticket 36"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "newly unknown",
+    "number": 33,
+    "digest": "e6f8d9e6fa6e3fb2",
+    "reason": "The rule asks for the status of the trail too, which made-up data leaves out",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "insecure is lost",
+    "number": 22,
+    "digest": "7cc49138e37bbbfa",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "exception",
+    "number": 7,
+    "digest": "7df0fb827b8070e3",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudtrail-partial-data-logging",
+    "kind": "other item",
+    "number": 8,
+    "digest": "a59affd227a4bc4e",
+    "reason": "A stopped trail has the finding of cloudtrail-no-logging only, and one without data events that of cloudtrail-no-data-logging only",
+    "decision": "E-81, X-101"
+  },
+  {
+    "rule": "cloudformation-stack-with-role",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ae12d5d66ecf73f5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "cloudtrail-no-encryption-with-kms",
+    "kind": "setting",
+    "number": 2,
+    "digest": "35414fda45b1b316",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L1 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "cis-1.2.0.json",
+    "kind": "ruleset",
+    "number": 1,
+    "digest": "07e73f881f83274b",
+    "reason": "26 levels change. The ruleset is retired",
+    "decision": "L1, L2, L3 and L5 of E-71, E-91"
+  },
+  {
+    "rule": "cloudformation-stack-with-role",
+    "kind": "finding",
+    "number": 31,
+    "digest": "a1df1bf23606e095",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "cloudtrail-no-encryption-with-kms",
+    "kind": "finding",
+    "number": 69,
+    "digest": "23c3b51d2c35954a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L1 of E-71, E-91"
+  },
+  {
+    "rule": "aws-security-focused-2026-11.json",
+    "kind": "ruleset",
+    "number": 3,
+    "digest": "995961c656d5a2e3",
+    "reason": "The profile gets the rule for a stopped trail, with its source and a new version",
+    "decision": "E-82"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "setting",
+    "number": 2,
+    "digest": "b5f08661e8663b5a",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user. The level changes, too",
+    "decision": "E-85, X-84; L6 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "4a12e15370177a4f",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "exception",
+    "number": 2,
+    "digest": "6adad60309453968",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "newly insecure",
+    "number": 3,
+    "digest": "54adda7ad470455f",
+    "reason": "The rule compares with each type of the list; before, no type could be found",
+    "decision": "E-85, X-83"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "557bb82abbae3115",
+    "reason": "FTP, Telnet, NFS and all ports together have rules of their own and are not reported a second time",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "exception",
+    "number": 4,
+    "digest": "d3bad6a39cedad80",
+    "reason": "FTP, Telnet, NFS and all ports together have rules of their own and are not reported a second time",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "ea758e88cf200839",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "exception",
+    "number": 5,
+    "digest": "0526b5ccbd5ccff2",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "d9fef4c5ead28ab2",
+    "reason": "UDP ports without another rule are reported; DNS and all ports together have rules of their own",
+    "decision": "E-85, X-107"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "newly unknown",
+    "number": 6,
+    "digest": "657d7715f11c3443",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "unknown looks clean",
+    "number": 264,
+    "digest": "a589e7854dc41283",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "other item",
+    "number": 195,
+    "digest": "e564011a9536a9be",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user",
+    "decision": "E-85, X-84"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "insecure becomes unknown",
+    "number": 28,
+    "digest": "72d1e6285c92b0d3",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "exception",
+    "number": 8,
+    "digest": "a1a2022c1c0c6c8b",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "aee8db0cbdd42041",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "elb-listener-allowing-cleartext",
+    "kind": "newly unknown",
+    "number": 10,
+    "digest": "c1bbc822016220f7",
+    "reason": "HTTP on port 443 is a finding. A listener without a protocol, or with TCP and without a port, is unknown; AWS always gives both",
+    "decision": "E-85, X-105"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "other item",
+    "number": 2,
+    "digest": "ff9e17d92c11ac02",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "newly insecure",
+    "number": 1,
+    "digest": "9d6de67ae1c757b2",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "exception",
+    "number": 2,
+    "digest": "8fdc1224e7a7a77b",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "40ce592e71588d13",
+    "reason": "The list of top-level domains is that of AWS: without .fr and .co.za, with .au and .nz",
+    "decision": "E-85, X-104"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-non-elastic-ips",
+    "kind": "finding",
+    "number": 32,
+    "digest": "b6e1ed4dca632347",
+    "reason": "The item is the address and not the entry around it, so the rule decides; the comparison gives no networks of the user. The level changes, too",
+    "decision": "E-85, X-84; L6 of E-71"
+  },
+  {
+    "rule": "ec2-instance-in-security-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "cb8fe86478bee461",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws-ip-from-banned-region",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "7172ffa77e3d2543",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "ec2-ebs-snapshot-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "77b01356794ed448",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-t2micro",
+    "kind": "setting",
+    "number": 2,
+    "digest": "7596bf7e68734f21",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "setting",
+    "number": 2,
+    "digest": "5c55aac389123828",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws",
+    "kind": "setting",
+    "number": 1,
+    "digest": "99df9652bb386882",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-aws",
+    "kind": "setting",
+    "number": 1,
+    "digest": "c456c2351ab1952f",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-cidrs",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2f387ecd969dea47",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "elb-older-ssl-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a4cca34b6b2978c2",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "elbv2-http-request-smuggling",
+    "kind": "setting",
+    "number": 1,
+    "digest": "efda4c0cd3fdcebe",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "setting",
+    "number": 1,
+    "digest": "62be36e88a888273",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "ec2-ebs-snapshot-not-encrypted",
+    "kind": "finding",
+    "number": 35,
+    "digest": "b624c9a326bf6cf5",
+    "reason": "The level changes, and nothing else",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "ec2-instance-type-t2micro",
+    "kind": "finding",
+    "number": 39,
+    "digest": "25a25365b82b9d34",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "ec2-instance-type-beefy",
+    "kind": "finding",
+    "number": 38,
+    "digest": "d23f3f08b6266dba",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-aws",
+    "kind": "finding",
+    "number": 33,
+    "digest": "66718f20e3290a68",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-aws",
+    "kind": "finding",
+    "number": 27,
+    "digest": "73a49296821c223c",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "ec2-security-group-whitelists-unknown-cidrs",
+    "kind": "finding",
+    "number": 29,
+    "digest": "b3927df9f9cb7e78",
+    "reason": "The level changes, and nothing else",
+    "decision": "L6 of E-71"
+  },
+  {
+    "rule": "elb-older-ssl-policy",
+    "kind": "finding",
+    "number": 24,
+    "digest": "86d6bd7948b10127",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "elbv2-http-request-smuggling",
+    "kind": "finding",
+    "number": 19,
+    "digest": "a4f4c683bbf5652d",
+    "reason": "The level changes, and nothing else",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "route53-domain-transferlock-not-authorized",
+    "kind": "finding",
+    "number": 37,
+    "digest": "5da2f18e8a35facb",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "setting",
+    "number": 2,
+    "digest": "4f5402115e52ff1d",
+    "reason": "The rule names more fields as evidence, because the answer needs them. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-111, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "setting",
+    "number": 2,
+    "digest": "4e48fa7c7fff872f",
+    "reason": "The rule names more fields as evidence, because the answer needs them. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-111, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "setting",
+    "number": 4,
+    "digest": "13e5c306105ea462",
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-109; L3 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "setting",
+    "number": 3,
+    "digest": "535c5babdc8b8cf8",
+    "reason": "The rule names more fields as evidence, because the answer needs them, and its level changes. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-86, X-109; L3 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-assume-role-lacks-external-id-and-mfa",
+    "kind": "newly insecure",
+    "number": 37,
+    "digest": "c3753cf08ccaa556",
+    "reason": "Only Bool with true asks for MFA. BoolIfExists lets a request without this information through",
+    "decision": "E-86, X-112"
+  },
+  {
+    "rule": "iam-assume-role-lacks-external-id-and-mfa",
+    "kind": "exception",
+    "number": 4,
+    "digest": "eb8e15eb2cc74038",
+    "reason": "Only Bool with true asks for MFA. BoolIfExists lets a request without this information through",
+    "decision": "E-86, X-112"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "insecure becomes unknown",
+    "number": 4,
+    "digest": "cd9d3863f6104153",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "newly insecure",
+    "number": 74,
+    "digest": "008dbcbc8445db7c",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "newly unknown",
+    "number": 54,
+    "digest": "9e55eac3fe52f8e6",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-assume-role-policy-allows-all",
+    "kind": "exception",
+    "number": 2,
+    "digest": "0c07e7511835dd6d",
+    "reason": "A condition counts only if it limits who can take on the role. One that cannot be read is unknown",
+    "decision": "E-86, decision C of E-68"
+  },
+  {
+    "rule": "iam-lightspin-user-action-denied-for-group",
+    "kind": "newly insecure",
+    "number": 2,
+    "digest": "62d27c85f87828a6",
+    "reason": "Patterns, any case of an action and every partition count",
+    "decision": "E-86, X-114, X-116"
+  },
+  {
+    "rule": "iam-lightspin-user-action-denied-for-group",
+    "kind": "exception",
+    "number": 2,
+    "digest": "d2c6c7858f44ce0d",
+    "reason": "Patterns, any case of an action and every partition count",
+    "decision": "E-86, X-114, X-116"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "478ad8205f948fcd",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "exception",
+    "number": 1,
+    "digest": "7c4c4a8da9a343bd",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "13f55a50638426b5",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "exception",
+    "number": 1,
+    "digest": "80b69e40f38b1a77",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-NotActions",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "9861df692470deec",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-NotActions",
+    "kind": "exception",
+    "number": 1,
+    "digest": "8d687a83aa8c362b",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-iam-PassRole",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "b2d7b7135f11c72f",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-iam-PassRole",
+    "kind": "exception",
+    "number": 1,
+    "digest": "fc977a4e53b68a42",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-sts-AssumeRole",
+    "kind": "insecure is lost",
+    "number": 1,
+    "digest": "302ff82108ffad2e",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-managed-policy-allows-sts-AssumeRole",
+    "kind": "exception",
+    "number": 1,
+    "digest": "609e4b8206bdbe88",
+    "reason": "Policies of service-linked roles are left out in every partition; made-up data shows it with an ARN without its partition",
+    "decision": "E-86, X-114"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "insecure is lost",
+    "number": 21,
+    "digest": "bba5a8e2ecfcfc56",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "7247ebd099608dce",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "newly unknown",
+    "number": 16,
+    "digest": "71a2ac091e4e1472",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "exception",
+    "number": 2,
+    "digest": "9741a323416fba5c",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "insecure is lost",
+    "number": 21,
+    "digest": "d7aeea947c8bc219",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3340c78825525640",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "newly unknown",
+    "number": 16,
+    "digest": "072f23f88544ceb5",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "exception",
+    "number": 2,
+    "digest": "3c4e7028d37159bb",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell",
+    "decision": "E-86, X-111"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "newly unknown",
+    "number": 76,
+    "digest": "04ce6759d756b01f",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "insecure is lost",
+    "number": 2,
+    "digest": "1f37fcee2ee0b801",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "unknown looks clean",
+    "number": 2,
+    "digest": "a7c64580ac5f0e47",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "other item",
+    "number": 14,
+    "digest": "954a0811f804a1a2",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "exception",
+    "number": 3,
+    "digest": "1131b5fe5b945d60",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "newly insecure",
+    "number": 12,
+    "digest": "314704343c34466f",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "newly unknown",
+    "number": 76,
+    "digest": "ea21f6737ef5d6f4",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "insecure is lost",
+    "number": 2,
+    "digest": "ad5456b6901a2898",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "unknown looks clean",
+    "number": 2,
+    "digest": "9fa2eb9b7c6a1d3d",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "other item",
+    "number": 14,
+    "digest": "752bf5ed10d3c22c",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "exception",
+    "number": 3,
+    "digest": "da0fe199fae0484e",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "newly insecure",
+    "number": 12,
+    "digest": "9f7b1e93d931ee85",
+    "reason": "A credential that was never used counts from the day it was made, and is unknown without that day; the password of the root user does not count",
+    "decision": "E-86, X-109, X-110"
+  },
+  {
+    "rule": "iam-root-account-no-mfa",
+    "kind": "finding",
+    "number": 22,
+    "digest": "0e7024b2ca8fea72",
+    "reason": "A root user without a password, key or certificate needs no MFA. If the status of a key is missing, nobody can tell. The numbers of old CIS versions are gone",
+    "decision": "E-86, X-111, E-91"
+  },
+  {
+    "rule": "iam-human-user-with-managed-policies",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "1bfae375086cd71a",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-service-user-with-password",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "46f84be63ac0d2ad",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-user-not-in-category-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "a1b9fa71cca81d3d",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-user-not-in-common-group",
+    "kind": "rule is gone",
+    "number": 1,
+    "digest": "abaebced2bbf4bf3",
+    "reason": "The rule is retired",
+    "decision": "E-68, decision A"
+  },
+  {
+    "rule": "iam-assume-role-no-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9b8724574369500a",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 2,
+    "digest": "7ca2d51ba93fbba9",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 2,
+    "digest": "0d6c12a0af309573",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 2,
+    "digest": "838f5877bb1a745a",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L4 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "setting",
+    "number": 1,
+    "digest": "56a7830c7421a6e7",
+    "reason": "The level changes, and nothing else",
+    "decision": "L4 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-expiration-threshold",
+    "kind": "setting",
+    "number": 3,
+    "digest": "b9e22ad8087d193b",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-minimum-length",
+    "kind": "setting",
+    "number": 3,
+    "digest": "7125535d04eb93eb",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-no-expiration",
+    "kind": "setting",
+    "number": 1,
+    "digest": "1df497d56c1c57f4",
+    "reason": "The level changes, and nothing else",
+    "decision": "L2 of E-71"
+  },
+  {
+    "rule": "iam-password-policy-no-lowercase-required",
+    "kind": "setting",
+    "number": 2,
+    "digest": "7903004a1f8da2d1",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-no-number-required",
+    "kind": "setting",
+    "number": 2,
+    "digest": "75154c850f1b9582",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-no-symbol-required",
+    "kind": "setting",
+    "number": 2,
+    "digest": "babd404f729403a0",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-no-uppercase-required",
+    "kind": "setting",
+    "number": 2,
+    "digest": "a0e975a55e39289d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-password-policy-reuse-enabled",
+    "kind": "setting",
+    "number": 2,
+    "digest": "9f3fd82bb568e2eb",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L2 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-root-account-used-recently",
+    "kind": "setting",
+    "number": 2,
+    "digest": "2e9c156d1d75c1d9",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-no-Active-key-rotation",
+    "kind": "setting",
+    "number": 3,
+    "digest": "5528b557a472a0c6",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-with-managed-policies",
+    "kind": "setting",
+    "number": 3,
+    "digest": "e2d045acd9124604",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "L3 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-assume-role-no-mfa",
+    "kind": "finding",
+    "number": 15,
+    "digest": "481dc19f087e75ae",
+    "reason": "The level changes, and nothing else",
+    "decision": "L3 of E-71"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 21,
+    "digest": "ea4333dab2592a6b",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 21,
+    "digest": "d38b13494b79ef71",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 21,
+    "digest": "4326a296090d6c64",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "iam-managed-policy-allows-non-sts-action",
+    "kind": "finding",
+    "number": 20,
+    "digest": "0111cd3579e0a980",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L4 of E-71, E-94"
+  },
+  {
+    "rule": "iam-password-policy-expiration-threshold",
+    "kind": "finding",
+    "number": 100,
+    "digest": "31101ad14f130144",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
+  },
+  {
+    "rule": "iam-password-policy-minimum-length",
+    "kind": "finding",
+    "number": 58,
+    "digest": "ec158b6ffbbc16ad",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
+  },
+  {
+    "rule": "iam-password-policy-no-expiration",
+    "kind": "finding",
+    "number": 47,
+    "digest": "9660a1e403c946ac",
+    "reason": "The level changes, and nothing else. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-94"
+  },
+  {
+    "rule": "iam-password-policy-no-lowercase-required",
+    "kind": "finding",
+    "number": 46,
+    "digest": "7f08e4109dbc71b8",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
+  },
+  {
+    "rule": "iam-password-policy-no-number-required",
+    "kind": "finding",
+    "number": 46,
+    "digest": "ec4860a4cedec8db",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
+  },
+  {
+    "rule": "iam-password-policy-no-symbol-required",
+    "kind": "finding",
+    "number": 46,
+    "digest": "c5cb082ca82f8049",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
+  },
+  {
+    "rule": "iam-password-policy-no-uppercase-required",
+    "kind": "finding",
+    "number": 46,
+    "digest": "c594fd2b0d832166",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone. X-103: the status says that a person decides",
+    "decision": "L2 of E-71, E-91, E-94"
+  },
+  {
+    "rule": "iam-password-policy-reuse-enabled",
+    "kind": "finding",
+    "number": 58,
+    "digest": "05165cad266b2561",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L2 of E-71, E-91"
+  },
+  {
+    "rule": "iam-root-account-used-recently",
+    "kind": "finding",
+    "number": 40,
+    "digest": "e3001a876c0c073e",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
+  },
+  {
+    "rule": "iam-user-no-Active-key-rotation",
+    "kind": "finding",
+    "number": 36,
+    "digest": "4ade5e8ab04a86d5",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
+  },
+  {
+    "rule": "iam-user-with-managed-policies",
+    "kind": "finding",
+    "number": 47,
+    "digest": "f86a2cef752db02d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled",
+    "kind": "finding",
+    "number": 18,
+    "digest": "ae1bf9d8a56ee84d",
+    "reason": "The level changes, and nothing else. The numbers of old CIS versions are gone",
+    "decision": "L3 of E-71, E-91"
+  },
+  {
+    "rule": "ec2-ebs-volume-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a592c2ef9e78f4f4",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "efs-filesystem-not-encrypted",
+    "kind": "setting",
+    "number": 1,
+    "digest": "053d6166011e6321",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "rds-instance-single-az",
+    "kind": "setting",
+    "number": 1,
+    "digest": "7f52ffd6dd98fb64",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "s3-bucket-AllUsers-read",
+    "kind": "setting",
+    "number": 1,
+    "digest": "df45100d8bb8f045",
+    "reason": "The level changes to danger, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "E-68, decision F, X-13"
+  },
+  {
+    "rule": "ec2-ebs-volume-not-encrypted",
+    "kind": "finding",
+    "number": 35,
+    "digest": "794cc98a4bc44ca5",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "efs-filesystem-not-encrypted",
+    "kind": "finding",
+    "number": 6,
+    "digest": "bf909cae5787af09",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L1 of E-71"
+  },
+  {
+    "rule": "rds-instance-single-az",
+    "kind": "finding",
+    "number": 24,
+    "digest": "8d46067a2a55fba5",
+    "reason": "The level changes, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "L7 of E-71"
+  },
+  {
+    "rule": "s3-bucket-AllUsers-read",
+    "kind": "finding",
+    "number": 24,
+    "digest": "83a10d097ee2cbe0",
+    "reason": "The level changes to danger, and nothing else. The comparison took the level from another ruleset until ticket 38",
+    "decision": "E-68, decision F, X-13"
+  },
+  {
+    "rule": "cloudtrail-no-cloudwatch-integration",
+    "kind": "setting",
+    "number": 1,
+    "digest": "46b383b81fe49e28",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-log-file-validation",
+    "kind": "setting",
+    "number": 1,
+    "digest": "03ab638b1e33db16",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-logging",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5f7cae241850a777",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "config-recorder-not-configured",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d6432b67245239a6",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-unused-security-group",
+    "kind": "setting",
+    "number": 1,
+    "digest": "dc5ab7c3fc7c20f3",
+    "reason": "X-119: the proof takes every name of a group, and nothing else changes",
+    "decision": "E-95"
+  },
+  {
+    "rule": "ec2-default-security-group-in-use",
+    "kind": "setting",
+    "number": 2,
+    "digest": "4610f8aff46fa18b",
+    "reason": "The numbers of old CIS versions are gone. X-119, X-121: the proof takes every name of a group, and asks whether the use of a default group is known",
+    "decision": "E-91, E-95, E-97"
+  },
+  {
+    "rule": "ec2-default-security-group-with-rules",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5baad7bf54288f9a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
+    "kind": "setting",
+    "number": 3,
+    "digest": "caa7c19ab2377876",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew. X-122: the proof asks whether the use of an open group is known",
+    "decision": "E-91, decision D of E-68, E-98"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
+    "kind": "setting",
+    "number": 3,
+    "digest": "b9949fc52a4cae0d",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew. X-122: the proof asks whether the use of an open group is known, and the texts of the rule are new",
+    "decision": "E-91, decision D of E-68, E-98"
+  },
+  {
+    "rule": "ec2-security-group-opens-MySQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "58d772764c8fcf49",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-DNS-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "9af5abfeba83e272",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-MongoDB-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "bfc7ee6781307143",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-MsSQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "8675c6f699fdc7e7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-Oracle DB-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "0b2364748163e29c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-PostgreSQL-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "d6cdc3374066abff",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-RDP-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "bc971cca60d8e4e1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "4696bd3b4c343694",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-NFS-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "464f2a7ec4c515bc",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-SMTP-port-to-all",
+    "kind": "setting",
+    "number": 2,
+    "digest": "71efc8445ddf8e6d",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-plaintext-port-FTP",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ecb0810a9f0c9628",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-plaintext-port-Telnet",
+    "kind": "setting",
+    "number": 1,
+    "digest": "44bf12c90a2da6af",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-TCP-port-to-all",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a289737ca44de520",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ec2-security-group-opens-UDP-port-to-all",
+    "kind": "setting",
+    "number": 1,
+    "digest": "4adc431432b91384",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9a50c3fd0d5d6e33",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "cac5535fd51a8505",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-NotActions",
+    "kind": "setting",
+    "number": 1,
+    "digest": "2e038cbfc1e339be",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "1a4c034166cdd291",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-group-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "87c286f91f64b552",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "857ffc7a962c6c7a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-role-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d5a843c11e2ff284",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-iam-PassRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "00998cdeec8fd76b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-inline-user-policy-allows-sts-AssumeRole",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f9ae1dbd09f645e1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "setting",
+    "number": 1,
+    "digest": "55f8fdfb80b85228",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-no-support-role",
+    "kind": "setting",
+    "number": 1,
+    "digest": "9711fdcd486cc4f1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-root-account-with-active-keys",
+    "kind": "setting",
+    "number": 1,
+    "digest": "15cef38a1d151cc3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-no-Inactive-key-rotation",
+    "kind": "setting",
+    "number": 2,
+    "digest": "99f5e8898fe70837",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-unused-access-key-initial-setup",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d4911091e0c89eef",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-with-inline-policies",
+    "kind": "setting",
+    "number": 2,
+    "digest": "aaadd48f7d2df522",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "iam-user-without-mfa",
+    "kind": "setting",
+    "number": 1,
+    "digest": "fb39c3ec197a02c3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "kms-cmk-rotation-disabled",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d4fae833eb4e70ea",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "setting",
+    "number": 1,
+    "digest": "ff583661909472b7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Delete-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a3388f89ef3872e8",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Get-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "aee8ba8c6fb7d4a9",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-List-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "4642077fdea5ed40",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-Put-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "94a239b0cc1e8bfe",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "s3-bucket-world-policy-star",
+    "kind": "setting",
+    "number": 2,
+    "digest": "575e93e77e17b49b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ses-identity-world-SendEmail-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0ca7adce4f891daf",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "ses-identity-world-SendRawEmail-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f418f1d69bc82ce2",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-Publish-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "5e498e5b4e4f30c1",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-Subscribe-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "948227da739df560",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-AddPermission-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "d448e970ae7ac012",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-RemovePermission-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3a5739de59c9c724",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-GetTopicAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f875508c4ae3a069",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-SetTopicAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f8b7b2cf37f8c8e3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-ListSubscriptionsByTopic-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "6bfb98d58990da41",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sns-topic-world-DeleteTopic-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "f4b5a47f929ae9fb",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-SendMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "93ad66f229db21a3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-ReceiveMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "b4eab8c58e159155",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-PurgeQueue-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "15583f99c72f53db",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-DeleteMessage-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "0df351feb037681f",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-ChangeMessageVisibility-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e0b1c3c9266ed38a",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueAttributes-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3648b43e016bd798",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "sqs-queue-world-GetQueueUrl-policy",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3c583465a6d5fd6c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-custom-network-acls-allow-all-ingress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "394fc1a4d70848cb",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-custom-network-acls-allow-all-egress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "dc86547725b0ad6b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-default-network-acls-allow-all-ingress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "e1b344a9d0cdf57e",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-default-network-acls-allow-all-egress",
+    "kind": "setting",
+    "number": 1,
+    "digest": "674b9dca9fe50a78",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-routing-tables-with-peering",
+    "kind": "setting",
+    "number": 1,
+    "digest": "a7d442ce677e242c",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-allow-all-ingress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "189ff886c15c349b",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-allow-all-egress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "465cd396f23fd5f7",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-default-ingress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "3da5da59d83ccca3",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-with-default-egress-acls",
+    "kind": "setting",
+    "number": 1,
+    "digest": "66b091fe96956f7e",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "vpc-subnet-without-flow-log",
+    "kind": "setting",
+    "number": 1,
+    "digest": "706c8367ccc542f4",
+    "reason": "The numbers of old CIS versions are gone, or the names of the arguments are written anew",
+    "decision": "E-91, decision D of E-68"
+  },
+  {
+    "rule": "cloudtrail-no-cloudwatch-integration",
+    "kind": "finding",
+    "number": 27,
+    "digest": "c45a27f067cb0290",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "cloudtrail-no-log-file-validation",
+    "kind": "finding",
+    "number": 27,
+    "digest": "6faeb812fdcaa827",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "cloudtrail-no-logging",
+    "kind": "finding",
+    "number": 27,
+    "digest": "c14b205f4c9cf0c6",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "config-recorder-not-configured",
+    "kind": "finding",
+    "number": 15,
+    "digest": "dc86c21eeb0b7510",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-default-security-group-in-use",
+    "kind": "finding",
+    "number": 30,
+    "digest": "f8a0bc0cff6c9d5b",
+    "reason": "The numbers of old CIS versions are gone. X-121: made-up data without the field default_group_use has no proof",
+    "decision": "E-91, E-97"
+  },
+  {
+    "rule": "ec2-default-security-group-with-rules",
+    "kind": "finding",
+    "number": 27,
+    "digest": "a334319e68e44655",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-in_use",
+    "kind": "finding",
+    "number": 39,
+    "digest": "d720dade3895cdad",
+    "reason": "The numbers of old CIS versions are gone. X-122: data without the field open_group_use has no proof",
+    "decision": "E-91, E-98"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all-not_used",
+    "kind": "finding",
+    "number": 39,
+    "digest": "207df52cb588f196",
+    "reason": "The numbers of old CIS versions are gone. X-122: data without the field open_group_use has no proof, and the texts of the rule are new",
+    "decision": "E-91, E-98"
+  },
+  {
+    "rule": "ec2-security-group-opens-MySQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "16305591e6ed6c26",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-DNS-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "50ba9d8355c5acfe",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-MongoDB-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "2ba1dba3e5f9de06",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-MsSQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "9ba241490595beb2",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-Oracle DB-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "97a0fa1bda03f6b7",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-PostgreSQL-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "bf068ad172990edf",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-RDP-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "ad5c9aabeb0d21ec",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SSH-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "457cfc528ab5baf0",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-NFS-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "e384ca6ed1f38806",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "ec2-security-group-opens-SMTP-port-to-all",
+    "kind": "finding",
+    "number": 29,
+    "digest": "6f6805b4a8e47472",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-managed-policy-allows-full-privileges",
+    "kind": "finding",
+    "number": 16,
+    "digest": "15cefc573dcfbb63",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-no-support-role",
+    "kind": "finding",
+    "number": 15,
+    "digest": "75aa3dcf75b41582",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-root-account-no-hardware-mfa",
+    "kind": "finding",
+    "number": 15,
+    "digest": "c18c6d7350b5d1de",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-root-account-with-active-keys",
+    "kind": "finding",
+    "number": 15,
+    "digest": "9aa6010dfa3de98e",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-no-Inactive-key-rotation",
+    "kind": "finding",
+    "number": 15,
+    "digest": "5f10cf662be3a066",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-unused-access-key-initial-setup",
+    "kind": "finding",
+    "number": 16,
+    "digest": "ed4d1f810c736c92",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-with-inline-policies",
+    "kind": "finding",
+    "number": 19,
+    "digest": "d023adb99e21ecd7",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-user-without-mfa",
+    "kind": "finding",
+    "number": 19,
+    "digest": "cb9d32d30e55fb7d",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "kms-cmk-rotation-disabled",
+    "kind": "finding",
+    "number": 15,
+    "digest": "8020402b9f456e57",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "s3-bucket-no-logging",
+    "kind": "finding",
+    "number": 16,
+    "digest": "698299a37deb02be",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "s3-bucket-world-policy-star",
+    "kind": "finding",
+    "number": 19,
+    "digest": "46bfc29393a61d44",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "vpc-routing-tables-with-peering",
+    "kind": "finding",
+    "number": 15,
+    "digest": "0ac4d85d48e91076",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "vpc-subnet-without-flow-log",
+    "kind": "finding",
+    "number": 15,
+    "digest": "cca47024a0b7d84d",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "iam-unused-credentials-not-disabled (1)",
+    "kind": "finding",
+    "number": 8,
+    "digest": "005d151c028fcd83",
+    "reason": "The numbers of old CIS versions are gone",
+    "decision": "E-91"
+  },
+  {
+    "rule": "filters.json",
+    "kind": "ruleset",
+    "number": 1,
+    "digest": "7a97d55a2d040d97",
+    "reason": "X-88: the display filter for roles that Amazon EC2 can use also knows the name of the service in the Regions of China",
+    "decision": "E-92"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "setting",
+    "number": 1,
+    "digest": "fc29518f154ff6b8",
+    "reason": "X-91: the proof applies to domains, and names the five values of AWS for the status, so Failed is a value",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "insecure becomes unknown",
+    "number": 19,
+    "digest": "3345003cb26202c3",
+    "reason": "X-91: a domain without a status, or an identity without a name, is unknown. The collector saves neither: it records a gap",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "exception",
+    "number": 10,
+    "digest": "361879211d5872f5",
+    "reason": "X-91: an exception for what is not reported any more hides nothing",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "4c21ad6c51ae6085",
+    "reason": "X-91: the rule is not about an e-mail address, so a value that is missing there decides nothing. The proof says not applicable, and the gap of the collector stays",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "insecure is lost",
+    "number": 5,
+    "digest": "85c2aea8ae517163",
+    "reason": "X-91: the status is only for domains, so an e-mail address is not reported",
+    "decision": "E-94"
+  },
+  {
+    "rule": "ses-identity-dkim-not-verified",
+    "kind": "finding",
+    "number": 3,
+    "digest": "9f6946fdbc1fecc9",
+    "reason": "X-91: the proof says not applicable for data without the type of the identity, and the item without a value is named",
+    "decision": "E-94"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "6a1b25d0f8a20c8e",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "8138e35328426964",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "setting",
+    "number": 6,
+    "digest": "8373598603825d07",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "setting",
+    "number": 6,
+    "digest": "19467d151517bf8b",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "08909826f2599fb9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "bee77d79f349350a",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "873925c40a5badd1",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "setting",
+    "number": 6,
+    "digest": "ada2924218738a88",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "1bfb68f83384e5ec",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "dbbe0e2ece9734a9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "e370a93fa029da10",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "setting",
+    "number": 6,
+    "digest": "03021ccf3923b137",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "setting",
+    "number": 6,
+    "digest": "cdca2fddcf0f8fd9",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "setting",
+    "number": 6,
+    "digest": "77067c668ace03c8",
+    "reason": "The rule asks for the alarm of an event, once for the account, and has a proof of its own. Before, it asked for the text of a filter in each Region. The level had changed before",
+    "decision": "E-102, ticket 113; the level: L5 of E-71, E-91, decision D of E-68"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "fcab8f6fb96f2d44",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "df0bff5c0f2ba96e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "a625220bf274e259",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "16112cd063b007fd",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "575fa0c1b0488364",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-aws-configuration-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "bdbce550eb3c738f",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3a42e1ca44a33353",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "f202da80ffc6384d",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "89f33ba327b559e5",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "7b9e898fb8026f59",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "46d54e150b796a8c",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cloudtrail-configuration-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "ffcbef9c469930bc",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "other item",
+    "number": 5,
+    "digest": "720ba5f46fd1699d",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "56fb4bcb9bd0f890",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "da376cee9c642dff",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "exception",
+    "number": 9,
+    "digest": "dd034f001803ea50",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "645103e8f756cff5",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-cmk-deletion",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "c09edc210d1f2ddf",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a1cf5eea09bd222b",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "8dd1417a69d69794",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "acfa3a858a86f94f",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "exception",
+    "number": 9,
+    "digest": "11b87338eccd826a",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "854c02a56b190f86",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-console-authentication-failures",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "0492fdb57c9796d3",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3e217fc79719e0ea",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "c0d010366ecd2fa1",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "95bc96b314384cda",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "fa8804711e091750",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "10ff2fb1c8423ac3",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-iam-policy-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "5d6025ee1347d3a3",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a48185fc44f5912a",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "dc58e96d813ff4ee",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "9d794f3bd6176fa5",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "5f851a0c4b87a1cf",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "dab0bc5208d73b04",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-nacl-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "0b8ca65ea9efa512",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "a4993e2a67fdebcd",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "e425d8dda3acce6f",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "1d65b9348624006d",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "c8f4bf274bbcc90b",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "0f23e0931f30722b",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-network-gateways-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "c0d0c91bd5c188f6",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "other item",
+    "number": 5,
+    "digest": "d492e5551ef79afa",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "d1c3eec03e41f86e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "3f8eebae204d4bdd",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "exception",
+    "number": 9,
+    "digest": "f895dfaff32c3ecc",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "d4f9d8216ca241e5",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-root-usage",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "b331d424c8a4679d",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "22797e235bf5dff5",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "ade2498d0b32f76e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "ad0883aef655265e",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "eefb0c05b3464470",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "ba18a29869e0574f",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-route-table-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "23a6fc98b2aa0775",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "7b1b2675c7ff4c02",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "99732c51fd9d21ec",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "1bbdbafca1e6e322",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "b04cb464e965d3f0",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "c0a4a884a5b86574",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-s3-policy-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "ab7a312781b54c49",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "5858360f12e97da1",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "8901e21b960c8776",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "836d28b6e90cfaf3",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "9648503f79d001fd",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "ec2e392845875638",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-security-group-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "5a8905d0c33dea00",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "other item",
+    "number": 5,
+    "digest": "d1687937e881f9d0",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "9d0a8d9850a93497",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "e5975867d1a24868",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "exception",
+    "number": 9,
+    "digest": "4d8a7d6c75302a6c",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "f9dfd3aa62ac681e",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-signin-without-mfa",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "470641fb1490eff7",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "other item",
+    "number": 5,
+    "digest": "3f2b3cfaafd1832b",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "bc2dd40ce38719c4",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "29aa7777c95721f9",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "exception",
+    "number": 9,
+    "digest": "b1d404ec74c286f4",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "b5c8208f9d1d0bcc",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-unauthorized-api-calls",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "eab1edc06c08da96",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "other item",
+    "number": 5,
+    "digest": "fc421b05ad85af0d",
+    "reason": "The item is the event and not a metric filter any more",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "insecure is lost",
+    "number": 3,
+    "digest": "cecaeeb034e90879",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; no recorded account loses a finding",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "unknown looks clean",
+    "number": 4,
+    "digest": "f502d815e7a86e4c",
+    "reason": "The item is the event and not a metric filter any more. Only made-up data that has nothing but the former field is concerned; the event itself is unknown there",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "exception",
+    "number": 9,
+    "digest": "c0368ff68503ac10",
+    "reason": "The item is the event, so exceptions for metric filters have no effect any more and have to be made again",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "newly insecure",
+    "number": 8,
+    "digest": "28f99c5277bc3467",
+    "reason": "No alarm with an action follows the event, or nothing at all watches it. Before, an account without a filter was silent",
+    "decision": "E-102, ticket 113"
+  },
+  {
+    "rule": "logs-no-alarm-vpc-changes",
+    "kind": "newly unknown",
+    "number": 11,
+    "digest": "35e13da78aea0273",
+    "reason": "What the scan did not read is unknown. Before, a Region without a filter was silent",
+    "decision": "E-102, ticket 113"
   }
 ]

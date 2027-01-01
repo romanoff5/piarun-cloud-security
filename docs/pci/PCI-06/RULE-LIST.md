@@ -1,7 +1,7 @@
 # List of the AWS rules
 
 [`rule-list.csv`](rule-list.csv) has one row for each AWS rule ID with its arguments: what makes an item insecure, the public source, the level and the reason for it. [Ticket 32](../../../.scratch/pci-01r/issues/32-rule-list-and-texts.md), 2026-12-29.
-392 rows for 340 rule files. `tests/test_aws_rule_list.py` compares it with the rulesets, so a new rule needs a row.
+396 rows for 342 rule files. `tests/test_aws_rule_list.py` compares it with the rulesets, so a new rule needs a row.
 
 | Column | Meaning |
 |---|---|
@@ -31,11 +31,12 @@ A level says how much is still between the configuration and the damage. It does
 | | `W-BROAD` | More is allowed than most need. It is not shown that everyone can use it |
 | **review** | `R-INTENT` | It can be exactly what the organization wants. Only it can say so |
 | | `R-PATH` | A possible path through several resources, which the scan has not proven |
+| | `R-LOOK` | The value alone does not decide it. A person has to look at a place that the scan cannot see (E-94) |
 
 ## Questions for the owner: approved
 
-50 rows have a level that does not fit its reason. **The owner approved all eight proposals on 2026-12-29 (E-71).** The product still has the levels of today: each changes in the ticket of its row, as an approved difference. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
-[AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default`, `detailed` and `cis-1.2.0`; our own profiles keep their levels.
+1 row has a level that does not fit its reason, of 50 at first: `iam-unused-credentials-not-disabled` with 45 days, which only a profile of our own has, so it stays. **The owner approved all eight proposals on 2026-12-29 (E-71).** Each level changes in the product in the ticket of its row, as an approved difference. **Done:** the rows of the tickets 33 to 36, which have no proposal in the list any more. Lower levels hide nothing: the finding stays, with the same items. The comparison value is the severity of the matching control of
+[AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-controls-reference.html), read on 2026-12-29. The proposals are for `default` and `detailed`, and were for `cis-1.2.0`, which ticket 38 retired; our own profiles keep their levels.
 
 | ID | Rules | Today | Approved | Why | Ticket |
 |---|---|---|---|---|---|
@@ -50,7 +51,7 @@ A level says how much is still between the configuration and the damage. It does
 
 `efs-filesystem-not-encrypted` and `msk-cluster-publicly-accessible` are our own rules. Only their level in the rulesets changes, not the rule files.
 
-`s3-bucket-AllUsers-read` becomes "danger" by E-68 already.
+`s3-bucket-AllUsers-read` became "danger" in ticket 35, by E-68.
 
 Some levels stay above those of Security Hub on purpose: a user without MFA (IAM.5, medium), a changed log file that nobody can notice (CloudTrail.4, low), unencrypted listeners (ELB.1, medium) and a database without any backup (RDS.11, medium). The reason in the list says why.
 
@@ -63,7 +64,7 @@ What may be taken from a source is in the [plan](../../../.scratch/pci-06/spec.m
 | AWS documentation, `docs.aws.amazon.com` | Not versioned; "latest" on the day above. CC BY-SA 4.0 | Facts and links for all rows |
 | AWS Security Hub user guide, part of it | Same | Severity as a comparison for the levels, not as their source |
 | NIST SP 800-63B-4 | Page of 2025-08-26 | Question L2 |
-| CIS Amazon Web Services Foundations Benchmark | 1.2.0 and 7.1.0 by control number | Mappings. No text. Not opened for this list |
+| CIS Amazon Web Services Foundations Benchmark | 7.1.0 by control number. Old versions are not supported (E-91) | Mappings. No text. Not opened for this list |
 
 **Limits**
 

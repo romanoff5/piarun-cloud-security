@@ -1,0 +1,24 @@
+{
+    "description": "No Working Alarm Found for Failed Console Sign-Ins",
+    "rationale": "Many failed sign-ins within a few minutes can mean that somebody is guessing a password, be it of an IAM user or of the root user. The attempts may draw no attention before one of them succeeds: the rule checked whether a multi-Region trail fills a log group, a known metric filter counts the failures there and an alarm acts on their number, and one of these steps is missing. You may have solved this with a pattern of your own, a composite alarm, Amazon EventBridge, Security Hub or a tool outside of AWS, which the rule cannot tell, and it does not know either whether the topic of an alarm has a subscription, so that somebody gets the message.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events, because AWS records sign-ins in more than one Region.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.6</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, with a limit that fits your account.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>One mistyped password is no attack: in the example of AWS, the alarm starts at three failures in five minutes. If failed sign-ins are already counted in another way, record an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.console_authentication_failures",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.console_authentication_failures",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.console_authentication_failures.watched", "false", ""]
+    ]
+}

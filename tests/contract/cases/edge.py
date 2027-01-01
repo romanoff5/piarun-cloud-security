@@ -23,9 +23,9 @@ CASES = [
          CLOUDFRONT + 'cnames-and-https-requirements.html'),
     case('elb-listener-allowing-cleartext', 'danger', {'clb-http', 'clb-tcp'}, CLASSIC + 'elb-listener-config.html'),
     case('elb-no-access-logs', 'warning', {'clb-nologs'}, CLASSIC + 'access-log-collection.html'),
-    case('elb-older-ssl-policy', 'danger', {'tls-old', 'tls-shared', 'tls-default'},
+    case('elb-older-ssl-policy', 'warning', {'tls-old', 'tls-shared', 'tls-default'},
          CLASSIC + 'elb-security-policy-table.html'),
-    case('elbv2-http-request-smuggling', 'danger', {'alb-headers'}, ALB + 'application-load-balancers.html'),
+    case('elbv2-http-request-smuggling', 'warning', {'alb-headers'}, ALB + 'application-load-balancers.html'),
     case('elbv2-listener-allowing-cleartext', 'danger', {'alb-http', 'alb-redirect-http'},
          ALB + 'create-https-listener.html'),
     case('elbv2-no-access-logs', 'warning', {'alb-nologs', 'nlb-nologs'}, ALB + 'load-balancer-access-logs.html'),
@@ -33,5 +33,5 @@ CASES = [
     case('elbv2-older-ssl-policy', 'warning', {'alb-old', 'nlb-old'}, ALB + 'describe-ssl-policies.html'),
     case('route53-domain-no-autorenew', 'danger', {'expiring.example.com'}, DOMAINS + 'domain-renew.html'),
     case('route53-domain-no-transferlock', 'danger', {'unlocked.example.com', 'example.de'}, DOMAINS + 'domain-lock.html'),
-    case('route53-domain-transferlock-not-authorized', 'danger', {'example.de'}, DOMAINS + 'registrar-tld-list.html'),
+    case('route53-domain-transferlock-not-authorized', 'review', {'example.de'}, DOMAINS + 'registrar-tld-list.html'),
 ]

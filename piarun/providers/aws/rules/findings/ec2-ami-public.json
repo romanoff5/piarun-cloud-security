@@ -1,0 +1,24 @@
+{
+    "description": "AMI That Every AWS Account Can Launch",
+    "rationale": "Somebody you do not know can start an instance of their own from this image and search its disks for everything that was on them when the image was made. A password, a key or customer data that was left there is no longer secret then. Some images are meant for the public; the rule knows neither the purpose of this one nor what it contains.",
+    "remediation": "Make the image private and share it only with named accounts or your organization. Turn on \"Block public access for AMIs\" in every Region. If the image may have contained credentials or data, treat them as exposed: rotate the credentials and review its snapshots.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharingamis-intro.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-public-access-to-amis.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/building-shared-amis.html"
+    ],
+    "dashboard_name": "Images",
+    "path": "ec2.regions.id.images.id",
+    "id_suffix": "image_is_public",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "ec2.regions.id.images.id",
+        "fields": {
+            "Public": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["Public", "true", ""]
+    ]
+}

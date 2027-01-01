@@ -1,0 +1,31 @@
+{
+    "description": "SQS Queue Policy With _ARG_0_ for Everyone",
+    "rationale": "The statement allows <code>_ARG_0_</code> on this queue for everyone, which can include anonymous callers without an AWS account. Depending on the action, a stranger can send false messages, or receive, delay or delete real ones; <code>GetQueueAttributes</code> only reveals how the queue is set up, and <code>GetQueueUrl</code> only where it is. The rule weighs no other statement, so a <code>Deny</code> elsewhere can still stop the request, and so can a <code>Condition</code> that it does not take for a limit.",
+    "remediation": "Replace the \"*\" principal with the accounts, roles or services that need access. Where a wildcard principal is unavoidable, restrict the statement with aws:PrincipalOrgID, aws:SourceArn or aws:SourceAccount. Then check the resource with IAM Access Analyzer.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-security-best-practices.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-basic-examples-of-sqs-policies.html",
+        "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-api-permissions-reference.html"
+    ],
+    "dashboard_name": "Statements",
+    "display_path": "sqs.regions.id.queues.id",
+    "path": "sqs.regions.id.queues.id.Policy.Statement.id",
+    "key": "sqs-queue-world-_ARG_0_-policy",
+    "arg_names": [
+        "Allowed action without prefix, such as SendMessage"
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "sqs.regions.id.queues.id",
+        "fields": {
+            "Policy.Statement": "list"
+        }
+    },
+    "conditions": [
+        "and",
+        ["sqs.regions.id.queues.id.Policy", "notNull", ""],
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "sqs:_ARG_0_"],
+        ["this", "allowsEveryone", ""]
+    ]
+}

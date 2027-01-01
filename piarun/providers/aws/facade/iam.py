@@ -15,6 +15,14 @@ ENTITIES = {'PolicyGroups': ('groups', 'Group'), 'PolicyRoles': ('roles', 'Role'
 POLICIES = ({'Scope': 'Local'}, {'Scope': 'AWS', 'OnlyAttached': True})
 
 
+def _mark_boundaries(entities, granted):
+    """granted: the identities of the same kind that have the policy itself, or None if they are unknown."""
+    with_policy = None if granted is None else {entity['id'] for entity in granted}
+    for entity in entities:
+        if with_policy is None or entity['id'] not in with_policy:
+            entity['boundary_only'] = None if with_policy is None else True
+
+
 class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
     async def get_users(self) -> list[dict]:
         users = await self._pages('list_users', 'Users')
@@ -121,15 +129,29 @@ class IAMFacade(IAMAccountFacade, IAMInlineFacade, IAMReportFacade):
             policy['PolicyDocument'] = normalize_policy_statements(answer['PolicyVersion']['Document'])
         except Exception as error:
             self._failed('GetPolicyVersion', error, PolicyArn=policy.get('Arn'))
-        policy['attached_to'] = await self._entities(policy['Arn'])
+        policy['attached_to'] = await self._entities(policy)
 
-    async def _entities(self, arn):
-        """What a policy is attached to, or None if not all of it was read."""
+    async def _entities(self, policy):
+        """What a policy is attached to, also as a permissions boundary, or None if not all of it was read.
+
+        An identity that has it only as a boundary gets `boundary_only`: True, or None if that is unknown.
+        """
+        entities = await self._entities_with(PolicyArn=policy['Arn'])
+        if not entities or policy.get('PermissionsBoundaryUsageCount') == 0:
+            return entities
+        granted = {}  # AWS counts no attachment, so every use is a boundary.
+        if policy.get('AttachmentCount') != 0:
+            granted = await self._entities_with(PolicyArn=policy['Arn'], PolicyUsageFilter='PermissionsPolicy')
+        for kind, listed in entities.items():
+            _mark_boundaries(listed, None if granted is None else granted.get(kind, ()))
+        return entities
+
+    async def _entities_with(self, **parameters):
         try:
             lists = await AWSFacadeUtils.get_multiple_entities_from_all_pages(
-                'iam', None, self.session, 'list_entities_for_policy', list(ENTITIES), PolicyArn=arn)
+                'iam', None, self.session, 'list_entities_for_policy', list(ENTITIES), **parameters)
         except Exception as error:
-            self._failed('ListEntitiesForPolicy', error, PolicyArn=arn)
+            self._failed('ListEntitiesForPolicy', error, PolicyArn=parameters['PolicyArn'])
             return None
         if any(isinstance(entries, IncompleteList) for entries in lists.values()):
             return None

@@ -13,7 +13,7 @@ OUTCOMES = {SECURE, INSECURE, UNKNOWN}
 # {rule: (outcomes that no made-up data shows, reason)}. The comparison of these rules shows less than that of the others.
 UNDECIDED = {
     'ec2-security-group-whitelists-non-elastic-ips': (
-        {INSECURE}, 'X-84: it compares an object with networks, so it never decides')}
+        {INSECURE}, 'It needs the networks that the user names, and the comparison has none. tests/contract has them')}
 
 
 @dataclasses.dataclass(frozen=True)

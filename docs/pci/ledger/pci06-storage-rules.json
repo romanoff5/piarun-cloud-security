@@ -1,0 +1,62 @@
+{
+  "component": "AWS rules about storage and databases",
+  "ticket": ".scratch/pci-01r/issues/35-rules-storage-databases.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/rules/findings/rds-instance-backup-disabled.json",
+    "piarun/providers/aws/rules/findings/rds-instance-no-minor-upgrade.json",
+    "piarun/providers/aws/rules/findings/rds-instance-publicly-accessible.json",
+    "piarun/providers/aws/rules/findings/rds-instance-short-backup-retention-period.json",
+    "piarun/providers/aws/rules/findings/rds-instance-single-az.json",
+    "piarun/providers/aws/rules/findings/rds-instance-storage-not-encrypted.json",
+    "piarun/providers/aws/rules/findings/rds-security-group-allows-all.json",
+    "piarun/providers/aws/rules/findings/rds-snapshot-public.json",
+    "piarun/providers/aws/rules/findings/redshift-cluster-database-not-encrypted.json",
+    "piarun/providers/aws/rules/findings/redshift-cluster-no-version-upgrade.json",
+    "piarun/providers/aws/rules/findings/redshift-cluster-publicly-accessible.json",
+    "piarun/providers/aws/rules/findings/redshift-parameter-group-logging-disabled.json",
+    "piarun/providers/aws/rules/findings/redshift-parameter-group-ssl-not-required.json",
+    "piarun/providers/aws/rules/findings/redshift-security-group-whitelists-all.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-allowing-cleartext.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-no-logging.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-no-mfa-delete.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-no-versioning.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-world-acl.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-world-policy-arg.json",
+    "piarun/providers/aws/rules/findings/s3-bucket-world-policy-star.json"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/storage-requirement.md, .scratch/pci-06/samples-requirement.md, docs/pci/PCI-06/WRITING-GUIDE.md, docs/pci/RULE-FORMAT.md, .scratch/pci-06/rds-repairs-requirement.md, .scratch/pci-06/advice-and-actions-requirement.md, .scratch/pci-06/log-delivery-requirement.md",
+      "used_for": "Fields, values and outcomes; form of the files"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/index.html: guides and API pages of Amazon RDS, Amazon Aurora, Amazon Redshift and Amazon S3, IAM User Guide",
+      "used_for": "Meaning of the fields and rights, consequences; the pages are in .scratch/pci-06/storage-notes.md"
+    }
+  ],
+  "decisions": [
+    "Outcomes stay the same: no new difference for the rule IDs of these files, with made-up data and all synthetic accounts",
+    "The samples among them were accepted by the owner (E-71), and go in unchanged",
+    "Fields that are ours or are data stay: remediation, evidence, IDs, items, mappings, and the conditions of the rules for security groups and bucket policies",
+    "The levels of six rules change in an own commit, as the owner approved",
+    "X-93 and X-94 (E-74): two of the rules ask something else than before, written by the same session in the same way; the pages are in .scratch/pci-06/rds-repairs-notes.md",
+    "X-95 and X-96 (E-75): two remediations and the question about the actions of two S3 rules, written by the same session in the same way; the pages are in .scratch/pci-06/advice-and-actions-notes.md",
+    "X-97 (E-76): s3-bucket-no-logging asks for deliveries of CloudWatch Logs too, written by the same session in the same way; the pages are in .scratch/pci-06/log-delivery-notes.md",
+    "X-125 is repaired by the same writer with ticket 124 (E-100), from .scratch/pci-06/open-group-texts-requirement.md: the rationales of the rules for DB security groups and for Redshift cluster security groups"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6), a separate session in the folder piarun-rule-writer",
+    "input": "The requirement, the guide, RULE-FORMAT.md, GLOSSARY.md, the fields that stay, its earlier files, and the public pages"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The writer opened no inherited file, no history and no other checkout. It recognises names of files and keys from training and vaguely remembers the style of the old titles, see its notes. The specifier and the checker are one session that has read the inherited files; it wrote no text and no condition"
+  },
+  "reviewer": "pending",
+  "limits": "Search for copied texts: no hit. The conditions that were written ask the same as the inherited ones, with a reason for each in docs/pci/PCI-06/inherited-rules.json. This is no proof of independence"
+}

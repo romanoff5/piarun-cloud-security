@@ -165,7 +165,7 @@ def test_each_finding_evidence_policy_is_a_supported_classifier():
         'ssm-managed-node-security-noncompliant.json',
         'ssm-managed-node-missing-patches.json')
     for name in names:
-        path = ROOT / 'ScoutSuite/providers/aws/rules/findings' / name
+        path = ROOT / 'piarun/providers/aws/rules/findings' / name
         rule = json.loads(path.read_text(encoding='utf-8'))
         assert rule['evidence_policy'] in CLASSIFIERS
         assert callable(CLASSIFIERS[rule['evidence_policy']])

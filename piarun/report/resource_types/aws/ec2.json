@@ -1,0 +1,22 @@
+{
+  "services.ec2.regions.id.snapshots": {
+    "name": "name",
+    "sections": [
+      {"kind": "fields", "title": "Information", "fields": [
+        {"kind": "code", "label": "ID", "path": "id"},
+        {"kind": "code", "label": "ARN", "path": "arn"},
+        {"kind": "code", "label": "Description", "path": "description"},
+        {"kind": "code", "label": "State", "path": "state"},
+        {"kind": "code", "label": "Progress", "path": "progress"},
+        {"kind": "code", "label": "Start Time", "path": "start_time"},
+        {"kind": "link", "label": "Volume", "path": "volume_id", "type": "services.ec2.regions.id.volumes"},
+        {"kind": "code", "label": "Owner ID", "path": "owner_id"},
+        {"kind": "choice", "label": "Encryption", "path": "encrypted", "yes": "Enabled", "no": "Disabled"},
+        {"kind": "code", "label": "KMS Key ID", "path": "kms_key_id"}
+      ]}
+    ],
+    "unread": [
+      {"fields": ["create_volume_permissions", "public"]}
+    ]
+  }
+}

@@ -6,7 +6,7 @@ from tests.contract.rule_cases import Case
 REFUSED = ('s3', 's3control')
 GUIDE = 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/'
 ACLS, POLICIES = GUIDE + 'acl-overview.html', GUIDE + 'access-control-block-public-access.html'
-LEVELS = {('AllUsers', 'read'): 'warning', ('AllUsers', 'read_acp'): 'warning', ('AuthenticatedUsers', 'read_acp'): 'warning'}
+LEVELS = {('AllUsers', 'read_acp'): 'warning', ('AuthenticatedUsers', 'read_acp'): 'warning'}
 
 
 def public_acl(group, short, permission):

@@ -23,20 +23,25 @@ def read():
 ROWS = read()
 
 
+def as_text(arguments):
+    """As the list writes them. An argument can be a list itself."""
+    return ', '.join(as_text(one) if isinstance(one, (list, tuple)) else str(one) for one in arguments)
+
+
 def levels():
     """{(file, arguments): {ruleset: level}}"""
     found = collections.defaultdict(dict)
     for name, content in Version(None).rulesets().items():
         for file, entries in content['rules'].items() if name != 'filters.json' else ():
             for entry in entries:
-                found[file, ', '.join(map(str, entry.get('args') or ()))][name.removesuffix('.json')] = entry['level']
+                found[file, as_text(entry.get('args') or ())][name.removesuffix('.json')] = entry['level']
     return found
 
 
 def test_every_rule_is_in_the_list_once():
     """A row can stay after its rule was retired, so that nothing disappears silently."""
     listed = collections.Counter((row['rule_id'], row['arguments'], row['file']) for row in ROWS)
-    rules = collections.Counter((rule.id, ', '.join(map(str, rule.arguments)), rule.file)
+    rules = collections.Counter((rule.id, as_text(rule.arguments), rule.file)
                                 for one in Version(None).rules().values() for rule in one.rules)
     retired = {(row['rule_id'], row['arguments'], row['file']) for row in ROWS if row['plan'] == 'retire'}
     assert max(listed.values()) == 1
@@ -50,7 +55,7 @@ def test_the_plan_is_what_the_owner_approved():
     plans = {row['file']: row['plan'] for row in ROWS}
     assert {file for file, plan in plans.items() if plan != 'keep'} == inherited
     assert {file.removesuffix('.json') for file, plan in plans.items() if plan == 'retire'} == set(RETIRED)
-    assert collections.Counter(plans.values()) == {'keep': 193, 'write': 140, 'retire': 7}
+    assert collections.Counter(plans.values()) == {'keep': 195, 'write': 140, 'retire': 7}
 
 
 def test_levels_are_those_of_the_rulesets():
@@ -58,7 +63,8 @@ def test_levels_are_those_of_the_rulesets():
     for row in ROWS:
         found = known.get((row['file'], row['arguments']))
         if found is None:
-            continue  # Retired, see above.
+            assert row['plan'] == 'retire', row['rule_id']
+            continue
         first = found.get('default') or found.get('detailed') or next(iter(found.values()))
         others = '; '.join(f'{name}: {level}' for name, level in sorted(found.items()) if level != first)
         assert (row['level'], row['other_rulesets']) == (first, others), row['rule_id']
@@ -78,4 +84,5 @@ def test_reasons_and_questions_are_explained():
     assert all(f'`{row["reason"]}`' in text for row in ROWS)
     asked = collections.Counter(row['question'] for row in ROWS if row['question'])
     assert all(f'| {name} |' in text for name in asked if name.startswith('L'))
-    assert f'{sum(number for name, number in asked.items() if name.startswith("L"))} rows have a level' in text
+    left = sum(number for name, number in asked.items() if name.startswith('L'))
+    assert (f'{left} rows have a level' if left != 1 else '1 row has a level') in text

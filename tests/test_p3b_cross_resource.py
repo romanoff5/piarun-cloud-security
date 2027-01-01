@@ -22,7 +22,7 @@ REGION = 'eu-central-1'
 LB_DNS = 'web-123.eu-central-1.elb.amazonaws.com'
 CERT = 'arn:aws:acm:eu-central-1:123456789012:certificate/test'
 TG = 'arn:aws:elasticloadbalancing:eu-central-1:123456789012:targetgroup/app/abc'
-ROOT = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules'
+ROOT = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules'
 
 
 def actual_rule(filename, services):

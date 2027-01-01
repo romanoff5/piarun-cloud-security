@@ -1,0 +1,21 @@
+{
+    "description": "EC2 Instance of Type _ARG_0_",
+    "rationale": "Your ruleset looks for instances of the type <code>_ARG_0_</code>, for example because the organization prefers other types or wants to approve this one case by case. The type decides how much memory, processor power and storage an instance can use, and to have this type is not a fault. Decide whether it is right for the work of this instance; the rule knows neither the reason for the choice nor the types that you permit.",
+    "remediation": "If the type is intended, record an exception. Otherwise plan an outage, because the instance has to be stopped: everything on its instance store volumes is lost, its public IPv4 address changes unless it is an Elastic IP address, and an Auto Scaling group may replace the stopped instance. In the Amazon EC2 console, stop the instance, open <b>Change instance type</b> in the menu <b>Actions</b> under <b>Instance settings</b>, and start it again afterwards; the price of the new type applies from then on. If the console does not offer the new type, or if this is a Spot Instance, start a new instance and move the application.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-resize.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/change-instance-type-of-ebs-backed-instance.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html"
+    ],
+    "dashboard_name": "Instances",
+    "path": "ec2.regions.id.vpcs.id.instances.id",
+    "key": "ec2-instance-type-_STRIPDOTS_(_ARG_0_)",
+    "arg_names": [
+        "Flagged instance type, such as t2.micro"
+    ],
+    "conditions": [
+        "and",
+        ["InstanceType", "equal", "_ARG_0_"]
+    ]
+}

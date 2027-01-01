@@ -30,6 +30,7 @@ TIME = re.compile(r'\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d
 GROUPS = ('iam', 'network', 'edge', 's3', 'databases', 'trails', 'messaging')
 OTHERS = ('awslambda', 'backup', 'dynamodb', 'ecr', 'ecs', 'eks', 'guardduty', 'opensearch', 'secretsmanager', 'securityhub', 'wafv2')
 KEY = re.compile(r'\bk1:[0-9a-f]{32}\b')  # Made from the content of an element, and that can have a time.
+DAYS = re.compile(r'(?<="days_until_expiry": )-?\d+\.\d+')  # Until now, so a late scan has 29.99 in place of 30.0.
 PUBLIC = {'rds': {'rds-instance-publicly-accessible': ['rds.regions.eu-west-1.vpcs.vpc-1.instances.db-public']}}
 
 
@@ -81,7 +82,7 @@ SCANS = {
 
 
 def _masked(text):
-    return KEY.sub('k1:<key>', TIME.sub('<time>', text))
+    return KEY.sub('k1:<key>', TIME.sub('<time>', DAYS.sub(lambda days: str(float(round(float(days[0])))), text)))
 
 
 def _results(run):

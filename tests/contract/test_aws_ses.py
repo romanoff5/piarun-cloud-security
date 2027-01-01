@@ -1,9 +1,11 @@
 """SES identities with DKIM and policies as their collector delivers them, from answers that a test describes by hand."""
 import json
+from types import SimpleNamespace
 
 import pytest
 
 from piarun.providers.aws import get_non_provider_id
+from piarun.providers.aws.resources.ses.identities import Identities
 from tests.contract.aws_account import ACCOUNT, REGION
 from tests.contract.aws_errors import denied, error
 from tests.contract.network_collection import broken_later, collect, paged
@@ -31,8 +33,8 @@ def collect_identities(*names, **answers):
 
 
 def known(name, **more):
-    return {'name': name, 'arn': f'arn:aws:ses:{REGION}:{ACCOUNT}:identity/{name}', **SIGNED, 'policies': {}, 'policies_count': 0,
-            **more}
+    return {'name': name, 'arn': f'arn:aws:ses:{REGION}:{ACCOUNT}:identity/{name}', 'IdentityType': 'Domain', **SIGNED, 'policies': {},
+            'policies_count': 0, **more}
 
 
 def policy(name):
@@ -45,7 +47,8 @@ def test_an_identity_with_and_without_policies():
         return {'PolicyNames': ['send', 'raw'] if request['Identity'] == 'a.example.com' else []}
     found, gaps, account = collect_identities('a.example.com', 'me@example.com', ListIdentityPolicies=names)
     assert found == {'a.example.com': known('a.example.com', policies_count=2, policies={
-        name: policy(name) for name in ('send', 'raw')}), 'me@example.com': known('me@example.com')}
+        name: policy(name) for name in ('send', 'raw')}),
+        'me@example.com': known('me@example.com', IdentityType='EmailAddress')}
     assert gaps == [] and account.messages == 0
     assert account.requests['ses:GetIdentityPolicies'] == 1 and account.requests['ses:GetIdentityDkimAttributes'] == 2
 
@@ -85,6 +88,16 @@ def test_an_answer_without_the_identity_is_unknown():
     found, gaps, _ = collect_identities('one', GetIdentityDkimAttributes={'DkimAttributes': {}})
     assert found['one']['DkimEnabled'] is None and found['one']['details_collection_status'] == 'failed'
     assert gaps == [('failed', 'ses', 'GetIdentityDkimAttributesError', REGION)]
+
+
+def test_an_address_without_a_status_is_no_gap():
+    """AWS documents the status of the verification only for domains (X-91). A domain without it is a gap."""
+    # Read without the client, because the SDK calls the status required.
+    identities = Identities(SimpleNamespace(partition='aws', owner_id=ACCOUNT), REGION)
+    _, address = identities._parse_identity(('me@example.com', {'DkimEnabled': True}))
+    assert address['IdentityType'] == 'EmailAddress' and address['DkimVerificationStatus'] is None
+    with pytest.raises(KeyError):
+        identities._parse_identity(('a.example.com', {'DkimEnabled': True}))
 
 
 @PROBLEMS

@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for Route Table Changes",
+    "rationale": "A changed route sends traffic another way: around the firewall appliance that should inspect it, to an internet gateway, or into nothing. Applications can keep working all the while, so an unwanted route is easy to miss, and the rule found no unbroken line from a multi-Region trail and its log group through a known metric filter to an alarm with an active action. It cannot recognise a similar filter, a composite alarm, or an answer built with Amazon EventBridge, Security Hub or a tool outside of AWS, and it does not ask whether the message of an alarm has a reader, which a topic without a subscription does not give it.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.13</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>Your own deployments change routes too, so tell the recipients how to compare a message with planned work. Record an exception if route tables are already watched in another way.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.route_table_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.route_table_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.route_table_changes.watched", "false", ""]
+    ]
+}

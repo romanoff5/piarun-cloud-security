@@ -1,0 +1,38 @@
+{
+  "component": "Collection of S3 access logs that CloudWatch Logs delivers",
+  "ticket": ".scratch/pci-01r/issues/35-rules-storage-databases.md",
+  "date": "2026-12-30",
+  "kind": "component",
+  "files": [
+    "piarun/providers/aws/facade/s3_log_delivery.py",
+    "tests/contract/test_aws_s3_log_delivery.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-06/log-delivery-requirement.md, X-97 in docs/pci/PCI-02/DISAGREEMENTS.md",
+      "used_for": "Fields, outcomes and what a refused question means"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html, https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliverySources.html, https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliveries.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatchlogs.html",
+      "used_for": "Type of the logs, form of the answers, permissions"
+    }
+  ],
+  "decisions": [
+    "Each Region with buckets is asked once, and for deliveries only if it has a source of S3 access logs",
+    "A refused question gives the status unknown and never hides a finding",
+    "The two permissions were approved by the owner (E-76)"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "The requirement, the public pages, and the collectors of this project"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session has read inherited rules. Scout Suite has no such collection: the feature of AWS is newer"
+  },
+  "reviewer": "pending",
+  "limits": "Tested with made-up answers only, never with a real account"
+}

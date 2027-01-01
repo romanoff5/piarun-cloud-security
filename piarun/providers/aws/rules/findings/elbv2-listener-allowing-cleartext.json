@@ -1,0 +1,25 @@
+{
+    "description": "HTTP Listener Without a Default Redirect to HTTPS",
+    "rationale": "Clients can use this listener without encryption, and then passwords, cookies and form data cross the network in readable form. Somebody on the way can copy them or change the answers. The rule asks only for the default action, so a redirect in another rule of the listener stays unseen, and it leaves out listeners for TCP or UDP, because their setting does not show what they carry.",
+    "remediation": "Add an HTTPS or TLS listener with an ACM certificate and a TLS 1.2 or later security policy. Change the HTTP listener of an Application Load Balancer to a redirect to HTTPS (status 301). Confirm that clients use the encrypted listener before removing the clear-text one.",
+    "references": [
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html",
+        "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"
+    ],
+    "dashboard_name": "Load Balancer Listeners",
+    "display_path": "elbv2.regions.id.vpcs.id.lbs.id",
+    "path": "elbv2.regions.id.vpcs.id.lbs.id.listeners.id",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "elbv2.regions.id.vpcs.id.lbs.id",
+        "fields": {
+            "listeners": "object"
+        }
+    },
+    "conditions": [
+        "and",
+        ["Protocol", "equal", "HTTP"],
+        ["or", ["DefaultActions", "notContainString", "'Type': 'redirect'"], ["DefaultActions", "notContainString", "'Protocol': 'HTTPS'"], ["DefaultActions", "containString", "'Type': 'fixed-response'"]]
+    ]
+}

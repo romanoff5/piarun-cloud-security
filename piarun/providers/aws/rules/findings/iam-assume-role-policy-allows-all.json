@@ -1,0 +1,26 @@
+{
+    "description": "Role Trust Statement That Admits Every AWS Account",
+    "rationale": "Anybody who has an AWS account, also one opened today, can take on this role with all its rights, and needs only its ARN for that. No condition ties the callers to certain accounts, to an organization or to a network. If the condition asks for an external ID, this is no protection, because AWS does not treat such an ID as a secret.",
+    "remediation": "Replace the \"*\" principal in the trust policy now with the exact accounts, roles or services that need the role. Then review CloudTrail AssumeRole events for unknown callers, and revoke active sessions if there are any. A condition such as aws:PrincipalOrgID can limit trust to your organization.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+    ],
+    "dashboard_name": "Roles",
+    "display_path": "iam.roles.id",
+    "path": "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id",
+    "conditions": [
+        "and",
+        ["Effect", "equal", "Allow"],
+        ["this", "containAction", "sts:AssumeRole"],
+        ["this", "allowsEveryone", ""]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "assume_role_policy.PolicyDocument": "object"
+        }
+    }
+}

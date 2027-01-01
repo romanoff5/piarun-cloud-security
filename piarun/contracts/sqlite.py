@@ -9,7 +9,8 @@ from typing import Any
 
 from piarun.contracts.checks import SchemaError, typed
 from piarun.contracts.files import check_size, replace_file
-from piarun.contracts.json_text import Limits, dump, parse
+from piarun.contracts.json_text import COMPACT, Limits, dump, parse
+from piarun.contracts.old_values import START, old_value
 from piarun.contracts.schema_1 import Carried, Saved, from_schema_1, to_schema_1
 from piarun.model import Results
 
@@ -29,6 +30,12 @@ def _rows(database: sqlite3.Connection, name: str) -> list[tuple[Any, Any]]:
     return database.execute(f'SELECT key, value FROM {TABLE}').fetchall()
 
 
+def _value(value: Any, limits: Limits, key: str) -> Any:
+    if isinstance(value, bytes) and value.startswith(START):
+        return old_value(value, key)
+    return parse(typed(value, str, key), limits, key)
+
+
 def _payload(connect: Callable[[], sqlite3.Connection], name: str, limits: Limits) -> dict[str, Any]:
     try:
         with contextlib.closing(connect()) as database:
@@ -39,7 +46,7 @@ def _payload(connect: Callable[[], sqlite3.Connection], name: str, limits: Limit
     for key, value in rows:
         if typed(key, str, f'{name}: key') in payload:
             raise SchemaError(key, 'occurs twice')
-        payload[key] = parse(typed(value, str, key), limits, key)
+        payload[key] = _value(value, limits, key)
     return payload
 
 
@@ -64,8 +71,13 @@ def read_sqlite(path: Path, limits: Limits = Limits()) -> Saved:
 
 
 def write_sqlite(path: Path, results: Results, carried: Carried | None = None) -> None:
-    rows = [(key, dump(value)) for key, value in to_schema_1(results, carried).items()]
-    replace_file(path, lambda target: _write(target, rows))
+    replace_file(path, sqlite_writer(to_schema_1(results, carried)))
+
+
+def sqlite_writer(payload: dict[str, Any]) -> Callable[[Path], None]:
+    """Fills a new database with an object. A value that JSON does not have is an error now, before there is a file."""
+    rows = [(key, dump(payload[key], COMPACT)) for key in sorted(payload)]
+    return lambda target: _write(target, rows)
 
 
 def _write(target: Path, rows: list[tuple[str, str]]) -> None:

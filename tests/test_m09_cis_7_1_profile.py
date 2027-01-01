@@ -10,10 +10,10 @@ from ScoutSuite.core.policy_profiles import PolicyProfileError
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/cis-foundations-7.1.0-partial.json'
 
 
-def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
+def test_cis_7_1_0_partial_profile_is_explicit():
     profile = json.loads(PROFILE.read_text(encoding='utf-8'))
     assert profile['benchmark']['version'] == '7.1.0'
     assert profile['benchmark']['coverage'] == 'partial'
@@ -21,7 +21,6 @@ def test_cis_7_1_0_partial_profile_is_explicit_and_preserves_legacy_mapping():
     assert len(profile['control_mappings']) == len(profile['rules']) == 44
     assert profile['control_mappings']['ec2-instance-imdsv1-enabled.json'][0]['control_id'] == '6.7'
     assert profile['control_mappings']['iam-password-policy-minimum-length.json'][0]['control_id'] == '2.8'
-    assert (ROOT / 'ScoutSuite/providers/aws/rules/rulesets/cis-1.2.0.json').exists()
     ruleset = Ruleset('aws', str(PROFILE))
     assert ruleset.benchmark['version'] == '7.1.0'
     assert ruleset.control_mappings['ec2-instance-imdsv1-enabled.json']

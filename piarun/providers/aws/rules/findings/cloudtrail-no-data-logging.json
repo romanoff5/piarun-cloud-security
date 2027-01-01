@@ -1,0 +1,19 @@
+{
+    "description": "CloudTrail Trail Without a Selector for Data Events",
+    "rationale": "If somebody reads or deletes objects in Amazon S3 or invokes a Lambda function, this trail does not record it. That gives nobody access, but after a leak you may not be able to tell which objects were taken and by whom. Leaving data events out can be a decision, because AWS does not select them for a new trail and charges extra for them; the rule also ignores that another trail may have them.",
+    "remediation": "Add data event selectors to a trail for the S3 buckets and Lambda functions that hold or process sensitive data. Data events are charged per event, so estimate the volume and use advanced event selectors to narrow them.",
+    "references": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html"
+    ],
+    "dashboard_name": "Configurations",
+    "display_path": "cloudtrail.regions.id.trails.id",
+    "path": "cloudtrail.regions.id.trails.id",
+    "id_suffix": "cloudtrail-data-events-disabled",
+    "evidence_policy": "cloudtrail-data-events-v1",
+    "conditions": [
+        "and",
+        ["this", "withKey", "DataEventsEnabled"],
+        ["DataEventsEnabled", "false", ""]
+    ]
+}

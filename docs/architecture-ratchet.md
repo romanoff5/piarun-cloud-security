@@ -8,7 +8,7 @@ python tools/architecture_ratchet.py update   # after an improvement: write the 
 python tools/architecture_ratchet.py list     # violations, exceptions, files that are not measured
 ```
 
-It needs Git and `mccabe`, which comes with flake8. The lint gate of the offline CI runs the check in every job, together with a comparison of the baseline with the one of the
+It needs Git, `mccabe`, which comes with flake8, and `tree-sitter` with `tree-sitter-javascript`; the versions are in `tests/requirements-offline.txt`. The lint gate of the offline CI runs the check in every job, together with a comparison of the baseline with the one of the
 previous commit on `main` (for a pull request: of its target).
 
 ## What is measured
@@ -23,7 +23,27 @@ previous commit on `main` (for a pull request: of its target).
 | `nesting` | 4 | Deepest level of `if`, loops, `try`, `with` and `match`. `elif` stays on its level. An inner function starts again | An `if` in a loop has 2 |
 | `parameters` | 5 | Named parameters without `self` and `cls`. `*args` and `**kwargs` do not count | `def f(self, a, *, b)` has 2 |
 
-Only Python has metrics for functions and classes. For JavaScript they are [ticket 73](../.scratch/pci-01r/issues/73-ratchet-javascript.md). Fixtures in `tests/data` and files that
+### JavaScript
+
+`.js`, `.mjs` and `.cjs` have the same metrics and limits since [ticket 73](../.scratch/pci-01r/issues/73-ratchet-javascript.md). What differs from Python:
+
+| Metric | Definition for JavaScript | Example |
+|---|---|---|
+| `function_lines` | Every function counts: declaration, expression, arrow, method, getter, generator. From its first word to the closing bracket | `x => {`, `return x`, `}` have 3 |
+| `cyclomatic` | 1, and 1 for each `if`, loop, `catch` and `case`. `default`, `&&`, `\|\|`, `??` and `? :` do not count. An inner function counts for itself only | A `switch` with two `case` and `default` has 3 |
+| `cognitive` | As for Python. `catch`, `switch` and `? :` stand for `except`, `match` and the conditional expression; `??` counts like `&&` | A loop with an `if` in it has 1 + 2 = 3 |
+| `nesting` | Levels of `if`, loops, `try`, `switch` and `with`. `else if` stays on its level | |
+| `parameters` | A destructured parameter counts as one, `...rest` does not count | `(a, {b, c}, ...d)` has 2 |
+
+- A function without a name has the one of its place: `a.b = function` is `a.b`, a callback in `$(x).on(…)` is `on()`, any other is `anonymous`. The same name again gets a number.
+- A function around a whole file counts like any other, so it cannot be longer than 50 lines. A new file does not need one if it is a module.
+- A file with a syntax error stops the check. The parser would go on and leave out what it did not understand.
+- **Not measured:** TypeScript, and scripts inside HTML files. Both have the length of the file only. Check their functions by hand, or keep scripts out of HTML.
+- The baseline names the languages that it covers. A new language brings in the violations that were in the code of the commit before it, and nothing that is worse or new.
+
+### What is left out
+
+Other files than Python and JavaScript have a length only. Fixtures in `tests/data` and files that
 [AGENTS.md](../AGENTS.md) excludes from reading are not measured; `list` counts them. The third-party libraries of the report are in an archive.
 
 ## When the check fails
@@ -32,6 +52,7 @@ Only Python has metrics for functions and classes. For JavaScript they are [tick
 |---|---|
 | `61, allowed 60` | The code is worse than the baseline, or new and above the limit. Change the code |
 | `better than the baseline` | Run `update` and commit the baseline with the change, so that repaid debt does not return |
+| `The baseline does not cover` | A language is measured now that the baseline does not know. Run `update` |
 | `the baseline was raised` | Somebody edited the baseline. It only goes down |
 | `The baseline was made for other limits` | A limit was changed. That is a decision of the owner and needs a new baseline in a change of its own |
 
@@ -56,6 +77,10 @@ counting rules themselves changed, it counts everything.
 
 **Exception for `piarun`** (owner, 2026-12-26, E-55): a plain import line and the signature of `fetch_all` do not count there, because any AWS module has them. A copied file still counts whole. In `ScoutSuite` nothing
 is left out, so the exception makes no number smaller.
+
+**Exception for the AWS rule files** (owner, 2026-12-29 and 2026-12-31, decision D of E-68, E-89): in `piarun/providers/aws/rules`, lines that only the rule format gives do not count: brackets, fields, paths, operators, numbers and single
+values, the name of a dashboard and of the product Oracle DB. An address of the AWS documentation does not count either, but `tools/pci_rule_texts.py` wants a reason for each file that shares one. Texts and
+other addresses count, and a copied file still counts whole. The files moved there in ticket 38, and the number fell by 5,681 with it. That is **no replaced code**: this exception leaves out 2,747 lines, and Git does not follow the other short lines to another folder. Compared line by line with every upstream rule file, only format, addresses of AWS, names of dashboards and the product name are the same.
 
 **What the record holds**
 

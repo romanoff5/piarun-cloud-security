@@ -6,10 +6,10 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from tests.rule_runs import run_rules
+from piarun.contracts.plain import plain
 from ScoutSuite.core.rule_evidence import classify_s3_bucket_exposure
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
-from ScoutSuite.output.result_encoder import ScoutResultEncoder
 from piarun.providers.aws.resources.s3.base import S3
 from piarun.providers.aws.resources.s3.exposure import (
     PUBLIC_ACCESS_KEYS, classify_bucket_exposure, combine_public_access_blocks
@@ -17,7 +17,7 @@ from piarun.providers.aws.resources.s3.exposure import (
 from tests.fixtures import ROOT
 
 
-PROFILE = ROOT / 'ScoutSuite/providers/aws/rules/rulesets/aws-s3-evidence-2026-11.json'
+PROFILE = ROOT / 'piarun/providers/aws/rules/rulesets/aws-s3-evidence-2026-11.json'
 
 
 def block(value):
@@ -187,7 +187,7 @@ class TestM08DS3Exposure(TestCase):
                         'not_applicable': 0
                     })
                     self.assertEqual(finding['policy_profile']['version'], '2026.11.0')
-                encoded = ScoutResultEncoder.to_dict(provider)
+                encoded = plain({'services': provider.services})
                 self.assertEqual(
                     encoded['services']['s3']['findings'][
                         's3-bucket-effective-public-exposure']['items'],

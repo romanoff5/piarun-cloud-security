@@ -1,18 +1,6 @@
 {
     "description": "Master Authorized Networks Disabled",
     "rationale": "Master authorized networks blocks untrusted IP addresses from outside Google Cloud Platform. Addresses from inside GCP can still reach your master through HTTPS provided that they have the necessary Kubernetes credentials.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "7.4"
-        },
-        {
-            "name": "CIS GKE Benchmark",
-            "version": "1.0.0",
-            "reference": "6.6.3"
-        }
-    ],
     "references": [
         "https://www.cisecurity.org/benchmark/kubernetes/",
         "https://cloud.google.com/kubernetes-engine/docs/how-to/authorized-networks",

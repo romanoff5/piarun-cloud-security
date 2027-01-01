@@ -1,0 +1,55 @@
+{
+  "component": "Page of a report and the files of the viewer beside it",
+  "ticket": ".scratch/pci-01r/issues/41-viewer-shell.md",
+  "date": "2027-01-01",
+  "kind": "component",
+  "files": [
+    "piarun/report/page.py",
+    "piarun/report/viewer/page.html"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-01r/issues/41-viewer-shell.md, sections Requirement and Decisions (E-104)",
+      "used_for": "Names of files, order, notice in the footer, parts of the old pages, no value of a scan in the page"
+    },
+    {
+      "type": "requirement",
+      "reference": "docs/pci/EXTERNAL-CONTRACTS.md",
+      "used_for": "NAME.html with its folders beside it; names of the data files"
+    },
+    {
+      "type": "observed-output",
+      "reference": "The report of the appearance gate in a browser: accessibility tree and addresses of links",
+      "used_for": "Text and links of the footer, title"
+    },
+    {
+      "type": "provider-documentation",
+      "reference": "https://docs.python.org/3/library/string.html#template-strings, https://docs.python.org/3/library/urllib.parse.html#urllib.parse.quote",
+      "used_for": "Filling the template; names of files in addresses"
+    },
+    {
+      "type": "standard",
+      "reference": "HTML Living Standard, https://html.spec.whatwg.org/multipage/scripting.html",
+      "used_for": "Order of deferred scripts"
+    }
+  ],
+  "decisions": [
+    "The page has no value of the scan in it, only the names of the data files, so nothing in it needs the escaping of values",
+    "Plain deferred scripts: a browser loads no JavaScript module from file://",
+    "The bridge hands over what old pages need as names and trusted markup. It is put in unread",
+    "The page is replaced last, after the files that it needs",
+    "Writing waits for the disk only for the page. The files beside it are copies from the package, and a wait for each of them costs seconds on a slow disk"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 41 and the named sources"
+  },
+  "exposure": {
+    "level": "observed-output",
+    "detail": "The session opened no template, script or style of the inherited report and not ScoutSuite/output/html.py. One search for file names ran over the whole folder and so through html.py and copies of it; it printed names of files only. Error messages of the browser showed two names of functions of today's scripts. Names of files, ids and classes are known from the design system, the inventory and own test tools. Ticket 41 has the details"
+  },
+  "reviewer": "pending",
+  "limits": "No scan uses the page before the switch of ticket 41. The folder with the licenses is still that of today's report"
+}

@@ -1,0 +1,27 @@
+{
+    "description": "RDS DB Instance That Keeps Data on Unencrypted Storage",
+    "rationale": "The storage of this DB instance is not encrypted, and the same goes for its logs, automated backups and snapshots. Somebody who gets at them without using the database can read the data, but this takes a second fault, such as a snapshot shared with the wrong account. An instance whose key belongs to AWS counts as encrypted, although your account can neither control that key nor follow its use; it can still appear here if the results have no value for <code>StorageEncryptionType</code>, as in older reports.",
+    "remediation": "An unencrypted instance cannot be encrypted in place. Take a snapshot, copy it with a KMS key, restore a new instance from the encrypted copy, and switch the application over in a maintenance window. Delete the old instance and its unencrypted snapshots after verification.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBInstance.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DBCluster.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ShareSnapshot.html",
+        "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+    ],
+    "dashboard_name": "Instances",
+    "path": "rds.regions.id.vpcs.id.instances.id",
+    "id_suffix": "StorageEncrypted",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "StorageEncrypted": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["StorageEncrypted", "false", ""],
+        ["StorageEncryptionType", "notEqual", "sse-rds"]
+    ]
+}

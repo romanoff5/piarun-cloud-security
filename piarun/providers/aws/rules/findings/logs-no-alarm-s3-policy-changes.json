@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for S3 Bucket Policy and ACL Changes",
+    "rationale": "A single call can open a bucket to others through its policy or ACL, have a lifecycle rule delete its objects, or send copies to somebody else's bucket through replication. You may learn of the change only after data has leaked or is gone: for such calls, the rule found no alarm with a working action on the metric of a known filter that a multi-Region trail feeds through one of your log groups. A filter with a different text does not count for the rule, nor do composite alarms, Amazon EventBridge, Security Hub or tools outside of AWS, and it makes no statement about the recipients of a message, who are missing if nobody has subscribed to the topic.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.8</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The pattern leaves out <code>PutBucketPublicAccessBlock</code> and <code>DeleteBucketPublicAccessBlock</code>, so changes to S3 Block Public Access need a filter and an alarm of their own. If you already watch your buckets in another way, record an exception instead.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.s3_policy_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.s3_policy_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.s3_policy_changes.watched", "false", ""]
+    ]
+}

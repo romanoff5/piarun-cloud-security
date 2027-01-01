@@ -91,11 +91,12 @@ def test_the_policies_of_an_identity_add_up():
         'policies': {'p1': {'condition': None}, 'p2': {'condition': None}}, 'inline_policies': inline}})
 
 
-def test_a_statement_without_a_condition_counts_more_than_one_with_it():
-    limited = statement(Condition={'Bool': {'aws:SecureTransport': True}})
-    for statements in ([limited, statement()], [statement(), limited]):
+def test_statements_of_one_policy_are_alternatives():
+    secure, network = {'Bool': {'aws:SecureTransport': True}}, {'IpAddress': {'aws:SourceIp': '192.0.2.0/24'}}
+    for conditions in ([secure, None], [None, secure], [secure, network]):
+        statements = [statement(**({'Condition': condition} if condition else {})) for condition in conditions]
         found = join(account(policy(*statements)))['s3']['buckets']['scoutid-data']['roles']['r1']['policies']
-        assert found == {'p1': {'condition': None}}
+        assert found == {'p1': {'condition': None, 'conditions': conditions}}
 
 
 def test_a_policy_that_nobody_has_does_not_count():

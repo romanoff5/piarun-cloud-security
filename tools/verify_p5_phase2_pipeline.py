@@ -23,11 +23,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import cherrypy
+from piarun.contracts.plain import plain
 from ScoutSuite.bridge.run import evaluate
 from ScoutSuite.bridge.rulesets import Ruleset
 from ScoutSuite.core.run_context import RunContext
 from ScoutSuite.output.html import ScoutReport
-from ScoutSuite.output.result_encoder import SqlLiteEncoder, prepare_results
+from ScoutSuite.bridge.report_files import ReportFiles, fields_of
 from ScoutSuite.output.utils import get_filename
 from ScoutSuite.core.server import Server, MAX_RESPONSE_BYTES
 from ScoutSuite.providers.aws.provider import AWSProvider
@@ -36,6 +37,7 @@ from piarun.providers.aws.resources.iam.attack_paths_p5d import annotate_p5d_att
 from tests.test_p5_phase1_synthetic_aws import (
     CASES, CATALOG, _p5_fixture, assert_p5_graph_goldens,
 )
+from tools.report_frame import SERVICE_ROWS
 from tools.p5_finding_goldens import (
     load as load_finding_goldens, validate_manifest, assert_rule_finding, status_of_nothing,
 )
@@ -102,7 +104,7 @@ def _aws_provider(services):
                                services=selected, result_format='sqlite')
     assert set(provider.service_list) == set(selected)
     provider.services = services
-    provider.collection_status = {'issues': []}
+    provider.collection_status = {'status': 'partial', 'complete': False, 'issues': []}
     return provider
 
 
@@ -306,8 +308,7 @@ def _processed_case(case, ruleset):
 
 
 def _write_case(provider, root, report_name):
-    SqlLiteEncoder(report_name=report_name, report_dir=str(root)).save_to_file(
-        provider, 'RESULTS', True, False)
+    ReportFiles(root, report_name, 'sqlite').save(provider, {}, [], lambda path: True)
     filename, _ = get_filename('RESULTS', report_name, str(root),
                                file_extension='db')
     assert Path(filename).is_file(), filename
@@ -354,15 +355,14 @@ def _browser_check(url, expected_arn, profile):
         try:
             page.goto(url, wait_until='domcontentloaded')
             try:
-                page.wait_for_selector('#last_run .service-status', timeout=12000)
+                page.wait_for_selector(SERVICE_ROWS, timeout=12000)
             except Exception as exc:
                 raise AssertionError('P5 SQLite HTML dashboard did not load; '
                                      'browser errors=' + repr(errors[:8]) +
                                      '; page title=' + page.title() +
                                      '; page ready=' + page.evaluate(
                                          "document.readyState") +
-                                     '; dashboard summary=' + str(page.locator(
-                                         '#last_run').count())) from exc
+                                     '; dashboard summary=' + str(page.locator(SERVICE_ROWS).count())) from exc
             page.goto(url + '#services.iam.findings')
             selector = '#list-iam-p5d-role-workload-delegation'
             page.locator(selector + ' .finding-badge').wait_for(timeout=10000)
@@ -441,8 +441,8 @@ def run():
                     restored_graph = _request(
                         opener, url, 'full',
                         {'key': 'services¤iam¤attack_paths_p5d'})
-                    assert restored_graph == prepare_results(
-                        item['provider'])['services']['iam']['attack_paths_p5d']
+                    assert restored_graph == plain(fields_of(
+                        item['provider']))['services']['iam']['attack_paths_p5d']
                     assert_p5_graph_goldens(restored_graph, case)
                     for rule_name, paths in item['expected'].items():
                         service = rule_name.split('-')[0]
@@ -458,7 +458,7 @@ def run():
                         assert finding['flagged_items'] == len(paths)
                         assert finding['evaluation_summary']['counts']['insecure'] == len(paths)
                         assert finding['confidence_assessment'] == (
-                            prepare_results(item['provider'])['services'][service]
+                            plain(fields_of(item['provider']))['services'][service]
                             ['findings'][key]['confidence_assessment'])
                         assert sum(c['outcome'] == 'insecure'
                                    for c in finding['finding_cards']) == len(paths)

@@ -8,7 +8,7 @@ from unittest.mock import patch
 from tests.rule_runs import evidence_of, flagged
 from ScoutSuite.bridge.aws_base import AWSFacadeUtils
 
-RULES = Path(__file__).resolve().parents[1] / 'ScoutSuite/providers/aws/rules/findings'
+RULES = Path(__file__).resolve().parents[1] / 'piarun/providers/aws/rules/findings'
 REGION = 'eu-central-1'
 
 

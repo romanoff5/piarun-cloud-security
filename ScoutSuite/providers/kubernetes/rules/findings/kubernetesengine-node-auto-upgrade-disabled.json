@@ -1,18 +1,6 @@
 {
     "description": "Nodes with Auto-Upgrade Disabled",
     "rationale": "Auto-upgrades automatically ensures that security updates are applied and kept up to date.",
-    "compliance": [
-        {
-            "name": "CIS Google Cloud Platform Foundations",
-            "version": "1.0.0",
-            "reference": "7.8"
-        },
-        {
-            "name": "CIS GKE Benchmark",
-            "version": "1.0.0",
-            "reference": "6.5.3"
-        }
-    ],
     "references": [
         "https://www.cisecurity.org/benchmark/kubernetes/",
         "https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-upgrades",

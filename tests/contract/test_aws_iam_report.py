@@ -9,6 +9,7 @@ from tests.contract.aws_errors import denied, error
 from tests.contract.iam_collection import collect
 
 ROOT = '<root_account>'
+KEY = arn('u2f', 'user/anna/key-ABCDEF')  # A passkey or a security key.
 OLD, NEW = '2026-01-02T03:04:05+00:00', '2026-03-02T03:04:05+00:00'
 
 
@@ -47,12 +48,24 @@ def devices(*serials):
 
 @pytest.mark.parametrize('active, answer, expected', [
     ('false', None, False), ('true', devices('GAHT12345678'), True), ('true', devices(arn('mfa', 'anna')), False),
-    ('true', devices('GAHT12345678', arn('mfa', 'anna')), False), ('true', devices(), False), ('true', denied(), None)],
-    ids=['no MFA', 'hardware', 'virtual', 'both', 'no device', 'refused'])
+    ('true', devices('GAHT12345678', arn('mfa', 'anna')), False), ('true', devices(), False), ('true', denied(), None),
+    ('true', devices(KEY), True), ('true', devices(KEY, 'GAHT12345678'), True), ('true', devices(KEY, arn('mfa', 'anna')), False),
+    ('true', devices(KEY.replace('arn:aws:', 'arn:aws-us-gov:')), True), ('true', devices(arn('later-kind', 'x')), None),
+    ('true', devices(arn('later-kind', 'x'), arn('mfa', 'anna')), False)],
+    ids=['no MFA', 'token', 'virtual', 'token and virtual', 'no device', 'refused', 'FIDO', 'FIDO and token', 'FIDO and virtual',
+         'FIDO in GovCloud', 'a new kind', 'a new kind and virtual'])
 def test_hardware_mfa_of_a_user(active, answer, expected):
     found, _, account = row('anna', {'mfa_active': active}, ListMFADevices=answer)
     assert found['mfa_active_hardware'] is expected
     assert account.requests['iam:ListMFADevices'] == (active == 'true')
+
+
+def test_the_report_names_the_types_of_the_devices():
+    def types(*serials):
+        return row('anna', {'mfa_active': 'true'}, ListMFADevices=devices(*serials))[0].get('mfa_device_types')
+    assert types(KEY, 'GAHT12345678', arn('mfa', 'anna'), arn('mfa', 'other')) == [
+        'hardware_totp_token', 'passkey_or_security_key', 'virtual']
+    assert types(arn('later-kind', 'x')) == ['unknown'] and types() is None
 
 
 def virtual(name, enabled=True):
@@ -82,11 +95,11 @@ def test_a_report_that_is_being_made_is_waited_for():
 @pytest.mark.parametrize('answers, requests, statuses', [
     ({'GenerateCredentialReport': {'State': 'STARTED'}}, (3, 0), []),
     ({'GenerateCredentialReport': denied()}, (1, 0), ['denied']), ({'GetCredentialReport': denied()}, (1, 1), ['denied']),
-    ({'GetCredentialReport': error('ReportNotPresent', 410)}, (1, 1), [])],
+    ({'GetCredentialReport': error('ReportNotPresent', 410)}, (1, 1), ['failed'])],
     ids=['never ready', 'not allowed to make', 'not allowed to read', 'gone'])
 def test_a_missing_report_leaves_no_rows(answers, requests, statuses):
     service, gaps, account = collect(answers=answers)
     assert service['credential_reports'] == {}
     assert (account.requests['iam:GenerateCredentialReport'], account.requests['iam:GetCredentialReport']) == requests
     assert [gap[0] for gap in gaps] == statuses
-    assert account.messages == ('ReportNotPresent' not in str(answers))
+    assert account.messages

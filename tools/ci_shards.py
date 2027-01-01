@@ -41,6 +41,7 @@ SECONDS = {
     'tests/test_default_output.py': 16,
     'tests/contract/test_all_rule_files.py': 8,
     'tests/test_aws_preflight.py': 7,
+    'tests/test_report_page_types.py': 20,
 }
 
 

@@ -18,9 +18,9 @@ def case(rule, level, insecure, source, **more):
 CASES = [
     case('acm-certificate-with-close-expiration-date', 'warning', {'soon.example.com', 'expired.example.com'},
          DOCS + 'acm/latest/userguide/managed-renewal.html'),
-    case('acm-certificate-with-transparency-logging-disabled', 'warning', {'hidden.example.com'},
+    case('acm-certificate-with-transparency-logging-disabled', 'review', {'hidden.example.com'},
          DOCS + 'acm/latest/userguide/acm-concepts.html'),
-    case('cloudformation-stack-with-role', 'danger', {'stack-role'},
+    case('cloudformation-stack-with-role', 'review', {'stack-role'},
          DOCS + 'AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html'),
     case('cloudtrail-not-configured', 'danger', {REGION},
          DOCS + 'awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail.html'),

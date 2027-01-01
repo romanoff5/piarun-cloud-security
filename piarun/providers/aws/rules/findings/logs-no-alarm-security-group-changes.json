@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for Security Group Changes",
+    "rationale": "One new inbound rule in a security group can make a server or a database reachable from outside, on purpose or by mistake. This may escape everybody's attention, because the rule expects a chain that is incomplete here: a multi-Region trail that writes to a log group, a metric filter there with a pattern from its list, and an alarm on its metric whose action is turned on. Your own version of the filter, a composite alarm, Amazon EventBridge, Security Hub and tools outside of AWS remain invisible, and so does the question whether the topic that gets the message has a subscription.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.10</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>Edits to an existing rule through <code>ModifySecurityGroupRules</code> are not in the pattern, so count them with a second filter and alarm. No change is needed if something else already watches your security groups; record that as an exception.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySecurityGroupRules.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.security_group_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.security_group_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.security_group_changes.watched", "false", ""]
+    ]
+}

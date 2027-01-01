@@ -132,11 +132,15 @@ whose `AWS` holds one or several.
 
 | Operator | Met if |
 |---|---|
-| `containAction`, `notContainAction` | The statement covers the expected action, or does not. `*` and `?` are [wildcards](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html) (X-26), case does not matter, `NotAction` covers everything else. `Effect` is a question of its own |
+| `containAction`, `notContainAction` | The statement covers the expected action, or does not. `*` and `?` are [wildcards](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html) (X-26), case does not matter, `NotAction` covers everything else. An expected action with a wildcard means many, and one of them is enough. If both sides have wildcards and overlap only in part, such as `s3:*Object` and `s3:List*`, the actions that AWS has decide, for services in the [table of actions](PCI-06/ACTION-TABLE.md) (X-99). `Effect` is a question of its own |
 | `containAtLeastOneAction` | It covers one of several actions |
+| `containEveryAction` | It covers all actions that the expected one means, such as `s3:*`: one pattern of `Action` does so alone, or `NotAction` names none of them. Patterns that do so only together do not count. A pattern that fits every action of the table does so, such as `s3:?*` |
+| `containActionBesides` | It covers an action that the first expected pattern means and none of the others does. `["s3:*", "s3:Get*"]`: something of Amazon S3 that does not begin with `Get`. A name or pattern that fits no action of AWS counts too, because AWS may add one; `s3:G*` fits actions with `Get` only and does not count. `NotAction` leaves such actions open, unless one of its patterns names everything that the first one means |
 | `isCrossAccount`, `isSameAccount` | At least one principal does not belong to the expected account, or at least one does. `*` belongs to no account |
 | `isAccountRoot` | The principal is the expected account as a whole, by its number or as `root` |
 | `allowsEveryone` | The principal is everyone, and no condition limits who it is. A limit is a fixed value of a key that names the caller or its network. A wildcard may follow a fixed account or organization; with `ArnEquals` and `ArnLike`, it may also stand for the Region before the account. A condition such as `aws:SecureTransport` limits nobody |
+
+| `allowsEveryRequest` | For policies without a principal: no condition limits which requests of the identity the statement allows. A limit is a positive comparison with a key that only some requests have, such as `iam:PassedToService`, `aws:CalledVia` or `kms:ViaService`, or with an ARN other than that of the caller. A value of wildcards only is none. Keys that say who the caller is, such as `aws:PrincipalOrgID` or `aws:PrincipalArn`, limit nothing, and neither do operators with `IfExists` |
 
 A statement without what the operator asks for is unknown.
 
@@ -166,7 +170,7 @@ An included file belongs to the same provider. A path never leaves the folder of
 |---|---|
 | `enabled` | `false`: no finding |
 | `level` | `danger`, `warning` or `review` |
-| `args` | Texts for `_ARG_0_` and so on. One that is missing becomes empty |
+| `args` | Texts or lists for `_ARG_0_` and so on. A list stays one where the argument is the whole text. One that is missing becomes empty |
 | `comment`, `scored`, `score`, `versions` | Notes. No influence |
 
 Anything that cannot be read or found, such as a rule file, an included file or a field outside of `rules`, gives a message, and the report shows that this rule was not evaluated (X-25, X-30).

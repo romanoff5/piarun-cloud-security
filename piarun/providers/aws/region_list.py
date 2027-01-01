@@ -6,7 +6,8 @@ from piarun.providers.aws.gaps import record_gap
 
 # Endpoint metadata is local; never derive sovereign region lists from a commercial-only hard-coded Region.
 HOMES = {'aws': 'us-east-1', 'aws-us-gov': 'us-gov-west-1', 'aws-cn': 'cn-north-1'}
-PARTS = {'cognito': ('cognito-idp', 'cognito-identity')}  # One service for us and two for the SDK.
+# Names of the SDK, where they are not ours. Cognito is one service for us and two for the SDK.
+SDK_NAMES = {'cognito': ('cognito-idp', 'cognito-identity'), 'eventbridge': ('events',), 'msk': ('kafka',)}
 
 
 async def build_region_list(session, service: str, chosen_regions=None, excluded_regions=None, partition_name='aws') -> list:
@@ -33,7 +34,7 @@ def selected(regions: list, chosen: list | None, excluded: list | None) -> list:
 
 
 async def _offered(sdk, service, partition_name):
-    names = PARTS.get(service, (service,))
+    names = SDK_NAMES.get(service, (service,))
     available_services = await run_concurrently(sdk.get_available_services)
     if not all(name in available_services for name in names):
         raise ValueError('AWS service not supported by installed SDK: ' + service)

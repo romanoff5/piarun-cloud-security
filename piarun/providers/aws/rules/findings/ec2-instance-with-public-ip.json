@@ -1,0 +1,18 @@
+{
+    "description": "Network Interface of an EC2 Instance With a Public IPv4 Address",
+    "rationale": "Somebody on the internet can address this instance directly, without a load balancer or another system in front of it. The address lets nobody in by itself: an internet gateway and a route that leads to it are needed too, and network ACLs and security groups must not hold the traffic back. The rule examines none of these, and IPv6 addresses neither; for a server that is meant for the public, the address can be right.",
+    "remediation": "First find out who uses the address, also through a DNS name, because their connections fail once it is gone. An instance that fetches something from the internet needs another way out, such as a NAT gateway, and visitors can come through a load balancer. Then select the network interface in the Amazon EC2 console, open <b>Manage IP addresses</b>, and turn off <b>Auto-assign public IP</b>; disassociate an Elastic IP address, check that AWS has not assigned a new address in its place, and release the old one, because it costs money even when unused. Turn off automatic assignment for the subnet as well, so that new instances do not get such an address.",
+    "references": [
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html",
+        "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/managing-network-interface-ip-addresses.html",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+    ],
+    "dashboard_name": "Network interfaces",
+    "display_path": "ec2.regions.id.vpcs.id.instances.id",
+    "path": "ec2.regions.id.vpcs.id.instances.id.network_interfaces.id",
+    "conditions": [
+        "and",
+        ["Association.PublicIp", "notNull", ""]
+    ]
+}

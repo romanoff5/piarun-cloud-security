@@ -1,0 +1,38 @@
+{
+    "description": "IAM Role for Amazon EC2 That No Scanned Instance Uses",
+    "rationale": "A user with the permission to launch instances and to pass this role can use its rights on a new instance, and for a forgotten role hardly anybody notices this. None of the instances that the scan has read uses it, whether running or stopped. The role can still be needed by a launch template or an Auto Scaling group that has no instance now, because the rule does not read these.",
+    "remediation": "Check the last-used date of the role and whether an Auto Scaling group, launch template or stopped workload needs it. If not, remove it from its instance profile and delete it. This scan sees only the instances in the Regions it covered.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html"
+    ],
+    "dashboard_name": "Roles",
+    "display_path": "iam.roles.id",
+    "path": "iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal",
+    "conditions": [
+        "and",
+        ["iam.roles.id.instances_count", "equal", "0"],
+        ["iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.", "withKey", "Service"],
+        ["iam.roles.id.assume_role_policy.PolicyDocument.Statement.id.Principal.Service", "containAtLeastOneOf", ["ec2.amazonaws.com", "ec2.amazonaws.com.cn"]],
+        ["iam.roles.id.instances_inventory_status", "containNoneOf", ["failed", "regions_limited"]]
+    ],
+    "keys": [
+        "iam.roles.id.name",
+        "this"
+    ],
+    "id_suffix": "instances",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.roles.id",
+        "fields": {
+            "assume_role_policy.PolicyDocument": "object",
+            "instances_inventory_status": [
+                "complete"
+            ]
+        },
+        "applies": {
+            "instances_count": "number"
+        }
+    }
+}

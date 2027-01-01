@@ -1,0 +1,24 @@
+{
+    "description": "No Working Alarm Found for Console Sign-Ins Without MFA",
+    "rationale": "An IAM user without MFA needs only a password for the console, and so does a person who has stolen it. Such a sign-in can stay unseen for longer if nothing else watches, because the rule did not find every part of the alarm that it expects: a multi-Region trail, its log group, a metric filter with a known text, an alarm for the metric, and an active action. It knows neither which of your users have MFA nor what else reports their sign-ins, be it a filter with other wording, a composite alarm, Amazon EventBridge, Security Hub or a tool outside of AWS, and it does not check that somebody has subscribed to the topic.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events, because sign-ins to the console are recorded in different Regions.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.3</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The pattern is limited to IAM users who got in, which is useful, because AWS records federated users as signing in without MFA whatever their identity provider asked for. Give MFA to every user who has a password, and record an exception if you already watch such sign-ins in another way.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.console_login_mfa",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.console_login_mfa",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.console_login_mfa.watched", "false", ""]
+    ]
+}

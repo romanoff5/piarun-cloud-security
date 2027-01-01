@@ -8,6 +8,7 @@
     "tests/contract/test_aws_iam.py",
     "tests/contract/test_aws_iam_attachments.py",
     "tests/contract/test_aws_iam_permissions.py",
+    "tests/contract/test_aws_iam_alternatives.py",
     "tests/contract/test_aws_iam_refused_details.py",
     "tests/contract/test_aws_iam_report.py"
   ],
@@ -25,7 +26,8 @@
   ],
   "decisions": [
     "Every test passed with the inherited collector before it was removed, except those of the repairs",
-    "X-45: the tests of refused details failed before the repair"
+    "X-45: the tests of refused details failed before the repair",
+    "X-46, X-47 and X-49: test_aws_iam_alternatives.py and the new cases in test_aws_iam_report.py failed before the repair (ticket 126)"
   ],
   "author": {
     "responsible": "Repository owner",

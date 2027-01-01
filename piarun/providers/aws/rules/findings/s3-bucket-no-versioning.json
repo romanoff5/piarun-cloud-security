@@ -1,0 +1,24 @@
+{
+    "description": "S3 Bucket Without Active Versioning",
+    "rationale": "If a person or a program overwrites or deletes an object by mistake, Amazon S3 can lose its last content for good, because new objects in this bucket get no versions of their own. Versions from an earlier time are still there if versioning was only suspended. How bad a loss is depends on other copies or a way to create the data anew, which the rule cannot see.",
+    "remediation": "Enable versioning, and add a lifecycle rule that expires old versions and incomplete uploads to control cost. Versioning can later be suspended but not removed. Record an exception for buckets with data that can be recreated.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/AddingObjectstoVersionSuspendedBuckets.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjects.html"
+    ],
+    "dashboard_name": "Buckets",
+    "path": "s3.buckets.id",
+    "id_suffix": "versioning",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "s3.buckets.id",
+        "fields": {
+            "versioning_status_enabled": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["versioning_status_enabled", "false", ""]
+    ]
+}

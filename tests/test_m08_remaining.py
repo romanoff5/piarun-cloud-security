@@ -52,8 +52,8 @@ def test_classic_elb_predefined_custom_and_denied():
     ] + [{'AttributeName': 'Protocol-TLSv1.2', 'AttributeValue': 'true'}])) == 'secure'
 
 
-def test_catalog_provenance_and_legacy_ruleset_still_available():
-    prefix = ROOT / 'ScoutSuite/providers/aws/rules'
+def test_catalog_provenance_and_rules_that_use_the_catalogs():
+    prefix = ROOT / 'piarun/providers/aws/rules'
     for name in ('lambda-runtimes-2026-11.json', 'classic-elb-tls-2026-11.json'):
         catalog = json.loads((ROOT / 'piarun/providers/aws/rules/catalogs' / name).read_text(encoding='utf8'))
         assert catalog['schema_version'] == 1
@@ -61,8 +61,6 @@ def test_catalog_provenance_and_legacy_ruleset_still_available():
         assert catalog['review_date'] == '2026-11-01'
         assert catalog['owner']
         assert all(x.startswith('https://docs.aws.amazon.com/') for x in catalog['reference_urls'])
-    old = json.loads((prefix / 'rulesets' / 'cis-1.2.0.json').read_text(encoding='utf8'))
-    assert 'iam-root-account-no-mfa.json' in old['rules']
     default = json.loads((prefix / 'rulesets' / 'default.json').read_text(encoding='utf8'))
     assert default['rules']['ec2-instance-imdsv1-enabled.json'][0]['enabled']
     assert default['rules']['awslambda-function-deprecated-runtime.json'][0]['enabled']

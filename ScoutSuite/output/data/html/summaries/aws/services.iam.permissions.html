@@ -1,7 +1,27 @@
 
+<!-- Conditions of the statements of one policy, see add_condition -->
+<script id="services.iam.conditions.partial" type="text/x-handlebars-template">
+  {{#if conditions}}
+    <div class="list-group-item-text">Several statements. Any one of them is enough:</div>
+    <ul>
+      {{#each conditions}}
+        <li class="list-group-item-text">{{#if this}}Condition: <samp>{{jsonToString this}}</samp>{{else}}No condition{{/if}}</li>
+      {{/each}}
+    </ul>
+  {{else}}{{#if condition}}
+    <ul class="no-bullet">
+      <li class="list-group-item-text">Condition: <samp>{{jsonToString condition}}</samp></li>
+    </ul>
+  {{/if}}{{/if}}
+</script>
+<script>
+  Handlebars.registerPartial("services.iam.conditions", $("#services\\.iam\\.conditions\\.partial").html());
+</script>
+
 <!-- IAM permissions -->
 <script id="services.iam.permissions.details.template" type="text/x-handlebars-template">
   <div class="list-group" id="services.iam.permissions.details">
+    <p>A condition belongs to the action and the resource beside it. A statement about more actions or resources has an entry of its own, and can allow the same without this condition.</p>
     <div class="list-group" id="services.iam.permissions.view">
       {{#each items}}
         <!-- Action / NotAction -->
@@ -42,21 +62,13 @@
                                       {{#each inline_policies}}
                                         <li>
                                           {{../Resource}} granted in <a href="javascript:showObject('services.iam.{{../../../../../type}}.{{../../../name}}.inline_policies.{{@key}}')">{{getValueAt 'services.iam' ../../../../../type ../../../name 'inline_policies' @key 'name'}}</a>
-                                          {{#if condition}}
-                                            <ul class="no-bullet">
-                                              <li class="list-group-item-text">Condition: {{condition}}</li>
-                                            </ul>
-                                          {{/if}}
+                                          {{> services.iam.conditions}}
                                         </li>
                                       {{/each}}
                                       {{#each policies}}
                                         <li>
                                           {{../Resource}} granted in <a href="javascript:showObject('services.iam.policies.{{@key}}')">{{getValueAt 'services.iam.policies' @key 'name'}}</a>
-                                          {{#if condition}}
-                                            <ul class="no-bullet">
-                                              <li class="list-group-item-text">Condition: {{condition}}</li>
-                                            </ul>
-                                          {{/if}}
+                                          {{> services.iam.conditions}}
                                         </li>
                                       {{/each}}
                                     {{/each}}

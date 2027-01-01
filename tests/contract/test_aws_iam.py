@@ -95,7 +95,7 @@ def test_a_policy_and_what_it_is_attached_to():
         'id': unique_id('ANPA', 'reader'), 'name': 'reader', 'arn': arn('policy', 'reader'), 'management': 'Customer',
         'PolicyDocument': {'Version': '2012-10-17', 'Statement': [
             {'Effect': 'Allow', 'Action': 's3:GetObject', 'Resource': 'arn:aws:s3:::reports/*'}]},
-        'attachment_count': 1, 'permissions_boundary_usage_count': None,
+        'attachment_count': 1, 'permissions_boundary_usage_count': 0,
         'attached_to': {'users': [{'name': 'anna', 'id': USER}],
                         'groups': [{'name': 'staff', 'id': GROUP}, {'name': 'all', 'id': GROUP + '2'}]}}]
 
@@ -131,7 +131,7 @@ def test_a_refused_list_is_a_gap_and_the_others_stay(kind):
 
 @pytest.mark.parametrize('answer, expected', [
     (error('NoSuchEntity', 404), {
-        'collection_status': 'absent', 'MinimumPasswordLength': '1', 'RequireUppercaseCharacters': False,
+        'collection_status': 'absent', 'MinimumPasswordLength': 8, 'RequireUppercaseCharacters': False,
         'RequireLowercaseCharacters': False, 'RequireNumbers': False, 'RequireSymbols': False,
         'PasswordReusePrevention': False, 'ExpirePasswords': False}),
     (denied(), {'collection_status': 'failed'}),

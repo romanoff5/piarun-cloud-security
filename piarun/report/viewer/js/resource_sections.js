@@ -1,0 +1,93 @@
+'use strict'
+/* The sections of a resource: lists of fields, documents, groups, and "All fields" with everything that the others leave out. */
+globalThis.Piarun ??= {}
+{
+    const {element, fieldValue, isEmpty, isMissing, isObject, isUnread, note, saysAll, shownValue, unread, valueAt} = Piarun
+
+    const title = (text, ...more) => element('h4', {class: 'resource-heading'}, text, ...more)
+    const badge = text => element('span', {class: 'badge'}, text)
+    const labelled = (label, ...value) => [`${label}: `, ...value]
+    const section = (...content) => element('section', {class: 'resource-section'}, ...content)
+
+    /** A part that a reader opens. Its content is made then, because there can be thousands of them on a page. */
+    function closedSection(text, makeContent) {
+        const part = element('details', {class: 'resource-section'}, element('summary', {}, title(text, badge('Details'))))
+        part.addEventListener('toggle', () => part.open && part.childElementCount === 1 && part.append(makeContent()))
+        return part
+    }
+
+    const fieldList = ({title: text, fields}, resource, context) => section(title(text), element(
+        'ul', {class: 'resource-fields'}, ...fields.map(field => element(
+            'li', {}, ...labelled(field.label, fieldValue(field, resource.fields, resource, context))))))
+
+    function documentPart({title: text, path, optional}, {fields}, {rules}) {
+        const value = valueAt(fields, path)
+        if (!isEmpty(value)) return closedSection(text, () => element('pre', {}, JSON.stringify(value, null, 2)))
+        if (isUnread(fields, path, rules)) return section(title(text, unread()))
+        return optional && isMissing(value) ? null : section(title(text), element('p', {class: 'resource-empty'}, shownValue(value)))
+    }
+
+    const isGrouped = value => isObject(value) && Object.values(value).every(list => Array.isArray(list) && list.every(isObject))
+
+    function groupList(value, fields, resource, context) {
+        return element('ul', {}, ...Object.entries(value).map(([name, entries]) => element('li', {}, name, ...entries.map(entry => element(
+            'ul', {}, ...fields.map(field => element('li', {}, ...labelled(field.label, fieldValue(field, entry, resource, context)))))))))
+    }
+
+    function groups({title: text, path, count, fields}, resource, context) {
+        const value = valueAt(resource.fields, path), number = valueAt(resource.fields, count)
+        const gap = isUnread(resource.fields, path, context.rules)
+        const shownCount = isMissing(number) && gap ? unread() : badge(isMissing(number) ? shownValue(number) : String(number))
+        return section(title(text, shownCount), isGrouped(value) ? groupList(value, fields, resource, context)
+            : isMissing(value) ? null : tree(value), gap && !isMissing(number) ? note('Not read completely', 'unread') : null)
+    }
+
+    /** Every value below an object under its own name. empty: gives the element for a field without content. */
+    function tree(value, empty = (path, content) => shownValue(content), path = []) {
+        return element('ul', {class: 'resource-tree'}, ...Object.entries(value).map(([name, content]) => {
+            const here = [...path, name]
+            if (isEmpty(content)) return element('li', {}, ...labelled(name, empty(here.join('.'), content)))
+            return typeof content === 'object' ? element('li', {}, `${name}:`, tree(content, empty, here))
+                : element('li', {}, ...labelled(name, shownValue(content)))
+        }))
+    }
+
+    const treeOf = (fields, value, rules) => tree(value, (path, content) =>
+        isUnread(fields, path, rules) ? unread() : shownValue(content))
+
+    const SECTIONS = {
+        fields: fieldList, document: documentPart, groups,
+        tree: ({title: text}, {fields}, {rules}) => section(title(text), treeOf(fields, fields, rules)),
+    }
+
+    /** The paths that a section shows completely, as lists of names. "*" is any name. */
+    const SHOWN = {
+        fields: ({fields}) => fields.filter(saysAll).map(({path}) => path.split('.')),
+        document: ({path, optional}, resource) => optional && isMissing(valueAt(resource, path)) ? [] : [path.split('.')],
+        groups: ({path, count, fields}, resource) => [count.split('.'), ...isGrouped(valueAt(resource, path))
+            ? fields.map(field => [...path.split('.'), '*', '*', ...field.path.split('.')]) : [path.split('.')]],
+        tree: () => [[]],
+    }
+
+    /** A value without the parts behind these paths, or undefined if nothing is left. Entries of a list keep their number. */
+    function remaining(value, shown) {
+        if (shown.some(path => path.length === 0)) return undefined
+        if (!shown.length || isEmpty(value) || typeof value !== 'object') return value
+        const left = Object.entries(value).map(([name, content]) => [name, remaining(content, shown
+            .filter(([first]) => first === name || first === '*').map(path => path.slice(1)))]).filter(([, content]) => content !== undefined)
+        return left.length ? Object.fromEntries(left) : undefined
+    }
+
+    function allFields({fields}, {name, sections}, {rules}) {
+        const left = remaining(fields, [name.split('.'), ...sections.flatMap(part => SHOWN[part.kind](part, fields))])
+        if (left === undefined) return element('p', {class: 'resource-empty'}, 'Everything that the results have is shown above.')
+        return isObject(left) ? treeOf(fields, left, rules) : shownValue(left)
+    }
+
+    /** The sections of a resource in their order, and "All fields" at the end. */
+    const resourceSections = (resource, declaration, context) => [
+        ...declaration.sections.map(part => SECTIONS[part.kind](part, resource, context)),
+        closedSection('All fields', () => allFields(resource, declaration, context))]
+
+    Object.assign(Piarun, {remaining, resourceSections})
+}

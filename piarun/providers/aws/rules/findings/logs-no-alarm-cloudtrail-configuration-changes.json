@@ -1,0 +1,25 @@
+{
+    "description": "No Working Alarm Found for CloudTrail Trail Changes",
+    "rationale": "An intruder who stops or deletes a trail keeps the next steps out of its log. You may discover the gap only when you need the log, because no alarm with an active action follows a metric filter that the rule knows for changes to trails, in the log group of a multi-Region trail. The text of the filter has to be exact, so one with the same purpose is missed, as are composite alarms, Amazon EventBridge, Security Hub and tools outside of AWS; the rule does not check either who receives the message, and a topic without a subscription looks no different to it.",
+    "remediation": "Look at <code>alarm_status</code> first: it names the first link that is missing, and those after it can be missing too.<ul><li><code>no_trail</code>: create a multi-Region trail that records all management events.</li><li><code>no_log_group</code>: in the settings of the trail, turn on CloudWatch Logs and choose a log group in your own account.</li><li><code>no_filter</code>: in the CloudWatch console, add a metric filter to this log group, with the pattern of <code>CloudWatch.5</code> and no change to it.</li><li><code>no_alarm</code>: set up an alarm on the metric that the filter fills, in the Region of the log group, to go off at the first event.</li><li><code>no_action</code>: give the alarm an action for the state <code>ALARM</code>, such as a message to an Amazon SNS topic with a confirmed subscription, and turn its actions on.</li></ul>The message should also reach somebody who cannot change the trail, and <code>PutEventSelectors</code>, a call that can take events out of a trail, needs a second filter and alarm because the pattern leaves it out. If changes to your trails are already reported in another way, an exception is the right answer.",
+    "references": [
+        "https://docs.aws.amazon.com/securityhub/latest/userguide/cloudwatch-controls.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-turning-off-logging.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html"
+    ],
+    "dashboard_name": "Alarms",
+    "path": "cloudwatch.watched_events.cloudtrail_configuration_changes",
+    "id_suffix": "alarm_status",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "cloudwatch.watched_events.cloudtrail_configuration_changes",
+        "fields": {
+            "watched": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["cloudwatch.watched_events.cloudtrail_configuration_changes.watched", "false", ""]
+    ]
+}

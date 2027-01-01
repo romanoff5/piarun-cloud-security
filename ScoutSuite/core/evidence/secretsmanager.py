@@ -21,7 +21,7 @@ def classify_secret_unused(secret):
 
 
 def classify_secret_policy_public(secret):
-    """Allow to '*' (or NotPrincipal) without a caller-binding condition; unreadable policy is UNKNOWN."""
+    """Allow to '*' without a caller-binding condition; an unreadable policy, or Allow with NotPrincipal, is UNKNOWN."""
     return _secret_field(secret, 'policy_exposure', {
         'public': 'insecure', 'cross_account': 'secure', 'conditional': 'secure',
         'private': 'secure', 'none': 'secure'})

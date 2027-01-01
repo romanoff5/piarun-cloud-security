@@ -67,7 +67,7 @@ def test_strange_names_come_back(tmp_path, write, read, result_format):
         (name, 'x') for name in NAMES}
     write(tmp_path / 'file', saved.results, saved.carried)
     assert strict(to_schema_1(read(tmp_path / 'file').results, saved.carried)) == strict(payload)
-    assert strict(scanner.read_results(tmp_path / 'file', result_format)) == strict(payload)
+    assert strict(scanner.read_results(tmp_path / 'file')) == strict(payload)
 
 
 @pytest.mark.parametrize('write', [write_javascript, write_sqlite])

@@ -11,9 +11,11 @@ import dateutil.tz
 from ScoutSuite import DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import DEFAULT_REPORT_DIRECTORY, DEFAULT_REPORT_RESULTS_DIRECTORY, DEFAULT_INCLUDES_DIRECTORY
 from ScoutSuite import ERRORS_LIST
+from ScoutSuite.bridge import report_page
+from ScoutSuite.bridge.report_files import ReportFiles
+from ScoutSuite.bridge.viewer_files import copy_viewer_files
 from ScoutSuite.core.console import print_info, print_exception
 from ScoutSuite.core.run_context import get_current_run_context
-from ScoutSuite.output.result_encoder import JavaScriptEncoder, SqlLiteEncoder
 from ScoutSuite.output.atomic_file import write_text
 from ScoutSuite.output.utils import get_filename, prompt_for_overwrite
 
@@ -93,12 +95,7 @@ class HTMLReport:
         self.exceptions = exceptions if exceptions else {}
         self.scout_report_data_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'data')
         self.html_data_path = os.path.join(self.scout_report_data_path, 'html')
-        self.exceptions_encoder = JavaScriptEncoder(self.report_name, report_dir, timestamp)
-
-        if result_format == "sqlite":
-            self.encoder = SqlLiteEncoder(self.report_name, report_dir, timestamp)
-        else:
-            self.encoder = JavaScriptEncoder(self.report_name, report_dir, timestamp)
+        self.encoder = ReportFiles(self.report_dir, self.report_name, result_format)
 
     def get_content_from_folder(self, templates_type):
         contents = ''
@@ -140,6 +137,7 @@ class HTMLReport:
         if os.path.isdir(inc_scout_dir):
             shutil.rmtree(inc_scout_dir)
         shutil.copytree(src_inc_scout_dir, inc_scout_dir)
+        copy_viewer_files(inc_scout_dir)
 
 
 class ScoutReport(HTMLReport):
@@ -155,17 +153,21 @@ class ScoutReport(HTMLReport):
 
         super().__init__(report_name, report_dir, timestamp, exceptions, result_format)
 
-    def save(self, config, exceptions, force_write=False, debug=False):
+    def save(self, config, exceptions, force_write=False, debug=False, read_now=None):
         self.prepare_html_report_dir()
-        self.encoder.save_to_file(config, 'RESULTS', force_write, debug)
-        self.exceptions_encoder.save_to_file(exceptions, 'EXCEPTIONS', force_write, debug)
         context = get_current_run_context()
-        errors = context.errors if context is not None else ERRORS_LIST
-        if errors:
-            self.exceptions_encoder.save_to_file(errors, 'ERRORS', force_write, debug=True)
+        errors = self.encoder.errors_behind_results(context.errors if context is not None else ERRORS_LIST, read_now)
+        self.encoder.save(config, exceptions, errors, lambda path: self._may_write(path, force_write), debug)
         return self.create_html_report(force_write)
 
+    @staticmethod
+    def _may_write(path, force_write):
+        print_info(f'Saving data to {path}')
+        return prompt_for_overwrite(path, force_write)
+
     def create_html_report(self, force_write):
+        if report_page.NEW_FRAME:
+            return report_page.create(self.encoder.files, self.provider, lambda page: prompt_for_overwrite(page, force_write))
         contents = ''
         # Use the script corresponding to the result format
         contents += self.get_content_from_file('/%s_format.html' % self.result_format)

@@ -1,0 +1,24 @@
+{
+    "description": "Automated Backups of an RDS DB Instance Kept for Under 30 Days",
+    "rationale": "Automated backups of this DB instance are set to expire in less than 30 days. If a wrong change is noticed only after they are gone, the state before it cannot be restored from them, and the repair takes longer or depends on copies unknown to the rule. The 30 days come from the profile and not from AWS: Amazon RDS accepts periods up to 35 days.",
+    "remediation": "Raise the backup retention period to what your recovery and compliance requirements state, up to 35 days. Use AWS Backup for longer retention. Record an exception for instances that need less.",
+    "references": [
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    ],
+    "dashboard_name": "Instances",
+    "path": "rds.regions.id.vpcs.id.instances.id",
+    "id_suffix": "BackupRetentionPeriod",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "rds.regions.id.vpcs.id.instances.id",
+        "fields": {
+            "BackupRetentionPeriod": "number"
+        }
+    },
+    "conditions": [
+        "and",
+        ["BackupRetentionPeriod", "moreThan", "0"],
+        ["BackupRetentionPeriod", "lessThan", "30"]
+    ]
+}

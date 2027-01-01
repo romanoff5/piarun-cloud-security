@@ -1,0 +1,25 @@
+{
+    "description": "Redshift Cluster That Skips Automatic Major Upgrades",
+    "rationale": "When a newer major version of the engine comes out, the maintenance window of this cluster passes without it, and somebody has to notice that and start the upgrade. If that is put off until it is urgent, the cluster can be offline at a bad moment, because an immediate upgrade takes it down until the work is done. The setting is about major versions only: AWS still installs hardware updates and mandatory security updates, even where maintenance is deferred.",
+    "remediation": "Set AllowVersionUpgrade to true and choose a suitable maintenance window. To test releases first, use the trailing maintenance track on production and the current track on a test cluster.",
+    "references": [
+        "https://docs.aws.amazon.com/redshift/latest/APIReference/API_Cluster.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-considerations.html",
+        "https://docs.aws.amazon.com/redshift/latest/mgmt/upgrade-release-version-cluster.html"
+    ],
+    "dashboard_name": "Clusters",
+    "path": "redshift.regions.id.vpcs.id.clusters.id",
+    "id_suffix": "AllowVersionUpgrade",
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "redshift.regions.id.vpcs.id.clusters.id",
+        "fields": {
+            "AllowVersionUpgrade": "boolean"
+        }
+    },
+    "conditions": [
+        "and",
+        ["AllowVersionUpgrade", "false", ""]
+    ]
+}

@@ -8,7 +8,7 @@ import pytest
 from ScoutSuite.core import finding_confidence, rule_evidence
 from ScoutSuite.core.evidence import owners
 from ScoutSuite.core.evidence.policies import OBSERVED_FIELDS_POLICY
-from tests.fixtures import ROOT
+from tests.fixtures import shipped_rules
 
 
 # Services that own a policy of rules in other services, and why nobody is surprised: the module says so in its first line.
@@ -30,7 +30,7 @@ def _policies(service):
 def _rules():
     """{evidence policy: services of its rules}"""
     found = collections.defaultdict(set)
-    for path in (ROOT / 'ScoutSuite/providers').glob('*/rules/findings/*.json'):
+    for path in shipped_rules('findings'):
         rule = json.loads(path.read_text(encoding='utf-8'))
         if rule.get('evidence_policy', OBSERVED_FIELDS_POLICY) != OBSERVED_FIELDS_POLICY:
             found[rule['evidence_policy']].add(rule['path'].split('.')[0])

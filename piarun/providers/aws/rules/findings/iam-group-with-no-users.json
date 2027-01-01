@@ -1,0 +1,22 @@
+{
+    "description": "IAM Group Without Users",
+    "rationale": "Nobody has rights through this group today. A user who is added to it later, perhaps by mistake or because of an old procedure, gets all its policies at once, even if nobody has reviewed them for a long time. What these policies allow is not examined, and the rule does not know whether the group is empty on purpose.",
+    "remediation": "Detach the policies and delete the group if nobody needs it. Check infrastructure code and onboarding procedures first, because some groups are kept empty on purpose.",
+    "references": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups_manage_delete.html"
+    ],
+    "dashboard_name": "groups",
+    "path": "iam.groups.id",
+    "conditions": [
+        "and",
+        ["users", "empty", ""]
+    ],
+    "evidence_policy": "aws-observed-fields-v1",
+    "evidence": {
+        "resource": "iam.groups.id",
+        "fields": {
+            "users": "list"
+        }
+    }
+}

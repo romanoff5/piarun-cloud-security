@@ -4,9 +4,8 @@ Called by tools/verify_report_e2e.py on its synthetic report, or alone:
 
     python -B tools/verify_report_design.py REPORT.html
 
-This is not a full WCAG audit. It measures text contrast against composited backgrounds in both
-themes, control names and target sizes, page overflow at the supported widths, and the keyboard
-paths through the sidebar, the settings menu and a dialog.
+This is not a full WCAG audit. It measures text contrast against composited backgrounds in both themes, control names, target
+sizes, page overflow at the supported widths, and the keyboard paths through the sidebar, the settings menu and a dialog.
 """
 from pathlib import Path
 import sys
@@ -15,16 +14,18 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.report_frame import (  # noqa: E402
+    BREADCRUMB, CURRENT, DIALOG, SERVICE_ROWS, SETTINGS, SETTINGS_LIST, SIDEBAR, group, wait_until_loaded)
+
 WIDTHS = (1440, 1280, 1024, 768, 720, 390)  # 720 is 1440 at 200% zoom.
 FINDING = '#list-secretsmanager-secret-policy-public button.finding'
-GEAR = 'a.dropdown-toggle:has(i.fa-cog)'
 PAGES = (  # name, fragment, selector to wait for, selector to click
-    ('dashboard', '', '#last_run .service-status', None),
+    ('dashboard', '', SERVICE_ROWS, None),
     ('history', '', '#scout-history-toggle', '#scout-history-toggle'),
     ('finding', '#services.secretsmanager.findings', FINDING, FINDING),
     ('incomplete', '#services.accessanalyzer.findings', '#list-accessanalyzer-not-configured', None),
     ('resource', '#services.elbv2.findings.elbv2-internet-facing-alb-without-waf.items', 'text=Origin exposure:', None),
-    ('settings', '', GEAR, GEAR),
+    ('settings', '', SETTINGS, SETTINGS),
 )
 AUDIT = r'''() => {
     const canvas = document.createElement('canvas').getContext('2d', {willReadFrequently: true})
@@ -72,11 +73,12 @@ AUDIT = r'''() => {
         // A link to another resource takes its name from the scan; the fixture's security group has no GroupId.
         if (!text && e.dataset.scoutAction !== 'showObject') problems.add('no name ' + (e.className || e.outerHTML.slice(0, 80)))
         const box = e.getBoundingClientRect()
-        if (e.matches('button, .nav-entry, .dropdown-item, input:not([type=checkbox])') && visible(e) &&
+        if (e.matches('button, [aria-label=Report] a, input:not([type=checkbox])') && visible(e) &&
                 Math.min(box.width, box.height) < 24) {
             problems.add('target below 24px ' + name(e))
         }
     }
+    if (!document.querySelector('[aria-label=Report] a')) problems.add('no sidebar')
     for (const e of document.querySelectorAll('button, .badge, h1, h2, h3, dt, dd')) {
         if (!visible(e) || getComputedStyle(e).display === 'inline') continue
         if (e.scrollWidth > e.clientWidth + 2) problems.add('clipped ' + name(e))
@@ -89,7 +91,7 @@ def _open(page, url, fragment, ready, click):
     page.goto('about:blank')  # A change of fragment alone would keep the state of the previous view.
     page.goto(url + fragment)
     page.locator(ready).first.wait_for(state='attached', timeout=8000)
-    page.wait_for_selector('#please-wait-modal', state='hidden', timeout=8000)
+    wait_until_loaded(page)
     if click:
         page.locator(click).first.click(timeout=4000)
         page.wait_for_timeout(120)
@@ -119,7 +121,7 @@ def design_problems(context, url):
                     for problem in page.evaluate(AUDIT):
                         check(False, '%s %s %d: %s' % (name, theme, width, problem))
             if name == 'settings':
-                box = page.locator('.nav-tools .dropdown-menu.show').bounding_box()
+                box = page.locator(SETTINGS_LIST).bounding_box()
                 check(box and box['x'] >= 0 and box['x'] + box['width'] <= WIDTHS[-1] and box['y'] + box['height'] <= 900,
                       'settings menu is outside the %dpx screen: %s' % (WIDTHS[-1], box))
 
@@ -127,47 +129,45 @@ def design_problems(context, url):
     page.evaluate("localStorage.removeItem('dark_theme_enabled')")
     page.set_viewport_size({'width': WIDTHS[0], 'height': 900})
     _open(page, url, *PAGES[0][1:])
-    cards = dict(page.eval_on_selector_all('.metric', "els => els.map(e => [e.querySelector('dt').textContent.trim(), "
-                                                      "Number(e.querySelector('dd').textContent)])"))
-    rows = page.eval_on_selector_all('#last_run tbody tr', "els => els.map(r => [...r.querySelectorAll('td.num')]"
-                                                           ".map(c => Number(c.textContent)))")
+    names, values = (page.locator('main >> role=' + role).all_text_contents() for role in ('term', 'definition'))
+    cards = {name.strip(): int(value) for name, value in zip(names, values, strict=True)}
+    rows = page.eval_on_selector_all(
+        SERVICE_ROWS, "els => els.map(r => [...r.querySelectorAll('td:not(:last-child)')].map(c => Number(c.textContent)))")
     expected = dict(zip(('Resources', 'Rules', 'Findings', 'Checks'), map(sum, zip(*rows))), Services=len(rows))
     check(cards == expected, 'dashboard cards %s do not match the table %s' % (cards, expected))
 
     # Keyboard: skip link, sidebar disclosure, settings menu, dialog and the way back.
-    def active(expression='id'):
-        return page.evaluate('document.activeElement.' + expression)
+    def active():
+        return page.evaluate('document.activeElement.textContent.trim()')
     page.keyboard.press('Tab')
-    check(active() == 'skip-to-content', 'the first Tab stop is not the skip link: %r' % active())
+    check(active() == 'Skip to content', 'the first Tab stop is not the skip link: %r' % active())
     page.keyboard.press('Enter')
-    check(active() == 'section_title-h2' and '#' not in page.url, 'the skip link does not reach the title')
-    group = '#security_navbar > .nav-toggle'
-    page.focus(group)
+    check(page.evaluate("!!document.activeElement.closest('h1')") and '#' not in page.url, 'the skip link misses the title')
+    security = group('Security')
+    page.focus(security)
     page.keyboard.press('Enter')
-    check(page.get_attribute(group, 'aria-expanded') == 'true' and page.is_visible('#security_navbar .nav-services'),
+    check(page.get_attribute(security, 'aria-expanded') == 'true' and page.is_visible(group('GuardDuty')),
           'a sidebar group does not open from the keyboard')
-    page.focus(GEAR)
+    page.focus(SETTINGS)
     page.keyboard.press('Enter')
     page.keyboard.press('ArrowDown')
-    check(active('textContent.trim()') == 'Execution Details', 'the settings menu ignores the arrow keys')
+    check(active() == 'Execution Details', 'the settings menu ignores the arrow keys')
     page.keyboard.press('Enter')
-    page.wait_for_selector('#modal-container.show', timeout=5000)
-    page.wait_for_function("document.getElementById('modal-container').contains(document.activeElement)", timeout=5000)
-    check(not page.is_visible('.nav-tools .dropdown-menu'), 'the settings menu stays open behind a dialog')
-    label = page.get_attribute('#modal-container', 'aria-labelledby')
-    check(label and page.locator('#' + label).inner_text() == 'Execution Details', 'the dialog has no name')
+    page.wait_for_function("!!document.activeElement.closest('[role=dialog], dialog')", timeout=5000)
+    check(page.locator(SETTINGS_LIST).count() == 0, 'the settings menu stays open behind a dialog')
+    check(page.locator('role=dialog[name="Execution Details"]').count() == 1, 'the dialog has no name')
     page.keyboard.press('Escape')
-    page.wait_for_selector('body:not(.modal-open)', timeout=5000)  # The last step of closing, right before focus returns.
-    check(page.evaluate("s => document.activeElement.matches('.dropdown-toggle') && "
-                        "!!document.activeElement.querySelector('.fa-cog')", None), 'focus is lost when the dialog closes')
+    page.wait_for_selector(DIALOG, state='hidden', timeout=5000)
+    page.wait_for_timeout(300)  # The focus returns in the last step of closing.
+    check(active() == 'Settings', 'focus is lost when the dialog closes')
 
     # The page in view is marked in the sidebar and in the breadcrumb.
     page.goto(url + '#services.secretsmanager.findings')
     page.locator(FINDING).wait_for(timeout=5000)
-    check(page.locator('.nav-tree [aria-current]').get_attribute('href') == '#services.secretsmanager.findings',
+    check(page.locator(CURRENT).get_attribute('href') == '#services.secretsmanager.findings',
           'the open service is not current in the sidebar')
-    check(page.locator('#report-breadcrumb').inner_text().split('/') == ['Dashboard', 'Secrets Manager'],
-          'breadcrumb: %r' % page.locator('#report-breadcrumb').inner_text())
+    check(page.locator(BREADCRUMB).inner_text().split('/') == ['Dashboard', 'Secrets Manager'],
+          'breadcrumb: %r' % page.locator(BREADCRUMB).inner_text())
 
     # Filters say what they show, and every finding has its status as a word.
     page.locator('#finding-title-danger >> visible=true').click()
@@ -188,15 +188,15 @@ def design_problems(context, url):
     except Exception:
         check(False, 'the report prints dark')
     check(page.evaluate('document.documentElement.scrollWidth') <= 794, 'the printed page is cut off')
-    check(not page.is_visible('.sidebar'), 'the sidebar is printed')
+    check(not page.is_visible(SIDEBAR), 'the sidebar is printed')
     page.emulate_media(media='screen', reduced_motion='reduce')
     page.set_viewport_size({'width': WIDTHS[0], 'height': 900})
 
     # The account switch was wired to a function that did not exist.
-    account = '#account_id'
+    account = 'main >> text=000000000000'
     check(not page.is_visible(account), 'the account ID shows outside the dashboard by default')
-    page.click(GEAR)
-    page.check('#scout_display_account_id_on_all_pages', force=True)
+    page.click(SETTINGS)
+    page.get_by_role('checkbox', name='Account ID on all pages').check(force=True)
     check(page.is_visible(account), 'the account switch does nothing')
     page.goto(url + '#services.guardduty.findings')
     check(page.is_visible(account), 'the account switch is lost on the next page')
