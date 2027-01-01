@@ -5,6 +5,7 @@
   "kind": "contract-test",
   "files": [
     "tests/contract/test_resource_types.py",
+    "tests/contract/viewer/resource_files.test.js",
     "tests/contract/viewer/resources.test.js"
   ],
   "sources": [
@@ -31,7 +32,8 @@
   ],
   "decisions": [
     "tools/verify_resource_pages.py changes one value at a time and compares the text, as tests/pages/fields.js does for the former pages. It fails for a field that is nowhere",
-    "The list of kinds is written again in the Python test, so a new kind is a decision and not an accident"
+    "The list of kinds is written again in the Python test, so a new kind is a decision and not an accident",
+    "tools/verify_resource_files.py takes the files of the former pages, which are in the same report, as the expected result"
   ],
   "author": {
     "responsible": "Repository owner",
