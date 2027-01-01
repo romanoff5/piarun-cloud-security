@@ -15,6 +15,22 @@ WIDTHS = (1440, 768, 390)
 HEIGHT = 900
 FINDING = '#list-secretsmanager-secret-policy-public'
 HISTORY = '#scout-history-'
+TABLE_IN_A_SCROLL_BOX = '''() => [...document.querySelectorAll('body *')].some(box =>
+    box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY)
+    && box.querySelector('thead'))'''
+PAGE_SIZE = '() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]'
+SIZES = '''() => [...document.querySelectorAll('body *')].map(element => {
+    const {height, minHeight, maxHeight} = getComputedStyle(element)
+    return {element, before: {height, minHeight, maxHeight}}
+})'''
+# Elements that are measured by the height of the window, such as 100vh, keep the height that they have on the screen.
+KEEP_SIZES = '''sizes => {
+    const changed = sizes.flatMap(({element, before}) => {
+        const now = getComputedStyle(element)
+        return Object.keys(before).filter(name => now[name] !== before[name]).map(name => [element, name, before[name]])
+    })
+    for (const [element, name, value] of changed) element.style[name] = value
+}'''
 
 
 class View(NamedTuple):
@@ -93,8 +109,27 @@ def open_view(page, report, view, width):
     page.evaluate('document.fonts.ready.then(() => null)')
 
 
+def _hold_whole_page(page):
+    """Make the window as high as the page, with the look of a window of the usual height.
+
+    The header of a table that scrolls in a box of its own has "position: sticky". If the page is higher than the window, the
+    browser draws such a header one pixel too high or too low in some runs. It stays there, so two equal pictures do not show
+    it. In a window that holds the whole page this does not happen; see docs/design/REFERENCE_IMAGES.md.
+    """
+    width = page.viewport_size['width']
+    sizes = page.evaluate_handle(SIZES)
+    page.set_viewport_size({'width': width, 'height': max(HEIGHT, page.evaluate(PAGE_SIZE)[1])})
+    sizes.evaluate(KEEP_SIZES)
+    sizes.dispose()
+    wide, high = page.evaluate(PAGE_SIZE)
+    if wide > width or high > page.viewport_size['height']:
+        raise RuntimeError(f'the page of {wide}x{high} pixels does not fit into the window')
+
+
 def photograph(page, view, attempts=10):
     """A PNG image of the open view, taken when two in a row are equal."""
+    if view.whole and page.evaluate(TABLE_IN_A_SCROLL_BOX):
+        _hold_whole_page(page)
     before = None
     for _ in range(attempts):
         page.wait_for_timeout(100)
