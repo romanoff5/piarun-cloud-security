@@ -7,6 +7,13 @@ Start with the [product README](../../README.md). This versioned documentation i
 - [AWS authentication](AWS-Authentication.md): SSO, temporary credentials, cross-account roles and workload identities.
 - [AWS permissions](AWS-Permissions.md): least-privilege policies, trust relationships and preflight.
 
+- [AWS assessment examples](AWS-Assessment-Examples.md): scoped, cross-account, multi-account and remediation workflows.
+
+## Using the scanner
+
+- [CLI reference](CLI-Reference.md): public flags, providers and exit codes.
+- [Reports and evidence](Reports-and-Evidence.md): interpretation, replay, exports and comparison.
+
 ## Existing guides
 
 - [Installation and rollback](../releases/TASK14_INSTALL.md)
