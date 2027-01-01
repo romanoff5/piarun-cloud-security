@@ -162,6 +162,12 @@ Functions without a page are tested with the test runner that Node brings along;
 **Not known yet:** how today's report shows results from SQLite, and whether earlier reports have other values of a status. Both are observed before steps 4 and 5. The new frame asks the server only for what
 `tools/verify_sqlite_http.py` proves: `summary`, `data`, `page`, `full`.
 
+## Progress
+
+- **Step 1, done 2027-01-01.** The checks find the frame by role, name and text, in `tools/report_frame.py`. All of them pass on today's report, and 68 photographs are the same with the former and the new way. The 102 reference images wait for the CI.
+- **Step 3, done 2027-01-01.** `piarun/report/page.py` with an empty page. No scan uses it.
+- **Steps 4 to 6 wait for [ticket 127](127-own-viewer-files.md):** the new frame takes its styles from there, and they are not written again.
+
 ## Tests
 
 - Visual gate, keyboard, contrast, print, narrow screens, `file://` and server.

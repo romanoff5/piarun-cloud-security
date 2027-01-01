@@ -4,6 +4,13 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## The page of a report has an independent writer (2027-01-01)
+
+- Step 3 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. `piarun/report/page.py` writes `NAME.html` and the folder `inc-piarun` with the files of the viewer: all of them or none. **No scan uses it yet**, and the page is still empty; the frame follows in steps 4 to 7, the switch in step 8.
+- The page has no value of the scan in it, only the names of the data files. So a hostile name of a resource cannot become markup there. A name of a report with special characters leads to its own files.
+- Checks, Python 3.14 on Windows: the tests of the page, 8 planted failures with and without an earlier report; the files of a scan; ledger, boundaries, inherited lines (38,116, unchanged) and ratchet. The built package is checked in the CI.
+- Rollback: revert the commit.
+
 ## The report checks look for what a reader sees (2027-01-01)
 
 - Step 1 of [ticket 41](.scratch/pci-01r/issues/41-viewer-shell.md), E-104. The plan for the new frame of the report is approved.
