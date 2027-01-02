@@ -1,6 +1,6 @@
 # 42 — Viewer: resource pages
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-07. Size: L. Blocked by: nothing. [41](41-viewer-shell.md) is done.
 Approval: owner, 2027-01-01: all recommendations A to H are accepted (E-106), the twelve visible differences of step 2 (E-108), and differences 1 and 2 of step 3 (E-109). The removal (step 10) follows decision H.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -84,7 +84,7 @@ Each is a commit, or a short series, that can be reverted alone.
 | 7 | Logging, messaging, compute and the rest of the inherited types; summaries | Writes | The same |
 | 8 | The types with our own templates | Describes converts, writes puts in | The same |
 | 9 | Full comparison and images in the CI | Checks | All 150 types, both themes, three widths for the special pages |
-| 10 | Removal, after your word (H) | Describes | Inherited lines fall, the package has no unused file |
+| 10 | Moved to PCI-11 (E-119). Removal, after your word (H) | Describes | Inherited lines fall, the package has no unused file |
 
 Steps 1 and 2 can run at the same time. They touch different files: step 1 `tests/`, step 2 `piarun/report/viewer/`.
 
@@ -138,6 +138,9 @@ Started by the owner on 2027-01-01. Only for the types that have a declaration. 
 
 ## Progress
 
+- **Accepted by the owner, 2027-01-02 (E-119),** with steps 1 to 9. Step 10, the removal of the former templates, is no longer part of this ticket. It belongs to the
+  [retirement, PCI-11](../../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-11-legacy-retirement---effort-m). Until then the templates stay in the package, and the display filters and the other providers use them. The last
+  full CI passed on `d28ce0fd8` on Linux and Windows.
 - **Steps 5 to 9, 2027-01-01,** on the branch `ticket-42-network`. The owner has approved the differences (E-111). The owner has approved the 24 reference images that change (E-112). Integrated into `main` at `593de83c4`. Step 10 is not started, by decision of the owner. See [Result of steps 5 to 9](#result-of-steps-5-to-9).
 - **Checkpoint, 2027-01-01:** steps 1 to 4 are published in `main` on GitHub, with the decisions E-106 and E-108 to E-110. The owner asked for it, with `[skip ci]`. Steps 5 to 10 are open, so the ticket stays open. The full suite, Linux and the reference images have not run for step 4. None of the 17 views of the reference images shows a page that steps 2 to 4 changed. [Interfaces for ticket 43](#interfaces-for-ticket-43).
 - **Step 4, done 2027-01-01,** on the branch `ticket-42-storage`. In `main` at `9f710e366`. The owner has approved its differences (E-110). See [Result of step 4](#result-of-step-4).

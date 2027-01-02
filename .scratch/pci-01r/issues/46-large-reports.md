@@ -125,14 +125,14 @@ goes through all pages with the keyboard and compares them with the results, and
 | Budgets for 300, 1,500 and 6,000 resources, limits unchanged | Met on Windows |
 | Nothing is cut, no evidence removed | Met: the parts of a report together are the original, and the format is the same (E-118) |
 | Exports, comparison, historical reports, loopback and origin checks | Met: targeted tests, `verify_sqlite_http.py` and `verify_resource_files.py` |
-| 42 and 43 are accepted | **Open for [42](42-resource-renderer.md)**: steps 1 to 9 are in `main` with approved differences and images, step 10 waits for the retirement. 43 is accepted and done |
+| 42 and 43 are accepted | Met: [42](42-resource-renderer.md) (E-119) and [43](43-finding-pages.md) (E-113) are done |
 | The full CI passes | **Open for the limits.** It passed on `d28ce0fd8` with everything else. The owner asked for the push of the limits without CI |
 
-So this ticket is not `done` before the owner accepts 42, or separates its step 10, and a full CI passes.
+So this ticket is `done` as soon as a full CI passes.
 
 ### Open
 
-- The two open rows above.
+- The full CI on the limits.
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.

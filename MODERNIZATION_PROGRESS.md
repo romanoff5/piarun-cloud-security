@@ -6,7 +6,7 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Larger SQLite reports (2027-01-02)
 
-- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02): the owner has decided its two questions (E-117, E-118), and both are done. The ticket waits for the acceptance of ticket 42 and a full CI.
+- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02): the owner has decided its two questions (E-117, E-118), and both are done. Ticket 42 is accepted and done (E-119); its removal step moved to PCI-11. Ticket 46 waits for a full CI only.
 - Before: a field with more than 2,000,000 values or 128 MiB is refused, which is a report with about 12,600 resources. After: 6,000,000 values and 256 MiB. A report with 30,000 resources opens. Format, permissions and the limits of the answers are the same.
 - Hostile reports: the values are counted before they exist, in both formats, and all fields of a report share one limit. Before, 128 MiB in the format from before 2026-12-24 could need about 10 GB of memory. Now such a file is refused within about 10 s and without more memory. Old reports keep their former limits.
 - `test_json_values_are_validated_and_bounded` failed on some Windows computers, because pytest puts the name of a test with 200,000 characters into an environment variable. The four cases have short names now and are the same.
