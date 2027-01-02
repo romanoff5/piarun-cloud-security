@@ -1,6 +1,6 @@
 # 46 — Large reports
 
-Status: ready-for-human
+Status: done
 Phase: PCI-07. Size: M. Blocked by: [42](42-resource-renderer.md), [43](43-finding-pages.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -126,13 +126,12 @@ goes through all pages with the keyboard and compares them with the results, and
 | Nothing is cut, no evidence removed | Met: the parts of a report together are the original, and the format is the same (E-118) |
 | Exports, comparison, historical reports, loopback and origin checks | Met: targeted tests, `verify_sqlite_http.py` and `verify_resource_files.py` |
 | 42 and 43 are accepted | Met: [42](42-resource-renderer.md) (E-119) and [43](43-finding-pages.md) (E-113) are done |
-| The full CI passes | **Open for the limits.** It passed on `d28ce0fd8` with everything else. The owner asked for the push of the limits without CI |
+| The full CI passes | Met: [run 53225932002](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53225932002) on `c6fe9d591`, Linux and Windows |
 
-So this ticket is `done` as soon as a full CI passes.
+So this ticket is `done`.
 
 ### Open
 
-- The full CI on the limits.
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.
