@@ -38,9 +38,9 @@ No dynamic imports (`__import__`, `importlib.import_module`, `import_module`, `e
 | `six` | 1.17.0 | MIT |
 | `urllib3` | 2.8.0 | MIT |
 | `asyncio-throttle` | 0.1.1 | MIT |
-| `python-dateutil` | 2.9.0.post0 (pinned for ≥3.14; 2.8.0 installed in the dev environment) | Dual License (BSD-3-Clause / Apache-2.0) |
+| `python-dateutil` | 2.9.0.post0 (pinned for ≥3.14; 2.8.0 installed in the dev environment) | Dual License: BSD-3-Clause **or** Apache-2.0 (the installed metadata records "Dual License" without naming either; the upstream project records both alternatives — no legal clearance claimed) |
 
-Licences match spec section 5, `L-04`: the AWS closure is Apache-2.0/MIT only; no `aiohttp`/`yarl` (Apache-2.0 Azure deps) and no `certifi` (MPL-2.0) import exists in `piarun/`.
+Licences match spec section 5, `L-04`: the AWS closure is Apache-2.0/MIT plus the BSD-3-Clause alternative of `python-dateutil`; no `aiohttp`/`yarl` (Apache-2.0 Azure deps) and no `certifi` (MPL-2.0) import exists in `piarun/`.
 
 ### Negative control — forbidden tokens
 
@@ -81,32 +81,38 @@ Consequence for the AWS-only artifact: the viewer itself is self-contained (`inc
 
 ## 4. Dependency boundary — `constraints/aws-core-py314.*` vs the `piarun` closure
 
-`constraints/aws-core-py314.txt` / `.lock` pin 38 packages (CPython 3.14, Windows/Linux). The transitive closure that `piarun` actually imports:
+`constraints/aws-core-py314.txt` / `.lock` pin 38 packages (CPython 3.14, Windows/Linux). The transitive closure that `piarun` actually imports, verified on 2027-01-02 against the `Requires-Dist` metadata of the locally installed distributions (boto3 1.43.123, botocore 1.43.123, s3transfer 0.19.3) with `importlib.metadata`, no network:
 
 ```
-asyncio-throttle==0.1.1          (direct, shared)
-boto3==1.43.123                  (direct, AWS)
-botocore==1.43.123               (direct, AWS)
-  ├─ jmespath==1.1.0
-  ├─ python-dateutil==2.9.0.post0  (also imported directly: dateutil.parser)
-  │    └─ six==1.17.0
-  ├─ s3transfer==0.19.3
-  │    └─ botocore
-  └─ urllib3==2.8.0
-colorama==0.4.6; sys_platform=="win32"   (botocore conditional, win32 only)
-pyreadline3==3.5.6; sys_platform=="win32" (botocore conditional, win32 only)
+asyncio-throttle==0.1.1          (direct runtime, shared)
+boto3==1.43.123                  (direct runtime, AWS)
+  ├─ botocore==1.43.123          (transitive, also imported directly by piarun)
+  │    ├─ jmespath==1.1.0        (transitive)
+  │    ├─ python-dateutil==2.9.0.post0  (transitive; piarun also imports dateutil.parser directly)
+  │    │    └─ six==1.17.0       (transitive)
+  │    ├─ s3transfer==0.19.3     (transitive; depends back on botocore)
+  │    └─ urllib3==2.8.0         (transitive)
+  └─ jmespath==1.1.0             (transitive)
 ```
 
-Closure diff (`aws-core-py314.lock` minus the closure above): 29 packages, all belonging to the shared-core/inherited side, none imported by `piarun`:
-`annotated-doc`, `backports-tarfile`, `cheroot`, `cherrypy`, `cherrypy-cors`, `coloredlogs`, `httpagentparser`, `humanfriendly`, `jaraco-collections`, `jaraco-context`, `jaraco-functools`, `jaraco-text`, `markdown-it-py`, `mdurl`, `more-itertools`, `netaddr`, `policyuniverse`, `portend`, `pygments`, `pyreadline3`, `rich`, `setuptools`, `shellingham`, `sqlitedict`, `tempora`, `typer`, `typer-slim`, `typing-extensions`, `zc-lockfile`.
+Counts per platform (extras excluded; `botocore[crt]`/`awscrt` is an optional extra, not part of the default closure):
+
+- **Linux:** 8 runtime packages — `asyncio-throttle`, `boto3`, `botocore`, `jmespath`, `python-dateutil`, `s3transfer`, `six`, `urllib3`.
+- **Windows:** the same 8. Verified against installed metadata: no package in the closure declares `colorama` or `pyreadline3`, with or without a win32 marker. The earlier claim that they were "botocore conditional" requirements was wrong.
+- **Build-only:** `setuptools==84.2.1` (also `pyproject.toml` `build-system.requires`) — not a runtime import.
+
+The lock's `colorama==0.4.6; sys_platform=="win32"` and `pyreadline3==3.5.6; sys_platform=="win32"` entries belong to the shared-core/inherited side, not to the AWS closure. Their real consumers in the lock are: `colorama` ← `typer`, `coloredlogs`, `pygments` (win32 extras); `pyreadline3` ← `humanfriendly`. They are therefore in the exclusion list below, not in the closure.
+
+Closure diff (`aws-core-py314.lock` minus the 8-package closure): 30 packages, all belonging to the shared-core/inherited side, none imported by `piarun`:
+`annotated-doc`, `backports-tarfile`, `cheroot`, `cherrypy`, `cherrypy-cors`, `colorama`, `coloredlogs`, `httpagentparser`, `humanfriendly`, `jaraco-collections`, `jaraco-context`, `jaraco-functools`, `jaraco-text`, `markdown-it-py`, `mdurl`, `more-itertools`, `netaddr`, `policyuniverse`, `portend`, `pygments`, `pyreadline3`, `rich`, `setuptools`, `shellingham`, `sqlitedict`, `tempora`, `typer`, `typer-slim`, `typing-extensions`, `zc-lockfile`.
 
 Notes:
 
-- `requirements-core.txt` claims `policyuniverse` is imported by "the shared condition engine"; no `piarun/` file imports it (only inherited `ScoutSuite/` does). The AWS-only constraint file can therefore drop all 29 extras; T48-06 decides the trimmed file.
-- `colorama`/`pyreadline3` are win32-conditional botocore requirements; keep them in any AWS-only lock for Windows parity.
+- `requirements-core.txt` claims `policyuniverse` is imported by "the shared condition engine"; no `piarun/` file imports it (only inherited `ScoutSuite/` does). The AWS-only constraint file can therefore drop all 30 extras; T48-06 decides the trimmed file.
 - `setuptools==84.2.1` in the lock is the build backend pin (also in `pyproject.toml` `build-system.requires`), not a runtime import.
 - Consumer today: `tools/ci.py` installs the whole `aws-core-py314.lock` into the `aws` CI profile and `requirements-core.txt` against `aws-core-py314.txt` into the `core` profile. A trimmed AWS-only file must keep the `--require-hashes` install path working (T48-06/T48-08).
 - No `azure-*`, `msal*`, `msgraph*`, `google-*`, `grpcio`, `kubernetes`, `aliyun-*`, `oci`, `pydo`, `cherrypy*`, `coloredlogs`, `netaddr`, `policyuniverse`, `sqlitedict`, `aiohttp` or `yarl` appears in any `piarun/` import — the spec's condition ("unless T48-01 proves a direct `piarun` import") is satisfied: none is proven.
+- Unresolved for T48-06: whether `urllib3` extras (`brotli`, `h2`, `pysocks`) are wanted; the default closure needs none of them.
 
 ## 5. Package inputs, entry points and registration (current `main`)
 
@@ -122,7 +128,7 @@ Notes:
 | Import boundaries | `python -B tools/pci_boundaries.py` | `Import boundaries: 0 problems`, exit 0 |
 | AST import scan (shared/AWS split) | ephemeral script, this document §1 | 1 shared + 3 AWS packages; forbidden-token hits: 0 |
 | Forbidden-token scan | same script | exit 0 (zero `ScoutSuite`/`azure`/`google`/`kubernetes`/`aiohttp`/`yarl` imports) |
-| Closure diff | ephemeral script, §4 | 9-package closure fully present in lock; 29 extras identified |
+| Closure diff | ephemeral script, §4 | 8-package closure fully present in lock; 30 extras identified (corrected 2027-01-02: `colorama`/`pyreadline3` are not botocore requirements — see §4) |
 | Whitespace | `git diff --check` | exit 0 |
 | Environment | — | CPython 3.14.4, pip 26.2.2; installed closure versions match §1 table |
 
