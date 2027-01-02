@@ -957,3 +957,14 @@ This decision supersedes earlier wording that prohibits merging independent Azur
 - Ticket 49 remains mandatory for AWS-only artifact acceptance and before either new provider is activated or included in the supported distribution. It may run on a clean main commit containing inactive source, provided the same strict artifact exclusion, independent installation and provenance evidence is demonstrated. Tickets 46–48 remain prerequisites. Source integration is not provider acceptance; preserve provider-specific acceptance and separate owner switch approval. Repeat artifact, dependency, SBOM, provenance and regression checks after each activation and for the combined distribution.
 - PCI-11 retirement and PCI-12 combined independence, Zero Upstream References, mandatory notices, archival evidence and separately approved history publication requirements remain unchanged. Do not remove required attribution or rewrite history. Record source integration and activation as distinct statuses with exact SHAs and evidence. Delete redundant branches/worktrees only after verified integration and preservation of evidence; never discard unmerged work.
 - This owner decision authorises preparation and source integration of the existing two workstreams under these conditions, not an unconditional merge or activation. Reconcile branch-local PCI-09A and PCI-10A plans and child tickets with this decision before implementation integration.
+
+
+## PCI-08 T48-01 — Inventory and boundaries (2027-01-02)
+
+Task: [T48-01](.scratch/pci-08/issues/01-inventory-boundaries.md), executed on `main` at `d28ce0fd8` (= `origin/main`). Evidence: [aws-only-inventory.md](.scratch/pci-08/aws-only-inventory.md).
+
+- AST scan of all 499 tracked `piarun/**/*.py`: the shared package imports exactly one third-party package (`asyncio-throttle` in `providers/run_context.py`); `providers/aws/` imports only `boto3`, `botocore` and `dateutil.parser`. Zero `ScoutSuite`, `azure`, `google`, `kubernetes`, `aiohttp` or `yarl` imports; no dynamic imports; zero `includes.zip` references.
+- 529 tracked data assets are JSON rules/catalogue/declarations plus the self-contained viewer (HTML/JS/CSS/ico); no non-AWS provider trees exist.
+- The AWS-only transitive closure is 9 packages (all present in `constraints/aws-core-py314.lock`); 29 lock extras belong to the shared-core/inherited side and are not imported by `piarun`.
+- Checks: `python -B tools/pci_boundaries.py` → 0 problems; forbidden-token scan exit 0; `git diff --check` exit 0. Full suite not run. No code or packaging files changed; documentation only.
+- Unresolved (recorded in the evidence, not guessed): Q-1 viewer report pages reference `inc-scoutsuite/licenses/` and `inc-fontawesome/` assets supplied today by the inherited pipeline; T48-03/T48-05 must decide. Q-2 `requirements-core.txt` claims a `policyuniverse` import that `piarun/` does not have; T48-06 decides.

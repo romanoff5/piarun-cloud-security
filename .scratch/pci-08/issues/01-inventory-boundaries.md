@@ -1,5 +1,7 @@
 # T48-01 — Inventory `piarun` runtime imports, assets & AWS-only closure
 
+Status: done (2027-01-02). Evidence: [aws-only-inventory.md](../aws-only-inventory.md), commit recorded in [MODERNIZATION_PROGRESS.md](../../../MODERNIZATION_PROGRESS.md).
+
 - **Unique ID:** `T48-01` · **Model tier:** Qwen 35B · **Ready now:** Yes
 - **Objective:** Produce a verified, machine-checked inventory of every third-party import, data asset, and legacy coupling inside `piarun/` and `constraints/aws-core-py314.txt`.
 - **Dependencies:** None.
