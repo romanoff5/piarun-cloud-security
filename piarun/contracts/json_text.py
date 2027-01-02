@@ -70,6 +70,17 @@ def has_more_values(text: str, limit: int) -> bool:
     return next(itertools.islice(found, limit - 1, None), None) is not None
 
 
+def count_values(value: Any) -> int:
+    """All values of a decoded field, with itself. Without recursion."""
+    waiting, number = [value], 0
+    while waiting:
+        node = waiting.pop()
+        number += 1
+        if isinstance(node, (dict, list)):
+            waiting.extend(node.values() if isinstance(node, dict) else node)
+    return number
+
+
 def parse(text: str, limits: Limits, where: str) -> Any:
     try:
         value = json.loads(text, object_pairs_hook=_object, parse_constant=_constant, parse_float=_number)

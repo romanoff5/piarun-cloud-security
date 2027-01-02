@@ -5,7 +5,7 @@ nothing that finds a name or calls something. Every other operation is an error.
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 import math
 import pickletools
 from typing import Any
@@ -20,6 +20,9 @@ VALUES = {'BININT', 'BININT1', 'BININT2', 'LONG1', 'BINFLOAT', 'SHORT_BINUNICODE
 IGNORED = {'PROTO', 'FRAME', 'STOP'}
 # A list can be used many times, so a short text could stand for endless data. More values than this are an error.
 ALWAYS_ALLOWED, FOR_EACH_BYTE = 2_000_000, 8
+# What the writer needs at most for one value: three things on the stack (the value, its name, a mark), and for the value and its
+# name two notes, and two operations for the mark. SPARE: for the beginning and the end.
+ON_STACK, OPERATIONS_FOR_ONE, SPARE = 3, 6, 64
 
 
 class _Stack:
@@ -63,12 +66,31 @@ OPERATIONS: dict[str, Callable[[_Stack, Any], None]] = {
     'MEMOIZE': lambda stack, _: stack.memo.update({len(stack.memo): stack.values[-1]}),
     **{name: lambda stack, place: stack.memo.update({place: stack.values[-1]}) for name in ('BINPUT', 'LONG_BINPUT')},
     **{name: lambda stack, place: stack.values.append(stack.memo[place]) for name in ('BINGET', 'LONG_BINGET')}}
+NOTING = {'MEMOIZE', 'BINPUT', 'LONG_BINPUT'}
+MAKING = {*VALUES, *CONSTANTS, 'MARK', 'EMPTY_LIST', 'EMPTY_DICT', 'BINGET', 'LONG_BINGET'}
 
 
-def _value(content: bytes) -> Any:
-    stack = _Stack()
-    for operation, argument, _ in pickletools.genops(content):
+class _TooMany(Exception):
+    """The bytes make more values than allowed."""
+
+
+def _operations(content: bytes, limit: int) -> Iterator[tuple[str, Any]]:
+    """Each operation with its argument. Stops before more than limit values exist, because one byte can make a list."""
+    made = notes = 0
+    for number, (operation, argument, _) in enumerate(pickletools.genops(content)):
         name = operation.name
+        made += name in MAKING
+        notes += name in NOTING
+        if notes > made:
+            raise ValueError('more notes than values')
+        if made > ON_STACK * limit + SPARE or number > OPERATIONS_FOR_ONE * limit + SPARE:
+            raise _TooMany
+        yield name, argument
+
+
+def _value(content: bytes, limit: int) -> Any:
+    stack = _Stack()
+    for name, argument in _operations(content, limit):
         if name in VALUES:
             stack.values.append(argument)
         elif name in CONSTANTS:
@@ -95,12 +117,13 @@ def _check_extent(value: Any, limit: int, where: str, limit_message: str) -> Non
 
 def old_value(content: bytes, where: str, *, node_limit: int | None = None) -> Any:
     """The data in the bytes. Raises SchemaError for everything else."""
+    limit = max(ALWAYS_ALLOWED, FOR_EACH_BYTE * len(content)) if node_limit is None else node_limit
+    message = 'not the data of an old report' if node_limit is None else 'exceeds the SQLite field node limit'
     try:
-        value = _value(content)
+        value = _value(content, limit)
+    except _TooMany:
+        raise SchemaError(where, message) from None
     except (ValueError, KeyError, IndexError, StopIteration):  # The message could show a value, so it is not used.
         raise SchemaError(where, 'not the data of an old report') from None
-    if node_limit is None:
-        _check_extent(value, max(ALWAYS_ALLOWED, FOR_EACH_BYTE * len(content)), where, 'not the data of an old report')
-    else:
-        _check_extent(value, node_limit, where, 'exceeds the SQLite field node limit')
+    _check_extent(value, limit, where, message)
     return value

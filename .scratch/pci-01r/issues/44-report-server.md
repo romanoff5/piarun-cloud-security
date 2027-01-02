@@ -38,7 +38,7 @@ Reverting this ticket also restores the former default. Both serve the same save
 - `python -m piarun.report.http_server RESULTS.db` opens a saved report directly without constructing a scan provider.
 - Host and Origin are checked against the bound loopback interface and port. Cross-site requests are refused. Only the
   report page, recognized assets and viewer sidecars can be downloaded. JSON and static replies have an 8 MiB limit.
-- A field is rejected above 256 MiB, 96 levels or 6,000,000 nodes (E-117, [ticket 46](46-large-reports.md#the-decisions-2027-01-02); until then 128 MiB and 2,000,000, as with the previous server). The report file limit is
+- A field is rejected above 256 MiB, 96 levels or 6,000,000 nodes (E-117, [ticket 46](46-large-reports.md#the-decisions-2027-01-02); until then 128 MiB and 2,000,000, as with the previous server). Fields of reports from before 2026-12-24 keep the former limits, and all fields together have the limit of one. The report file limit is
   1 GiB. Rejected requests fail explicitly. Archive a SQLite report after its writer has checkpointed and closed it.
   Active WAL reports are refused, so the server neither changes sidecars nor serves data missing from the journal.
 - The [implementation ledger](../../../docs/pci/ledger/pci07-report-http.json) records source exposure and design.

@@ -6,12 +6,13 @@ Older documents may still name the former repository, its branch `master`, or co
 
 ## Larger SQLite reports (2027-01-02)
 
-- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02) is done. The owner has decided its two questions (E-117, E-118).
+- [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02): the owner has decided its two questions (E-117, E-118), and both are done. The ticket waits for the acceptance of ticket 42 and a full CI.
 - Before: a field with more than 2,000,000 values or 128 MiB is refused, which is a report with about 12,600 resources. After: 6,000,000 values and 256 MiB. A report with 30,000 resources opens. Format, permissions and the limits of the answers are the same.
-- The number of values is checked before the field is decoded, so a hostile file needs less memory than before in spite of the higher limit.
-- Ticket 43 is done as well: full CI on `d28ce0fd8` ([run 53216722310](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53216722310)) passed on Linux and Windows.
-- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, `verify_sqlite_http.py`, `verify_large_pages.py` and `verify_resource_files.py`. The full suite and Linux have not run on this change.
-- Rollback: revert the commit. Reports stay as they are.
+- Hostile reports: the values are counted before they exist, in both formats, and all fields of a report share one limit. Before, 128 MiB in the format from before 2026-12-24 could need about 10 GB of memory. Now such a file is refused within about 10 s and without more memory. Old reports keep their former limits.
+- `test_json_values_are_validated_and_bounded` failed on some Windows computers, because pytest puts the name of a test with 200,000 characters into an environment variable. The four cases have short names now and are the same.
+- Ticket 43 is done: full CI on `d28ce0fd8` ([run 53216722310](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53216722310)) passed on Linux and Windows. Ticket 47 is ready for an implementation in isolation; its default switch is blocked until PCI-07 is accepted.
+- Checks: on Windows with Python 3.14.4, targeted tests, quick gates, the budgets with three runs, and `verify_sqlite_http.py`, `verify_large_pages.py`, `verify_finding_pages.py`, `verify_resource_files.py`, `verify_resource_pages.py`, `verify_old_pages.py` and `verify_report_e2e.py`. **The full suite and Linux have not run on this change**; the owner asked for the push without CI.
+- Rollback: revert the commits. Reports stay as they are.
 
 ## PCI-08 / Ticket 48 distribution architecture and task plan (2027-01-02)
 

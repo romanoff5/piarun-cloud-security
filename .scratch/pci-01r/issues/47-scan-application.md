@@ -1,6 +1,6 @@
 # 47 — Scan stages and command line
 
-Status: needs-triage
+Status: ready-for-agent
 Phase: PCI-08. Size: L. Blocked by: [31](31-aws-catalogue-switch.md), [38](38-rulesets-profiles-filters.md), [45](45-exports-history.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -32,7 +32,10 @@ Revert to the prior validated version during migration. No inherited runtime bri
 ## Readiness for implementation
 
 - Tickets 31, 38 and 45 have cleared this ticket's direct dependencies. The [PCI-08 phase](../../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-08-application-and-packaging---effort-l)
-  also requires PCI-07 acceptance. [42](42-resource-renderer.md), [43](43-finding-pages.md) and [46](46-large-reports.md) remain open.
+  also requires PCI-07 acceptance.
+- **State on 2027-01-02:** the owner wants this ticket next, so it is ready for an implementation in isolation, on a branch of its own. [43](43-finding-pages.md) is done. The
+  report limits of [46](46-large-reports.md#acceptance-checked-2027-01-02) are in `main`; a full CI on them is open. [42](42-resource-renderer.md) is open for its step 10 only, which waits for the retirement.
+  **The default switch stays blocked** until PCI-07 is accepted, which needs 42 and 46. Nothing of this ticket has started.
 - Use the committed results reader and writer, the ticket 44 report service and the ticket 45 independent report
   functions as existing boundaries. Inventory the current command definitions, `run` and `run_async` callers, and
   exit codes against the [external contracts](../../../docs/pci/PCI-01/PCI-01-TARGET-ARCHITECTURE.md#contracts).

@@ -78,7 +78,9 @@ class SqliteResultLimits:
     report: Limits = Limits(depth=96)
     field_bytes: int = 256 * 1024 * 1024  # 30,000 resources need 153 MB and 4.8 million values.
     field_nodes: int = 6_000_000
-    old_field_bytes: int = 128 * 1024 * 1024  # Of reports from before 2026-12-24. One byte of them can make a whole list.
+    # Of reports from before 2026-12-24. One byte of them can make a whole list.
+    old_field_bytes: int = 128 * 1024 * 1024
+    old_field_nodes: int = 2_000_000
 
 
 def _check_field(value: Any, limits: SqliteResultLimits, key: str) -> None:
@@ -114,11 +116,14 @@ class SqliteResults(Mapping[str, Any]):
         raw = rows[0][0]
         if raw is None:
             raise SchemaError(key, 'missing value or exceeds the SQLite field size limit')
-        if isinstance(raw, bytes) and len(raw) > self._limits.old_field_bytes:
-            raise SchemaError(key, 'exceeds the size limit for a field of an old report')
-        if isinstance(raw, str) and has_more_values(raw, self._limits.field_nodes):
+        nodes = self._limits.field_nodes
+        if isinstance(raw, bytes):
+            nodes = min(nodes, self._limits.old_field_nodes)
+            if len(raw) > self._limits.old_field_bytes:
+                raise SchemaError(key, 'exceeds the size limit for a field of an old report')
+        elif isinstance(raw, str) and has_more_values(raw, nodes):
             raise SchemaError(key, 'exceeds the SQLite field node limit')
-        value = _value(raw, self._limits.report, key, node_limit=self._limits.field_nodes)
+        value = _value(raw, self._limits.report, key, node_limit=nodes)
         _check_field(value, self._limits, key)
         return value
 

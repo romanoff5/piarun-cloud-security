@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 import pytest
 
+from piarun.contracts import SchemaError
 from piarun.contracts.sqlite import open_results
 from piarun.report import http_data
 from piarun.report.http_data import ResponseError, result_response
@@ -107,6 +108,21 @@ def test_a_field_is_decoded_once_and_again_after_a_change(database):
     os.utime(database, ns=(1, 1))  # Two writes can have the same time on some systems.
     assert result_response(database, 'full', query, kept) == b'{"data":301}'
     assert decoded == ['services', 'services']
+
+
+def test_all_fields_together_have_one_limit(database):
+    """Many fields, each of them allowed, cannot fill the memory of the server. What is kept already still answers."""
+    _write(database, {name: [0] * 99 for name in 'abc'})
+    kept = KeptResults(values=250)
+    for name in 'aba':
+        assert result_response(database, 'full', f'key={name}', kept) == b'{"data":[' + b','.join([b'0'] * 99) + b']}'
+    for route, query in (('full', 'key=c'), ('summary', '')):
+        with pytest.raises(SchemaError, match='more values than its fields can have together'):
+            result_response(database, route, query, kept)
+    assert result_response(database, 'full', 'key=a', kept)
+    _write(database, {'c': [0] * 99})
+    os.utime(database, ns=(2, 2))
+    assert result_response(database, 'full', 'key=c', kept)
 
 
 def test_a_report_that_is_gone_is_no_longer_answered(tmp_path):

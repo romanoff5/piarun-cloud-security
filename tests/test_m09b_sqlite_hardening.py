@@ -52,7 +52,9 @@ def test_new_reports_store_json_text_and_round_trip(tmp_path):
         connection.close()
 
 
-@pytest.mark.parametrize('text', ['not json', '{"a": ', '[' * 200000, '[' * 200 + ']' * 200])
+# With names of their own: pytest puts the name of a test into an environment variable, and Windows refuses 200,000 characters there.
+@pytest.mark.parametrize('text', ['not json', '{"a": ', '[' * 200000, '[' * 200 + ']' * 200],
+                         ids=['no JSON', 'not closed', 'endless', 'too deep'])
 def test_json_values_are_validated_and_bounded(text):
     with pytest.raises(pickle.UnpicklingError):
         decode_sqlite_value(text)

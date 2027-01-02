@@ -1,6 +1,6 @@
 # 46 — Large reports
 
-Status: done
+Status: ready-for-human
 Phase: PCI-07. Size: M. Blocked by: [42](42-resource-renderer.md), [43](43-finding-pages.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -105,17 +105,34 @@ goes through all pages with the keyboard and compares them with the results, and
 
 - **Limits (E-117):** a field of an SQLite report can have 256 MiB and 6,000,000 values. A synthetic report with 30,000 resources (153 MB) opens from the report server in
   28 s, and its lists of 5,000 instances and 5,000 items in 1.5 and 1.9 s. The server decodes it once, in 9 s with 641 MB of memory. Before, it was refused.
-- **Threat:** the server decoded a field before it counted the values, so a hostile file needed far more memory than a real one: 64 MiB of empty lists took 1.7 GB, which
-  is about 3.4 GB at the former limit and 7 GB at the new one. Now the values are counted in the text first. 250 MiB of empty lists are refused without more
-  memory, and 50 MiB with almost 6,000,000 values, the most that is allowed, take 0.9 GB.
-- A field in the format from before 2026-12-24 keeps the limit of 128 MiB, because one byte of it can make a whole list. The former report server, which is only there for a
-  rollback, keeps its limits.
+- **Threat:** the report server decoded a field before it counted the values, so a hostile file needed far more memory than a real one. 64 MiB of empty lists took 1.7 GB,
+  which is about 3.4 GB at the former limit and 7 GB at the new one. Now the values are counted in the text first. 250 MiB of empty lists are refused without more memory,
+  and 50 MiB with almost 6,000,000 values take 0.9 GB.
+- **Reports from before 2026-12-24** keep 128 MiB and 2,000,000 values for a field. One byte of them can make a whole list: 8 MiB took 650 MB, which is about 10 GB for 128 MiB.
+  The reader counts while it reads and stops at the limit, so 127 MiB of lists, objects, marks or notes are refused without more memory.
+- **All fields together** have the limit of one field. The server keeps the fields since step 1, so a file with many fields, each of them allowed, could fill the memory.
+  In a real report the other fields have about 3,000 values together, with 300 and with 1,500 resources, so they take nothing from `services`.
+- The former report server, which is only there for a rollback, is not changed. The commands that read a whole report, such as the comparison, have the limit of 1 GiB for the file
+  and none for the number of values, as before. That is not part of this ticket.
 - **Repeated evidence (E-118):** the format stays as it is.
-- Tests: `tests/contract/test_value_limits.py`.
+- Tests: `test_value_limits.py`, `test_old_values.py` and `test_report_parts.py` in `tests/contract`.
+
+### Acceptance (checked 2027-01-02)
+
+| Requirement | Result |
+|---|---|
+| Search and counts cover all items | Met: `verify_large_pages.py` with 2,500 items, from a file and from the report server |
+| Budgets for 300, 1,500 and 6,000 resources, limits unchanged | Met on Windows |
+| Nothing is cut, no evidence removed | Met: the parts of a report together are the original, and the format is the same (E-118) |
+| Exports, comparison, historical reports, loopback and origin checks | Met: targeted tests, `verify_sqlite_http.py` and `verify_resource_files.py` |
+| 42 and 43 are accepted | **Open for [42](42-resource-renderer.md)**: steps 1 to 9 are in `main` with approved differences and images, step 10 waits for the retirement. 43 is accepted and done |
+| The full CI passes | **Open for the limits.** It passed on `d28ce0fd8` with everything else. The owner asked for the push of the limits without CI |
+
+So this ticket is not `done` before the owner accepts 42, or separates its step 10, and a full CI passes.
 
 ### Open
 
-- [43](43-finding-pages.md) is accepted (E-113), and its pages are the default (E-115).
+- The two open rows above.
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.

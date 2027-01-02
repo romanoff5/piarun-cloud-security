@@ -9,13 +9,8 @@ import pytest
 
 from piarun.contracts import json_text
 from piarun.contracts.checks import SchemaError
-from piarun.contracts.json_text import has_more_values
+from piarun.contracts.json_text import count_values, has_more_values
 from piarun.contracts.sqlite import SqliteResultLimits, open_results
-
-
-def _values(value):
-    children = value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()
-    return 1 + sum(map(_values, children))
 
 
 def _field(tmp_path, raw, limits=SqliteResultLimits()):
@@ -29,16 +24,17 @@ def _field(tmp_path, raw, limits=SqliteResultLimits()):
 
 def test_the_limits_that_the_owner_chose():
     limits = SqliteResultLimits()
-    assert (limits.field_bytes, limits.field_nodes, limits.old_field_bytes) == (256 * 2 ** 20, 6_000_000, 128 * 2 ** 20)
+    assert (limits.field_bytes, limits.field_nodes) == (256 * 2 ** 20, 6_000_000)
+    assert (limits.old_field_bytes, limits.old_field_nodes) == (128 * 2 ** 20, 2_000_000)  # As before.
 
 
 @pytest.mark.parametrize('value', [
     0, [], {}, [1, 2, 3], [[], [], []], {'a': {'b': [1]}, 'c': None}, ['a,b,c,[,{', '","', '\\', '\\"', '\\\\', '"],[', 'line\nbreak'],
     {'na,me"[': ',,,,,', '\\': ['"', '\\,']}, [[[[[[1]]]]]]])
-def test_the_count_is_that_of_the_values(value):
+def test_the_count_is_that_of_thecount_values(value):
     for text in (json.dumps(value), json.dumps(value, ensure_ascii=False, indent=1), json.dumps(value).replace('[]', '[ \n]')):
-        assert not has_more_values(text, _values(value))
-        assert _values(value) == 1 or has_more_values(text, _values(value) - 1)
+        assert not has_more_values(text, count_values(value))
+        assert count_values(value) == 1 or has_more_values(text, count_values(value) - 1)
 
 
 @pytest.mark.parametrize('text', ['[' + '[],' * 99 + '0]', '[' + '0,' * 99 + '0]', '[' * 101 + ']' * 101,
@@ -69,3 +65,6 @@ def test_a_field_of_an_old_report_keeps_its_smaller_limit(tmp_path):
     (tmp_path / 'report.db').unlink()
     with pytest.raises(SchemaError, match='old report'):
         _field(tmp_path, raw, SqliteResultLimits(old_field_bytes=40))
+    (tmp_path / 'report.db').unlink()
+    with pytest.raises(SchemaError, match='node limit'):
+        _field(tmp_path, raw, SqliteResultLimits(old_field_nodes=1))

@@ -4,15 +4,18 @@ import datetime
 import pickle
 import pickletools
 import sqlite3
+import tracemalloc
 
 import pytest
 from sqlitedict import SqliteDict
 
 from piarun.contracts import SchemaError
+from piarun.contracts.json_text import count_values
 from piarun.contracts.old_values import old_value
 from piarun.contracts.payload import read_payload
 
 
+MANY = 300_000
 VALUE = {'services': {'ec2': {'count': 2, 'enabled': True, 'off': False, 'none': None, 'ratio': -1.25, 'big': 10 ** 30,
                               'negative': -70000, 'names': ['ä\u2028', '', 'x' * 70000, 'x' * 70000], 'deep': [[[{}]], []]}}}
 
@@ -81,6 +84,32 @@ def test_everything_else_is_an_error(content):
 def test_a_far_place_for_a_value_needs_no_memory():
     """Python's reader makes a table up to this place, which has gigabytes."""
     assert old_value(b'\x80\x04Nr\xf0\xff\xff\x7f.', 'x') is None
+
+
+SHAPES = [VALUE, [], 'aws', [[]] * 50, [[] for _ in range(3000)], [{'a': {}} for _ in range(1500)], {str(n): [n] for n in range(2500)},
+          [[n, str(n)] for n in range(2000)], [[[[[[['x']]]]]]]]
+
+
+@pytest.mark.parametrize('protocol', range(2, pickle.HIGHEST_PROTOCOL + 1))
+@pytest.mark.parametrize('value', SHAPES, ids=range(len(SHAPES)))
+def test_a_report_with_as_many_values_as_allowed_is_read(protocol, value):
+    content, number = pickle.dumps(value, protocol), count_values(value)
+    assert old_value(content, 'x', node_limit=number) == value
+    with pytest.raises(SchemaError, match='node limit'):
+        old_value(content, 'x', node_limit=number - 1)
+
+
+@pytest.mark.parametrize('flood', [b']' * MANY + b'e.', b'}' * MANY + b'e.', b'(' * MANY + b'.', b'N' * MANY + b'e.', b'h\0' * MANY + b'e.',
+                                   b'N0' * MANY + b'e.', b'q\0' * MANY + b'e.', b'\x94' * MANY + b'e.'],
+                         ids=['lists', 'objects', 'marks', 'nothing', 'the same', 'taken away', 'one note', 'notes'])
+def test_a_flood_is_refused_before_it_exists(flood):
+    tracemalloc.start()
+    try:
+        with pytest.raises(SchemaError):
+            old_value(b'\x80\x04]q\0(' + flood, 'x', node_limit=1000)
+        assert tracemalloc.get_traced_memory()[1] < 2_000_000  # All of it would need more than 20 MB.
+    finally:
+        tracemalloc.stop()
 
 
 def test_an_old_database_opens(tmp_path):
