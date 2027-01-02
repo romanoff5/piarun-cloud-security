@@ -1,16 +1,16 @@
 # 129 — Remove the old frame of the report
 
-Status: needs-info
-Phase: PCI-07, step 9 of [ticket 41](41-viewer-shell.md). Size: S. Blocked by: the owner's word (E-104, decision F).
+Status: needs-triage
+Phase: [PCI-11](../../../docs/pci/PCI-01/PCI-01-ROADMAP.md#pci-11-legacy-retirement---effort-m), moved from PCI-07 (E-120). It was step 9 of [ticket 41](41-viewer-shell.md). Size: S. Blocked by: the start of PCI-11.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
 
 ## Goal
 
 The repository and the package have one frame of the report. Every scan writes the new one since 2027-01-01.
 
-## Question for the owner
+## Decision of the owner (2027-01-02)
 
-May the old frame go? Until then it stays, unused, as the way back. At the latest it goes with [ticket 43](43-finding-pages.md).
+The old frame goes with the rest of the inherited code in PCI-11, together with step 10 of [ticket 42](42-resource-renderer.md) (E-120). Until then it stays, unused, as the way back.
 
 ## Scope
 

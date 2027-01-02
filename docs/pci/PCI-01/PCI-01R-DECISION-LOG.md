@@ -148,6 +148,7 @@ Further instructions of the same day:
 | E-117 | Owner, 2027-01-02: a field of an SQLite report can have 256 MiB and 6,000,000 values, in place of 128 MiB and 2,000,000 | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02) |
 | E-118 | Owner, 2027-01-02: the evidence that a results file has twice stays in both places. No new schema version | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02) |
 | E-119 | Owner, 2027-01-02: ticket 42 is accepted with its steps 1 to 9. Step 10, the removal of the former templates, moves to the retirement in PCI-11 | [Ticket 42](../../../.scratch/pci-01r/issues/42-resource-renderer.md#progress) |
+| E-120 | Owner, 2027-01-02: the former frame of the report, which no scan uses any more, is removed in PCI-11 and not in PCI-07 | [Ticket 129](../../../.scratch/pci-01r/issues/129-remove-old-frame.md) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

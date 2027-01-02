@@ -275,6 +275,7 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 - **Exclusions:** results schema 1, rule IDs, exception files and their readers stay as external contracts.
 - **Tests:** full suite, installation, old reports and exceptions. **Acceptance:** no inherited file in the tree except license and notices.
 - **Rollback:** the last release with inherited code stays available.
+- **From PCI-07 (E-120):** [ticket 129](../../../.scratch/pci-01r/issues/129-remove-old-frame.md), the removal of the former frame of the report.
 - **From ticket 42 (E-119):** its step 10, the removal of the former templates of the report. The display filters and the pages of the other providers have to be replaced or retired first.
 
 ### PCI-12 Final implementation provenance and independence gate - effort M

@@ -35,7 +35,7 @@ Revert to the prior validated version during migration. No inherited runtime bri
   also requires PCI-07 acceptance.
 - **State on 2027-01-02:** the owner wants this ticket next, so it is ready for an implementation in isolation, on a branch of its own. [43](43-finding-pages.md) is done. The
   report limits of [46](46-large-reports.md#acceptance-checked-2027-01-02) are in `main`, and that ticket is done. [42](42-resource-renderer.md) is done (E-119), and its removal step belongs to PCI-11.
-  **The default switch stays blocked** until the owner accepts PCI-07. Its only open ticket is [129](129-remove-old-frame.md), the removal of the unused former frame, which waits for the owner's word. Nothing of this ticket has started.
+  **The default switch stays blocked** until the owner accepts PCI-07. All its tickets are done; [129](129-remove-old-frame.md) moved to PCI-11 (E-120). Nothing of this ticket has started.
 - Use the committed results reader and writer, the ticket 44 report service and the ticket 45 independent report
   functions as existing boundaries. Inventory the current command definitions, `run` and `run_async` callers, and
   exit codes against the [external contracts](../../../docs/pci/PCI-01/PCI-01-TARGET-ARCHITECTURE.md#contracts).
