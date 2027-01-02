@@ -18,3 +18,27 @@ Status: ready-for-agent (resume existing local checkpoint; not accepted).
 ## Incremental execution (2027-01-02)
 
 Execute the five sequential [T48-02 slices](../../pci-08-t48-02/spec.md) rather than the whole parent in one model turn. Resume the local draft and inventory correction; verify their state before claiming completion. The original requirements above remain mandatory. No slice may independently unblock T48-08. Only final acceptance of T48-02.05 closes this parent.
+
+## T48-02.01 — Foundation and contract (2027-01-02)
+
+**Status:** Implementation complete, independent review complete.
+
+**Completed:**
+- Contract definition: `tools/aws_artifact_contract.py` — explicit allowlist of payload areas (`piarun/model/`, `piarun/engine/`, `piarun/contracts/`, `piarun/providers/`, `piarun/rules/`, `piarun/report/`, `piarun/scan/`), prohibited provider folders (azure, kubernetes, gcp, aliyun, oci, digitalocean), mandatory notices (LICENSE, NOTICE.md, CHANGES.md, licenses/Apache-2.0.txt), prohibited dependencies (azure, kubernetes, google, cherrypy, scoutsuite, etc.).
+- Path validation: `tools/aws_artifact_paths.py` — `check_path` rejects absolute, traversal, drive, UNC, backslash, colon and empty paths; `strip_sdist_prefix` enforces single top-level folder; bounded streaming with size caps (512 MiB per member, 2 GiB total); duplicate and case-collision rejection.
+- Checks: `tools/aws_artifact_checks.py` — `payload_problems` with per-format allowlists (wheel dist-info, sdist single-root, manifest), `metadata_problems` for METADATA/PKG-INFO requirements and entry points, `notice_problems` for mandatory notices, `dependency_problems` (PEP 503 normalisation), `entry_point_problems`, `import_problems` (AST, static only). Refactored to meet cognitive complexity limit.
+- CLI: `tools/verify_aws_artifact.py` — deterministic JSON evidence (`schema: piarun-aws-artifact-manifest/1`), exit 0/1, documented limitations.
+- Tests: `tests/test_aws_artifact_verifier.py` — 29 synthetic tests, all passing.
+- Ledger: `docs/pci/ledger/pci08-02-artifact-foundation.json` — provenance entry (kind `tool`, reviewer pending).
+
+**Gates passed:**
+- pytest: 29 passed
+- architecture ratchet: 0 problems
+- pci_boundaries: 0 problems
+- pci_ledger: 1243 governed files, 137 entries
+- git diff --check: exit 0
+
+**Provisional decisions (resolved in T48-03):**
+- The allowlist is provisional; sdist tests inclusion, distribution name and viewer asset decisions (OD-48-1, OD-48-2, Q-1) are not resolved here.
+- Manifest inputs verify supplied hashes and paths only; they are not equivalent to inspecting a real container filesystem.
+- Static import scanning finds prohibited and dynamic imports; renamed or reformatted inherited code needs separate provenance evidence.

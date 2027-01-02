@@ -1,0 +1,53 @@
+{
+  "component": "AWS-only artifact verifier foundation and contract",
+  "ticket": ".scratch/pci-08/issues/02-artifact-exclusion-verifier.md",
+  "date": "2027-01-02",
+  "kind": "tool",
+  "files": [
+    "tools/aws_artifact_contract.py",
+    "tools/aws_artifact_paths.py",
+    "tools/aws_artifact_checks.py",
+    "tools/verify_aws_artifact.py",
+    "tests/test_aws_artifact_verifier.py"
+  ],
+  "sources": [
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-08/spec.md section 2",
+      "used_for": "Explicit allowlist of payload areas, prohibited providers, dependency boundary"
+    },
+    {
+      "type": "requirement",
+      "reference": ".scratch/pci-08/aws-only-inventory.md sections 1-4",
+      "used_for": "Import closure, data assets, dependency normalisation"
+    },
+    {
+      "type": "standard",
+      "reference": "PEP 503, https://peps.python.org/pep-0503/",
+      "used_for": "Dependency name normalisation"
+    },
+    {
+      "type": "local-code",
+      "reference": "tools/verify_distribution.py, tools/pci09a_azure_artifact.py, tools/pci_boundaries.py",
+      "used_for": "Conventions for artifact checks, path validation and import scanning"
+    }
+  ],
+  "decisions": [
+    "The contract fails closed: an unknown payload path is an error, never a warning",
+    "Wheel, sdist and manifest each have their own layout rules; the sdist uses a single top-level folder",
+    "Prohibited dependencies use PEP 503 normalisation and prefix matching for azure/msal/msgraph/google/aliyun",
+    "Entry points may target the new piarun package only; inherited ScoutSuite roots and inactive providers are prohibited",
+    "The allowlist is provisional until T48-03; sdist tests, distribution name and viewer asset decisions are unresolved"
+  ],
+  "author": {
+    "responsible": "Repository owner",
+    "tool": "Claude Code (Claude Opus 5.6)",
+    "input": "Ticket 48, T48-02.01 assignment and the named sources"
+  },
+  "exposure": {
+    "level": "none",
+    "detail": "The session never opened inherited ScoutSuite source or its history. All code is independently authored from the contract and the inventory."
+  },
+  "reviewer": "pending",
+  "limits": "The verifier checks declared dependencies and static imports only, not the resolved transitive closure or a container SBOM. Renamed or reformatted inherited code needs separate provenance evidence. The allowlist is provisional until T48-03."
+}

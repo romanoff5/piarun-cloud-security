@@ -9,6 +9,14 @@ Older documents may still name the former repository, its branch `master`, or co
 - Owner requested smaller execution slices for the paused local verifier. Added [five sequential tasks](.scratch/pci-08-t48-02/spec.md) covering inventory/contract, implementation, functional tests, security tests and final acceptance. The remote documentation does not certify local implementation progress; resume the existing checkpoint and verify evidence before marking any slice done.
 - No runtime, packaging, provider, licence or acceptance changes. Existing T48-02 criteria, T48-08 dependency and later full CI requirements remain unchanged. Documentation-only change; no tests/CI run.
 
+## PCI-08 / T48-02.01 artifact verifier foundation and contract (2027-01-02)
+
+- [Ticket 48](.scratch/pci-01r/issues/48-two-distributions.md), task [T48-02.01](.scratch/pci-08/issues/02-artifact-exclusion-verifier.md#t48-0201--foundation-and-contract-2027-01-02). Standalone, read-only verifier for AWS-only artifacts. No packaging, provider or CI change.
+- Added contract (`tools/aws_artifact_contract.py`), path validation (`tools/aws_artifact_paths.py`), checks (`tools/aws_artifact_checks.py`), CLI (`tools/verify_aws_artifact.py`), 29 synthetic tests (`tests/test_aws_artifact_verifier.py`) and provenance ledger entry.
+- Contract: explicit allowlist of payload areas (`piarun/model/`, `piarun/engine/`, `piarun/contracts/`, `piarun/providers/`, `piarun/rules/`, `piarun/report/`, `piarun/scan/`), prohibited provider folders (azure, kubernetes, gcp, aliyun, oci, digitalocean), mandatory notices (LICENSE, NOTICE.md, CHANGES.md, licenses/Apache-2.0.txt), prohibited dependencies (azure, kubernetes, google, cherrypy, scoutsuite, etc.). Provisional until T48-03.
+- Gates passed: pytest 29 passed, architecture ratchet 0 problems, pci_boundaries 0 problems, pci_ledger 1243 files/137 entries, git diff --check exit 0.
+- Rollback: revert the commit.
+
 ## Larger SQLite reports (2027-01-02)
 
 - [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02): the owner has decided its two questions (E-117, E-118), and both are done. Ticket 42 is accepted and done (E-119); its removal step moved to PCI-11. Ticket 46 is done as well, and ticket 129 moved to PCI-11 (E-120).
