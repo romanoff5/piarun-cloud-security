@@ -15,7 +15,7 @@ Older documents may still name the former repository, its branch `master`, or co
 - Before: a field with more than 2,000,000 values or 128 MiB is refused, which is a report with about 12,600 resources. After: 6,000,000 values and 256 MiB. A report with 30,000 resources opens. Format, permissions and the limits of the answers are the same.
 - Hostile reports: the values are counted before they exist, in both formats, and all fields of a report share one limit. Before, 128 MiB in the format from before 2026-12-24 could need about 10 GB of memory. Now such a file is refused within about 10 s and without more memory. Old reports keep their former limits.
 - `test_json_values_are_validated_and_bounded` failed on some Windows computers, because pytest puts the name of a test with 200,000 characters into an environment variable. The four cases have short names now and are the same.
-- Ticket 43 is done: full CI on `d28ce0fd8` ([run 53216722310](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53216722310)) passed on Linux and Windows. Ticket 47 is ready for an implementation in isolation; its default switch is blocked until PCI-07 is accepted.
+- Ticket 43 is done: full CI on `d28ce0fd8` ([run 53216722310](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53216722310)) passed on Linux and Windows. PCI-07 is accepted (E-121, [acceptance](docs/pci/PCI-07/ACCEPTANCE.md)). Ticket 47 is ready for an implementation in isolation; its default switch needs its own gates.
 - Checks: on Windows with Python 3.14.4, targeted tests, quick gates, the budgets with three runs, and `verify_sqlite_http.py`, `verify_large_pages.py`, `verify_finding_pages.py`, `verify_resource_files.py`, `verify_resource_pages.py`, `verify_old_pages.py` and `verify_report_e2e.py`. The full CI passed afterwards on `c6fe9d591` on Linux and Windows ([run 53225932002](https://github.com/romanoff5/piarun-cloud-security/actions/runs/53225932002)).
 - Rollback: revert the commits. Reports stay as they are.
 
@@ -201,7 +201,7 @@ Older documents may still name the former repository, its branch `master`, or co
   One reference image (history, dark, 390 px) differed in the header of a table. The cause is not known, no image and no gate was changed, and the next run shows whether it comes back.
 - The run of `35e737177`, 53117390680: Linux passes with all 102 images, so the difference did not come back. Windows failed in the test that the time budget notices a slow scanner.
   It compared two measurements, and the one without the slowdown had been slow too. Now the deliberate pause takes the whole limit.
-- The old frame stays in the repository until the owner agrees to its removal, [ticket 129](.scratch/pci-01r/issues/129-remove-old-frame.md).
+- The old frame stays in the repository until PCI-11 (E-120), [ticket 129](.scratch/pci-01r/issues/129-remove-old-frame.md).
 - Rollback: revert the commit, or set `NEW_FRAME` in `ScoutSuite/bridge/report_page.py` to `False`.
 
 ## The old pages of the report work in the new frame (2027-01-01)

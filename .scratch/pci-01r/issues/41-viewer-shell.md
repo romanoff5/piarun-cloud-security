@@ -191,7 +191,7 @@ Functions without a page are tested with the test runner that Node brings along;
 - **Repaired after the switch, 2027-01-01.** A scan waited for the disk once for each of the 31 copied files of the viewer, which made the Windows CI slower by minutes. Only the results, the exceptions and the page wait now.
   Two tests count the waits; the measurements are in `MODERNIZATION_PROGRESS.md`.
 - **Repaired after the switch, 2027-01-01.** The same commit failed in the next CI run, 53114313569 on `main`, in `report_frame`: contrast 1.22 on the dashboard. With reduced motion, the styles made every transition very short instead of switching it off, so each element got one, and on a slow computer the numbers kept the colour of the dark theme for a moment. A reader could see this too. Transitions and animations are off now. A new check loads the light dashboard five times with a processor slowed six times; it fails with the former styles. Cause found by the session of PCI-06.
-- **Step 9, not done:** it waits for the owner's word, as [ticket 129](129-remove-old-frame.md).
+- **Step 9, not done:** it moved to PCI-11 as [ticket 129](129-remove-old-frame.md) (E-120).
 
 ### Differences for the owner's approval
 

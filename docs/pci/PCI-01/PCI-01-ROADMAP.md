@@ -192,6 +192,8 @@ ones. **P4 code** is kept, as the charter asks, after a check of points 1 to 5.
 
 ### PCI-07 Reporting - effort XL
 
+**Accepted on 2027-01-02 (E-121), see the [acceptance](../PCI-07/ACCEPTANCE.md).**
+
 - **Objective:** replace C14, C15 and C16, and keep what users have today.
 - **Scope:** writer, server, viewer shell, resource and finding pages, exports. The [design system](../../design/DESIGN_SYSTEM.md) is the visual specification.
 - **Exclusions:** redesign, PDF, DOCX, new external schema.
