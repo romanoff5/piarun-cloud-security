@@ -32,7 +32,7 @@ flowchart LR
 | ID | Task | Ready now? | Blocked by | Model tier |
 | --- | --- | --- | --- | --- |
 | [T48-01](issues/01-inventory-boundaries.md) | Inventory `piarun` runtime imports, assets & AWS-only closure | Yes | None | Qwen 35B |
-| [T48-02](issues/02-artifact-exclusion-verifier.md) | Implement standalone AWS-only artifact verifier + positive controls | Yes | T48-01 | Qwen 35B |
+| [T48-02](issues/02-artifact-exclusion-verifier.md) | Implement standalone AWS-only artifact verifier + positive controls ([five sequential slices](../pci-08-t48-02/spec.md)) | Yes | T48-01 | Qwen 35B |
 | [T48-03](issues/03-allowlist-coexistence-spec.md) | Specify `pyproject.toml`/`MANIFEST.in` allowlists & inactive-provider rules | Yes | T48-01 | Stronger model |
 | [T48-04](issues/04-historical-reader-isolation.md) | Verify historical report reading without `ScoutSuite` installed | Yes | T48-01 | Qwen 35B |
 | [T48-05](issues/05-container-installer-spec.md) | Draft Python 3.14 AWS-only container & installer migration spec | Yes | T48-01 | Qwen 35B |
@@ -48,6 +48,10 @@ flowchart LR
 - **Blocked by tickets 46 & 47 (and owner decisions):** 5 tasks (`T48-06` to `T48-10`).
 - **Suitable for local Qwen 35B:** 6 tasks (`T48-01`, `T48-02`, `T48-04`, `T48-05`, `T48-08`, `T48-09`).
 - **Requires stronger architectural reasoning:** 4 tasks (`T48-03`, `T48-06`, `T48-07`, `T48-10`).
+
+## T48-02 execution slices (2027-01-02)
+
+The parent T48-02 retains its original scope and dependencies. Its [five-slice plan](../pci-08-t48-02/spec.md) is the execution entry point for the paused local implementation. Verify the checkpoint, then run .01 through .05 sequentially; do not restart completed work. The ten parent-task count is unchanged. T48-08 waits for final T48-02 acceptance.
 
 ## Execution rules
 

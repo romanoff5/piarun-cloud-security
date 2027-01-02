@@ -4,6 +4,11 @@ This log starts with the independent repository `romanoff5/piarun-cloud-security
 published, because they described scans of real accounts. The Git history and the specifications in `docs/modernization` remain.
 Older documents may still name the former repository, its branch `master`, or commit IDs that no longer exist.
 
+## T48-02 incremental verifier plan (2027-01-02)
+
+- Owner requested smaller execution slices for the paused local verifier. Added [five sequential tasks](.scratch/pci-08-t48-02/spec.md) covering inventory/contract, implementation, functional tests, security tests and final acceptance. The remote documentation does not certify local implementation progress; resume the existing checkpoint and verify evidence before marking any slice done.
+- No runtime, packaging, provider, licence or acceptance changes. Existing T48-02 criteria, T48-08 dependency and later full CI requirements remain unchanged. Documentation-only change; no tests/CI run.
+
 ## Larger SQLite reports (2027-01-02)
 
 - [Ticket 46](.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02): the owner has decided its two questions (E-117, E-118), and both are done. Ticket 42 is accepted and done (E-119); its removal step moved to PCI-11. Ticket 46 waits for a full CI only.

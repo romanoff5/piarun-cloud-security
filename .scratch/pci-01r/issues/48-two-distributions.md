@@ -52,3 +52,7 @@ This decision supersedes earlier wording that prohibits merging independent Azur
 ## Implementation preparation (2027-01-02)
 
 Decomposed into 10 narrow child tasks in [execution-plan.md](../../pci-08/execution-plan.md) with target architecture in [spec.md](../../pci-08/spec.md). Documentation only; implementation has not started. `T48-01` to `T48-05` are immediately executable before tickets 46 and 47; `T48-06` to `T48-10` remain blocked by tickets 46, 47 and owner decisions `OD-48-1` to `OD-48-3` (plus `L-04` for image publishing and Docker daemon availability for `T48-07`).
+
+## T48-02 execution refinement (2027-01-02)
+
+The standalone verifier is decomposed into [five sequential slices](../../pci-08-t48-02/spec.md) for the local model. Resume existing implementation from its verified checkpoint; retain all parent criteria and packaging cutover dependencies. No additional implementation, acceptance or activation is implied by this planning change.

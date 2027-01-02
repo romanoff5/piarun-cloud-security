@@ -1,5 +1,7 @@
 # T48-02 — Implement standalone AWS-only artifact verifier + positive controls
 
+Status: ready-for-agent (resume existing local checkpoint; not accepted).
+
 - **Unique ID:** `T48-02` · **Model tier:** Qwen 35B · **Ready now:** Yes
 - **Objective:** Add a standalone, read-only verifier checking wheel, sdist, and directory/image-export manifests against an explicit AWS-only allowlist and denylist, with synthetic positive-control tests.
 - **Dependencies:** [T48-01](01-inventory-boundaries.md).
@@ -12,3 +14,7 @@
 - **Rollback procedure:** Revert the commit adding the verifier, test, and ledger entry.
 - **Definition of done:** All unit tests and ratchet/ledger checks pass; file <=200 lines; functions <=50 lines; zero external dependencies added.
 - **Expected output & evidence:** Commit SHA, pytest pass count, ratchet output, ledger output, sample manifest schema in commit/progress note.
+
+## Incremental execution (2027-01-02)
+
+Execute the five sequential [T48-02 slices](../../pci-08-t48-02/spec.md) rather than the whole parent in one model turn. Resume the local draft and inventory correction; verify their state before claiming completion. The original requirements above remain mandatory. No slice may independently unblock T48-08. Only final acceptance of T48-02.05 closes this parent.
