@@ -10,7 +10,7 @@ from typing import Any
 
 from piarun.contracts.checks import SchemaError, typed
 from piarun.contracts.files import check_size, replace_file
-from piarun.contracts.json_text import COMPACT, Limits, dump, parse
+from piarun.contracts.json_text import COMPACT, Limits, dump, has_more_values, parse
 from piarun.contracts.old_values import START, old_value
 from piarun.contracts.schema_1 import Carried, Saved, from_schema_1, to_schema_1
 from piarun.model import Results
@@ -76,8 +76,9 @@ class SqliteResultLimits:
     """Bounds for one report and for every field decoded by the viewer."""
 
     report: Limits = Limits(depth=96)
-    field_bytes: int = 128 * 1024 * 1024
-    field_nodes: int = 2_000_000
+    field_bytes: int = 256 * 1024 * 1024  # 30,000 resources need 153 MB and 4.8 million values.
+    field_nodes: int = 6_000_000
+    old_field_bytes: int = 128 * 1024 * 1024  # Of reports from before 2026-12-24. One byte of them can make a whole list.
 
 
 def _check_field(value: Any, limits: SqliteResultLimits, key: str) -> None:
@@ -113,6 +114,10 @@ class SqliteResults(Mapping[str, Any]):
         raw = rows[0][0]
         if raw is None:
             raise SchemaError(key, 'missing value or exceeds the SQLite field size limit')
+        if isinstance(raw, bytes) and len(raw) > self._limits.old_field_bytes:
+            raise SchemaError(key, 'exceeds the size limit for a field of an old report')
+        if isinstance(raw, str) and has_more_values(raw, self._limits.field_nodes):
+            raise SchemaError(key, 'exceeds the SQLite field node limit')
         value = _value(raw, self._limits.report, key, node_limit=self._limits.field_nodes)
         _check_field(value, self._limits, key)
         return value

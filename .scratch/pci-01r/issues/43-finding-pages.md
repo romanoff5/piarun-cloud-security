@@ -1,6 +1,6 @@
 # 43 — Viewer: findings and evidence
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-07. Size: M. [41](41-viewer-shell.md) is done.
 Approval: owner-authorized isolated development on `ticket-43`. Default selection and integration remain subject to acceptance.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).

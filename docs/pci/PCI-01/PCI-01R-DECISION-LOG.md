@@ -145,6 +145,8 @@ Further instructions of the same day:
 | E-114 | Owner, 2027-01-01: steps 1 and 2 of ticket 46 go to `main`, and the Offline CI runs there. The limits for SQLite reports and the format of repeated evidence are not decided | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#decisions-for-the-owner) |
 | E-115 | Owner, 2027-01-01: reports do not use the former finding pages any more. The pages of ticket 43 are the default, and no reader can open the former ones | [Ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01) |
 | E-116 | Owner, 2027-01-01: the 36 reference images of the new finding pages (six views) are approved in advance, before the CI made them | [Ticket 43](../../../.scratch/pci-01r/issues/43-finding-pages.md#the-pages-are-the-default-2027-01-01) |
+| E-117 | Owner, 2027-01-02: a field of an SQLite report can have 256 MiB and 6,000,000 values, in place of 128 MiB and 2,000,000 | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02) |
+| E-118 | Owner, 2027-01-02: the evidence that a results file has twice stays in both places. No new schema version | [Ticket 46](../../../.scratch/pci-01r/issues/46-large-reports.md#the-decisions-2027-01-02) |
 
 Still open, not needed for these phases: **A-10**, which questions a lawyer should see. L-03 and L-04 come first, before reports or images go to customers on a larger scale.
 

@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import dataclasses
 import datetime
+import itertools
 import json
 import math
+import re
 from typing import Any
 
 from piarun.contracts.checks import SchemaError
@@ -52,6 +54,20 @@ def _number(text: str) -> float:
     if not math.isfinite(value):
         raise ValueError('a number is too large')
     return value
+
+
+# A text with its quotes, or the rest after a quote that nothing closes. Without a way back, so odd content costs no more time.
+TEXT = r'"[^"\\]*+(?:\\.[^"\\]*+)*+(?:"|\\?\Z)'
+# What stands for one more value: a comma, and the beginning of a list or an object that is not empty.
+ONE_MORE = re.compile(rf'{TEXT}|(?P<more>,|[\[{{](?!\s*+[\]}}]))', re.DOTALL)
+
+
+def has_more_values(text: str, limit: int) -> bool:
+    """Whether JSON has more values than that. They are counted before they exist: an empty list needs 20 times its characters."""
+    if 1 + sum(map(text.count, ',[{')) <= limit:  # Also those within texts, so this is fast and never too low.
+        return False
+    found = (match for match in ONE_MORE.finditer(text) if match['more'])
+    return next(itertools.islice(found, limit - 1, None), None) is not None
 
 
 def parse(text: str, limits: Limits, where: str) -> Any:

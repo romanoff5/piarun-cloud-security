@@ -1,6 +1,6 @@
 # 46 — Large reports
 
-Status: ready-for-agent
+Status: done
 Phase: PCI-07. Size: M. Blocked by: [42](42-resource-renderer.md), [43](43-finding-pages.md).
 Approval: with the phase.
 Charter: [PCI programme charter](../../pci-programme/spec.md). [Conditions for every ticket](../spec.md#conditions-for-every-ticket).
@@ -101,9 +101,21 @@ goes through all pages with the keyboard and compares them with the results, and
 3. **Repeated evidence:** `supporting_evidence` of the cards is a copy of `predicate_checks` of the observations, 14% of the file. Storing it once needs a new schema version, and every program that reads
    results files has to know it. Large reports open without that, so the proposal is to leave the format as it is.
 
+### The decisions (2027-01-02)
+
+- **Limits (E-117):** a field of an SQLite report can have 256 MiB and 6,000,000 values. A synthetic report with 30,000 resources (153 MB) opens from the report server in
+  28 s, and its lists of 5,000 instances and 5,000 items in 1.5 and 1.9 s. The server decodes it once, in 9 s with 641 MB of memory. Before, it was refused.
+- **Threat:** the server decoded a field before it counted the values, so a hostile file needed far more memory than a real one: 64 MiB of empty lists took 1.7 GB, which
+  is about 3.4 GB at the former limit and 7 GB at the new one. Now the values are counted in the text first. 250 MiB of empty lists are refused without more
+  memory, and 50 MiB with almost 6,000,000 values, the most that is allowed, take 0.9 GB.
+- A field in the format from before 2026-12-24 keeps the limit of 128 MiB, because one byte of it can make a whole list. The former report server, which is only there for a
+  rollback, keeps its limits.
+- **Repeated evidence (E-118):** the format stays as it is.
+- Tests: `tests/contract/test_value_limits.py`.
+
 ### Open
 
-- Decisions 2 and 3 above. [43](43-finding-pages.md) is accepted (E-113), and its pages are the default (E-115).
+- [43](43-finding-pages.md) is accepted (E-113), and its pages are the default (E-115).
 - Printing a long list prints the open page. The search of the browser sees only the open page as well.
 
 Rollback: revert the commits. Reports and results files stay as they are.
